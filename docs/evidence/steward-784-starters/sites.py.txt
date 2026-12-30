@@ -1,0 +1,105 @@
+from pathlib import Path
+import time,os,sys,hashlib,json,contextlib,datetime,shutil
+from ui import Session
+S,O,G,E=(Path(os.environ[x]).resolve() for x in ('S','O','G','E'))
+Q=G/'qa-784'
+assert (G/'.mcbotty-disposable').is_file()
+s=Session(G,Q)
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='milliseconds')
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def save(p,d):
+    with p.open('a') as f:print(json.dumps(d,separators=(',',':')),file=f)
+def act(step,*args):
+    with (S/'actions.log').open('a') as f,contextlib.redirect_stdout(f):s.act(step,*args)
+def first(item):return item if ':' in item else 'minecraft:'+item
+def workshop(f,b,m,t):
+    return [['FFFF','FFFF',f,'FFFF'],['PAAP','AAAA',b,'PAAP'],['PAAP','AAAA',m,'PAAP'],['P..P','....',t,'P..P'],['RRRR']*4]
+def fan(hot):
+    return [['FFFFF']*4,['PAAAP','AAAAA' if hot else 'AATAA','TDENX' if hot else 'TDUNX','PAAAP' if hot else 'PATAP'],['PAAAP','AAAAA','AJAAA' if hot else 'AAAAA','PAAAP'],['P...P','.....','.....','P...P'],['RRRRR']*4]
+saw=workshop('FFFF','ASXA','AAAA','....')
+saw[1][3]='PDAP'
+sites=[
+(workshop('FFFF','AKAA','AMAA','AAAA'),['wheat'],'Wheat Flour'),
+(workshop('FFFF','AQAA','AAAA','AHXA'),['copper_ingot'],'Copper Sheet'),
+(workshop('FZFF','AVAA','AAKA','AIGA'),['sand','gravel','clay_ball'],'Dirt'),
+(saw,['oak_log'],'Stripped Oak Log'),
+(fan(False),['coppermine:iron_fines'],'Washed Iron Grain'),
+(fan(True),['sand'],'Glass')]
+palette=dict(A='air',F='stone_bricks',Z='stone_bricks',T='stone_bricks',P='oak_fence',R='spruce_slab[type=bottom]',K='create:hand_crank[facing=down]',M='create:millstone',X='create:hand_crank[facing=west]',D='create:depot',Q='create:depot',V='create:basin',H='create:mechanical_press[facing=east]',I='create:mechanical_mixer',G='create:cogwheel[axis=y]',S='create:mechanical_saw[facing=up,axis_along_first=true]',J='stone_brick_slab[type=bottom]',N='create:encased_fan[facing=east]',E='coppermine:blast_grate',U='water[level=0]')
+def cells(i):
+    for y,layer in enumerate(sites[i-1][0]):
+        for z,row in enumerate(layer):
+            for x,b in enumerate(row):
+                if b!='.':yield b,f'{41+240*(i-1)-x} {79+y} {130+z}'
+def state():
+    st=s.state()
+    p=st.get('player',{})
+    p['inventory']=[{k:i[k] for k in ('slot','id','count')} for i in p['inventory'] if i['count']]
+    return {'time':now(),'target':st.get('crosshair'),'player':{k:v for k,v in p.items() if k in ('x','y','z','yaw','pitch','inventory','on_ground','health','selected_slot','gamemode','food')}}
+def step(i,post=False):
+    assert not (S/'enabled').exists() and not s.screen_class()
+    prefix=f'{i:02d}'
+    tag=('after' if post else 'before')+prefix
+    def action(*a):act(tag,*a)
+    def run(cmd):action('command',cmd)
+    def wait(n):action('settle',n)
+    def read(cmd):
+        mark=s.chat_mark();run(cmd)
+        for _ in range(8):
+            wait(2)
+            for msg in s.chat_since(mark):
+                if msg.startswith(('Test ','Found no elements','No block entity','No entity','No targets')) or 'has the following' in msg or ' is not a block entity' in msg:
+                    save(S/'checks.jsonl',[tag,now(),cmd,msg])
+                    return msg
+        raise RuntimeError((cmd,s.chat_since(mark)))
+    def verify():
+        tests=['if block '+pos+' '+palette[b] for b,pos in cells(i)]
+        tests.append('if entity @s[gamemode=survival]')
+        while tests:
+            cmd='execute'
+            while tests and len(cmd)+len(tests[0])<224:cmd+=' '+tests.pop(0)
+            result=read(cmd)
+            if not result.startswith('Test passed'):
+                print('MISMATCH',cmd,result,flush=True)
+                for test in cmd[8:].split('if ')[1:]:
+                    test='execute if '+test.strip()
+                    if not read(test).startswith('Test passed'):print(test,flush=True)
+                if not post:raise RuntimeError(cmd)
+    if post:
+        assert (S/('lock'+prefix)).is_file()
+        save(S/'bounds.jsonl',[tag,state()])
+        for b,pos in cells(i):
+            if b in 'MQHVIGSDN':
+                read('data get block '+pos)
+        verify()
+        print('POST',prefix,flush=True)
+        return
+    assert not (O/(prefix+'.png')).exists()
+    x=40+(i-1)*240
+    cx=x if i<5 else x-.5
+    run('gamemode creative @s');run('clear @s')
+    run(f'tp @s {cx} 84 124.5 0 0')
+    wait(76 if i==6 else 28)
+    run(f'fill {x-38} 79 92 {x+38} 79 166 stone')
+    wait(5)
+    run(f'tp @s {cx} 80 124.5 0 0')
+    wait(4)
+    for b,pos in sorted(cells(i),key=lambda t:'KXU'.find(t[0])):
+        if b not in ('A','R'):run(f'setblock {pos} {palette[b]}')
+    run(f'fill {x-2-(i>=5)} 83 130 {x+1} 83 133 spruce_slab[type=bottom]')
+    items=sites[i-1][1]*2
+    for j,item in enumerate(items):run(f'item replace entity @s hotbar.{j} with {item} 1')
+    run('gamemode survival @s')
+    wait(22)
+    verify()
+    data=state()
+    save(S/'bounds.jsonl',[tag,data])
+    print(data['player'].get('inventory'),flush=True)
+    assert data['player']['gamemode']=='survival' and data['player']['on_ground'] and data['player']['y']==80
+    assert data['player']['inventory']==[dict(slot=j,id=first(v),count=1) for j,v in enumerate(items)]
+    wait(248)
+    action('frame',prefix,'--settle',4)
+    print('READY',prefix,now(),flush=True)
+if __name__=='__main__':
+    for a in sys.argv[1:]:
+        step(abs(int(a)),int(a)<0)

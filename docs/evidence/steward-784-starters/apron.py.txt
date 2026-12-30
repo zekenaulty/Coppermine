@@ -1,0 +1,26 @@
+from sites import *
+assert not (S/'enabled').exists() and not (O/'05a.txt').exists()
+assert state()['player']['y']==-60
+assert digest(Q/'05.png')==digest(O/'05.png')
+(O/'05.png').rename(S/'unused05.png')
+tag='before05'
+def run(c):act(tag,'command',c)
+run('fill 962 79 92 1038 79 166 stone replace air')
+act(tag,'settle',8)
+def check(cmd):
+    mark=s.chat_mark();run(cmd);act(tag,'settle',5)
+    answer=next(x for x in s.chat_since(mark) if x.startswith('Test '))
+    save(S/'checks.jsonl',[tag,now(),cmd,answer])
+    assert answer.startswith('Test passed')
+for z in range(124,130):check('execute if block 999 79 '+str(z)+' stone')
+run('tp @s 999.5 80 124.5 0 0')
+act(tag,'settle',15)
+for b,pos in cells(5):
+    if b=='F':check('execute if block '+pos+' stone_bricks')
+data=state()
+save(S/'bounds.jsonl',[tag,data])
+print(data,flush=True)
+assert data['player']['y']==80 and data['player']['on_ground'] and data['player']['gamemode']=='survival'
+act(tag,'settle',248)
+act(tag,'frame','05v','--settle',4)
+print('RESTAGED',now())

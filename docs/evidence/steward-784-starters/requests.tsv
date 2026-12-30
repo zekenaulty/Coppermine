@@ -1,0 +1,85 @@
+site	utc	literal_submission	first_frame	image_returned_to_player
+01	2026-12-30T00:47:17.178+00:00	hold w 22	f001.png	f001.png
+01	2026-12-30T00:47:24.436+00:00	right	f002.png	f002.png
+01	2026-12-30T00:47:34.482+00:00	look 0 -58,key q,look 0 58	f003.png	f005.png
+01	2026-12-30T00:47:42.056+00:00	look 0 34	f006.png	f006.png
+01	2026-12-30T00:47:49.621+00:00	hold right 120,look 0 -34	f007.png	f008.png
+01	2026-12-30T00:48:02.928+00:00	right	f009.png	f009.png
+01	2026-12-30T00:48:09.167+00:00	key 2,look 0 -58,key q,look 0 58	f010.png	f013.png
+01	2026-12-30T00:48:19.691+00:00	look 0 34,hold right 120,look 0 -34	f014.png	f016.png
+01	2026-12-30T00:48:34.585+00:00	right	f017.png	f017.png
+02	2026-12-30T00:49:55.800+00:00	hold w 19,look 0 19	f018.png	f019.png
+02	2026-12-30T00:50:04.482+00:00	right	f020.png	f020.png
+02	2026-12-30T00:50:13.674+00:00	look 0 -3,right	f021.png	f022.png
+02	2026-12-30T00:50:20.592+00:00	look 16 -31	f023.png	f023.png
+02	2026-12-30T00:50:27.067+00:00	hold right 90,look -16 31	f024.png	f025.png
+02	2026-12-30T00:50:39.818+00:00	right	f026.png	f026.png
+02	2026-12-30T00:50:46.166+00:00	key 1,right	f027.png	f028.png
+02	2026-12-30T00:51:05.297+00:00	look 16 -31,hold right 90,look -16 31	f029.png	f031.png
+02	2026-12-30T00:51:21.383+00:00	right	f032.png	f032.png
+03	2026-12-30T00:52:51.366+00:00	hold w 22,look 0 20	f033.png	f034.png
+03	2026-12-30T00:53:01.444+00:00	hold w 6	f035.png	f035.png
+03	2026-12-30T00:53:11.730+00:00	look 0 -20,key q,look 0 31	f036.png	f038.png
+03	2026-12-30T00:53:20.202+00:00	look 0 12	f039.png	f039.png
+03	2026-12-30T00:53:26.515+00:00	hold a 4,look 25 -12	f040.png	f041.png
+03	2026-12-30T00:53:34.250+00:00	look -25 0,hold w 9,look 105 7	f042.png	f044.png
+03	2026-12-30T00:53:44.378+00:00	key 4,look 11 -17,key q,look 0 9	f045.png	f048.png
+03	2026-12-30T00:53:52.766+00:00	look 0 -9,key 2,key q,key 3	f049.png	f052.png
+03	2026-12-30T00:54:01.662+00:00	key q	f053.png	f053.png
+03	2026-12-30T00:54:09.913+00:00	look -10 -17	f054.png	f054.png
+03	2026-12-30T00:54:15.799+00:00	look 0 -8	f055.png	f055.png
+03	2026-12-30T00:54:21.974+00:00	hold right 120,look 10 25	f056.png	f057.png
+03	2026-12-30T00:54:35.636+00:00	right	f058.png	f058.png
+03	2026-12-30T00:54:42.425+00:00	key 4,key q,key 5,key q	f059.png	f062.png
+03	2026-12-30T00:54:51.185+00:00	key 6,key q	f063.png	f064.png
+03	2026-12-30T00:54:59.104+00:00	look -10 -25,hold right 120,look 10 25	f065.png	f067.png
+03	2026-12-30T00:55:13.996+00:00	right	f068.png	f068.png
+04	2026-12-30T00:56:33.104+00:00	hold w 22,look 0 19	f069.png	f070.png
+04	2026-12-30T00:56:43.367+00:00	look 0 5	f071.png	f071.png
+04	2026-12-30T00:56:50.327+00:00	key 1,look 0 -26,key q,look 0 26	f072.png	f075.png
+04	2026-12-30T00:57:01.428+00:00	look 0 -8	f076.png	f076.png
+04	2026-12-30T00:57:07.871+00:00	look 21 11	f077.png	f077.png
+04	2026-12-30T00:57:14.565+00:00	hold right 80,look -21 -11	f078.png	f079.png
+04	2026-12-30T00:57:28.019+00:00	right	f080.png	f080.png
+04	2026-12-30T00:57:35.042+00:00	key 2,look 0 -11,key q,look 21 22	f081.png	f084.png
+04	2026-12-30T00:57:45.116+00:00	look -21 -11	f085.png	f085.png
+04	2026-12-30T00:57:53.142+00:00	look 21 11,hold right 80,look -21 -11	f086.png	f088.png
+04	2026-12-30T00:58:08.045+00:00	right	f089.png	f089.png
+05	2026-12-30T01:00:32.600+00:00	hold w 19,look -18 16	f090.png	f091.png
+05	2026-12-30T01:00:42.201+00:00	look -1 -2,right	f092.png	f093.png
+05	2026-12-30T01:00:50.690+00:00	look 49 4	f094.png	f094.png
+05	2026-12-30T01:00:57.864+00:00	look 3 0	f095.png	f095.png
+05	2026-12-30T01:01:05.884+00:00	hold right 180,look -52 -4	f096.png	f097.png
+05	2026-12-30T01:01:23.964+00:00	look 52 4,hold right 180,look -52 -4	f098.png	f100.png
+05	2026-12-30T01:01:42.375+00:00	look 52 4,shift right,shift right,look -52 -4	f101.png	f104.png
+05	2026-12-30T01:01:57.045+00:00	look 52 4,shift right,shift right,shift right	f105.png	f108.png
+05	2026-12-30T01:02:08.209+00:00	look -52 -4	f109.png	f109.png
+05	2026-12-30T01:02:17.164+00:00	look 52 4,shift right,shift right,shift right	f110.png	f113.png
+05	2026-12-30T01:02:27.961+00:00	shift right,shift right,shift right,shift right	f114.png	f117.png
+05	2026-12-30T01:02:41.827+00:00	shift right,shift right,shift right,look -52 -4	f118.png	f121.png
+05	2026-12-30T01:02:53.022+00:00	look 52 4,shift right,shift right,shift right	f122.png	f125.png
+05	2026-12-30T01:03:05.523+00:00	look -52 -4	f126.png	f126.png
+05	2026-12-30T01:03:13.955+00:00	right	f127.png	f127.png
+05	2026-12-30T01:03:20.445+00:00	key 1,right	f128.png	f129.png
+05	2026-12-30T01:03:35.092+00:00	look 52 4,shift right,shift right,shift right	f130.png	f133.png
+05	2026-12-30T01:03:46.279+00:00	shift right,shift right,shift right,shift right	f134.png	f137.png
+05	2026-12-30T01:03:58.953+00:00	shift right,shift right,shift right,shift right	f138.png	f141.png
+05	2026-12-30T01:04:11.518+00:00	shift right,shift right,shift right,shift right	f142.png	f145.png
+05	2026-12-30T01:04:22.827+00:00	shift right,look -52 -4	f146.png	f147.png
+05	2026-12-30T01:04:30.923+00:00	right	f148.png	f148.png
+06	2026-12-30T01:06:00.510+00:00	hold w 19,look -19 14	f149.png	f150.png
+06	2026-12-30T01:06:09.837+00:00	right	f151.png	f151.png
+06	2026-12-30T01:06:17.245+00:00	look 52 4	f152.png	f152.png
+06	2026-12-30T01:06:24.279+00:00	shift right,shift right,shift right,shift right	f153.png	f156.png
+06	2026-12-30T01:06:36.801+00:00	shift right,shift right,shift right,shift right	f157.png	f160.png
+06	2026-12-30T01:06:49.010+00:00	shift right,shift right,shift right,shift right	f161.png	f164.png
+06	2026-12-30T01:07:00.442+00:00	shift right,shift right,shift right,shift right	f165.png	f168.png
+06	2026-12-30T01:07:12.635+00:00	look -52 -4	f169.png	f169.png
+06	2026-12-30T01:07:21.154+00:00	right	f170.png	f170.png
+06	2026-12-30T01:07:28.679+00:00	key 2,right	f171.png	f172.png
+06	2026-12-30T01:07:39.074+00:00	look 52 4,shift right,shift right,shift right	f173.png	f176.png
+06	2026-12-30T01:07:50.229+00:00	shift right,shift right,shift right,shift right	f177.png	f180.png
+06	2026-12-30T01:08:10.246+00:00	shift right,shift right,shift right,shift right	f181.png	f184.png
+06	2026-12-30T01:08:22.456+00:00	shift right,shift right,shift right,shift right	f185.png	f188.png
+06	2026-12-30T01:08:35.434+00:00	shift right,look -52 -4	f189.png	f190.png
+06	2026-12-30T01:08:48.860+00:00	right	f191.png	f191.png

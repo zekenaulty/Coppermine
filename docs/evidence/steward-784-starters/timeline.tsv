@@ -1,0 +1,192 @@
+site	frame	start_utc	literal_action	xyz_after	yaw_pitch_after	footing	target_after	face_after	selected_1_based	health	nonempty_slots_1_based_after
+01	f001	00:47:17.244	hold w 22	40.50,80.00,130.76	0.0,0.0	ground	millstone	north	1	20.0	1:wheat×1 2:wheat×1
+01	f002	00:47:24.505	right	40.50,80.00,130.76	0.0,0.0	ground	millstone	north	1	20.0	1:wheat×1 2:wheat×1
+01	f003	00:47:34.501	look 0 -58	40.50,80.00,130.76	0.0,-58.0	ground	spruce_slab	down	1	20.0	1:wheat×1 2:wheat×1
+01	f004	00:47:35.564	key q	40.50,80.00,130.76	0.0,-58.0	ground	spruce_slab	down	1	20.0	2:wheat×1
+01	f005	00:47:36.399	look 0 58	40.50,80.00,130.76	0.0,0.0	ground	millstone	north	1	20.0	2:wheat×1
+01	f006	00:47:42.063	look 0 34	40.50,80.00,130.76	0.0,34.0	ground	hand_crank	north	1	20.0	2:wheat×1
+01	f007	00:47:49.653	hold right 120	40.50,80.00,130.76	0.0,34.0	ground	hand_crank	north	1	20.0	2:wheat×1
+01	f008	00:47:57.349	look 0 -34	40.50,80.00,130.76	0.0,0.0	ground	millstone	north	1	20.0	2:wheat×1
+01	f009	00:48:02.933	right	40.50,80.00,130.76	0.0,0.0	ground	millstone	north	1	20.0	1:wheat_flour×2 2:wheat×1 3:wheat_seeds×1
+01	f010	00:48:09.182	key 2	40.50,80.00,130.76	0.0,0.0	ground	millstone	north	2	20.0	1:wheat_flour×2 2:wheat×1 3:wheat_seeds×1
+01	f011	00:48:10.068	look 0 -58	40.50,80.00,130.76	0.0,-58.0	ground	spruce_slab	down	2	20.0	1:wheat_flour×2 2:wheat×1 3:wheat_seeds×1
+01	f012	00:48:10.973	key q	40.50,80.00,130.76	0.0,-58.0	ground	spruce_slab	down	2	20.0	1:wheat_flour×2 3:wheat_seeds×1
+01	f013	00:48:12.372	look 0 58	40.50,80.00,130.76	0.0,0.0	ground	millstone	north	2	20.0	1:wheat_flour×2 3:wheat_seeds×1
+01	f014	00:48:19.723	look 0 34	40.50,80.00,130.76	0.0,34.0	ground	hand_crank	north	2	20.0	1:wheat_flour×2 3:wheat_seeds×1
+01	f015	00:48:20.869	hold right 120	40.50,80.00,130.76	0.0,34.0	ground	hand_crank	north	2	20.0	1:wheat_flour×2 3:wheat_seeds×1
+01	f016	00:48:28.563	look 0 -34	40.50,80.00,130.76	0.0,0.0	ground	millstone	north	2	20.0	1:wheat_flour×2 3:wheat_seeds×1
+01	f017	00:48:34.601	right	40.50,80.00,130.76	0.0,0.0	ground	millstone	north	2	20.0	1:wheat_flour×4 3:wheat_seeds×1
+02	f018	00:49:55.827	hold w 19	280.50,80.00,129.46	0.0,0.0	ground	miss	-	2	20.0	1:copper_ingot×1 2:copper_ingot×1
+02	f019	00:49:58.216	look 0 19	280.50,80.00,129.46	0.0,19.0	ground	depot	north	2	20.0	1:copper_ingot×1 2:copper_ingot×1
+02	f020	00:50:04.497	right	280.50,80.00,129.46	0.0,19.0	ground	depot	north	2	20.0	1:copper_ingot×1 2:copper_ingot×1
+02	f021	00:50:13.709	look 0 -3	280.50,80.00,129.46	0.0,16.0	ground	depot	up	2	20.0	1:copper_ingot×1 2:copper_ingot×1
+02	f022	00:50:14.680	right	280.50,80.00,129.46	0.0,16.0	ground	depot	up	2	20.0	1:copper_ingot×1
+02	f023	00:50:20.611	look 16 -31	280.50,80.00,129.46	16.0,-15.0	ground	hand_crank	north	2	20.0	1:copper_ingot×1
+02	f024	00:50:27.108	hold right 90	280.50,80.00,129.46	16.0,-15.0	ground	hand_crank	north	2	20.0	1:copper_ingot×1
+02	f025	00:50:33.332	look -16 31	280.50,80.00,129.46	0.0,16.0	ground	depot	up	2	20.0	1:copper_ingot×1
+02	f026	00:50:39.824	right	280.50,80.00,129.46	0.0,16.0	ground	depot	up	2	20.0	1:copper_ingot×1 2:copper_sheet×1
+02	f027	00:50:46.204	key 1	280.50,80.00,129.46	0.0,16.0	ground	depot	up	1	20.0	1:copper_ingot×1 2:copper_sheet×1
+02	f028	00:50:47.173	right	280.50,80.00,129.46	0.0,16.0	ground	depot	up	1	20.0	2:copper_sheet×1
+02	f029	00:51:05.328	look 16 -31	280.50,80.00,129.46	16.0,-15.0	ground	hand_crank	north	1	20.0	2:copper_sheet×1
+02	f030	00:51:06.593	hold right 90	280.50,80.00,129.46	16.0,-15.0	ground	hand_crank	north	1	20.0	2:copper_sheet×1
+02	f031	00:51:12.768	look -16 31	280.50,80.00,129.46	0.0,16.0	ground	depot	up	1	20.0	2:copper_sheet×1
+02	f032	00:51:21.392	right	280.50,80.00,129.46	0.0,16.0	ground	depot	up	1	20.0	2:copper_sheet×2
+03	f033	00:52:51.392	hold w 22	520.50,80.00,129.46	0.0,0.0	ground	miss	-	1	20.0	1:sand×1 2:gravel×1 3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f034	00:52:53.356	look 0 20	520.50,80.00,129.46	0.0,20.0	ground	basin	north	1	20.0	1:sand×1 2:gravel×1 3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f035	00:53:01.469	hold w 6	520.50,80.00,131.40	0.0,20.0	ground	miss	-	1	20.0	1:sand×1 2:gravel×1 3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f036	00:53:11.746	look 0 -20	520.50,80.00,131.40	0.0,0.0	ground	miss	-	1	20.0	1:sand×1 2:gravel×1 3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f037	00:53:12.494	key q	520.50,80.00,131.40	0.0,0.0	ground	miss	-	1	20.0	2:gravel×1 3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f038	00:53:13.471	look 0 31	520.50,80.00,131.40	0.0,31.0	ground	basin	up	1	20.0	2:gravel×1 3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f039	00:53:20.225	look 0 12	520.50,80.00,131.40	0.0,43.0	ground	basin	up	1	20.0	2:gravel×1 3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f040	00:53:26.530	hold a 4	521.79,80.00,131.40	0.0,43.0	ground	stone_bricks	up	1	20.0	2:gravel×1 3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f041	00:53:27.625	look 25 -12	521.79,80.00,131.40	25.0,31.0	ground	stone_bricks	up	1	20.0	2:gravel×1 3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f042	00:53:34.280	look -25 0	521.79,80.00,131.40	0.0,31.0	ground	stone	up	1	20.0	2:gravel×1 3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f043	00:53:35.071	hold w 9	521.79,80.00,133.07	0.0,31.0	ground	stone	up	1	20.0	2:gravel×1 3:clay_ball×1 4:sand×2 5:gravel×1 6:clay_ball×1
+03	f044	00:53:36.502	look 105 7	521.79,80.00,133.07	105.0,38.0	ground	basin	east	1	20.0	2:gravel×1 3:clay_ball×1 4:sand×2 5:gravel×1 6:clay_ball×1
+03	f045	00:53:44.399	key 4	521.79,80.00,133.07	105.0,38.0	ground	basin	east	4	20.0	2:gravel×1 3:clay_ball×1 4:sand×2 5:gravel×1 6:clay_ball×1
+03	f046	00:53:45.196	look 11 -17	521.79,80.00,133.07	116.0,21.0	ground	basin	up	4	20.0	2:gravel×1 3:clay_ball×1 4:sand×2 5:gravel×1 6:clay_ball×1
+03	f047	00:53:46.031	key q	521.79,80.00,133.07	116.0,21.0	ground	basin	up	4	20.0	2:gravel×1 3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f048	00:53:46.867	look 0 9	521.79,80.00,133.07	116.0,30.0	ground	basin	up	4	20.0	2:gravel×1 3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f049	00:53:52.786	look 0 -9	521.79,80.00,133.07	116.0,21.0	ground	basin	up	4	20.0	2:gravel×1 3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f050	00:53:53.628	key 2	521.79,80.00,133.07	116.0,21.0	ground	basin	up	2	20.0	2:gravel×1 3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f051	00:53:54.470	key q	521.79,80.00,133.07	116.0,21.0	ground	basin	up	2	20.0	3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f052	00:53:55.302	key 3	521.79,80.00,133.07	116.0,21.0	ground	basin	up	3	20.0	3:clay_ball×1 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f053	00:54:01.676	key q	521.79,80.00,133.07	116.0,21.0	ground	basin	up	3	20.0	4:sand×1 5:gravel×1 6:clay_ball×1
+03	f054	00:54:09.937	look -10 -17	521.79,80.00,133.07	106.0,4.0	ground	miss	-	3	20.0	4:sand×1 5:gravel×1 6:clay_ball×1
+03	f055	00:54:15.829	look 0 -8	521.79,80.00,133.07	106.0,-4.0	ground	hand_crank	east	3	20.0	4:sand×1 5:gravel×1 6:clay_ball×1
+03	f056	00:54:21.990	hold right 120	521.79,80.00,133.07	106.0,-4.0	ground	hand_crank	east	3	20.0	4:sand×1 5:gravel×1 6:clay_ball×1
+03	f057	00:54:29.444	look 10 25	521.79,80.00,133.07	116.0,21.0	ground	basin	up	3	20.0	4:sand×1 5:gravel×1 6:clay_ball×1
+03	f058	00:54:35.645	right	521.79,80.00,133.07	116.0,21.0	ground	basin	up	3	20.0	1:dirt×2 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f059	00:54:42.455	key 4	521.79,80.00,133.07	116.0,21.0	ground	basin	up	4	20.0	1:dirt×2 4:sand×1 5:gravel×1 6:clay_ball×1
+03	f060	00:54:43.280	key q	521.79,80.00,133.07	116.0,21.0	ground	basin	up	4	20.0	1:dirt×2 5:gravel×1 6:clay_ball×1
+03	f061	00:54:44.079	key 5	521.79,80.00,133.07	116.0,21.0	ground	basin	up	5	20.0	1:dirt×2 5:gravel×1 6:clay_ball×1
+03	f062	00:54:44.914	key q	521.79,80.00,133.07	116.0,21.0	ground	basin	up	5	20.0	1:dirt×2 6:clay_ball×1
+03	f063	00:54:51.212	key 6	521.79,80.00,133.07	116.0,21.0	ground	basin	up	6	20.0	1:dirt×2 6:clay_ball×1
+03	f064	00:54:52.104	key q	521.79,80.00,133.07	116.0,21.0	ground	basin	up	6	20.0	1:dirt×2
+03	f065	00:54:59.112	look -10 -25	521.79,80.00,133.07	106.0,-4.0	ground	hand_crank	east	6	20.0	1:dirt×2
+03	f066	00:54:59.934	hold right 120	521.79,80.00,133.07	106.0,-4.0	ground	hand_crank	east	6	20.0	1:dirt×2
+03	f067	00:55:07.231	look 10 25	521.79,80.00,133.07	116.0,21.0	ground	basin	up	6	20.0	1:dirt×2
+03	f068	00:55:14.008	right	521.79,80.00,133.07	116.0,21.0	ground	basin	up	6	20.0	1:dirt×4
+04	f069	00:56:33.115	hold w 22	760.50,80.00,130.54	0.0,0.0	ground	miss	-	6	20.0	1:oak_log×1 2:oak_log×1
+04	f070	00:56:35.623	look 0 19	760.50,80.00,130.54	0.0,19.0	ground	depot	north	6	20.0	1:oak_log×1 2:oak_log×1
+04	f071	00:56:43.412	look 0 5	760.50,80.00,130.54	0.0,24.0	ground	mechanical_saw	up	6	20.0	1:oak_log×1 2:oak_log×1
+04	f072	00:56:50.379	key 1	760.50,80.00,130.54	0.0,24.0	ground	mechanical_saw	up	1	20.0	1:oak_log×1 2:oak_log×1
+04	f073	00:56:51.182	look 0 -26	760.50,80.00,130.54	0.0,-2.0	ground	miss	-	1	20.0	1:oak_log×1 2:oak_log×1
+04	f074	00:56:51.980	key q	760.50,80.00,130.54	0.0,-2.0	ground	miss	-	1	20.0	2:oak_log×1
+04	f075	00:56:52.899	look 0 26	760.50,80.00,130.54	0.0,24.0	ground	mechanical_saw	up	1	20.0	2:oak_log×1
+04	f076	00:57:01.481	look 0 -8	760.50,80.00,130.54	0.0,16.0	ground	depot	up	1	20.0	2:oak_log×1
+04	f077	00:57:07.877	look 21 11	760.50,80.00,130.54	21.0,27.0	ground	hand_crank	north	1	20.0	2:oak_log×1
+04	f078	00:57:14.610	hold right 80	760.50,80.00,130.54	21.0,27.0	ground	hand_crank	north	1	20.0	2:oak_log×1
+04	f079	00:57:20.290	look -21 -11	760.50,80.00,130.54	0.0,16.0	ground	depot	up	1	20.0	2:oak_log×1
+04	f080	00:57:28.030	right	760.50,80.00,130.54	0.0,16.0	ground	depot	up	1	20.0	1:stripped_oak_log×1 2:oak_log×1
+04	f081	00:57:35.084	key 2	760.50,80.00,130.54	0.0,16.0	ground	depot	up	2	20.0	1:stripped_oak_log×1 2:oak_log×1
+04	f082	00:57:35.980	look 0 -11	760.50,80.00,130.54	0.0,5.0	ground	miss	-	2	20.0	1:stripped_oak_log×1 2:oak_log×1
+04	f083	00:57:36.974	key q	760.50,80.00,130.54	0.0,5.0	ground	miss	-	2	20.0	1:stripped_oak_log×1
+04	f084	00:57:37.830	look 21 22	760.50,80.00,130.54	21.0,27.0	ground	hand_crank	north	2	20.0	1:stripped_oak_log×1
+04	f085	00:57:45.193	look -21 -11	760.50,80.00,130.54	0.0,16.0	ground	depot	up	2	20.0	1:stripped_oak_log×1
+04	f086	00:57:53.155	look 21 11	760.50,80.00,130.54	21.0,27.0	ground	hand_crank	north	2	20.0	1:stripped_oak_log×1
+04	f087	00:57:54.061	hold right 80	760.50,80.00,130.54	21.0,27.0	ground	hand_crank	north	2	20.0	1:stripped_oak_log×1
+04	f088	00:57:59.528	look -21 -11	760.50,80.00,130.54	0.0,16.0	ground	depot	up	2	20.0	1:stripped_oak_log×1
+04	f089	00:58:08.079	right	760.50,80.00,130.54	0.0,16.0	ground	depot	up	2	20.0	1:stripped_oak_log×2
+05	f090	01:00:32.613	hold w 19	999.50,80.00,129.46	0.0,0.0	ground	miss	-	2	20.0	1:iron_fines×1 2:iron_fines×1
+05	f091	01:00:34.578	look -18 16	999.50,80.00,129.46	-18.0,16.0	ground	depot	up	2	20.0	1:iron_fines×1 2:iron_fines×1
+05	f092	01:00:42.221	look -1 -2	999.50,80.00,129.46	-19.0,14.0	ground	depot	up	2	20.0	1:iron_fines×1 2:iron_fines×1
+05	f093	01:00:43.093	right	999.50,80.00,129.46	-19.0,14.0	ground	depot	up	2	20.0	1:iron_fines×1
+05	f094	01:00:50.700	look 49 4	999.50,80.00,129.46	30.0,18.0	ground	encased_fan	north	2	20.0	1:iron_fines×1
+05	f095	01:00:57.873	look 3 0	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f096	01:01:05.900	hold right 180	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f097	01:01:16.312	look -52 -4	999.50,80.00,129.46	-19.0,14.0	ground	depot	up	2	20.0	1:iron_fines×1
+05	f098	01:01:23.990	look 52 4	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f099	01:01:24.805	hold right 180	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f100	01:01:35.088	look -52 -4	999.50,80.00,129.46	-19.0,14.0	ground	depot	up	2	20.0	1:iron_fines×1
+05	f101	01:01:42.382	look 52 4	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f102	01:01:43.215	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f103	01:01:44.527	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f104	01:01:46.014	look -52 -4	999.50,80.00,129.46	-19.0,14.0	ground	depot	up	2	20.0	1:iron_fines×1
+05	f105	01:01:57.051	look 52 4	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f106	01:01:57.845	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f107	01:01:59.161	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f108	01:02:00.453	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f109	01:02:08.232	look -52 -4	999.50,80.00,129.46	-19.0,14.0	ground	depot	up	2	20.0	1:iron_fines×1
+05	f110	01:02:17.190	look 52 4	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f111	01:02:18.062	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f112	01:02:19.379	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f113	01:02:20.711	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f114	01:02:27.982	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f115	01:02:29.224	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f116	01:02:30.564	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f117	01:02:31.900	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f118	01:02:41.857	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f119	01:02:43.191	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f120	01:02:44.453	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f121	01:02:45.706	look -52 -4	999.50,80.00,129.46	-19.0,14.0	ground	depot	up	2	20.0	1:iron_fines×1
+05	f122	01:02:53.034	look 52 4	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f123	01:02:53.815	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f124	01:02:55.145	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f125	01:02:56.461	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	2	20.0	1:iron_fines×1
+05	f126	01:03:05.532	look -52 -4	999.50,80.00,129.46	-19.0,14.0	ground	depot	up	2	20.0	1:iron_fines×1
+05	f127	01:03:14.000	right	999.50,80.00,129.46	-19.0,14.0	ground	depot	up	2	20.0	1:iron_fines×1 2:washed_iron_grain×2
+05	f128	01:03:20.448	key 1	999.50,80.00,129.46	-19.0,14.0	ground	depot	up	1	20.0	1:iron_fines×1 2:washed_iron_grain×2
+05	f129	01:03:21.336	right	999.50,80.00,129.46	-19.0,14.0	ground	depot	up	1	20.0	2:washed_iron_grain×2
+05	f130	01:03:35.101	look 52 4	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f131	01:03:35.891	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f132	01:03:37.274	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f133	01:03:38.743	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f134	01:03:46.286	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f135	01:03:47.623	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f136	01:03:48.951	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f137	01:03:50.396	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f138	01:03:58.960	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f139	01:04:00.252	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f140	01:04:01.642	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f141	01:04:02.897	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f142	01:04:11.535	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f143	01:04:12.840	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f144	01:04:14.162	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f145	01:04:15.575	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f146	01:04:22.851	shift right	999.50,80.00,129.46	33.0,18.0	ground	hand_crank	north	1	20.0	2:washed_iron_grain×2
+05	f147	01:04:24.201	look -52 -4	999.50,80.00,129.46	-19.0,14.0	ground	depot	up	1	20.0	2:washed_iron_grain×2
+05	f148	01:04:30.945	right	999.50,80.00,129.46	-19.0,14.0	ground	depot	up	1	20.0	2:washed_iron_grain×4
+06	f149	01:06:00.524	hold w 19	1239.50,80.00,129.25	0.0,0.0	ground	miss	-	1	20.0	1:sand×1 2:sand×1
+06	f150	01:06:02.461	look -19 14	1239.50,80.00,129.25	-19.0,14.0	ground	depot	up	1	20.0	1:sand×1 2:sand×1
+06	f151	01:06:09.861	right	1239.50,80.00,129.25	-19.0,14.0	ground	depot	up	1	20.0	2:sand×1
+06	f152	01:06:17.263	look 52 4	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f153	01:06:24.283	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f154	01:06:25.652	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f155	01:06:26.936	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f156	01:06:28.301	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f157	01:06:36.815	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f158	01:06:38.164	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f159	01:06:39.443	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f160	01:06:40.848	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f161	01:06:49.040	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f162	01:06:50.325	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f163	01:06:51.642	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f164	01:06:52.960	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f165	01:07:00.450	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f166	01:07:01.806	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f167	01:07:03.104	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f168	01:07:04.405	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	1	20.0	2:sand×1
+06	f169	01:07:12.639	look -52 -4	1239.50,80.00,129.25	-19.0,14.0	ground	depot	up	1	20.0	2:sand×1
+06	f170	01:07:21.158	right	1239.50,80.00,129.25	-19.0,14.0	ground	depot	up	1	20.0	1:glass×1 2:sand×1
+06	f171	01:07:28.681	key 2	1239.50,80.00,129.25	-19.0,14.0	ground	depot	up	2	20.0	1:glass×1 2:sand×1
+06	f172	01:07:29.695	right	1239.50,80.00,129.25	-19.0,14.0	ground	depot	up	2	20.0	1:glass×1
+06	f173	01:07:39.114	look 52 4	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f174	01:07:39.911	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f175	01:07:41.284	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f176	01:07:42.588	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f177	01:07:50.242	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f178	01:07:51.620	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f179	01:07:53.028	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f180	01:07:54.387	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f181	01:08:10.261	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f182	01:08:11.551	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f183	01:08:12.935	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f184	01:08:14.247	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f185	01:08:22.482	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f186	01:08:23.851	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f187	01:08:25.176	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f188	01:08:26.423	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f189	01:08:35.447	shift right	1239.50,80.00,129.25	33.0,18.0	ground	hand_crank	north	2	20.0	1:glass×1
+06	f190	01:08:36.901	look -52 -4	1239.50,80.00,129.25	-19.0,14.0	ground	depot	up	2	20.0	1:glass×1
+06	f191	01:08:48.895	right	1239.50,80.00,129.25	-19.0,14.0	ground	depot	up	2	20.0	1:glass×2

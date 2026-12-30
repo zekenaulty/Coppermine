@@ -1,0 +1,1402 @@
+utc	step	tick_before	tick_after	command	request_or_image	status
+2026-12-30T00:45:13+00:00	setup	159	184	settle	{}	-
+2026-12-30T00:45:14+00:00	setup	185	-	command	{"command":"gamerule doMobSpawning false"}	200
+2026-12-30T00:45:14+00:00	setup	186	-	command	{"command":"gamerule doDaylightCycle false"}	200
+2026-12-30T00:45:14+00:00	setup	188	-	command	{"command":"time set noon"}	200
+2026-12-30T00:45:14+00:00	setup	190	-	command	{"command":"difficulty peaceful"}	200
+2026-12-30T00:45:14+00:00	setup	192	-	command	{"command":"weather clear"}	200
+2026-12-30T00:45:14+00:00	setup	193	-	command	{"command":"gamerule doWeatherCycle false"}	200
+2026-12-30T00:45:22+00:00	before01	348	-	command	{"command":"gamemode creative @s"}	200
+2026-12-30T00:45:22+00:00	before01	349	-	command	{"command":"clear @s"}	200
+2026-12-30T00:45:22+00:00	before01	350	-	command	{"command":"tp @s 40 84 124.5 0 0"}	200
+2026-12-30T00:45:22+00:00	before01	352	380	settle	{}	-
+2026-12-30T00:45:24+00:00	before01	381	-	command	{"command":"fill 2 79 92 78 79 166 stone"}	200
+2026-12-30T00:45:24+00:00	before01	382	393	settle	{}	-
+2026-12-30T00:45:24+00:00	before01	394	-	command	{"command":"tp @s 40 80 124.5 0 0"}	200
+2026-12-30T00:45:24+00:00	before01	395	399	settle	{}	-
+2026-12-30T00:45:25+00:00	before01	400	-	command	{"command":"setblock 41 79 130 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	401	-	command	{"command":"setblock 40 79 130 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	402	-	command	{"command":"setblock 39 79 130 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	403	-	command	{"command":"setblock 38 79 130 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	404	-	command	{"command":"setblock 41 79 131 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	405	-	command	{"command":"setblock 40 79 131 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	406	-	command	{"command":"setblock 39 79 131 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	407	-	command	{"command":"setblock 38 79 131 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	408	-	command	{"command":"setblock 41 79 132 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	409	-	command	{"command":"setblock 40 79 132 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	410	-	command	{"command":"setblock 39 79 132 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	411	-	command	{"command":"setblock 38 79 132 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	412	-	command	{"command":"setblock 41 79 133 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	413	-	command	{"command":"setblock 40 79 133 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	414	-	command	{"command":"setblock 39 79 133 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	415	-	command	{"command":"setblock 38 79 133 stone_bricks"}	200
+2026-12-30T00:45:25+00:00	before01	416	-	command	{"command":"setblock 41 80 130 oak_fence"}	200
+2026-12-30T00:45:26+00:00	before01	417	-	command	{"command":"setblock 38 80 130 oak_fence"}	200
+2026-12-30T00:45:26+00:00	before01	418	-	command	{"command":"setblock 41 80 133 oak_fence"}	200
+2026-12-30T00:45:26+00:00	before01	419	-	command	{"command":"setblock 38 80 133 oak_fence"}	200
+2026-12-30T00:45:26+00:00	before01	420	-	command	{"command":"setblock 41 81 130 oak_fence"}	200
+2026-12-30T00:45:26+00:00	before01	421	-	command	{"command":"setblock 38 81 130 oak_fence"}	200
+2026-12-30T00:45:26+00:00	before01	422	-	command	{"command":"setblock 40 81 132 create:millstone"}	200
+2026-12-30T00:45:26+00:00	before01	423	-	command	{"command":"setblock 41 81 133 oak_fence"}	200
+2026-12-30T00:45:26+00:00	before01	424	-	command	{"command":"setblock 38 81 133 oak_fence"}	200
+2026-12-30T00:45:27+00:00	before01	450	-	command	{"command":"setblock 41 82 130 oak_fence"}	200
+2026-12-30T00:45:27+00:00	before01	451	-	command	{"command":"setblock 38 82 130 oak_fence"}	200
+2026-12-30T00:45:27+00:00	before01	452	-	command	{"command":"setblock 41 82 133 oak_fence"}	200
+2026-12-30T00:45:27+00:00	before01	453	-	command	{"command":"setblock 38 82 133 oak_fence"}	200
+2026-12-30T00:45:27+00:00	before01	455	-	command	{"command":"setblock 40 80 132 create:hand_crank[facing=down]"}	200
+2026-12-30T00:45:27+00:00	before01	456	-	command	{"command":"fill 38 83 130 41 83 133 spruce_slab[type=bottom]"}	200
+2026-12-30T00:45:27+00:00	before01	457	-	command	{"command":"item replace entity @s hotbar.0 with wheat 1"}	200
+2026-12-30T00:45:28+00:00	before01	469	-	command	{"command":"item replace entity @s hotbar.1 with wheat 1"}	200
+2026-12-30T00:45:28+00:00	before01	470	-	command	{"command":"gamemode survival @s"}	200
+2026-12-30T00:45:28+00:00	before01	472	495	settle	{}	-
+2026-12-30T00:45:29+00:00	before01	495	-	command	{"command":"execute if block 41 79 130 stone_bricks if block 40 79 130 stone_bricks if block 39 79 130 stone_bricks if block 38 79 130 stone_bricks if block 41 79 131 stone_bricks if block 40 79 131 stone_bricks"}	200
+2026-12-30T00:45:29+00:00	before01	496	498	settle	{}	-
+2026-12-30T00:45:30+00:00	before01	499	-	command	{"command":"execute if block 39 79 131 stone_bricks if block 38 79 131 stone_bricks if block 41 79 132 stone_bricks if block 40 79 132 stone_bricks if block 39 79 132 stone_bricks if block 38 79 132 stone_bricks"}	200
+2026-12-30T00:45:30+00:00	before01	500	503	settle	{}	-
+2026-12-30T00:45:30+00:00	before01	504	-	command	{"command":"execute if block 41 79 133 stone_bricks if block 40 79 133 stone_bricks if block 39 79 133 stone_bricks if block 38 79 133 stone_bricks if block 41 80 130 oak_fence if block 40 80 130 air if block 39 80 130 air"}	200
+2026-12-30T00:45:30+00:00	before01	506	508	settle	{}	-
+2026-12-30T00:45:30+00:00	before01	509	-	command	{"command":"execute if block 38 80 130 oak_fence if block 41 80 131 air if block 40 80 131 air if block 39 80 131 air if block 38 80 131 air if block 41 80 132 air if block 40 80 132 create:hand_crank[facing=down] if block 39 80 132 air"}	200
+2026-12-30T00:45:30+00:00	before01	511	513	settle	{}	-
+2026-12-30T00:45:30+00:00	before01	513	-	command	{"command":"execute if block 38 80 132 air if block 41 80 133 oak_fence if block 40 80 133 air if block 39 80 133 air if block 38 80 133 oak_fence if block 41 81 130 oak_fence if block 40 81 130 air if block 39 81 130 air"}	200
+2026-12-30T00:45:30+00:00	before01	515	518	settle	{}	-
+2026-12-30T00:45:31+00:00	before01	518	-	command	{"command":"execute if block 38 81 130 oak_fence if block 41 81 131 air if block 40 81 131 air if block 39 81 131 air if block 38 81 131 air if block 41 81 132 air if block 40 81 132 create:millstone if block 39 81 132 air"}	200
+2026-12-30T00:45:31+00:00	before01	519	521	settle	{}	-
+2026-12-30T00:45:31+00:00	before01	522	-	command	{"command":"execute if block 38 81 132 air if block 41 81 133 oak_fence if block 40 81 133 air if block 39 81 133 air if block 38 81 133 oak_fence if block 41 82 130 oak_fence if block 38 82 130 oak_fence if block 41 82 132 air"}	200
+2026-12-30T00:45:31+00:00	before01	523	525	settle	{}	-
+2026-12-30T00:45:31+00:00	before01	525	-	command	{"command":"execute if block 40 82 132 air if block 39 82 132 air if block 38 82 132 air if block 41 82 133 oak_fence if block 38 82 133 oak_fence if block 41 83 130 spruce_slab[type=bottom] if block 40 83 130 spruce_slab[type=bottom]"}	200
+2026-12-30T00:45:31+00:00	before01	526	528	settle	{}	-
+2026-12-30T00:45:31+00:00	before01	529	-	command	{"command":"execute if block 39 83 130 spruce_slab[type=bottom] if block 38 83 130 spruce_slab[type=bottom] if block 41 83 131 spruce_slab[type=bottom] if block 40 83 131 spruce_slab[type=bottom]"}	200
+2026-12-30T00:45:31+00:00	before01	530	533	settle	{}	-
+2026-12-30T00:45:31+00:00	before01	533	-	command	{"command":"execute if block 39 83 131 spruce_slab[type=bottom] if block 38 83 131 spruce_slab[type=bottom] if block 41 83 132 spruce_slab[type=bottom] if block 40 83 132 spruce_slab[type=bottom]"}	200
+2026-12-30T00:45:31+00:00	before01	534	536	settle	{}	-
+2026-12-30T00:45:31+00:00	before01	537	-	command	{"command":"execute if block 39 83 132 spruce_slab[type=bottom] if block 38 83 132 spruce_slab[type=bottom] if block 41 83 133 spruce_slab[type=bottom] if block 40 83 133 spruce_slab[type=bottom]"}	200
+2026-12-30T00:45:32+00:00	before01	538	540	settle	{}	-
+2026-12-30T00:45:32+00:00	before01	540	-	command	{"command":"execute if block 39 83 133 spruce_slab[type=bottom] if block 38 83 133 spruce_slab[type=bottom] if entity @s[gamemode=survival]"}	200
+2026-12-30T00:45:32+00:00	before01	541	544	settle	{}	-
+2026-12-30T00:45:32+00:00	before01	545	793	settle	{}	-
+2026-12-30T00:45:44+00:00	before01	798	800	frame	01.png	-
+2026-12-30T00:47:17+00:00	f001	2642	-	key	{"action":"down","exact":false,"mapping":"key.forward"}	200
+2026-12-30T00:47:17+00:00	f001	2644	2668	settle	{}	-
+2026-12-30T00:47:18+00:00	f001	2670	-	key	{"action":"up","exact":false,"mapping":"key.forward"}	200
+2026-12-30T00:47:19+00:00	f001	2683	2684	frame	f001.png	-
+2026-12-30T00:47:24+00:00	f002	2787	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:47:25+00:00	f002	2804	2806	frame	f002.png	-
+2026-12-30T00:47:34+00:00	f003	2987	-	look	{"pitch":-58.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:47:34+00:00	f003	3001	3003	frame	f003.png	-
+2026-12-30T00:47:35+00:00	f004	3008	-	key	{"action":"click","exact":false,"mapping":"key.drop"}	200
+2026-12-30T00:47:35+00:00	f004	3021	3022	frame	f004.png	-
+2026-12-30T00:47:36+00:00	f005	3025	-	look	{"pitch":58.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:47:36+00:00	f005	3039	3040	frame	f005.png	-
+2026-12-30T00:47:42+00:00	f006	3138	-	look	{"pitch":34.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:47:42+00:00	f006	3151	3152	frame	f006.png	-
+2026-12-30T00:47:49+00:00	f007	3291	-	key	{"action":"down","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:47:49+00:00	f007	3292	3352	settle	{}	-
+2026-12-30T00:47:52+00:00	f007	3358	3360	frame	f007m.png	-
+2026-12-30T00:47:53+00:00	f007	3363	3424	settle	{}	-
+2026-12-30T00:47:56+00:00	f007	3425	-	key	{"action":"up","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:47:56+00:00	f007	3440	3441	frame	f007.png	-
+2026-12-30T00:47:57+00:00	f008	3444	-	look	{"pitch":-34.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:47:57+00:00	f008	3455	3457	frame	f008.png	-
+2026-12-30T00:48:02+00:00	f009	3555	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:48:03+00:00	f009	3569	3571	frame	f009.png	-
+2026-12-30T00:48:09+00:00	f010	3680	-	raw-key	{"action":"click","key":"key.keyboard.2"}	200
+2026-12-30T00:48:09+00:00	f010	3692	3694	frame	f010.png	-
+2026-12-30T00:48:10+00:00	f011	3698	-	look	{"pitch":-58.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:48:10+00:00	f011	3711	3712	frame	f011.png	-
+2026-12-30T00:48:10+00:00	f012	3716	-	key	{"action":"click","exact":false,"mapping":"key.drop"}	200
+2026-12-30T00:48:11+00:00	f012	3731	3742	frame	f012.png	-
+2026-12-30T00:48:12+00:00	f013	3748	-	look	{"pitch":58.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:48:12+00:00	f013	3762	3760	frame	f013.png	-
+2026-12-30T00:48:19+00:00	f014	3890	-	look	{"pitch":34.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:48:20+00:00	f014	3909	3910	frame	f014.png	-
+2026-12-30T00:48:20+00:00	f015	3915	-	key	{"action":"down","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:48:21+00:00	f015	3918	3978	settle	{}	-
+2026-12-30T00:48:24+00:00	f015	3983	3985	frame	f015m.png	-
+2026-12-30T00:48:24+00:00	f015	3988	4048	settle	{}	-
+2026-12-30T00:48:27+00:00	f015	4048	-	key	{"action":"up","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:48:27+00:00	f015	4061	4063	frame	f015.png	-
+2026-12-30T00:48:28+00:00	f016	4068	-	look	{"pitch":-34.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:48:29+00:00	f016	4080	4082	frame	f016.png	-
+2026-12-30T00:48:34+00:00	f017	4189	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:48:35+00:00	f017	4203	4206	frame	f017.png	-
+2026-12-30T00:48:55+00:00	after01	4597	-	command	{"command":"data get block 40 81 132"}	200
+2026-12-30T00:48:55+00:00	after01	4598	4600	settle	{}	-
+2026-12-30T00:48:55+00:00	after01	4601	-	command	{"command":"execute if block 41 79 130 stone_bricks if block 40 79 130 stone_bricks if block 39 79 130 stone_bricks if block 38 79 130 stone_bricks if block 41 79 131 stone_bricks if block 40 79 131 stone_bricks"}	200
+2026-12-30T00:48:55+00:00	after01	4602	4605	settle	{}	-
+2026-12-30T00:48:55+00:00	after01	4606	-	command	{"command":"execute if block 39 79 131 stone_bricks if block 38 79 131 stone_bricks if block 41 79 132 stone_bricks if block 40 79 132 stone_bricks if block 39 79 132 stone_bricks if block 38 79 132 stone_bricks"}	200
+2026-12-30T00:48:55+00:00	after01	4609	4611	settle	{}	-
+2026-12-30T00:48:55+00:00	after01	4612	-	command	{"command":"execute if block 41 79 133 stone_bricks if block 40 79 133 stone_bricks if block 39 79 133 stone_bricks if block 38 79 133 stone_bricks if block 41 80 130 oak_fence if block 40 80 130 air if block 39 80 130 air"}	200
+2026-12-30T00:48:55+00:00	after01	4614	4617	settle	{}	-
+2026-12-30T00:48:56+00:00	after01	4619	-	command	{"command":"execute if block 38 80 130 oak_fence if block 41 80 131 air if block 40 80 131 air if block 39 80 131 air if block 38 80 131 air if block 41 80 132 air if block 40 80 132 create:hand_crank[facing=down] if block 39 80 132 air"}	200
+2026-12-30T00:48:56+00:00	after01	4621	4623	settle	{}	-
+2026-12-30T00:48:56+00:00	after01	4624	-	command	{"command":"execute if block 38 80 132 air if block 41 80 133 oak_fence if block 40 80 133 air if block 39 80 133 air if block 38 80 133 oak_fence if block 41 81 130 oak_fence if block 40 81 130 air if block 39 81 130 air"}	200
+2026-12-30T00:48:56+00:00	after01	4627	4629	settle	{}	-
+2026-12-30T00:48:56+00:00	after01	4631	-	command	{"command":"execute if block 38 81 130 oak_fence if block 41 81 131 air if block 40 81 131 air if block 39 81 131 air if block 38 81 131 air if block 41 81 132 air if block 40 81 132 create:millstone if block 39 81 132 air"}	200
+2026-12-30T00:48:56+00:00	after01	4633	4636	settle	{}	-
+2026-12-30T00:48:57+00:00	after01	4637	-	command	{"command":"execute if block 38 81 132 air if block 41 81 133 oak_fence if block 40 81 133 air if block 39 81 133 air if block 38 81 133 oak_fence if block 41 82 130 oak_fence if block 38 82 130 oak_fence if block 41 82 132 air"}	200
+2026-12-30T00:48:57+00:00	after01	4641	4643	settle	{}	-
+2026-12-30T00:48:57+00:00	after01	4645	-	command	{"command":"execute if block 40 82 132 air if block 39 82 132 air if block 38 82 132 air if block 41 82 133 oak_fence if block 38 82 133 oak_fence if block 41 83 130 spruce_slab[type=bottom] if block 40 83 130 spruce_slab[type=bottom]"}	200
+2026-12-30T00:48:57+00:00	after01	4648	4650	settle	{}	-
+2026-12-30T00:48:57+00:00	after01	4651	-	command	{"command":"execute if block 39 83 130 spruce_slab[type=bottom] if block 38 83 130 spruce_slab[type=bottom] if block 41 83 131 spruce_slab[type=bottom] if block 40 83 131 spruce_slab[type=bottom]"}	200
+2026-12-30T00:48:57+00:00	after01	4654	4657	settle	{}	-
+2026-12-30T00:48:58+00:00	after01	4658	-	command	{"command":"execute if block 39 83 131 spruce_slab[type=bottom] if block 38 83 131 spruce_slab[type=bottom] if block 41 83 132 spruce_slab[type=bottom] if block 40 83 132 spruce_slab[type=bottom]"}	200
+2026-12-30T00:48:58+00:00	after01	4659	4661	settle	{}	-
+2026-12-30T00:48:58+00:00	after01	4661	-	command	{"command":"execute if block 39 83 132 spruce_slab[type=bottom] if block 38 83 132 spruce_slab[type=bottom] if block 41 83 133 spruce_slab[type=bottom] if block 40 83 133 spruce_slab[type=bottom]"}	200
+2026-12-30T00:48:58+00:00	after01	4663	4665	settle	{}	-
+2026-12-30T00:48:58+00:00	after01	4666	-	command	{"command":"execute if block 39 83 133 spruce_slab[type=bottom] if block 38 83 133 spruce_slab[type=bottom] if entity @s[gamemode=survival]"}	200
+2026-12-30T00:48:58+00:00	after01	4667	4670	settle	{}	-
+2026-12-30T00:48:58+00:00	before02	4672	-	command	{"command":"gamemode creative @s"}	200
+2026-12-30T00:48:58+00:00	before02	4674	-	command	{"command":"clear @s"}	200
+2026-12-30T00:48:59+00:00	before02	4677	-	command	{"command":"tp @s 280 84 124.5 0 0"}	200
+2026-12-30T00:48:59+00:00	before02	4678	4707	settle	{}	-
+2026-12-30T00:49:00+00:00	before02	4708	-	command	{"command":"fill 242 79 92 318 79 166 stone"}	200
+2026-12-30T00:49:00+00:00	before02	4711	4729	settle	{}	-
+2026-12-30T00:49:01+00:00	before02	4732	-	command	{"command":"tp @s 280 80 124.5 0 0"}	200
+2026-12-30T00:49:01+00:00	before02	4734	4738	settle	{}	-
+2026-12-30T00:49:01+00:00	before02	4739	-	command	{"command":"setblock 281 79 130 stone_bricks"}	200
+2026-12-30T00:49:02+00:00	before02	4741	-	command	{"command":"setblock 280 79 130 stone_bricks"}	200
+2026-12-30T00:49:02+00:00	before02	4740	-	command	{"command":"setblock 279 79 130 stone_bricks"}	200
+2026-12-30T00:49:02+00:00	before02	4743	-	command	{"command":"setblock 278 79 130 stone_bricks"}	200
+2026-12-30T00:49:02+00:00	before02	4744	-	command	{"command":"setblock 281 79 131 stone_bricks"}	200
+2026-12-30T00:49:02+00:00	before02	4747	-	command	{"command":"setblock 280 79 131 stone_bricks"}	200
+2026-12-30T00:49:02+00:00	before02	4750	-	command	{"command":"setblock 279 79 131 stone_bricks"}	200
+2026-12-30T00:49:02+00:00	before02	4754	-	command	{"command":"setblock 278 79 131 stone_bricks"}	200
+2026-12-30T00:49:03+00:00	before02	4761	-	command	{"command":"setblock 281 79 132 stone_bricks"}	200
+2026-12-30T00:49:03+00:00	before02	4765	-	command	{"command":"setblock 280 79 132 stone_bricks"}	200
+2026-12-30T00:49:03+00:00	before02	4769	-	command	{"command":"setblock 279 79 132 stone_bricks"}	200
+2026-12-30T00:49:03+00:00	before02	4771	-	command	{"command":"setblock 278 79 132 stone_bricks"}	200
+2026-12-30T00:49:03+00:00	before02	4774	-	command	{"command":"setblock 281 79 133 stone_bricks"}	200
+2026-12-30T00:49:04+00:00	before02	4778	-	command	{"command":"setblock 280 79 133 stone_bricks"}	200
+2026-12-30T00:49:04+00:00	before02	4780	-	command	{"command":"setblock 279 79 133 stone_bricks"}	200
+2026-12-30T00:49:04+00:00	before02	4784	-	command	{"command":"setblock 278 79 133 stone_bricks"}	200
+2026-12-30T00:49:04+00:00	before02	4786	-	command	{"command":"setblock 281 80 130 oak_fence"}	200
+2026-12-30T00:49:04+00:00	before02	4789	-	command	{"command":"setblock 278 80 130 oak_fence"}	200
+2026-12-30T00:49:04+00:00	before02	4791	-	command	{"command":"setblock 280 80 132 create:depot"}	200
+2026-12-30T00:49:04+00:00	before02	4794	-	command	{"command":"setblock 281 80 133 oak_fence"}	200
+2026-12-30T00:49:04+00:00	before02	4796	-	command	{"command":"setblock 278 80 133 oak_fence"}	200
+2026-12-30T00:49:05+00:00	before02	4797	-	command	{"command":"setblock 281 81 130 oak_fence"}	200
+2026-12-30T00:49:05+00:00	before02	4799	-	command	{"command":"setblock 278 81 130 oak_fence"}	200
+2026-12-30T00:49:05+00:00	before02	4800	-	command	{"command":"setblock 281 81 133 oak_fence"}	200
+2026-12-30T00:49:05+00:00	before02	4802	-	command	{"command":"setblock 278 81 133 oak_fence"}	200
+2026-12-30T00:49:05+00:00	before02	4804	-	command	{"command":"setblock 281 82 130 oak_fence"}	200
+2026-12-30T00:49:05+00:00	before02	4806	-	command	{"command":"setblock 278 82 130 oak_fence"}	200
+2026-12-30T00:49:05+00:00	before02	4808	-	command	{"command":"setblock 280 82 132 create:mechanical_press[facing=east]"}	200
+2026-12-30T00:49:05+00:00	before02	4809	-	command	{"command":"setblock 281 82 133 oak_fence"}	200
+2026-12-30T00:49:05+00:00	before02	4810	-	command	{"command":"setblock 278 82 133 oak_fence"}	200
+2026-12-30T00:49:06+00:00	before02	4830	-	command	{"command":"setblock 279 82 132 create:hand_crank[facing=west]"}	200
+2026-12-30T00:49:06+00:00	before02	4832	-	command	{"command":"fill 278 83 130 281 83 133 spruce_slab[type=bottom]"}	200
+2026-12-30T00:49:06+00:00	before02	4834	-	command	{"command":"item replace entity @s hotbar.0 with copper_ingot 1"}	200
+2026-12-30T00:49:06+00:00	before02	4835	-	command	{"command":"item replace entity @s hotbar.1 with copper_ingot 1"}	200
+2026-12-30T00:49:06+00:00	before02	4836	-	command	{"command":"gamemode survival @s"}	200
+2026-12-30T00:49:06+00:00	before02	4838	4860	settle	{}	-
+2026-12-30T00:49:08+00:00	before02	4860	-	command	{"command":"execute if block 281 79 130 stone_bricks if block 280 79 130 stone_bricks if block 279 79 130 stone_bricks if block 278 79 130 stone_bricks if block 281 79 131 stone_bricks if block 280 79 131 stone_bricks"}	200
+2026-12-30T00:49:08+00:00	before02	4862	4864	settle	{}	-
+2026-12-30T00:49:08+00:00	before02	4864	-	command	{"command":"execute if block 279 79 131 stone_bricks if block 278 79 131 stone_bricks if block 281 79 132 stone_bricks if block 280 79 132 stone_bricks if block 279 79 132 stone_bricks if block 278 79 132 stone_bricks"}	200
+2026-12-30T00:49:08+00:00	before02	4866	4868	settle	{}	-
+2026-12-30T00:49:08+00:00	before02	4869	-	command	{"command":"execute if block 281 79 133 stone_bricks if block 280 79 133 stone_bricks if block 279 79 133 stone_bricks if block 278 79 133 stone_bricks if block 281 80 130 oak_fence if block 280 80 130 air if block 279 80 130 air"}	200
+2026-12-30T00:49:08+00:00	before02	4871	4874	settle	{}	-
+2026-12-30T00:49:08+00:00	before02	4875	-	command	{"command":"execute if block 278 80 130 oak_fence if block 281 80 131 air if block 280 80 131 air if block 279 80 131 air if block 278 80 131 air if block 281 80 132 air if block 280 80 132 create:depot if block 279 80 132 air"}	200
+2026-12-30T00:49:09+00:00	before02	4877	4879	settle	{}	-
+2026-12-30T00:49:09+00:00	before02	4880	-	command	{"command":"execute if block 278 80 132 air if block 281 80 133 oak_fence if block 280 80 133 air if block 279 80 133 air if block 278 80 133 oak_fence if block 281 81 130 oak_fence if block 280 81 130 air if block 279 81 130 air"}	200
+2026-12-30T00:49:09+00:00	before02	4882	4885	settle	{}	-
+2026-12-30T00:49:09+00:00	before02	4886	-	command	{"command":"execute if block 278 81 130 oak_fence if block 281 81 131 air if block 280 81 131 air if block 279 81 131 air if block 278 81 131 air if block 281 81 132 air if block 280 81 132 air if block 279 81 132 air"}	200
+2026-12-30T00:49:09+00:00	before02	4887	4889	settle	{}	-
+2026-12-30T00:49:09+00:00	before02	4890	-	command	{"command":"execute if block 278 81 132 air if block 281 81 133 oak_fence if block 280 81 133 air if block 279 81 133 air if block 278 81 133 oak_fence if block 281 82 130 oak_fence if block 278 82 130 oak_fence if block 281 82 132 air"}	200
+2026-12-30T00:49:09+00:00	before02	4891	4894	settle	{}	-
+2026-12-30T00:49:09+00:00	before02	4895	-	command	{"command":"execute if block 280 82 132 create:mechanical_press[facing=east] if block 279 82 132 create:hand_crank[facing=west] if block 278 82 132 air if block 281 82 133 oak_fence if block 278 82 133 oak_fence"}	200
+2026-12-30T00:49:09+00:00	before02	4896	4898	settle	{}	-
+2026-12-30T00:49:10+00:00	before02	4898	-	command	{"command":"execute if block 281 83 130 spruce_slab[type=bottom] if block 280 83 130 spruce_slab[type=bottom] if block 279 83 130 spruce_slab[type=bottom] if block 278 83 130 spruce_slab[type=bottom]"}	200
+2026-12-30T00:49:10+00:00	before02	4899	4901	settle	{}	-
+2026-12-30T00:49:10+00:00	before02	4902	-	command	{"command":"execute if block 281 83 131 spruce_slab[type=bottom] if block 280 83 131 spruce_slab[type=bottom] if block 279 83 131 spruce_slab[type=bottom] if block 278 83 131 spruce_slab[type=bottom]"}	200
+2026-12-30T00:49:10+00:00	before02	4904	4906	settle	{}	-
+2026-12-30T00:49:10+00:00	before02	4907	-	command	{"command":"execute if block 281 83 132 spruce_slab[type=bottom] if block 280 83 132 spruce_slab[type=bottom] if block 279 83 132 spruce_slab[type=bottom] if block 278 83 132 spruce_slab[type=bottom]"}	200
+2026-12-30T00:49:10+00:00	before02	4909	4911	settle	{}	-
+2026-12-30T00:49:10+00:00	before02	4912	-	command	{"command":"execute if block 281 83 133 spruce_slab[type=bottom] if block 280 83 133 spruce_slab[type=bottom] if block 279 83 133 spruce_slab[type=bottom] if block 278 83 133 spruce_slab[type=bottom] if entity @s[gamemode=survival]"}	200
+2026-12-30T00:49:10+00:00	before02	4913	4915	settle	{}	-
+2026-12-30T00:49:11+00:00	before02	4917	5165	settle	{}	-
+2026-12-30T00:49:23+00:00	before02	5171	5172	frame	02.png	-
+2026-12-30T00:49:55+00:00	f018	5814	-	key	{"action":"down","exact":false,"mapping":"key.forward"}	200
+2026-12-30T00:49:55+00:00	f018	5815	5835	settle	{}	-
+2026-12-30T00:49:56+00:00	f018	5836	-	key	{"action":"up","exact":false,"mapping":"key.forward"}	200
+2026-12-30T00:49:57+00:00	f018	5850	5853	frame	f018.png	-
+2026-12-30T00:49:58+00:00	f019	5861	-	look	{"pitch":19.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:49:58+00:00	f019	5875	5880	frame	f019.png	-
+2026-12-30T00:50:04+00:00	f020	5986	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:50:04+00:00	f020	6001	6004	frame	f020.png	-
+2026-12-30T00:50:13+00:00	f021	6171	-	look	{"pitch":-3.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:50:14+00:00	f021	6185	6186	frame	f021.png	-
+2026-12-30T00:50:14+00:00	f022	6190	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:50:15+00:00	f022	6203	6205	frame	f022.png	-
+2026-12-30T00:50:20+00:00	f023	6309	-	look	{"pitch":-31.0,"relative":true,"yaw":16.0}	200
+2026-12-30T00:50:21+00:00	f023	6324	6326	frame	f023.png	-
+2026-12-30T00:50:27+00:00	f024	6439	-	key	{"action":"down","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:50:27+00:00	f024	6441	6487	settle	{}	-
+2026-12-30T00:50:29+00:00	f024	6493	6495	frame	f024m.png	-
+2026-12-30T00:50:30+00:00	f024	6497	6543	settle	{}	-
+2026-12-30T00:50:32+00:00	f024	6544	-	key	{"action":"up","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:50:32+00:00	f024	6557	6560	frame	f024.png	-
+2026-12-30T00:50:33+00:00	f025	6564	-	look	{"pitch":31.0,"relative":true,"yaw":-16.0}	200
+2026-12-30T00:50:33+00:00	f025	6578	6579	frame	f025.png	-
+2026-12-30T00:50:39+00:00	f026	6693	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:50:40+00:00	f026	6705	6706	frame	f026.png	-
+2026-12-30T00:50:46+00:00	f027	6821	-	raw-key	{"action":"click","key":"key.keyboard.1"}	200
+2026-12-30T00:50:46+00:00	f027	6835	6836	frame	f027.png	-
+2026-12-30T00:50:47+00:00	f028	6840	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:50:47+00:00	f028	6856	6862	frame	f028.png	-
+2026-12-30T00:51:05+00:00	f029	7203	-	look	{"pitch":-31.0,"relative":true,"yaw":16.0}	200
+2026-12-30T00:51:05+00:00	f029	7219	7221	frame	f029.png	-
+2026-12-30T00:51:06+00:00	f030	7229	-	key	{"action":"down","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:51:06+00:00	f030	7231	7276	settle	{}	-
+2026-12-30T00:51:09+00:00	f030	7282	7284	frame	f030m.png	-
+2026-12-30T00:51:09+00:00	f030	7288	7333	settle	{}	-
+2026-12-30T00:51:11+00:00	f030	7334	-	key	{"action":"up","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:51:12+00:00	f030	7347	7348	frame	f030.png	-
+2026-12-30T00:51:12+00:00	f031	7352	-	look	{"pitch":31.0,"relative":true,"yaw":-16.0}	200
+2026-12-30T00:51:13+00:00	f031	7365	7367	frame	f031.png	-
+2026-12-30T00:51:21+00:00	f032	7525	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:51:21+00:00	f032	7537	7538	frame	f032.png	-
+2026-12-30T00:51:48+00:00	after02	8070	-	command	{"command":"data get block 280 80 132"}	200
+2026-12-30T00:51:48+00:00	after02	8072	8074	settle	{}	-
+2026-12-30T00:51:48+00:00	after02	8075	-	command	{"command":"data get block 280 82 132"}	200
+2026-12-30T00:51:49+00:00	after02	8078	8080	settle	{}	-
+2026-12-30T00:51:49+00:00	after02	8081	-	command	{"command":"execute if block 281 79 130 stone_bricks if block 280 79 130 stone_bricks if block 279 79 130 stone_bricks if block 278 79 130 stone_bricks if block 281 79 131 stone_bricks if block 280 79 131 stone_bricks"}	200
+2026-12-30T00:51:49+00:00	after02	8084	8087	settle	{}	-
+2026-12-30T00:51:49+00:00	after02	8088	-	command	{"command":"execute if block 279 79 131 stone_bricks if block 278 79 131 stone_bricks if block 281 79 132 stone_bricks if block 280 79 132 stone_bricks if block 279 79 132 stone_bricks if block 278 79 132 stone_bricks"}	200
+2026-12-30T00:51:49+00:00	after02	8089	8092	settle	{}	-
+2026-12-30T00:51:49+00:00	after02	8093	-	command	{"command":"execute if block 281 79 133 stone_bricks if block 280 79 133 stone_bricks if block 279 79 133 stone_bricks if block 278 79 133 stone_bricks if block 281 80 130 oak_fence if block 280 80 130 air if block 279 80 130 air"}	200
+2026-12-30T00:51:49+00:00	after02	8094	8096	settle	{}	-
+2026-12-30T00:51:50+00:00	after02	8097	-	command	{"command":"execute if block 278 80 130 oak_fence if block 281 80 131 air if block 280 80 131 air if block 279 80 131 air if block 278 80 131 air if block 281 80 132 air if block 280 80 132 create:depot if block 279 80 132 air"}	200
+2026-12-30T00:51:50+00:00	after02	8100	8103	settle	{}	-
+2026-12-30T00:51:50+00:00	after02	8103	-	command	{"command":"execute if block 278 80 132 air if block 281 80 133 oak_fence if block 280 80 133 air if block 279 80 133 air if block 278 80 133 oak_fence if block 281 81 130 oak_fence if block 280 81 130 air if block 279 81 130 air"}	200
+2026-12-30T00:51:50+00:00	after02	8105	8107	settle	{}	-
+2026-12-30T00:51:50+00:00	after02	8109	-	command	{"command":"execute if block 278 81 130 oak_fence if block 281 81 131 air if block 280 81 131 air if block 279 81 131 air if block 278 81 131 air if block 281 81 132 air if block 280 81 132 air if block 279 81 132 air"}	200
+2026-12-30T00:51:50+00:00	after02	8110	8113	settle	{}	-
+2026-12-30T00:51:50+00:00	after02	8113	-	command	{"command":"execute if block 278 81 132 air if block 281 81 133 oak_fence if block 280 81 133 air if block 279 81 133 air if block 278 81 133 oak_fence if block 281 82 130 oak_fence if block 278 82 130 oak_fence if block 281 82 132 air"}	200
+2026-12-30T00:51:50+00:00	after02	8115	8118	settle	{}	-
+2026-12-30T00:51:51+00:00	after02	8119	-	command	{"command":"execute if block 280 82 132 create:mechanical_press[facing=east] if block 279 82 132 create:hand_crank[facing=west] if block 278 82 132 air if block 281 82 133 oak_fence if block 278 82 133 oak_fence"}	200
+2026-12-30T00:51:51+00:00	after02	8121	8123	settle	{}	-
+2026-12-30T00:51:51+00:00	after02	8124	-	command	{"command":"execute if block 281 83 130 spruce_slab[type=bottom] if block 280 83 130 spruce_slab[type=bottom] if block 279 83 130 spruce_slab[type=bottom] if block 278 83 130 spruce_slab[type=bottom]"}	200
+2026-12-30T00:51:51+00:00	after02	8125	8128	settle	{}	-
+2026-12-30T00:51:51+00:00	after02	8129	-	command	{"command":"execute if block 281 83 131 spruce_slab[type=bottom] if block 280 83 131 spruce_slab[type=bottom] if block 279 83 131 spruce_slab[type=bottom] if block 278 83 131 spruce_slab[type=bottom]"}	200
+2026-12-30T00:51:51+00:00	after02	8131	8133	settle	{}	-
+2026-12-30T00:51:51+00:00	after02	8134	-	command	{"command":"execute if block 281 83 132 spruce_slab[type=bottom] if block 280 83 132 spruce_slab[type=bottom] if block 279 83 132 spruce_slab[type=bottom] if block 278 83 132 spruce_slab[type=bottom]"}	200
+2026-12-30T00:51:51+00:00	after02	8135	8138	settle	{}	-
+2026-12-30T00:51:52+00:00	after02	8139	-	command	{"command":"execute if block 281 83 133 spruce_slab[type=bottom] if block 280 83 133 spruce_slab[type=bottom] if block 279 83 133 spruce_slab[type=bottom] if block 278 83 133 spruce_slab[type=bottom] if entity @s[gamemode=survival]"}	200
+2026-12-30T00:51:52+00:00	after02	8140	8143	settle	{}	-
+2026-12-30T00:51:52+00:00	before03	8144	-	command	{"command":"gamemode creative @s"}	200
+2026-12-30T00:51:52+00:00	before03	8147	-	command	{"command":"clear @s"}	200
+2026-12-30T00:51:52+00:00	before03	8149	-	command	{"command":"tp @s 520 84 124.5 0 0"}	200
+2026-12-30T00:51:52+00:00	before03	8150	8179	settle	{}	-
+2026-12-30T00:51:54+00:00	before03	8181	-	command	{"command":"fill 482 79 92 558 79 166 stone"}	200
+2026-12-30T00:51:54+00:00	before03	8183	8188	settle	{}	-
+2026-12-30T00:51:55+00:00	before03	8198	-	command	{"command":"tp @s 520 80 124.5 0 0"}	200
+2026-12-30T00:51:55+00:00	before03	8200	8204	settle	{}	-
+2026-12-30T00:51:55+00:00	before03	8205	-	command	{"command":"setblock 521 79 130 stone_bricks"}	200
+2026-12-30T00:51:55+00:00	before03	8207	-	command	{"command":"setblock 520 79 130 stone_bricks"}	200
+2026-12-30T00:51:55+00:00	before03	8208	-	command	{"command":"setblock 519 79 130 stone_bricks"}	200
+2026-12-30T00:51:55+00:00	before03	8210	-	command	{"command":"setblock 518 79 130 stone_bricks"}	200
+2026-12-30T00:51:55+00:00	before03	8212	-	command	{"command":"setblock 521 79 131 stone_bricks"}	200
+2026-12-30T00:51:55+00:00	before03	8214	-	command	{"command":"setblock 520 79 131 stone_bricks"}	200
+2026-12-30T00:51:55+00:00	before03	8215	-	command	{"command":"setblock 519 79 131 stone_bricks"}	200
+2026-12-30T00:51:56+00:00	before03	8217	-	command	{"command":"setblock 518 79 131 stone_bricks"}	200
+2026-12-30T00:51:56+00:00	before03	8218	-	command	{"command":"setblock 521 79 132 stone_bricks"}	200
+2026-12-30T00:51:56+00:00	before03	8222	-	command	{"command":"setblock 520 79 132 stone_bricks"}	200
+2026-12-30T00:51:56+00:00	before03	8224	-	command	{"command":"setblock 519 79 132 stone_bricks"}	200
+2026-12-30T00:51:56+00:00	before03	8226	-	command	{"command":"setblock 518 79 132 stone_bricks"}	200
+2026-12-30T00:51:56+00:00	before03	8229	-	command	{"command":"setblock 521 79 133 stone_bricks"}	200
+2026-12-30T00:51:56+00:00	before03	8233	-	command	{"command":"setblock 520 79 133 stone_bricks"}	200
+2026-12-30T00:51:56+00:00	before03	8235	-	command	{"command":"setblock 519 79 133 stone_bricks"}	200
+2026-12-30T00:51:57+00:00	before03	8238	-	command	{"command":"setblock 518 79 133 stone_bricks"}	200
+2026-12-30T00:51:57+00:00	before03	8240	-	command	{"command":"setblock 521 80 130 oak_fence"}	200
+2026-12-30T00:51:57+00:00	before03	8242	-	command	{"command":"setblock 518 80 130 oak_fence"}	200
+2026-12-30T00:51:57+00:00	before03	8243	-	command	{"command":"setblock 520 80 132 create:basin"}	200
+2026-12-30T00:51:57+00:00	before03	8246	-	command	{"command":"setblock 521 80 133 oak_fence"}	200
+2026-12-30T00:51:57+00:00	before03	8249	-	command	{"command":"setblock 518 80 133 oak_fence"}	200
+2026-12-30T00:51:58+00:00	before03	8259	-	command	{"command":"setblock 521 81 130 oak_fence"}	200
+2026-12-30T00:51:58+00:00	before03	8262	-	command	{"command":"setblock 518 81 130 oak_fence"}	200
+2026-12-30T00:51:58+00:00	before03	8263	-	command	{"command":"setblock 521 81 133 oak_fence"}	200
+2026-12-30T00:51:58+00:00	before03	8267	-	command	{"command":"setblock 518 81 133 oak_fence"}	200
+2026-12-30T00:51:58+00:00	before03	8268	-	command	{"command":"setblock 521 82 130 oak_fence"}	200
+2026-12-30T00:51:58+00:00	before03	8269	-	command	{"command":"setblock 518 82 130 oak_fence"}	200
+2026-12-30T00:51:58+00:00	before03	8270	-	command	{"command":"setblock 520 82 132 create:mechanical_mixer"}	200
+2026-12-30T00:51:58+00:00	before03	8272	-	command	{"command":"setblock 519 82 132 create:cogwheel[axis=y]"}	200
+2026-12-30T00:51:58+00:00	before03	8272	-	command	{"command":"setblock 521 82 133 oak_fence"}	200
+2026-12-30T00:51:59+00:00	before03	8277	-	command	{"command":"setblock 518 82 133 oak_fence"}	200
+2026-12-30T00:51:59+00:00	before03	8279	-	command	{"command":"setblock 519 81 132 create:hand_crank[facing=down]"}	200
+2026-12-30T00:51:59+00:00	before03	8280	-	command	{"command":"fill 518 83 130 521 83 133 spruce_slab[type=bottom]"}	200
+2026-12-30T00:51:59+00:00	before03	8282	-	command	{"command":"item replace entity @s hotbar.0 with sand 1"}	200
+2026-12-30T00:51:59+00:00	before03	8283	-	command	{"command":"item replace entity @s hotbar.1 with gravel 1"}	200
+2026-12-30T00:51:59+00:00	before03	8284	-	command	{"command":"item replace entity @s hotbar.2 with clay_ball 1"}	200
+2026-12-30T00:51:59+00:00	before03	8284	-	command	{"command":"item replace entity @s hotbar.3 with sand 1"}	200
+2026-12-30T00:51:59+00:00	before03	8286	-	command	{"command":"item replace entity @s hotbar.4 with gravel 1"}	200
+2026-12-30T00:51:59+00:00	before03	8288	-	command	{"command":"item replace entity @s hotbar.5 with clay_ball 1"}	200
+2026-12-30T00:51:59+00:00	before03	8290	-	command	{"command":"gamemode survival @s"}	200
+2026-12-30T00:51:59+00:00	before03	8293	8315	settle	{}	-
+2026-12-30T00:52:00+00:00	before03	8316	-	command	{"command":"execute if block 521 79 130 stone_bricks if block 520 79 130 stone_bricks if block 519 79 130 stone_bricks if block 518 79 130 stone_bricks if block 521 79 131 stone_bricks if block 520 79 131 stone_bricks"}	200
+2026-12-30T00:52:01+00:00	before03	8318	8321	settle	{}	-
+2026-12-30T00:52:01+00:00	before03	8323	-	command	{"command":"execute if block 519 79 131 stone_bricks if block 518 79 131 stone_bricks if block 521 79 132 stone_bricks if block 520 79 132 stone_bricks if block 519 79 132 stone_bricks if block 518 79 132 stone_bricks"}	200
+2026-12-30T00:52:01+00:00	before03	8325	8327	settle	{}	-
+2026-12-30T00:52:01+00:00	before03	8328	-	command	{"command":"execute if block 521 79 133 stone_bricks if block 520 79 133 stone_bricks if block 519 79 133 stone_bricks if block 518 79 133 stone_bricks if block 521 80 130 oak_fence if block 520 80 130 air if block 519 80 130 air"}	200
+2026-12-30T00:52:01+00:00	before03	8330	8333	settle	{}	-
+2026-12-30T00:52:01+00:00	before03	8334	-	command	{"command":"execute if block 518 80 130 oak_fence if block 521 80 131 air if block 520 80 131 air if block 519 80 131 air if block 518 80 131 air if block 521 80 132 air if block 520 80 132 create:basin if block 519 80 132 air"}	200
+2026-12-30T00:52:01+00:00	before03	8335	8337	settle	{}	-
+2026-12-30T00:52:02+00:00	before03	8337	-	command	{"command":"execute if block 518 80 132 air if block 521 80 133 oak_fence if block 520 80 133 air if block 519 80 133 air if block 518 80 133 oak_fence if block 521 81 130 oak_fence if block 520 81 130 air if block 519 81 130 air"}	200
+2026-12-30T00:52:02+00:00	before03	8338	8340	settle	{}	-
+2026-12-30T00:52:02+00:00	before03	8340	-	command	{"command":"execute if block 518 81 130 oak_fence if block 521 81 131 air if block 520 81 131 air if block 519 81 131 air if block 518 81 131 air if block 521 81 132 air if block 520 81 132 air"}	200
+2026-12-30T00:52:02+00:00	before03	8342	8344	settle	{}	-
+2026-12-30T00:52:02+00:00	before03	8346	-	command	{"command":"execute if block 519 81 132 create:hand_crank[facing=down] if block 518 81 132 air if block 521 81 133 oak_fence if block 520 81 133 air if block 519 81 133 air if block 518 81 133 oak_fence if block 521 82 130 oak_fence"}	200
+2026-12-30T00:52:02+00:00	before03	8348	8351	settle	{}	-
+2026-12-30T00:52:02+00:00	before03	8351	-	command	{"command":"execute if block 518 82 130 oak_fence if block 521 82 132 air if block 520 82 132 create:mechanical_mixer if block 519 82 132 create:cogwheel[axis=y] if block 518 82 132 air if block 521 82 133 oak_fence"}	200
+2026-12-30T00:52:02+00:00	before03	8353	8355	settle	{}	-
+2026-12-30T00:52:02+00:00	before03	8355	-	command	{"command":"execute if block 518 82 133 oak_fence if block 521 83 130 spruce_slab[type=bottom] if block 520 83 130 spruce_slab[type=bottom] if block 519 83 130 spruce_slab[type=bottom] if block 518 83 130 spruce_slab[type=bottom]"}	200
+2026-12-30T00:52:03+00:00	before03	8357	8359	settle	{}	-
+2026-12-30T00:52:03+00:00	before03	8359	-	command	{"command":"execute if block 521 83 131 spruce_slab[type=bottom] if block 520 83 131 spruce_slab[type=bottom] if block 519 83 131 spruce_slab[type=bottom] if block 518 83 131 spruce_slab[type=bottom]"}	200
+2026-12-30T00:52:03+00:00	before03	8361	8364	settle	{}	-
+2026-12-30T00:52:03+00:00	before03	8365	-	command	{"command":"execute if block 521 83 132 spruce_slab[type=bottom] if block 520 83 132 spruce_slab[type=bottom] if block 519 83 132 spruce_slab[type=bottom] if block 518 83 132 spruce_slab[type=bottom]"}	200
+2026-12-30T00:52:03+00:00	before03	8367	8369	settle	{}	-
+2026-12-30T00:52:03+00:00	before03	8370	-	command	{"command":"execute if block 521 83 133 spruce_slab[type=bottom] if block 520 83 133 spruce_slab[type=bottom] if block 519 83 133 spruce_slab[type=bottom] if block 518 83 133 spruce_slab[type=bottom] if entity @s[gamemode=survival]"}	200
+2026-12-30T00:52:03+00:00	before03	8371	8373	settle	{}	-
+2026-12-30T00:52:03+00:00	before03	8374	8623	settle	{}	-
+2026-12-30T00:52:16+00:00	before03	8629	8630	frame	03.png	-
+2026-12-30T00:52:51+00:00	f033	9325	-	key	{"action":"down","exact":false,"mapping":"key.forward"}	200
+2026-12-30T00:52:51+00:00	f033	9326	9348	settle	{}	-
+2026-12-30T00:52:52+00:00	f033	9348	-	key	{"action":"up","exact":false,"mapping":"key.forward"}	200
+2026-12-30T00:52:52+00:00	f033	9360	9361	frame	f033.png	-
+2026-12-30T00:52:53+00:00	f034	9364	-	look	{"pitch":20.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:52:53+00:00	f034	9377	9378	frame	f034.png	-
+2026-12-30T00:53:01+00:00	f035	9527	-	key	{"action":"down","exact":false,"mapping":"key.forward"}	200
+2026-12-30T00:53:01+00:00	f035	9528	9535	settle	{}	-
+2026-12-30T00:53:01+00:00	f035	9536	-	key	{"action":"up","exact":false,"mapping":"key.forward"}	200
+2026-12-30T00:53:02+00:00	f035	9548	9550	frame	f035.png	-
+2026-12-30T00:53:11+00:00	f036	9731	-	look	{"pitch":-20.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:53:12+00:00	f036	9742	9744	frame	f036.png	-
+2026-12-30T00:53:12+00:00	f037	9747	-	key	{"action":"click","exact":false,"mapping":"key.drop"}	200
+2026-12-30T00:53:12+00:00	f037	9763	9765	frame	f037.png	-
+2026-12-30T00:53:13+00:00	f038	9768	-	look	{"pitch":31.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:53:13+00:00	f038	9781	9780	frame	f038.png	-
+2026-12-30T00:53:20+00:00	f039	9901	-	look	{"pitch":12.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:53:20+00:00	f039	9913	9914	frame	f039.png	-
+2026-12-30T00:53:26+00:00	f040	10028	-	key	{"action":"down","exact":false,"mapping":"key.left"}	200
+2026-12-30T00:53:26+00:00	f040	10029	10033	settle	{}	-
+2026-12-30T00:53:26+00:00	f040	10033	-	key	{"action":"up","exact":false,"mapping":"key.left"}	200
+2026-12-30T00:53:27+00:00	f040	10045	10046	frame	f040.png	-
+2026-12-30T00:53:27+00:00	f041	10048	-	look	{"pitch":-12.0,"relative":true,"yaw":25.0}	200
+2026-12-30T00:53:28+00:00	f041	10061	10062	frame	f041.png	-
+2026-12-30T00:53:34+00:00	f042	10181	-	look	{"pitch":0.0,"relative":true,"yaw":-25.0}	200
+2026-12-30T00:53:34+00:00	f042	10193	10194	frame	f042.png	-
+2026-12-30T00:53:35+00:00	f043	10198	-	key	{"action":"down","exact":false,"mapping":"key.forward"}	200
+2026-12-30T00:53:35+00:00	f043	10200	10210	settle	{}	-
+2026-12-30T00:53:35+00:00	f043	10210	-	key	{"action":"up","exact":false,"mapping":"key.forward"}	200
+2026-12-30T00:53:36+00:00	f043	10222	10223	frame	f043.png	-
+2026-12-30T00:53:36+00:00	f044	10226	-	look	{"pitch":7.0,"relative":true,"yaw":105.0}	200
+2026-12-30T00:53:36+00:00	f044	10238	10240	frame	f044.png	-
+2026-12-30T00:53:44+00:00	f045	10385	-	raw-key	{"action":"click","key":"key.keyboard.4"}	200
+2026-12-30T00:53:44+00:00	f045	10397	10398	frame	f045.png	-
+2026-12-30T00:53:45+00:00	f046	10401	-	look	{"pitch":-17.0,"relative":true,"yaw":11.0}	200
+2026-12-30T00:53:45+00:00	f046	10413	10414	frame	f046.png	-
+2026-12-30T00:53:46+00:00	f047	10417	-	key	{"action":"click","exact":false,"mapping":"key.drop"}	200
+2026-12-30T00:53:46+00:00	f047	10429	10431	frame	f047.png	-
+2026-12-30T00:53:46+00:00	f048	10434	-	look	{"pitch":9.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:53:47+00:00	f048	10445	10447	frame	f048.png	-
+2026-12-30T00:53:52+00:00	f049	10552	-	look	{"pitch":-9.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:53:53+00:00	f049	10564	10565	frame	f049.png	-
+2026-12-30T00:53:53+00:00	f050	10568	-	raw-key	{"action":"click","key":"key.keyboard.2"}	200
+2026-12-30T00:53:54+00:00	f050	10582	10583	frame	f050.png	-
+2026-12-30T00:53:54+00:00	f051	10586	-	key	{"action":"click","exact":false,"mapping":"key.drop"}	200
+2026-12-30T00:53:54+00:00	f051	10598	10599	frame	f051.png	-
+2026-12-30T00:53:55+00:00	f052	10603	-	raw-key	{"action":"click","key":"key.keyboard.3"}	200
+2026-12-30T00:53:55+00:00	f052	10615	10616	frame	f052.png	-
+2026-12-30T00:54:01+00:00	f053	10729	-	key	{"action":"click","exact":false,"mapping":"key.drop"}	200
+2026-12-30T00:54:02+00:00	f053	10741	10742	frame	f053.png	-
+2026-12-30T00:54:09+00:00	f054	10895	-	look	{"pitch":-17.0,"relative":true,"yaw":-10.0}	200
+2026-12-30T00:54:10+00:00	f054	10906	10907	frame	f054.png	-
+2026-12-30T00:54:15+00:00	f055	11013	-	look	{"pitch":-8.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:54:16+00:00	f055	11026	11027	frame	f055.png	-
+2026-12-30T00:54:22+00:00	f056	11137	-	key	{"action":"down","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:54:22+00:00	f056	11138	11199	settle	{}	-
+2026-12-30T00:54:25+00:00	f056	11203	11205	frame	f056m.png	-
+2026-12-30T00:54:25+00:00	f056	11207	11267	settle	{}	-
+2026-12-30T00:54:28+00:00	f056	11268	-	key	{"action":"up","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:54:28+00:00	f056	11281	11282	frame	f056.png	-
+2026-12-30T00:54:29+00:00	f057	11286	-	look	{"pitch":25.0,"relative":true,"yaw":10.0}	200
+2026-12-30T00:54:29+00:00	f057	11298	11299	frame	f057.png	-
+2026-12-30T00:54:35+00:00	f058	11410	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:54:36+00:00	f058	11422	11423	frame	f058.png	-
+2026-12-30T00:54:42+00:00	f059	11545	-	raw-key	{"action":"click","key":"key.keyboard.4"}	200
+2026-12-30T00:54:42+00:00	f059	11557	11559	frame	f059.png	-
+2026-12-30T00:54:43+00:00	f060	11562	-	key	{"action":"click","exact":false,"mapping":"key.drop"}	200
+2026-12-30T00:54:43+00:00	f060	11574	11575	frame	f060.png	-
+2026-12-30T00:54:44+00:00	f061	11578	-	raw-key	{"action":"click","key":"key.keyboard.5"}	200
+2026-12-30T00:54:44+00:00	f061	11590	11592	frame	f061.png	-
+2026-12-30T00:54:44+00:00	f062	11595	-	key	{"action":"click","exact":false,"mapping":"key.drop"}	200
+2026-12-30T00:54:45+00:00	f062	11607	11609	frame	f062.png	-
+2026-12-30T00:54:51+00:00	f063	11720	-	raw-key	{"action":"click","key":"key.keyboard.6"}	200
+2026-12-30T00:54:51+00:00	f063	11733	11734	frame	f063.png	-
+2026-12-30T00:54:52+00:00	f064	11738	-	key	{"action":"click","exact":false,"mapping":"key.drop"}	200
+2026-12-30T00:54:52+00:00	f064	11752	11753	frame	f064.png	-
+2026-12-30T00:54:59+00:00	f065	11879	-	look	{"pitch":-25.0,"relative":true,"yaw":-10.0}	200
+2026-12-30T00:54:59+00:00	f065	11890	11891	frame	f065.png	-
+2026-12-30T00:54:59+00:00	f066	11895	-	key	{"action":"down","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:55:00+00:00	f066	11896	11956	settle	{}	-
+2026-12-30T00:55:02+00:00	f066	11961	11962	frame	f066m.png	-
+2026-12-30T00:55:03+00:00	f066	11965	12025	settle	{}	-
+2026-12-30T00:55:06+00:00	f066	12025	-	key	{"action":"up","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:55:06+00:00	f066	12037	12040	frame	f066.png	-
+2026-12-30T00:55:07+00:00	f067	12042	-	look	{"pitch":25.0,"relative":true,"yaw":10.0}	200
+2026-12-30T00:55:07+00:00	f067	12054	12055	frame	f067.png	-
+2026-12-30T00:55:14+00:00	f068	12177	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:55:14+00:00	f068	12188	12189	frame	f068.png	-
+2026-12-30T00:55:38+00:00	after03	12670	-	command	{"command":"data get block 520 80 132"}	200
+2026-12-30T00:55:38+00:00	after03	12671	12674	settle	{}	-
+2026-12-30T00:55:38+00:00	after03	12674	-	command	{"command":"data get block 520 82 132"}	200
+2026-12-30T00:55:38+00:00	after03	12675	12678	settle	{}	-
+2026-12-30T00:55:39+00:00	after03	12678	-	command	{"command":"data get block 519 82 132"}	200
+2026-12-30T00:55:39+00:00	after03	12679	12681	settle	{}	-
+2026-12-30T00:55:39+00:00	after03	12681	-	command	{"command":"execute if block 521 79 130 stone_bricks if block 520 79 130 stone_bricks if block 519 79 130 stone_bricks if block 518 79 130 stone_bricks if block 521 79 131 stone_bricks if block 520 79 131 stone_bricks"}	200
+2026-12-30T00:55:39+00:00	after03	12683	12685	settle	{}	-
+2026-12-30T00:55:39+00:00	after03	12685	-	command	{"command":"execute if block 519 79 131 stone_bricks if block 518 79 131 stone_bricks if block 521 79 132 stone_bricks if block 520 79 132 stone_bricks if block 519 79 132 stone_bricks if block 518 79 132 stone_bricks"}	200
+2026-12-30T00:55:39+00:00	after03	12687	12689	settle	{}	-
+2026-12-30T00:55:39+00:00	after03	12690	-	command	{"command":"execute if block 521 79 133 stone_bricks if block 520 79 133 stone_bricks if block 519 79 133 stone_bricks if block 518 79 133 stone_bricks if block 521 80 130 oak_fence if block 520 80 130 air if block 519 80 130 air"}	200
+2026-12-30T00:55:39+00:00	after03	12691	12693	settle	{}	-
+2026-12-30T00:55:39+00:00	after03	12694	-	command	{"command":"execute if block 518 80 130 oak_fence if block 521 80 131 air if block 520 80 131 air if block 519 80 131 air if block 518 80 131 air if block 521 80 132 air if block 520 80 132 create:basin if block 519 80 132 air"}	200
+2026-12-30T00:55:39+00:00	after03	12695	12697	settle	{}	-
+2026-12-30T00:55:40+00:00	after03	12698	-	command	{"command":"execute if block 518 80 132 air if block 521 80 133 oak_fence if block 520 80 133 air if block 519 80 133 air if block 518 80 133 oak_fence if block 521 81 130 oak_fence if block 520 81 130 air if block 519 81 130 air"}	200
+2026-12-30T00:55:40+00:00	after03	12700	12702	settle	{}	-
+2026-12-30T00:55:40+00:00	after03	12703	-	command	{"command":"execute if block 518 81 130 oak_fence if block 521 81 131 air if block 520 81 131 air if block 519 81 131 air if block 518 81 131 air if block 521 81 132 air if block 520 81 132 air"}	200
+2026-12-30T00:55:40+00:00	after03	12704	12706	settle	{}	-
+2026-12-30T00:55:40+00:00	after03	12707	-	command	{"command":"execute if block 519 81 132 create:hand_crank[facing=down] if block 518 81 132 air if block 521 81 133 oak_fence if block 520 81 133 air if block 519 81 133 air if block 518 81 133 oak_fence if block 521 82 130 oak_fence"}	200
+2026-12-30T00:55:40+00:00	after03	12708	12710	settle	{}	-
+2026-12-30T00:55:40+00:00	after03	12711	-	command	{"command":"execute if block 518 82 130 oak_fence if block 521 82 132 air if block 520 82 132 create:mechanical_mixer if block 519 82 132 create:cogwheel[axis=y] if block 518 82 132 air if block 521 82 133 oak_fence"}	200
+2026-12-30T00:55:40+00:00	after03	12712	12714	settle	{}	-
+2026-12-30T00:55:40+00:00	after03	12715	-	command	{"command":"execute if block 518 82 133 oak_fence if block 521 83 130 spruce_slab[type=bottom] if block 520 83 130 spruce_slab[type=bottom] if block 519 83 130 spruce_slab[type=bottom] if block 518 83 130 spruce_slab[type=bottom]"}	200
+2026-12-30T00:55:41+00:00	after03	12716	12718	settle	{}	-
+2026-12-30T00:55:41+00:00	after03	12718	-	command	{"command":"execute if block 521 83 131 spruce_slab[type=bottom] if block 520 83 131 spruce_slab[type=bottom] if block 519 83 131 spruce_slab[type=bottom] if block 518 83 131 spruce_slab[type=bottom]"}	200
+2026-12-30T00:55:41+00:00	after03	12720	12722	settle	{}	-
+2026-12-30T00:55:41+00:00	after03	12723	-	command	{"command":"execute if block 521 83 132 spruce_slab[type=bottom] if block 520 83 132 spruce_slab[type=bottom] if block 519 83 132 spruce_slab[type=bottom] if block 518 83 132 spruce_slab[type=bottom]"}	200
+2026-12-30T00:55:41+00:00	after03	12724	12726	settle	{}	-
+2026-12-30T00:55:41+00:00	after03	12727	-	command	{"command":"execute if block 521 83 133 spruce_slab[type=bottom] if block 520 83 133 spruce_slab[type=bottom] if block 519 83 133 spruce_slab[type=bottom] if block 518 83 133 spruce_slab[type=bottom] if entity @s[gamemode=survival]"}	200
+2026-12-30T00:55:41+00:00	after03	12728	12730	settle	{}	-
+2026-12-30T00:55:41+00:00	before04	12731	-	command	{"command":"gamemode creative @s"}	200
+2026-12-30T00:55:41+00:00	before04	12732	-	command	{"command":"clear @s"}	200
+2026-12-30T00:55:41+00:00	before04	12734	-	command	{"command":"tp @s 760 84 124.5 0 0"}	200
+2026-12-30T00:55:41+00:00	before04	12735	12763	settle	{}	-
+2026-12-30T00:55:43+00:00	before04	12764	-	command	{"command":"fill 722 79 92 798 79 166 stone"}	200
+2026-12-30T00:55:43+00:00	before04	12767	12787	settle	{}	-
+2026-12-30T00:55:44+00:00	before04	12789	-	command	{"command":"tp @s 760 80 124.5 0 0"}	200
+2026-12-30T00:55:44+00:00	before04	12790	12794	settle	{}	-
+2026-12-30T00:55:44+00:00	before04	12795	-	command	{"command":"setblock 761 79 130 stone_bricks"}	200
+2026-12-30T00:55:44+00:00	before04	12796	-	command	{"command":"setblock 760 79 130 stone_bricks"}	200
+2026-12-30T00:55:44+00:00	before04	12798	-	command	{"command":"setblock 759 79 130 stone_bricks"}	200
+2026-12-30T00:55:44+00:00	before04	12799	-	command	{"command":"setblock 758 79 130 stone_bricks"}	200
+2026-12-30T00:55:44+00:00	before04	12801	-	command	{"command":"setblock 761 79 131 stone_bricks"}	200
+2026-12-30T00:55:44+00:00	before04	12802	-	command	{"command":"setblock 760 79 131 stone_bricks"}	200
+2026-12-30T00:55:44+00:00	before04	12804	-	command	{"command":"setblock 759 79 131 stone_bricks"}	200
+2026-12-30T00:55:45+00:00	before04	12805	-	command	{"command":"setblock 758 79 131 stone_bricks"}	200
+2026-12-30T00:55:45+00:00	before04	12806	-	command	{"command":"setblock 761 79 132 stone_bricks"}	200
+2026-12-30T00:55:45+00:00	before04	12800	-	command	{"command":"setblock 760 79 132 stone_bricks"}	200
+2026-12-30T00:55:45+00:00	before04	12801	-	command	{"command":"setblock 759 79 132 stone_bricks"}	200
+2026-12-30T00:55:45+00:00	before04	12802	-	command	{"command":"setblock 758 79 132 stone_bricks"}	200
+2026-12-30T00:55:45+00:00	before04	12804	-	command	{"command":"setblock 761 79 133 stone_bricks"}	200
+2026-12-30T00:55:45+00:00	before04	12805	-	command	{"command":"setblock 760 79 133 stone_bricks"}	200
+2026-12-30T00:55:45+00:00	before04	12806	-	command	{"command":"setblock 759 79 133 stone_bricks"}	200
+2026-12-30T00:55:45+00:00	before04	12807	-	command	{"command":"setblock 758 79 133 stone_bricks"}	200
+2026-12-30T00:55:45+00:00	before04	12808	-	command	{"command":"setblock 761 80 130 oak_fence"}	200
+2026-12-30T00:55:45+00:00	before04	12810	-	command	{"command":"setblock 758 80 130 oak_fence"}	200
+2026-12-30T00:55:45+00:00	before04	12811	-	command	{"command":"setblock 760 80 132 create:mechanical_saw[facing=up,axis_along_first=true]"}	200
+2026-12-30T00:55:45+00:00	before04	12812	-	command	{"command":"setblock 761 80 133 oak_fence"}	200
+2026-12-30T00:55:45+00:00	before04	12812	-	command	{"command":"setblock 760 80 133 create:depot"}	200
+2026-12-30T00:55:45+00:00	before04	12813	-	command	{"command":"setblock 758 80 133 oak_fence"}	200
+2026-12-30T00:55:46+00:00	before04	12817	-	command	{"command":"setblock 761 81 130 oak_fence"}	200
+2026-12-30T00:55:46+00:00	before04	12818	-	command	{"command":"setblock 758 81 130 oak_fence"}	200
+2026-12-30T00:55:46+00:00	before04	12819	-	command	{"command":"setblock 761 81 133 oak_fence"}	200
+2026-12-30T00:55:46+00:00	before04	12820	-	command	{"command":"setblock 758 81 133 oak_fence"}	200
+2026-12-30T00:55:46+00:00	before04	12821	-	command	{"command":"setblock 761 82 130 oak_fence"}	200
+2026-12-30T00:55:46+00:00	before04	12822	-	command	{"command":"setblock 758 82 130 oak_fence"}	200
+2026-12-30T00:55:46+00:00	before04	12823	-	command	{"command":"setblock 761 82 133 oak_fence"}	200
+2026-12-30T00:55:46+00:00	before04	12824	-	command	{"command":"setblock 758 82 133 oak_fence"}	200
+2026-12-30T00:55:46+00:00	before04	12825	-	command	{"command":"setblock 759 80 132 create:hand_crank[facing=west]"}	200
+2026-12-30T00:55:46+00:00	before04	12826	-	command	{"command":"fill 758 83 130 761 83 133 spruce_slab[type=bottom]"}	200
+2026-12-30T00:55:46+00:00	before04	12828	-	command	{"command":"item replace entity @s hotbar.0 with oak_log 1"}	200
+2026-12-30T00:55:46+00:00	before04	12829	-	command	{"command":"item replace entity @s hotbar.1 with oak_log 1"}	200
+2026-12-30T00:55:46+00:00	before04	12830	-	command	{"command":"gamemode survival @s"}	200
+2026-12-30T00:55:46+00:00	before04	12831	12853	settle	{}	-
+2026-12-30T00:55:47+00:00	before04	12854	-	command	{"command":"execute if block 761 79 130 stone_bricks if block 760 79 130 stone_bricks if block 759 79 130 stone_bricks if block 758 79 130 stone_bricks if block 761 79 131 stone_bricks if block 760 79 131 stone_bricks"}	200
+2026-12-30T00:55:47+00:00	before04	12855	12857	settle	{}	-
+2026-12-30T00:55:48+00:00	before04	12857	-	command	{"command":"execute if block 759 79 131 stone_bricks if block 758 79 131 stone_bricks if block 761 79 132 stone_bricks if block 760 79 132 stone_bricks if block 759 79 132 stone_bricks if block 758 79 132 stone_bricks"}	200
+2026-12-30T00:55:48+00:00	before04	12860	12862	settle	{}	-
+2026-12-30T00:55:48+00:00	before04	12863	-	command	{"command":"execute if block 761 79 133 stone_bricks if block 760 79 133 stone_bricks if block 759 79 133 stone_bricks if block 758 79 133 stone_bricks if block 761 80 130 oak_fence if block 760 80 130 air if block 759 80 130 air"}	200
+2026-12-30T00:55:48+00:00	before04	12864	12866	settle	{}	-
+2026-12-30T00:55:48+00:00	before04	12867	-	command	{"command":"execute if block 758 80 130 oak_fence if block 761 80 131 air if block 760 80 131 air if block 759 80 131 air if block 758 80 131 air if block 761 80 132 air"}	200
+2026-12-30T00:55:48+00:00	before04	12868	12870	settle	{}	-
+2026-12-30T00:55:48+00:00	before04	12870	-	command	{"command":"execute if block 760 80 132 create:mechanical_saw[facing=up,axis_along_first=true] if block 759 80 132 create:hand_crank[facing=west] if block 758 80 132 air if block 761 80 133 oak_fence if block 760 80 133 create:depot"}	200
+2026-12-30T00:55:48+00:00	before04	12872	12874	settle	{}	-
+2026-12-30T00:55:48+00:00	before04	12874	-	command	{"command":"execute if block 759 80 133 air if block 758 80 133 oak_fence if block 761 81 130 oak_fence if block 760 81 130 air if block 759 81 130 air if block 758 81 130 oak_fence if block 761 81 131 air if block 760 81 131 air"}	200
+2026-12-30T00:55:48+00:00	before04	12875	12877	settle	{}	-
+2026-12-30T00:55:49+00:00	before04	12878	-	command	{"command":"execute if block 759 81 131 air if block 758 81 131 air if block 761 81 132 air if block 760 81 132 air if block 759 81 132 air if block 758 81 132 air if block 761 81 133 oak_fence if block 760 81 133 air"}	200
+2026-12-30T00:55:49+00:00	before04	12879	12882	settle	{}	-
+2026-12-30T00:55:49+00:00	before04	12882	-	command	{"command":"execute if block 759 81 133 air if block 758 81 133 oak_fence if block 761 82 130 oak_fence if block 758 82 130 oak_fence if block 761 82 133 oak_fence if block 758 82 133 oak_fence"}	200
+2026-12-30T00:55:49+00:00	before04	12883	12885	settle	{}	-
+2026-12-30T00:55:49+00:00	before04	12886	-	command	{"command":"execute if block 761 83 130 spruce_slab[type=bottom] if block 760 83 130 spruce_slab[type=bottom] if block 759 83 130 spruce_slab[type=bottom] if block 758 83 130 spruce_slab[type=bottom]"}	200
+2026-12-30T00:55:49+00:00	before04	12887	12889	settle	{}	-
+2026-12-30T00:55:49+00:00	before04	12889	-	command	{"command":"execute if block 761 83 131 spruce_slab[type=bottom] if block 760 83 131 spruce_slab[type=bottom] if block 759 83 131 spruce_slab[type=bottom] if block 758 83 131 spruce_slab[type=bottom]"}	200
+2026-12-30T00:55:49+00:00	before04	12890	12892	settle	{}	-
+2026-12-30T00:55:49+00:00	before04	12893	-	command	{"command":"execute if block 761 83 132 spruce_slab[type=bottom] if block 760 83 132 spruce_slab[type=bottom] if block 759 83 132 spruce_slab[type=bottom] if block 758 83 132 spruce_slab[type=bottom]"}	200
+2026-12-30T00:55:49+00:00	before04	12894	12896	settle	{}	-
+2026-12-30T00:55:49+00:00	before04	12896	-	command	{"command":"execute if block 761 83 133 spruce_slab[type=bottom] if block 760 83 133 spruce_slab[type=bottom] if block 759 83 133 spruce_slab[type=bottom] if block 758 83 133 spruce_slab[type=bottom] if entity @s[gamemode=survival]"}	200
+2026-12-30T00:55:50+00:00	before04	12897	12899	settle	{}	-
+2026-12-30T00:55:50+00:00	before04	12900	13148	settle	{}	-
+2026-12-30T00:56:02+00:00	before04	13154	13155	frame	04.png	-
+2026-12-30T00:56:33+00:00	f069	13759	-	key	{"action":"down","exact":false,"mapping":"key.forward"}	200
+2026-12-30T00:56:33+00:00	f069	13760	13784	settle	{}	-
+2026-12-30T00:56:34+00:00	f069	13785	-	key	{"action":"up","exact":false,"mapping":"key.forward"}	200
+2026-12-30T00:56:34+00:00	f069	13802	13804	frame	f069.png	-
+2026-12-30T00:56:35+00:00	f070	13809	-	look	{"pitch":19.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:56:36+00:00	f070	13823	13824	frame	f070.png	-
+2026-12-30T00:56:43+00:00	f071	13965	-	look	{"pitch":5.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:56:43+00:00	f071	13981	13983	frame	f071.png	-
+2026-12-30T00:56:50+00:00	f072	14103	-	raw-key	{"action":"click","key":"key.keyboard.1"}	200
+2026-12-30T00:56:50+00:00	f072	14116	14117	frame	f072.png	-
+2026-12-30T00:56:51+00:00	f073	14120	-	look	{"pitch":-26.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:56:51+00:00	f073	14132	14133	frame	f073.png	-
+2026-12-30T00:56:51+00:00	f074	14136	-	key	{"action":"click","exact":false,"mapping":"key.drop"}	200
+2026-12-30T00:56:52+00:00	f074	14148	14149	frame	f074.png	-
+2026-12-30T00:56:52+00:00	f075	14154	-	look	{"pitch":26.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:56:53+00:00	f075	14169	14171	frame	f075.png	-
+2026-12-30T00:57:01+00:00	f076	14326	-	look	{"pitch":-8.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:57:01+00:00	f076	14341	14342	frame	f076.png	-
+2026-12-30T00:57:07+00:00	f077	14453	-	look	{"pitch":11.0,"relative":true,"yaw":21.0}	200
+2026-12-30T00:57:08+00:00	f077	14466	14467	frame	f077.png	-
+2026-12-30T00:57:14+00:00	f078	14590	-	key	{"action":"down","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:57:14+00:00	f078	14591	14632	settle	{}	-
+2026-12-30T00:57:16+00:00	f078	14637	14640	frame	f078m.png	-
+2026-12-30T00:57:17+00:00	f078	14643	14683	settle	{}	-
+2026-12-30T00:57:19+00:00	f078	14684	-	key	{"action":"up","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:57:19+00:00	f078	14698	14699	frame	f078.png	-
+2026-12-30T00:57:20+00:00	f079	14702	-	look	{"pitch":-11.0,"relative":true,"yaw":-21.0}	200
+2026-12-30T00:57:20+00:00	f079	14716	14718	frame	f079.png	-
+2026-12-30T00:57:28+00:00	f080	14857	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:57:28+00:00	f080	14870	14872	frame	f080.png	-
+2026-12-30T00:57:35+00:00	f081	14998	-	raw-key	{"action":"click","key":"key.keyboard.2"}	200
+2026-12-30T00:57:35+00:00	f081	15011	15012	frame	f081.png	-
+2026-12-30T00:57:35+00:00	f082	15015	-	look	{"pitch":-11.0,"relative":true,"yaw":0.0}	200
+2026-12-30T00:57:36+00:00	f082	15029	15031	frame	f082.png	-
+2026-12-30T00:57:36+00:00	f083	15036	-	key	{"action":"click","exact":false,"mapping":"key.drop"}	200
+2026-12-30T00:57:37+00:00	f083	15049	15050	frame	f083.png	-
+2026-12-30T00:57:37+00:00	f084	15053	-	look	{"pitch":22.0,"relative":true,"yaw":21.0}	200
+2026-12-30T00:57:38+00:00	f084	15068	15072	frame	f084.png	-
+2026-12-30T00:57:45+00:00	f085	15201	-	look	{"pitch":-11.0,"relative":true,"yaw":-21.0}	200
+2026-12-30T00:57:45+00:00	f085	15212	15214	frame	f085.png	-
+2026-12-30T00:57:53+00:00	f086	15359	-	look	{"pitch":11.0,"relative":true,"yaw":21.0}	200
+2026-12-30T00:57:53+00:00	f086	15371	15372	frame	f086.png	-
+2026-12-30T00:57:54+00:00	f087	15378	-	key	{"action":"down","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:57:54+00:00	f087	15379	15420	settle	{}	-
+2026-12-30T00:57:56+00:00	f087	15424	15425	frame	f087m.png	-
+2026-12-30T00:57:56+00:00	f087	15430	15470	settle	{}	-
+2026-12-30T00:57:58+00:00	f087	15470	-	key	{"action":"up","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:57:59+00:00	f087	15483	15484	frame	f087.png	-
+2026-12-30T00:57:59+00:00	f088	15480	-	look	{"pitch":-11.0,"relative":true,"yaw":-21.0}	200
+2026-12-30T00:57:59+00:00	f088	15500	15503	frame	f088.png	-
+2026-12-30T00:58:08+00:00	f089	15658	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T00:58:08+00:00	f089	15670	15671	frame	f089.png	-
+2026-12-30T00:58:31+00:00	after04	16123	-	command	{"command":"data get block 760 80 132"}	200
+2026-12-30T00:58:31+00:00	after04	16124	16126	settle	{}	-
+2026-12-30T00:58:31+00:00	after04	16127	-	command	{"command":"data get block 760 80 133"}	200
+2026-12-30T00:58:31+00:00	after04	16128	16130	settle	{}	-
+2026-12-30T00:58:31+00:00	after04	16131	-	command	{"command":"execute if block 761 79 130 stone_bricks if block 760 79 130 stone_bricks if block 759 79 130 stone_bricks if block 758 79 130 stone_bricks if block 761 79 131 stone_bricks if block 760 79 131 stone_bricks"}	200
+2026-12-30T00:58:31+00:00	after04	16134	16136	settle	{}	-
+2026-12-30T00:58:32+00:00	after04	16137	-	command	{"command":"execute if block 759 79 131 stone_bricks if block 758 79 131 stone_bricks if block 761 79 132 stone_bricks if block 760 79 132 stone_bricks if block 759 79 132 stone_bricks if block 758 79 132 stone_bricks"}	200
+2026-12-30T00:58:32+00:00	after04	16141	16143	settle	{}	-
+2026-12-30T00:58:32+00:00	after04	16144	-	command	{"command":"execute if block 761 79 133 stone_bricks if block 760 79 133 stone_bricks if block 759 79 133 stone_bricks if block 758 79 133 stone_bricks if block 761 80 130 oak_fence if block 760 80 130 air if block 759 80 130 air"}	200
+2026-12-30T00:58:32+00:00	after04	16145	16148	settle	{}	-
+2026-12-30T00:58:32+00:00	after04	16149	-	command	{"command":"execute if block 758 80 130 oak_fence if block 761 80 131 air if block 760 80 131 air if block 759 80 131 air if block 758 80 131 air if block 761 80 132 air"}	200
+2026-12-30T00:58:32+00:00	after04	16150	16152	settle	{}	-
+2026-12-30T00:58:32+00:00	after04	16153	-	command	{"command":"execute if block 760 80 132 create:mechanical_saw[facing=up,axis_along_first=true] if block 759 80 132 create:hand_crank[facing=west] if block 758 80 132 air if block 761 80 133 oak_fence if block 760 80 133 create:depot"}	200
+2026-12-30T00:58:32+00:00	after04	16155	16157	settle	{}	-
+2026-12-30T00:58:33+00:00	after04	16158	-	command	{"command":"execute if block 759 80 133 air if block 758 80 133 oak_fence if block 761 81 130 oak_fence if block 760 81 130 air if block 759 81 130 air if block 758 81 130 oak_fence if block 761 81 131 air if block 760 81 131 air"}	200
+2026-12-30T00:58:33+00:00	after04	16159	16161	settle	{}	-
+2026-12-30T00:58:33+00:00	after04	16163	-	command	{"command":"execute if block 759 81 131 air if block 758 81 131 air if block 761 81 132 air if block 760 81 132 air if block 759 81 132 air if block 758 81 132 air if block 761 81 133 oak_fence if block 760 81 133 air"}	200
+2026-12-30T00:58:33+00:00	after04	16165	16167	settle	{}	-
+2026-12-30T00:58:33+00:00	after04	16168	-	command	{"command":"execute if block 759 81 133 air if block 758 81 133 oak_fence if block 761 82 130 oak_fence if block 758 82 130 oak_fence if block 761 82 133 oak_fence if block 758 82 133 oak_fence"}	200
+2026-12-30T00:58:33+00:00	after04	16169	16171	settle	{}	-
+2026-12-30T00:58:33+00:00	after04	16172	-	command	{"command":"execute if block 761 83 130 spruce_slab[type=bottom] if block 760 83 130 spruce_slab[type=bottom] if block 759 83 130 spruce_slab[type=bottom] if block 758 83 130 spruce_slab[type=bottom]"}	200
+2026-12-30T00:58:33+00:00	after04	16174	16176	settle	{}	-
+2026-12-30T00:58:33+00:00	after04	16177	-	command	{"command":"execute if block 761 83 131 spruce_slab[type=bottom] if block 760 83 131 spruce_slab[type=bottom] if block 759 83 131 spruce_slab[type=bottom] if block 758 83 131 spruce_slab[type=bottom]"}	200
+2026-12-30T00:58:34+00:00	after04	16178	16181	settle	{}	-
+2026-12-30T00:58:34+00:00	after04	16183	-	command	{"command":"execute if block 761 83 132 spruce_slab[type=bottom] if block 760 83 132 spruce_slab[type=bottom] if block 759 83 132 spruce_slab[type=bottom] if block 758 83 132 spruce_slab[type=bottom]"}	200
+2026-12-30T00:58:34+00:00	after04	16185	16187	settle	{}	-
+2026-12-30T00:58:34+00:00	after04	16188	-	command	{"command":"execute if block 761 83 133 spruce_slab[type=bottom] if block 760 83 133 spruce_slab[type=bottom] if block 759 83 133 spruce_slab[type=bottom] if block 758 83 133 spruce_slab[type=bottom] if entity @s[gamemode=survival]"}	200
+2026-12-30T00:58:34+00:00	after04	16190	16192	settle	{}	-
+2026-12-30T00:58:34+00:00	before05	16194	-	command	{"command":"gamemode creative @s"}	200
+2026-12-30T00:58:35+00:00	before05	16196	-	command	{"command":"clear @s"}	200
+2026-12-30T00:58:35+00:00	before05	16198	-	command	{"command":"tp @s 999.5 84 124.5 0 0"}	200
+2026-12-30T00:58:35+00:00	before05	16202	16232	settle	{}	-
+2026-12-30T00:58:36+00:00	before05	16233	-	command	{"command":"fill 962 79 92 1038 79 166 stone"}	200
+2026-12-30T00:58:37+00:00	before05	16238	16244	settle	{}	-
+2026-12-30T00:58:37+00:00	before05	16245	-	command	{"command":"tp @s 999.5 80 124.5 0 0"}	200
+2026-12-30T00:58:37+00:00	before05	16247	16252	settle	{}	-
+2026-12-30T00:58:37+00:00	before05	16253	-	command	{"command":"setblock 1001 79 130 stone_bricks"}	200
+2026-12-30T00:58:37+00:00	before05	16255	-	command	{"command":"setblock 1000 79 130 stone_bricks"}	200
+2026-12-30T00:58:38+00:00	before05	16257	-	command	{"command":"setblock 999 79 130 stone_bricks"}	200
+2026-12-30T00:58:38+00:00	before05	16259	-	command	{"command":"setblock 998 79 130 stone_bricks"}	200
+2026-12-30T00:58:38+00:00	before05	16261	-	command	{"command":"setblock 997 79 130 stone_bricks"}	200
+2026-12-30T00:58:38+00:00	before05	16262	-	command	{"command":"setblock 1001 79 131 stone_bricks"}	200
+2026-12-30T00:58:38+00:00	before05	16264	-	command	{"command":"setblock 1000 79 131 stone_bricks"}	200
+2026-12-30T00:58:38+00:00	before05	16267	-	command	{"command":"setblock 999 79 131 stone_bricks"}	200
+2026-12-30T00:58:38+00:00	before05	16270	-	command	{"command":"setblock 998 79 131 stone_bricks"}	200
+2026-12-30T00:58:38+00:00	before05	16272	-	command	{"command":"setblock 997 79 131 stone_bricks"}	200
+2026-12-30T00:58:38+00:00	before05	16273	-	command	{"command":"setblock 1001 79 132 stone_bricks"}	200
+2026-12-30T00:58:38+00:00	before05	16275	-	command	{"command":"setblock 1000 79 132 stone_bricks"}	200
+2026-12-30T00:58:39+00:00	before05	16278	-	command	{"command":"setblock 999 79 132 stone_bricks"}	200
+2026-12-30T00:58:39+00:00	before05	16281	-	command	{"command":"setblock 998 79 132 stone_bricks"}	200
+2026-12-30T00:58:39+00:00	before05	16283	-	command	{"command":"setblock 997 79 132 stone_bricks"}	200
+2026-12-30T00:58:39+00:00	before05	16285	-	command	{"command":"setblock 1001 79 133 stone_bricks"}	200
+2026-12-30T00:58:39+00:00	before05	16288	-	command	{"command":"setblock 1000 79 133 stone_bricks"}	200
+2026-12-30T00:58:39+00:00	before05	16291	-	command	{"command":"setblock 999 79 133 stone_bricks"}	200
+2026-12-30T00:58:39+00:00	before05	16293	-	command	{"command":"setblock 998 79 133 stone_bricks"}	200
+2026-12-30T00:58:40+00:00	before05	16298	-	command	{"command":"setblock 997 79 133 stone_bricks"}	200
+2026-12-30T00:58:40+00:00	before05	16303	-	command	{"command":"setblock 1001 80 130 oak_fence"}	200
+2026-12-30T00:58:40+00:00	before05	16308	-	command	{"command":"setblock 997 80 130 oak_fence"}	200
+2026-12-30T00:58:40+00:00	before05	16312	-	command	{"command":"setblock 999 80 131 stone_bricks"}	200
+2026-12-30T00:58:40+00:00	before05	16314	-	command	{"command":"setblock 1001 80 132 stone_bricks"}	200
+2026-12-30T00:58:40+00:00	before05	16316	-	command	{"command":"setblock 1000 80 132 create:depot"}	200
+2026-12-30T00:58:40+00:00	before05	16317	-	command	{"command":"setblock 998 80 132 create:encased_fan[facing=east]"}	200
+2026-12-30T00:58:41+00:00	before05	16318	-	command	{"command":"setblock 1001 80 133 oak_fence"}	200
+2026-12-30T00:58:41+00:00	before05	16320	-	command	{"command":"setblock 999 80 133 stone_bricks"}	200
+2026-12-30T00:58:41+00:00	before05	16321	-	command	{"command":"setblock 997 80 133 oak_fence"}	200
+2026-12-30T00:58:41+00:00	before05	16323	-	command	{"command":"setblock 1001 81 130 oak_fence"}	200
+2026-12-30T00:58:41+00:00	before05	16326	-	command	{"command":"setblock 997 81 130 oak_fence"}	200
+2026-12-30T00:58:41+00:00	before05	16330	-	command	{"command":"setblock 1001 81 133 oak_fence"}	200
+2026-12-30T00:58:41+00:00	before05	16333	-	command	{"command":"setblock 997 81 133 oak_fence"}	200
+2026-12-30T00:58:41+00:00	before05	16335	-	command	{"command":"setblock 1001 82 130 oak_fence"}	200
+2026-12-30T00:58:42+00:00	before05	16338	-	command	{"command":"setblock 997 82 130 oak_fence"}	200
+2026-12-30T00:58:42+00:00	before05	16341	-	command	{"command":"setblock 1001 82 133 oak_fence"}	200
+2026-12-30T00:58:42+00:00	before05	16343	-	command	{"command":"setblock 997 82 133 oak_fence"}	200
+2026-12-30T00:58:42+00:00	before05	16347	-	command	{"command":"setblock 997 80 132 create:hand_crank[facing=west]"}	200
+2026-12-30T00:58:42+00:00	before05	16349	-	command	{"command":"setblock 999 80 132 water[level=0]"}	200
+2026-12-30T00:58:42+00:00	before05	16351	-	command	{"command":"fill 997 83 130 1001 83 133 spruce_slab[type=bottom]"}	200
+2026-12-30T00:58:42+00:00	before05	16353	-	command	{"command":"item replace entity @s hotbar.0 with coppermine:iron_fines 1"}	200
+2026-12-30T00:58:42+00:00	before05	16355	-	command	{"command":"item replace entity @s hotbar.1 with coppermine:iron_fines 1"}	200
+2026-12-30T00:58:42+00:00	before05	16356	-	command	{"command":"gamemode survival @s"}	200
+2026-12-30T00:58:43+00:00	before05	16358	16380	settle	{}	-
+2026-12-30T00:58:44+00:00	before05	16380	-	command	{"command":"execute if block 1001 79 130 stone_bricks if block 1000 79 130 stone_bricks if block 999 79 130 stone_bricks if block 998 79 130 stone_bricks if block 997 79 130 stone_bricks if block 1001 79 131 stone_bricks"}	200
+2026-12-30T00:58:44+00:00	before05	16382	16385	settle	{}	-
+2026-12-30T00:58:44+00:00	before05	16386	-	command	{"command":"execute if block 1000 79 131 stone_bricks if block 999 79 131 stone_bricks if block 998 79 131 stone_bricks if block 997 79 131 stone_bricks if block 1001 79 132 stone_bricks if block 1000 79 132 stone_bricks"}	200
+2026-12-30T00:58:44+00:00	before05	16387	16389	settle	{}	-
+2026-12-30T00:58:44+00:00	before05	16390	-	command	{"command":"execute if block 999 79 132 stone_bricks if block 998 79 132 stone_bricks if block 997 79 132 stone_bricks if block 1001 79 133 stone_bricks if block 1000 79 133 stone_bricks if block 999 79 133 stone_bricks"}	200
+2026-12-30T00:58:44+00:00	before05	16392	16394	settle	{}	-
+2026-12-30T00:58:44+00:00	before05	16395	-	command	{"command":"execute if block 998 79 133 stone_bricks if block 997 79 133 stone_bricks if block 1001 80 130 oak_fence if block 1000 80 130 air if block 999 80 130 air if block 998 80 130 air if block 997 80 130 oak_fence"}	200
+2026-12-30T00:58:45+00:00	before05	16398	16401	settle	{}	-
+2026-12-30T00:58:45+00:00	before05	16403	-	command	{"command":"execute if block 1001 80 131 air if block 1000 80 131 air if block 999 80 131 stone_bricks if block 998 80 131 air if block 997 80 131 air if block 1001 80 132 stone_bricks if block 1000 80 132 create:depot"}	200
+2026-12-30T00:58:45+00:00	before05	16406	16408	settle	{}	-
+2026-12-30T00:58:45+00:00	before05	16409	-	command	{"command":"execute if block 999 80 132 water[level=0] if block 998 80 132 create:encased_fan[facing=east] if block 997 80 132 create:hand_crank[facing=west] if block 1001 80 133 oak_fence if block 1000 80 133 air"}	200
+2026-12-30T00:58:45+00:00	before05	16413	16415	settle	{}	-
+2026-12-30T00:58:46+00:00	before05	16417	-	command	{"command":"execute if block 999 80 133 stone_bricks if block 998 80 133 air if block 997 80 133 oak_fence if block 1001 81 130 oak_fence if block 1000 81 130 air if block 999 81 130 air if block 998 81 130 air"}	200
+2026-12-30T00:58:46+00:00	before05	16421	16424	settle	{}	-
+2026-12-30T00:58:46+00:00	before05	16426	-	command	{"command":"execute if block 997 81 130 oak_fence if block 1001 81 131 air if block 1000 81 131 air if block 999 81 131 air if block 998 81 131 air if block 997 81 131 air if block 1001 81 132 air if block 1000 81 132 air"}	200
+2026-12-30T00:58:46+00:00	before05	16429	16431	settle	{}	-
+2026-12-30T00:58:46+00:00	before05	16433	-	command	{"command":"execute if block 999 81 132 air if block 998 81 132 air if block 997 81 132 air if block 1001 81 133 oak_fence if block 1000 81 133 air if block 999 81 133 air if block 998 81 133 air if block 997 81 133 oak_fence"}	200
+2026-12-30T00:58:47+00:00	before05	16439	16441	settle	{}	-
+2026-12-30T00:58:47+00:00	before05	16443	-	command	{"command":"execute if block 1001 82 130 oak_fence if block 997 82 130 oak_fence if block 1001 82 133 oak_fence if block 997 82 133 oak_fence if block 1001 83 130 spruce_slab[type=bottom] if block 1000 83 130 spruce_slab[type=bottom]"}	200
+2026-12-30T00:58:47+00:00	before05	16447	16449	settle	{}	-
+2026-12-30T00:58:47+00:00	before05	16451	-	command	{"command":"execute if block 999 83 130 spruce_slab[type=bottom] if block 998 83 130 spruce_slab[type=bottom] if block 997 83 130 spruce_slab[type=bottom] if block 1001 83 131 spruce_slab[type=bottom]"}	200
+2026-12-30T00:58:47+00:00	before05	16454	16456	settle	{}	-
+2026-12-30T00:58:48+00:00	before05	16457	-	command	{"command":"execute if block 1000 83 131 spruce_slab[type=bottom] if block 999 83 131 spruce_slab[type=bottom] if block 998 83 131 spruce_slab[type=bottom] if block 997 83 131 spruce_slab[type=bottom]"}	200
+2026-12-30T00:58:48+00:00	before05	16464	16466	settle	{}	-
+2026-12-30T00:58:48+00:00	before05	16469	-	command	{"command":"execute if block 1001 83 132 spruce_slab[type=bottom] if block 1000 83 132 spruce_slab[type=bottom] if block 999 83 132 spruce_slab[type=bottom] if block 998 83 132 spruce_slab[type=bottom]"}	200
+2026-12-30T00:58:48+00:00	before05	16472	16474	settle	{}	-
+2026-12-30T00:58:48+00:00	before05	16476	-	command	{"command":"execute if block 997 83 132 spruce_slab[type=bottom] if block 1001 83 133 spruce_slab[type=bottom] if block 1000 83 133 spruce_slab[type=bottom] if block 999 83 133 spruce_slab[type=bottom]"}	200
+2026-12-30T00:58:48+00:00	before05	16478	16481	settle	{}	-
+2026-12-30T00:58:49+00:00	before05	16479	-	command	{"command":"execute if block 998 83 133 spruce_slab[type=bottom] if block 997 83 133 spruce_slab[type=bottom] if entity @s[gamemode=survival]"}	200
+2026-12-30T00:58:49+00:00	before05	16480	16483	settle	{}	-
+2026-12-30T00:58:49+00:00	before05	16485	16733	settle	{}	-
+2026-12-30T00:59:01+00:00	before05	16739	16740	frame	05.png	-
+2026-12-30T00:59:28+00:00	before05	17257	-	command	{"command":"fill 962 79 92 1038 79 166 stone replace air"}	200
+2026-12-30T00:59:28+00:00	before05	17259	17270	settle	{}	-
+2026-12-30T00:59:28+00:00	before05	17271	-	command	{"command":"execute if block 999 79 124 stone"}	200
+2026-12-30T00:59:28+00:00	before05	17272	17278	settle	{}	-
+2026-12-30T00:59:29+00:00	before05	17278	-	command	{"command":"execute if block 999 79 125 stone"}	200
+2026-12-30T00:59:29+00:00	before05	17281	17287	settle	{}	-
+2026-12-30T00:59:29+00:00	before05	17288	-	command	{"command":"execute if block 999 79 126 stone"}	200
+2026-12-30T00:59:29+00:00	before05	17289	17295	settle	{}	-
+2026-12-30T00:59:29+00:00	before05	17295	-	command	{"command":"execute if block 999 79 127 stone"}	200
+2026-12-30T00:59:30+00:00	before05	17297	17303	settle	{}	-
+2026-12-30T00:59:30+00:00	before05	17304	-	command	{"command":"execute if block 999 79 128 stone"}	200
+2026-12-30T00:59:30+00:00	before05	17305	17311	settle	{}	-
+2026-12-30T00:59:30+00:00	before05	17311	-	command	{"command":"execute if block 999 79 129 stone"}	200
+2026-12-30T00:59:30+00:00	before05	17313	17319	settle	{}	-
+2026-12-30T00:59:31+00:00	before05	17319	-	command	{"command":"tp @s 999.5 80 124.5 0 0"}	200
+2026-12-30T00:59:31+00:00	before05	17320	17336	settle	{}	-
+2026-12-30T00:59:31+00:00	before05	17336	-	command	{"command":"execute if block 1001 79 130 stone_bricks"}	200
+2026-12-30T00:59:32+00:00	before05	17337	17342	settle	{}	-
+2026-12-30T00:59:32+00:00	before05	17343	-	command	{"command":"execute if block 1000 79 130 stone_bricks"}	200
+2026-12-30T00:59:32+00:00	before05	17344	17349	settle	{}	-
+2026-12-30T00:59:32+00:00	before05	17350	-	command	{"command":"execute if block 999 79 130 stone_bricks"}	200
+2026-12-30T00:59:32+00:00	before05	17351	17356	settle	{}	-
+2026-12-30T00:59:32+00:00	before05	17357	-	command	{"command":"execute if block 998 79 130 stone_bricks"}	200
+2026-12-30T00:59:33+00:00	before05	17358	17363	settle	{}	-
+2026-12-30T00:59:33+00:00	before05	17363	-	command	{"command":"execute if block 997 79 130 stone_bricks"}	200
+2026-12-30T00:59:33+00:00	before05	17364	17370	settle	{}	-
+2026-12-30T00:59:33+00:00	before05	17370	-	command	{"command":"execute if block 1001 79 131 stone_bricks"}	200
+2026-12-30T00:59:33+00:00	before05	17372	17377	settle	{}	-
+2026-12-30T00:59:34+00:00	before05	17378	-	command	{"command":"execute if block 1000 79 131 stone_bricks"}	200
+2026-12-30T00:59:34+00:00	before05	17379	17385	settle	{}	-
+2026-12-30T00:59:34+00:00	before05	17385	-	command	{"command":"execute if block 999 79 131 stone_bricks"}	200
+2026-12-30T00:59:34+00:00	before05	17387	17392	settle	{}	-
+2026-12-30T00:59:34+00:00	before05	17392	-	command	{"command":"execute if block 998 79 131 stone_bricks"}	200
+2026-12-30T00:59:34+00:00	before05	17393	17399	settle	{}	-
+2026-12-30T00:59:35+00:00	before05	17399	-	command	{"command":"execute if block 997 79 131 stone_bricks"}	200
+2026-12-30T00:59:35+00:00	before05	17400	17405	settle	{}	-
+2026-12-30T00:59:35+00:00	before05	17405	-	command	{"command":"execute if block 1001 79 132 stone_bricks"}	200
+2026-12-30T00:59:35+00:00	before05	17406	17412	settle	{}	-
+2026-12-30T00:59:35+00:00	before05	17412	-	command	{"command":"execute if block 1000 79 132 stone_bricks"}	200
+2026-12-30T00:59:35+00:00	before05	17413	17418	settle	{}	-
+2026-12-30T00:59:36+00:00	before05	17418	-	command	{"command":"execute if block 999 79 132 stone_bricks"}	200
+2026-12-30T00:59:36+00:00	before05	17419	17426	settle	{}	-
+2026-12-30T00:59:36+00:00	before05	17427	-	command	{"command":"execute if block 998 79 132 stone_bricks"}	200
+2026-12-30T00:59:36+00:00	before05	17428	17433	settle	{}	-
+2026-12-30T00:59:36+00:00	before05	17434	-	command	{"command":"execute if block 997 79 132 stone_bricks"}	200
+2026-12-30T00:59:36+00:00	before05	17435	17440	settle	{}	-
+2026-12-30T00:59:37+00:00	before05	17440	-	command	{"command":"execute if block 1001 79 133 stone_bricks"}	200
+2026-12-30T00:59:37+00:00	before05	17441	17446	settle	{}	-
+2026-12-30T00:59:37+00:00	before05	17446	-	command	{"command":"execute if block 1000 79 133 stone_bricks"}	200
+2026-12-30T00:59:37+00:00	before05	17448	17454	settle	{}	-
+2026-12-30T00:59:37+00:00	before05	17454	-	command	{"command":"execute if block 999 79 133 stone_bricks"}	200
+2026-12-30T00:59:37+00:00	before05	17455	17461	settle	{}	-
+2026-12-30T00:59:38+00:00	before05	17461	-	command	{"command":"execute if block 998 79 133 stone_bricks"}	200
+2026-12-30T00:59:38+00:00	before05	17463	17468	settle	{}	-
+2026-12-30T00:59:38+00:00	before05	17468	-	command	{"command":"execute if block 997 79 133 stone_bricks"}	200
+2026-12-30T00:59:38+00:00	before05	17469	17475	settle	{}	-
+2026-12-30T00:59:38+00:00	before05	17476	17724	settle	{}	-
+2026-12-30T00:59:51+00:00	before05	17732	17733	frame	05v.png	-
+2026-12-30T01:00:32+00:00	f090	18549	-	key	{"action":"down","exact":false,"mapping":"key.forward"}	200
+2026-12-30T01:00:32+00:00	f090	18551	18571	settle	{}	-
+2026-12-30T01:00:33+00:00	f090	18572	-	key	{"action":"up","exact":false,"mapping":"key.forward"}	200
+2026-12-30T01:00:34+00:00	f090	18583	18584	frame	f090.png	-
+2026-12-30T01:00:34+00:00	f091	18587	-	look	{"pitch":16.0,"relative":true,"yaw":-18.0}	200
+2026-12-30T01:00:34+00:00	f091	18601	18602	frame	f091.png	-
+2026-12-30T01:00:42+00:00	f092	18741	-	look	{"pitch":-2.0,"relative":true,"yaw":-1.0}	200
+2026-12-30T01:00:42+00:00	f092	18753	18756	frame	f092.png	-
+2026-12-30T01:00:43+00:00	f093	18759	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:00:43+00:00	f093	18770	18772	frame	f093.png	-
+2026-12-30T01:00:50+00:00	f094	18910	-	look	{"pitch":4.0,"relative":true,"yaw":49.0}	200
+2026-12-30T01:00:51+00:00	f094	18922	18924	frame	f094.png	-
+2026-12-30T01:00:57+00:00	f095	19054	-	look	{"pitch":0.0,"relative":true,"yaw":3.0}	200
+2026-12-30T01:00:58+00:00	f095	19065	19066	frame	f095.png	-
+2026-12-30T01:01:05+00:00	f096	19215	-	key	{"action":"down","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:01:05+00:00	f096	19216	19306	settle	{}	-
+2026-12-30T01:01:10+00:00	f096	19311	19312	frame	f096m.png	-
+2026-12-30T01:01:10+00:00	f096	19315	19406	settle	{}	-
+2026-12-30T01:01:15+00:00	f096	19407	-	key	{"action":"up","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:01:15+00:00	f096	19419	19420	frame	f096.png	-
+2026-12-30T01:01:16+00:00	f097	19423	-	look	{"pitch":-4.0,"relative":true,"yaw":-52.0}	200
+2026-12-30T01:01:16+00:00	f097	19435	19436	frame	f097.png	-
+2026-12-30T01:01:23+00:00	f098	19576	-	look	{"pitch":4.0,"relative":true,"yaw":52.0}	200
+2026-12-30T01:01:24+00:00	f098	19588	19589	frame	f098.png	-
+2026-12-30T01:01:24+00:00	f099	19592	-	key	{"action":"down","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:01:24+00:00	f099	19593	19684	settle	{}	-
+2026-12-30T01:01:29+00:00	f099	19688	19689	frame	f099m.png	-
+2026-12-30T01:01:29+00:00	f099	19691	19782	settle	{}	-
+2026-12-30T01:01:34+00:00	f099	19782	-	key	{"action":"up","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:01:34+00:00	f099	19795	19795	frame	f099.png	-
+2026-12-30T01:01:35+00:00	f100	19798	-	look	{"pitch":-4.0,"relative":true,"yaw":-52.0}	200
+2026-12-30T01:01:35+00:00	f100	19811	19812	frame	f100.png	-
+2026-12-30T01:01:42+00:00	f101	19943	-	look	{"pitch":4.0,"relative":true,"yaw":52.0}	200
+2026-12-30T01:01:42+00:00	f101	19956	19957	frame	f101.png	-
+2026-12-30T01:01:43+00:00	f102	19963	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:01:43+00:00	f102	19964	19967	settle	{}	-
+2026-12-30T01:01:43+00:00	f102	19968	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:01:43+00:00	f102	19969	19972	settle	{}	-
+2026-12-30T01:01:43+00:00	f102	19973	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:01:44+00:00	f102	19984	19985	frame	f102.png	-
+2026-12-30T01:01:44+00:00	f103	19988	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:01:44+00:00	f103	19989	19992	settle	{}	-
+2026-12-30T01:01:44+00:00	f103	19992	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:01:44+00:00	f103	19993	19998	settle	{}	-
+2026-12-30T01:01:45+00:00	f103	19999	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:01:45+00:00	f103	20010	20011	frame	f103.png	-
+2026-12-30T01:01:46+00:00	f104	20016	-	look	{"pitch":-4.0,"relative":true,"yaw":-52.0}	200
+2026-12-30T01:01:46+00:00	f104	20030	20031	frame	f104.png	-
+2026-12-30T01:01:57+00:00	f105	20238	-	look	{"pitch":4.0,"relative":true,"yaw":52.0}	200
+2026-12-30T01:01:57+00:00	f105	20250	20251	frame	f105.png	-
+2026-12-30T01:01:57+00:00	f106	20254	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:01:57+00:00	f106	20255	20258	settle	{}	-
+2026-12-30T01:01:58+00:00	f106	20259	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:01:58+00:00	f106	20260	20263	settle	{}	-
+2026-12-30T01:01:58+00:00	f106	20264	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:01:58+00:00	f106	20275	20277	frame	f106.png	-
+2026-12-30T01:01:59+00:00	f107	20280	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:01:59+00:00	f107	20281	20284	settle	{}	-
+2026-12-30T01:01:59+00:00	f107	20285	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:01:59+00:00	f107	20286	20289	settle	{}	-
+2026-12-30T01:01:59+00:00	f107	20289	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:00+00:00	f107	20301	20302	frame	f107.png	-
+2026-12-30T01:02:00+00:00	f108	20305	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:00+00:00	f108	20307	20310	settle	{}	-
+2026-12-30T01:02:00+00:00	f108	20310	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:02:00+00:00	f108	20311	20314	settle	{}	-
+2026-12-30T01:02:00+00:00	f108	20315	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:01+00:00	f108	20328	20329	frame	f108.png	-
+2026-12-30T01:02:08+00:00	f109	20460	-	look	{"pitch":-4.0,"relative":true,"yaw":-52.0}	200
+2026-12-30T01:02:08+00:00	f109	20472	20473	frame	f109.png	-
+2026-12-30T01:02:17+00:00	f110	20640	-	look	{"pitch":4.0,"relative":true,"yaw":52.0}	200
+2026-12-30T01:02:17+00:00	f110	20653	20654	frame	f110.png	-
+2026-12-30T01:02:18+00:00	f111	20659	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:18+00:00	f111	20660	20663	settle	{}	-
+2026-12-30T01:02:18+00:00	f111	20663	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:02:18+00:00	f111	20665	20668	settle	{}	-
+2026-12-30T01:02:18+00:00	f111	20668	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:18+00:00	f111	20679	20680	frame	f111.png	-
+2026-12-30T01:02:19+00:00	f112	20684	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:19+00:00	f112	20685	20688	settle	{}	-
+2026-12-30T01:02:19+00:00	f112	20689	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:02:19+00:00	f112	20690	20693	settle	{}	-
+2026-12-30T01:02:19+00:00	f112	20694	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:20+00:00	f112	20707	20708	frame	f112.png	-
+2026-12-30T01:02:20+00:00	f113	20712	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:20+00:00	f113	20713	20717	settle	{}	-
+2026-12-30T01:02:21+00:00	f113	20717	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:02:21+00:00	f113	20719	20722	settle	{}	-
+2026-12-30T01:02:21+00:00	f113	20722	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:21+00:00	f113	20735	20736	frame	f113.png	-
+2026-12-30T01:02:28+00:00	f114	20856	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:28+00:00	f114	20857	20860	settle	{}	-
+2026-12-30T01:02:28+00:00	f114	20860	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:02:28+00:00	f114	20861	20865	settle	{}	-
+2026-12-30T01:02:28+00:00	f114	20865	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:28+00:00	f114	20877	20878	frame	f114.png	-
+2026-12-30T01:02:29+00:00	f115	20883	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:29+00:00	f115	20884	20887	settle	{}	-
+2026-12-30T01:02:29+00:00	f115	20888	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:02:29+00:00	f115	20889	20893	settle	{}	-
+2026-12-30T01:02:29+00:00	f115	20893	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:30+00:00	f115	20904	20905	frame	f115.png	-
+2026-12-30T01:02:30+00:00	f116	20909	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:30+00:00	f116	20910	20913	settle	{}	-
+2026-12-30T01:02:30+00:00	f116	20913	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:02:30+00:00	f116	20915	20918	settle	{}	-
+2026-12-30T01:02:31+00:00	f116	20918	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:31+00:00	f116	20931	20932	frame	f116.png	-
+2026-12-30T01:02:31+00:00	f117	20935	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:31+00:00	f117	20936	20939	settle	{}	-
+2026-12-30T01:02:32+00:00	f117	20939	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:02:32+00:00	f117	20940	20944	settle	{}	-
+2026-12-30T01:02:32+00:00	f117	20944	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:32+00:00	f117	20956	20957	frame	f117.png	-
+2026-12-30T01:02:41+00:00	f118	21134	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:41+00:00	f118	21136	21139	settle	{}	-
+2026-12-30T01:02:42+00:00	f118	21139	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:02:42+00:00	f118	21141	21144	settle	{}	-
+2026-12-30T01:02:42+00:00	f118	21144	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:42+00:00	f118	21157	21158	frame	f118.png	-
+2026-12-30T01:02:43+00:00	f119	21161	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:43+00:00	f119	21162	21165	settle	{}	-
+2026-12-30T01:02:43+00:00	f119	21166	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:02:43+00:00	f119	21167	21170	settle	{}	-
+2026-12-30T01:02:43+00:00	f119	21170	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:44+00:00	f119	21182	21183	frame	f119.png	-
+2026-12-30T01:02:44+00:00	f120	21186	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:44+00:00	f120	21188	21191	settle	{}	-
+2026-12-30T01:02:44+00:00	f120	21191	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:02:44+00:00	f120	21192	21195	settle	{}	-
+2026-12-30T01:02:44+00:00	f120	21196	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:45+00:00	f120	21207	21208	frame	f120.png	-
+2026-12-30T01:02:45+00:00	f121	21211	-	look	{"pitch":-4.0,"relative":true,"yaw":-52.0}	200
+2026-12-30T01:02:46+00:00	f121	21222	21223	frame	f121.png	-
+2026-12-30T01:02:53+00:00	f122	21356	-	look	{"pitch":4.0,"relative":true,"yaw":52.0}	200
+2026-12-30T01:02:53+00:00	f122	21369	21370	frame	f122.png	-
+2026-12-30T01:02:53+00:00	f123	21373	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:53+00:00	f123	21375	21378	settle	{}	-
+2026-12-30T01:02:54+00:00	f123	21379	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:02:54+00:00	f123	21379	21382	settle	{}	-
+2026-12-30T01:02:54+00:00	f123	21383	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:54+00:00	f123	21395	21395	frame	f123.png	-
+2026-12-30T01:02:55+00:00	f124	21399	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:55+00:00	f124	21400	21403	settle	{}	-
+2026-12-30T01:02:55+00:00	f124	21404	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:02:55+00:00	f124	21405	21408	settle	{}	-
+2026-12-30T01:02:55+00:00	f124	21409	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:56+00:00	f124	21422	21423	frame	f124.png	-
+2026-12-30T01:02:56+00:00	f125	21427	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:56+00:00	f125	21428	21431	settle	{}	-
+2026-12-30T01:02:56+00:00	f125	21431	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:02:56+00:00	f125	21432	21435	settle	{}	-
+2026-12-30T01:02:57+00:00	f125	21437	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:02:57+00:00	f125	21449	21450	frame	f125.png	-
+2026-12-30T01:03:05+00:00	f126	21607	-	look	{"pitch":-4.0,"relative":true,"yaw":-52.0}	200
+2026-12-30T01:03:05+00:00	f126	21619	21620	frame	f126.png	-
+2026-12-30T01:03:14+00:00	f127	21777	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:03:14+00:00	f127	21789	21790	frame	f127.png	-
+2026-12-30T01:03:20+00:00	f128	21906	-	raw-key	{"action":"click","key":"key.keyboard.1"}	200
+2026-12-30T01:03:20+00:00	f128	21919	21920	frame	f128.png	-
+2026-12-30T01:03:21+00:00	f129	21923	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:03:21+00:00	f129	21935	21936	frame	f129.png	-
+2026-12-30T01:03:35+00:00	f130	22199	-	look	{"pitch":4.0,"relative":true,"yaw":52.0}	200
+2026-12-30T01:03:35+00:00	f130	22211	22212	frame	f130.png	-
+2026-12-30T01:03:35+00:00	f131	22215	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:35+00:00	f131	22216	22219	settle	{}	-
+2026-12-30T01:03:36+00:00	f131	22220	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:03:36+00:00	f131	22220	22223	settle	{}	-
+2026-12-30T01:03:36+00:00	f131	22223	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:36+00:00	f131	22237	22240	frame	f131.png	-
+2026-12-30T01:03:37+00:00	f132	22244	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:37+00:00	f132	22247	22250	settle	{}	-
+2026-12-30T01:03:37+00:00	f132	22251	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:03:37+00:00	f132	22252	22256	settle	{}	-
+2026-12-30T01:03:37+00:00	f132	22256	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:38+00:00	f132	22268	22269	frame	f132.png	-
+2026-12-30T01:03:38+00:00	f133	22272	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:38+00:00	f133	22273	22277	settle	{}	-
+2026-12-30T01:03:39+00:00	f133	22277	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:03:39+00:00	f133	22278	22282	settle	{}	-
+2026-12-30T01:03:39+00:00	f133	22283	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:39+00:00	f133	22296	22297	frame	f133.png	-
+2026-12-30T01:03:46+00:00	f134	22422	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:46+00:00	f134	22423	22426	settle	{}	-
+2026-12-30T01:03:46+00:00	f134	22427	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:03:46+00:00	f134	22428	22431	settle	{}	-
+2026-12-30T01:03:46+00:00	f134	22432	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:47+00:00	f134	22445	22446	frame	f134.png	-
+2026-12-30T01:03:47+00:00	f135	22450	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:47+00:00	f135	22451	22454	settle	{}	-
+2026-12-30T01:03:47+00:00	f135	22454	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:03:47+00:00	f135	22456	22459	settle	{}	-
+2026-12-30T01:03:48+00:00	f135	22459	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:48+00:00	f135	22471	22473	frame	f135.png	-
+2026-12-30T01:03:48+00:00	f136	22476	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:49+00:00	f136	22477	22480	settle	{}	-
+2026-12-30T01:03:49+00:00	f136	22481	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:03:49+00:00	f136	22483	22487	settle	{}	-
+2026-12-30T01:03:49+00:00	f136	22488	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:49+00:00	f136	22500	22501	frame	f136.png	-
+2026-12-30T01:03:50+00:00	f137	22505	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:50+00:00	f137	22506	22510	settle	{}	-
+2026-12-30T01:03:50+00:00	f137	22512	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:03:50+00:00	f137	22516	22519	settle	{}	-
+2026-12-30T01:03:51+00:00	f137	22521	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:51+00:00	f137	22534	22536	frame	f137.png	-
+2026-12-30T01:03:58+00:00	f138	22677	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:59+00:00	f138	22678	22681	settle	{}	-
+2026-12-30T01:03:59+00:00	f138	22682	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:03:59+00:00	f138	22683	22686	settle	{}	-
+2026-12-30T01:03:59+00:00	f138	22686	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:03:59+00:00	f138	22698	22699	frame	f138.png	-
+2026-12-30T01:04:00+00:00	f139	22702	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:00+00:00	f139	22703	22706	settle	{}	-
+2026-12-30T01:04:00+00:00	f139	22707	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:04:00+00:00	f139	22708	22712	settle	{}	-
+2026-12-30T01:04:00+00:00	f139	22712	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:01+00:00	f139	22725	22727	frame	f139.png	-
+2026-12-30T01:04:01+00:00	f140	22730	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:01+00:00	f140	22731	22734	settle	{}	-
+2026-12-30T01:04:01+00:00	f140	22735	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:04:01+00:00	f140	22736	22739	settle	{}	-
+2026-12-30T01:04:02+00:00	f140	22739	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:02+00:00	f140	22751	22752	frame	f140.png	-
+2026-12-30T01:04:02+00:00	f141	22755	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:02+00:00	f141	22756	22759	settle	{}	-
+2026-12-30T01:04:03+00:00	f141	22760	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:04:03+00:00	f141	22761	22764	settle	{}	-
+2026-12-30T01:04:03+00:00	f141	22765	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:03+00:00	f141	22778	22780	frame	f141.png	-
+2026-12-30T01:04:11+00:00	f142	22927	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:11+00:00	f142	22928	22931	settle	{}	-
+2026-12-30T01:04:11+00:00	f142	22931	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:04:11+00:00	f142	22932	22935	settle	{}	-
+2026-12-30T01:04:12+00:00	f142	22936	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:12+00:00	f142	22950	22952	frame	f142.png	-
+2026-12-30T01:04:12+00:00	f143	22955	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:12+00:00	f143	22956	22959	settle	{}	-
+2026-12-30T01:04:13+00:00	f143	22959	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:04:13+00:00	f143	22959	22963	settle	{}	-
+2026-12-30T01:04:13+00:00	f143	22963	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:13+00:00	f143	22975	22977	frame	f143.png	-
+2026-12-30T01:04:14+00:00	f144	22980	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:14+00:00	f144	22982	22986	settle	{}	-
+2026-12-30T01:04:14+00:00	f144	22986	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:04:14+00:00	f144	22987	22991	settle	{}	-
+2026-12-30T01:04:14+00:00	f144	22991	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:15+00:00	f144	23003	23004	frame	f144.png	-
+2026-12-30T01:04:15+00:00	f145	23008	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:15+00:00	f145	23009	23013	settle	{}	-
+2026-12-30T01:04:15+00:00	f145	23013	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:04:15+00:00	f145	23014	23018	settle	{}	-
+2026-12-30T01:04:16+00:00	f145	23018	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:16+00:00	f145	23031	23033	frame	f145.png	-
+2026-12-30T01:04:22+00:00	f146	23154	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:22+00:00	f146	23156	23159	settle	{}	-
+2026-12-30T01:04:23+00:00	f146	23160	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:04:23+00:00	f146	23161	23164	settle	{}	-
+2026-12-30T01:04:23+00:00	f146	23165	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:04:23+00:00	f146	23177	23178	frame	f146.png	-
+2026-12-30T01:04:24+00:00	f147	23181	-	look	{"pitch":-4.0,"relative":true,"yaw":-52.0}	200
+2026-12-30T01:04:24+00:00	f147	23192	23194	frame	f147.png	-
+2026-12-30T01:04:30+00:00	f148	23316	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:04:31+00:00	f148	23327	23328	frame	f148.png	-
+2026-12-30T01:04:55+00:00	after05	23805	-	command	{"command":"data get block 1000 80 132"}	200
+2026-12-30T01:04:55+00:00	after05	23806	23809	settle	{}	-
+2026-12-30T01:04:55+00:00	after05	23809	-	command	{"command":"data get block 998 80 132"}	200
+2026-12-30T01:04:55+00:00	after05	23811	23813	settle	{}	-
+2026-12-30T01:04:55+00:00	after05	23813	-	command	{"command":"execute if block 1001 79 130 stone_bricks if block 1000 79 130 stone_bricks if block 999 79 130 stone_bricks if block 998 79 130 stone_bricks if block 997 79 130 stone_bricks if block 1001 79 131 stone_bricks"}	200
+2026-12-30T01:04:55+00:00	after05	23815	23817	settle	{}	-
+2026-12-30T01:04:56+00:00	after05	23817	-	command	{"command":"execute if block 1000 79 131 stone_bricks if block 999 79 131 stone_bricks if block 998 79 131 stone_bricks if block 997 79 131 stone_bricks if block 1001 79 132 stone_bricks if block 1000 79 132 stone_bricks"}	200
+2026-12-30T01:04:56+00:00	after05	23819	23822	settle	{}	-
+2026-12-30T01:04:56+00:00	after05	23822	-	command	{"command":"execute if block 999 79 132 stone_bricks if block 998 79 132 stone_bricks if block 997 79 132 stone_bricks if block 1001 79 133 stone_bricks if block 1000 79 133 stone_bricks if block 999 79 133 stone_bricks"}	200
+2026-12-30T01:04:56+00:00	after05	23824	23826	settle	{}	-
+2026-12-30T01:04:56+00:00	after05	23826	-	command	{"command":"execute if block 998 79 133 stone_bricks if block 997 79 133 stone_bricks if block 1001 80 130 oak_fence if block 1000 80 130 air if block 999 80 130 air if block 998 80 130 air if block 997 80 130 oak_fence"}	200
+2026-12-30T01:04:56+00:00	after05	23828	23830	settle	{}	-
+2026-12-30T01:04:56+00:00	after05	23830	-	command	{"command":"execute if block 1001 80 131 air if block 1000 80 131 air if block 999 80 131 stone_bricks if block 998 80 131 air if block 997 80 131 air if block 1001 80 132 stone_bricks if block 1000 80 132 create:depot"}	200
+2026-12-30T01:04:56+00:00	after05	23832	23834	settle	{}	-
+2026-12-30T01:04:56+00:00	after05	23834	-	command	{"command":"execute if block 999 80 132 water[level=0] if block 998 80 132 create:encased_fan[facing=east] if block 997 80 132 create:hand_crank[facing=west] if block 1001 80 133 oak_fence if block 1000 80 133 air"}	200
+2026-12-30T01:04:56+00:00	after05	23835	23837	settle	{}	-
+2026-12-30T01:04:57+00:00	after05	23838	-	command	{"command":"execute if block 999 80 133 stone_bricks if block 998 80 133 air if block 997 80 133 oak_fence if block 1001 81 130 oak_fence if block 1000 81 130 air if block 999 81 130 air if block 998 81 130 air"}	200
+2026-12-30T01:04:57+00:00	after05	23839	23841	settle	{}	-
+2026-12-30T01:04:57+00:00	after05	23842	-	command	{"command":"execute if block 997 81 130 oak_fence if block 1001 81 131 air if block 1000 81 131 air if block 999 81 131 air if block 998 81 131 air if block 997 81 131 air if block 1001 81 132 air if block 1000 81 132 air"}	200
+2026-12-30T01:04:57+00:00	after05	23843	23845	settle	{}	-
+2026-12-30T01:04:57+00:00	after05	23846	-	command	{"command":"execute if block 999 81 132 air if block 998 81 132 air if block 997 81 132 air if block 1001 81 133 oak_fence if block 1000 81 133 air if block 999 81 133 air if block 998 81 133 air if block 997 81 133 oak_fence"}	200
+2026-12-30T01:04:57+00:00	after05	23847	23850	settle	{}	-
+2026-12-30T01:04:57+00:00	after05	23850	-	command	{"command":"execute if block 1001 82 130 oak_fence if block 997 82 130 oak_fence if block 1001 82 133 oak_fence if block 997 82 133 oak_fence if block 1001 83 130 spruce_slab[type=bottom] if block 1000 83 130 spruce_slab[type=bottom]"}	200
+2026-12-30T01:04:57+00:00	after05	23851	23853	settle	{}	-
+2026-12-30T01:04:57+00:00	after05	23854	-	command	{"command":"execute if block 999 83 130 spruce_slab[type=bottom] if block 998 83 130 spruce_slab[type=bottom] if block 997 83 130 spruce_slab[type=bottom] if block 1001 83 131 spruce_slab[type=bottom]"}	200
+2026-12-30T01:04:57+00:00	after05	23855	23858	settle	{}	-
+2026-12-30T01:04:58+00:00	after05	23858	-	command	{"command":"execute if block 1000 83 131 spruce_slab[type=bottom] if block 999 83 131 spruce_slab[type=bottom] if block 998 83 131 spruce_slab[type=bottom] if block 997 83 131 spruce_slab[type=bottom]"}	200
+2026-12-30T01:04:58+00:00	after05	23859	23861	settle	{}	-
+2026-12-30T01:04:58+00:00	after05	23862	-	command	{"command":"execute if block 1001 83 132 spruce_slab[type=bottom] if block 1000 83 132 spruce_slab[type=bottom] if block 999 83 132 spruce_slab[type=bottom] if block 998 83 132 spruce_slab[type=bottom]"}	200
+2026-12-30T01:04:58+00:00	after05	23863	23865	settle	{}	-
+2026-12-30T01:04:58+00:00	after05	23865	-	command	{"command":"execute if block 997 83 132 spruce_slab[type=bottom] if block 1001 83 133 spruce_slab[type=bottom] if block 1000 83 133 spruce_slab[type=bottom] if block 999 83 133 spruce_slab[type=bottom]"}	200
+2026-12-30T01:04:58+00:00	after05	23867	23869	settle	{}	-
+2026-12-30T01:04:58+00:00	after05	23870	-	command	{"command":"execute if block 998 83 133 spruce_slab[type=bottom] if block 997 83 133 spruce_slab[type=bottom] if entity @s[gamemode=survival]"}	200
+2026-12-30T01:04:58+00:00	after05	23871	23873	settle	{}	-
+2026-12-30T01:04:58+00:00	before06	23874	-	command	{"command":"gamemode creative @s"}	200
+2026-12-30T01:04:58+00:00	before06	23876	-	command	{"command":"clear @s"}	200
+2026-12-30T01:04:59+00:00	before06	23877	-	command	{"command":"tp @s 1239.5 84 124.5 0 0"}	200
+2026-12-30T01:04:59+00:00	before06	23878	23955	settle	{}	-
+2026-12-30T01:05:02+00:00	before06	23955	-	command	{"command":"fill 1202 79 92 1278 79 166 stone"}	200
+2026-12-30T01:05:03+00:00	before06	23957	23971	settle	{}	-
+2026-12-30T01:05:03+00:00	before06	23972	-	command	{"command":"tp @s 1239.5 80 124.5 0 0"}	200
+2026-12-30T01:05:03+00:00	before06	23975	23979	settle	{}	-
+2026-12-30T01:05:04+00:00	before06	23980	-	command	{"command":"setblock 1241 79 130 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23981	-	command	{"command":"setblock 1240 79 130 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23980	-	command	{"command":"setblock 1239 79 130 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23981	-	command	{"command":"setblock 1238 79 130 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23982	-	command	{"command":"setblock 1237 79 130 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23983	-	command	{"command":"setblock 1241 79 131 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23984	-	command	{"command":"setblock 1240 79 131 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23987	-	command	{"command":"setblock 1239 79 131 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23988	-	command	{"command":"setblock 1238 79 131 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23989	-	command	{"command":"setblock 1237 79 131 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23990	-	command	{"command":"setblock 1241 79 132 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23991	-	command	{"command":"setblock 1240 79 132 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23992	-	command	{"command":"setblock 1239 79 132 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23993	-	command	{"command":"setblock 1238 79 132 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23994	-	command	{"command":"setblock 1237 79 132 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23995	-	command	{"command":"setblock 1241 79 133 stone_bricks"}	200
+2026-12-30T01:05:04+00:00	before06	23997	-	command	{"command":"setblock 1240 79 133 stone_bricks"}	200
+2026-12-30T01:05:05+00:00	before06	23998	-	command	{"command":"setblock 1239 79 133 stone_bricks"}	200
+2026-12-30T01:05:05+00:00	before06	23999	-	command	{"command":"setblock 1238 79 133 stone_bricks"}	200
+2026-12-30T01:05:05+00:00	before06	24000	-	command	{"command":"setblock 1237 79 133 stone_bricks"}	200
+2026-12-30T01:05:05+00:00	before06	24001	-	command	{"command":"setblock 1241 80 130 oak_fence"}	200
+2026-12-30T01:05:05+00:00	before06	24002	-	command	{"command":"setblock 1237 80 130 oak_fence"}	200
+2026-12-30T01:05:05+00:00	before06	24003	-	command	{"command":"setblock 1241 80 132 stone_bricks"}	200
+2026-12-30T01:05:05+00:00	before06	24004	-	command	{"command":"setblock 1240 80 132 create:depot"}	200
+2026-12-30T01:05:05+00:00	before06	24005	-	command	{"command":"setblock 1239 80 132 coppermine:blast_grate"}	200
+2026-12-30T01:05:05+00:00	before06	24006	-	command	{"command":"setblock 1238 80 132 create:encased_fan[facing=east]"}	200
+2026-12-30T01:05:05+00:00	before06	24007	-	command	{"command":"setblock 1241 80 133 oak_fence"}	200
+2026-12-30T01:05:05+00:00	before06	24009	-	command	{"command":"setblock 1237 80 133 oak_fence"}	200
+2026-12-30T01:05:05+00:00	before06	24010	-	command	{"command":"setblock 1241 81 130 oak_fence"}	200
+2026-12-30T01:05:05+00:00	before06	24012	-	command	{"command":"setblock 1237 81 130 oak_fence"}	200
+2026-12-30T01:05:05+00:00	before06	24013	-	command	{"command":"setblock 1240 81 132 stone_brick_slab[type=bottom]"}	200
+2026-12-30T01:05:05+00:00	before06	24014	-	command	{"command":"setblock 1241 81 133 oak_fence"}	200
+2026-12-30T01:05:05+00:00	before06	24016	-	command	{"command":"setblock 1237 81 133 oak_fence"}	200
+2026-12-30T01:05:06+00:00	before06	24017	-	command	{"command":"setblock 1241 82 130 oak_fence"}	200
+2026-12-30T01:05:06+00:00	before06	24019	-	command	{"command":"setblock 1237 82 130 oak_fence"}	200
+2026-12-30T01:05:06+00:00	before06	24020	-	command	{"command":"setblock 1241 82 133 oak_fence"}	200
+2026-12-30T01:05:06+00:00	before06	24021	-	command	{"command":"setblock 1237 82 133 oak_fence"}	200
+2026-12-30T01:05:06+00:00	before06	24022	-	command	{"command":"setblock 1237 80 132 create:hand_crank[facing=west]"}	200
+2026-12-30T01:05:06+00:00	before06	24024	-	command	{"command":"fill 1237 83 130 1241 83 133 spruce_slab[type=bottom]"}	200
+2026-12-30T01:05:06+00:00	before06	24025	-	command	{"command":"item replace entity @s hotbar.0 with sand 1"}	200
+2026-12-30T01:05:06+00:00	before06	24026	-	command	{"command":"item replace entity @s hotbar.1 with sand 1"}	200
+2026-12-30T01:05:06+00:00	before06	24028	-	command	{"command":"gamemode survival @s"}	200
+2026-12-30T01:05:06+00:00	before06	24029	24051	settle	{}	-
+2026-12-30T01:05:07+00:00	before06	24052	-	command	{"command":"execute if block 1241 79 130 stone_bricks if block 1240 79 130 stone_bricks if block 1239 79 130 stone_bricks if block 1238 79 130 stone_bricks if block 1237 79 130 stone_bricks if block 1241 79 131 stone_bricks"}	200
+2026-12-30T01:05:07+00:00	before06	24053	24055	settle	{}	-
+2026-12-30T01:05:07+00:00	before06	24056	-	command	{"command":"execute if block 1240 79 131 stone_bricks if block 1239 79 131 stone_bricks if block 1238 79 131 stone_bricks if block 1237 79 131 stone_bricks if block 1241 79 132 stone_bricks if block 1240 79 132 stone_bricks"}	200
+2026-12-30T01:05:08+00:00	before06	24057	24059	settle	{}	-
+2026-12-30T01:05:08+00:00	before06	24060	-	command	{"command":"execute if block 1239 79 132 stone_bricks if block 1238 79 132 stone_bricks if block 1237 79 132 stone_bricks if block 1241 79 133 stone_bricks if block 1240 79 133 stone_bricks if block 1239 79 133 stone_bricks"}	200
+2026-12-30T01:05:08+00:00	before06	24061	24063	settle	{}	-
+2026-12-30T01:05:08+00:00	before06	24063	-	command	{"command":"execute if block 1238 79 133 stone_bricks if block 1237 79 133 stone_bricks if block 1241 80 130 oak_fence if block 1240 80 130 air if block 1239 80 130 air if block 1238 80 130 air if block 1237 80 130 oak_fence"}	200
+2026-12-30T01:05:08+00:00	before06	24066	24069	settle	{}	-
+2026-12-30T01:05:08+00:00	before06	24069	-	command	{"command":"execute if block 1241 80 131 air if block 1240 80 131 air if block 1239 80 131 air if block 1238 80 131 air if block 1237 80 131 air if block 1241 80 132 stone_bricks if block 1240 80 132 create:depot"}	200
+2026-12-30T01:05:08+00:00	before06	24070	24072	settle	{}	-
+2026-12-30T01:05:08+00:00	before06	24073	-	command	{"command":"execute if block 1239 80 132 coppermine:blast_grate if block 1238 80 132 create:encased_fan[facing=east] if block 1237 80 132 create:hand_crank[facing=west] if block 1241 80 133 oak_fence if block 1240 80 133 air"}	200
+2026-12-30T01:05:08+00:00	before06	24075	24077	settle	{}	-
+2026-12-30T01:05:09+00:00	before06	24077	-	command	{"command":"execute if block 1239 80 133 air if block 1238 80 133 air if block 1237 80 133 oak_fence if block 1241 81 130 oak_fence if block 1240 81 130 air if block 1239 81 130 air if block 1238 81 130 air"}	200
+2026-12-30T01:05:09+00:00	before06	24083	24085	settle	{}	-
+2026-12-30T01:05:09+00:00	before06	24085	-	command	{"command":"execute if block 1237 81 130 oak_fence if block 1241 81 131 air if block 1240 81 131 air if block 1239 81 131 air if block 1238 81 131 air if block 1237 81 131 air if block 1241 81 132 air"}	200
+2026-12-30T01:05:09+00:00	before06	24086	24088	settle	{}	-
+2026-12-30T01:05:09+00:00	before06	24089	-	command	{"command":"execute if block 1240 81 132 stone_brick_slab[type=bottom] if block 1239 81 132 air if block 1238 81 132 air if block 1237 81 132 air if block 1241 81 133 oak_fence if block 1240 81 133 air if block 1239 81 133 air"}	200
+2026-12-30T01:05:09+00:00	before06	24090	24092	settle	{}	-
+2026-12-30T01:05:09+00:00	before06	24093	-	command	{"command":"execute if block 1238 81 133 air if block 1237 81 133 oak_fence if block 1241 82 130 oak_fence if block 1237 82 130 oak_fence if block 1241 82 133 oak_fence if block 1237 82 133 oak_fence"}	200
+2026-12-30T01:05:09+00:00	before06	24094	24096	settle	{}	-
+2026-12-30T01:05:09+00:00	before06	24097	-	command	{"command":"execute if block 1241 83 130 spruce_slab[type=bottom] if block 1240 83 130 spruce_slab[type=bottom] if block 1239 83 130 spruce_slab[type=bottom] if block 1238 83 130 spruce_slab[type=bottom]"}	200
+2026-12-30T01:05:10+00:00	before06	24099	24101	settle	{}	-
+2026-12-30T01:05:10+00:00	before06	24100	-	command	{"command":"execute if block 1237 83 130 spruce_slab[type=bottom] if block 1241 83 131 spruce_slab[type=bottom] if block 1240 83 131 spruce_slab[type=bottom] if block 1239 83 131 spruce_slab[type=bottom]"}	200
+2026-12-30T01:05:10+00:00	before06	24101	24103	settle	{}	-
+2026-12-30T01:05:10+00:00	before06	24103	-	command	{"command":"execute if block 1238 83 131 spruce_slab[type=bottom] if block 1237 83 131 spruce_slab[type=bottom] if block 1241 83 132 spruce_slab[type=bottom] if block 1240 83 132 spruce_slab[type=bottom]"}	200
+2026-12-30T01:05:10+00:00	before06	24106	24108	settle	{}	-
+2026-12-30T01:05:10+00:00	before06	24109	-	command	{"command":"execute if block 1239 83 132 spruce_slab[type=bottom] if block 1238 83 132 spruce_slab[type=bottom] if block 1237 83 132 spruce_slab[type=bottom] if block 1241 83 133 spruce_slab[type=bottom]"}	200
+2026-12-30T01:05:10+00:00	before06	24110	24112	settle	{}	-
+2026-12-30T01:05:10+00:00	before06	24113	-	command	{"command":"execute if block 1240 83 133 spruce_slab[type=bottom] if block 1239 83 133 spruce_slab[type=bottom] if block 1238 83 133 spruce_slab[type=bottom] if block 1237 83 133 spruce_slab[type=bottom] if entity @s[gamemode=survival]"}	200
+2026-12-30T01:05:10+00:00	before06	24114	24116	settle	{}	-
+2026-12-30T01:05:11+00:00	before06	24117	24366	settle	{}	-
+2026-12-30T01:05:23+00:00	before06	24372	24373	frame	06.png	-
+2026-12-30T01:06:00+00:00	f149	25108	-	key	{"action":"down","exact":false,"mapping":"key.forward"}	200
+2026-12-30T01:06:00+00:00	f149	25109	25129	settle	{}	-
+2026-12-30T01:06:01+00:00	f149	25129	-	key	{"action":"up","exact":false,"mapping":"key.forward"}	200
+2026-12-30T01:06:02+00:00	f149	25142	25143	frame	f149.png	-
+2026-12-30T01:06:02+00:00	f150	25146	-	look	{"pitch":14.0,"relative":true,"yaw":-19.0}	200
+2026-12-30T01:06:02+00:00	f150	25158	25160	frame	f150.png	-
+2026-12-30T01:06:09+00:00	f151	25294	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:06:10+00:00	f151	25306	25308	frame	f151.png	-
+2026-12-30T01:06:17+00:00	f152	25441	-	look	{"pitch":4.0,"relative":true,"yaw":52.0}	200
+2026-12-30T01:06:17+00:00	f152	25454	25455	frame	f152.png	-
+2026-12-30T01:06:24+00:00	f153	25582	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:24+00:00	f153	25583	25586	settle	{}	-
+2026-12-30T01:06:24+00:00	f153	25587	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:06:24+00:00	f153	25588	25592	settle	{}	-
+2026-12-30T01:06:24+00:00	f153	25592	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:25+00:00	f153	25604	25606	frame	f153.png	-
+2026-12-30T01:06:25+00:00	f154	25609	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:25+00:00	f154	25610	25613	settle	{}	-
+2026-12-30T01:06:25+00:00	f154	25614	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:06:25+00:00	f154	25615	25618	settle	{}	-
+2026-12-30T01:06:26+00:00	f154	25618	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:26+00:00	f154	25631	25632	frame	f154.png	-
+2026-12-30T01:06:26+00:00	f155	25636	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:27+00:00	f155	25637	25641	settle	{}	-
+2026-12-30T01:06:27+00:00	f155	25642	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:06:27+00:00	f155	25643	25646	settle	{}	-
+2026-12-30T01:06:27+00:00	f155	25647	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:27+00:00	f155	25659	25660	frame	f155.png	-
+2026-12-30T01:06:28+00:00	f156	25663	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:28+00:00	f156	25664	25667	settle	{}	-
+2026-12-30T01:06:28+00:00	f156	25667	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:06:28+00:00	f156	25668	25671	settle	{}	-
+2026-12-30T01:06:28+00:00	f156	25672	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:29+00:00	f156	25684	25685	frame	f156.png	-
+2026-12-30T01:06:36+00:00	f157	25834	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:36+00:00	f157	25835	25838	settle	{}	-
+2026-12-30T01:06:37+00:00	f157	25839	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:06:37+00:00	f157	25840	25844	settle	{}	-
+2026-12-30T01:06:37+00:00	f157	25844	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:37+00:00	f157	25856	25857	frame	f157.png	-
+2026-12-30T01:06:38+00:00	f158	25861	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:38+00:00	f158	25862	25865	settle	{}	-
+2026-12-30T01:06:38+00:00	f158	25865	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:06:38+00:00	f158	25866	25869	settle	{}	-
+2026-12-30T01:06:38+00:00	f158	25870	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:39+00:00	f158	25882	25883	frame	f158.png	-
+2026-12-30T01:06:39+00:00	f159	25886	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:39+00:00	f159	25887	25890	settle	{}	-
+2026-12-30T01:06:39+00:00	f159	25891	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:06:39+00:00	f159	25892	25897	settle	{}	-
+2026-12-30T01:06:40+00:00	f159	25898	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:40+00:00	f159	25909	25910	frame	f159.png	-
+2026-12-30T01:06:40+00:00	f160	25914	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:40+00:00	f160	25915	25918	settle	{}	-
+2026-12-30T01:06:41+00:00	f160	25919	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:06:41+00:00	f160	25920	25923	settle	{}	-
+2026-12-30T01:06:41+00:00	f160	25924	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:41+00:00	f160	25936	25937	frame	f160.png	-
+2026-12-30T01:06:49+00:00	f161	26077	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:49+00:00	f161	26078	26081	settle	{}	-
+2026-12-30T01:06:49+00:00	f161	26082	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:06:49+00:00	f161	26083	26086	settle	{}	-
+2026-12-30T01:06:49+00:00	f161	26086	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:49+00:00	f161	26098	26100	frame	f161.png	-
+2026-12-30T01:06:50+00:00	f162	26104	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:50+00:00	f162	26105	26108	settle	{}	-
+2026-12-30T01:06:50+00:00	f162	26108	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:06:50+00:00	f162	26109	26112	settle	{}	-
+2026-12-30T01:06:50+00:00	f162	26114	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:51+00:00	f162	26125	26127	frame	f162.png	-
+2026-12-30T01:06:51+00:00	f163	26130	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:51+00:00	f163	26131	26135	settle	{}	-
+2026-12-30T01:06:51+00:00	f163	26135	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:06:51+00:00	f163	26136	26139	settle	{}	-
+2026-12-30T01:06:52+00:00	f163	26140	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:52+00:00	f163	26152	26153	frame	f163.png	-
+2026-12-30T01:06:52+00:00	f164	26156	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:53+00:00	f164	26158	26162	settle	{}	-
+2026-12-30T01:06:53+00:00	f164	26163	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:06:53+00:00	f164	26164	26167	settle	{}	-
+2026-12-30T01:06:53+00:00	f164	26168	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:06:53+00:00	f164	26179	26180	frame	f164.png	-
+2026-12-30T01:07:00+00:00	f165	26306	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:00+00:00	f165	26307	26310	settle	{}	-
+2026-12-30T01:07:00+00:00	f165	26311	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:07:00+00:00	f165	26312	26316	settle	{}	-
+2026-12-30T01:07:00+00:00	f165	26316	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:01+00:00	f165	26329	26330	frame	f165.png	-
+2026-12-30T01:07:01+00:00	f166	26333	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:01+00:00	f166	26334	26337	settle	{}	-
+2026-12-30T01:07:02+00:00	f166	26338	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:07:02+00:00	f166	26339	26342	settle	{}	-
+2026-12-30T01:07:02+00:00	f166	26343	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:02+00:00	f166	26354	26355	frame	f166.png	-
+2026-12-30T01:07:03+00:00	f167	26359	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:03+00:00	f167	26360	26363	settle	{}	-
+2026-12-30T01:07:03+00:00	f167	26363	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:07:03+00:00	f167	26364	26367	settle	{}	-
+2026-12-30T01:07:03+00:00	f167	26367	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:03+00:00	f167	26381	26382	frame	f167.png	-
+2026-12-30T01:07:04+00:00	f168	26385	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:04+00:00	f168	26387	26391	settle	{}	-
+2026-12-30T01:07:04+00:00	f168	26391	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:07:04+00:00	f168	26392	26395	settle	{}	-
+2026-12-30T01:07:04+00:00	f168	26396	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:05+00:00	f168	26408	26409	frame	f168.png	-
+2026-12-30T01:07:12+00:00	f169	26548	-	look	{"pitch":-4.0,"relative":true,"yaw":-52.0}	200
+2026-12-30T01:07:13+00:00	f169	26562	26563	frame	f169.png	-
+2026-12-30T01:07:21+00:00	f170	26720	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:07:21+00:00	f170	26732	26733	frame	f170.png	-
+2026-12-30T01:07:28+00:00	f171	26870	-	raw-key	{"action":"click","key":"key.keyboard.2"}	200
+2026-12-30T01:07:29+00:00	f171	26884	26886	frame	f171.png	-
+2026-12-30T01:07:29+00:00	f172	26890	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:07:30+00:00	f172	26902	26903	frame	f172.png	-
+2026-12-30T01:07:39+00:00	f173	27079	-	look	{"pitch":4.0,"relative":true,"yaw":52.0}	200
+2026-12-30T01:07:39+00:00	f173	27090	27091	frame	f173.png	-
+2026-12-30T01:07:39+00:00	f174	27094	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:40+00:00	f174	27096	27100	settle	{}	-
+2026-12-30T01:07:40+00:00	f174	27101	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:07:40+00:00	f174	27102	27105	settle	{}	-
+2026-12-30T01:07:40+00:00	f174	27105	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:40+00:00	f174	27118	27119	frame	f174.png	-
+2026-12-30T01:07:41+00:00	f175	27123	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:41+00:00	f175	27124	27127	settle	{}	-
+2026-12-30T01:07:41+00:00	f175	27127	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:07:41+00:00	f175	27128	27131	settle	{}	-
+2026-12-30T01:07:41+00:00	f175	27131	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:42+00:00	f175	27144	27145	frame	f175.png	-
+2026-12-30T01:07:42+00:00	f176	27149	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:42+00:00	f176	27150	27153	settle	{}	-
+2026-12-30T01:07:42+00:00	f176	27154	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:07:42+00:00	f176	27155	27158	settle	{}	-
+2026-12-30T01:07:43+00:00	f176	27158	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:43+00:00	f176	27170	27172	frame	f176.png	-
+2026-12-30T01:07:50+00:00	f177	27302	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:50+00:00	f177	27303	27307	settle	{}	-
+2026-12-30T01:07:50+00:00	f177	27307	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:07:50+00:00	f177	27309	27312	settle	{}	-
+2026-12-30T01:07:50+00:00	f177	27312	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:51+00:00	f177	27324	27325	frame	f177.png	-
+2026-12-30T01:07:51+00:00	f178	27330	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:51+00:00	f178	27331	27334	settle	{}	-
+2026-12-30T01:07:51+00:00	f178	27335	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:07:51+00:00	f178	27336	27340	settle	{}	-
+2026-12-30T01:07:52+00:00	f178	27341	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:52+00:00	f178	27353	27354	frame	f178.png	-
+2026-12-30T01:07:53+00:00	f179	27358	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:53+00:00	f179	27359	27362	settle	{}	-
+2026-12-30T01:07:53+00:00	f179	27363	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:07:53+00:00	f179	27364	27367	settle	{}	-
+2026-12-30T01:07:53+00:00	f179	27368	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:53+00:00	f179	27380	27381	frame	f179.png	-
+2026-12-30T01:07:54+00:00	f180	27385	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:54+00:00	f180	27386	27389	settle	{}	-
+2026-12-30T01:07:54+00:00	f180	27389	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:07:54+00:00	f180	27391	27395	settle	{}	-
+2026-12-30T01:07:54+00:00	f180	27395	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:07:55+00:00	f180	27408	27409	frame	f180.png	-
+2026-12-30T01:08:10+00:00	f181	27702	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:10+00:00	f181	27704	27707	settle	{}	-
+2026-12-30T01:08:10+00:00	f181	27708	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:08:10+00:00	f181	27709	27712	settle	{}	-
+2026-12-30T01:08:10+00:00	f181	27712	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:11+00:00	f181	27724	27725	frame	f181.png	-
+2026-12-30T01:08:11+00:00	f182	27728	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:11+00:00	f182	27729	27732	settle	{}	-
+2026-12-30T01:08:11+00:00	f182	27733	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:08:11+00:00	f182	27734	27738	settle	{}	-
+2026-12-30T01:08:12+00:00	f182	27738	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:12+00:00	f182	27751	27752	frame	f182.png	-
+2026-12-30T01:08:12+00:00	f183	27756	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:13+00:00	f183	27757	27760	settle	{}	-
+2026-12-30T01:08:13+00:00	f183	27761	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:08:13+00:00	f183	27762	27765	settle	{}	-
+2026-12-30T01:08:13+00:00	f183	27765	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:13+00:00	f183	27777	27780	frame	f183.png	-
+2026-12-30T01:08:14+00:00	f184	27783	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:14+00:00	f184	27784	27788	settle	{}	-
+2026-12-30T01:08:14+00:00	f184	27788	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:08:14+00:00	f184	27789	27793	settle	{}	-
+2026-12-30T01:08:14+00:00	f184	27793	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:15+00:00	f184	27803	27805	frame	f184.png	-
+2026-12-30T01:08:22+00:00	f185	27946	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:22+00:00	f185	27947	27951	settle	{}	-
+2026-12-30T01:08:22+00:00	f185	27951	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:08:22+00:00	f185	27953	27956	settle	{}	-
+2026-12-30T01:08:23+00:00	f185	27956	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:23+00:00	f185	27969	27970	frame	f185.png	-
+2026-12-30T01:08:23+00:00	f186	27974	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:23+00:00	f186	27975	27979	settle	{}	-
+2026-12-30T01:08:24+00:00	f186	27979	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:08:24+00:00	f186	27980	27984	settle	{}	-
+2026-12-30T01:08:24+00:00	f186	27984	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:24+00:00	f186	27996	27997	frame	f186.png	-
+2026-12-30T01:08:25+00:00	f187	28000	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:25+00:00	f187	28001	28004	settle	{}	-
+2026-12-30T01:08:25+00:00	f187	28004	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:08:25+00:00	f187	28005	28008	settle	{}	-
+2026-12-30T01:08:25+00:00	f187	28009	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:26+00:00	f187	28021	28022	frame	f187.png	-
+2026-12-30T01:08:26+00:00	f188	28026	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:26+00:00	f188	28027	28030	settle	{}	-
+2026-12-30T01:08:26+00:00	f188	28030	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:08:26+00:00	f188	28031	28034	settle	{}	-
+2026-12-30T01:08:26+00:00	f188	28034	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:27+00:00	f188	28046	28047	frame	f188.png	-
+2026-12-30T01:08:35+00:00	f189	28206	-	key	{"action":"down","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:35+00:00	f189	28208	28211	settle	{}	-
+2026-12-30T01:08:35+00:00	f189	28212	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:08:35+00:00	f189	28213	28216	settle	{}	-
+2026-12-30T01:08:36+00:00	f189	28217	-	key	{"action":"up","exact":false,"mapping":"key.sneak"}	200
+2026-12-30T01:08:36+00:00	f189	28230	28231	frame	f189.png	-
+2026-12-30T01:08:36+00:00	f190	28235	-	look	{"pitch":-4.0,"relative":true,"yaw":-52.0}	200
+2026-12-30T01:08:37+00:00	f190	28248	28250	frame	f190.png	-
+2026-12-30T01:08:48+00:00	f191	28474	-	key	{"action":"click","exact":false,"mapping":"key.use"}	200
+2026-12-30T01:08:49+00:00	f191	28487	28488	frame	f191.png	-
+2026-12-30T01:09:10+00:00	after06	28912	-	command	{"command":"data get block 1240 80 132"}	200
+2026-12-30T01:09:10+00:00	after06	28913	28915	settle	{}	-
+2026-12-30T01:09:10+00:00	after06	28915	-	command	{"command":"data get block 1238 80 132"}	200
+2026-12-30T01:09:10+00:00	after06	28917	28919	settle	{}	-
+2026-12-30T01:09:11+00:00	after06	28919	-	command	{"command":"execute if block 1241 79 130 stone_bricks if block 1240 79 130 stone_bricks if block 1239 79 130 stone_bricks if block 1238 79 130 stone_bricks if block 1237 79 130 stone_bricks if block 1241 79 131 stone_bricks"}	200
+2026-12-30T01:09:11+00:00	after06	28921	28923	settle	{}	-
+2026-12-30T01:09:11+00:00	after06	28923	-	command	{"command":"execute if block 1240 79 131 stone_bricks if block 1239 79 131 stone_bricks if block 1238 79 131 stone_bricks if block 1237 79 131 stone_bricks if block 1241 79 132 stone_bricks if block 1240 79 132 stone_bricks"}	200
+2026-12-30T01:09:11+00:00	after06	28925	28927	settle	{}	-
+2026-12-30T01:09:11+00:00	after06	28927	-	command	{"command":"execute if block 1239 79 132 stone_bricks if block 1238 79 132 stone_bricks if block 1237 79 132 stone_bricks if block 1241 79 133 stone_bricks if block 1240 79 133 stone_bricks if block 1239 79 133 stone_bricks"}	200
+2026-12-30T01:09:11+00:00	after06	28929	28932	settle	{}	-
+2026-12-30T01:09:11+00:00	after06	28932	-	command	{"command":"execute if block 1238 79 133 stone_bricks if block 1237 79 133 stone_bricks if block 1241 80 130 oak_fence if block 1240 80 130 air if block 1239 80 130 air if block 1238 80 130 air if block 1237 80 130 oak_fence"}	200
+2026-12-30T01:09:11+00:00	after06	28934	28937	settle	{}	-
+2026-12-30T01:09:12+00:00	after06	28937	-	command	{"command":"execute if block 1241 80 131 air if block 1240 80 131 air if block 1239 80 131 air if block 1238 80 131 air if block 1237 80 131 air if block 1241 80 132 stone_bricks if block 1240 80 132 create:depot"}	200
+2026-12-30T01:09:12+00:00	after06	28938	28940	settle	{}	-
+2026-12-30T01:09:12+00:00	after06	28941	-	command	{"command":"execute if block 1239 80 132 coppermine:blast_grate if block 1238 80 132 create:encased_fan[facing=east] if block 1237 80 132 create:hand_crank[facing=west] if block 1241 80 133 oak_fence if block 1240 80 133 air"}	200
+2026-12-30T01:09:12+00:00	after06	28942	28944	settle	{}	-
+2026-12-30T01:09:12+00:00	after06	28945	-	command	{"command":"execute if block 1239 80 133 air if block 1238 80 133 air if block 1237 80 133 oak_fence if block 1241 81 130 oak_fence if block 1240 81 130 air if block 1239 81 130 air if block 1238 81 130 air"}	200
+2026-12-30T01:09:12+00:00	after06	28946	28948	settle	{}	-
+2026-12-30T01:09:12+00:00	after06	28949	-	command	{"command":"execute if block 1237 81 130 oak_fence if block 1241 81 131 air if block 1240 81 131 air if block 1239 81 131 air if block 1238 81 131 air if block 1237 81 131 air if block 1241 81 132 air"}	200
+2026-12-30T01:09:12+00:00	after06	28950	28952	settle	{}	-
+2026-12-30T01:09:12+00:00	after06	28952	-	command	{"command":"execute if block 1240 81 132 stone_brick_slab[type=bottom] if block 1239 81 132 air if block 1238 81 132 air if block 1237 81 132 air if block 1241 81 133 oak_fence if block 1240 81 133 air if block 1239 81 133 air"}	200
+2026-12-30T01:09:12+00:00	after06	28953	28955	settle	{}	-
+2026-12-30T01:09:12+00:00	after06	28956	-	command	{"command":"execute if block 1238 81 133 air if block 1237 81 133 oak_fence if block 1241 82 130 oak_fence if block 1237 82 130 oak_fence if block 1241 82 133 oak_fence if block 1237 82 133 oak_fence"}	200
+2026-12-30T01:09:13+00:00	after06	28957	28959	settle	{}	-
+2026-12-30T01:09:13+00:00	after06	28959	-	command	{"command":"execute if block 1241 83 130 spruce_slab[type=bottom] if block 1240 83 130 spruce_slab[type=bottom] if block 1239 83 130 spruce_slab[type=bottom] if block 1238 83 130 spruce_slab[type=bottom]"}	200
+2026-12-30T01:09:13+00:00	after06	28960	28962	settle	{}	-
+2026-12-30T01:09:13+00:00	after06	28962	-	command	{"command":"execute if block 1237 83 130 spruce_slab[type=bottom] if block 1241 83 131 spruce_slab[type=bottom] if block 1240 83 131 spruce_slab[type=bottom] if block 1239 83 131 spruce_slab[type=bottom]"}	200
+2026-12-30T01:09:13+00:00	after06	28963	28967	settle	{}	-
+2026-12-30T01:09:13+00:00	after06	28967	-	command	{"command":"execute if block 1238 83 131 spruce_slab[type=bottom] if block 1237 83 131 spruce_slab[type=bottom] if block 1241 83 132 spruce_slab[type=bottom] if block 1240 83 132 spruce_slab[type=bottom]"}	200
+2026-12-30T01:09:13+00:00	after06	28968	28970	settle	{}	-
+2026-12-30T01:09:13+00:00	after06	28971	-	command	{"command":"execute if block 1239 83 132 spruce_slab[type=bottom] if block 1238 83 132 spruce_slab[type=bottom] if block 1237 83 132 spruce_slab[type=bottom] if block 1241 83 133 spruce_slab[type=bottom]"}	200
+2026-12-30T01:09:13+00:00	after06	28972	28974	settle	{}	-
+2026-12-30T01:09:13+00:00	after06	28974	-	command	{"command":"execute if block 1240 83 133 spruce_slab[type=bottom] if block 1239 83 133 spruce_slab[type=bottom] if block 1238 83 133 spruce_slab[type=bottom] if block 1237 83 133 spruce_slab[type=bottom] if entity @s[gamemode=survival]"}	200
+2026-12-30T01:09:13+00:00	after06	28975	28977	settle	{}	-
+2026-12-30T01:09:58+00:00	shutdown	29861	-	close	{}	200

@@ -1,0 +1,3 @@
+I haven't seen this scene or tried this task before. I'm familiar with Minecraft controls and the idea of a hand-cranked mill. I've only seen the first frame and the task description.
+I think the gray block under the roof is a mill. My guess is that I can right-click it with one wheat to load it, then turn the handle underneath by right-clicking it with an empty hand. I expect the mill to grind the wheat and let me right-click the gray block again to take the flour. Then I'll repeat with the other wheat.
+My first input will be to hold W to walk up to the mill, keeping the first wheat selected.

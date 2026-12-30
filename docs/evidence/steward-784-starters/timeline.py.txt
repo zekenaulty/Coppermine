@@ -1,0 +1,15 @@
+import os,json,sys
+from pathlib import Path
+S=Path(os.environ['S'])
+def rows(s):
+    return [json.loads(x) for x in (S/s).read_text().splitlines()]
+def inv(p):return ' '.join('%d:%s×%d'%(s['slot']+1,s['id'].split(':')[-1],s['count']) for s in p['inventory']) or '-'
+def describe(r):
+    a,b=r['before'],r['after']
+    p,q=a['player'],b['player']
+    t=b['target'] or {}
+    return [r['stage'],r['frame'][:-4],a['time'][11:23],r['line'],f"{q['x']:.2f},{q['y']:.2f},{q['z']:.2f}",f"{q['yaw']:.1f},{q['pitch']:.1f}",'ground' if q['on_ground'] else 'air',t.get('id',t.get('type','-')).split(':')[-1],t.get('face','-'),str(q['selected_slot']+1),str(q['health']),inv(q)]
+if __name__=='__main__':
+    for row in rows('input.jsonl'):
+        if int(row['stage'])!=int(sys.argv[1]):continue
+        a=describe(row);print(' '.join(a[1:2]+a[3:4]+a[7:10]),'→' if inv(row['before']['player'])!=a[-1] else '',a[-1] if inv(row['before']['player'])!=a[-1] else '')

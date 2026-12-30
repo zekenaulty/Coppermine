@@ -1,0 +1,21 @@
+from sites import *
+from pathlib import Path
+import re
+source=Path('coppermine/src/main/java/dev/zythis/coppermine/VillageBlueprint.java').read_text()
+families=['MILL_HOUSE','PRESS_HOUSE','MIX_HOUSE','SAWMILL','WASH_HOUSE','BLAST_HOUSE']
+def take(s):return re.findall(r'"([A-Z.]+)"',s)
+shell=source.split('workshop(String floor')[1].split('private static List<List<String>> fanHouse')[0]
+for i,name in enumerate(families,1):
+    entry=source.split('\n    '+name+'(',1)[1].split('\n    '+(families[i] if i<6 else 'CANOPY')+'(',1)[0]
+    if i<=3:
+        target=shell.split("return List.of(",1)[1]
+        for key,v in zip(['floor','bottom','middle','top'],take(entry)[-4:]):target=re.sub(r'\b'+key+r'\b','"'+v+'"',target)
+        plan=take(target)
+    elif i==4:plan=take(entry)
+    else:
+        assert 'fanHouse('+('true' if i==6 else 'false')+')' in entry
+        target=source.split('fanHouse(boolean blast)')[1].split('boolean workshop()')[0]
+        plan=take(re.sub(r'blast \? ("[A-Z]+") : ("[A-Z]+")',lambda m:m[1] if i==6 else m[2],target))
+    expected=sum(sites[i-1][0],[])
+    assert plan==expected,(name,plan,expected)
+    print(name,len(list(cells(i))),'/'.join(plan))

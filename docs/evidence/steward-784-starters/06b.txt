@@ -1,0 +1,7 @@
+I held W for 19 ticks and looked left 19 degrees and down 14. I saw the Depot on the left, partly covered by stone, with what looked like lava directly beside it. I could reach the Depot and the crank from that spot and stayed there on the ground.
+
+Run 1. I right-clicked the top of the Depot with the sand in slot 1. Its label showed 1x Sand and my hand was empty. I turned 52 degrees right and 4 down and saw Hand Crank. Using what worked for washing, I Shift-right-clicked the crank 16 times in four groups of four. I saw the handle change position. At the left edge of the view I could still see sand after 12 clicks and a transparent outline after 16. I looked back at the Depot and saw 1x Glass. I right-clicked it empty-handed and saw the label clear, Glass in my hand and a recipe notice. The other sand was still in slot 2.
+
+Run 2. I selected slot 2 and right-clicked the top of the Depot again. I saw 1x Sand. I aimed back at the crank and Shift-right-clicked 16 times again (3, 4, 4, 4, 1). During that I saw a Coppermine Building rank 3/40 Mason message and an Ada's shelf notice for Andesite Alloy and Andesite Funnel. I looked back at the Depot, saw 1x Glass and right-clicked with my empty hand. The Depot cleared and my stack of Glass rose to 2 in slot 1. No menus are open.
+
+I had no misses or retries and needed no further workaround. I used Shift-right-click from the start because of the previous scene. I can't say if the ordinary direction would also work here or if fewer clicks would have done it. I didn't see an airflow or progress indicator.

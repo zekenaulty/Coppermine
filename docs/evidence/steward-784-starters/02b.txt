@@ -1,0 +1,7 @@
+I held W for 19 ticks, aimed down 19 degrees and saw the lower block labeled Depot, Create. I stayed in that position on the ground.
+
+Run 1. My first right-click with the ingot in slot 2 was near the front lip of the Depot. The label said Depot but I saw no change to its contents and the ingot stayed in my hand. I aimed 3 degrees higher onto the top surface and right-clicked again. I saw the ingot lying on top, 1x Copper Ingot in the Depot label and an empty hand. I turned 16 degrees right and 31 degrees up and saw Hand Crank. I held right-click for 90 ticks and looked 16 degrees left and 31 degrees down. The Depot now showed 1x Copper Sheet and the item looked flat. I right-clicked the top with my empty hand. The Depot cleared and I was holding Copper Sheet in slot 2. I saw a new recipe notice and a message about Copper Sheet on Ada's shelf. The other ingot remained in slot 1.
+
+Run 2. I selected slot 1, right-clicked the same top spot and saw 1x Copper Ingot on the Depot. I looked right 16 and up 31 degrees again, held right-click empty-handed for 90 ticks and looked back at the Depot. It showed 1x Copper Sheet. I right-clicked and saw an empty Depot and 2 sheets stacked in slot 2. Slot 1 was empty. No menus are open.
+
+The first click at the lip was my only apparent miss. I can't tell for sure why it failed. The slight aim adjustment worked and I didn't need to throw either ingot or move again. I saw the results after cranking, not the press motion itself. I don't know how many ticks were actually needed.
