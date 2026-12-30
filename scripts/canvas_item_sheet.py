@@ -30,7 +30,13 @@ PROJECT_CUTOUTS = {name for name in approved_items.RESOURCES if "/armor/" not in
 # Only reviewed independent consumers. A direct JSON model alone cannot rule out a
 # custom renderer. Pin the source, model and pre-policy master pair separately.
 BELT = "create:item/belt_connector"
+OAK_DOOR = "minecraft:item/oak_door"
 REVIEWED = {
+    OAK_DOOR: (
+        "3baca249439024753bd70565524698068425ef6d11b860beae58e44b15d5e4a4",
+        "bd9eb83ab91cb4415585a03aab1666a01df0057c26d26db559f533f5ad2ed87d",
+        "eee70a169fdbaef421a911311238ed03042dc9c2c8d318cd7734e143fc27b4e8",
+        "e89b01cde93da833f379b937b5b4e463d64da9a2b7da1ffc67d64ae7af015d32"),
     BELT: (
         "f81c762f897a86cccc88a533806b76c31aa1b88bfc1d878b099b297b3bc1972a",
         "c6ee941707f0da0602568821fc9aa3f53ffd751a56c655a50ee2772069680488",
@@ -165,6 +171,24 @@ def silhouette(image, item):
     return bounds, mask
 
 
+def check_oak_panes(clear, bounds):
+    # Require four distinct openings above the solid panels, two on each side.
+    left, top, right, bottom = bounds
+    mid = (left + right) / 2
+    sides = [[], []]
+    if clear.max() != 5:  # exterior plus four enclosed components
+        raise ValueError("Expected four transparent oak door panes")
+    for label in range(2, 6):
+        y, x = np.nonzero(clear == label)
+        if x.min() < mid <= x.max() or y.max() >= top + (bottom - top) * 0.6:
+            raise ValueError("Expected separate upper oak door panes")
+        sides[int(x.min() >= mid)].append((y.min(), y.max()))
+    left_rows, right_rows = map(sorted, sides)
+    if (len(left_rows) != 2 or len(right_rows) != 2
+            or max(left_rows[0][1], right_rows[0][1]) >= min(left_rows[1][0], right_rows[1][0])):
+        raise ValueError("Expected two rows of oak door panes")
+
+
 def render(cell, size, item, *, alpha_policy):
     if alpha_policy != PAINTED or cell.mode != "RGBA":
         raise ValueError(f"Expected independent painted RGBA for {item}")
@@ -179,6 +203,9 @@ def render(cell, size, item, *, alpha_policy):
     rgba[~solid] = 0
     # The clear border belongs to region 1. Other transparent regions are holes.
     clear, _ = _components(~solid)
+    if item == OAK_DOOR:
+        check_oak_panes(_components(~source)[0], original)
+        check_oak_panes(clear, bounds)
     holes = np.bincount(clear.ravel())[2:].tolist()
     stats = dict(source_bounds=original, bounds=bounds, pixels=int(solid.sum()), holes=holes)
     content = png(Image.fromarray(rgba))
