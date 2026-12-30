@@ -644,10 +644,15 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     protected final String prepare(GolemWorkstation ws,java.util.List<net.minecraft.world.item.crafting.Ingredient> order,float rpm){return prepare(ws,order,rpm,true);}
     /** As above; {@code fetch} false leaves storage in reach alone (a golem that fetches for itself elsewhere). */
     protected final String prepare(GolemWorkstation ws,java.util.List<net.minecraft.world.item.crafting.Ingredient> order,float rpm,boolean fetch){
+        return prepare(ws,order,rpm,fetch,stock(ws),null);
+    }
+
+    /** A requested one-step preparation still uses normal time, revalidation, debit and practice. */
+    protected final String prepare(GolemWorkstation ws, java.util.List<net.minecraft.world.item.crafting.Ingredient> order,
+            float rpm, boolean fetch, WorkshopPlanner.Stock stock, WorkshopPlanner.Step requested) {
         waitingOnKiln=false;
-        if(!(level instanceof net.minecraft.server.level.ServerLevel sl)||rpm<=0)return null;
+        if(!(level instanceof net.minecraft.server.level.ServerLevel sl)||rpm<=0||stock==null)return null;
         reconcilePreparation(sl);
-        var stock=stock(ws);if(stock==null)return null;
         if(prepRecipe==null&&fetch)fetchFromReach(ws,order);
         if(prepRecipe!=null){
             var preparingProducer=WorkshopPlanner.producer(sl,prepRecipe);
@@ -673,7 +678,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         }
         long rev=ws.supplyRevision()+stockRevision(),now=level.getGameTime();
         // Plan only when stock changed, or every two seconds; the plan itself is bounded.
-        if(rev!=planRevision||now-planTick>=40){
+        if(requested==null && (rev!=planRevision||now-planTick>=40)){
             var result=WorkshopPlanner.planWithBlocker(sl,stock,order,new WorkshopPlanner.Abilities(){
                 public ItemStack goal(){return stockTarget();}
                 public boolean runs(WorkshopPlanner.Producer p){return runsNative(p,ws);}
@@ -689,7 +694,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             plannedStep=result.step();preparationBlocker=result.blocker();
             planRevision=rev;planTick=now;
         }
-        var step=plannedStep;
+        var step=requested==null?plannedStep:requested;
         var table=ws.drawer(level);
         if(table!=null && stationJob()==null){
             if(step==null)table.coordinator().requestSupply(this,stockTarget(),order,executingKnowledge());
@@ -791,7 +796,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             int have=view==null?ws.countAvailableIngredient(in):view.countAvailableIngredient(in);
             int shortfall=n-have;if(shortfall<=0)continue;
             if(table!=null&&fillBucket(reach,table,in)){moved++;continue;}
-            var take=reach.takeWithSource(in::test,Math.min(shortfall,64));
+            var take=reach.takeWithSource(in::test,Math.min(shortfall,64),
+                    (pos,s) -> !(this instanceof ArtisanGolemEntity) || !WorkshopPressSupply.protectedInput(sl,pos,s));
             var got=take.stacks();
             if(!got.isEmpty()){
                 if(ws.tryDepositOutputsAtomically(got)){

@@ -28,7 +28,7 @@ The Crusher wears a stone-grey apron and dust cap. The Presswright wears a coppe
 
 ### From Presswright to Order Ledger
 
-If your Brass Ingot disappears before the press moves, check the Artisan’s reach. It can take the ingot diagonally from the Depot. A filter only controls items passing through the conduit.
+An Artisan making an Order Ledger waits for Brass Sheets from a press connected to its Project Table. Set up the line before placing the first ingot. The gap below keeps the Depot beyond direct reach even during setup.
 
 Work from the aisle. Leave the press on its water drive. Use the two floor spaces between the Depot and the bed.
 
@@ -52,6 +52,10 @@ Work from the aisle. Leave the press on its water drive. Use the two floor space
 **Sharing the press?** While the first Brass Sheet waits in the drawer, put an Iron Ingot on the same Depot. The Iron Sheet stays there. Right-click the Depot with an empty hand to collect it. Leave the filter alone.
 
 **Second Brass Ingot.** Put it on the Depot. Once its sheet arrives, the Artisan spends both sheets and all three ingredients, leaves **one Order Ledger** in the drawer and stops.
+
+**Press stopped?** Open the Artisan to see how many sheets it needs. Restore power or feed the Depot. Waiting longer won’t make the Artisan take over. If it flags a filter, channel or shared route, check that the Depot sends sheets, keeps ingots and feeds just this table.
+
+**Want the Artisan to press them instead?** For this personal **Craft 1**, put one spare Brass Ingot per missing sheet in the Artisan’s **Buffer**. Reopen the Artisan and click **Make here**. This uses only unreserved buffer ingots and leaves the workshop press running independently. A sheet that arrives before the Artisan spends an ingot saves that ingot. Later sheets stay in stock. Changing the order or reloading clears the choice.
 
 <details>
 <summary>Where did the ingot go?</summary>

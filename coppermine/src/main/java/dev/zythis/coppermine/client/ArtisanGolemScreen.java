@@ -13,7 +13,7 @@ public final class ArtisanGolemScreen extends TransferDockScreen<ArtisanGolemMen
 
     /** The golem's own practice on the artwork plate (#140). */
     @Override protected StationProgress progress(){return StationProgress.worker(menu.golem());}
-    private Button mode;
+    private Button mode, makeHere;
     public ArtisanGolemScreen(ArtisanGolemMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=186;imageHeight=220;inventoryLabelY=125;}
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
     @Override protected void init(){
@@ -26,11 +26,20 @@ public final class ArtisanGolemScreen extends TransferDockScreen<ArtisanGolemMen
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Hold one filled or empty bucket on the cursor."))).build());
         }
         initTransferDock();
+        makeHere=addRenderableWidget(StationUi.button(Component.literal("Make here"),b->send(ArtisanGolemMenu.MAKE_HERE))
+            .bounds(leftPos+63,topPos+122,58,14)
+            .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(
+                "Put spare Brass Ingots in my buffer first. Press missing sheets for this Craft 1. The workshop press stays independent."))).build());
+        makeHere.visible=menu.canMakeHere();
         addRenderableWidget(StationUi.button(Component.literal("Order"),b->send(WorkerProductionMenu.OPEN)).bounds(leftPos+124,topPos+122,52,14).build());
         String[] names={"Clear","<",">"};
         for(int i=0;i<3;i++){final int b=i;addRenderableWidget(StationUi.button(Component.literal(names[i]),w->send(b)).bounds(leftPos+(i==0?38:72+28*(i-1)),topPos+26,i==0?32:26,16).build());}
         mode=addRenderableWidget(StationUi.button(Component.empty(),w->send(ArtisanGolemMenu.MODE)).bounds(leftPos+11,topPos+104,89,14).build());
         addRenderableWidget(StationUi.button(Component.translatable("gui.coppermine.artisan.buffer"),w->send(ArtisanGolemMenu.BUFFER)).bounds(leftPos+103,topPos+104,72,14).build());
+    }
+    @Override protected void containerTick(){
+        super.containerTick();
+        makeHere.visible=menu.canMakeHere();
     }
     public void acceptJeiTarget(ItemStack s){PacketDistributor.sendToServer(new SelectGolemTargetPayload(menu.containerId,menu.pos(),s.isEmpty()?ItemStack.EMPTY:s.copyWithCount(1),Optional.empty()));}
     @Override public boolean mouseClicked(double x,double y,int button){
