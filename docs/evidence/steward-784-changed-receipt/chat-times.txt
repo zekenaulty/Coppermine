@@ -1,0 +1,39 @@
+[23:04:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  Structure complete. With an empty main hand, crouch-use any adult resident of the same village. In chat, choose [Inspect and claim].
+[23:05:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  Village commissions · Village reputation 0 · Farmer trust 0
+[23:05:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Plan and coordinates]
+[23:05:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Inspect and claim]
+[23:05:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Cancel commission]
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  Schematic learned · Footpath lanterns. Print another at a Schematic Table with paper and ink.
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  Village commissions · Village reputation 100 · Farmer trust 40
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Milling house · 448 XP · 320 Mining · 4 × Wheat]
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Pressing house · 512 XP · 384 Building · 2 × Copper Ingot]
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Mixing house · 640 XP · 448 Building · 4 × Clay Ball]
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Sawmill · 512 XP · 384 Building · 2 × Oak Log]
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Wash house · 576 XP · 384 Mining · 4 × Gravel]
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Blast house · 640 XP · 448 Building · 4 × Sand]
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Meeting canopy · 768 XP · 768 Building · Barrel Drawer]
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Village growing beds · 1024 XP · 1024 Harvest · Crop Pot]
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  Choose a commission for a handheld blueprint. Face into your plot and use it on the ground corner.
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  A village noticeboard lists every job here, with what each needs and pays.
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  Village level 1/8 · 100 village XP · 20 XP to next level · Completed projects 1
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  Job level 2 · 40 job XP
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  Village specialties · civic 3 (100 XP)
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Gardener crew yard · 1024 XP · 1536 Harvest]
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Open Mining · level 3/40] Spend marks as Practice XP here. Use Minecraft XP for General perks or shop goods.
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  Footpath lanterns accepted · Survey Cord · +384 XP · +256 Mining marks · +100 village rep · +40 trust.
+[23:05:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] New on Ada’s shelf: Cobbled Deepslate · quest book
+[23:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  Village commissions · Village reputation 100 · Farmer trust 40
+[23:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Milling house · 448 XP · 320 Mining · 4 × Wheat]
+[23:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Pressing house · 512 XP · 384 Building · 2 × Copper Ingot]
+[23:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Mixing house · 640 XP · 448 Building · 4 × Clay Ball]
+[23:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Sawmill · 512 XP · 384 Building · 2 × Oak Log]
+[23:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Wash house · 576 XP · 384 Mining · 4 × Gravel]
+[23:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Blast house · 640 XP · 448 Building · 4 × Sand]
+[23:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Meeting canopy · 768 XP · 768 Building · Barrel Drawer]
+[23:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Village growing beds · 1024 XP · 1024 Harvest · Crop Pot]
+[23:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  Choose a commission for a handheld blueprint. Face into your plot and use it on the ground corner.
+[23:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  A village noticeboard lists every job here, with what each needs and pays.
+[23:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  Village level 1/8 · 100 village XP · 20 XP to next level · Completed projects 1
+[23:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  Job level 2 · 40 job XP
+[23:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  Village specialties · civic 3 (100 XP)
+[23:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Gardener crew yard · 1024 XP · 1536 Harvest]

@@ -1,0 +1,150 @@
+"""Offline checks. Run from this archive with python3 verify.py.txt."""
+from pathlib import Path
+import csv, json, hashlib, re
+from datetime import datetime as dt
+
+if not __debug__:
+    raise RuntimeError("Run without -O")
+root = Path(__file__).resolve().parent
+def read(f):
+    return (root/f).read_text()
+def rows(f):
+    return [json.loads(x) for x in read(f+'.jsonl').splitlines()]
+def sha(f):
+    return hashlib.sha256((root/f).read_bytes()).hexdigest()
+def table(f):
+    return list(csv.DictReader(read(f+'.tsv').splitlines(),delimiter='\t'))
+def stamp(s):
+    return dt.fromisoformat(s)
+
+pre,first,last=table('seals')
+times=dict(rows('windows'))
+opened,locked=times['open'],times['locked']
+states=dict(rows('bounds'))
+raw,inputs,events=rows('raw'),rows('input'),rows('events')
+assert len(raw)==len(inputs)==len(table('timeline'))
+n=int(first['inputs'])
+assert int(pre['inputs'])==0 and n>0 and int(last['inputs'])==len(inputs)
+for record in pre,first,last:
+    assert sha(record['record']+'.txt')==record['sha256']
+    count=int(record['inputs'])
+    image=inputs[count-1]['frame'] if count else 'initial.png'
+    assert record['last_frame']==image and sha(image)==record['frame_sha256']
+assert states['start']['time']<pre['file_utc']<=pre['sealed_utc']<opened
+assert opened<inputs[n-1]['after']['time']<=first['file_utc']<=first['sealed_utc']
+assert first['sealed_utc']<last['file_utc']<=locked<=last['sealed_utc']<states['end']['time']
+assert inputs[-1]['after']['time']<=last['file_utc']
+if n<len(inputs):
+    assert first['sealed_utc']<raw[n][0]
+assert len(rows('unavailable'))==1 and rows('unavailable')[0][0]<opened
+assert states['start']['player']==inputs[0]['before']['player']
+assert states['prePlace']['player']['inventory'][0]['count']==3
+assert states['start']['player']['inventory'][0]=={'slot':0,'id':'minecraft:lantern','count':2}
+assert [x['image'] for x in events if x['cmd']=='frame' and x['step']!='passive']==['initial.png']+[r['frame'] for r in inputs]
+assert sorted(x['image'] for x in events if x['cmd']=='frame')==sorted(p.name for p in root.glob('*.png'))
+start=next(i for i,x in enumerate(events) if x['step']=='start')
+end=next(i for i,x in enumerate(events) if x['step']=='post')
+assert stamp(events[start]['utc'])<stamp(pre['file_utc'])
+assert stamp(events[end]['utc'])>stamp(locked)
+active=events[start+1:end]
+assert all(x['status'] in (None,200) for x in active)
+assert all(x['cmd'] in ('frame','settle','key','raw-key','mouse','look','text') for x in active)
+assert all(x['cmd']=='frame' for x in active if x['step']=='passive')
+assert list(dict.fromkeys(x['step'] for x in active if x['step']!='passive'))==[r['frame'][:-4] for r in inputs]
+for (t,cmd),r,row in zip(raw,inputs,table('timeline')):
+    assert opened<=t<=r['before']['time']<=r['after']['time']<=locked
+    assert r['line']==cmd==row['input'] and t==row['request_utc'] and r['frame']==row['frame']
+    assert all(r[w]['player']['gamemode']=='survival' for w in ('before','after'))
+    act=[x for x in active if x['step']==r['frame'][:-4]]
+    assert act[-1]['image']==r['frame']
+    before=stamp(r['before']['time']).replace(microsecond=0)
+    assert all(before<=stamp(a['utc'])<=stamp(r['after']['time']) for a in act)
+assert all(not opened<=t<=locked for k,t,c,m in rows('checks'))
+print('Verified initial seal, first account after',n,'inputs, final account after',len(inputs),'and uninterrupted control window.')
+
+# Check the actual bridge operations against each literal input.
+for r in inputs:
+    a=[x for x in active if x['step']==r['frame'][:-4] and x['cmd'] not in ('settle','frame')]
+    p=[x['request'] for x in a]
+    k,*v=r['line'].split()
+    if k=='look':
+        assert p==[dict(relative=True,yaw=float(v[0]),pitch=float(v[1]))]
+    elif k=='key':
+        if v==['t']:
+            assert p[0]['mapping']=='key.chat' and p[0]['action']=='click'
+        else:
+            assert p==[dict(action='click',key='key.keyboard.'+v[0])]
+    elif k in ('click','move','scroll','rclick'):
+        assert len(p)==1 and p[0]['x']==int(v[0])/2 and p[0]['y']==int(v[1])/2
+        assert p[0]['action']==('click' if k=='rclick' else k)
+        assert p[0]['button']==int(k=='rclick')
+        if k=='scroll':
+            assert p[0]['scrollY']==int(v[2])
+    elif k=='hold':
+        directions={'w':'forward','s':'back','a':'left','d':'right'}
+        keys=['key.'+directions[c] for c in v[0]]
+        assert [x['mapping'] for x in p]==keys+keys[::-1]
+        assert [x['action'] for x in p]==['down']*len(keys)+['up']*len(keys)
+        waits=[x for x in active if x['cmd']=='settle' and x['step']==r['frame'][:-4]]
+        assert len(waits)==1 and waits[0]['tick_after']-waits[0]['tick_before']>=int(v[1])
+    elif k=='shift':
+        assert v==['right']
+        assert [(x['mapping'],x['action']) for x in p]==[('key.sneak','down'),('key.use','click'),('key.sneak','up')]
+    elif k=='screen':
+        assert not p
+    else:
+        raise ValueError(r['line'])
+receipt_time,step=rows('receipt')[0]
+assert step+'.png'==first['last_frame'] and receipt_time<=first['file_utc']
+assert len(rows('receipt'))==1
+assert len(rows('passive'))==1 and rows('passive')[0][1]=='later.png'
+print('Verified literal controls against bridge events and receipt against first response.')
+
+def query(tag,part):
+    results=[m for k,t,c,m in rows('checks') if tag==k and c.endswith(part)]
+    assert len(results)==1
+    return results[0]
+a,b=[query(k,'.VillageCommissions') for k in ('pre','post')]
+village=re.search('Village: "([^"]+)"',a)[1]
+assert 'Plan: "WALK"' in a and 'ActiveProject:' in a and 'Paid:' not in a
+assert 'ActiveProject:' not in b and ('Paid: {'+village+': {WALK: 1b}}') in b
+assert 'Reputation: {'+village+': 100}' in b
+contact=next(r['before']['target']['uuid'] for r in inputs if r['line']=='shift right')
+assert 'Trust: {'+contact+': 40}' in b
+assert query('pre','@s XpTotal').endswith(': 0')
+assert query('post','@s XpTotal').endswith(': 384')
+assert 'Found no elements' in query('pre','Mining.Marks')
+assert query('post','Mining.Marks').endswith(': 256L')
+baseline,paid=[query(k,'@s Inventory') for k in ('pre','post')]
+def belt(s):
+    return re.search(r'BeltId: \[I; ([^\]]+)\]',s)[1]
+assert 'coppermine:work_belt' in baseline and belt(baseline)==belt(paid)
+assert 'coppermine:survey_cord' not in baseline and 'Stock:' not in baseline
+assert paid.count('coppermine:survey_cord')==1
+stock=query('post','.Stock')
+assert 'id: "coppermine:survey_cord"' in stock and 'Quantity: 1' in stock
+m=rows('messages')
+assert 'Structure complete.' in m[0]
+receipt=[s for s in m if 'Footpath lanterns accepted' in s]
+assert len(receipt)==1
+assert 'Survey Cord · +384 XP · +256 Mining marks · +100 village rep · +40 trust.' in receipt[0]
+i=m.index(receipt[0])
+assert m.index('[Inspect and claim]')<i
+offers=[s for s in m[:i] if s.startswith('[') and ' XP · ' in s]
+assert len(offers)>=8
+assert any('[Open Mining' in s for s in m[:i])
+print('One receipt at line',i+1,'after',len(offers),'offers. Verified active to paid, XP, marks, reputation, trust and one cord in the same belt.')
+lines=read("chat-times.txt").splitlines()
+assert [x.split("[CHAT] ",1)[1] for x in lines]==m
+assert [x[1] for x in raw]==["key 4","look 24 -7","hold w 32","shift right","key t","click 115 492",
+                            "key escape","key e","move 300 150","key escape","shift right","key t"]
+assert n==6 and len(offers)==9 and m.count("[Inspect and claim]")==1
+assert inputs[5]["after"]["screen"].endswith("ChatScreen")
+assert inputs[7]["after"]["screen"].endswith("BeltScreen")
+assert inputs[8]["after"]["screen"].endswith("BeltScreen")
+assert inputs[11]["after"]["screen"].endswith("ChatScreen")
+assert inputs[3]["before"]["target"]["uuid"]==states["offer"]["target"]["uuid"]
+assert rows("passive")[0][2]==6 and receipt_time<rows("passive")[0][0]<first["file_utc"]
+assert not any(x["cmd"]=="command" and "village inspect" in x["request"]["command"] for x in events)
+assert not any(x["cmd"]=="command" and "survey_cord" in x["request"]["command"] for x in events)
+print("Chat order, contact, one claim, passive sample and later player investigation verified.")

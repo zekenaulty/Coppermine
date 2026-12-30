@@ -1,0 +1,34 @@
+     389: invokestatic  #1138               // Method dev/zythis/coppermine/RewardDelivery.giveToBackpack:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/item/ItemStack;)Z
+     541: invokevirtual #1178               // Method net/minecraft/server/level/ServerPlayer.giveExperiencePoints:(I)V
+     680: invokestatic  #434                // Method boards:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/entity/npc/Villager;Ljava/lang/String;)V
+     696: invokevirtual #1210               // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+     754: invokestatic  #394                // Method dev/zythis/coppermine/Copperline.say:(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)V
+     757: iconst_1
+     758: ireturn
+      line 640: 395
+      line 641: 406
+      line 643: 408
+      line 644: 429
+      line 645: 446
+      line 646: 456
+      line 647: 473
+      line 648: 498
+      line 649: 517
+      line 650: 535
+      line 651: 544
+      line 652: 588
+      line 653: 602
+      line 652: 608
+      line 654: 613
+      line 655: 629
+      line 656: 634
+      line 657: 648
+      line 658: 655
+      line 659: 675
+      line 660: 683
+      line 661: 699
+      line 662: 707
+      line 663: 714
+      line 664: 731
+      line 663: 754
+      line 665: 757

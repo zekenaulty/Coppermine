@@ -1,0 +1,13 @@
+frame	request_utc	input	screen_after	target_after	slot_after	xyz_after	yaw_pitch_after	inventory_after
+f001.png	2026-12-30T05:04:44.380+00:00	key 4	-	minecraft:lantern	4	29.65,80.0,35.6	-16.34,11.57	1:lanternx2 2:oak_fencex4 3:stone_bricksx9
+f002.png	2026-12-30T05:04:53.634+00:00	look 24 -7	-	miss	4	29.65,80.0,35.6	7.66,4.57	1:lanternx2 2:oak_fencex4 3:stone_bricksx9
+f003.png	2026-12-30T05:05:01.176+00:00	hold w 32	-	Farmer	4	28.563,80.0,43.726	7.66,4.57	1:lanternx2 2:oak_fencex4 3:stone_bricksx9
+f004.png	2026-12-30T05:05:10.758+00:00	shift right	-	Farmer	4	28.563,80.0,43.726	7.66,4.57	1:lanternx2 2:oak_fencex4 3:stone_bricksx9
+f005.png	2026-12-30T05:05:25.509+00:00	key t	ChatScreen	Farmer	4	28.563,80.0,43.726	7.66,4.57	1:lanternx2 2:oak_fencex4 3:stone_bricksx9
+f006.png	2026-12-30T05:05:34.175+00:00	click 115 492	ChatScreen	Farmer	4	28.563,80.0,43.726	7.66,4.57	1:lanternx2 2:oak_fencex4 3:stone_bricksx9
+f007.png	2026-12-30T05:06:02.873+00:00	key escape	-	Farmer	4	28.563,80.0,43.726	7.66,4.57	1:lanternx2 2:oak_fencex4 3:stone_bricksx9
+f008.png	2026-12-30T05:06:11.559+00:00	key e	BeltScreen	Farmer	4	28.563,80.0,43.726	7.66,4.57	1:lanternx2 2:oak_fencex4 3:stone_bricksx9
+f009.png	2026-12-30T05:06:23.142+00:00	move 300 150	BeltScreen	Farmer	4	28.563,80.0,43.726	7.66,4.57	1:lanternx2 2:oak_fencex4 3:stone_bricksx9
+f010.png	2026-12-30T05:06:30.589+00:00	key escape	-	Farmer	4	28.563,80.0,43.726	7.66,4.57	1:lanternx2 2:oak_fencex4 3:stone_bricksx9
+f011.png	2026-12-30T05:06:37.938+00:00	shift right	-	Farmer	4	28.563,80.0,43.726	7.66,4.57	1:lanternx2 2:oak_fencex4 3:stone_bricksx9
+f012.png	2026-12-30T05:06:45.084+00:00	key t	ChatScreen	Farmer	4	28.563,80.0,43.726	7.66,4.57	1:lanternx2 2:oak_fencex4 3:stone_bricksx9

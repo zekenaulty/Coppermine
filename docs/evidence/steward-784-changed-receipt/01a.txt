@@ -1,0 +1,3 @@
+Prior exposure: None to this specific scene or task before the prompt and starting view. I recognize Minecraft and its usual controls.
+Raw prediction: I'll get some emeralds, maybe 5, for finishing the structure. The chat tells me to crouch-use a resident empty-handed and choose [Inspect and claim]. I'm guessing about the reward.
+Intended first input: Press 4 to select the first empty hotbar slot.

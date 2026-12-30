@@ -1,0 +1,17 @@
+from stage import *
+from direct import settled
+assert (S/'done').is_file() and (S/'locked').is_file() and not (O/'input').exists()
+assert (E/'01c.txt').is_file() and not (S/'messages.jsonl').exists()
+snap("end")
+for msg in s.chat_since(int((S/'mark').read_text())):
+    save('messages.jsonl',msg)
+    print(msg[:180],flush=True)
+print('receipt',settled())
+result=check('post',ledger,'has the following')
+print(result,flush=True)
+check('post','data get entity @s XpTotal','has the following')
+check('post','data get entity @s NeoForgeData.PlayerPersisted.CoppermineCopperline.Mining.Marks','has the following')
+inv=check('post','data get entity @s Inventory','has the following')
+if 'coppermine:work_belt' in inv and 'Stock:' in inv:
+    print(check('post','data get entity @s Inventory[{id:"coppermine:work_belt"}].components."minecraft:custom_data".Stock','has the following'))
+check('post','execute if entity @s[gamemode=survival] if block 30 81 38 lantern if block 31 80 46 bell','Test passed')
