@@ -1,0 +1,14 @@
+Five workshop fitting GameTests with the same test sources and a one-page belt fixture for the mixed shortages.
+
+Base 9a48a2efec7e43b3f829c189ccf67587927e0e15 with the new assertions
+Running test batch 'workshop_tiers:0' (5 tests)...
+fittingusesworncountedstockwithoutchangingbeltcontrols failed at -13092253, -60, 8707108! wrong fitting feedback [Coppermine  Bring 2 Brass Funnels, 2 Brass Sheets and 2 Comparators in your inventory or worn Work Belt. Use plain parts.]
+fittingreportseveryshortagefromtheoriginalsupplies failed at -13092240, -60, 8707108! wrong fitting feedback [Coppermine  Bring 2 Brass Funnels, 2 Brass Sheets and 2 Comparators in your inventory or worn Work Belt. Use plain parts.]
+anamedpartandanoffhandsparecannotcoverthesecondcomparator failed at -13092214, -60, 8707108! wrong fitting feedback [Coppermine  Bring 2 Brass Funnels, 2 Brass Sheets and 2 Comparators in your inventory or worn Work Belt. Use plain parts.]
+3 required tests failed :(
+BUILD FAILED in 44s
+
+Candidate b2cee7fb4155e22430a4bde403fe8b19efe3186c
+Running test batch 'workshop_tiers:0' (5 tests)...
+All 5 required tests passed :)
+BUILD SUCCESSFUL in 44s
