@@ -53,11 +53,21 @@ public final class WorkshopPortsGameTests {
         ship(h, VillageBlueprint.BLAST_HOUSE, Direction.EAST, Items.GLASS, 1, 1, Items.SAND);
     }
 
+    @GameTest(template = "works_lot", batch = "mill_upgrade", timeoutTicks = 900)
+    public static void floorMillShipsThroughLoweredPorts(GameTestHelper h) {
+        shipLayout(h, VillageBlueprint.MILL_HOUSE, Direction.WEST, true, AllItems.WHEAT_FLOUR.get(), 1, 3, Items.WHEAT);
+    }
+
     private static void ship(GameTestHelper h, VillageBlueprint family, Direction facing, Item product,
                              int minimum, int maximum, Item... ingredients) {
+        shipLayout(h, family, facing, false, product, minimum, maximum, ingredients);
+    }
+
+    private static void shipLayout(GameTestHelper h, VillageBlueprint family, Direction facing, boolean floorMill,
+                                   Item product, int minimum, int maximum, Item... ingredients) {
         var level = h.getLevel();
-        var lot = WorkshopLot.of(family, h.absolutePos(new BlockPos(12, 1, 12)), facing);
-        var plan = WorkshopPlan.of(family, 3, "automatic");
+        var lot = WorkshopLot.of(family, h.absolutePos(new BlockPos(12, 1, 12)), facing, floorMill);
+        var plan = WorkshopPlan.of(family, 3, "automatic", floorMill);
         var cells = plan.plan().oriented(facing).stream()
             .sorted(Comparator.comparingInt(cell -> cell.offset().getY())).toList();
         for (var cell : cells) {
@@ -69,13 +79,13 @@ public final class WorkshopPortsGameTests {
         for (var cell : cells) if (cell.symbol() == 'U')
             level.setBlockAndUpdate(lot.ground().offset(cell.offset()), cell.sample());
 
-        var inlet = port(h, WorkshopBays.input(family).at(lot));
-        var outlet = port(h, WorkshopBays.output(family).at(lot));
+        var inlet = port(h, WorkshopBays.input(family, floorMill).at(lot));
+        var outlet = port(h, WorkshopBays.output(family, floorMill).at(lot));
         var supply = barrel(h, inlet.getBlockPos().relative(inlet.output().getOpposite()));
         var collection = barrel(h, outlet.getBlockPos().relative(outlet.output()));
         h.assertTrue(supply != collection && supply.isEmpty() && collection.isEmpty(), "barrel pair is not distinct and empty");
-        h.assertTrue(plan.proofs().size() == 3 && plan.proofs().contains(WorkshopBays.input(family))
-            && plan.proofs().contains(WorkshopBays.output(family)), "missing production or funnel requirement");
+        h.assertTrue(plan.proofs().size() == 3 && plan.proofs().contains(WorkshopBays.input(family, floorMill))
+            && plan.proofs().contains(WorkshopBays.output(family, floorMill)), "missing production or funnel requirement");
         outlet.policy.ghosts[0] = new ItemStack(product);
         outlet.changed();
         var machine = WorkshopPlan.anchor(lot, family);

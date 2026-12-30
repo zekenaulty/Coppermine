@@ -274,7 +274,7 @@ final class VillageCommissions {
                 if (split < 1 || !key.substring(split + 1).equals(name)
                         || !town.getCompound("FormerBells").getBoolean(key.substring(0, split))) return false;
             }
-            return java.util.Arrays.equals(cells, plan.cells(lot.ground().above(), lot.forward()).stream()
+            return java.util.Arrays.equals(cells, plan.cells(lot.ground().above(), lot.forward(), lot.floorMill()).stream()
                 .mapToLong(cell -> cell.pos().asLong()).toArray());
         }
     }

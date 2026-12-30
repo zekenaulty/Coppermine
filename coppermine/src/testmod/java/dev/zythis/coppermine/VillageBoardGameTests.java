@@ -599,9 +599,10 @@ public final class VillageBoardGameTests {
                 helper.assertTrue(Blueprints.recover(p) == 1 && registry.workshop(ids[i]).isEmpty()
                     && Blueprints.place(p, Blueprints.find(p, ticket), ground, Direction.SOUTH), "recovery left a claim");
                 var project = ledger.getCompound(Blueprints.PERSONAL);
-                var cells = family.cells(ground.above(), Direction.SOUTH);
-                for (var c : cells) if (c.symbol() != 'K') level.setBlock(c.pos(), c.sample(false), 3);
-                for (var c : cells) if (c.symbol() == 'K') level.setBlock(c.pos(), c.sample(false), 3);
+                helper.assertTrue(WorkshopLot.floorMill(ticket), "personal copy lost its floor drawing");
+                var cells = family.cells(ground.above(), Direction.SOUTH, true);
+                for (var c : cells) if (c.symbol() != 'Y') level.setBlock(c.pos(), c.sample(false), 3);
+                for (var c : cells) if (c.symbol() == 'Y') level.setBlock(c.pos(), c.sample(false), 3);
                 Blueprints.refresh(p, project);
                 helper.assertTrue(!Blueprints.occupied(ledger) && registry.workshop(ids[i]).getLong("Ground") == ground.asLong()
                     && p.totalExperience == 0 && !ledger.contains("Paid"), "identity or personal reward boundary changed");
@@ -619,7 +620,8 @@ public final class VillageBoardGameTests {
             var second = saved.workshop(ids[1]);
             helper.assertTrue(!ids[0].equals(ids[1]) && !first.getString("Village").isEmpty()
                 && first.getString("Village").equals(second.getString("Village"))
-                && second.getLong("Drive") == v.floor.east(8).south(2).above().asLong(), "lost mill records across reload");
+                && WorkshopLot.floorMill(first) && WorkshopLot.floorMill(second)
+                && second.getLong("Drive") == v.floor.east(8).south(3).above(2).asLong(), "lost mill records across reload");
             var origin = BlockPos.of(first.getLong("IndustrialOrigin"));
             for (var name : java.util.List.of("ore_mill", "wash_mill", "ore_crusher", "wash_crusher")) {
                 for (var cell : VillageSchematics.get(name).cells()) {
@@ -634,6 +636,82 @@ public final class VillageBoardGameTests {
             helper.assertTrue(second.getInt("Stage") == 1 && second.getString("Branch").equals("manual")
                 && registry.workshop(ids[0]).getInt("Stage") == 1, "branch leaked into a sibling or live world");
             helper.succeed();
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = "mill_upgrade")
+    public static void replacingAnOldMillPaperKeepsTheRaisedDrawing(GameTestHelper h) {
+        var v = workshopVillage(h, "OldMill");
+        var player = v.player;
+        var level = h.getLevel();
+        h.runAfterDelay(3, () -> {
+            level.setBlock(v.floor, Blocks.DIRT.defaultBlockState(), 3);
+            h.assertTrue(VillageBoard.accept(player, v.board, "mill_house"), "first paper missing");
+            var ledger = VillageCommissions.ledger(player);
+            var ticket = ledger.getCompound(VillageBoard.PENDING);
+            // Model an unstarted, pre-floor job whose paper was lost.
+            Blueprints.find(player, ticket).copyAndClear();
+            ticket.remove("LayoutVersion");
+            h.assertTrue(VillageBoard.accept(player, v.board, "mill_house") && VillageBoard.start(player) == 1,
+                "old job could not replace its sheet");
+            var id = ledger.getCompound(VillageCommissions.PROJECT).getCompound(Blueprints.PAPER).getUUID("BuildingId");
+            h.assertTrue(Blueprints.recover(player) == 1, "could not recover the old plot");
+            Blueprints.find(player, ledger.getCompound(VillageBoard.PENDING)).copyAndClear();
+            h.assertTrue(VillageBoard.accept(player, v.board, "mill_house") && VillageBoard.start(player) == 1,
+                "recovered job failed to replace its sheet");
+            var project = ledger.getCompound(VillageCommissions.PROJECT);
+            var paper = project.getCompound(Blueprints.PAPER);
+            h.assertTrue(!WorkshopLot.floorMill(paper) && id.equals(paper.getUUID("BuildingId")), "lost old job identity");
+            var cells = VillageBlueprint.MILL_HOUSE.cells(v.floor.above(), Direction.SOUTH);
+            for (var c : cells) if (c.symbol() != 'K') level.setBlock(c.pos(), c.sample(false), 3);
+            for (var c : cells) if (c.symbol() == 'K') level.setBlock(c.pos(), c.sample(false), 3);
+            Blueprints.refresh(player, project);
+            h.assertTrue(project.getBoolean("Built"), "old guide silently switched drawings");
+            level.getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack(), "coppermine village inspect");
+            var record = VillageCommissions.Villages.in(level).workshop(id);
+            h.assertTrue(record.getInt("LayoutVersion") == 1 && record.getLong("Drive") == v.floor.west().south(2).above().asLong()
+                && player.totalExperience == 448, "old plot failed inspection or moved");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = "mill_upgrade")
+    public static void residentInspectsTheIssuedMillAndPaysOnce(GameTestHelper h) {
+        var v = workshopVillage(h, "FloorMill");
+        var player = v.player;
+        var level = h.getLevel();
+        h.runAfterDelay(3, () -> {
+            level.setBlock(v.floor, Blocks.DIRT.defaultBlockState(), 3);
+            h.assertTrue(VillageBoard.accept(player, v.board, "mill_house") && VillageBoard.start(player) == 1,
+                "could not start the Milling House");
+            var ledger = VillageCommissions.ledger(player);
+            var project = ledger.getCompound(VillageCommissions.PROJECT);
+            var paper = project.getCompound(Blueprints.PAPER);
+            h.assertTrue(WorkshopLot.floorMill(paper), "new job issued a raised drawing");
+            var cells = VillageCommissions.cells(project);
+            for (var c : cells) if (c.symbol() != 'Y') level.setBlock(c.pos(), c.sample(false), 3);
+            var cog = v.floor.west().south(3).above();
+            var crank = cog.above();
+            level.setBlock(crank, VillageBlueprint.sample('Y', false), 3);
+            level.setBlock(cog, VillageBlueprint.sample('G', false).setValue(BlockStateProperties.AXIS, Direction.Axis.X), 3);
+            Blueprints.refresh(player, project);
+            h.assertFalse(project.getBoolean("Built"), "sideways cog passed");
+            level.setBlock(cog, VillageBlueprint.sample('G', false), 3);
+            level.setBlock(crank, VillageBlueprint.sample('Y', false), 3);
+            var hatch = v.floor.west().south(2).above(2);
+            level.setBlock(hatch, Blocks.STONE.defaultBlockState(), 3);
+            Blueprints.refresh(player, project);
+            h.assertFalse(project.getBoolean("Built"), "blocked inlet passed");
+            level.removeBlock(hatch, false);
+            Blueprints.refresh(player, project);
+            h.assertTrue(project.getBoolean("Built"), "valid floor mill rejected");
+            for (int i = 0; i < 2; i++) level.getServer().getCommands()
+                .performPrefixedCommand(player.createCommandSourceStack(), "coppermine village inspect");
+            var record = VillageCommissions.Villages.in(level).workshop(paper.getUUID("BuildingId"));
+            h.assertTrue(WorkshopLot.floorMill(record) && record.getLong("Drive") == crank.asLong()
+                && !ledger.contains(VillageCommissions.PROJECT) && player.totalExperience == 448
+                && ledger.getCompound(Blueprints.LEARNED).getBoolean("mill_house"), "inspection or reward changed");
+            h.succeed();
         });
     }
 }

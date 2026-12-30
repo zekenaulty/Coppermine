@@ -171,7 +171,9 @@ final class WorkshopInstructions {
             if (!processChoices(out, family)) add(out, "Clear all workpieces from the machine and Depots.");
             test(out);
         }
-        if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE)
+        if (family == VillageBlueprint.MILL_HOUSE && floorMill)
+            add(out, "Walk up to the Millstone. Look into the top and drop 1 Wheat. Collect Wheat Flour empty-handed.");
+        else if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE)
             add(out, "Load just the chosen batch. Wait for the result.");
         else {
             var trial = batch(family);
