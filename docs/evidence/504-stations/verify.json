@@ -1,0 +1,98 @@
+{
+  "plates": {
+    "table": {
+      "source": "1a2e0c9876b177d90b2041ccd7019b28d97cf640aa2ccc7af5220fb0f387c11c",
+      "rows_kept": 181,
+      "size": [
+        192,
+        192
+      ],
+      "carried": 0,
+      "output": "022ad0f5325eaf03309a9cd8c2da210c14e16ad7efc2a85322cade2e8fb80b29"
+    },
+    "drawer": {
+      "source": "b17a02ea07f98837113900d11b4e14264adebd4c503af5249de68edf176923f2",
+      "rows_kept": 170,
+      "size": [
+        192,
+        192
+      ],
+      "carried": 11,
+      "output": "82b9a731e71107fd6fda021439b115281979fefbfa8babe080e5a1965eab8126"
+    },
+    "ports": {
+      "source": "bc980d3f2c5723039d3ea4a9e43a6eba82114af52fe64376bfa7642324d0c7fc",
+      "rows_kept": 192,
+      "size": [
+        214,
+        214
+      ],
+      "carried": 22,
+      "output": "cda91fcba3b327d9aaf7d9c2b464348bdb6b4b353f0d8d914acf1ad088a4d2fc"
+    },
+    "tooling": {
+      "source": "72173d91ea9977a758ec8f9a7cdcb6fef90591c4532f21bb2daa31e0b615b8d1",
+      "rows_kept": 180,
+      "size": [
+        192,
+        192
+      ],
+      "carried": 0,
+      "output": "0a8164eace93c41906255376289dae37740ecdce29dda2973a295bc2bd4fab8e"
+    },
+    "coordinator": {
+      "source": "70e7a68b4aaede2e0b1eeea77b3067da7718ee17cf3f338fc21d19d3195a7186",
+      "rows_kept": 170,
+      "size": [
+        192,
+        192
+      ],
+      "carried": 12,
+      "output": "e9ce621aa58f0314e41f4c36c23d0570388d054a7b5587e0c034ac6007910b94"
+    },
+    "watch": {
+      "source": "9ad4bdada29eef33717e0ef47efb7d04d7f910e5ba58492dc4334da2413ad69d",
+      "rows_kept": 192,
+      "size": [
+        214,
+        214
+      ],
+      "carried": 22,
+      "output": "cfe7c4daef31fdea8dda592f7a7850134077c662c7e1d1d98c51570a2a2b54fb"
+    },
+    "grid": {
+      "source": "bc518bb294dc6cc252c8c5d644b5e4eff1ce427254b94bef99139f0b2aec7838",
+      "rows_kept": 180,
+      "size": [
+        192,
+        192
+      ],
+      "carried": 0,
+      "output": "07678c26fc0a4a5bf428ec8622df2a522bf901117e3b8c5369c1ce24e3d1b044"
+    },
+    "navigation": {
+      "source": "ca5bdc8ec3d5ded2fd56a42137942b3670f570427d26c406ca6dd9fb5a5a0768",
+      "rows_kept": 170,
+      "size": [
+        192,
+        192
+      ],
+      "carried": 12,
+      "output": "49de21fb13533b7dec9f97f44625b282735dcaf1813ba75a1f7b95f04fc82dd5"
+    }
+  },
+  "packs": {
+    "16": {
+      "stock": "d02cdcb3e46f9de65334842d899470e1776acd7e9fbf7f557406ffd0be41a4b1",
+      "overlay": "03b804fb5d25a460e0c241b8bf8311d8ddb2596f3de14e4f5cd066afc84d49cd"
+    },
+    "32": {
+      "stock": "704883e9ac163e6186f577f4284cf53c57202ee90041bedd017e35084f88b5fc",
+      "overlay": "a110af06de4e92510ef52fc022f7aa50bf2b9343a92314cc56de9234784273e6"
+    },
+    "64": {
+      "stock": "ca6720940617faaec1993cfadd0898c477e2a2b04bbf051a3c237275ac5fcba4",
+      "overlay": "0e74745152a54fb02d7a39669e1cb2b25dff4bfc0990fd3c5ee9a9ff5d2b5dc4"
+    }
+  }
+}

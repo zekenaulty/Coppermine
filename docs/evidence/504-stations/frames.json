@@ -1,0 +1,776 @@
+{
+  "first": {
+    "class_name": "BeltScreen",
+    "scale": 5.0,
+    "plate": "drawer",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 155022,
+    "original": 0.9896,
+    "candidate": 0.0011,
+    "overall": [
+      0.977,
+      0.2281
+    ]
+  },
+  "trial5belt": {
+    "class_name": "BeltScreen",
+    "scale": 5.0,
+    "plate": "drawer",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 155022,
+    "original": 0.0006,
+    "candidate": 0.9894,
+    "overall": [
+      0.2283,
+      0.9782
+    ]
+  },
+  "undo5belt": {
+    "class_name": "BeltScreen",
+    "scale": 5.0,
+    "plate": "drawer",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 155022,
+    "original": 0.988,
+    "candidate": 0.0009,
+    "overall": [
+      0.9774,
+      0.2292
+    ]
+  },
+  "reserve5": {
+    "class_name": "DrawerReserveScreen",
+    "scale": 5.0,
+    "plate": "drawer",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 155022,
+    "original": 0.9853,
+    "candidate": 0.0013,
+    "overall": [
+      0.9773,
+      0.2309
+    ]
+  },
+  "trial5reserve": {
+    "class_name": "DrawerReserveScreen",
+    "scale": 5.0,
+    "plate": "drawer",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 155022,
+    "original": 0.0009,
+    "candidate": 0.9875,
+    "overall": [
+      0.2297,
+      0.977
+    ]
+  },
+  "undo5reserve": {
+    "class_name": "DrawerReserveScreen",
+    "scale": 5.0,
+    "plate": "drawer",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 155022,
+    "original": 0.9889,
+    "candidate": 0.0008,
+    "overall": [
+      0.9784,
+      0.2295
+    ]
+  },
+  "overflow5": {
+    "class_name": "AdvancedWorksClient$PlantScreen",
+    "scale": 5.0,
+    "plate": "drawer",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 155022,
+    "original": 0.9865,
+    "candidate": 0.0013,
+    "overall": [
+      0.9766,
+      0.2296
+    ]
+  },
+  "trial5overflow": {
+    "class_name": "AdvancedWorksClient$PlantScreen",
+    "scale": 5.0,
+    "plate": "drawer",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 155022,
+    "original": 0.0008,
+    "candidate": 0.9885,
+    "overall": [
+      0.2282,
+      0.9767
+    ]
+  },
+  "undo5overflow": {
+    "class_name": "AdvancedWorksClient$PlantScreen",
+    "scale": 5.0,
+    "plate": "drawer",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 155022,
+    "original": 0.9853,
+    "candidate": 0.0011,
+    "overall": [
+      0.9755,
+      0.2294
+    ]
+  },
+  "table5": {
+    "class_name": "ProjectTableScreen",
+    "scale": 5.0,
+    "plate": "table",
+    "box": [
+      415,
+      915,
+      715,
+      1131
+    ],
+    "different_channels": 0,
+    "original": null,
+    "candidate": null,
+    "overall": [
+      0.973,
+      0.973
+    ]
+  },
+  "trial5table": {
+    "class_name": "ProjectTableScreen",
+    "scale": 5.0,
+    "plate": "table",
+    "box": [
+      415,
+      915,
+      715,
+      1131
+    ],
+    "different_channels": 0,
+    "original": null,
+    "candidate": null,
+    "overall": [
+      0.9802,
+      0.9802
+    ]
+  },
+  "undo5table": {
+    "class_name": "ProjectTableScreen",
+    "scale": 5.0,
+    "plate": "table",
+    "box": [
+      415,
+      915,
+      715,
+      1131
+    ],
+    "different_channels": 0,
+    "original": null,
+    "candidate": null,
+    "overall": [
+      0.9739,
+      0.9739
+    ]
+  },
+  "base5grid": {
+    "class_name": "GridCraftingClient$GridScreen",
+    "scale": 5.0,
+    "plate": "grid",
+    "box": [
+      415,
+      885,
+      715,
+      1185
+    ],
+    "different_channels": 12231,
+    "original": 0.9702,
+    "candidate": 0.0011,
+    "overall": [
+      0.9741,
+      0.9193
+    ]
+  },
+  "trial5grid": {
+    "class_name": "GridCraftingClient$GridScreen",
+    "scale": 5.0,
+    "plate": "grid",
+    "box": [
+      415,
+      885,
+      715,
+      1185
+    ],
+    "different_channels": 12231,
+    "original": 0.0,
+    "candidate": 1.0,
+    "overall": [
+      0.9159,
+      0.9724
+    ]
+  },
+  "undo5grid": {
+    "class_name": "GridCraftingClient$GridScreen",
+    "scale": 5.0,
+    "plate": "grid",
+    "box": [
+      415,
+      885,
+      715,
+      1185
+    ],
+    "different_channels": 12231,
+    "original": 1.0,
+    "candidate": 0.0,
+    "overall": [
+      0.9734,
+      0.9171
+    ]
+  },
+  "base5tooling": {
+    "class_name": "ToolmakingClient$Bench",
+    "scale": 5.0,
+    "plate": "tooling",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 10911,
+    "original": 0.9801,
+    "candidate": 0.0044,
+    "overall": [
+      0.9782,
+      0.9245
+    ]
+  },
+  "trial5tooling": {
+    "class_name": "ToolmakingClient$Bench",
+    "scale": 5.0,
+    "plate": "tooling",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 10911,
+    "original": 0.0005,
+    "candidate": 0.9746,
+    "overall": [
+      0.9239,
+      0.9773
+    ]
+  },
+  "undo5tooling": {
+    "class_name": "ToolmakingClient$Bench",
+    "scale": 5.0,
+    "plate": "tooling",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 10911,
+    "original": 0.9761,
+    "candidate": 0.0024,
+    "overall": [
+      0.9782,
+      0.9249
+    ]
+  },
+  "base5coord": {
+    "class_name": "CoordinatorScreen",
+    "scale": 5.0,
+    "plate": "coordinator",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 158700,
+    "original": 0.9874,
+    "candidate": 0.0011,
+    "overall": [
+      0.977,
+      0.2231
+    ]
+  },
+  "trial5coord": {
+    "class_name": "CoordinatorScreen",
+    "scale": 5.0,
+    "plate": "coordinator",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 158700,
+    "original": 0.0008,
+    "candidate": 0.9873,
+    "overall": [
+      0.2227,
+      0.9771
+    ]
+  },
+  "undo5coord": {
+    "class_name": "CoordinatorScreen",
+    "scale": 5.0,
+    "plate": "coordinator",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 158700,
+    "original": 0.9917,
+    "candidate": 0.0008,
+    "overall": [
+      0.9775,
+      0.2212
+    ]
+  },
+  "base5ports": {
+    "class_name": "AdvancedWorksClient$PlantScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 150125,
+    "original": 0.986,
+    "candidate": 0.0006,
+    "overall": [
+      0.977,
+      0.2657
+    ]
+  },
+  "trial5ports": {
+    "class_name": "AdvancedWorksClient$PlantScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 150125,
+    "original": 0.001,
+    "candidate": 0.9879,
+    "overall": [
+      0.2638,
+      0.9871
+    ]
+  },
+  "undo5ports": {
+    "class_name": "AdvancedWorksClient$PlantScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 150125,
+    "original": 0.9874,
+    "candidate": 0.0007,
+    "overall": [
+      0.9749,
+      0.2632
+    ]
+  },
+  "trial5sides": {
+    "class_name": "ProjectTableScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      415,
+      915,
+      715,
+      1131
+    ],
+    "different_channels": 118554,
+    "original": 0.0005,
+    "candidate": 0.993,
+    "overall": [
+      0.2198,
+      0.9927
+    ]
+  },
+  "undo5sides": {
+    "class_name": "ProjectTableScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      415,
+      915,
+      715,
+      1131
+    ],
+    "different_channels": 118554,
+    "original": 0.9853,
+    "candidate": 0.0007,
+    "overall": [
+      0.9689,
+      0.2169
+    ]
+  },
+  "trial5water": {
+    "class_name": "StationFluidsScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 150125,
+    "original": 0.0006,
+    "candidate": 0.9903,
+    "overall": [
+      0.2623,
+      0.9872
+    ]
+  },
+  "undo5water": {
+    "class_name": "StationFluidsScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 150125,
+    "original": 0.9894,
+    "candidate": 0.0006,
+    "overall": [
+      0.9764,
+      0.2637
+    ]
+  },
+  "trial5channels": {
+    "class_name": "StationChannelsScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      415,
+      900,
+      715,
+      1200
+    ],
+    "different_channels": 150125,
+    "original": 0.0005,
+    "candidate": 0.9896,
+    "overall": [
+      0.2628,
+      0.987
+    ]
+  },
+  "undo5channels": {
+    "class_name": "StationChannelsScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      415,
+      900,
+      715,
+      1200
+    ],
+    "different_channels": 150125,
+    "original": 0.9868,
+    "candidate": 0.0007,
+    "overall": [
+      0.985,
+      0.2631
+    ]
+  },
+  "trial5kiln": {
+    "class_name": "KilnScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      505,
+      990,
+      805,
+      1290
+    ],
+    "different_channels": 150125,
+    "original": 0.0007,
+    "candidate": 0.9873,
+    "overall": [
+      0.2617,
+      0.9843
+    ]
+  },
+  "undo5kiln": {
+    "class_name": "KilnScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      505,
+      990,
+      805,
+      1290
+    ],
+    "different_channels": 150125,
+    "original": 0.9862,
+    "candidate": 0.0009,
+    "overall": [
+      0.9754,
+      0.2639
+    ]
+  },
+  "trial5worker": {
+    "class_name": "WorkerProductionScreen",
+    "scale": 5.0,
+    "plate": "watch",
+    "box": [
+      425,
+      890,
+      725,
+      1190
+    ],
+    "different_channels": 146758,
+    "original": 0.0009,
+    "candidate": 0.9886,
+    "overall": [
+      0.2755,
+      0.9875
+    ]
+  },
+  "undo5worker": {
+    "class_name": "WorkerProductionScreen",
+    "scale": 5.0,
+    "plate": "watch",
+    "box": [
+      425,
+      890,
+      725,
+      1190
+    ],
+    "different_channels": 146758,
+    "original": 0.9852,
+    "candidate": 0.001,
+    "overall": [
+      0.9463,
+      0.2765
+    ]
+  },
+  "base4belt": {
+    "class_name": "BeltScreen",
+    "scale": 4.0,
+    "plate": "drawer",
+    "box": [
+      588,
+      876,
+      828,
+      1116
+    ],
+    "different_channels": 68991,
+    "original": 0.9869,
+    "candidate": 0.0008,
+    "overall": [
+      0.8907,
+      0.228
+    ]
+  },
+  "trial4belt": {
+    "class_name": "BeltScreen",
+    "scale": 4.0,
+    "plate": "drawer",
+    "box": [
+      588,
+      876,
+      828,
+      1116
+    ],
+    "different_channels": 68991,
+    "original": 0.0007,
+    "candidate": 0.9896,
+    "overall": [
+      0.2291,
+      0.8859
+    ]
+  },
+  "undo4belt": {
+    "class_name": "BeltScreen",
+    "scale": 4.0,
+    "plate": "drawer",
+    "box": [
+      588,
+      876,
+      828,
+      1116
+    ],
+    "different_channels": 68991,
+    "original": 0.9894,
+    "candidate": 0.0008,
+    "overall": [
+      0.8895,
+      0.2263
+    ]
+  },
+  "base6belt": {
+    "class_name": "BeltScreen",
+    "scale": 6.0,
+    "plate": "drawer",
+    "box": [
+      312,
+      1026,
+      528,
+      1242
+    ],
+    "different_channels": 68991,
+    "original": 0.9682,
+    "candidate": 0.0025,
+    "overall": [
+      0.9187,
+      0.2292
+    ]
+  },
+  "trial6belt": {
+    "class_name": "BeltScreen",
+    "scale": 6.0,
+    "plate": "drawer",
+    "box": [
+      312,
+      1026,
+      528,
+      1242
+    ],
+    "different_channels": 68991,
+    "original": 0.0033,
+    "candidate": 0.9614,
+    "overall": [
+      0.2227,
+      0.9101
+    ]
+  },
+  "undo6belt": {
+    "class_name": "BeltScreen",
+    "scale": 6.0,
+    "plate": "drawer",
+    "box": [
+      312,
+      1026,
+      528,
+      1242
+    ],
+    "different_channels": 68991,
+    "original": 0.9651,
+    "candidate": 0.003,
+    "overall": [
+      0.9135,
+      0.2259
+    ]
+  },
+  "base6map": {
+    "class_name": "ConduitScreen",
+    "scale": 6.0,
+    "plate": "ports",
+    "box": [
+      450,
+      966,
+      726,
+      1242
+    ],
+    "different_channels": 126021,
+    "original": 0.9822,
+    "candidate": 0.0012,
+    "overall": [
+      0.9478,
+      0.2599
+    ]
+  },
+  "trial6map": {
+    "class_name": "ConduitScreen",
+    "scale": 6.0,
+    "plate": "ports",
+    "box": [
+      450,
+      966,
+      726,
+      1242
+    ],
+    "different_channels": 126021,
+    "original": 0.0017,
+    "candidate": 0.9772,
+    "overall": [
+      0.2621,
+      0.9781
+    ]
+  },
+  "undo6map": {
+    "class_name": "ConduitScreen",
+    "scale": 6.0,
+    "plate": "ports",
+    "box": [
+      450,
+      966,
+      726,
+      1242
+    ],
+    "different_channels": 126021,
+    "original": 0.9784,
+    "candidate": 0.0009,
+    "overall": [
+      0.9492,
+      0.2618
+    ]
+  }
+}
