@@ -78,7 +78,12 @@ public final class VillageBoardMenu extends AbstractContainerMenu {
                     ? VillageCommissions.PROJECT : VillageIndustry.ACTIVE);
                 if (project.getBoolean("Built")) yield run(sp, ledger.contains(VillageCommissions.PROJECT)
                     ? "coppermine village inspect" : "coppermine village industry inspect");
-                if (project.contains(Blueprints.PAPER)) yield Blueprints.recover(sp) > 0;
+                if (project.contains(Blueprints.PAPER)) {
+                    if (Blueprints.recover(sp) == 0) yield false;
+                    // The board has no player slots. While it is open, slot updates alone miss the backpack.
+                    sp.inventoryMenu.sendAllDataToRemote();
+                    yield true;
+                }
                 yield run(sp, ledger.contains(VillageCommissions.PROJECT) ? "coppermine village plan"
                     : ledger.contains(VillageIndustry.ACTIVE) ? "coppermine village industry plan" : "");
             }

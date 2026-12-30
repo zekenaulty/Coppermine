@@ -23,6 +23,7 @@ import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.Items;
@@ -245,11 +246,34 @@ public final class VillageBoardGameTests {
             level.setBlock(ground.east(), Blocks.BIRCH_PLANKS.defaultBlockState(), 3);
             Copperline.data(p).put("VillageCommissions", data.copy());
             var restored = VillageCommissions.ledger(p);
-            helper.assertTrue(Blueprints.ground(restored.getCompound(VillageCommissions.PROJECT)).equals(ground)
-                && Blueprints.recover(p) == 1 && Blueprints.recover(p) == 0
+            helper.assertTrue(Blueprints.ground(restored.getCompound(VillageCommissions.PROJECT)).equals(ground),
+                "reloading moved the datum");
+
+            var menu = new VillageBoardMenu(7, p.getInventory(), v.board);
+            p.containerMenu = menu;
+            var inventory = p.getInventory();
+            for (int i = 0; i < inventory.items.size(); i++) inventory.setItem(i, new ItemStack(Items.STICK));
+            var wire = new InventorySyncGameTests.Wire();
+            p.inventoryMenu.setSynchronizer(wire);
+            wire.reset();
+            helper.assertTrue(!menu.clickMenuButton(p, VillageBoardMenu.PLAN) && wire.total() == 0
+                && restored.getCompound(VillageCommissions.PROJECT).contains("OriginalSheet")
+                && inventory.countItem(original.getItem()) == 0, "full inventory lost or returned the anchored sheet");
+
+            inventory.setItem(9, ItemStack.EMPTY); // Only a backpack slot is free.
+            helper.assertTrue(menu.clickMenuButton(p, VillageBoardMenu.PLAN) && p.containerMenu == menu
+                && wire.contents == 1 && wire.total() == 1 && ItemStack.matches(original, inventory.getItem(9))
+                && notice(menu.snapshot, "walk").getInt("Status") == VillageBoard.Status.ACCEPTED.ordinal(),
+                "Recover did not refresh the inventory and accepted notice together");
+            inventory.setItem(10, ItemStack.EMPTY); // Leave room so a stale request cannot hide behind the full check.
+            wire.reset();
+            helper.assertTrue(!menu.clickMenuButton(p, VillageBoardMenu.PLAN) && wire.total() == 0
+                && Blueprints.recover(p) == 0 && inventory.countItem(original.getItem()) == 1
+                && level.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(3),
+                    drop -> ItemStack.matches(original, drop.getItem())).isEmpty()
                 && ItemStack.matches(original, Blueprints.find(p, ticket))
                 && level.isEmptyBlock(ground) && level.getBlockState(ground.east()).is(Blocks.BIRCH_PLANKS),
-                "reloading moved the datum or recovery lost work or paper");
+                "stale recovery changed the paper or work");
             helper.assertTrue(VillageBoard.cancel(p) == 1 && !Blueprints.place(p, original, ground, Direction.WEST)
                 && restored.getCompound(Blueprints.LEARNED).isEmpty() && p.totalExperience == 0, "canceled paper remained valid or earned credit");
             helper.succeed();
