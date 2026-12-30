@@ -1,0 +1,8 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="dispatchcoverqa"
+version="1.0.0"
+displayName="Dispatch temporary merchant cover QA"
+description="Client-only input and observation fixture for an isolated test client."

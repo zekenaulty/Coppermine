@@ -1,0 +1,46 @@
+{
+  "empty": {
+    "held_button": -1,
+    "drag_events": 6,
+    "last_drag_x": 410.0,
+    "last_drag_y": 142.0,
+    "ended": "released",
+    "trail": [
+      0,
+      6
+    ]
+  },
+  "bread": {
+    "held_button": -1,
+    "drag_events": 6,
+    "last_drag_x": 410.0,
+    "last_drag_y": 142.0,
+    "ended": "released",
+    "trail": [
+      0,
+      6
+    ]
+  },
+  "occupied": {
+    "held_button": -1,
+    "drag_events": 6,
+    "last_drag_x": 326.0,
+    "last_drag_y": 142.0,
+    "ended": "released",
+    "trail": [
+      0,
+      6
+    ]
+  },
+  "visible": {
+    "held_button": -1,
+    "drag_events": 6,
+    "last_drag_x": 326.0,
+    "last_drag_y": 142.0,
+    "ended": "released",
+    "trail": [
+      0,
+      6
+    ]
+  }
+}
