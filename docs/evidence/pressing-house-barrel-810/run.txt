@@ -1,0 +1,39 @@
+[03:49:01] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+[03:49:06] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[03:49:10] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'barrel_ledger_810:0' (1 tests)...
+[03:49:10] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 60 output slot 1=create:copper_sheet from aisle (2,1,1), inlet empty, both First match x1 Always
+[03:49:10] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 60 starting rpm=0.0 Check water flow, wheel-only power, speed and direction.
+[03:49:10] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 61 Tier III ready at 8.0 RPM
+[03:49:10] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 61 supply barrel received 1 minecraft:copper_ingot in one menu transfer
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 204 copper intake, press and delivery credited, trial cleared, builder retained trial sheet
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 204 output slot 1=create:brass_sheet from aisle (2,1,1), inlet empty, both First match x1 Always
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 204 table (-1,1,-1), worker (0,1,-1), mill over table, gearbox over worker, aisle and menus accessible
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 264 before staging supply=true goods=true buffers=0/0 depot=0 viewer=[3 minecraft:andesite] drawer=0 fetched=0
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 264 press rpm=8.0 wheel only, artisan rpm=-64.0, reachable storage only collection (1,1,0), all empty except 1 mechanism + 1 book + 1 tube
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 264 supply barrel received 2 create:brass_ingot in one menu transfer
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 264 supply=2 in=0 depot(raw,sheet)=0,0 running=true out=0 collection=0 fetched=0 drawer(sheets,mechanism,book,tube,ledger)=0,1,1,1,0 pending=0 batches=0
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 268 supply=1 in=0 depot(raw,sheet)=1,0 running=true out=0 collection=0 fetched=0 drawer(sheets,mechanism,book,tube,ledger)=0,1,1,1,0 pending=0 batches=0
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 276 supply=0 in=1 depot(raw,sheet)=1,0 running=true out=0 collection=0 fetched=0 drawer(sheets,mechanism,book,tube,ledger)=0,1,1,1,0 pending=0 batches=0
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 318 supply=0 in=1 depot(raw,sheet)=1,0 running=false out=0 collection=0 fetched=0 drawer(sheets,mechanism,book,tube,ledger)=0,1,1,1,0 pending=0 batches=0
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 320 supply=0 in=1 depot(raw,sheet)=1,0 running=true out=0 collection=0 fetched=0 drawer(sheets,mechanism,book,tube,ledger)=0,1,1,1,0 pending=0 batches=0
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 440 supply=0 in=1 depot(raw,sheet)=0,1 running=true out=0 collection=0 fetched=0 drawer(sheets,mechanism,book,tube,ledger)=0,1,1,1,0 pending=0 batches=0
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 440 conversion 1 running with raw for 170 ticks
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 444 supply=0 in=0 depot(raw,sheet)=1,0 running=true out=0 collection=1 fetched=0 drawer(sheets,mechanism,book,tube,ledger)=0,1,1,1,0 pending=0 batches=0
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 445 supply=0 in=0 depot(raw,sheet)=1,0 running=true out=0 collection=0 fetched=1 drawer(sheets,mechanism,book,tube,ledger)=1,1,1,1,0 pending=0 batches=0
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 445 pickup 1 create:brass_sheet from Block{minecraft:barrel} at collection (1,1,0)
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 561 supply=0 in=0 depot(raw,sheet)=1,0 running=false out=0 collection=0 fetched=1 drawer(sheets,mechanism,book,tube,ledger)=1,1,1,1,0 pending=0 batches=0
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 563 supply=0 in=0 depot(raw,sheet)=1,0 running=true out=0 collection=0 fetched=1 drawer(sheets,mechanism,book,tube,ledger)=1,1,1,1,0 pending=0 batches=0
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 683 supply=0 in=0 depot(raw,sheet)=0,1 running=true out=0 collection=0 fetched=1 drawer(sheets,mechanism,book,tube,ledger)=1,1,1,1,0 pending=0 batches=0
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 683 conversion 2 running with raw for 237 ticks
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 684 supply=0 in=0 depot(raw,sheet)=0,0 running=true out=0 collection=1 fetched=1 drawer(sheets,mechanism,book,tube,ledger)=1,1,1,1,0 pending=0 batches=0
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 685 supply=0 in=0 depot(raw,sheet)=0,0 running=true out=0 collection=0 fetched=2 drawer(sheets,mechanism,book,tube,ledger)=2,1,1,1,0 pending=0 batches=0
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 685 pickup 2 create:brass_sheet from Block{minecraft:barrel} at collection (1,1,0)
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 686 supply=0 in=0 depot(raw,sheet)=0,0 running=true out=0 collection=0 fetched=2 drawer(sheets,mechanism,book,tube,ledger)=0,0,0,0,0 pending=1 batches=0
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 718 supply=0 in=0 depot(raw,sheet)=0,0 running=true out=0 collection=0 fetched=2 drawer(sheets,mechanism,book,tube,ledger)=0,0,0,0,1 pending=0 batches=1
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 804 supply=0 in=0 depot(raw,sheet)=0,0 running=false out=0 collection=0 fetched=2 drawer(sheets,mechanism,book,tube,ledger)=0,0,0,0,1 pending=0 batches=1
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 838 stable +120, zero drops or side stock, supply=0 in=0 depot(raw,sheet)=0,0 running=false out=0 collection=0 fetched=2 drawer(sheets,mechanism,book,tube,ledger)=0,0,0,0,1 pending=0 batches=1
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 838 output slot 1=create:copper_sheet from aisle (2,1,1), inlet empty, both First match x1 Always
+[03:49:11] [Server thread/INFO] [de.zy.co.BarrelLedger810$Trial/]: BARREL810 838 Copper Sheet restored, original Tier III line ready for a new test
+[03:49:11] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+[03:49:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 43s
