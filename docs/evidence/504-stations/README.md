@@ -66,3 +66,17 @@ python3 legacy_check.py /tmp/station-review/CC-Station-64x.zip
 The second command exercises the old GUI processors with the proposed artwork as input. Both interface portraits and four station crops are skipped because the source pins changed. The valves and watch are skipped because the old dimensions are fixed at 192×192. This checks the modules directly. A full release build remains untested.
 
 I recommend correcting the eight source plates in the mod so the base game and all three pack editions inherit the same fix. Teach both GUI processors to recognize the approved output hashes and dimensions as complete, keep the original source hashes for older snapshots, and fail closed on unexpected changes. Recheck the final winning provider and real reload in all three packs before a release. This evidence branch leaves that decision to review.
+
+## Approved integration in [#835](https://github.com/zekenaulty/Coppermine/pull/835)
+
+[Packaged client](packaged.jpg) · [frame results](integrated.json) · [verify a JAR](check_jar.py)
+
+Tested head `3b6f8a18457fafdc550be6af6812fa21d91bc04b` on `a24a4f520cbf5f30526d557dd630aa750b84b1db`. Local Coppermine 0.41.0 JAR SHA-256 `ce53335a5cf3732a03514de9a874dadac756959b63ff9431ac877be5c4e45a33`. Run the following with the old mod JAR, the new mod JAR and the directory of stock ZIPs. Use Python 3.11+ with assertions enabled.
+
+```sh
+python3 check_jar.py "$JAR" /path/to/new/coppermine-0.41.0.jar "$PACKS"
+```
+
+The eight PNGs came directly from the reviewed ZIPs. Both legacy processors preserve them byte for byte across 16×, 32× and 64×. The released prior JAR still takes the historical paths. A focused verification with the refreshed dimensions and source hashes passed the native layer checks for all 24 outputs. No Test 0033 ZIP changed.
+
+In a new disposable client world the log showed only one stock Copper & Canvas ZIP at a time and no review overlays. Reopened all 17 views listed above at 64× GUI 5, reloaded to 32× GUI 4, then 16× GUI 6. Repeated Supplies on both and the compact map and Samples at 6. The same sampling method compared the actual previous and integrated JARs directly. All 15 distinguishing frames scored at least 96.67% for the integrated artwork. The additional Workbench control still hides the bottom trim. Supplies scored 99.03%, 98.84% and 96.67% in that run order. Minecraft saved and exited. The test bridge logged its input release timeout after client shutdown. The QA profile was restored.

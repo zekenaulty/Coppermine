@@ -1,0 +1,290 @@
+{
+  "final64belt": {
+    "class_name": "BeltScreen",
+    "scale": 5.0,
+    "plate": "drawer",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 155022,
+    "original": 0.0008,
+    "candidate": 0.9903,
+    "overall": [
+      0.229,
+      0.9791
+    ]
+  },
+  "final64reserve": {
+    "class_name": "DrawerReserveScreen",
+    "scale": 5.0,
+    "plate": "drawer",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 155022,
+    "original": 0.0007,
+    "candidate": 0.9881,
+    "overall": [
+      0.2293,
+      0.9777
+    ]
+  },
+  "final64overflow": {
+    "class_name": "AdvancedWorksClient$PlantScreen",
+    "scale": 5.0,
+    "plate": "drawer",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 155022,
+    "original": 0.0009,
+    "candidate": 0.9864,
+    "overall": [
+      0.2284,
+      0.9749
+    ]
+  },
+  "final64table": {
+    "class_name": "ProjectTableScreen",
+    "scale": 5.0,
+    "plate": "table",
+    "box": [
+      415,
+      915,
+      715,
+      1131
+    ],
+    "different_channels": 0,
+    "original": null,
+    "candidate": null,
+    "overall": [
+      0.9712,
+      0.9712
+    ]
+  },
+  "final64grid": {
+    "class_name": "GridCraftingClient$GridScreen",
+    "scale": 5.0,
+    "plate": "grid",
+    "box": [
+      415,
+      885,
+      715,
+      1185
+    ],
+    "different_channels": 12231,
+    "original": 0.0,
+    "candidate": 1.0,
+    "overall": [
+      0.9171,
+      0.9737
+    ]
+  },
+  "final64tooling": {
+    "class_name": "ToolmakingClient$Bench",
+    "scale": 5.0,
+    "plate": "tooling",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 10911,
+    "original": 0.0,
+    "candidate": 1.0,
+    "overall": [
+      0.9226,
+      0.9775
+    ]
+  },
+  "final64coord": {
+    "class_name": "CoordinatorScreen",
+    "scale": 5.0,
+    "plate": "coordinator",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 158700,
+    "original": 0.0006,
+    "candidate": 0.9881,
+    "overall": [
+      0.2227,
+      0.9784
+    ]
+  },
+  "final64ports": {
+    "class_name": "AdvancedWorksClient$PlantScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 150125,
+    "original": 0.0005,
+    "candidate": 0.9863,
+    "overall": [
+      0.2641,
+      0.9863
+    ]
+  },
+  "final64sides": {
+    "class_name": "ProjectTableScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      415,
+      915,
+      715,
+      1131
+    ],
+    "different_channels": 118554,
+    "original": 0.0009,
+    "candidate": 0.9833,
+    "overall": [
+      0.2181,
+      0.9845
+    ]
+  },
+  "final64water": {
+    "class_name": "StationFluidsScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      415,
+      915,
+      715,
+      1215
+    ],
+    "different_channels": 150125,
+    "original": 0.001,
+    "candidate": 0.9858,
+    "overall": [
+      0.2634,
+      0.9844
+    ]
+  },
+  "final64channels": {
+    "class_name": "StationChannelsScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      415,
+      900,
+      715,
+      1200
+    ],
+    "different_channels": 150125,
+    "original": 0.0007,
+    "candidate": 0.9908,
+    "overall": [
+      0.2634,
+      0.988
+    ]
+  },
+  "final64kiln": {
+    "class_name": "KilnScreen",
+    "scale": 5.0,
+    "plate": "ports",
+    "box": [
+      505,
+      990,
+      805,
+      1290
+    ],
+    "different_channels": 150125,
+    "original": 0.001,
+    "candidate": 0.9857,
+    "overall": [
+      0.2653,
+      0.9861
+    ]
+  },
+  "final64worker": {
+    "class_name": "WorkerProductionScreen",
+    "scale": 5.0,
+    "plate": "watch",
+    "box": [
+      425,
+      890,
+      725,
+      1190
+    ],
+    "different_channels": 146758,
+    "original": 0.0009,
+    "candidate": 0.9887,
+    "overall": [
+      0.2753,
+      0.9874
+    ]
+  },
+  "final32belt": {
+    "class_name": "BeltScreen",
+    "scale": 4.0,
+    "plate": "drawer",
+    "box": [
+      588,
+      876,
+      828,
+      1116
+    ],
+    "different_channels": 68991,
+    "original": 0.0011,
+    "candidate": 0.9884,
+    "overall": [
+      0.2259,
+      0.8811
+    ]
+  },
+  "final16belt": {
+    "class_name": "BeltScreen",
+    "scale": 6.0,
+    "plate": "drawer",
+    "box": [
+      312,
+      1026,
+      528,
+      1242
+    ],
+    "different_channels": 68991,
+    "original": 0.0024,
+    "candidate": 0.9667,
+    "overall": [
+      0.2229,
+      0.9155
+    ]
+  },
+  "final16map": {
+    "class_name": "ConduitScreen",
+    "scale": 6.0,
+    "plate": "ports",
+    "box": [
+      450,
+      966,
+      726,
+      1242
+    ],
+    "different_channels": 126021,
+    "original": 0.0013,
+    "candidate": 0.9748,
+    "overall": [
+      0.2642,
+      0.979
+    ]
+  }
+}
