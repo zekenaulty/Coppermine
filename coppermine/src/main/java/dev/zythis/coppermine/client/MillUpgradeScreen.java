@@ -10,10 +10,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -22,13 +22,12 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class MillUpgradeScreen extends Screen {
     private static final int WIDTH = 312, HEIGHT = 236, GRID_X = 10, GRID_Y = 70, STEP = 12;
     private static final int RIGHT = 129, BILL_Y = 112, ROWS = 7, LINES = 11;
-    private static final int COPPER = 0xffbe8051, GOLD = 0xffffd597, TEXT = 0xffedf5f8;
-    private static final int MUTED = 0xffb3cfe4, NAVY = 0xff122837, INSET = 0xff0b1d29, RULE = 0xff385361;
+    private static final int ITEM_WIDTH = 140;
 
     private enum Mark {
         KEEP("Keep", "=", 0xffa3dfcb, 0xff24453f),
         ADD("Add", "+", 0xffa5deff, 0xff204c6c),
-        SWAP("Swap", "/", GOLD, 0xff684429),
+        SWAP("Swap", "/", 0xffffd597, 0xff684429),
         BLOCKED("Blocked", "!", 0xffffac9f, 0xff6f3133);
 
         final String label, symbol;
@@ -127,22 +126,15 @@ public final class MillUpgradeScreen extends Screen {
             show(layer);
         });
         if (data.hasUUID("Fitting"))
-            fitting = button("Fit 2 funnels", RIGHT, 48, 116, "See the cost of a pair for your next workshop.", () ->
-                minecraft.setScreen(new ConfirmScreen(yes -> {
-                    if (!yes) minecraft.setScreen(this);
-                    else {
-                        onClose();
-                        PacketDistributor.sendToServer(new MillUpgrade.Choice(data.getUUID("Fitting"), MillUpgrade.FIT_PAIR));
-                    }
-                }, Component.literal("Fit two Precision Funnels?"), Component.literal("Spend " + data.getString("Parts")
-                    + " from your inventory or worn Work Belt. The installed pair stays in place."))));
-        prev = button("Prev", RIGHT, 188, 43, "Previous page", () -> turn(page - 1));
-        next = button("Next", 261, 188, 43, "Next page", () -> turn(page + 1));
+            fitting = button("Fit 2 funnels", RIGHT, 48, 116, "See the cost of a pair for your next workshop.",
+                () -> minecraft.setScreen(new FittingScreen()));
+        prev = button("Prev", RIGHT, 189, 43, "Previous page", () -> turn(page - 1));
+        next = button("Next", 261, 189, 43, "Next page", () -> turn(page + 1));
         var alternate = data.getString("Alternative");
         if (!alternate.isBlank())
-            button(fit(alternate, 104), 8, 188, 112, "View the other plan for this site.\n" + alternate, () -> choose(22));
+            button(fit(alternate, 104), 8, 189, 112, "View the other plan for this site.\n" + alternate, () -> choose(22));
         if (data.contains("Bench"))
-            button("Clockmaker", 8, 188, 112, "Build the side bench for your first Precision Mechanism.", () ->
+            button("Clockmaker", 8, 189, 112, "Build the side bench for your first Precision Mechanism.", () ->
                 minecraft.setScreen(new MillUpgradeScreen(data.getCompound("Bench"), this)));
         if (data.getBoolean("ReadOnly")) {
             if (parent != null) button("Workshop", 8, 211, 82, "Return to the workshop.", () -> minecraft.setScreen(parent));
@@ -152,22 +144,62 @@ public final class MillUpgradeScreen extends Screen {
         }
         boolean active = data.getBoolean("Active");
         boolean trial = !data.getBoolean("OriginalMill");
-        button("Guide all", 8, 211, trial ? 54 : 61, "Project all layers. Build by hand.", () -> choose(-1));
+        primary("Guide all", 8, 211, trial ? 54 : 61, "Project all layers. Build by hand.", () -> choose(-1));
         button("Guide layer", trial ? 65 : 72, 211, trial ? 68 : 75, "Project just this layer.", () -> choose(layer));
         button("Cancel", trial ? 136 : 150, 211, trial ? 46 : 52, "Discard the trial. All physical work stays in place.",
             () -> choose(20)).active = active;
         if (trial) button("Test", 185, 211, 36, data.getBoolean("Armed")
             ? "Restart this test with fresh inputs. Earlier trial credit will be lost."
             : "Complete the guide, then start a production test.", () -> choose(23)).active = data.getBoolean("CanTest");
-        button("Finish", trial ? 224 : 205, 211, trial ? 43 : 49, "Check the live workshop and record this tier.",
+        primary("Finish", trial ? 224 : 205, 211, trial ? 43 : 49, "Check the live workshop and record this tier.",
             () -> choose(21)).active = active && data.getBoolean("Proven");
         button("Back", trial ? 270 : 257, 211, trial ? 34 : 47, "Close without changing your guide.", this::onClose);
         show(layer);
     }
 
     private Button button(String label, int x, int y, int w, String hint, Runnable action) {
-        return addRenderableWidget(Button.builder(Component.literal(label), b -> action.run())
-            .bounds(left + x, top + y, w, 18).tooltip(Tooltip.create(Component.literal(hint))).build());
+        return addRenderableWidget(control(label, x, y, w, hint, action).build());
+    }
+
+    private Button primary(String label, int x, int y, int w, String hint, Runnable action) {
+        return addRenderableWidget(control(label, x, y, w, hint, action).primary().build());
+    }
+
+    private StationUi.Builder control(String label, int x, int y, int w, String hint, Runnable action) {
+        return StationUi.button(Component.literal(label), b -> action.run())
+            .bounds(left + x, top + y, w, 18).tooltip(Tooltip.create(Component.literal(hint)));
+    }
+
+    /** The bill comes from the same offer as the token. No or Escape returns to the open instructions. */
+    private final class FittingScreen extends Screen {
+        private final Component bill = Component.literal("Spend " + data.getString("Parts")
+            + " from your inventory or worn Work Belt. The installed pair stays in place.");
+
+        FittingScreen() { super(Component.literal("Fit two Precision Funnels?")); }
+
+        @Override public Component getNarrationMessage() {
+            return CommonComponents.joinForNarration(getTitle(), bill);
+        }
+
+        @Override protected void init() {
+            addRenderableWidget(StationUi.button(CommonComponents.GUI_YES, b -> {
+                MillUpgradeScreen.this.onClose();
+                PacketDistributor.sendToServer(new MillUpgrade.Choice(data.getUUID("Fitting"), MillUpgrade.FIT_PAIR));
+            }).bounds(width / 2 - 135, height / 2 + 24, 132, 18).primary().build());
+            addRenderableWidget(StationUi.button(CommonComponents.GUI_NO, b -> onClose())
+                .bounds(width / 2 + 3, height / 2 + 24, 132, 18).build());
+        }
+
+        @Override public void onClose() { minecraft.setScreen(MillUpgradeScreen.this); }
+
+        @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float tick) {
+            super.renderBackground(g, mouseX, mouseY, tick);
+            int x = width / 2 - 144, y = height / 2 - 51;
+            StationUi.frame(g, x, y, 288, 102, StationArt.FUNNEL);
+            StationUi.panel(g, x + 8, y + 8, 272, 18);
+            g.drawCenteredString(font, getTitle(), width / 2, y + 13, StationUi.PANEL_TEXT);
+            StationUi.status(g, font, bill, x + 11, y + 31, 266, 4, StationUi.INK);
+        }
     }
 
     private void choose(int action) {
@@ -244,36 +276,37 @@ public final class MillUpgradeScreen extends Screen {
     @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float tick) {
         super.renderBackground(g, mouseX, mouseY, tick);
         int x = left, y = top;
-        g.fill(x, y, x + WIDTH, y + HEIGHT, COPPER);
-        g.fill(x + 2, y + 2, x + WIDTH - 2, y + HEIGHT - 2, NAVY);
-        g.fill(x + 3, y + 3, x + 309, y + 23, INSET);
-        g.fill(x + 8, y + 6, x + 46, y + 20, 0xff684429);
-        g.drawCenteredString(font, "Tier " + data.getInt("Stage"), x + 27, y + 9, GOLD);
-        g.drawString(font, fit(getTitle().getString(), 129), x + 51, y + 9, TEXT);
-        g.drawString(font, data.getString("Mill"), x + 185, y + 9, MUTED);
+        StationUi.frame(g, x, y, WIDTH, HEIGHT, StationArt.WATERMILL);
+        StationUi.panel(g, x + 6, y + 5, 300, 18);
+        g.drawCenteredString(font, "Tier " + data.getInt("Stage"), x + 27, y + 10, StationUi.WARNING);
+        StationUi.line(g, font, getTitle(), x + 51, y + 10, 129, StationUi.PANEL_TEXT);
+        StationUi.line(g, font, Component.literal(data.getString("Mill")), x + 185, y + 10, 54, StationUi.PANEL_TEXT);
         String mode = parent != null ? "Side bench" : data.getBoolean("ReadOnly") ? data.getBoolean("Working") ? "Working" : "Paused"
             : data.getBoolean("Proven") ? "Proven" : data.getBoolean("Armed") ? "Testing"
             : data.getBoolean("Active") ? "Building" : "Preview";
-        g.drawString(font, mode, x + 303 - font.width(mode), y + 9, Mark.KEEP.ink);
+        g.drawString(font, mode, x + 301 - font.width(mode), y + 10, StationUi.PANEL_TEXT, false);
         for (int i = 0; i < Math.min(status.size(), 2); i++)
-            g.drawString(font, status.get(i), x + 10, y + 26 + 10 * i, TEXT);
-        g.fill(x + 124, y + 48, x + 125, y + 206, RULE);
-        g.fill(x + 8, y + 208, x + 304, y + 209, COPPER);
+            g.drawString(font, status.get(i), x + 10, y + 26 + 10 * i, StationUi.INK, false);
+        StationUi.rule(g, x + 124, y + 48, 1, 158);
+        StationUi.rule(g, x + 8, y + 208, 296, 1);
         diagram(g);
         if (help) instructions(g);
         else materials(g);
-        if (pages() > 1) g.drawCenteredString(font, (page + 1) + " / " + pages(), x + 216, y + 193, GOLD);
-        else g.drawCenteredString(font, "Hover a square for details", x + 216, y + 193, MUTED);
+        centered(g, pages() > 1 ? (page + 1) + " / " + pages() : "Hover a square for details", 216, 193);
+    }
+
+    private void centered(GuiGraphics g, String label, int x, int y) {
+        g.drawString(font, label, left + x - font.width(label) / 2, top + y, StationUi.INK, false);
     }
 
     private void diagram(GuiGraphics g) {
-        g.drawCenteredString(font, "Layer " + layer, left + 64, top + 48, GOLD);
-        g.drawCenteredString(font, "Y " + (data.getInt("GroundY") + layer), left + 64, top + 58, MUTED);
+        centered(g, "Layer " + layer, 64, 48);
+        centered(g, "Y " + (data.getInt("GroundY") + layer), 64, 58);
         int x = left + GRID_X, y = top + GRID_Y;
-        g.fill(x - 2, y - 2, x + 109, y + 109, INSET);
+        StationUi.well(g, x - 2, y - 2, 111, 111);
         for (int i = 0; i < 9; i++) for (int j = 0; j < 9; j++) {
             int cx = x + i * STEP + 5, cy = y + j * STEP + 5;
-            g.fill(cx, cy, cx + 1, cy + 1, RULE);
+            g.fill(cx, cy, cx + 1, cy + 1, StationUi.COPPER);
         }
         for (var cell : cells) {
             if (cell.y != layer) continue;
@@ -281,43 +314,51 @@ public final class MillUpgradeScreen extends Screen {
             g.fill(cx, cy, cx + STEP - 1, cy + STEP - 1, cell.mark.fill);
             g.drawCenteredString(font, cell.mark.symbol, cx + 5, cy + 2, cell.mark.ink);
         }
-        g.drawCenteredString(font, "Front", left + 64, top + 179, GOLD);
+        centered(g, "Front", 64, 180);
         if (data.getString("Alternative").isBlank() && !data.contains("Bench"))
-            g.drawCenteredString(font, "Scroll for layers", left + 64, top + 193, MUTED);
+            centered(g, "Scroll for layers", 64, 193);
     }
 
     private void materials(GuiGraphics g) {
         int x = left + RIGHT;
-        if (!palette.visible) g.drawString(font, layerOnly ? "Layer " + layer : "All layers", x, top + 53, GOLD);
+        if (!palette.visible) g.drawString(font, "Bill", x + 2, top + 53, StationUi.INK, false);
+        StationUi.panel(g, x, top + 68, 175, 27);
         for (Mark mark : Mark.values()) {
             int n = mark.ordinal();
             g.drawString(font, mark.symbol + " " + mark.label + " " + counts.getOrDefault(mark, 0),
-                x + 85 * (n % 2), top + 72 + 11 * (n / 2), mark.ink);
+                x + 5 + 79 * (n % 2), top + 72 + 11 * (n / 2), mark.ink);
         }
-        g.fill(x, top + 96, left + 304, top + 97, RULE);
         String billName = palette.visible ? island ? "Island" : "Style" : "Needed";
-        g.drawString(font, billName + (layerOnly ? " · Layer " + layer : " · All layers"), x, top + 101, GOLD);
-        if (bill.isEmpty()) g.drawString(font, "No materials missing", x, top + BILL_Y + 1, MUTED);
+        g.drawString(font, billName + (layerOnly ? " · Layer " + layer : " · All layers"), x + 3, top + 99, StationUi.INK, false);
+        StationUi.paper(g, x, top + BILL_Y - 2, 175, ROWS * 10 + 4);
+        if (bill.isEmpty()) {
+            g.drawString(font, "No materials missing", x + 5, top + BILL_Y + 3, StationUi.MUTED, false);
+            return;
+        }
         for (int i = 0; i < ROWS && page * ROWS + i < bill.size(); i++) {
             var entry = bill.get(page * ROWS + i);
             int y = top + BILL_Y + 10 * i;
-            if (i % 2 == 0) g.fill(x, y, left + 304, y + 10, INSET);
+            if (i % 2 == 0) StationUi.wash(g, x + 2, y, 171, 10);
             String qty = String.valueOf(entry.getValue());
-            g.drawString(font, qty, x + 24 - font.width(qty), y + 1, GOLD);
-            g.drawString(font, fit(entry.getKey(), 143), x + 30, y + 1, TEXT);
+            g.drawString(font, qty, x + 24 - font.width(qty), y + 1, StationUi.INK, false);
+            StationUi.line(g, font, Component.literal(entry.getKey()), x + 30, y + 1, ITEM_WIDTH, StationUi.INK);
         }
+        StationUi.rule(g, x + 26, top + BILL_Y, 1, ROWS * 10);
     }
 
     private void instructions(GuiGraphics g) {
-        if (fitting == null) g.drawString(font, data.getBoolean("ReadOnly") && parent == null ? "Upkeep" : "Build steps", left + RIGHT, top + 53, GOLD);
+        if (fitting == null) g.drawString(font, data.getBoolean("ReadOnly") && parent == null ? "Upkeep" : "Build steps",
+            left + RIGHT + 3, top + 53, StationUi.INK, false);
         if (steps.isEmpty()) return;
+        StationUi.paper(g, left + RIGHT, top + 68, 175, 118);
+        StationUi.rule(g, left + RIGHT + 16, top + 71, 1, 112);
         int y = top + 73, previous = 0;
         for (var line : steps.get(page)) {
             if (line.number != previous) {
-                g.drawString(font, Integer.toString(line.number), left + RIGHT, y, GOLD);
+                g.drawString(font, Integer.toString(line.number), left + RIGHT + 3, y, StationUi.MUTED, false);
                 previous = line.number;
             }
-            g.drawString(font, line.text, left + RIGHT + 19, y, TEXT);
+            g.drawString(font, line.text, left + RIGHT + 19, y, StationUi.INK, false);
             y += 10;
         }
     }
@@ -330,13 +371,13 @@ public final class MillUpgradeScreen extends Screen {
             for (var cell : cells) {
                 if (cell.y != layer || x < cell.left() || x >= cell.left() + STEP
                     || y < cell.top() || y >= cell.top() + STEP) continue;
-                g.renderOutline(left + cell.left(), top + cell.top(), STEP - 1, STEP - 1, TEXT);
+                g.renderOutline(left + cell.left(), top + cell.top(), STEP - 1, STEP - 1, StationUi.PANEL_TEXT);
                 tip = cell.detail(data.getInt("GroundY"));
                 break;
             }
         } else if (!help && x >= RIGHT && x < 304 && y >= BILL_Y && y < BILL_Y + ROWS * 10) {
             int i = page * ROWS + (y - BILL_Y) / 10;
-            if (i < bill.size() && font.width(bill.get(i).getKey()) > 143)
+            if (i < bill.size() && font.width(bill.get(i).getKey()) > ITEM_WIDTH)
                 tip = bill.get(i).getValue() + " × " + bill.get(i).getKey();
         } else if (x >= 8 && x < 304 && y >= 6 && y < 46 && (font.width(getTitle()) > 129 || status.size() > 2)) {
             tip = getTitle().getString() + "\n" + data.getString("Status");

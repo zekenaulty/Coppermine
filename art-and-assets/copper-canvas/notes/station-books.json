@@ -1,0 +1,24 @@
+{
+  "style": "Copper & Canvas. A single square workshop illustration in warm walnut, worked copper and aged brass. Keep the focal shape in the middle, with quiet edges that tolerate a centred crop. Keep the light and the wear of the reference.",
+  "plates": {
+    "watermill": {
+      "sha256": "ac0ee10dd3156e7138892c4165758d6f0f9efb0d76424bfac646e19f20f2f6e0",
+      "brief": "Keep the waterwheel and timber workshop legible behind the field manual. Preserve the original composition.",
+      "views": ["MillUpgradeScreen"],
+      "checks": ["Crouch-use a plain book on the registered machine in Survival", "Check layers, symbols, bill and help pages", "Compare Preview, active trial, empty bill and Finish"]
+    },
+    "funnel": {
+      "sha256": "94ab073f6542ce0f19ebb87d8bc0ebc080abc8fa1a9d6794be8f257cb0c5fc80",
+      "brief": "Keep the brass funnel rim and dark workshop behind the fitting offer. Its shallow window shows only a horizontal strip through the centre.",
+      "views": ["MillUpgradeScreen.FittingScreen"],
+      "checks": ["From Tier III or later open How to and Fit 2 funnels", "Check the server bill and both exits before testing payment"]
+    },
+    "table": {
+      "sha256": "022ad0f5325eaf03309a9cd8c2da210c14e16ad7efc2a85322cade2e8fb80b29",
+      "brief": "Keep the draughting bench, tools and quiet work surface behind the survey and private library. Preserve the table silhouette.",
+      "views": ["SurveyClient.SurveyScreen", "SchematicScreen"],
+      "checks": ["Enter Blueprints through a linked table and an unlinked one", "Inspect a learned design and a named survey, material pages, print cost and confirmation", "Return to the same table"]
+    }
+  },
+  "parchment": "0ca28d470be2fc0bb9591790d8a87d28ebd0c3d7437e4a3486138409834c0588"
+}

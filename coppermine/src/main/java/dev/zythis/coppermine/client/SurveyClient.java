@@ -130,18 +130,18 @@ public final class SurveyClient {
             heightBox = addRenderableWidget(new EditBox(font, left + 136, top + 54, 36, 18, Component.literal("Height")));
             heightBox.setValue(Integer.toString(state.height()));
             heightBox.setFilter(s -> s.matches("\\d{0,3}"));
-            auto = addRenderableWidget(Button.builder(autoLabel(), b -> {
+            auto = addRenderableWidget(StationUi.button(autoLabel(), b -> {
                 autoHeight = !autoHeight;
                 b.setMessage(autoLabel());
             }).bounds(left + 180, top + 53, 80, 20).build());
 
             int row = top + 132;
             if (state.table()) {
-                button("Blueprints", "library", left + 180, top + 1, 80);
+                button("Blueprints", "library", left + 180, top - 9, 80);
                 button("Save", "save", left, row, 62);
                 button("Link markers", "link", left + 66, row, 80);
                 button("Select", "select", left + 150, row, 52);
-                addRenderableWidget(Button.builder(Component.literal("Close"), b -> onClose()).bounds(left + 206, row, 54, 20).build());
+                addRenderableWidget(StationUi.button(Component.literal("Close"), b -> onClose()).bounds(left + 206, row, 54, 20).build());
                 int step = state.dungeon() ? 53 : 66;
                 int w = step - 4;
                 export = button("Export", "export", left, row + 24, w);
@@ -154,12 +154,12 @@ public final class SurveyClient {
                 button("Save", "save", left, row, 62);
                 button("Link in line", "link", left + 66, row, 80);
                 button("Unlink", "unlink", left + 150, row, 52);
-                addRenderableWidget(Button.builder(Component.literal("Close"), b -> onClose()).bounds(left + 206, row, 54, 20).build());
+                addRenderableWidget(StationUi.button(Component.literal("Close"), b -> onClose()).bounds(left + 206, row, 54, 20).build());
             }
         }
 
         private Button button(String label, String action, int x, int y, int w) {
-            return addRenderableWidget(Button.builder(Component.literal(label), b -> send(action)).bounds(x, y, w, 20).build());
+            return addRenderableWidget(StationUi.button(Component.literal(label), b -> send(action)).bounds(x, y, w, 20).build());
         }
 
         private static int number(EditBox box, int fallback) {
@@ -176,24 +176,39 @@ public final class SurveyClient {
             if (action.equals("tryout")) onClose();
         }
 
-        @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-            super.render(graphics, mouseX, mouseY, partialTick);
+        @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float tick) {
+            super.renderBackground(g, mouseX, mouseY, tick);
             int left = width / 2 - 130, top = height / 2 - 92;
-            graphics.drawCenteredString(font, title, width / 2, top, 0xFFFFFF);
-            graphics.drawString(font, "Schematic name", left, top + 17, 0xA0A0A0);
-            graphics.drawString(font, "Down", left, top + 59, 0xA0A0A0);
-            graphics.drawString(font, "Height", left + 92, top + 59, 0xA0A0A0);
+            StationUi.frame(g, left - 12, top - 17, 284, state.table() ? 204 : 180, StationArt.TABLE);
+            StationUi.panel(g, left - 2, top - 9, state.table() ? 176 : 264, 20);
+            g.drawString(font, title, left + 4, top - 3, StationUi.PANEL_TEXT, false);
+            g.drawString(font, "Schematic name", left, top + 16, StationUi.INK, false);
+            g.drawString(font, "Down", left, top + 59, StationUi.INK, false);
+            g.drawString(font, "Height", left + 92, top + 59, StationUi.INK, false);
             int y = top + 80;
-            graphics.drawString(font, state.markers() == 0 ? "No survey markers linked." : state.markers() + " linked markers.", left, y, 0xE0E0E0);
-            var box = state.box();
-            graphics.drawString(font, box.map(b -> "Box " + b.minX() + " " + b.minY() + " " + b.minZ() + " to " + b.maxX() + " " + b.maxY() + " " + b.maxZ()
-                + "  (" + b.getXSpan() + "x" + b.getYSpan() + "x" + b.getZSpan() + ")").orElse("No box: link markers along both axes."), left, y + 11, 0xE0E0E0);
+            StationUi.paper(g, left - 2, y - 4, 264, 55);
+            g.drawString(font, state.markers() == 0 ? "No survey markers linked." : state.markers() + " linked markers.",
+                left + 3, y, StationUi.INK, false);
+            StationUi.line(g, font, Component.literal(boundsLabel()), left + 3, y + 11, 254, StationUi.INK);
             String plot = state.dungeon() ? "Underworks room draft." : state.plot() ? "A showcase plot." : "";
-            graphics.drawString(font, (state.live() ? "Live in this save. " : "") + plot, left, y + 22, 0x80C0FF);
-            if (!state.message().isEmpty()) {
-                int line = 0;
-                for (var part : font.split(Component.literal(state.message()), 260)) graphics.drawString(font, part, left, y + 34 + 10 * line++, 0xFFE080);
-            }
+            g.drawString(font, (state.live() ? "Live in this save. " : "") + plot, left + 3, y + 22, StationUi.MUTED, false);
+            StationUi.status(g, font, Component.literal(state.message()), left + 3, y + 32, 254, 2, StationUi.INK);
+        }
+
+        private String boundsLabel() {
+            return state.box().map(b -> "Box " + b.minX() + " " + b.minY() + " " + b.minZ() + " to "
+                + b.maxX() + " " + b.maxY() + " " + b.maxZ() + "  (" + b.getXSpan() + "x" + b.getYSpan() + "x" + b.getZSpan()
+                + ")").orElse("No box: link markers along both axes.");
+        }
+
+        @Override public void render(GuiGraphics g, int mouseX, int mouseY, float tick) {
+            super.render(g, mouseX, mouseY, tick);
+            int y = mouseY - (height / 2 - 12);
+            if (Math.abs(mouseX - width / 2) > 130 || y < 10 || y >= 52) return;
+            if ((y < 21 && font.width(boundsLabel()) > 254)
+                    || (y >= 32 && font.split(Component.literal(state.message()), 254).size() > 2))
+                g.renderTooltip(font, font.split(Component.literal(y < 21 ? boundsLabel() : state.message()),
+                    Math.min(208, Math.max(mouseX, width - mouseX) - 23)), mouseX, mouseY);
         }
 
         @Override public boolean isPauseScreen() { return false; }

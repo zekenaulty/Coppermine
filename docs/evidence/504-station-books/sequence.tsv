@@ -1,0 +1,62 @@
+clock	source	action	observation
+19:26:20	chat		Milling house accepted · 4 × Wheat · +448 XP · +320 Mining marks · +75 village rep · +30 trust.
+19:26:20	chat		Schematic learned · Milling house. Print another at a Schematic Table with paper and ink.
+19:26:20	chat		Workshop established. Its 9×9 expansion lot is reserved against other workshops and commissions.
+19:40:07	input	c7d2d520c3bf	SchematicScreen at (378, 87)
+19:40:15	input	99ce58e75df1	SchematicScreen at (378, 87)
+19:40:18	input	9471746baca5	SchematicScreen at (271.5, 242)
+19:40:26	input	247a14f7bc74	SchematicScreen at (162.5, 242)
+19:40:35	input	03d2588c2e8f	SchematicScreen at (162.5, 242)
+19:40:44	input	35c157d04b76	SchematicScreen at (390, 65)
+19:40:53	input	39f477823b84	SchematicScreen at (122, 65)
+19:40:55	input	4adbe4f1c649	SchematicScreen at (365, 242)
+19:41:15	input	1aa6b9972598	SchematicScreen at (390, 65)
+19:41:18	input	b5db59992c36	SchematicScreen at (271.5, 242)
+19:41:27	input	aa021a18a157	SchematicScreen at (365, 242)
+19:41:53	input	048087c9448c	SchematicScreen at (365, 242)
+19:42:44	chat		Water mill · Use the book again to check progress or change layers.
+19:43:28	input	01569560b1d5	Drop
+19:43:29	input	b3aa6adb0eb8	Drop
+19:43:30	input	4272813490dc	Drop
+19:44:09	input	b277075f871f	Drop
+19:44:35	chat		Water mill · Tier 2 complete. The original lot stays in service.
+19:44:58	chat		Auto milling house · Use the book again to check progress or change layers.
+19:46:09	input	f667f629ee27	MillUpgradeScreen at (303, 246)
+19:46:10	chat		Test started. Run a fresh batch, then check the book.
+19:46:47	input	6fed2675c2f5	MillUpgradeScreen at (345.5, 246)
+19:46:48	chat		Auto milling house · Tier 3 complete. The original lot stays in service.
+19:47:01	input	bc873c3c40f1	MillUpgradeScreen at (377.5, 83)
+19:47:04	input	de4a3ec05028	MillUpgradeScreen at (287, 83)
+19:47:12	input	410457ecb276	MillUpgradeScreen$FittingScreen at (325, 177)
+19:47:20	input	92cb99da784e	MillUpgradeScreen at (387, 246)
+19:47:30	input	0f02b45c37b1	MillUpgradeScreen at (377.5, 83)
+19:47:32	input	a24a139f4b0c	MillUpgradeScreen at (287, 83)
+19:47:34	input	f11eaac9fa59	Escape
+19:47:36	input	be0067dd7326	MillUpgradeScreen at (287, 83)
+19:47:38	input	4db8b01ecc3e	MillUpgradeScreen$FittingScreen at (187, 177)
+19:47:40	chat		Fitted two Precision Funnels. The installed pair stays in service.
+19:49:45	input	db652988685b	SchematicScreen at (454, 101)
+19:49:47	input	18ddc555bd34	SchematicScreen at (226.5, 278)
+19:49:55	input	e074e8f5e26a	SchematicScreen at (429, 278)
+19:50:30	input	40ebbd1bc579	MillUpgradeScreen$FittingScreen at (389, 213)
+19:52:02	input	9ba55c5269fe	SchematicScreen at (347, 41)
+19:52:04	input	ee5f550d4055	SchematicScreen at (119.5, 218)
+19:52:12	input	fa3f4e9dd5ed	SchematicScreen at (322, 218)
+19:52:42	input	b3874c46da1d	MillUpgradeScreen$FittingScreen at (282, 153)
+19:54:52	input	1b24ad0eac3b	SchematicScreen at (228.5, 218)
+19:54:54	input	4353731da97a	SchematicScreen at (228.5, 218)
+19:54:57	input	2c0c3bdc73e4	SchematicScreen at (228.5, 218)
+19:55:00	input	42fb3d4bbe0e	SchematicScreen at (228.5, 218)
+19:55:02	input	d9123664a787	SchematicScreen at (228.5, 218)
+19:55:05	input	d5e22bade520	SchematicScreen at (228.5, 218)
+19:55:08	input	99eaac73f622	SchematicScreen at (228.5, 218)
+19:55:11	input	f73f9c58f063	SchematicScreen at (228.5, 218)
+19:55:13	input	b20f58367f3f	SchematicScreen at (228.5, 218)
+19:55:16	input	33b09e2da437	SchematicScreen at (228.5, 218)
+19:55:19	input	ef2cf101c97c	SchematicScreen at (228.5, 218)
+19:55:21	input	2ca6adb4daad	SchematicScreen at (228.5, 218)
+19:55:24	input	b767d7957126	SchematicScreen at (228.5, 218)
+19:55:26	input	b73ebb5bbc08	SchematicScreen at (228.5, 218)
+19:55:29	input	d39422ad7bee	SchematicScreen at (228.5, 218)
+19:55:37	input	4b8fb30e5c99	SchematicScreen at (228.5, 218)
+19:55:45	input	8f7387ae0349	SchematicScreen at (322, 218)

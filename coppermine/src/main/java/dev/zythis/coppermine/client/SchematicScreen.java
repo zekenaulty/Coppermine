@@ -4,20 +4,24 @@ import dev.zythis.coppermine.SurveyContent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** A private view over the table. The server rechecks the site, personal library and payment on each print. */
 public final class SchematicScreen extends Screen {
+    private static final int WIDTH = 312, HEIGHT = 232, ROWS = 6, LIST = 75, STEP = 12;
+    private int left, top;
     private final SurveyClient.SurveyScreen table;
     private final ListTag rows;
     private final String message;
     private int selection, page;
-    private boolean confirm, voiding;
+    private boolean confirm, voiding, pending;
     private final boolean full;
     private Button print, record, next, previous, more;
 
@@ -46,78 +50,130 @@ public final class SchematicScreen extends Screen {
     private ListTag lines() { return row().getList("Materials", 8); }
 
     @Override protected void init() {
-        int x = width / 2 - 148, y = height / 2 - 107;
-        previous = button("<", x + 10, y + 29, 24, () -> select(-1));
-        next = button(">", x + 262, y + 29, 24, () -> select(1));
-        more = button("More", x + 238, y + 54, 48, () -> page = (page + 1) % ((lines().size() + 5) / 6));
-        record = button("Save survey", x + 10, y + 184, 99, () -> {
-            if (!confirm) {
+        left = (width - WIDTH) / 2;
+        top = (height - HEIGHT) / 2;
+        previous = button("<", 10, 28, 24, "Previous blueprint", () -> select(-1));
+        next = button(">", 278, 28, 24, "Next blueprint", () -> select(1));
+        more = button("More", 254, 50, 48, "Next page of materials", () -> page = (page + 1) % pages());
+        record = button("Save survey", 10, 205, 105, "Link the markers and save a name at the table first.", () -> {
+            if (confirm) send("archive", "");
+            else {
                 confirm = true;
-                record.setMessage(Component.literal("Save / replace?"));
-            } else send("archive", "");
+                updateActions();
+            }
         });
-        record.active = table.state.box().isPresent() && !table.state.name().isBlank();
-        print = button(full ? "Void lost" : "Print copy", x + 113, y + 184, 97, () -> {
+        print = addRenderableWidget(StationUi.button(Component.empty(), b -> {
             if (!full) send("print", row().getString("Key"));
             else if (voiding) send("void_lost", "");
             else {
                 voiding = true;
-                record.active = false;
-                print.setMessage(Component.literal("Confirm void"));
+                confirm = false;
+                updateActions();
             }
-        });
-        button("Back", x + 214, y + 184, 72, () -> minecraft.setScreen(table));
+        }).bounds(left + 119, top + 205, 105, 18).primary().build());
+        button("Back", 228, 205, 74, "Return to the Schematic Table", () -> minecraft.setScreen(table));
         select(0);
     }
 
-    private Button button(String label, int x, int y, int w, Runnable action) {
-        return addRenderableWidget(Button.builder(Component.literal(label), b -> action.run()).bounds(x, y, w, 19).build());
+    private Button button(String label, int x, int y, int w, String hint, Runnable action) {
+        return addRenderableWidget(StationUi.button(Component.literal(label), b -> action.run())
+            .bounds(left + x, top + y, w, 18).tooltip(Tooltip.create(Component.literal(hint))).build());
     }
+
+    private int pages() { return Math.max(1, (lines().size() + ROWS - 1) / ROWS); }
 
     private void select(int step) {
         selection += step;
         page = 0;
         previous.active = selection > 0;
         next.active = selection + 1 < rows.size();
-        more.visible = !rows.isEmpty() && lines().size() > 6;
-        print.active = full || !rows.isEmpty();
+        more.visible = !rows.isEmpty() && pages() > 1;
+        updateActions();
+    }
+
+    // Rebuild labels and enabled states together on resize. Navigation cannot re-enable a pending purchase.
+    private void updateActions() {
+        record.active = !pending && !voiding && table.state.box().isPresent() && !table.state.name().isBlank();
+        print.active = !pending && (full || !rows.isEmpty());
+        record.setMessage(Component.literal(confirm ? "Save / replace?" : "Save survey"));
+        print.setMessage(Component.literal(voiding ? "Confirm void" : full ? "Void lost" : "Print copy"));
+        StationUi.select(record, confirm);
+        StationUi.select(print, voiding);
+        if (record.active) record.setTooltip(Tooltip.create(Component.literal("Save this survey privately.\n" + table.state.name())));
     }
 
     private void send(String action, String key) {
-        print.active = record.active = false;
+        pending = true;
+        updateActions();
         PacketDistributor.sendToServer(new SurveyContent.ActionPayload(table.state.pos(), action, key, 0, 0, false));
+    }
+
+    private String note() {
+        if (voiding) return "Invalidate every unplaced personal sheet outside your inventory, including those in chests?";
+        if (confirm) return "Save the linked survey? Only this name will be updated.\n" + table.state.name();
+        if (full) return "16 sheets outstanding. Finish one or void lost copies.";
+        return message.isEmpty() ? "Your designs stay private. Copies earn no job rewards." : message;
     }
 
     @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float tick) {
         super.renderBackground(g, mouseX, mouseY, tick);
-        int x = width / 2 - 148, y = height / 2 - 107;
-        g.fill(x, y, x + 296, y + 214, 0xffb17744);
-        g.fill(x + 2, y + 2, x + 294, y + 212, 0xff132938);
-        g.fill(x + 10, y + 24, x + 286, y + 25, 0xff957351);
-        g.drawString(font, "SCHEMATIC TABLE   /   My blueprints", x + 12, y + 10, 0xffffd597);
+        int x = left, y = top;
+        StationUi.frame(g, x, y, WIDTH, HEIGHT, StationArt.TABLE);
+        StationUi.panel(g, x + 7, y + 6, 298, 18);
+        g.drawString(font, "Schematic Table", x + 13, y + 11, StationUi.WARNING, false);
+        String title = "My blueprints";
+        g.drawString(font, title, x + 299 - font.width(title), y + 11, StationUi.PANEL_TEXT, false);
+        String design = rows.isEmpty() ? "No designs yet" : row().getString("Title");
+        int offset = Math.max(38, (WIDTH - font.width(design)) / 2);
+        StationUi.line(g, font, Component.literal(design), x + offset, y + 33, WIDTH - 76, StationUi.INK);
         if (rows.isEmpty()) {
-            g.drawCenteredString(font, "No designs yet", width / 2, y + 35, 0xffc4e5f1);
-            g.drawString(font, "Finish a noticeboard commission to learn it.", x + 14, y + 64, 0xffebf5fa);
-            g.drawString(font, "Or frame your build with Survey Markers.", x + 14, y + 83, 0xffebf5fa);
-            g.drawString(font, "Link the table, name the frame and save.", x + 14, y + 96, 0xffebf5fa);
-            g.drawString(font, "Then come back here to save the survey.", x + 14, y + 109, 0xffebf5fa);
+            StationUi.paper(g, x + 10, y + 54, 292, 90);
+            StationUi.status(g, font, Component.literal("Finish a noticeboard commission to learn it.\n\n"
+                + "Or frame a build with Survey Markers. Link the table, name the frame and save. "
+                + "Then come back here to save the survey."), x + 18, y + 65, 276, 7, StationUi.INK);
         } else {
-            var row = row();
-            g.drawCenteredString(font, font.plainSubstrByWidth(row.getString("Title"), 218), width / 2, y + 35, 0xffffffff);
-            String label = (selection + 1) + "/" + rows.size() + (row.getBoolean("Learned") ? "  Learned" : "  Survey");
-            g.drawString(font, label + "   ·   " + row.getString("Height"), x + 13, y + 59, 0xff8ae1da);
-            for (int i = 0; i < 6 && page * 6 + i < lines().size(); i++)
-                g.drawString(font, font.plainSubstrByWidth(lines().getString(page * 6 + i), 267), x + 14, y + 77 + i * 11, 0xffe8f3f5);
+            String label = (selection + 1) + "/" + rows.size() + (row().getBoolean("Learned") ? "  Learned" : "  Survey");
+            g.drawString(font, label, x + 13, y + 55, StationUi.INK, false);
+            StationUi.line(g, font, Component.literal(row().getString("Height")), x + 96, y + 55, 153, StationUi.MUTED);
+            StationUi.paper(g, x + 10, y + LIST - 4, 292, ROWS * STEP + 7);
+            var lines = lines();
+            for (int i = 0; i < ROWS && page * ROWS + i < lines.size(); i++) {
+                int rowY = y + LIST + i * STEP;
+                if (i % 2 == 0) StationUi.wash(g, x + 12, rowY - 1, 288, STEP);
+                StationUi.line(g, font, Component.literal(lines.getString(page * ROWS + i)), x + 16, rowY + 1, 280, StationUi.INK);
+            }
+            if (more.visible) {
+                String count = "Page " + (page + 1) + "/" + pages();
+                g.drawString(font, count, x + 299 - font.width(count), y + 157, StationUi.MUTED, false);
+            }
         }
-        g.drawString(font, "Personal copy   ·   1 paper + 1 ink sac", x + 13, y + 146, 0xffffd597);
-        String note = voiding ? "Invalidate every unplaced personal sheet outside your inventory, including those in chests?"
-            : full ? "16 sheets outstanding. Finish one or void lost copies."
-            : confirm ? "Save the linked survey as " + table.state.name() + "? This updates that name only."
-            : message.isEmpty() ? "Your designs stay private. Copies earn no job rewards." : message;
-        int i = 0;
-        for (var line : font.split(Component.literal(note), 270)) {
-            g.drawString(font, line, x + 13, y + 159 + 10 * i, 0xffb3cfe4);
-            if (++i >= 2) break;
+        g.drawString(font, "Personal copy", x + 13, y + 157, StationUi.INK, false);
+        StationUi.well(g, x + 97, y + 152, 18, 18);
+        g.renderItem(Items.PAPER.getDefaultInstance(), x + 98, y + 153);
+        g.drawString(font, "1 paper", x + 117, y + 157, StationUi.INK, false);
+        StationUi.well(g, x + 170, y + 152, 18, 18);
+        g.renderItem(Items.INK_SAC.getDefaultInstance(), x + 171, y + 153);
+        g.drawString(font, "1 ink sac", x + 190, y + 157, StationUi.INK, false);
+        StationUi.rule(g, x + 10, y + 172, 292, 1);
+        StationUi.status(g, font, Component.literal(note()), x + 13, y + 175, 286, 3, StationUi.INK);
+    }
+
+    @Override public void render(GuiGraphics g, int mouseX, int mouseY, float tick) {
+        super.render(g, mouseX, mouseY, tick);
+        int x = mouseX - left, y = mouseY - top;
+        if (x < 10 || x >= 302) return;
+        String tip = null;
+        if (y >= 175 && y < 205 && font.split(Component.literal(note()), 286).size() > 3) tip = note();
+        if (!rows.isEmpty()) {
+            if (y >= 28 && y < 46 && x >= 38 && x < WIDTH - 38 && font.width(row().getString("Title")) > WIDTH - 76)
+                tip = row().getString("Title");
+            if (y >= LIST && y < LIST + ROWS * STEP) {
+                int index = page * ROWS + (y - LIST) / STEP;
+                if (index < lines().size() && font.width(lines().getString(index)) > 280) tip = lines().getString(index);
+            }
         }
+        if (tip != null)
+            g.renderTooltip(font, font.split(Component.literal(tip), Math.min(208, Math.max(mouseX, width - mouseX) - 23)),
+                mouseX, mouseY);
     }
 }
