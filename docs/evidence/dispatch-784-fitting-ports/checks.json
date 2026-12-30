@@ -1,0 +1,387 @@
+{
+  "source": "f47f1e20670bc2219c644dccea021fc808e12a15",
+  "localJarSHA256": "cd3415414a3b040bb86712c4b2b53584b2444c3c8fa6c2cd2904fee82cd28836",
+  "initial": {
+    "clientSlots": {
+      "0": [
+        "minecraft:book",
+        1
+      ],
+      "1": [
+        "create:brass_funnel",
+        2
+      ],
+      "2": [
+        "create:brass_sheet",
+        2
+      ],
+      "3": [
+        "minecraft:comparator",
+        2
+      ]
+    },
+    "server": [
+      "The time is 11272",
+      "Dev has the following entity data: 0",
+      "Dev has the following entity data: [{count: 1, Slot: 0b, id: \"minecraft:book\"}, {count: 2, Slot: 1b, id: \"create:brass_funnel\"}, {count: 2, Slot: 2b, id: \"create:brass_sheet\"}, {count: 2, Slot: 3b, id: \"minecraft:comparator\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <id>, Stock: []}}, id: \"coppermine:work_belt\"}]",
+      "9, 80, 10 has the following block data: {x: 9, y: 80, Items: [], z: 10, id: \"minecraft:barrel\"}",
+      "9, 80, 9 has the following block data: {Policy: {Redstone: 0, StockLimit: 0, Ghosts: [], Mode: 0, Amount: 1, RatioIndex: 0, Wait: 1b, Cursor: 1, LastType: {count: 1, id: \"create:brass_ingot\"}}, Buffer: [], Status: \"No matching extractable stock\", Signal: 0b, TargetCursor: 0, Pulse: 0b, x: 9, y: 80, z: 9, id: \"coppermine:precision_extractor\", NeoForgeData: {}}",
+      "9, 80, 8 has the following block data: {x: 9, y: 80, z: 8, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}",
+      "9, 80, 7 has the following block data: {Policy: {Redstone: 0, StockLimit: 0, Ghosts: [{Slot: 0, Stack: {count: 1, id: \"create:brass_sheet\"}}], Mode: 0, Amount: 1, RatioIndex: 0, Wait: 1b, Cursor: 1, LastType: {count: 1, id: \"create:brass_sheet\"}}, Buffer: [], Status: \"No matching extractable stock\", Signal: 0b, TargetCursor: 0, Pulse: 0b, x: 9, y: 80, z: 7, id: \"coppermine:precision_extractor\", NeoForgeData: {}}",
+      "9, 80, 6 has the following block data: {x: 9, y: 80, Items: [{count: 2, Slot: 0b, id: \"create:brass_sheet\"}], z: 6, id: \"minecraft:barrel\"}",
+      "9, 82, 8 has the following block data: -8.0f",
+      "5, 81, 8 has the following block data: 8.0f",
+      "[Dev] No loose items within 32",
+      "[Dev] Northbound pair"
+    ]
+  },
+  "checks": {
+    "blocked": {
+      "before": {
+        "clientSlots": {
+          "0": [
+            "minecraft:book",
+            1
+          ],
+          "1": [
+            "create:brass_funnel",
+            2
+          ],
+          "2": [
+            "create:brass_sheet",
+            2
+          ],
+          "3": [
+            "minecraft:comparator",
+            2
+          ]
+        },
+        "server": [
+          "The time is 11752",
+          "Dev has the following entity data: 0",
+          "Dev has the following entity data: [{count: 1, Slot: 0b, id: \"minecraft:book\"}, {count: 2, Slot: 1b, id: \"create:brass_funnel\"}, {count: 2, Slot: 2b, id: \"create:brass_sheet\"}, {count: 2, Slot: 3b, id: \"minecraft:comparator\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <id>, Stock: []}}, id: \"coppermine:work_belt\"}]",
+          "9, 80, 10 has the following block data: {x: 9, y: 80, Items: [], z: 10, id: \"minecraft:barrel\"}",
+          "9, 80, 9 has the following block data: {Policy: {Redstone: 1, StockLimit: 0, Ghosts: [], Mode: 0, Amount: 1, RatioIndex: 0, Wait: 1b, Cursor: 1, LastType: {count: 1, id: \"create:brass_ingot\"}}, Buffer: [], Status: \"Paused by redstone\", Signal: 0b, TargetCursor: 0, Pulse: 0b, x: 9, y: 80, z: 9, id: \"coppermine:precision_extractor\", NeoForgeData: {}}",
+          "9, 80, 8 has the following block data: {x: 9, y: 80, z: 8, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}",
+          "9, 80, 7 has the following block data: {Policy: {Redstone: 3, StockLimit: 0, Ghosts: [{Slot: 0, Stack: {count: 1, id: \"create:brass_sheet\"}}], Mode: 0, Amount: 1, RatioIndex: 0, Wait: 1b, Cursor: 1, LastType: {count: 1, id: \"create:brass_sheet\"}}, Buffer: [], Status: \"Waiting for a pulse\", Signal: 0b, TargetCursor: 0, Pulse: 0b, x: 9, y: 80, z: 7, id: \"coppermine:precision_extractor\", NeoForgeData: {}}",
+          "9, 80, 6 has the following block data: {x: 9, y: 80, Items: [{count: 2, Slot: 0b, id: \"create:brass_sheet\"}], z: 6, id: \"minecraft:barrel\"}",
+          "9, 82, 8 has the following block data: -8.0f",
+          "5, 81, 8 has the following block data: 8.0f",
+          "[Dev] No loose items within 32",
+          "[Dev] Northbound pair"
+        ]
+      },
+      "feedback": "Coppermine  Check your automatic line. Feed funnel is waiting for a redstone signal. Output funnel is waiting for a pulse.",
+      "after": {
+        "clientSlots": {
+          "0": [
+            "minecraft:book",
+            1
+          ],
+          "1": [
+            "create:brass_funnel",
+            2
+          ],
+          "2": [
+            "create:brass_sheet",
+            2
+          ],
+          "3": [
+            "minecraft:comparator",
+            2
+          ]
+        },
+        "server": [
+          "The time is 12069",
+          "Dev has the following entity data: 0",
+          "Dev has the following entity data: [{count: 1, Slot: 0b, id: \"minecraft:book\"}, {count: 2, Slot: 1b, id: \"create:brass_funnel\"}, {count: 2, Slot: 2b, id: \"create:brass_sheet\"}, {count: 2, Slot: 3b, id: \"minecraft:comparator\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <id>, Stock: []}}, id: \"coppermine:work_belt\"}]",
+          "9, 80, 10 has the following block data: {x: 9, y: 80, Items: [], z: 10, id: \"minecraft:barrel\"}",
+          "9, 80, 9 has the following block data: {Policy: {Redstone: 1, StockLimit: 0, Ghosts: [], Mode: 0, Amount: 1, RatioIndex: 0, Wait: 1b, Cursor: 1, LastType: {count: 1, id: \"create:brass_ingot\"}}, Buffer: [], Status: \"Paused by redstone\", Signal: 0b, TargetCursor: 0, Pulse: 0b, x: 9, y: 80, z: 9, id: \"coppermine:precision_extractor\", NeoForgeData: {}}",
+          "9, 80, 8 has the following block data: {x: 9, y: 80, z: 8, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}",
+          "9, 80, 7 has the following block data: {Policy: {Redstone: 3, StockLimit: 0, Ghosts: [{Slot: 0, Stack: {count: 1, id: \"create:brass_sheet\"}}], Mode: 0, Amount: 1, RatioIndex: 0, Wait: 1b, Cursor: 1, LastType: {count: 1, id: \"create:brass_sheet\"}}, Buffer: [], Status: \"Waiting for a pulse\", Signal: 0b, TargetCursor: 0, Pulse: 0b, x: 9, y: 80, z: 7, id: \"coppermine:precision_extractor\", NeoForgeData: {}}",
+          "9, 80, 6 has the following block data: {x: 9, y: 80, Items: [{count: 2, Slot: 0b, id: \"create:brass_sheet\"}], z: 6, id: \"minecraft:barrel\"}",
+          "9, 82, 8 has the following block data: -8.0f",
+          "5, 81, 8 has the following block data: 8.0f",
+          "[Dev] No loose items within 32",
+          "[Dev] Northbound pair"
+        ]
+      }
+    },
+    "one": {
+      "before": {
+        "clientSlots": {
+          "0": [
+            "minecraft:book",
+            1
+          ],
+          "1": [
+            "create:brass_funnel",
+            2
+          ],
+          "2": [
+            "create:brass_sheet",
+            2
+          ],
+          "3": [
+            "minecraft:comparator",
+            2
+          ]
+        },
+        "server": [
+          "The time is 12437",
+          "Dev has the following entity data: 0",
+          "Dev has the following entity data: [{count: 1, Slot: 0b, id: \"minecraft:book\"}, {count: 2, Slot: 1b, id: \"create:brass_funnel\"}, {count: 2, Slot: 2b, id: \"create:brass_sheet\"}, {count: 2, Slot: 3b, id: \"minecraft:comparator\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <id>, Stock: []}}, id: \"coppermine:work_belt\"}]",
+          "9, 80, 10 has the following block data: {x: 9, y: 80, Items: [], z: 10, id: \"minecraft:barrel\"}",
+          "9, 80, 9 has the following block data: {Policy: {Redstone: 0, StockLimit: 0, Ghosts: [], Mode: 0, Amount: 1, RatioIndex: 0, Wait: 1b, Cursor: 1, LastType: {count: 1, id: \"create:brass_ingot\"}}, Buffer: [], Status: \"No matching extractable stock\", Signal: 0b, TargetCursor: 0, Pulse: 0b, x: 9, y: 80, z: 9, id: \"coppermine:precision_extractor\", NeoForgeData: {}}",
+          "9, 80, 8 has the following block data: {x: 9, y: 80, z: 8, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}",
+          "9, 80, 7 has the following block data: {Policy: {Redstone: 3, StockLimit: 0, Ghosts: [{Slot: 0, Stack: {count: 1, id: \"create:brass_sheet\"}}], Mode: 0, Amount: 1, RatioIndex: 0, Wait: 1b, Cursor: 1, LastType: {count: 1, id: \"create:brass_sheet\"}}, Buffer: [], Status: \"Waiting for a pulse\", Signal: 0b, TargetCursor: 0, Pulse: 0b, x: 9, y: 80, z: 7, id: \"coppermine:precision_extractor\", NeoForgeData: {}}",
+          "9, 80, 6 has the following block data: {x: 9, y: 80, Items: [{count: 2, Slot: 0b, id: \"create:brass_sheet\"}], z: 6, id: \"minecraft:barrel\"}",
+          "9, 82, 8 has the following block data: -8.0f",
+          "5, 81, 8 has the following block data: 8.0f",
+          "[Dev] No loose items within 32",
+          "[Dev] Northbound pair"
+        ]
+      },
+      "feedback": "Coppermine  Check your automatic line. Output funnel is waiting for a pulse.",
+      "after": {
+        "clientSlots": {
+          "0": [
+            "minecraft:book",
+            1
+          ],
+          "1": [
+            "create:brass_funnel",
+            2
+          ],
+          "2": [
+            "create:brass_sheet",
+            2
+          ],
+          "3": [
+            "minecraft:comparator",
+            2
+          ]
+        },
+        "server": [
+          "The time is 12744",
+          "Dev has the following entity data: 0",
+          "Dev has the following entity data: [{count: 1, Slot: 0b, id: \"minecraft:book\"}, {count: 2, Slot: 1b, id: \"create:brass_funnel\"}, {count: 2, Slot: 2b, id: \"create:brass_sheet\"}, {count: 2, Slot: 3b, id: \"minecraft:comparator\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <id>, Stock: []}}, id: \"coppermine:work_belt\"}]",
+          "9, 80, 10 has the following block data: {x: 9, y: 80, Items: [], z: 10, id: \"minecraft:barrel\"}",
+          "9, 80, 9 has the following block data: {Policy: {Redstone: 0, StockLimit: 0, Ghosts: [], Mode: 0, Amount: 1, RatioIndex: 0, Wait: 1b, Cursor: 1, LastType: {count: 1, id: \"create:brass_ingot\"}}, Buffer: [], Status: \"No matching extractable stock\", Signal: 0b, TargetCursor: 0, Pulse: 0b, x: 9, y: 80, z: 9, id: \"coppermine:precision_extractor\", NeoForgeData: {}}",
+          "9, 80, 8 has the following block data: {x: 9, y: 80, z: 8, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}",
+          "9, 80, 7 has the following block data: {Policy: {Redstone: 3, StockLimit: 0, Ghosts: [{Slot: 0, Stack: {count: 1, id: \"create:brass_sheet\"}}], Mode: 0, Amount: 1, RatioIndex: 0, Wait: 1b, Cursor: 1, LastType: {count: 1, id: \"create:brass_sheet\"}}, Buffer: [], Status: \"Waiting for a pulse\", Signal: 0b, TargetCursor: 0, Pulse: 0b, x: 9, y: 80, z: 7, id: \"coppermine:precision_extractor\", NeoForgeData: {}}",
+          "9, 80, 6 has the following block data: {x: 9, y: 80, Items: [{count: 2, Slot: 0b, id: \"create:brass_sheet\"}], z: 6, id: \"minecraft:barrel\"}",
+          "9, 82, 8 has the following block data: -8.0f",
+          "5, 81, 8 has the following block data: 8.0f",
+          "[Dev] No loose items within 32",
+          "[Dev] Northbound pair"
+        ]
+      }
+    },
+    "retry": {
+      "before": {
+        "clientSlots": {
+          "0": [
+            "minecraft:book",
+            1
+          ],
+          "1": [
+            "create:brass_funnel",
+            2
+          ],
+          "2": [
+            "create:brass_sheet",
+            2
+          ],
+          "3": [
+            "minecraft:comparator",
+            2
+          ]
+        },
+        "server": [
+          "The time is 12984",
+          "Dev has the following entity data: 0",
+          "Dev has the following entity data: [{count: 1, Slot: 0b, id: \"minecraft:book\"}, {count: 2, Slot: 1b, id: \"create:brass_funnel\"}, {count: 2, Slot: 2b, id: \"create:brass_sheet\"}, {count: 2, Slot: 3b, id: \"minecraft:comparator\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <id>, Stock: []}}, id: \"coppermine:work_belt\"}]",
+          "9, 80, 10 has the following block data: {x: 9, y: 80, Items: [], z: 10, id: \"minecraft:barrel\"}",
+          "9, 80, 9 has the following block data: {Policy: {Redstone: 0, StockLimit: 0, Ghosts: [], Mode: 0, Amount: 1, RatioIndex: 0, Wait: 1b, Cursor: 1, LastType: {count: 1, id: \"create:brass_ingot\"}}, Buffer: [], Status: \"No matching extractable stock\", Signal: 0b, TargetCursor: 0, Pulse: 0b, x: 9, y: 80, z: 9, id: \"coppermine:precision_extractor\", NeoForgeData: {}}",
+          "9, 80, 8 has the following block data: {x: 9, y: 80, z: 8, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}",
+          "9, 80, 7 has the following block data: {Policy: {Redstone: 0, StockLimit: 0, Ghosts: [{Slot: 0, Stack: {count: 1, id: \"create:brass_sheet\"}}], Mode: 0, Amount: 1, RatioIndex: 0, Wait: 1b, Cursor: 1, LastType: {count: 1, id: \"create:brass_sheet\"}}, Buffer: [], Status: \"No matching extractable stock\", Signal: 0b, TargetCursor: 0, Pulse: 0b, x: 9, y: 80, z: 7, id: \"coppermine:precision_extractor\", NeoForgeData: {}}",
+          "9, 80, 6 has the following block data: {x: 9, y: 80, Items: [{count: 2, Slot: 0b, id: \"create:brass_sheet\"}], z: 6, id: \"minecraft:barrel\"}",
+          "9, 82, 8 has the following block data: -8.0f",
+          "5, 81, 8 has the following block data: 8.0f",
+          "[Dev] No loose items within 32",
+          "[Dev] Northbound pair"
+        ]
+      },
+      "feedback": "Coppermine  Fitted two Precision Funnels. The installed pair stays in service.",
+      "after": {
+        "clientSlots": {
+          "0": [
+            "minecraft:book",
+            1
+          ],
+          "1": [
+            "coppermine:precision_funnel",
+            2
+          ]
+        },
+        "server": [
+          "The time is 13294",
+          "Dev has the following entity data: 0",
+          "Dev has the following entity data: [{count: 1, Slot: 0b, id: \"minecraft:book\"}, {count: 2, Slot: 1b, id: \"coppermine:precision_funnel\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <id>, Stock: []}}, id: \"coppermine:work_belt\"}]",
+          "9, 80, 10 has the following block data: {x: 9, y: 80, Items: [], z: 10, id: \"minecraft:barrel\"}",
+          "9, 80, 9 has the following block data: {Policy: {Redstone: 0, StockLimit: 0, Ghosts: [], Mode: 0, Amount: 1, RatioIndex: 0, Wait: 1b, Cursor: 1, LastType: {count: 1, id: \"create:brass_ingot\"}}, Buffer: [], Status: \"No matching extractable stock\", Signal: 0b, TargetCursor: 0, Pulse: 0b, x: 9, y: 80, z: 9, id: \"coppermine:precision_extractor\", NeoForgeData: {}}",
+          "9, 80, 8 has the following block data: {x: 9, y: 80, z: 8, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}",
+          "9, 80, 7 has the following block data: {Policy: {Redstone: 0, StockLimit: 0, Ghosts: [{Slot: 0, Stack: {count: 1, id: \"create:brass_sheet\"}}], Mode: 0, Amount: 1, RatioIndex: 0, Wait: 1b, Cursor: 1, LastType: {count: 1, id: \"create:brass_sheet\"}}, Buffer: [], Status: \"No matching extractable stock\", Signal: 0b, TargetCursor: 0, Pulse: 0b, x: 9, y: 80, z: 7, id: \"coppermine:precision_extractor\", NeoForgeData: {}}",
+          "9, 80, 6 has the following block data: {x: 9, y: 80, Items: [{count: 2, Slot: 0b, id: \"create:brass_sheet\"}], z: 6, id: \"minecraft:barrel\"}",
+          "9, 82, 8 has the following block data: -8.0f",
+          "5, 81, 8 has the following block data: 8.0f",
+          "[Dev] No loose items within 32",
+          "[Dev] Northbound pair"
+        ]
+      }
+    }
+  },
+  "buttons": [
+    {
+      "step": "red-feed0-once",
+      "action": "a0ad2ad4310a",
+      "tick": 11410,
+      "button": "Redstone · Always"
+    },
+    {
+      "step": "pulse-output0-once",
+      "action": "0886737505de",
+      "tick": 11598,
+      "button": "Redstone · Always"
+    },
+    {
+      "step": "pulse-output1-once",
+      "action": "c981e19a9e51",
+      "tick": 11621,
+      "button": "Redstone · With signal"
+    },
+    {
+      "step": "pulse-output2-once",
+      "action": "9e8c2b76943c",
+      "tick": 11644,
+      "button": "Redstone · Without signal"
+    },
+    {
+      "step": "blocked-instructions-once",
+      "action": "e9f41530a7a5",
+      "tick": 11954,
+      "button": "How to"
+    },
+    {
+      "step": "blocked-bill-once",
+      "action": "ae6309fa8dea",
+      "tick": 12022,
+      "button": "Fit 2 funnels"
+    },
+    {
+      "step": "blocked-pay-once",
+      "action": "061fe5b0b7c6",
+      "tick": 12025,
+      "button": "Yes"
+    },
+    {
+      "step": "resume-feed0-once",
+      "action": "8ed3541186e8",
+      "tick": 12282,
+      "button": "Redstone · With signal"
+    },
+    {
+      "step": "resume-feed1-once",
+      "action": "512cf5baf5b8",
+      "tick": 12306,
+      "button": "Redstone · Without signal"
+    },
+    {
+      "step": "resume-feed2-once",
+      "action": "5d3614957676",
+      "tick": 12331,
+      "button": "Redstone · One batch per pulse"
+    },
+    {
+      "step": "one-instructions-once",
+      "action": "98b2aabd882d",
+      "tick": 12639,
+      "button": "How to"
+    },
+    {
+      "step": "one-bill-once",
+      "action": "c637db8ccfa2",
+      "tick": 12698,
+      "button": "Fit 2 funnels"
+    },
+    {
+      "step": "one-pay-once",
+      "action": "dc680a4ae6b6",
+      "tick": 12701,
+      "button": "Yes"
+    },
+    {
+      "step": "resume-output0-once",
+      "action": "32bca371bf5c",
+      "tick": 12880,
+      "button": "Redstone · One batch per pulse"
+    },
+    {
+      "step": "retry-instructions-once",
+      "action": "be75bf6ed725",
+      "tick": 13184,
+      "button": "How to"
+    },
+    {
+      "step": "retry-bill-once",
+      "action": "5e707cfe0ed5",
+      "tick": 13247,
+      "button": "Fit 2 funnels"
+    },
+    {
+      "step": "retry-pay-once",
+      "action": "272d659e3f2b",
+      "tick": 13251,
+      "button": "Yes"
+    }
+  ],
+  "images": [
+    {
+      "file": "red-feed.png",
+      "tick": 11455,
+      "action": "acbb2eb1e428",
+      "sha256": "c8590f3490416b12b4060a9f30076108dd87928a9f22102e907cbdebfc4371f5"
+    },
+    {
+      "file": "pulse-output.png",
+      "tick": 11687,
+      "action": "c2c0afe4fbbc",
+      "sha256": "2bef17bfd4a54718aa69e8e8bc12eb1c3c2be1063002be1bfa7f8b90ac2e83a4"
+    },
+    {
+      "file": "blocked-cost.png",
+      "tick": 12025,
+      "action": "5ce2896e25d5",
+      "sha256": "bfaed22435778b4e19f81549dd2f172bb95099f55846185c0cbbaf689b7114bf"
+    },
+    {
+      "file": "blocked-answer.png",
+      "tick": 12058,
+      "action": "1ff67b83af31",
+      "sha256": "4b4a81fede96dd1bce3b4102ee9716f676553220bbdba8536656489dfebc79c7"
+    },
+    {
+      "file": "one-answer.png",
+      "tick": 12734,
+      "action": "ba253d2f43ed",
+      "sha256": "541cfeb550e1ea342e660564bb8090ec766a5852716820b5fc4a6e3716f025fe"
+    },
+    {
+      "file": "retry-answer.png",
+      "tick": 13285,
+      "action": "7c960b4aaea2",
+      "sha256": "2f0bfba42a2adcdff29bdd651acfcf79aeface2a216ad9c35f3bfbdc4d0e3125"
+    }
+  ]
+}

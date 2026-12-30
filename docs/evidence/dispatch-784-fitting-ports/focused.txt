@@ -1,0 +1,18 @@
+Three workshop tests with the same test sources.
+
+Base b35079ccf287e01fc27fd400cd3957769571cfc2 with new assertions
+Running test batch 'workshop_tiers:0' (3 tests)...
+fittingcheckspulsestatewithoutconsumingthebatch failed at -5873805, -60, -736308! wrong port feedback, expected [Feed funnel is waiting for a pulse.], got [Enable both installed Precision Funnels.]
+fittingnamesthestoppedportsandtheirsignalpolarity failed at -5873776, -60, -736308! wrong port feedback, expected [Feed funnel is waiting for a redstone signal.], got [Enable both installed Precision Funnels.]
+2 required tests failed :(
+BUILD FAILED in 49s
+
+Candidate f47f1e20670bc2219c644dccea021fc808e12a15
+Running test batch 'workshop_tiers:0' (3 tests)...
+All 3 required tests passed :)
+BUILD SUCCESSFUL in 55s
+
+Refreshed e6840e241751daafa5caf7c12367605facb88004 on 43f8aa7b6dc7e75b106d0db3b44220a80fd92e1a
+Running test batch 'workshop_tiers:0' (3 tests)...
+All 3 required tests passed :)
+BUILD SUCCESSFUL in 47s
