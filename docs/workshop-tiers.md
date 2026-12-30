@@ -20,6 +20,8 @@ Keep the first machine and build around it. Every workshop starts with a hand cr
 
 Complete a [Village Works starter](village-works.md#the-first-three-workshops) and claim its inspection, or finish a personal copy. Try the [sample batch](#iii--ship-a-batch) by hand. Put the ingredients on the Depot for a press or fan, into the Basin for a mixer, or on top of the Millstone or saw. Stand clear of the blade. Hold use on the crank until the batch finishes. The saw sends its log to the back.
 
+**Your first Copper Mesh.** On Normal, the noticeboard’s Pressing House job pays enough copper for one mesh. Finish the starter with a Depot, stay within eight blocks of your contact and choose **Inspect** at the board. If you wear a Work Belt, check **Supplies** for the two Copper Ingots. Place one on **top** of the Depot, hold Use on the crank and collect the sheet empty-handed. Repeat with the second ingot. At a crafting table, put one Copper Sheet above an Iron Mesh and one below. Hold the Copper Mesh in your main hand and four cobblestone in your offhand. Use the mesh on flowing water just downstream from the source.
+
 The builder needs Survival access to the whole lot and a world where water stays. Finish or set aside any other active blueprint first.
 
 The violet lot measures **9 × 9**. Two workshops facing the same way can stand nine blocks apart, measured from the same corner on each. Leave 16 layers including the floor for a mill and nine for any other workshop.
@@ -156,6 +158,17 @@ Open the output funnel with an empty hand. Drag **only the finished item** from 
 **Sign off the mill.** Clear both barrels, buffers and Millstone before **Test**. Feed one fresh wheat. When the flour arrives, use the book to check **Proven** and select **Finish**. You can leave the flour in the barrel until then. In [three separate deliveries](evidence/784-island-shipment/README.md#test-finish-and-ship-again), the player collected one flour before the gable, one in Test and one after Finish. The 11 earlier flour stayed in storage. A seed remained in the mill after the last batch. Clear byproducts by hand and check the line before leaving it unattended.
 
 For boards from a fresh log, collect it after stripping, change the filter and feed it through again. Choose one pass per trial. Let both funnels work. The trial needs intake, processing and delivery. Leave the collection barrel free to receive the full batch.
+
+### Make an Order Ledger from the collection barrel
+
+After **Finish**, take the trial Copper Sheet out of the Tier III Pressing House’s front barrel. Keep the Depot, both funnels and the water wheel. Leave the doorway and the space in front of the collection barrel clear.
+
+1. Facing in from the street, place a Project Table at `(−1,1,−1)` and an Artisan Golem at `(0,1,−1)`, one step out and one left of the collection barrel. The Artisan can [reach](golem-reach.md) that barrel diagonally. Keep other supplies out of reach.
+2. From the left, crouch-place an [Advanced Compact Water Mill](waterwheel-gearing.md#seal-the-water-in-advanced-and-industrial-mills) on the table, shaft pointing right. From the right, crouch-place a Vertical Gearbox against the mill, above the Artisan. Right-click the mill empty-handed and choose **64 RPM**. Aim low to open the table.
+3. From the doorway, open the **output** funnel. Drag **Brass Sheet** from JEI over the Copper Sheet sample. Keep it the only sample and leave the inlet unfiltered.
+4. Put one Precision Mechanism, one Book and one Electron Tube in the empty drawer. Choose **Order Ledger** on the Artisan and set a [personal order](village-workshop-houses.md#from-presswright-to-order-ledger) for **Craft 1**. Put **two Brass Ingots together** in the rear supply barrel.
+
+The second ingot can wait inside the inlet funnel. The Artisan takes each sheet from the front barrel, so it may look empty. Hover the worker’s status right away for **Last direct pickup · Brass Sheet from Barrel**. Look for one Order Ledger in the drawer. Restore **Copper Sheet** on the outlet before another house trial.
 
 ### Fit the next pair
 
