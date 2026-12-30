@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coppermine · Trades and commissions</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#192120;color:#f7f2e5;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1216px,96%);margin:auto;padding:24px 0}header,nav,.tabs,.row,.shots{display:flex;align-items:center;gap:9px}
+header{justify-content:space-between;flex-wrap:wrap}small,label,h2{color:#d5b685;font:600 13px/1.4 monospace;letter-spacing:1.4px;text-transform:uppercase}
+h1{font:normal 34px/1.15 Georgia,serif;margin:6px 0 0}h2{margin:0 0 12px}p{margin:14px auto 0;color:#d1d9d3;max-width:70ch}
+button,select{cursor:pointer;font:inherit;color:inherit;background:#263532;border:1px solid #677770;border-radius:5px;padding:7px 12px}
+button:hover:not(:disabled),select:hover{border-color:#ffd79d}button:focus-visible,select:focus-visible{outline:3px solid #f2b65d;outline-offset:2px;z-index:5}
+button:disabled{cursor:default}nav{flex-wrap:wrap}.shots{margin-top:25px;justify-content:center;gap:32px;padding:28px 0 25px;
+background-color:#25302e;background-image:linear-gradient(#d8efd308 1px,transparent 1px),linear-gradient(90deg,#d8efd308 1px,transparent 1px);
+background-size:24px 24px;border-block:1px solid #486058}
+figure{margin:0;width:552px;flex:none}.mock{font:16px/1.15 Arial,sans-serif;color:#303030}
+.tabs{gap:4px;margin-left:8px;align-items:end;height:44px}
+.mock button{font:inherit;font-weight:bold;border:2px solid #111;border-radius:0;background:#656866;color:#fff;
+box-shadow:inset 2px 2px #aaa,inset -3px -3px #343734;padding:0}
+.mock button:hover:not(:disabled){background:#414d6b;box-shadow:inset 0 0 0 2px white}
+.mock .tabs button{padding:0 16px;height:39px;border-radius:5px 5px 0 0}
+.mock .tabs button[aria-pressed=true]{color:#202020;background:#c6c6c6;box-shadow:inset 3px 3px white;height:44px;border-bottom:0;position:relative;top:3px;z-index:1}
+.dot{display:inline-block;background:#ffcb64;box-shadow:0 0 0 2px #664b21;width:10px;height:10px;margin-left:8px}
+.menu{position:relative;width:552px;height:332px;background:#c6c6c6;border-radius:7px;
+box-shadow:inset 0 0 0 2px #0b0b0b,inset 6px 6px #fff,inset -6px -6px #555,0 8px 0 #0003}
+.title,.name{position:absolute;top:9px;text-align:center;letter-spacing:.35px;font-weight:bold}
+.title{width:196px;left:6px}.name{left:214px;width:324px}
+.track{position:absolute;top:32px;left:272px;width:204px;height:10px;border:3px solid #151515;background:linear-gradient(90deg,#fff 18%,#36493b 18%)}
+.list{position:absolute;top:34px;left:8px;width:194px;height:284px;background:#8b8b8b;box-shadow:inset 2px 2px #353535,inset -2px -2px white;padding:2px}
+.list:after{content:"";position:absolute;right:3px;top:2px;width:12px;height:53px;background:#bcbcbc;box-shadow:inset 2px 2px white,inset -3px -3px #555}
+.mock .deal{width:176px;height:40px;display:grid;grid-template-columns:1fr 20px 1fr;align-items:center;justify-items:center;font-size:15px}
+.mock .deal[aria-pressed=true]{border-color:white;background:#4a504d}
+.item{display:inline-grid;place-items:center;position:relative;min-width:27px;height:26px;background:#bcc2ce;border:2px solid #3b444b;color:#252f39;font:bold 13px/1 monospace}
+.item i{position:absolute;font:bold 15px Arial;right:-6px;bottom:-6px;color:#fff;text-shadow:-1px -1px 1px black,1px 1px black}
+.emerald{background:#79dea3;color:#113f27}.drawer{background:#eeb56f;color:#51300f}.bread{background:#e6c15b}.bricks{background:#cf7b64;color:#2f1912}
+.slot,.output{position:absolute;display:grid;place-items:center;width:36px;height:36px;background:#8b8b8b;box-shadow:inset 2px 2px #363636,inset -2px -2px white}
+.one{left:270px;top:72px}.two{left:322px;top:72px}.output{width:52px;height:52px;left:430px;top:66px}
+.arrow{position:absolute;left:373px;top:66px;font:bold 38px/1.1 Arial;color:#777}
+.inventory{position:absolute;left:214px;top:142px;font-weight:bold}.cells{display:grid;grid-template-columns:repeat(9,36px);position:absolute;left:214px;top:166px}
+.cells .slot{position:relative}.cells .slot:nth-child(n+28){margin-top:8px}
+.hold{position:absolute;top:121px;left:214px;width:324px;text-align:center;font:bold 15px/1.1 Arial;color:#414141}
+.paper{position:absolute;top:34px;left:8px;width:194px;height:284px;background:#fcf0cf;border:2px solid #63513c;padding:10px;color:#30271d;font-size:16px}
+.paper b{display:block;line-height:1.12;font-size:18px;margin:6px 0 8px}
+.kicker{font:bold 13px/1.05 monospace;letter-spacing:1px;color:#215d4b;text-transform:uppercase}
+.rule{border-top:1px solid #b2a17f;margin:8px 0;padding-top:8px}
+.paper .pay{position:absolute;bottom:9px;left:8px;width:174px;height:42px;background:#265d4d;font-size:16px}
+.paper .pay:disabled{color:#413e39;background:#d6c9ad;box-shadow:none;border-color:#a49270}
+.hud{background:#0f1515eb;color:#fff;padding:12px 16px;min-height:60px;border-left:3px solid #f0b858}.hud strong{color:#ffbd59}
+figcaption{font:16px/1.45 system-ui,sans-serif;color:#e2e6df;margin-top:18px;min-height:47px}
+.fallback{display:flex;flex-direction:column;align-items:start;justify-content:end;height:376px;color:white;padding-bottom:15px;gap:8px}
+.fallback .hud{width:100%}.fallback button{height:43px;padding:0 16px}.fallback b{color:#80edec}
+footer{display:flex;gap:24px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin:16px 0;color:#bbc7c3;font-size:14px}
+footer b{color:#f1c988}#legend{margin:12px 0 0;color:#c1cfc7;font-size:14px}strong{font-weight:650}
+@media(max-width:1199px){.shots{flex-wrap:wrap}}@media(max-width:600px){.shots{padding:18px 0}figure{zoom:var(--fit, .58)}h1{font-size:27px}main{padding:14px 0}}
+</style>
+<main>
+<header>
+<div><small>Coppermine &nbsp; / &nbsp; Village works &nbsp; · &nbsp; interaction study</small>
+<h1>One villager, two errands</h1></div>
+<nav><label for="scene">Situation</label>
+<select id="scene">
+<option value="ready">Finished job</option><option value="wrong">Wrong specialist</option>
+<option value="full">Full backpack</option><option value="none">Resident cannot trade</option>
+</select><button id="reset">Reset</button></nav>
+</header>
+<div id="shots" class="shots"></div>
+<div id="legend">Wireframe key &nbsp; · &nbsp; Em = emerald &nbsp; · &nbsp; Cl = clay ball &nbsp; · &nbsp; Br = brick &nbsp; · &nbsp; Dr = barrel drawer &nbsp; · &nbsp; Lo = bread &nbsp; · &nbsp; Wh = wheat</div>
+<footer><span id="caption"></span><span>Offline proposal &nbsp; / &nbsp; 276 × 166 GUI units &nbsp; / &nbsp; 2× reference</span></footer>
+<div role="status" id="note"></div>
+</main>
+<script>
+const scene = document.querySelector('#scene'), shots = document.querySelector('#shots')
+const caption = document.querySelector('#caption'), note = document.querySelector('#note')
+const key = {emerald:'Em',clay:'Cl',drawer:'Dr',bread:'Lo',wheat:'Wh',bricks:'Br'}
+const trades = [['clay',10,'emerald',1],['emerald',1,'bricks',10],['emerald',6,'drawer',1]]
+const item = (name,n) => name ? `<span class="item ${name}" title="${name}">${key[name]}<i>${n>1?n:''}</i></span>` : ''
+let selected, tab, paid, room, fallback, example
+const pair = location.hash==='#pair'
+const receipt = 'Footpath lanterns accepted · Survey Cord · +384 XP · +256 Mining marks · +100 village rep · +40 trust.'
+function reset(){
+  selected=2; tab='trades'; paid=false; room=scene.value!=='full'; fallback=false; example=scene.value
+  render()
+}
+function paper(){
+  let state='Ready to inspect', title='Footpath lanterns', action='Inspect and claim'
+  let text='Any adult in this village can inspect.<div class="rule">Survey Cord<br>+384 XP<br>+256 Mining marks<br>+100 village rep<br>+40 trust</div>'
+  if(example==='wrong'){
+    state='Find the Mason';title='Mason’s watch store';action='Requires Mason'
+    text='Ask the Mason who gave you this job.<div class="rule">If they died or aren’t loaded, ask another Mason in this village.</div>'
+  }else if(paid){
+    state='Paid';action='Claimed'
+    text='<div class="rule">Survey Cord<br>+384 XP<br>+256 Mining marks<br>+100 village rep<br>+40 trust</div>Receipt also in chat.'
+  }else if(!room && fallback){
+    state='Payment on hold';text='Make room in your belt or backpack for a Survey Cord.<div class="rule">This job stays open. You can try again.</div>';action='Try again'
+  }
+  return `<div class="paper"><div class="kicker">${state}</div><b>${title}</b>${text}
+    <button class="pay" data-act="claim" ${paid||example==='wrong'?'disabled':''}>${action}</button></div>`
+}
+function panel(which){
+  const work=which==='work',wrong=example==='wrong'
+  const labels=wrong?'Farmer – Novice':'Mason – Novice'
+  const menu=wrong?[['wheat',20,'emerald',1]]:trades
+  const bag=wrong?[['emerald',12],['clay',14],[]]:[selected===0?['emerald',12]:[],selected===0?[]:['clay',14],['bread',6]]
+  const filler = i => {
+    if (example==='full' && (!room || i!==35)) return item('bricks',64)
+    return i>=27 ? item(...(bag[i-27]||[])) : ''
+  }
+  const cells=Array.from({length:36},(_,i)=>`<span class="slot">${filler(i)}</span>`).join('')
+  const [input,,result,n]=menu[wrong?0:selected]
+  const rows=menu.map(([a,x,b,y],i)=>`<button class="deal" ${example!=='ready'?'disabled':''} data-act="offer${i}" aria-pressed="${wrong||i===selected}" aria-label="${x} ${a} for ${y} ${b}">${item(a,x)}<span>➜</span>${item(b,y)}</button>`).join('')
+  return `<div class="mock"><div class="tabs">
+    <button data-act="trades" aria-pressed="${!work}">Trades</button>
+    <button data-act="work" aria-pressed="${work}">Commissions${!paid&&!wrong?'<span class="dot"></span>':''}</button></div>
+    <div class="menu"><div class="title">${work?'My work':'Trades'}</div><div class="name">${labels}</div>
+    <div class="track"></div>${work?paper():'<div class="list">'+rows+'</div>'}
+    <div class="slot one">${item(input,wrong?20:selected===0?14:12)}</div><div class="slot two"></div>
+    <div class="arrow">➜</div><div class="output">${item(result,n)}</div>
+    <div class="hold">${work?'Return to Trades to finish the exchange.':''}</div>
+    <div class="inventory">Inventory</div><div class="cells">${cells}</div></div></div>`
+}
+function figure(title,inner,desc){
+  return `<figure><h2>${title}</h2>${inner}<figcaption>${desc}</figcaption></figure>`
+}
+function render(){
+  const a='Pick an offer, then open Commissions. The six-emerald offer puts the whole stack of twelve in the input slot.'
+  const b='Only the offer list changes. Choose Inspect and claim, or switch back to Trades with the exchange still pending.'
+  const hud=paid?`<div class="hud"><strong>Coppermine</strong> &nbsp; ${receipt}</div>`:''
+  if(pair){
+    document.querySelector('nav').style.display='none'
+    shots.innerHTML=figure('01 &nbsp; Trades · drawer selected',panel('trades'),a)+figure('02 &nbsp; Commissions · ready for inspection',panel('work'),b)
+    caption.textContent='Proposed receipt after server confirmation · one chat message, also visible in the panel.'
+    note.innerHTML='<div class="hud"><strong>Coppermine</strong> &nbsp; '+receipt+'</div>'
+    return
+  }
+  caption.textContent='Illustrative inventory and payments. Only the offers, tabs and inspection flow are interactive.'
+  let desc=tab==='trades'?a:b
+  if(example==='wrong')desc='This Farmer can trade. The original Mason is still nearby, so only that Mason can inspect this specialist job.'
+  if(paid)desc='Payment confirmed. Switch back to Trades. The held input and selected offer are unchanged.'
+  if(example==='full'&&room&&!paid)desc='One slot is free. Open Commissions to retry.'
+  if(example==='full'&&!room)desc=fallback?'No payment yet. Free a slot and retry the inspection.':'Both the belt and backpack lack space. Try claiming the job.'
+  if(example==='none'){
+    const link=fallback?'<div class="hud">Village commissions<br><button data-act="claim"><b>[Inspect and claim]</b></button></div>':'<button data-act="contact">Crouch-use with empty hand</button>'
+    shots.innerHTML=figure('No merchant screen · same village',`<div class="fallback">${paid?hud:link}</div>`,'This adult resident has no trades. The existing conversation can still handle an ordinary commission. No merchant tabs appear.')
+  }else{
+    shots.innerHTML=figure('Illustrative merchant screen',panel(tab)+hud,desc)
+  }
+  note.innerHTML=!room&&fallback?'<button data-act="room">Simulate freeing one slot</button>':''
+}
+function choose(e){
+  const action=e.target.closest('[data-act]')?.dataset.act
+  if(!action||pair)return
+  if(action==='claim'){if(!paid&&example!=='wrong'){if(room)paid=true;else fallback=true}}
+  else if(action==='room'){room=true;fallback=false}
+  else if(action==='contact')fallback=true
+  else if(action.startsWith('offer')){if(example==='ready')selected=Number(action.slice(-1))}
+  else tab=action
+  render()
+  const target=document.querySelector('[data-act="'+action+'"]:not(:disabled)')||document.querySelector('[data-act="room"],[data-act="claim"]:not(:disabled),[data-act="trades"]')
+  if(target)target.focus({preventScroll:true})
+}
+function resize(){document.body.style.setProperty('--fit',Math.min(1,(innerWidth*.94)/552))}
+addEventListener('resize',resize);resize()
+document.querySelector('#reset').onclick=reset
+scene.onchange=reset;shots.onclick=choose;note.onclick=choose
+reset()
+</script>
+</html>
