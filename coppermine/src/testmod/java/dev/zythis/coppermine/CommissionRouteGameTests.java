@@ -8,6 +8,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.inventory.MerchantMenu;
@@ -65,19 +66,59 @@ public final class CommissionRouteGameTests {
             helper.assertTrue(project.getBoolean("Built"), "staged structure did not match");
         }
 
+        ItemStack wearBelt() {
+            var belt = new ItemStack(BeltContent.BELT.get());
+            BeltContent.identify(belt);
+            BeltContent.install(belt, new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
+            player.setItemInHand(InteractionHand.OFF_HAND, belt);
+            return belt;
+        }
+
+        void leaveLanternSpace(int room) {
+            var belt = wearBelt();
+            var data = BeltContent.read(belt);
+            var drawer = BeltContent.storage(data, player.registryAccess());
+            var lantern = new ItemStack(Items.LANTERN);
+            int fill = drawer.capacity(lantern) - room;
+            while (fill > 0) {
+                int n = Math.min(fill, lantern.getMaxStackSize());
+                helper.assertTrue(BeltContent.insert(drawer, lantern.copyWithCount(n)).isEmpty(), "belt fixture overflow");
+                fill -= n;
+            }
+            BeltContent.saveStorage(belt, data, drawer, player.registryAccess());
+        }
+
+        long stored(ItemStack item) {
+            var belt = BeltContent.equipped(player);
+            return belt.isEmpty() ? 0 : BeltContent.storage(BeltContent.read(belt), player.registryAccess()).exactCount(item);
+        }
+
         void collect(CommissionSession session, Villager inspector, boolean walk) {
+            collect(session, inspector, walk, 0, walk ? "1 to backpack" : "12 to backpack");
+        }
+
+        void collect(CommissionSession session, Villager inspector, boolean walk, int toBelt, String destination) {
+            var item = walk ? FieldKitContent.SURVEY_CORD.get() : Items.LANTERN;
+            var parcel = new ItemStack(item, walk ? 1 : 12);
+            long inBelt = stored(parcel);
+            int inPack = player.getInventory().countItem(item);
             var ticket = token(session, CLAIM);
             var village = ledger().getCompound(walk ? VillageCommissions.PROJECT : VillageIndustry.ACTIVE).getString("Village");
             var site = VillageCommissions.Villages.in(player.serverLevel()).site(village);
             int before = site.getInt("VillageXp");
             helper.assertTrue(session.act(player, CLAIM, ticket) && !session.act(player, CLAIM, ticket)
                     && !session.available(CLAIM), "inspection or replay changed the claim");
+            String receipt = session.snapshot().getString("Feedback");
+            helper.assertTrue(receipt.contains(VillageCommissions.parcelLabel(parcel) + " (" + destination + ")")
+                    && receipt.contains(walk ? "+384 XP · +256 Mining marks" : "+768 XP · +768 Building marks")
+                    && stored(parcel) - inBelt == toBelt
+                    && player.getInventory().countItem(item) - inPack == parcel.getCount() - toBelt,
+                "receipt or inventory delta disagrees after claim and replay: " + receipt);
             String key = walk ? "walk" : "watch_store";
             int trust = walk ? 40 : 48;
             int rep = walk ? 100 : 153;
             helper.assertTrue(player.totalExperience == (walk ? 384 : 768)
                     && (walk ? MiningSkill.marks(player) : BuilderSkill.marks(player)) == (walk ? 256 : 768)
-                    && player.getInventory().countItem(walk ? FieldKitContent.SURVEY_CORD.get() : Items.LANTERN) == (walk ? 1 : 12)
                     && ledger().getCompound("Trust").size() == 1
                     && ledger().getCompound("Trust").getInt(inspector.getStringUUID()) == trust
                     && VillageIndustry.jobXp(inspector) == trust && site.getInt("VillageXp") - before == rep
@@ -110,6 +151,7 @@ public final class CommissionRouteGameTests {
         scene(helper, r -> {
             r.start(r.boardAt(r.board), "walk");
             r.finish("walk");
+            r.wearBelt();
             var contact = r.ledger().getUUID("Contact");
             var view = r.trade(r.farmer);
             var menu = (MerchantMenu) r.player.containerMenu;
@@ -122,7 +164,7 @@ public final class CommissionRouteGameTests {
                     && !view.act(r.player, CLAIM, token(view, CLAIM)) && menu.getCarried().is(Items.APPLE),
                 "opening trades switched contact or accepted with a carried stack");
             menu.setCarried(ItemStack.EMPTY);
-            r.collect(view, r.farmer, true);
+            r.collect(view, r.farmer, true, 1, "1 to Work Belt");
             helper.assertTrue(menu == r.player.containerMenu && menu.getSlot(0).getItem().getCount() == 12
                     && menu.getSlot(2).getItem().is(Items.BREAD) && offer.getUses() == 0
                     && r.ledger().getUUID("Contact").equals(contact) && !r.boardAt(r.board).available(CLAIM),
@@ -147,6 +189,41 @@ public final class CommissionRouteGameTests {
             inventory.setItem(10, ItemStack.EMPTY);
             helper.assertTrue(!session.act(r.player, CLAIM, ticket), "stale refusal spent a later opening");
             r.collect(session, r.farmer, true);
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void fullBeltCreditsOnlyTheBackpackAtAResident(GameTestHelper helper) {
+        scene(helper, r -> {
+            r.start(r.boardAt(r.board), "watch_store");
+            r.finish("watch_store");
+            r.leaveLanternSpace(0);
+            r.collect(r.trade(r.farmer), r.mason, false);
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void boardReportsTheSplitOnlyAfterTheWholeParcelFits(GameTestHelper helper) {
+        scene(helper, r -> {
+            r.start(r.trade(r.mason), "watch_store");
+            r.finish("watch_store");
+            r.leaveLanternSpace(5);
+            var lantern = new ItemStack(Items.LANTERN);
+            long stock = r.stored(lantern);
+            var inventory = r.player.getInventory();
+            for (int i = 0; i < inventory.items.size(); i++) inventory.setItem(i, new ItemStack(Items.STICK, 64));
+            var session = r.boardAt(r.board);
+            var before = r.ledger().copy();
+            var ticket = token(session, CLAIM);
+            helper.assertTrue(!session.act(r.player, CLAIM, ticket) && before.equals(r.ledger())
+                    && r.stored(lantern) == stock && inventory.countItem(Items.LANTERN) == 0
+                    && r.player.totalExperience == 0 && VillageIndustry.jobXp(r.mason) == 0
+                    && session.snapshot().getString("Feedback").equals(
+                        "Make belt or backpack space for the matching reward before claiming."),
+                "a rejected split reported or delivered payment");
+            inventory.setItem(10, ItemStack.EMPTY);
+            helper.assertTrue(!session.act(r.player, CLAIM, ticket), "stale refusal spent the free slot");
+            r.collect(session, r.mason, false, 5, "5 to Work Belt, 7 to backpack");
         });
     }
 

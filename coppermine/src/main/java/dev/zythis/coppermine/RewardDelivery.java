@@ -1,5 +1,6 @@
 package dev.zythis.coppermine;
 
+import java.util.Optional;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -62,12 +63,20 @@ public final class RewardDelivery {
 
     /** Native parcels and dividends keep their whole-payment retry policy and never replace an empty active hand. */
     static boolean giveToBackpack(ServerPlayer player, ItemStack reward) {
-        if (reward.isEmpty()) return false;
+        return giveWithReceipt(player, reward).isPresent();
+    }
+
+    record Receipt(int belt, int backpack) {}
+
+    /** Report the committed split only after the entire parcel fits. A refusal leaves the belt plan detached. */
+    static Optional<Receipt> giveWithReceipt(ServerPlayer player, ItemStack reward) {
+        if (reward.isEmpty()) return Optional.empty();
         var delivery = plan(player, reward);
+        int backpack = delivery.remainder().getCount();
         if (!delivery.remainder().isEmpty() && !BuilderSkill.giveToBackpack(player, delivery.remainder()))
-            return false;
+            return Optional.empty();
         delivery.commit(player);
         ShopDiscovery.observe(player, reward);
-        return true;
+        return Optional.of(new Receipt(delivery.stored(), backpack));
     }
 }

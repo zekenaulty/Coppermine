@@ -68,6 +68,13 @@ final class VillageCommissions {
         return (parcel.getCount() == 1 ? "" : parcel.getCount() + " × ") + parcel.getHoverName().getString();
     }
 
+    static String paidParcel(ItemStack parcel, RewardDelivery.Receipt receipt) {
+        String destination = receipt.belt() == 0 ? receipt.backpack() + " to backpack"
+            : receipt.backpack() == 0 ? receipt.belt() + " to Work Belt"
+            : receipt.belt() + " to Work Belt, " + receipt.backpack() + " to backpack";
+        return parcelLabel(parcel) + " (" + destination + ")";
+    }
+
     static void register() {
         NeoForge.EVENT_BUS.addListener(VillageCommissions::commands);
         NeoForge.EVENT_BUS.addListener(VillageCommissions::loaded);
@@ -644,9 +651,9 @@ final class VillageCommissions {
         // The player file owns the complete reward bundle, including vanilla XP and equipped belt/inventory.
         // Leave the commission active when the parcel cannot be delivered.
         var parcel = plan.reward.get();
-        String receipt = parcelLabel(parcel);
-        if (!RewardDelivery.giveToBackpack(player, parcel)) {
-            CommissionSession.tell(player, "Make belt or backpack room for " + receipt + " and ask me again.");
+        var receipt = RewardDelivery.giveWithReceipt(player, parcel);
+        if (receipt.isEmpty()) {
+            CommissionSession.tell(player, "Make belt or backpack room for " + parcelLabel(parcel) + " and ask me again.");
             return 0;
         }
         Copperline.child(Copperline.child(data, "Paid"), id).putBoolean(plan.name(), true);
@@ -669,7 +676,7 @@ final class VillageCommissions {
         guidance.ifPresent(player::sendSystemMessage);
         if (plan == VillageBlueprint.GARDEN)
             CommissionSession.tell(player, "Flax seeds are in the shop. Field finds require Harvesting level 15 and Harvest Discoveries II.");
-        CommissionSession.tell(player, plan.title + " accepted · " + receipt + " · +" + plan.xp
+        CommissionSession.tell(player, plan.title + " accepted · " + paidParcel(parcel, receipt.orElseThrow()) + " · +" + plan.xp
             + " XP · +" + project.getInt("Marks") + " " + plan.skill + " marks · +" + plan.reputation + " village rep · +" + plan.trust + " trust.");
         return 1;
     }
