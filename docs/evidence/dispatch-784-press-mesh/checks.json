@@ -1,0 +1,160 @@
+{
+  "initial": {
+    "tick": 799,
+    "lines": [
+      "03:41:14 Gamerule sendCommandFeedback is now set to: true",
+      "03:41:14 The time is 799",
+      "03:41:15 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:iron_mesh\"}, {count: 4, Slot: 1b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted]}}, id: \"coppermine:work_belt\"}]",
+      "03:41:15 Test passed"
+    ]
+  },
+  "issued": {
+    "tick": 1347,
+    "lines": [
+      "03:41:42 Gamerule sendCommandFeedback is now set to: true",
+      "03:41:42 The time is 1347",
+      "03:41:42 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:iron_mesh\"}, {count: 4, Slot: 1b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 2b, components: {\"minecraft:custom_name\": '\"Commission · Pressing house\"', \"minecraft:custom_data\": {Owner: [omitted], Copy: [omitted]}}, id: \"coppermine:construction_blueprint\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted]}}, id: \"coppermine:work_belt\"}]",
+      "03:41:42 Test passed"
+    ]
+  },
+  "preinspect": {
+    "tick": 1840,
+    "lines": [
+      "03:42:06 Gamerule sendCommandFeedback is now set to: true",
+      "03:42:06 The time is 1840",
+      "03:42:07 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:iron_mesh\"}, {count: 4, Slot: 1b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted]}}, id: \"coppermine:work_belt\"}]",
+      "03:42:07 Test passed",
+      "03:42:08 7, 80, 9 has the following block data: {x: 7, y: 80, z: 9, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}"
+    ]
+  },
+  "paid": {
+    "tick": 2310,
+    "lines": [
+      "03:42:30 Gamerule sendCommandFeedback is now set to: true",
+      "03:42:30 The time is 2310",
+      "03:42:30 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:iron_mesh\"}, {count: 4, Slot: 1b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted], Stock: [{Type: {count: 1, id: \"minecraft:copper_ingot\"}, Slot: 0, Quantity: 2}]}}, id: \"coppermine:work_belt\"}]",
+      "03:42:31 Test passed",
+      "03:42:31 7, 80, 9 has the following block data: {x: 7, y: 80, z: 9, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}"
+    ]
+  },
+  "withdrawn": {
+    "tick": 2853,
+    "lines": [
+      "03:42:57 Gamerule sendCommandFeedback is now set to: true",
+      "03:42:57 The time is 2853",
+      "03:42:57 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:iron_mesh\"}, {count: 4, Slot: 1b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted], Stock: []}}, id: \"coppermine:work_belt\"}]",
+      "03:42:58 Test passed",
+      "03:42:58 7, 80, 9 has the following block data: {x: 7, y: 80, z: 9, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}"
+    ]
+  },
+  "first": {
+    "tick": 3220,
+    "lines": [
+      "03:43:15 Gamerule sendCommandFeedback is now set to: true",
+      "03:43:15 The time is 3220",
+      "03:43:16 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:iron_mesh\"}, {count: 4, Slot: 1b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted], Stock: []}}, id: \"coppermine:work_belt\"}]",
+      "03:43:16 Test passed",
+      "03:43:17 7, 80, 9 has the following block data: {x: 7, y: 80, z: 9, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}"
+    ]
+  },
+  "first-top": {
+    "tick": 3514,
+    "lines": [
+      "03:43:30 Gamerule sendCommandFeedback is now set to: true",
+      "03:43:30 The time is 3514",
+      "03:43:30 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:iron_mesh\"}, {count: 4, Slot: 1b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted], Stock: []}}, id: \"coppermine:work_belt\"}]",
+      "03:43:31 Test passed",
+      "03:43:31 7, 80, 9 has the following block data: {HeldItem: {PrevPos: 0.49812075f, Item: {count: 1, id: \"minecraft:copper_ingot\"}, Angle: 248, Pos: 0.49812075f, PrevOffset: 0.055555556f, InSegment: 0, InDirection: 3, Offset: 0.055555556f}, x: 7, y: 80, z: 9, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}"
+    ]
+  },
+  "one-pressed": {
+    "tick": 3832,
+    "lines": [
+      "03:43:46 Gamerule sendCommandFeedback is now set to: true",
+      "03:43:46 The time is 3832",
+      "03:43:46 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:iron_mesh\"}, {count: 4, Slot: 1b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted], Stock: []}}, id: \"coppermine:work_belt\"}]",
+      "03:43:47 Test passed",
+      "03:43:47 7, 80, 9 has the following block data: {HeldItem: {PrevPos: 0.5f, Item: {count: 1, id: \"create:copper_sheet\"}, Angle: 106, Pos: 0.5f, PrevOffset: 0.055555556f, InSegment: 0, InDirection: 3, Offset: 0.055555556f}, x: 7, y: 80, z: 9, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}"
+    ]
+  },
+  "one-collected": {
+    "tick": 3972,
+    "lines": [
+      "03:43:53 Gamerule sendCommandFeedback is now set to: true",
+      "03:43:53 The time is 3972",
+      "03:43:53 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:iron_mesh\"}, {count: 4, Slot: 1b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 2b, id: \"create:copper_sheet\"}, {count: 1, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted], Stock: []}}, id: \"coppermine:work_belt\"}]",
+      "03:43:54 Test passed",
+      "03:43:54 7, 80, 9 has the following block data: {x: 7, y: 80, z: 9, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}"
+    ]
+  },
+  "second-top": {
+    "tick": 4174,
+    "lines": [
+      "03:44:03 Gamerule sendCommandFeedback is now set to: true",
+      "03:44:03 The time is 4174",
+      "03:44:03 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:iron_mesh\"}, {count: 4, Slot: 1b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 2b, id: \"create:copper_sheet\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted], Stock: []}}, id: \"coppermine:work_belt\"}]",
+      "03:44:04 Test passed",
+      "03:44:04 7, 80, 9 has the following block data: {HeldItem: {PrevPos: 0.49812075f, Item: {count: 1, id: \"minecraft:copper_ingot\"}, Angle: 236, Pos: 0.49812075f, PrevOffset: 0.044444446f, InSegment: 0, InDirection: 3, Offset: 0.044444446f}, x: 7, y: 80, z: 9, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}"
+    ]
+  },
+  "two-pressed": {
+    "tick": 4585,
+    "lines": [
+      "03:44:23 Gamerule sendCommandFeedback is now set to: true",
+      "03:44:24 The time is 4585",
+      "03:44:24 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:iron_mesh\"}, {count: 4, Slot: 1b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 2b, id: \"create:copper_sheet\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted], Stock: []}}, id: \"coppermine:work_belt\"}]",
+      "03:44:24 Test passed",
+      "03:44:25 7, 80, 9 has the following block data: {HeldItem: {PrevPos: 0.5f, Item: {count: 1, id: \"create:copper_sheet\"}, Angle: 321, Pos: 0.5f, PrevOffset: 0.044444446f, InSegment: 0, InDirection: 3, Offset: 0.044444446f}, x: 7, y: 80, z: 9, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}"
+    ]
+  },
+  "two-collected": {
+    "tick": 4655,
+    "lines": [
+      "03:44:27 Gamerule sendCommandFeedback is now set to: true",
+      "03:44:27 The time is 4655",
+      "03:44:27 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:iron_mesh\"}, {count: 4, Slot: 1b, id: \"minecraft:cobblestone\"}, {count: 2, Slot: 2b, id: \"create:copper_sheet\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted], Stock: []}}, id: \"coppermine:work_belt\"}]",
+      "03:44:28 Test passed",
+      "03:44:28 7, 80, 9 has the following block data: {x: 7, y: 80, z: 9, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}"
+    ]
+  },
+  "crafted": {
+    "tick": 5119,
+    "lines": [
+      "03:44:50 Gamerule sendCommandFeedback is now set to: true",
+      "03:44:50 The time is 5119",
+      "03:44:51 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:copper_mesh\"}, {count: 4, Slot: 1b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted], Stock: [{Type: {count: 1, id: \"create:cogwheel\"}, Slot: 0, Quantity: 3}]}}, id: \"coppermine:work_belt\"}]",
+      "03:44:51 Test passed",
+      "03:44:51 7, 80, 9 has the following block data: {x: 7, y: 80, z: 9, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}"
+    ]
+  },
+  "before-rinse": {
+    "tick": 5772,
+    "lines": [
+      "03:45:23 Gamerule sendCommandFeedback is now set to: true",
+      "03:45:23 The time is 5772",
+      "03:45:23 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:copper_mesh\"}, {count: 4, Slot: -106b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted], Stock: [{Type: {count: 1, id: \"create:cogwheel\"}, Slot: 0, Quantity: 3}]}}, id: \"coppermine:work_belt\"}]",
+      "03:45:24 Test passed"
+    ]
+  },
+  "rinsed": {
+    "tick": 6126,
+    "lines": [
+      "03:45:40 Gamerule sendCommandFeedback is now set to: true",
+      "03:45:41 The time is 6126",
+      "03:45:41 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted], Stock: [{Type: {count: 1, id: \"create:cogwheel\"}, Slot: 0, Quantity: 3}, {Type: {count: 1, id: \"coppermine:foldstone_grain\"}, Slot: 1, Quantity: 1}, {Type: {count: 1, id: \"minecraft:andesite\"}, Slot: 2, Quantity: 1}, {Type: {count: 1, id: \"minecraft:iron_nugget\"}, Slot: 3, Quantity: 1}, {Type: {count: 1, id: \"coppermine:tin_fines\"}, Slot: 4, Quantity: 1}, {Type: {count: 1, id: \"coppermine:coal_dust\"}, Slot: 5, Quantity: 1}, {Type: {count: 1, id: \"coppermine:luminous_grit\"}, Slot: 6, Quantity: 1}, {Type: {count: 1, id: \"create:copper_nugget\"}, Slot: 7, Quantity: 4}]}}, id: \"coppermine:work_belt\"}]",
+      "03:45:41 Test passed",
+      "03:45:41 New on Ada’s shelf: Fiber Mesh · quest book",
+      "03:45:42 7, 80, 9 has the following block data: {x: 7, y: 80, z: 9, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}"
+    ]
+  },
+  "final": {
+    "tick": 6482,
+    "lines": [
+      "03:45:58 Gamerule sendCommandFeedback is now set to: true",
+      "03:45:59 The time is 6482",
+      "03:45:59 Dev has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [omitted], Stock: [{Type: {count: 1, id: \"create:cogwheel\"}, Slot: 0, Quantity: 3}, {Type: {count: 1, id: \"coppermine:foldstone_grain\"}, Slot: 1, Quantity: 1}, {Type: {count: 1, id: \"minecraft:andesite\"}, Slot: 2, Quantity: 1}, {Type: {count: 1, id: \"minecraft:iron_nugget\"}, Slot: 3, Quantity: 1}, {Type: {count: 1, id: \"coppermine:tin_fines\"}, Slot: 4, Quantity: 1}, {Type: {count: 1, id: \"coppermine:coal_dust\"}, Slot: 5, Quantity: 1}, {Type: {count: 1, id: \"coppermine:luminous_grit\"}, Slot: 6, Quantity: 1}, {Type: {count: 1, id: \"create:copper_nugget\"}, Slot: 7, Quantity: 4}]}}, id: \"coppermine:work_belt\"}]",
+      "03:45:59 Test passed",
+      "03:46:00 7, 80, 9 has the following block data: {x: 7, y: 80, z: 9, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}"
+    ]
+  }
+}

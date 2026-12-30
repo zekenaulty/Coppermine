@@ -1,0 +1,293 @@
+{"action": "e3ca3f56dce6", "cmd": "wait-ready", "step": "wait", "wall": "2026-12-30T03:39:45"}
+{"action": "628cbb8cacf2", "cmd": "mouse", "step": "world", "wall": "2026-12-30T03:40:19", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 320.0, "y": 132.0}, "ok": true, "screen": "TitleScreen", "handled": true}
+{"action": "baaf4ccb6c26", "cmd": "mouse", "step": "world", "wall": "2026-12-30T03:40:19", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 399.0, "y": 318.0}, "ok": true, "screen": "SelectWorldScreen", "handled": true}
+{"action": "302777077320", "cmd": "mouse", "step": "world", "wall": "2026-12-30T03:40:24", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 320.0, "y": 106.0}, "ok": true, "screen": "CreateWorldScreen", "handled": true}
+{"action": "2ac844267632", "cmd": "mouse", "step": "world", "wall": "2026-12-30T03:40:25", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 320.0, "y": 106.0}, "ok": true, "screen": "CreateWorldScreen", "handled": true}
+{"action": "a16af0c996fe", "cmd": "mouse", "step": "world", "wall": "2026-12-30T03:40:26", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 320.0, "y": 12.0}, "ok": true, "screen": "CreateWorldScreen", "handled": true}
+{"action": "9b1451f727db", "cmd": "raw-key", "step": "world", "wall": "2026-12-30T03:40:26", "game_time_before": null, "request": {"action": "down", "key": "key.keyboard.left.alt"}, "ok": true}
+{"action": "3495aceb3d91", "cmd": "mouse", "step": "world", "wall": "2026-12-30T03:40:26", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 240.0, "y": 65.0}, "ok": true, "screen": "CreateWorldScreen", "handled": true}
+{"action": "a426f0578281", "cmd": "raw-key", "step": "world", "wall": "2026-12-30T03:40:27", "game_time_before": null, "request": {"action": "up", "key": "key.keyboard.left.alt"}, "ok": true}
+{"action": "4f2485055a3a", "cmd": "mouse", "step": "world", "wall": "2026-12-30T03:40:27", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 319.0, "y": 106.0}, "ok": true, "screen": "CreateWorldScreen", "handled": true}
+{"action": "898801c90444", "cmd": "text", "step": "world", "wall": "2026-12-30T03:40:28", "game_time_before": null, "request": {"submit": false, "text": "784850"}, "ok": true, "screen": "CreateWorldScreen", "handled": true}
+{"action": "adbc5942ffbb", "cmd": "mouse", "step": "world", "wall": "2026-12-30T03:40:28", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 241.0, "y": 344.0}, "ok": true, "screen": "CreateWorldScreen", "handled": true}
+{"action": "849c5cece6ee", "cmd": "mouse", "step": "world", "wall": "2026-12-30T03:40:29", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 240.0, "y": 166.0}, "ok": false, "error": "minecraft_thread_timeout"}
+{"action": "8efcdc9ebbde", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:05", "game_time_before": 604, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "a85fa59f6ed3", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:05", "game_time_before": 609, "request": {"command": "gamerule doDaylightCycle false"}, "ok": true}
+{"action": "17d757ae0144", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:05", "game_time_before": 614, "request": {"command": "gamerule doWeatherCycle false"}, "ok": true}
+{"action": "bdc1cf07c4c2", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:05", "game_time_before": 619, "request": {"command": "gamerule doMobSpawning false"}, "ok": true}
+{"action": "b905548e41c9", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:06", "game_time_before": 625, "request": {"command": "time set noon"}, "ok": true}
+{"action": "81c391101425", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:06", "game_time_before": 630, "request": {"command": "weather clear"}, "ok": true}
+{"action": "71af5fe26a2d", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:06", "game_time_before": 635, "request": {"command": "tp @s 2.5 81 -2.5 0 30"}, "ok": true}
+{"action": "51b81e4a6c59", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:08", "game_time_before": 668, "request": {"command": "fill -10 79 -10 16 79 16 grass_block"}, "ok": true}
+{"action": "dcf7c0e09fc6", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:08", "game_time_before": 673, "request": {"command": "tp @s 2.5 80 -2.5 0 30"}, "ok": true}
+{"action": "dc39334ccc85", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:08", "game_time_before": 678, "request": {"command": "gamemode survival"}, "ok": true}
+{"action": "7f15000e50ef", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:09", "game_time_before": 683, "request": {"command": "clear @s"}, "ok": true}
+{"action": "2e57ebc1f6ba", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:09", "game_time_before": 688, "request": {"command": "setblock 3 80 0 bell"}, "ok": true}
+{"action": "37ed90c88b9f", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:09", "game_time_before": 693, "request": {"command": "setblock 2 80 0 coppermine:village_noticeboard[facing=north]"}, "ok": true}
+{"action": "6e672f706907", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:09", "game_time_before": 698, "request": {"command": "summon villager 4.5 80 1.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"pressContact\"],VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:farmer\",level:1}}"}, "ok": true}
+{"action": "c078827d0d2c", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:10", "game_time_before": 702, "request": {"command": "setblock 10 80 5 crafting_table"}, "ok": true}
+{"action": "5833659ae829", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:10", "game_time_before": 707, "request": {"command": "fill 12 79 5 12 79 11 air"}, "ok": true}
+{"action": "8e04c823617d", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:10", "game_time_before": 712, "request": {"command": "fill 12 78 5 12 78 11 stone"}, "ok": true}
+{"action": "e064f90ecd8f", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:10", "game_time_before": 717, "request": {"command": "setblock 12 79 5 water"}, "ok": true}
+{"action": "9b1970567c84", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:11", "game_time_before": 723, "request": {"command": "give @s coppermine:iron_mesh 1"}, "ok": true}
+{"action": "535903b0934b", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:11", "game_time_before": 728, "request": {"command": "give @s minecraft:cobblestone 4"}, "ok": true}
+{"action": "dd8a495f74de", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:13", "game_time_before": 762, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "c2325dcdc768", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:13", "game_time_before": 766, "request": {"command": "data get entity @s playerGameType"}, "ok": true}
+{"action": "9c78783c123c", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:13", "game_time_before": 771, "request": {"command": "data get entity @s Pos"}, "ok": true}
+{"action": "c8398ae4566c", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:13", "game_time_before": 776, "request": {"command": "data get entity @e[tag=pressContact,limit=1] Pos"}, "ok": true}
+{"action": "d0b5b2af7e49", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:14", "game_time_before": 781, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "61f62cde7362", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:14", "game_time_before": 793, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "579c57528a90", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:14", "game_time_before": 798, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "784bf879ad8c", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:15", "game_time_before": 803, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "0de06125d837", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:15", "game_time_before": 808, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "04d15d4a9555", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:15", "game_time_before": 813, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "a20a7177187e", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:15", "game_time_before": 819, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "433e7c4e4332", "cmd": "key", "step": "key", "wall": "2026-12-30T03:41:16", "game_time_before": 830, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.9"}, "ok": true}
+{"action": "19c186d46497", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:16", "game_time_before": 840, "request": {"command": "tp @s 2.5 80 -2.5 -0.0 20.472279519742"}, "ok": true}
+{"action": "ed7649f1ce47", "cmd": "key", "step": "key", "wall": "2026-12-30T03:41:17", "game_time_before": 858, "request": {"action": "click", "exact": false, "mapping": "key.use"}, "ok": true, "handled": true}
+{"action": "601348465507", "cmd": "frame", "step": "board", "wall": "2026-12-30T03:41:19", "game_time_before": 891, "game_time_after": 893, "image": "board.png"}
+{"action": "619fa01e33ae", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:41:31", "game_time_before": 1129, "request": {"action": "move", "button": 0, "x": 221.0, "y": 156.0}, "ok": true, "screen": "VillageBoardScreen", "handled": true}
+{"action": "952cb09fe57f", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:41:31", "game_time_before": 1136, "request": {"action": "click", "button": 0, "x": 221.0, "y": 156.0}, "ok": true, "screen": "VillageBoardScreen", "handled": true}
+{"action": "490a362911bc", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:41:32", "game_time_before": 1144, "request": {"action": "move", "button": 0, "x": 159.0, "y": 295.0}, "ok": true, "screen": "VillageBoardScreen", "handled": true}
+{"action": "c929338877b6", "cmd": "frame", "step": "offer", "wall": "2026-12-30T03:41:33", "game_time_before": 1162, "game_time_after": 1163, "image": "offer.png"}
+{"action": "65f19f978ea3", "cmd": "mouse", "step": "accept-press", "wall": "2026-12-30T03:41:38", "game_time_before": 1275, "request": {"action": "click", "button": 0, "x": 355.0, "y": 279.0}, "ok": true, "screen": "VillageBoardScreen", "handled": true}
+{"action": "aa294d7ced04", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:41:39", "game_time_before": 1300, "request": {"action": "move", "button": 0, "x": 158.0, "y": 295.0}, "ok": true, "screen": "VillageBoardScreen", "handled": true}
+{"action": "e0ceb2ae3c9f", "cmd": "frame", "step": "accepted", "wall": "2026-12-30T03:41:40", "game_time_before": 1318, "game_time_after": 1320, "image": "accepted.png"}
+{"action": "e838c39e712f", "cmd": "raw-key", "step": "raw-escape", "wall": "2026-12-30T03:41:41", "game_time_before": 1327, "request": {"action": "click", "key": "key.keyboard.escape"}, "ok": true}
+{"action": "72851960b3b9", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:41", "game_time_before": 1340, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "19edf5032dc9", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:42", "game_time_before": 1345, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "92e547e0fb2b", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:42", "game_time_before": 1350, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "736f38ac996b", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:42", "game_time_before": 1355, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "2ff6c98e2524", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:42", "game_time_before": 1361, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "b47231487f8a", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:43", "game_time_before": 1366, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "1345eab5c0a6", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:43", "game_time_before": 1378, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "a1748201360c", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:44", "game_time_before": 1383, "request": {"command": "data get entity @s Pos"}, "ok": true}
+{"action": "7f57a5d88b84", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:44", "game_time_before": 1388, "request": {"command": "data get entity @e[tag=pressContact,limit=1] Pos"}, "ok": true}
+{"action": "26529bd96415", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:44", "game_time_before": 1394, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "a1c6ac0873fa", "cmd": "key", "step": "key", "wall": "2026-12-30T03:41:50", "game_time_before": 1510, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.3"}, "ok": true}
+{"action": "a767c21b9246", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:51", "game_time_before": 1521, "request": {"command": "tp @s 8.5 80 4.5 -0.0 28.516707889750048"}, "ok": true}
+{"action": "28ccb441a860", "cmd": "key", "step": "key", "wall": "2026-12-30T03:41:52", "game_time_before": 1541, "request": {"action": "click", "exact": false, "mapping": "key.use"}, "ok": true, "handled": true}
+{"action": "cc3439844925", "cmd": "frame", "step": "anchored", "wall": "2026-12-30T03:41:54", "game_time_before": 1582, "game_time_after": 1584, "image": "anchored.png"}
+{"action": "031b310fb015", "cmd": "key", "step": "key", "wall": "2026-12-30T03:41:59", "game_time_before": 1689, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.9"}, "ok": true}
+{"action": "3263fdb23144", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:41:59", "game_time_before": 1700, "request": {"command": "tp @s 6.5 80 4.5 -3.43363036245052 1.9438133407961478"}, "ok": true}
+{"action": "b816059711b9", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:00", "game_time_before": 1718, "request": {"command": "fill 8 79 7 5 79 10 cobblestone"}, "ok": true}
+{"action": "bd2f651bd94b", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:01", "game_time_before": 1724, "request": {"command": "fill 8 83 7 5 83 10 oak_planks"}, "ok": true}
+{"action": "e3bb7caee91f", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:01", "game_time_before": 1730, "request": {"command": "fill 5 80 7 5 82 7 oak_fence"}, "ok": true}
+{"action": "0ebeed26a90a", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:01", "game_time_before": 1735, "request": {"command": "fill 5 80 10 5 82 10 oak_fence"}, "ok": true}
+{"action": "2c2676946b27", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:02", "game_time_before": 1741, "request": {"command": "fill 8 80 7 8 82 7 oak_fence"}, "ok": true}
+{"action": "dcfd89bea5a4", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:02", "game_time_before": 1747, "request": {"command": "fill 8 80 10 8 82 10 oak_fence"}, "ok": true}
+{"action": "93d317cecf6a", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:02", "game_time_before": 1752, "request": {"command": "setblock 7 80 9 create:depot"}, "ok": true}
+{"action": "a817bedc6e23", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:02", "game_time_before": 1757, "request": {"command": "setblock 7 82 9 create:mechanical_press[facing=east]"}, "ok": true}
+{"action": "436381937914", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:03", "game_time_before": 1762, "request": {"command": "setblock 6 82 9 create:hand_crank[facing=west]"}, "ok": true}
+{"action": "0917ad943e59", "cmd": "frame", "step": "built", "wall": "2026-12-30T03:42:06", "game_time_before": 1825, "game_time_after": 1827, "image": "built.png"}
+{"action": "fc231a928574", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:06", "game_time_before": 1833, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "7c5fccaaa17d", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:06", "game_time_before": 1838, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "ea7ae1095401", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:07", "game_time_before": 1844, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "a3f0ff80f212", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:07", "game_time_before": 1849, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "8121a196ac68", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:07", "game_time_before": 1854, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "9a8aff8a4399", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:07", "game_time_before": 1860, "request": {"command": "data get block 7 80 9"}, "ok": true}
+{"action": "dc80335b4dc9", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:08", "game_time_before": 1865, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "d269ce01ffaf", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:08", "game_time_before": 1877, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "00d6dcb7c007", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:09", "game_time_before": 1883, "request": {"command": "data get block 7 82 9"}, "ok": true}
+{"action": "9f5d70bba579", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:09", "game_time_before": 1888, "request": {"command": "data get block 6 82 9"}, "ok": true}
+{"action": "49861a186486", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:09", "game_time_before": 1893, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "5c787f8b896d", "cmd": "key", "step": "key", "wall": "2026-12-30T03:42:14", "game_time_before": 1995, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.9"}, "ok": true}
+{"action": "177673833558", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:15", "game_time_before": 2006, "request": {"command": "tp @s 2.5 80 -2.5 -0.0 20.472279519742"}, "ok": true}
+{"action": "15be75338475", "cmd": "key", "step": "key", "wall": "2026-12-30T03:42:16", "game_time_before": 2026, "request": {"action": "click", "exact": false, "mapping": "key.use"}, "ok": true, "handled": true}
+{"action": "098b84423ceb", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:42:17", "game_time_before": 2051, "request": {"action": "move", "button": 0, "x": 221.0, "y": 156.0}, "ok": true, "screen": "VillageBoardScreen", "handled": true}
+{"action": "7c04501b2ede", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:42:17", "game_time_before": 2059, "request": {"action": "click", "button": 0, "x": 221.0, "y": 156.0}, "ok": true, "screen": "VillageBoardScreen", "handled": true}
+{"action": "601bb25abb51", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:42:18", "game_time_before": 2067, "request": {"action": "move", "button": 0, "x": 158.0, "y": 295.0}, "ok": true, "screen": "VillageBoardScreen", "handled": true}
+{"action": "fc9b9ab1cc83", "cmd": "frame", "step": "inspect", "wall": "2026-12-30T03:42:19", "game_time_before": 2090, "game_time_after": 2092, "image": "inspect.png"}
+{"action": "7d2994f03869", "cmd": "mouse", "step": "inspect-once", "wall": "2026-12-30T03:42:26", "game_time_before": 2233, "request": {"action": "click", "button": 0, "x": 355.0, "y": 279.0}, "ok": true, "screen": "VillageBoardScreen", "handled": true}
+{"action": "2292ec32a6e6", "cmd": "frame", "step": "decision", "wall": "2026-12-30T03:42:28", "game_time_before": 2267, "game_time_after": 2269, "image": "decision.png"}
+{"action": "9e419c7dd557", "cmd": "raw-key", "step": "raw-escape", "wall": "2026-12-30T03:42:28", "game_time_before": 2274, "request": {"action": "click", "key": "key.keyboard.escape"}, "ok": true}
+{"action": "81e58194d790", "cmd": "frame", "step": "receipt", "wall": "2026-12-30T03:42:29", "game_time_before": 2295, "game_time_after": 2300, "image": "receipt.png"}
+{"action": "8e85fbf386f2", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:30", "game_time_before": 2305, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "de0ccf5c6d10", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:30", "game_time_before": 2311, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "4399e37c9e16", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:30", "game_time_before": 2316, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "d52cc8fe6fe4", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:30", "game_time_before": 2320, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "f3ae0df9a004", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:31", "game_time_before": 2325, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "d807666fb2b1", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:31", "game_time_before": 2330, "request": {"command": "data get block 7 80 9"}, "ok": true}
+{"action": "0aa81d0b0404", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:31", "game_time_before": 2336, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "fecd7b8d91d0", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:32", "game_time_before": 2348, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "74b85f1c20b8", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:32", "game_time_before": 2354, "request": {"command": "data get entity @s Pos"}, "ok": true}
+{"action": "3e816b59781f", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:32", "game_time_before": 2360, "request": {"command": "data get entity @e[tag=pressContact,limit=1] Pos"}, "ok": true}
+{"action": "2fd4525a0cb8", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:33", "game_time_before": 2366, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "a281424721a3", "cmd": "key", "step": "key", "wall": "2026-12-30T03:42:37", "game_time_before": 2449, "request": {"action": "click", "exact": false, "mapping": "key.inventory"}, "ok": true}
+{"action": "83fe202b006e", "cmd": "frame", "step": "belt", "wall": "2026-12-30T03:42:38", "game_time_before": 2470, "game_time_after": 2472, "image": "belt.png"}
+{"action": "7cd9b6d6f2d3", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:42:44", "game_time_before": 2584, "request": {"action": "move", "button": 0, "x": 230.0, "y": 106.0}, "ok": true, "screen": "BeltScreen", "handled": true}
+{"action": "f79dca5220cd", "cmd": "frame", "step": "paid-belt", "wall": "2026-12-30T03:42:45", "game_time_before": 2602, "game_time_after": 2604, "image": "paid-belt.png"}
+{"action": "0ce4d9a2f2cf", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:42:45", "game_time_before": 2610, "request": {"action": "move", "button": 0, "x": 230.0, "y": 106.0}, "ok": true, "screen": "BeltScreen", "handled": true}
+{"action": "da989828b660", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:42:45", "game_time_before": 2621, "request": {"action": "click", "button": 0, "x": 230.0, "y": 106.0}, "ok": true, "screen": "BeltScreen", "handled": true}
+{"action": "cf749804ae6a", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:42:46", "game_time_before": 2629, "request": {"action": "move", "button": 0, "x": 340.0, "y": 244.0}, "ok": true, "screen": "BeltScreen", "handled": true}
+{"action": "6a52d84e95b6", "cmd": "frame", "step": "lift", "wall": "2026-12-30T03:42:47", "game_time_before": 2648, "game_time_after": 2650, "image": "lift.png"}
+{"action": "c0868000c299", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:42:53", "game_time_before": 2778, "request": {"action": "move", "button": 0, "x": 266.0, "y": 268.0}, "ok": true, "screen": "BeltScreen", "handled": true}
+{"action": "7c08959b04e9", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:42:54", "game_time_before": 2786, "request": {"action": "click", "button": 1, "x": 266.0, "y": 268.0}, "ok": true, "screen": "BeltScreen", "handled": true}
+{"action": "ae1d71a2d84e", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:42:54", "game_time_before": 2796, "request": {"action": "move", "button": 0, "x": 284.0, "y": 268.0}, "ok": true, "screen": "BeltScreen", "handled": true}
+{"action": "76ebbdea189d", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:42:55", "game_time_before": 2802, "request": {"action": "click", "button": 0, "x": 284.0, "y": 268.0}, "ok": true, "screen": "BeltScreen", "handled": true}
+{"action": "43537783f908", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:42:55", "game_time_before": 2810, "request": {"action": "move", "button": 0, "x": 410.0, "y": 310.0}, "ok": true, "screen": "BeltScreen", "handled": true}
+{"action": "6f305b4b5000", "cmd": "frame", "step": "split", "wall": "2026-12-30T03:42:56", "game_time_before": 2830, "game_time_after": 2832, "image": "split.png"}
+{"action": "234c12cc840e", "cmd": "raw-key", "step": "raw-escape", "wall": "2026-12-30T03:42:56", "game_time_before": 2835, "request": {"action": "click", "key": "key.keyboard.escape"}, "ok": true}
+{"action": "056827b0243f", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:57", "game_time_before": 2846, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "5ee76133bbee", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:57", "game_time_before": 2851, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "e7b5d9dbb2e3", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:57", "game_time_before": 2857, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "3fe6442dc4e9", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:58", "game_time_before": 2862, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "ad7fcf0ea34f", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:58", "game_time_before": 2867, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "9e497eb8ec8c", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:58", "game_time_before": 2873, "request": {"command": "data get block 7 80 9"}, "ok": true}
+{"action": "9b22ce59ec55", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:42:58", "game_time_before": 2878, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "90056648ad33", "cmd": "key", "step": "key", "wall": "2026-12-30T03:42:59", "game_time_before": 2890, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.3"}, "ok": true}
+{"action": "22d7b1e25fa8", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:00", "game_time_before": 2901, "request": {"command": "tp @s 7.45 80 6.7 -1.0230301886678321 20.9109539162411"}, "ok": true}
+{"action": "38a69d0b8b51", "cmd": "key", "step": "key", "wall": "2026-12-30T03:43:12", "game_time_before": 3149, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.3"}, "ok": true}
+{"action": "e78e276c4895", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:12", "game_time_before": 3160, "request": {"command": "tp @s 7.45 80 6.7 -1.0230301886678321 20.9109539162411"}, "ok": true}
+{"action": "4fd9272f3665", "cmd": "key", "step": "key", "wall": "2026-12-30T03:43:13", "game_time_before": 3178, "request": {"action": "click", "exact": false, "mapping": "key.use"}, "ok": true, "handled": true}
+{"action": "e320bff46ed3", "cmd": "frame", "step": "first", "wall": "2026-12-30T03:43:15", "game_time_before": 3211, "game_time_after": 3212, "image": "first.png"}
+{"action": "c91539275cf5", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:15", "game_time_before": 3214, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "2746153490f3", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:15", "game_time_before": 3219, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "ff2771c36ab1", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:16", "game_time_before": 3224, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "c89e780ed9af", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:16", "game_time_before": 3229, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "f8559fe48b54", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:16", "game_time_before": 3235, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "11206e06eb2b", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:16", "game_time_before": 3240, "request": {"command": "data get block 7 80 9"}, "ok": true}
+{"action": "1c1c263b265a", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:17", "game_time_before": 3245, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "33591e16d998", "cmd": "key", "step": "key", "wall": "2026-12-30T03:43:27", "game_time_before": 3444, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.3"}, "ok": true}
+{"action": "478e3132c581", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:27", "game_time_before": 3454, "request": {"command": "tp @s 7.45 80 6.7 -1.0230301886678321 16.320582811333523"}, "ok": true}
+{"action": "18317962ef25", "cmd": "key", "step": "key", "wall": "2026-12-30T03:43:28", "game_time_before": 3472, "request": {"action": "click", "exact": false, "mapping": "key.use"}, "ok": true, "handled": true}
+{"action": "1e572b927a42", "cmd": "frame", "step": "first-top", "wall": "2026-12-30T03:43:30", "game_time_before": 3505, "game_time_after": 3506, "image": "first-top.png"}
+{"action": "efacdb2cb30d", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:30", "game_time_before": 3508, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "a6a6a6399ff1", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:30", "game_time_before": 3513, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "2b9c0a516efa", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:30", "game_time_before": 3518, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "8243194434bc", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:31", "game_time_before": 3523, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "1722f3811e80", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:31", "game_time_before": 3528, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "5ce0c1db4286", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:31", "game_time_before": 3533, "request": {"command": "data get block 7 80 9"}, "ok": true}
+{"action": "831ef4e38383", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:31", "game_time_before": 3538, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "cb11b3cc516d", "cmd": "key", "step": "key", "wall": "2026-12-30T03:43:35", "game_time_before": 3617, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.9"}, "ok": true}
+{"action": "89a14052e90c", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:36", "game_time_before": 3628, "request": {"command": "tp @s 6.2 80 7.24 -13.916877433301265 -20.704111975652804"}, "ok": true}
+{"action": "ef400ac465b1", "cmd": "key", "step": "key", "wall": "2026-12-30T03:43:37", "game_time_before": 3646, "request": {"action": "down", "exact": false, "mapping": "key.use"}, "ok": true, "handled": true}
+{"action": "4e2ab5313543", "cmd": "frame", "step": "one-crank", "wall": "2026-12-30T03:43:38", "game_time_before": 3672, "game_time_after": 3674, "image": "one-crank.png"}
+{"action": "17e2d3ca9af8", "cmd": "key", "step": "key", "wall": "2026-12-30T03:43:42", "game_time_before": 3756, "request": {"action": "up", "exact": false, "mapping": "key.use"}, "ok": true, "handled": true}
+{"action": "1bf436ac2e3e", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:44", "game_time_before": 3795, "request": {"command": "tp @s 7.45 80 6.7 -1.0230301886678321 16.320582811333523"}, "ok": true}
+{"action": "a6ab1c95a2e3", "cmd": "frame", "step": "one-pressed", "wall": "2026-12-30T03:43:46", "game_time_before": 3822, "game_time_after": 3823, "image": "one-pressed.png"}
+{"action": "76b63df8fddb", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:46", "game_time_before": 3826, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "648d3f2d422b", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:46", "game_time_before": 3830, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "9a7297d415f8", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:46", "game_time_before": 3836, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "99bfa1bde3e5", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:46", "game_time_before": 3841, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "358acb22888f", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:47", "game_time_before": 3846, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "649b375a36de", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:47", "game_time_before": 3851, "request": {"command": "data get block 7 80 9"}, "ok": true}
+{"action": "f430de564772", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:47", "game_time_before": 3856, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "b84e6efb7eb6", "cmd": "key", "step": "key", "wall": "2026-12-30T03:43:51", "game_time_before": 3940, "request": {"action": "click", "exact": false, "mapping": "key.use"}, "ok": true, "handled": true}
+{"action": "5b9ad2bd5343", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:53", "game_time_before": 3966, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "e6fbe1e7417d", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:53", "game_time_before": 3971, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "7928481d732e", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:53", "game_time_before": 3976, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "4b7449c3814b", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:54", "game_time_before": 3981, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "81680de91416", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:54", "game_time_before": 3986, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "b5aa5bd45bf1", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:54", "game_time_before": 3991, "request": {"command": "data get block 7 80 9"}, "ok": true}
+{"action": "551af66ea2cd", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:43:54", "game_time_before": 3996, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "ecdb8ac8c02e", "cmd": "key", "step": "key", "wall": "2026-12-30T03:44:00", "game_time_before": 4103, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.4"}, "ok": true}
+{"action": "e4e67dd7196c", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:00", "game_time_before": 4114, "request": {"command": "tp @s 7.45 80 6.7 -1.0230301886678321 16.320582811333523"}, "ok": true}
+{"action": "4ce39503031e", "cmd": "key", "step": "key", "wall": "2026-12-30T03:44:01", "game_time_before": 4131, "request": {"action": "click", "exact": false, "mapping": "key.use"}, "ok": true, "handled": true}
+{"action": "986ae7eccb50", "cmd": "frame", "step": "second-top", "wall": "2026-12-30T03:44:03", "game_time_before": 4164, "game_time_after": 4165, "image": "second-top.png"}
+{"action": "3159fe9429c3", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:03", "game_time_before": 4168, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "18c692a2a491", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:03", "game_time_before": 4173, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "acd659378bea", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:03", "game_time_before": 4177, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "93a20ee7fed3", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:04", "game_time_before": 4183, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "1b179013e19e", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:04", "game_time_before": 4188, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "80eab4f74ede", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:04", "game_time_before": 4193, "request": {"command": "data get block 7 80 9"}, "ok": true}
+{"action": "6d22989b6759", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:04", "game_time_before": 4198, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "130ff4ed6a15", "cmd": "key", "step": "key", "wall": "2026-12-30T03:44:13", "game_time_before": 4369, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.9"}, "ok": true}
+{"action": "75b5da7779b0", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:13", "game_time_before": 4380, "request": {"command": "tp @s 6.2 80 7.24 -13.916877433301265 -20.704111975652804"}, "ok": true}
+{"action": "ab6fb1be976a", "cmd": "key", "step": "key", "wall": "2026-12-30T03:44:14", "game_time_before": 4397, "request": {"action": "down", "exact": false, "mapping": "key.use"}, "ok": true, "handled": true}
+{"action": "6188b6bcd5ce", "cmd": "frame", "step": "two-crank", "wall": "2026-12-30T03:44:16", "game_time_before": 4425, "game_time_after": 4426, "image": "two-crank.png"}
+{"action": "e31c6443b0f6", "cmd": "key", "step": "key", "wall": "2026-12-30T03:44:20", "game_time_before": 4508, "request": {"action": "up", "exact": false, "mapping": "key.use"}, "ok": true, "handled": true}
+{"action": "74e45eac1670", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:22", "game_time_before": 4547, "request": {"command": "tp @s 7.45 80 6.7 -1.0230301886678321 16.320582811333523"}, "ok": true}
+{"action": "b7042bf5b1cb", "cmd": "frame", "step": "two-pressed", "wall": "2026-12-30T03:44:23", "game_time_before": 4575, "game_time_after": 4576, "image": "two-pressed.png"}
+{"action": "8360b578f80f", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:23", "game_time_before": 4579, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "5d96bb3a48f6", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:24", "game_time_before": 4584, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "bf017fed4ed7", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:24", "game_time_before": 4589, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "4c05f4f116fb", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:24", "game_time_before": 4594, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "33ba30ac9dac", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:24", "game_time_before": 4599, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "2907c8165f4d", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:25", "game_time_before": 4604, "request": {"command": "data get block 7 80 9"}, "ok": true}
+{"action": "4c2e2a66f4f3", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:25", "game_time_before": 4610, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "eb0f8b6f0780", "cmd": "key", "step": "key", "wall": "2026-12-30T03:44:26", "game_time_before": 4622, "request": {"action": "click", "exact": false, "mapping": "key.use"}, "ok": true, "handled": true}
+{"action": "afb8d5f19eef", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:27", "game_time_before": 4648, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "a3d5b9de7ee1", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:27", "game_time_before": 4653, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "791da0911db6", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:27", "game_time_before": 4659, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "458f43f70186", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:28", "game_time_before": 4664, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "e55c0891d855", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:28", "game_time_before": 4670, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "ad32fbd05cde", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:28", "game_time_before": 4675, "request": {"command": "data get block 7 80 9"}, "ok": true}
+{"action": "0b8e319dc0bf", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:29", "game_time_before": 4681, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "9fc2fdd82224", "cmd": "key", "step": "key", "wall": "2026-12-30T03:44:33", "game_time_before": 4775, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.9"}, "ok": true}
+{"action": "50fc664377ad", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:34", "game_time_before": 4787, "request": {"command": "tp @s 10.5 80 3.4 -0.0 21.32946151527972"}, "ok": true}
+{"action": "287d638c5693", "cmd": "key", "step": "key", "wall": "2026-12-30T03:44:35", "game_time_before": 4806, "request": {"action": "click", "exact": false, "mapping": "key.use"}, "ok": true, "handled": true}
+{"action": "1182a637f1d6", "cmd": "frame", "step": "table", "wall": "2026-12-30T03:44:36", "game_time_before": 4827, "game_time_after": 4829, "image": "table.png"}
+{"action": "5570a1a332f8", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:42", "game_time_before": 4954, "request": {"action": "move", "button": 0, "x": 284.0, "y": 247.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "6beef5603781", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:43", "game_time_before": 4961, "request": {"action": "click", "button": 0, "x": 284.0, "y": 247.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "22675e2fa893", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:43", "game_time_before": 4969, "request": {"action": "move", "button": 0, "x": 288.0, "y": 122.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "6e044b242cb7", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:43", "game_time_before": 4976, "request": {"action": "click", "button": 1, "x": 288.0, "y": 122.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "bc6d5f36373a", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:44", "game_time_before": 4983, "request": {"action": "move", "button": 0, "x": 288.0, "y": 158.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "7668b21684a2", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:44", "game_time_before": 4991, "request": {"action": "click", "button": 0, "x": 288.0, "y": 158.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "9c00b13c725f", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:44", "game_time_before": 4998, "request": {"action": "move", "button": 0, "x": 248.0, "y": 247.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "8324eea4b46c", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:45", "game_time_before": 5006, "request": {"action": "click", "button": 0, "x": 248.0, "y": 247.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "3e3c3d814273", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:45", "game_time_before": 5013, "request": {"action": "move", "button": 0, "x": 288.0, "y": 140.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "a411456e892b", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:45", "game_time_before": 5021, "request": {"action": "click", "button": 0, "x": 288.0, "y": 140.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "853c6ec2786a", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:46", "game_time_before": 5028, "request": {"action": "move", "button": 0, "x": 364.0, "y": 140.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "3ee669315c80", "cmd": "frame", "step": "recipe", "wall": "2026-12-30T03:44:47", "game_time_before": 5046, "game_time_after": 5047, "image": "recipe.png"}
+{"action": "dcbe8a5532de", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:47", "game_time_before": 5050, "request": {"action": "move", "button": 0, "x": 364.0, "y": 140.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "b7a92a730a8e", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:47", "game_time_before": 5057, "request": {"action": "click", "button": 0, "x": 364.0, "y": 140.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "d37dd3bdb928", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:48", "game_time_before": 5064, "request": {"action": "move", "button": 0, "x": 248.0, "y": 247.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "40be550bbe14", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:48", "game_time_before": 5072, "request": {"action": "click", "button": 0, "x": 248.0, "y": 247.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "18d8eb40db22", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:44:48", "game_time_before": 5078, "request": {"action": "move", "button": 0, "x": 248.0, "y": 247.0}, "ok": true, "screen": "CraftingScreen", "handled": true}
+{"action": "1a6cb5509a7d", "cmd": "frame", "step": "mesh", "wall": "2026-12-30T03:44:49", "game_time_before": 5096, "game_time_after": 5097, "image": "mesh.png"}
+{"action": "4fa97719e3b5", "cmd": "raw-key", "step": "raw-escape", "wall": "2026-12-30T03:44:49", "game_time_before": 5100, "request": {"action": "click", "key": "key.keyboard.escape"}, "ok": true}
+{"action": "53ffbfa53d84", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:50", "game_time_before": 5111, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "2d32e6e3a80d", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:50", "game_time_before": 5117, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "3e8af0b886a6", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:51", "game_time_before": 5123, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "175d3bb92dd0", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:51", "game_time_before": 5128, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "8e587db50afc", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:51", "game_time_before": 5133, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "cab044a241eb", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:51", "game_time_before": 5138, "request": {"command": "data get block 7 80 9"}, "ok": true}
+{"action": "2d8b832cb1b6", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:44:52", "game_time_before": 5143, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "6e3a7654136f", "cmd": "key", "step": "key", "wall": "2026-12-30T03:45:20", "game_time_before": 5715, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.2"}, "ok": true}
+{"action": "87fe4e386b5d", "cmd": "key", "step": "key", "wall": "2026-12-30T03:45:21", "game_time_before": 5725, "request": {"action": "click", "exact": false, "mapping": "key.swapOffhand"}, "ok": true}
+{"action": "8efe8caae3e2", "cmd": "key", "step": "key", "wall": "2026-12-30T03:45:21", "game_time_before": 5736, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.1"}, "ok": true}
+{"action": "caceb2c075c5", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:22", "game_time_before": 5746, "request": {"command": "tp @s 10.55 80 7.5 -90.0 46.984703112153625"}, "ok": true}
+{"action": "4cb19c4a8696", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:23", "game_time_before": 5765, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "556dc91d30fb", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:23", "game_time_before": 5770, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "a6c07390fefe", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:23", "game_time_before": 5775, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "89767cda3803", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:23", "game_time_before": 5780, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "e39a104fed28", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:24", "game_time_before": 5785, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "3493f7da9f64", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:24", "game_time_before": 5790, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "90f042979008", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:25", "game_time_before": 5802, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "eafaed86ea65", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:25", "game_time_before": 5807, "request": {"command": "data get entity @s SelectedItem"}, "ok": true}
+{"action": "fa22f2edc1df", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:25", "game_time_before": 5812, "request": {"command": "execute if block 12 79 7 water[level=2]"}, "ok": true}
+{"action": "1789cddaae3f", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:25", "game_time_before": 5817, "request": {"command": "data get entity @s NeoForgeData.PlayerPersisted.CoppermineCopperline.Building"}, "ok": true}
+{"action": "9857c74a4b0c", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:26", "game_time_before": 5823, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "ab7485165da9", "cmd": "frame", "step": "water", "wall": "2026-12-30T03:45:38", "game_time_before": 6070, "game_time_after": 6071, "image": "water.png"}
+{"action": "b54008639a83", "cmd": "key", "step": "key", "wall": "2026-12-30T03:45:38", "game_time_before": 6074, "request": {"action": "click", "exact": false, "mapping": "key.use"}, "ok": true, "handled": true}
+{"action": "8d346fe3d276", "cmd": "frame", "step": "rinse", "wall": "2026-12-30T03:45:39", "game_time_before": 6095, "game_time_after": 6096, "image": "rinse.png"}
+{"action": "078cbe1f34c8", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:40", "game_time_before": 6119, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "19cc30841ef7", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:41", "game_time_before": 6124, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "93c8a6ee3131", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:41", "game_time_before": 6129, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "dd8a84f36798", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:41", "game_time_before": 6134, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "ea02067c03f5", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:41", "game_time_before": 6139, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "9b4594942bd0", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:42", "game_time_before": 6144, "request": {"command": "data get block 7 80 9"}, "ok": true}
+{"action": "8617a609937e", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:42", "game_time_before": 6150, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "e5e836f2e620", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:43", "game_time_before": 6161, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "8d34dacd4b94", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:43", "game_time_before": 6166, "request": {"command": "data get entity @s NeoForgeData.PlayerPersisted.CoppermineCopperline.Mining.LastSift"}, "ok": true}
+{"action": "f28ca60e6597", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:43", "game_time_before": 6171, "request": {"command": "data get entity @s SelectedItem"}, "ok": true}
+{"action": "6ff9bf0aca03", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:43", "game_time_before": 6176, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "51cb7d4b33f7", "cmd": "key", "step": "key", "wall": "2026-12-30T03:45:54", "game_time_before": 6400, "request": {"action": "click", "exact": false, "mapping": "key.inventory"}, "ok": true}
+{"action": "c33e5c02b16a", "cmd": "mouse", "step": "slot", "wall": "2026-12-30T03:45:55", "game_time_before": 6411, "request": {"action": "move", "button": 0, "x": 420.0, "y": 314.0}, "ok": true, "screen": "BeltScreen", "handled": true}
+{"action": "80617aff520f", "cmd": "frame", "step": "final-belt", "wall": "2026-12-30T03:45:56", "game_time_before": 6429, "game_time_after": 6430, "image": "final-belt.png"}
+{"action": "ee3d2615e20a", "cmd": "raw-key", "step": "raw-escape", "wall": "2026-12-30T03:45:56", "game_time_before": 6434, "request": {"action": "click", "key": "key.keyboard.escape"}, "ok": true}
+{"action": "31f978f0e11f", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:57", "game_time_before": 6444, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "59c75e12632e", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:57", "game_time_before": 6449, "request": {"command": "difficulty"}, "ok": true}
+{"action": "8638b2c5b58b", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:57", "game_time_before": 6454, "request": {"command": "data get entity @s playerGameType"}, "ok": true}
+{"action": "f848c759386c", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:57", "game_time_before": 6459, "request": {"command": "data get entity @s NeoForgeData.PlayerPersisted.CoppermineCopperline.Mining.LastSift"}, "ok": true}
+{"action": "1b3e9693cb66", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:58", "game_time_before": 6464, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "595844ade0dd", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:58", "game_time_before": 6475, "request": {"command": "gamerule sendCommandFeedback true"}, "ok": true}
+{"action": "135493b84c96", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:58", "game_time_before": 6481, "request": {"command": "time query gametime"}, "ok": true}
+{"action": "26b6367aa22f", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:59", "game_time_before": 6486, "request": {"command": "data get entity @s Inventory"}, "ok": true}
+{"action": "0672037d351e", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:59", "game_time_before": 6491, "request": {"command": "execute unless entity @e[type=item,distance=..48]"}, "ok": true}
+{"action": "9473b8efe177", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:45:59", "game_time_before": 6496, "request": {"command": "execute as @e[type=item,distance=..48] run data get entity @s Item"}, "ok": true}
+{"action": "ccaa2d4646ae", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:46:00", "game_time_before": 6501, "request": {"command": "data get block 7 80 9"}, "ok": true}
+{"action": "dc4b3962a3fb", "cmd": "command", "step": "cmd", "wall": "2026-12-30T03:46:00", "game_time_before": 6506, "request": {"command": "gamerule sendCommandFeedback false"}, "ok": true}
+{"action": "fe7b3feebd96", "cmd": "release-all", "step": "release", "wall": "2026-12-30T03:46:20", "game_time_before": 6902, "request": {}, "ok": true}
+{"action": "3df2b50efe2d", "cmd": "close", "step": "end", "wall": "2026-12-30T03:46:20", "game_time_before": 6903, "request": {}, "ok": true}

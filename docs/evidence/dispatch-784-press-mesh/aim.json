@@ -1,0 +1,172 @@
+[
+  {
+    "step": "place",
+    "hit": {
+      "distance": 8.891161994569943,
+      "location": {
+        "x": 8.5,
+        "y": 80.0,
+        "z": 7.481805157043287
+      },
+      "type": "block",
+      "id": "minecraft:grass_block",
+      "x": 8,
+      "y": 79,
+      "z": 7,
+      "face": "up"
+    }
+  },
+  {
+    "step": "firstload",
+    "hit": {
+      "distance": 5.8411409131926915,
+      "location": {
+        "x": 7.4910191533589705,
+        "y": 80.74125457317335,
+        "z": 9.0
+      },
+      "type": "block",
+      "id": "create:depot",
+      "x": 7,
+      "y": 80,
+      "z": 9,
+      "face": "north"
+    }
+  },
+  {
+    "step": "firsttop",
+    "hit": {
+      "distance": 8.2657646707715,
+      "location": {
+        "x": 7.499176409741302,
+        "y": 80.8125,
+        "z": 9.457388275433196
+      },
+      "type": "block",
+      "id": "create:depot",
+      "x": 7,
+      "y": 80,
+      "z": 9,
+      "face": "up"
+    }
+  },
+  {
+    "step": "crank1",
+    "hit": {
+      "distance": 8.95262640490205,
+      "location": {
+        "x": 6.651501982272553,
+        "y": 82.32964935449651,
+        "z": 9.0625
+      },
+      "type": "block",
+      "id": "create:hand_crank",
+      "x": 6,
+      "y": 82,
+      "z": 9,
+      "face": "north"
+    }
+  },
+  {
+    "step": "crank1",
+    "hit": {
+      "distance": 8.2657646707715,
+      "location": {
+        "x": 7.499176409741302,
+        "y": 80.8125,
+        "z": 9.457388275433196
+      },
+      "type": "block",
+      "id": "create:depot",
+      "x": 7,
+      "y": 80,
+      "z": 9,
+      "face": "up"
+    }
+  },
+  {
+    "step": "batch2",
+    "hit": {
+      "distance": 8.2657646707715,
+      "location": {
+        "x": 7.499176409741302,
+        "y": 80.8125,
+        "z": 9.457388275433196
+      },
+      "type": "block",
+      "id": "create:depot",
+      "x": 7,
+      "y": 80,
+      "z": 9,
+      "face": "up"
+    }
+  },
+  {
+    "step": "batch2",
+    "hit": {
+      "distance": 8.95262640490205,
+      "location": {
+        "x": 6.651501982272553,
+        "y": 82.32964935449651,
+        "z": 9.0625
+      },
+      "type": "block",
+      "id": "create:hand_crank",
+      "x": 6,
+      "y": 82,
+      "z": 9,
+      "face": "north"
+    }
+  },
+  {
+    "step": "batch2",
+    "hit": {
+      "distance": 8.2657646707715,
+      "location": {
+        "x": 7.499176409741302,
+        "y": 80.8125,
+        "z": 9.457388275433196
+      },
+      "type": "block",
+      "id": "create:depot",
+      "x": 7,
+      "y": 80,
+      "z": 9,
+      "face": "up"
+    }
+  },
+  {
+    "step": "table",
+    "hit": {
+      "distance": 3.5508191717874835,
+      "location": {
+        "x": 10.5,
+        "y": 80.99539900129922,
+        "z": 5.0
+      },
+      "type": "block",
+      "id": "minecraft:crafting_table",
+      "x": 10,
+      "y": 80,
+      "z": 5,
+      "face": "north"
+    }
+  },
+  {
+    "step": "rinse-ready",
+    "hit": {
+      "distance": 6.976267341498066,
+      "location": {
+        "x": 12.994640534209083,
+        "y": 79.0,
+        "z": 7.5
+      },
+      "type": "block",
+      "id": "minecraft:stone",
+      "x": 12,
+      "y": 78,
+      "z": 7,
+      "face": "up"
+    }
+  }
+]
