@@ -82,6 +82,8 @@ The order book and the crew are separate limits. The book is how many orders the
 
 Craft an **Order Ledger** from a Precision Mechanism, a Book, two Brass Sheets and an Electron Tube. Open **Components** on a placed, upgraded or belt-mounted Advanced Refinery that already has a Coordinator, pick up the ledger and click **Install**. Ledgers stay with the station when you pack it or carry it on a belt. A Project Table keeps the 16-order book. Fit ledgers after upgrading it to a refinery.
 
+To send both sheets from the press to the Project Table, follow [From Presswright to Order Ledger](village-workshop-houses.md#from-presswright-to-order-ledger). This uses a personal **Craft 1** order.
+
 Ejecting a ledger never deletes an order. If the book now holds more orders than it can take, every order keeps running and **Add order** stays unavailable until finished or removed orders bring it back under the limit. Editing, pausing and removing still work. The Coordinator can be ejected only after its ledgers and its orders are gone.
 
 ## What gets counted
