@@ -28,7 +28,6 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
     private int stationMouseButton = -1;
     /** Page scrollbars beside this screen's inventory grids (#242), rebuilt with the widgets. */
     private final List<PageScrollbar> scrollbars = new ArrayList<>();
-    private int mouseX, mouseY;
     private long quietUntil;
     /** How long item tooltips stay hidden after the grid scrolls under the pointer. */
     private static final long QUIET_MS = 600;
@@ -90,6 +89,12 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
 
     protected final void renderStationInventory(GuiGraphics graphics) {
         if (personalUi != null) personalUi.render(graphics, font);
+    }
+
+    @Override public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        // The drawer wash and Belt paper cover the bar when drawn after the inventory panel (#867).
+        // Finish the whole background first, still below slots, controls and tooltips.
+        super.renderBackground(graphics, mouseX, mouseY, partialTick);
         for (var bar : scrollbars) bar.render(graphics, mouseX, mouseY);
     }
     protected final boolean isStationInventorySlot(Slot slot) { return personalUi != null && personalUi.owns(slot); }
@@ -222,7 +227,6 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
     // Curios and menu data can arrive on different ticks. Update existing widgets in place
     // so the rail, focus, search field and in-progress clicks survive synchronization.
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        this.mouseX = mouseX; this.mouseY = mouseY;
         if (personalUi != null) personalUi.sync();
         super.render(graphics, mouseX, mouseY, partialTick);
         if (trace != null) trace.frame();
