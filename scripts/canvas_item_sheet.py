@@ -65,6 +65,23 @@ def check_passage(image, item, holes):
             raise ValueError("Expected clear passage between tips and solid lower strap")
 
 
+OPEN_BEND = "a37743b87a74bf5a1dcc151b1089266834175336bf534db134adfec857d16504"
+OPEN_PIXELS = "8c0bb49953377610721a9212ccd3df60aba08f0af6ed121a2f8742cc629b66a6"
+OPEN_RECEIPT = "ff1fadfb11a83a7815e0e56e2675de513e002b25406fed1d4b873aad71785aa2"
+
+
+def inherit_belt(item, record, size):
+    """The open bend has a technical four-size receipt but only three reviewed editions."""
+    if item != BELT:
+        return False
+    receipt = record.get("painted_item", {})
+    if receipt.get("original") != OPEN_BEND and receipt.get("pixels") != OPEN_PIXELS:
+        return False
+    if digest(json.dumps(receipt, sort_keys=True).encode()) != OPEN_RECEIPT:
+        raise ValueError("Stale reviewed belt receipt")
+    return size not in (16, 32, 64)
+
+
 def painted_cell(raw, policy, padding=0):
     """One immutable input for offline and requested drawings. Do not fit to the old mask."""
     if type(padding) is not int or padding < 0:

@@ -1,0 +1,40 @@
+{
+  "recipe": "1c6fb25066b5bdd302fc538231470333ffa94cc034764d04fe450820b5c6bdfb",
+  "records": {
+    "minecraft:map/decorations/green_banner": {
+      "style": "copper-canvas",
+      "cell": 0,
+      "source": "6248b54f54cbb296adc0497c6d2bbe7f79af22cb6b33d54e2843d99d2a2fa2ee",
+      "material": "bbef78e326819be7b24ec69d9346b7f3f3c4cb5f65e1c0a34b82fdb6375bcd33",
+      "sizes": {
+        "16": "ee84b486bffbe70af6cba945f12c8e82aa1ba5f5f35ed2f3bc34ce5bede26a52",
+        "32": "075b411687981363e546f759b8fe0464c4a1e6a138b4c06589aed6410124a220",
+        "64": "af90fd944be9b63373fcc1f5ceaaad404b42d8fba56d3e62aa17ca662bc61396"
+      },
+      "plate": "2de3edf9885ac233a3426778d76a6756c263e78c09a48657db8de446395630eb"
+    },
+    "minecraft:map/decorations/purple_banner": {
+      "style": "copper-canvas",
+      "cell": 4,
+      "source": "c592ada531d4efa3c1667364dd86fa694d95b7e932765d368b076721c65a0d25",
+      "material": "bbef78e326819be7b24ec69d9346b7f3f3c4cb5f65e1c0a34b82fdb6375bcd33",
+      "sizes": {
+        "16": "f40f968e1b1f735d3028df8329f6f26269a8028c052bdf8ab0298b4bc0f3fd7e",
+        "32": "11e878d39bc37bf9cdb2322a2c0492ddc74fb8bed59a192b3f2b650bfa8643f9",
+        "64": "dafaf1b10f1c32fbd9335c39fc2be98b3335fad5769fa2448a9a1b8b15f4bf79"
+      },
+      "plate": "9f3cc888855a06426d4c69c207d710a0660bb6add4ca64f7d90c74b40e85dac4"
+    },
+    "minecraft:mob_effect/poison": {
+      "style": "copper-canvas",
+      "cell": 1,
+      "source": "9645e52d3ba82d4aea34eb57e6852a0c1d54478b3ef2c28e9670408f55c268e4",
+      "material": "74b1502ee39a1389bc3f49cac47e5f4f06e6b610ffdb38d276d4c16c96a756e7",
+      "sizes": {
+        "32": "5f43ad5ceaeb0050b10412d47865a327809fca5ac5714252d97d14c4385b573a",
+        "64": "64821a23c803a40e34ff9dd50c9054857f0d92758dc6eace2f345f3121fb6fc3"
+      },
+      "plate": "31617c579a4ac963b06f72e7fb4ead488c44e93dc91493cfec90e0fceacc0423"
+    }
+  }
+}

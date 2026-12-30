@@ -28,16 +28,40 @@ CONFIG = json.load(checked(PLAN,
                            'a2632235bc4063f6d0934080d834042e8ef208a54462e1ffea22154fe0069eb1'))
 
 
+BATCH = json.load(checked(PLAN.with_name("map-dyes-v2.json"),
+                          "01499afda0fb4a7183f300221c35d3e2f892e1b75676f60a3e158333a6aee515"))
+DYES = BATCH["records"]
+V3 = json.load(checked(PLAN.with_name("reviewed-icons-v3.json"),
+                       "f77eae6b9b87e7728213568d89a612026f2345bc70345570fdd0d25d969c4877"))
+REVISIONS = V3["records"]
+SEVEN = CONFIG.keys() | DYES.keys()
+ALL = SEVEN | REVISIONS.keys()
+
+
 def record(name):
+    if name in REVISIONS:
+        return dict(resource=name, kind=KIND, recipe=V3["recipe"], **REVISIONS[name])
+    if name in DYES:
+        return dict(resource=name, kind=KIND, recipe=BATCH["recipe"], material=BATCH["material"], **DYES[name])
     return dict(resource=name, kind=KIND, recipe=RECIPE, material=SHEET, **CONFIG[name])
 
 
-def validate(records):
+def validate(records, master_path=None):
     seen = {name for name, row in records.items() if row.get('kind') == KIND}
-    if not seen and not records.keys() & CONFIG.keys():
-        return  # older snapshots inherit all three
-    if seen != CONFIG.keys() or any(records[name] != record(name) for name in CONFIG):
-        raise ValueError("Expected exactly the three approved icon records")
+    present = records.keys() & ALL
+    # Only complete cumulative snapshots, including legacy libraries without icons.
+    if (present != seen or seen not in (set(), CONFIG.keys(), SEVEN, ALL)
+            or any(records[name] != record(name) for name in seen)):
+        raise ValueError("Expected a complete approved icon batch")
+    if master_path is not None:
+        # Check both halves before --only filters out an incomplete pair.
+        for name in ALL:
+            path = master_path(name)
+            if path.is_file() != (name in seen) or path.with_suffix(".png.mcmeta").exists():
+                raise ValueError(f"Missing or unexpected icon file for {name}")
+            if name in seen and name in REVISIONS:
+                with Image.open(path, formats=["PNG"]) as plate:
+                    check_plate(plate, records[name], 18 if ":mob_effect/" in name else 8)
 
 
 def provider(raw, spec):
@@ -46,16 +70,23 @@ def provider(raw, spec):
     return Image.open(BytesIO(raw)).convert('RGBA')
 
 
+def check_plate(plate, spec, source_width):
+    widths = {int(n): source_width * int(n) // 16 for n in spec['sizes']}
+    if getattr(plate, 'is_animated', False) or plate.mode != 'RGBA' or plate.size != (max(widths.values()), sum(widths.values())):
+        raise ValueError("Unexpected icon plate")
+    if "plate" in spec and digest(plate.tobytes()) != spec["plate"]:
+        raise ValueError("Changed icon plate")
+    return widths
+
+
 def read(name, plate, raw, size):
-    # Only pinned cells may override the game. Inherit the 16x effect and
-    # all three 128x sprites. Never crop or upscale the largest available cell.
+    # Only pinned cells may override the game. Inherit the 16x effects and
+    # every 128x sprite. Never crop or upscale the largest available cell.
     if size not in SIZES:
         raise ValueError("Unsupported icon edition")
-    spec = CONFIG[name]
+    spec = record(name)
     source = provider(raw, spec)
-    widths = {int(n): source.width * int(n) // 16 for n in spec['sizes']}
-    if plate.mode != 'RGBA' or plate.size != (max(widths.values()), sum(widths.values())):
-        raise ValueError("Unexpected icon plate")
+    widths = check_plate(plate, spec, source.width)
     y = 0
     selected = None
     for n, width in widths.items():
@@ -73,7 +104,7 @@ def read(name, plate, raw, size):
 
 def check_output(out, entry, expected, only=None):
     """A reused output directory may still contain an earlier edition's icons."""
-    for name in CONFIG:
+    for name in ALL:
         if only and name not in only:
             continue
         path = out / entry(name)
