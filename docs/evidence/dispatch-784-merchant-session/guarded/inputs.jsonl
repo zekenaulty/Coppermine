@@ -1,0 +1,253 @@
+{"action": "2d218943a6d3", "cmd": "wait-ready", "step": "wait", "wall": "2026-12-30T02:15:04"}
+{"action": "068764ec59fa", "cmd": "mouse", "game_time_before": null, "step": "join", "wall": "2026-12-30T02:15:51", "request": {"action": "click", "button": 0, "x": 320.0, "y": 132.0}}
+{"action": "0480c38e9a7c", "cmd": "mouse", "game_time_before": null, "step": "join", "wall": "2026-12-30T02:15:54", "request": {"action": "click", "button": 0, "x": 320.0, "y": 68.0}}
+{"action": "1f912430af00", "cmd": "mouse", "game_time_before": null, "step": "join", "wall": "2026-12-30T02:15:55", "request": {"action": "click", "button": 0, "x": 241.0, "y": 318.0}}
+{"action": "8697c56b5533", "cmd": "command", "game_time_before": 1287, "step": "cmd", "wall": "2026-12-30T02:16:13", "request": {"command": "gamerule sendCommandFeedback false"}}
+{"action": "2b1a47c2a831", "cmd": "command", "game_time_before": 1292, "step": "cmd", "wall": "2026-12-30T02:16:13", "request": {"command": "gamerule doDaylightCycle false"}}
+{"action": "9070a3dc5d05", "cmd": "command", "game_time_before": 1297, "step": "cmd", "wall": "2026-12-30T02:16:14", "request": {"command": "gamerule doWeatherCycle false"}}
+{"action": "ab1a1e46c9de", "cmd": "command", "game_time_before": 1301, "step": "cmd", "wall": "2026-12-30T02:16:14", "request": {"command": "gamerule doMobSpawning false"}}
+{"action": "c3f2cab9d783", "cmd": "command", "game_time_before": 1305, "step": "cmd", "wall": "2026-12-30T02:16:14", "request": {"command": "time set noon"}}
+{"action": "43dc32244989", "cmd": "command", "game_time_before": 1310, "step": "cmd", "wall": "2026-12-30T02:16:14", "request": {"command": "weather clear"}}
+{"action": "0406a05c4749", "cmd": "command", "game_time_before": 1314, "step": "cmd", "wall": "2026-12-30T02:16:15", "request": {"command": "gamemode survival"}}
+{"action": "bb41ee3cd3e2", "cmd": "command", "game_time_before": 1318, "step": "cmd", "wall": "2026-12-30T02:16:15", "request": {"command": "clear @s"}}
+{"action": "bc6976fc58e0", "cmd": "command", "game_time_before": 1323, "step": "cmd", "wall": "2026-12-30T02:16:15", "request": {"command": "fill 55 80 -8 78 88 12 air"}}
+{"action": "a763f170ee89", "cmd": "command", "game_time_before": 1328, "step": "cmd", "wall": "2026-12-30T02:16:15", "request": {"command": "fill 55 79 -8 78 79 12 grass_block"}}
+{"action": "3560b9ff8898", "cmd": "command", "game_time_before": 1330, "step": "cmd", "wall": "2026-12-30T02:16:15", "request": {"command": "setblock 67 80 -1 bell"}}
+{"action": "e6954e3e6966", "cmd": "command", "game_time_before": 1335, "step": "cmd", "wall": "2026-12-30T02:16:16", "request": {"command": "summon villager 70.5 80 2.5 {NoAI:1b,PersistenceRequired:1b,VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:mason\",level:1}}"}}
+{"action": "95837352847e", "cmd": "command", "game_time_before": 1340, "step": "cmd", "wall": "2026-12-30T02:16:16", "request": {"command": "give @s minecraft:emerald 12"}}
+{"action": "d18c6b8c9474", "cmd": "command", "game_time_before": 1344, "step": "cmd", "wall": "2026-12-30T02:16:16", "request": {"command": "give @s minecraft:bread 6"}}
+{"action": "06b2ae2537b7", "cmd": "key", "game_time_before": 1369, "step": "key", "wall": "2026-12-30T02:16:17", "request": {"action": "click", "exact": false, "mapping": "key.hotbar.9"}}
+{"action": "73980525c28d", "cmd": "command", "game_time_before": 1381, "step": "cmd", "wall": "2026-12-30T02:16:18", "request": {"command": "tp @s 70.5 80 0.5 -0.0 11.30993247402037"}}
+{"action": "060e35b36068", "cmd": "key", "game_time_before": 1401, "step": "key", "wall": "2026-12-30T02:16:19", "request": {"action": "click", "exact": false, "mapping": "key.use"}}
+{"action": "75d2023d1560", "cmd": "mouse", "game_time_before": 1414, "step": "move", "wall": "2026-12-30T02:16:20", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "f1afca540869", "cmd": "raw-key", "game_time_before": 1424, "step": "press-f8", "wall": "2026-12-30T02:16:20", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "091f8fb214e4", "cmd": "frame", "game_time_before": 1443, "game_time_after": 1444, "step": "open", "wall": "2026-12-30T02:16:21"}
+{"action": "ddc4ec014b54", "cmd": "mouse", "game_time_before": 1450, "step": "choose", "wall": "2026-12-30T02:16:21", "request": {"action": "move", "button": 0, "x": 225.0, "y": 164.0}}
+{"action": "a6b005005a7a", "cmd": "settle", "game_time_before": 1451, "game_time_after": 1453, "step": "choose", "wall": "2026-12-30T02:16:21"}
+{"action": "f487e7a8f1ef", "cmd": "mouse", "game_time_before": 1453, "step": "choose", "wall": "2026-12-30T02:16:22", "request": {"action": "hold", "button": 0, "x": 225.0, "y": 164.0}}
+{"action": "d36ba665389b", "cmd": "settle", "game_time_before": 1454, "game_time_after": 1455, "step": "choose", "wall": "2026-12-30T02:16:22"}
+{"action": "bb8d17fe519c", "cmd": "mouse", "game_time_before": 1456, "step": "choose", "wall": "2026-12-30T02:16:22", "request": {"action": "up", "button": 0, "x": 225.0, "y": 164.0}}
+{"action": "50d7e877c4c1", "cmd": "mouse", "game_time_before": 1470, "step": "move", "wall": "2026-12-30T02:16:22", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "359b889c77eb", "cmd": "raw-key", "game_time_before": 1480, "step": "press-f8", "wall": "2026-12-30T02:16:23", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "016943515e3f", "cmd": "frame", "game_time_before": 1500, "game_time_after": 1501, "step": "before", "wall": "2026-12-30T02:16:24"}
+{"action": "fabaf1bb6cc4", "cmd": "raw-key", "game_time_before": 1565, "step": "press-f7", "wall": "2026-12-30T02:16:27", "request": {"action": "click", "key": "key.keyboard.f7"}}
+{"action": "4d5b90536041", "cmd": "mouse", "game_time_before": 1575, "step": "move", "wall": "2026-12-30T02:16:28", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "21c3f6d84528", "cmd": "raw-key", "game_time_before": 1584, "step": "press-f8", "wall": "2026-12-30T02:16:28", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "0a0aa615745f", "cmd": "frame", "game_time_before": 1603, "game_time_after": 1604, "step": "during", "wall": "2026-12-30T02:16:29"}
+{"action": "e1c6efe02eab", "cmd": "mouse", "game_time_before": 1607, "step": "covered-input", "wall": "2026-12-30T02:16:29", "request": {"action": "move", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "35c95417910d", "cmd": "settle", "game_time_before": 1609, "game_time_after": 1611, "step": "covered-input", "wall": "2026-12-30T02:16:29"}
+{"action": "157452cdc251", "cmd": "mouse", "game_time_before": 1611, "step": "covered-input", "wall": "2026-12-30T02:16:29", "request": {"action": "hold", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "a323e858cd89", "cmd": "settle", "game_time_before": 1613, "game_time_after": 1614, "step": "covered-input", "wall": "2026-12-30T02:16:30"}
+{"action": "8cfafef99027", "cmd": "mouse", "game_time_before": 1615, "step": "covered-input", "wall": "2026-12-30T02:16:30", "request": {"action": "up", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "d88e313c1a7c", "cmd": "raw-key", "game_time_before": 1629, "step": "press-f8", "wall": "2026-12-30T02:16:30", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "abbea526914f", "cmd": "frame", "game_time_before": 1648, "game_time_after": 1649, "step": "mouse-guard", "wall": "2026-12-30T02:16:31"}
+{"action": "d5c5375c2c2b", "cmd": "raw-key", "game_time_before": 1652, "step": "press-5", "wall": "2026-12-30T02:16:31", "request": {"action": "click", "key": "key.keyboard.5"}}
+{"action": "0b57da206739", "cmd": "raw-key", "game_time_before": 1661, "step": "press-f8", "wall": "2026-12-30T02:16:32", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "64f449fbc2ff", "cmd": "frame", "game_time_before": 1680, "game_time_after": 1681, "step": "hotkey-guard", "wall": "2026-12-30T02:16:33"}
+{"action": "8a3a998aebdb", "cmd": "mouse", "game_time_before": 1684, "step": "covered-output", "wall": "2026-12-30T02:16:33", "request": {"action": "move", "button": 0, "x": 410.0, "y": 142.0}}
+{"action": "0cf7fd8fe3c1", "cmd": "settle", "game_time_before": 1685, "game_time_after": 1687, "step": "covered-output", "wall": "2026-12-30T02:16:33"}
+{"action": "601e225f1cf5", "cmd": "mouse", "game_time_before": 1687, "step": "covered-output", "wall": "2026-12-30T02:16:33", "request": {"action": "hold", "button": 0, "x": 410.0, "y": 142.0}}
+{"action": "ed05ef6159a4", "cmd": "settle", "game_time_before": 1688, "game_time_after": 1689, "step": "covered-output", "wall": "2026-12-30T02:16:33"}
+{"action": "c3f3dd69869b", "cmd": "mouse", "game_time_before": 1690, "step": "covered-output", "wall": "2026-12-30T02:16:33", "request": {"action": "up", "button": 0, "x": 410.0, "y": 142.0}}
+{"action": "a165844ac148", "cmd": "raw-key", "game_time_before": 1704, "step": "press-f8", "wall": "2026-12-30T02:16:34", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "cdad7ea77463", "cmd": "frame", "game_time_before": 1723, "game_time_after": 1724, "step": "output-guard", "wall": "2026-12-30T02:16:35"}
+{"action": "43570c8c92b8", "cmd": "raw-key", "game_time_before": 1726, "step": "press-5", "wall": "2026-12-30T02:16:35", "request": {"action": "click", "key": "key.keyboard.5"}}
+{"action": "9e0c8345e5f6", "cmd": "raw-key", "game_time_before": 1736, "step": "press-f8", "wall": "2026-12-30T02:16:36", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "9fb1bcd04656", "cmd": "frame", "game_time_before": 1755, "game_time_after": 1756, "step": "output-key", "wall": "2026-12-30T02:16:37"}
+{"action": "55dd05c680d2", "cmd": "raw-key", "game_time_before": 1759, "step": "press-f7", "wall": "2026-12-30T02:16:37", "request": {"action": "click", "key": "key.keyboard.f7"}}
+{"action": "7b85439549ff", "cmd": "mouse", "game_time_before": 1768, "step": "move", "wall": "2026-12-30T02:16:37", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "5598d6e8980b", "cmd": "raw-key", "game_time_before": 1778, "step": "press-f8", "wall": "2026-12-30T02:16:38", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "a9e237e48313", "cmd": "frame", "game_time_before": 1796, "game_time_after": 1798, "step": "after", "wall": "2026-12-30T02:16:39"}
+{"action": "3efc47aad248", "cmd": "raw-key", "game_time_before": 2039, "step": "press-f7", "wall": "2026-12-30T02:16:51", "request": {"action": "click", "key": "key.keyboard.f7"}}
+{"action": "054c1dc4f234", "cmd": "mouse", "game_time_before": 2049, "step": "move", "wall": "2026-12-30T02:16:51", "request": {"action": "move", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "656903961d42", "cmd": "mouse", "game_time_before": 2058, "step": "click", "wall": "2026-12-30T02:16:52", "request": {"action": "click", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "f9899f0cc79f", "cmd": "raw-key", "game_time_before": 2068, "step": "press-f8", "wall": "2026-12-30T02:16:52", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "c445c2e00c01", "cmd": "frame", "game_time_before": 2087, "game_time_after": 2088, "step": "direct-guard", "wall": "2026-12-30T02:16:53"}
+{"action": "11e1e71cecf5", "cmd": "raw-key", "game_time_before": 2090, "step": "press-f7", "wall": "2026-12-30T02:16:53", "request": {"action": "click", "key": "key.keyboard.f7"}}
+{"action": "def69408494a", "cmd": "mouse", "game_time_before": 2100, "step": "move", "wall": "2026-12-30T02:16:54", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "a514caedc07a", "cmd": "raw-key", "game_time_before": 2109, "step": "press-f8", "wall": "2026-12-30T02:16:54", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "d8691e773978", "cmd": "frame", "game_time_before": 2128, "game_time_after": 2129, "step": "direct-return", "wall": "2026-12-30T02:16:55"}
+{"action": "dad9065e9e88", "cmd": "mouse", "game_time_before": 2221, "step": "bread", "wall": "2026-12-30T02:17:00", "request": {"action": "move", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "81c0a8da70aa", "cmd": "settle", "game_time_before": 2222, "game_time_after": 2224, "step": "bread", "wall": "2026-12-30T02:17:00"}
+{"action": "1152fca6d26b", "cmd": "mouse", "game_time_before": 2225, "step": "bread", "wall": "2026-12-30T02:17:00", "request": {"action": "hold", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "404d3aa6f895", "cmd": "settle", "game_time_before": 2226, "game_time_after": 2228, "step": "bread", "wall": "2026-12-30T02:17:00"}
+{"action": "92f328869ba3", "cmd": "mouse", "game_time_before": 2229, "step": "bread", "wall": "2026-12-30T02:17:00", "request": {"action": "up", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "c03b5b4e0473", "cmd": "mouse", "game_time_before": 2243, "step": "move", "wall": "2026-12-30T02:17:01", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "4690c68f331e", "cmd": "raw-key", "game_time_before": 2252, "step": "press-f8", "wall": "2026-12-30T02:17:02", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "4025a120a5ba", "cmd": "frame", "game_time_before": 2271, "game_time_after": 2272, "step": "cursor-before", "wall": "2026-12-30T02:17:02"}
+{"action": "f2addd9de767", "cmd": "raw-key", "game_time_before": 2274, "step": "press-f7", "wall": "2026-12-30T02:17:03", "request": {"action": "click", "key": "key.keyboard.f7"}}
+{"action": "9335f3fad5f4", "cmd": "mouse", "game_time_before": 2284, "step": "move", "wall": "2026-12-30T02:17:03", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "44628d0307ba", "cmd": "raw-key", "game_time_before": 2293, "step": "press-f8", "wall": "2026-12-30T02:17:04", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "ff4f9906f63c", "cmd": "frame", "game_time_before": 2312, "game_time_after": 2313, "step": "cursor-during", "wall": "2026-12-30T02:17:04"}
+{"action": "a7dac0a2913f", "cmd": "mouse", "game_time_before": 2317, "step": "carried-input", "wall": "2026-12-30T02:17:05", "request": {"action": "move", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "e7af4855fe85", "cmd": "settle", "game_time_before": 2318, "game_time_after": 2320, "step": "carried-input", "wall": "2026-12-30T02:17:05"}
+{"action": "c0e7f68ec844", "cmd": "mouse", "game_time_before": 2321, "step": "carried-input", "wall": "2026-12-30T02:17:05", "request": {"action": "hold", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "f84cf68f59ff", "cmd": "settle", "game_time_before": 2322, "game_time_after": 2323, "step": "carried-input", "wall": "2026-12-30T02:17:05"}
+{"action": "c90003759dfe", "cmd": "mouse", "game_time_before": 2325, "step": "carried-input", "wall": "2026-12-30T02:17:05", "request": {"action": "up", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "8cdcba8b1f80", "cmd": "raw-key", "game_time_before": 2339, "step": "press-f8", "wall": "2026-12-30T02:17:06", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "6b0fe61dc722", "cmd": "frame", "game_time_before": 2358, "game_time_after": 2360, "step": "cursor-mouse", "wall": "2026-12-30T02:17:07"}
+{"action": "f3a49d51d81e", "cmd": "raw-key", "game_time_before": 2363, "step": "press-f7", "wall": "2026-12-30T02:17:07", "request": {"action": "click", "key": "key.keyboard.f7"}}
+{"action": "efa78bc09fd7", "cmd": "mouse", "game_time_before": 2372, "step": "move", "wall": "2026-12-30T02:17:08", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "bea045cf7d36", "cmd": "raw-key", "game_time_before": 2382, "step": "press-f8", "wall": "2026-12-30T02:17:08", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "4e41dff1ba92", "cmd": "frame", "game_time_before": 2403, "game_time_after": 2404, "step": "cursor-after", "wall": "2026-12-30T02:17:09"}
+{"action": "6919a286ab7a", "cmd": "mouse", "game_time_before": 2558, "step": "return-bread", "wall": "2026-12-30T02:17:17", "request": {"action": "move", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "f7276c23644f", "cmd": "settle", "game_time_before": 2561, "game_time_after": 2563, "step": "return-bread", "wall": "2026-12-30T02:17:17"}
+{"action": "4b6efcd82479", "cmd": "mouse", "game_time_before": 2564, "step": "return-bread", "wall": "2026-12-30T02:17:17", "request": {"action": "hold", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "85c2756d55c9", "cmd": "settle", "game_time_before": 2567, "game_time_after": 2568, "step": "return-bread", "wall": "2026-12-30T02:17:17"}
+{"action": "4e0ab0e25524", "cmd": "mouse", "game_time_before": 2569, "step": "return-bread", "wall": "2026-12-30T02:17:17", "request": {"action": "up", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "aa4af69c3319", "cmd": "mouse", "game_time_before": 2584, "step": "move", "wall": "2026-12-30T02:17:18", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "c47e2e81451c", "cmd": "raw-key", "game_time_before": 2597, "step": "press-f8", "wall": "2026-12-30T02:17:19", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "59c94369ee39", "cmd": "frame", "game_time_before": 2618, "game_time_after": 2621, "step": "ready", "wall": "2026-12-30T02:17:20"}
+{"action": "575c88150ece", "cmd": "mouse", "game_time_before": 2627, "step": "take-drawer", "wall": "2026-12-30T02:17:20", "request": {"action": "move", "button": 0, "x": 410.0, "y": 142.0}}
+{"action": "8b1b74a0c9ad", "cmd": "settle", "game_time_before": 2628, "game_time_after": 2631, "step": "take-drawer", "wall": "2026-12-30T02:17:20"}
+{"action": "b401987c1ef6", "cmd": "mouse", "game_time_before": 2633, "step": "take-drawer", "wall": "2026-12-30T02:17:21", "request": {"action": "hold", "button": 0, "x": 410.0, "y": 142.0}}
+{"action": "0defb0763f5b", "cmd": "settle", "game_time_before": 2634, "game_time_after": 2635, "step": "take-drawer", "wall": "2026-12-30T02:17:21"}
+{"action": "add525c7b254", "cmd": "mouse", "game_time_before": 2638, "step": "take-drawer", "wall": "2026-12-30T02:17:21", "request": {"action": "up", "button": 0, "x": 410.0, "y": 142.0}}
+{"action": "d08ba5744b85", "cmd": "mouse", "game_time_before": 2653, "step": "move", "wall": "2026-12-30T02:17:21", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "61b16ab33ddb", "cmd": "raw-key", "game_time_before": 2663, "step": "press-f8", "wall": "2026-12-30T02:17:22", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "ff19593756f5", "cmd": "frame", "game_time_before": 2682, "game_time_after": 2683, "step": "bought", "wall": "2026-12-30T02:17:23"}
+{"action": "d0c3f60056cf", "cmd": "mouse", "game_time_before": 2788, "step": "store-drawer", "wall": "2026-12-30T02:17:28", "request": {"action": "move", "button": 0, "x": 297.0, "y": 184.0}}
+{"action": "6ccdddee5d79", "cmd": "settle", "game_time_before": 2789, "game_time_after": 2791, "step": "store-drawer", "wall": "2026-12-30T02:17:28"}
+{"action": "1435edb063d3", "cmd": "mouse", "game_time_before": 2792, "step": "store-drawer", "wall": "2026-12-30T02:17:28", "request": {"action": "hold", "button": 0, "x": 297.0, "y": 184.0}}
+{"action": "0e109f4625ee", "cmd": "settle", "game_time_before": 2794, "game_time_after": 2795, "step": "store-drawer", "wall": "2026-12-30T02:17:29"}
+{"action": "99c75b1c14fd", "cmd": "mouse", "game_time_before": 2797, "step": "store-drawer", "wall": "2026-12-30T02:17:29", "request": {"action": "up", "button": 0, "x": 297.0, "y": 184.0}}
+{"action": "bdf3f4061018", "cmd": "mouse", "game_time_before": 2812, "step": "move", "wall": "2026-12-30T02:17:29", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "d30afdf973a5", "cmd": "raw-key", "game_time_before": 2823, "step": "press-f8", "wall": "2026-12-30T02:17:30", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "b9e4fd387141", "cmd": "frame", "game_time_before": 2845, "game_time_after": 2847, "step": "unspent", "wall": "2026-12-30T02:17:31"}
+{"action": "1430c04cd3fd", "cmd": "raw-key", "game_time_before": 2850, "step": "back", "wall": "2026-12-30T02:17:31", "request": {"action": "click", "key": "key.keyboard.escape"}}
+{"action": "ccde80ed4aa8", "cmd": "key", "game_time_before": 2885, "step": "key", "wall": "2026-12-30T02:17:33", "request": {"action": "click", "exact": false, "mapping": "key.inventory"}}
+{"action": "86bc5cc91ccf", "cmd": "mouse", "game_time_before": 2897, "step": "move", "wall": "2026-12-30T02:17:34", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "fed3e9118ba8", "cmd": "raw-key", "game_time_before": 2907, "step": "press-f8", "wall": "2026-12-30T02:17:34", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "e64f3a1df728", "cmd": "frame", "game_time_before": 2926, "game_time_after": 2929, "step": "closed", "wall": "2026-12-30T02:17:35"}
+{"action": "ad8152d25273", "cmd": "raw-key", "game_time_before": 2933, "step": "back", "wall": "2026-12-30T02:17:35", "request": {"action": "click", "key": "key.keyboard.escape"}}
+{"action": "dc2080666fdc", "cmd": "command", "game_time_before": 2948, "step": "cmd", "wall": "2026-12-30T02:17:36", "request": {"command": "data get entity @s Inventory"}}
+{"action": "b4722dfecb49", "cmd": "command", "game_time_before": 3245, "step": "cmd", "wall": "2026-12-30T02:17:51", "request": {"command": "gamerule sendCommandFeedback true"}}
+{"action": "80d867f1ba1c", "cmd": "command", "game_time_before": 3250, "step": "cmd", "wall": "2026-12-30T02:17:51", "request": {"command": "data get entity @s Inventory"}}
+{"action": "44e91fc48aa5", "cmd": "command", "game_time_before": 3254, "step": "cmd", "wall": "2026-12-30T02:17:52", "request": {"command": "data get entity @e[type=minecraft:villager,sort=nearest,limit=1] Offers.Recipes[2]"}}
+{"action": "c11a13956e82", "cmd": "command", "game_time_before": 3259, "step": "cmd", "wall": "2026-12-30T02:17:52", "request": {"command": "gamerule sendCommandFeedback false"}}
+{"action": "a078c767be2e", "cmd": "key", "game_time_before": 3283, "step": "key", "wall": "2026-12-30T02:17:53", "request": {"action": "click", "exact": false, "mapping": "key.hotbar.9"}}
+{"action": "a3204ef0eeeb", "cmd": "command", "game_time_before": 3297, "step": "cmd", "wall": "2026-12-30T02:17:54", "request": {"command": "tp @s 70.5 80 0.5 -0.0 11.30993247402037"}}
+{"action": "c0a31660f789", "cmd": "key", "game_time_before": 3317, "step": "key", "wall": "2026-12-30T02:17:55", "request": {"action": "click", "exact": false, "mapping": "key.use"}}
+{"action": "2c78e1e04fc1", "cmd": "mouse", "game_time_before": 3332, "step": "move", "wall": "2026-12-30T02:17:55", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "53dbc0c940c8", "cmd": "raw-key", "game_time_before": 3342, "step": "press-f8", "wall": "2026-12-30T02:17:56", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "3f049b43abaf", "cmd": "frame", "game_time_before": 3365, "game_time_after": 3366, "step": "reopened", "wall": "2026-12-30T02:17:57"}
+{"action": "4dc0944ae2dc", "cmd": "mouse", "game_time_before": 3373, "step": "select-again", "wall": "2026-12-30T02:17:57", "request": {"action": "move", "button": 0, "x": 225.0, "y": 164.0}}
+{"action": "a0b623770db5", "cmd": "settle", "game_time_before": 3374, "game_time_after": 3376, "step": "select-again", "wall": "2026-12-30T02:17:57"}
+{"action": "17922faf138e", "cmd": "mouse", "game_time_before": 3376, "step": "select-again", "wall": "2026-12-30T02:17:58", "request": {"action": "hold", "button": 0, "x": 225.0, "y": 164.0}}
+{"action": "2f13fa8ffc12", "cmd": "settle", "game_time_before": 3378, "game_time_after": 3379, "step": "select-again", "wall": "2026-12-30T02:17:58"}
+{"action": "b9d183bc659f", "cmd": "mouse", "game_time_before": 3381, "step": "select-again", "wall": "2026-12-30T02:17:58", "request": {"action": "up", "button": 0, "x": 225.0, "y": 164.0}}
+{"action": "a28ebd6a1330", "cmd": "mouse", "game_time_before": 3393, "step": "move", "wall": "2026-12-30T02:17:59", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "34dd3ae223ab", "cmd": "raw-key", "game_time_before": 3403, "step": "press-f8", "wall": "2026-12-30T02:17:59", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "d4177af77e77", "cmd": "frame", "game_time_before": 3424, "game_time_after": 3425, "step": "second-input", "wall": "2026-12-30T02:18:00"}
+{"action": "24900eb2c0d0", "cmd": "mouse", "game_time_before": 3505, "step": "move", "wall": "2026-12-30T02:18:04", "request": {"action": "move", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "8ccc1edc72ad", "cmd": "raw-key", "game_time_before": 3515, "step": "press-5", "wall": "2026-12-30T02:18:05", "request": {"action": "click", "key": "key.keyboard.5"}}
+{"action": "80130120ad88", "cmd": "raw-key", "game_time_before": 3526, "step": "press-f8", "wall": "2026-12-30T02:18:05", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "7fd201260df5", "cmd": "frame", "game_time_before": 3546, "game_time_after": 3548, "step": "transfer-open", "wall": "2026-12-30T02:18:06"}
+{"action": "7dbb3d8759bf", "cmd": "raw-key", "game_time_before": 3664, "step": "press-5", "wall": "2026-12-30T02:18:12", "request": {"action": "click", "key": "key.keyboard.5"}}
+{"action": "5e5fe2404e0d", "cmd": "mouse", "game_time_before": 3673, "step": "move", "wall": "2026-12-30T02:18:13", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "e982c597f4dd", "cmd": "raw-key", "game_time_before": 3683, "step": "press-f8", "wall": "2026-12-30T02:18:13", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "8829c316d3bc", "cmd": "frame", "game_time_before": 3702, "game_time_after": 3703, "step": "back-in-input", "wall": "2026-12-30T02:18:14"}
+{"action": "e4a9ec0e745b", "cmd": "mouse", "game_time_before": 3706, "step": "pick-bread", "wall": "2026-12-30T02:18:14", "request": {"action": "move", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "b874983694f4", "cmd": "settle", "game_time_before": 3707, "game_time_after": 3709, "step": "pick-bread", "wall": "2026-12-30T02:18:14"}
+{"action": "2c58a5125fba", "cmd": "mouse", "game_time_before": 3710, "step": "pick-bread", "wall": "2026-12-30T02:18:14", "request": {"action": "hold", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "8fd48f841079", "cmd": "settle", "game_time_before": 3712, "game_time_after": 3714, "step": "pick-bread", "wall": "2026-12-30T02:18:14"}
+{"action": "6426f3f406cc", "cmd": "mouse", "game_time_before": 3715, "step": "pick-bread", "wall": "2026-12-30T02:18:15", "request": {"action": "up", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "b7c2012422a6", "cmd": "raw-key", "game_time_before": 3729, "step": "press-f7", "wall": "2026-12-30T02:18:15", "request": {"action": "click", "key": "key.keyboard.f7"}}
+{"action": "1a37c091d5ff", "cmd": "mouse", "game_time_before": 3738, "step": "move", "wall": "2026-12-30T02:18:16", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "c6359d5adea1", "cmd": "raw-key", "game_time_before": 3749, "step": "press-f8", "wall": "2026-12-30T02:18:16", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "fb9078a63f13", "cmd": "frame", "game_time_before": 3768, "game_time_after": 3770, "step": "manual-before", "wall": "2026-12-30T02:18:17"}
+{"action": "dd25d4a2ca1f", "cmd": "mouse", "game_time_before": 3775, "step": "move", "wall": "2026-12-30T02:18:18", "request": {"action": "move", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "09897416a5c4", "cmd": "mouse", "game_time_before": 3785, "step": "click", "wall": "2026-12-30T02:18:18", "request": {"action": "click", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "dff6cd55ddbb", "cmd": "mouse", "game_time_before": 3797, "step": "move", "wall": "2026-12-30T02:18:19", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "8daa96cff093", "cmd": "raw-key", "game_time_before": 3807, "step": "press-f8", "wall": "2026-12-30T02:18:19", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "189c71a77cd8", "cmd": "frame", "game_time_before": 3827, "game_time_after": 3829, "step": "manual-after", "wall": "2026-12-30T02:18:20"}
+{"action": "8a86fe53be84", "cmd": "raw-key", "game_time_before": 3833, "step": "press-f7", "wall": "2026-12-30T02:18:21", "request": {"action": "click", "key": "key.keyboard.f7"}}
+{"action": "2daf9e7a5dae", "cmd": "mouse", "game_time_before": 3842, "step": "move", "wall": "2026-12-30T02:18:21", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "e23d980556c4", "cmd": "raw-key", "game_time_before": 3855, "step": "press-f8", "wall": "2026-12-30T02:18:22", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "9762395fb6c4", "cmd": "frame", "game_time_before": 3873, "game_time_after": 3874, "step": "manual-return", "wall": "2026-12-30T02:18:22"}
+{"action": "369a36e4dd54", "cmd": "mouse", "game_time_before": 3986, "step": "swap-back", "wall": "2026-12-30T02:18:28", "request": {"action": "move", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "ac8d241ee474", "cmd": "settle", "game_time_before": 3988, "game_time_after": 3990, "step": "swap-back", "wall": "2026-12-30T02:18:28"}
+{"action": "422f86087834", "cmd": "mouse", "game_time_before": 3991, "step": "swap-back", "wall": "2026-12-30T02:18:28", "request": {"action": "hold", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "ca3bb0db51ef", "cmd": "settle", "game_time_before": 3992, "game_time_after": 3993, "step": "swap-back", "wall": "2026-12-30T02:18:28"}
+{"action": "b7d07d9362d7", "cmd": "mouse", "game_time_before": 3994, "step": "swap-back", "wall": "2026-12-30T02:18:29", "request": {"action": "up", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "94612f3cdc9a", "cmd": "mouse", "game_time_before": 4009, "step": "move", "wall": "2026-12-30T02:18:29", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "40f935ed3882", "cmd": "raw-key", "game_time_before": 4019, "step": "press-f8", "wall": "2026-12-30T02:18:30", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "1ec2f4d2ebc8", "cmd": "frame", "game_time_before": 4038, "game_time_after": 4040, "step": "swap-back", "wall": "2026-12-30T02:18:31"}
+{"action": "7b98bfb52690", "cmd": "mouse", "game_time_before": 4044, "step": "place-bread-back", "wall": "2026-12-30T02:18:31", "request": {"action": "move", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "ed7af920bcd5", "cmd": "settle", "game_time_before": 4045, "game_time_after": 4048, "step": "place-bread-back", "wall": "2026-12-30T02:18:31"}
+{"action": "c3323fbed139", "cmd": "mouse", "game_time_before": 4049, "step": "place-bread-back", "wall": "2026-12-30T02:18:31", "request": {"action": "hold", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "74c07c5ddcd2", "cmd": "settle", "game_time_before": 4051, "game_time_after": 4052, "step": "place-bread-back", "wall": "2026-12-30T02:18:31"}
+{"action": "712256cccba8", "cmd": "mouse", "game_time_before": 4053, "step": "place-bread-back", "wall": "2026-12-30T02:18:32", "request": {"action": "up", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "af4fd2308d95", "cmd": "mouse", "game_time_before": 4068, "step": "move", "wall": "2026-12-30T02:18:32", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "e6b3b972a8f6", "cmd": "raw-key", "game_time_before": 4077, "step": "press-f8", "wall": "2026-12-30T02:18:33", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "dfb142d49501", "cmd": "frame", "game_time_before": 4097, "game_time_after": 4098, "step": "restored-second", "wall": "2026-12-30T02:18:34"}
+{"action": "cf3d4e1eef5a", "cmd": "raw-key", "game_time_before": 4101, "step": "press-f7", "wall": "2026-12-30T02:18:34", "request": {"action": "click", "key": "key.keyboard.f7"}}
+{"action": "0e1bfaa514f8", "cmd": "mouse", "game_time_before": 4111, "step": "move", "wall": "2026-12-30T02:18:34", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "5aab654fb648", "cmd": "raw-key", "game_time_before": 4120, "step": "press-f8", "wall": "2026-12-30T02:18:35", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "d0a8b177958d", "cmd": "frame", "game_time_before": 4139, "game_time_after": 4140, "step": "close-covered", "wall": "2026-12-30T02:18:36"}
+{"action": "efadb5d1c1f6", "cmd": "raw-key", "game_time_before": 4261, "step": "back", "wall": "2026-12-30T02:18:42", "request": {"action": "click", "key": "key.keyboard.escape"}}
+{"action": "da7c5746a589", "cmd": "key", "game_time_before": 4296, "step": "key", "wall": "2026-12-30T02:18:44", "request": {"action": "click", "exact": false, "mapping": "key.inventory"}}
+{"action": "bdc5c2d56f6b", "cmd": "mouse", "game_time_before": 4308, "step": "move", "wall": "2026-12-30T02:18:44", "request": {"action": "move", "button": 0, "x": 170.0, "y": 292.0}}
+{"action": "35dea203518d", "cmd": "raw-key", "game_time_before": 4317, "step": "press-f8", "wall": "2026-12-30T02:18:45", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "82f19733184e", "cmd": "frame", "game_time_before": 4337, "game_time_after": 4338, "step": "closed-covered", "wall": "2026-12-30T02:18:46"}
+{"action": "6fffa5dacffd", "cmd": "raw-key", "game_time_before": 4344, "step": "back", "wall": "2026-12-30T02:18:46", "request": {"action": "click", "key": "key.keyboard.escape"}}
+{"action": "b515d6389fc0", "cmd": "command", "game_time_before": 4358, "step": "cmd", "wall": "2026-12-30T02:18:47", "request": {"command": "gamerule sendCommandFeedback true"}}
+{"action": "8b8e664be34c", "cmd": "command", "game_time_before": 4362, "step": "cmd", "wall": "2026-12-30T02:18:47", "request": {"command": "data get entity @s Inventory"}}
+{"action": "60acc559f7a2", "cmd": "command", "game_time_before": 4367, "step": "cmd", "wall": "2026-12-30T02:18:47", "request": {"command": "data get entity @e[type=minecraft:villager,sort=nearest,limit=1] Offers.Recipes[2]"}}
+{"action": "3038da90d814", "cmd": "command", "game_time_before": 4371, "step": "cmd", "wall": "2026-12-30T02:18:47", "request": {"command": "gamerule sendCommandFeedback false"}}
+{"action": "ec77609cb74c", "cmd": "key", "game_time_before": 4416, "step": "key", "wall": "2026-12-30T02:18:50", "request": {"action": "click", "exact": false, "mapping": "key.inventory"}}
+{"action": "6560557707d0", "cmd": "raw-key", "game_time_before": 4428, "step": "press-f8", "wall": "2026-12-30T02:18:50", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "fdfef900a010", "cmd": "frame", "game_time_before": 4449, "game_time_after": 4451, "step": "settled", "wall": "2026-12-30T02:18:51"}
+{"action": "8f58d73a9ad4", "cmd": "raw-key", "game_time_before": 4705, "step": "back", "wall": "2026-12-30T02:19:04", "request": {"action": "click", "key": "key.keyboard.escape"}}
+{"action": "aee123277261", "cmd": "key", "game_time_before": 4721, "step": "key", "wall": "2026-12-30T02:19:05", "request": {"action": "click", "exact": false, "mapping": "key.hotbar.9"}}
+{"action": "6755688b9dc1", "cmd": "command", "game_time_before": 4733, "step": "cmd", "wall": "2026-12-30T02:19:06", "request": {"command": "tp @s 70.5 80 0.5 -0.0 11.30993247402037"}}
+{"action": "b599c0dfed3b", "cmd": "key", "game_time_before": 4754, "step": "key", "wall": "2026-12-30T02:19:07", "request": {"action": "click", "exact": false, "mapping": "key.use"}}
+{"action": "73bac9987d78", "cmd": "mouse", "game_time_before": 4769, "step": "diagnose-offer", "wall": "2026-12-30T02:19:07", "request": {"action": "move", "button": 0, "x": 225.0, "y": 164.0}}
+{"action": "92a1b36b7aac", "cmd": "settle", "game_time_before": 4771, "game_time_after": 4774, "step": "diagnose-offer", "wall": "2026-12-30T02:19:07"}
+{"action": "d41cccfa607a", "cmd": "mouse", "game_time_before": 4775, "step": "diagnose-offer", "wall": "2026-12-30T02:19:08", "request": {"action": "hold", "button": 0, "x": 225.0, "y": 164.0}}
+{"action": "1301a2a686ff", "cmd": "settle", "game_time_before": 4776, "game_time_after": 4777, "step": "diagnose-offer", "wall": "2026-12-30T02:19:08"}
+{"action": "e5e1e1a7c3a6", "cmd": "mouse", "game_time_before": 4778, "step": "diagnose-offer", "wall": "2026-12-30T02:19:08", "request": {"action": "up", "button": 0, "x": 225.0, "y": 164.0}}
+{"action": "ae6d2757ef64", "cmd": "mouse", "game_time_before": 4792, "step": "diagnose-bread", "wall": "2026-12-30T02:19:08", "request": {"action": "move", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "1eacd6316289", "cmd": "settle", "game_time_before": 4794, "game_time_after": 4796, "step": "diagnose-bread", "wall": "2026-12-30T02:19:09"}
+{"action": "66dc6d2da197", "cmd": "mouse", "game_time_before": 4797, "step": "diagnose-bread", "wall": "2026-12-30T02:19:09", "request": {"action": "hold", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "53338de9d5db", "cmd": "settle", "game_time_before": 4798, "game_time_after": 4799, "step": "diagnose-bread", "wall": "2026-12-30T02:19:09"}
+{"action": "52c68fb36089", "cmd": "mouse", "game_time_before": 4802, "step": "diagnose-bread", "wall": "2026-12-30T02:19:09", "request": {"action": "up", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "d62dc5370582", "cmd": "raw-key", "game_time_before": 4816, "step": "press-f7", "wall": "2026-12-30T02:19:10", "request": {"action": "click", "key": "key.keyboard.f7"}}
+{"action": "51913d749795", "cmd": "mouse", "game_time_before": 4825, "step": "move", "wall": "2026-12-30T02:19:10", "request": {"action": "move", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "44cdc95db386", "cmd": "raw-key", "game_time_before": 4837, "step": "press-f8", "wall": "2026-12-30T02:19:11", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "140d8f6085d5", "cmd": "frame", "game_time_before": 4855, "game_time_after": 4857, "step": "split-start", "wall": "2026-12-30T02:19:12"}
+{"action": "dcad05f00dca", "cmd": "mouse", "game_time_before": 4860, "step": "down", "wall": "2026-12-30T02:19:12", "request": {"action": "down", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "90ffe4f616f6", "cmd": "raw-key", "game_time_before": 4869, "step": "press-f8", "wall": "2026-12-30T02:19:12", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "0cbb07f0dce6", "cmd": "frame", "game_time_before": 4889, "game_time_after": 4890, "step": "split-press", "wall": "2026-12-30T02:19:13"}
+{"action": "cc4a3f2dfe6a", "cmd": "mouse", "game_time_before": 4894, "step": "up", "wall": "2026-12-30T02:19:14", "request": {"action": "up", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "76e73ee7a751", "cmd": "raw-key", "game_time_before": 4904, "step": "press-f8", "wall": "2026-12-30T02:19:14", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "a7dca8ea5618", "cmd": "frame", "game_time_before": 4925, "game_time_after": 4927, "step": "split-release", "wall": "2026-12-30T02:19:15"}
+{"action": "6a2e44fd5f16", "cmd": "raw-key", "game_time_before": 4930, "step": "press-f7", "wall": "2026-12-30T02:19:15", "request": {"action": "click", "key": "key.keyboard.f7"}}
+{"action": "fed6c5bd0fb6", "cmd": "mouse", "game_time_before": 4940, "step": "move", "wall": "2026-12-30T02:19:16", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "7c1e970060d9", "cmd": "raw-key", "game_time_before": 4949, "step": "press-f8", "wall": "2026-12-30T02:19:16", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "fba5e9e19f92", "cmd": "frame", "game_time_before": 4970, "game_time_after": 4972, "step": "split-return", "wall": "2026-12-30T02:19:17"}
+{"action": "a4a093545ddd", "cmd": "mouse", "game_time_before": 5086, "step": "undo", "wall": "2026-12-30T02:19:23", "request": {"action": "move", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "e8e2a2483f89", "cmd": "settle", "game_time_before": 5089, "game_time_after": 5091, "step": "undo", "wall": "2026-12-30T02:19:23"}
+{"action": "616c77e43b65", "cmd": "mouse", "game_time_before": 5091, "step": "undo", "wall": "2026-12-30T02:19:23", "request": {"action": "hold", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "798ef5417157", "cmd": "settle", "game_time_before": 5093, "game_time_after": 5094, "step": "undo", "wall": "2026-12-30T02:19:23"}
+{"action": "3470f92ff4ee", "cmd": "mouse", "game_time_before": 5096, "step": "undo", "wall": "2026-12-30T02:19:24", "request": {"action": "up", "button": 0, "x": 326.0, "y": 142.0}}
+{"action": "1fb6d8146f6c", "cmd": "mouse", "game_time_before": 5110, "step": "putback", "wall": "2026-12-30T02:19:24", "request": {"action": "move", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "82b4785c1469", "cmd": "settle", "game_time_before": 5112, "game_time_after": 5114, "step": "putback", "wall": "2026-12-30T02:19:24"}
+{"action": "51dfa0732c9f", "cmd": "mouse", "game_time_before": 5115, "step": "putback", "wall": "2026-12-30T02:19:25", "request": {"action": "hold", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "4ce7a486a4da", "cmd": "settle", "game_time_before": 5117, "game_time_after": 5118, "step": "putback", "wall": "2026-12-30T02:19:25"}
+{"action": "e9674f21e022", "cmd": "mouse", "game_time_before": 5119, "step": "putback", "wall": "2026-12-30T02:19:25", "request": {"action": "up", "button": 0, "x": 315.0, "y": 247.0}}
+{"action": "9134dd254801", "cmd": "mouse", "game_time_before": 5134, "step": "move", "wall": "2026-12-30T02:19:26", "request": {"action": "move", "button": 0, "x": 170.0, "y": 89.0}}
+{"action": "3e0792966fb3", "cmd": "raw-key", "game_time_before": 5145, "step": "press-f8", "wall": "2026-12-30T02:19:26", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "a1a1733e5756", "cmd": "frame", "game_time_before": 5166, "game_time_after": 5167, "step": "final-input", "wall": "2026-12-30T02:19:27"}
+{"action": "d214c7e4c7a3", "cmd": "raw-key", "game_time_before": 5171, "step": "back", "wall": "2026-12-30T02:19:27", "request": {"action": "click", "key": "key.keyboard.escape"}}
+{"action": "54ac4509fd05", "cmd": "command", "game_time_before": 5205, "step": "cmd", "wall": "2026-12-30T02:19:29", "request": {"command": "gamerule sendCommandFeedback true"}}
+{"action": "556ced787c01", "cmd": "command", "game_time_before": 5211, "step": "cmd", "wall": "2026-12-30T02:19:29", "request": {"command": "data get entity @s Inventory"}}
+{"action": "0bdd9bf86c73", "cmd": "command", "game_time_before": 5215, "step": "cmd", "wall": "2026-12-30T02:19:30", "request": {"command": "data get entity @e[type=minecraft:villager,sort=nearest,limit=1] Offers.Recipes[2]"}}
+{"action": "fa9d161c3aae", "cmd": "command", "game_time_before": 5220, "step": "cmd", "wall": "2026-12-30T02:19:30", "request": {"command": "gamerule sendCommandFeedback false"}}
+{"action": "4eeed8f236fb", "cmd": "key", "game_time_before": 5244, "step": "key", "wall": "2026-12-30T02:19:31", "request": {"action": "click", "exact": false, "mapping": "key.inventory"}}
+{"action": "b19d967b0a5f", "cmd": "mouse", "game_time_before": 5257, "step": "move", "wall": "2026-12-30T02:19:32", "request": {"action": "move", "button": 0, "x": 100.0, "y": 276.0}}
+{"action": "c45b1390dd35", "cmd": "raw-key", "game_time_before": 5267, "step": "press-f8", "wall": "2026-12-30T02:19:32", "request": {"action": "click", "key": "key.keyboard.f8"}}
+{"action": "5edfc908bc10", "cmd": "frame", "game_time_before": 5287, "game_time_after": 5289, "step": "final", "wall": "2026-12-30T02:19:33"}
+{"action": "5967e9ba6905", "cmd": "raw-key", "game_time_before": 5294, "step": "back", "wall": "2026-12-30T02:19:34", "request": {"action": "click", "key": "key.keyboard.escape"}}
+{"action": "5c184f3f0cad", "cmd": "release-all", "game_time_before": 5308, "step": "release", "wall": "2026-12-30T02:19:34", "request": {}}
+{"action": "1ea390796e63", "cmd": "close", "game_time_before": 5310, "step": "end", "wall": "2026-12-30T02:19:34", "request": {}}

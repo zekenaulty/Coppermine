@@ -1,0 +1,25 @@
+--- a/TradeCover.java
++++ b/TradeCover.java
+@@ -7 +7,2 @@
+-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
++import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
++import net.minecraft.client.gui.components.events.GuiEventListener;
+@@ -93 +94 @@
+-        if (code == GLFW.GLFW_KEY_F8 && (e.getScreen() instanceof MerchantScreen || e.getScreen() instanceof InventoryScreen)) {
++        if (code == GLFW.GLFW_KEY_F8 && e.getScreen() instanceof AbstractContainerScreen<?>) {
+@@ -127,0 +129,15 @@
++    }
++
++    // A direct screen click skips NeoForge's mouse events. Consume it before vanilla's slots.
++    @SubscribeEvent
++    public void shield(ScreenEvent.Init.Pre e) {
++        if (!(e.getScreen() instanceof MerchantScreen s)) return;
++        e.addListener(new GuiEventListener() {
++            @Override public boolean mouseClicked(double x, double y, int button) {
++                if (!current(s)) return false;
++                observe("shield-click-" + button, (int) x, (int) y);
++                return true;
++            }
++            @Override public void setFocused(boolean value) {}
++            @Override public boolean isFocused() { return false; }
++        });

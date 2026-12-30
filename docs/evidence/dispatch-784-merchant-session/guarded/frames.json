@@ -1,0 +1,949 @@
+{
+  "open": {
+    "frameTick": 1443,
+    "action": "091f8fb214e4",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 1424,
+      "event": "sample",
+      "id": 1,
+      "cursor": "-",
+      "inventory": {
+        "0": "minecraft:emerald*12",
+        "1": "minecraft:bread*6"
+      },
+      "covered": false,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": -1,
+      "selected": 0,
+      "price": "minecraft:emerald*1",
+      "result": "minecraft:brick*10",
+      "uses": 0,
+      "slot0": "-",
+      "slot1": "-",
+      "slot2": "-"
+    }
+  },
+  "before": {
+    "frameTick": 1500,
+    "action": "016943515e3f",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 1480,
+      "event": "sample",
+      "id": 1,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6"
+      },
+      "covered": false,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 0,
+      "slot0": "minecraft:emerald*12",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    },
+    "sha256": "39854913be1372fc0e40638a52462d0b6166d3f7766767f140be988032f11934"
+  },
+  "during": {
+    "frameTick": 1603,
+    "action": "0a0aa615745f",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 1585,
+      "event": "sample",
+      "id": 1,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6"
+      },
+      "covered": true,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 0,
+      "slot0": "minecraft:emerald*12",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    },
+    "sha256": "b69795d8342a1f7d8eeb1410558ff150eee7c602847c9711e25f8c77c01c237a"
+  },
+  "mouse-guard": {
+    "frameTick": 1648,
+    "action": "abbea526914f",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 1630,
+      "event": "sample",
+      "id": 1,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6"
+      },
+      "covered": true,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": 0,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 0,
+      "slot0": "minecraft:emerald*12",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    }
+  },
+  "hotkey-guard": {
+    "frameTick": 1680,
+    "action": "64f449fbc2ff",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 1662,
+      "event": "sample",
+      "id": 1,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6"
+      },
+      "covered": true,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": 0,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 0,
+      "slot0": "minecraft:emerald*12",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    }
+  },
+  "output-guard": {
+    "frameTick": 1723,
+    "action": "cdad7ea77463",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 1704,
+      "event": "sample",
+      "id": 1,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6"
+      },
+      "covered": true,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": 2,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 0,
+      "slot0": "minecraft:emerald*12",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    },
+    "sha256": "cad1a48aeefb9e31a78b2f5875f3d7d7b3cbdce40a2966973bada34421d4f12c"
+  },
+  "output-key": {
+    "frameTick": 1755,
+    "action": "9fb1bcd04656",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 1736,
+      "event": "sample",
+      "id": 1,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6"
+      },
+      "covered": true,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": 2,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 0,
+      "slot0": "minecraft:emerald*12",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    }
+  },
+  "after": {
+    "frameTick": 1796,
+    "action": "a9e237e48313",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 1778,
+      "event": "sample",
+      "id": 1,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6"
+      },
+      "covered": false,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 0,
+      "slot0": "minecraft:emerald*12",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    },
+    "sha256": "a363835a93b2f8816cb1f00a6dd16773bfab417515949fe88fdfb41d8be5f295"
+  },
+  "direct-guard": {
+    "frameTick": 2087,
+    "action": "c445c2e00c01",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 2068,
+      "event": "sample",
+      "id": 1,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6"
+      },
+      "covered": true,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": 0,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 0,
+      "slot0": "minecraft:emerald*12",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    },
+    "sha256": "9fdad13475e3b391207be9a95d1fd38e6864e2c22ade2abc6676fca209ed54e7"
+  },
+  "direct-return": {
+    "frameTick": 2128,
+    "action": "d8691e773978",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 2110,
+      "event": "sample",
+      "id": 1,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6"
+      },
+      "covered": false,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 0,
+      "slot0": "minecraft:emerald*12",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    }
+  },
+  "cursor-before": {
+    "frameTick": 2271,
+    "action": "4025a120a5ba",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 2253,
+      "event": "sample",
+      "id": 1,
+      "cursor": "minecraft:bread*6",
+      "inventory": {},
+      "covered": false,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 0,
+      "slot0": "minecraft:emerald*12",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    }
+  },
+  "cursor-during": {
+    "frameTick": 2312,
+    "action": "ff4f9906f63c",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 2294,
+      "event": "sample",
+      "id": 1,
+      "cursor": "minecraft:bread*6",
+      "inventory": {},
+      "covered": true,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 0,
+      "slot0": "minecraft:emerald*12",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    },
+    "sha256": "d2882adff55a7ff37b60e0daac00e5224ff3aedc447ae1b30bc3861d81b492f8"
+  },
+  "cursor-mouse": {
+    "frameTick": 2358,
+    "action": "6b0fe61dc722",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 2341,
+      "event": "sample",
+      "id": 1,
+      "cursor": "minecraft:bread*6",
+      "inventory": {},
+      "covered": true,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": 0,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 0,
+      "slot0": "minecraft:emerald*12",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    }
+  },
+  "cursor-after": {
+    "frameTick": 2403,
+    "action": "4e41dff1ba92",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 2383,
+      "event": "sample",
+      "id": 1,
+      "cursor": "minecraft:bread*6",
+      "inventory": {},
+      "covered": false,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 0,
+      "slot0": "minecraft:emerald*12",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    },
+    "sha256": "4ad4216e104abbadf2817421546943407fdedddcb079751dfca054373800db24"
+  },
+  "ready": {
+    "frameTick": 2618,
+    "action": "59c94369ee39",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 2598,
+      "event": "sample",
+      "id": 1,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6"
+      },
+      "covered": false,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 0,
+      "slot0": "minecraft:emerald*12",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    }
+  },
+  "bought": {
+    "frameTick": 2682,
+    "action": "ff19593756f5",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 2664,
+      "event": "sample",
+      "id": 1,
+      "cursor": "coppermine:barrel_drawer*1",
+      "inventory": {
+        "1": "minecraft:bread*6"
+      },
+      "covered": false,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "minecraft:emerald*6",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    },
+    "sha256": "3dacfcffd461389e0f40cc277655f5282e3fb2121c5860d492e0a144db7fe43b"
+  },
+  "unspent": {
+    "frameTick": 2845,
+    "action": "b9e4fd387141",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 2824,
+      "event": "sample",
+      "id": 1,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6",
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": false,
+      "session": 1,
+      "sameMenu": true,
+      "screenRef": 1253238540,
+      "menuRef": 1514518072,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "minecraft:emerald*6",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    },
+    "sha256": "ee0c9ef7e59a932a2a4b5261adc3a65ee76ffd5278ac11ed4ce8469bf6a12859"
+  },
+  "closed": {
+    "frameTick": 2926,
+    "action": "e64f3a1df728",
+    "screen": "BeltScreen",
+    "sample": {
+      "tick": 2908,
+      "event": "sample",
+      "id": 2,
+      "cursor": "-",
+      "inventory": {
+        "0": "minecraft:emerald*6",
+        "1": "minecraft:bread*6",
+        "9": "coppermine:barrel_drawer*1"
+      }
+    },
+    "sha256": "42a3ebac61195a77823505da8da3ab03afbe6fe9fff79f026434600313408543"
+  },
+  "reopened": {
+    "frameTick": 3365,
+    "action": "3f049b43abaf",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 3344,
+      "event": "sample",
+      "id": 3,
+      "cursor": "-",
+      "inventory": {
+        "0": "minecraft:emerald*6",
+        "1": "minecraft:bread*6",
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": false,
+      "session": 2,
+      "sameMenu": true,
+      "screenRef": 2051457456,
+      "menuRef": 1654775146,
+      "hover": -1,
+      "selected": 0,
+      "price": "minecraft:emerald*1",
+      "result": "minecraft:brick*10",
+      "uses": 0,
+      "slot0": "-",
+      "slot1": "-",
+      "slot2": "-"
+    }
+  },
+  "second-input": {
+    "frameTick": 3424,
+    "action": "d4177af77e77",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 3404,
+      "event": "sample",
+      "id": 3,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6",
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": false,
+      "session": 2,
+      "sameMenu": true,
+      "screenRef": 2051457456,
+      "menuRef": 1654775146,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "minecraft:emerald*6",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    }
+  },
+  "transfer-open": {
+    "frameTick": 3546,
+    "action": "7fd201260df5",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 3527,
+      "event": "sample",
+      "id": 3,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6",
+        "4": "minecraft:emerald*6",
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": false,
+      "session": 2,
+      "sameMenu": true,
+      "screenRef": 2051457456,
+      "menuRef": 1654775146,
+      "hover": 0,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "-",
+      "slot1": "-",
+      "slot2": "-"
+    },
+    "sha256": "808f3302e423d75f2deb22c504b40fc90c9aab9b870763ba05ca4ecb0ae1e3ec"
+  },
+  "back-in-input": {
+    "frameTick": 3702,
+    "action": "8829c316d3bc",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 3684,
+      "event": "sample",
+      "id": 3,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6",
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": false,
+      "session": 2,
+      "sameMenu": true,
+      "screenRef": 2051457456,
+      "menuRef": 1654775146,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "minecraft:emerald*6",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    }
+  },
+  "manual-before": {
+    "frameTick": 3768,
+    "action": "fb9078a63f13",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 3750,
+      "event": "sample",
+      "id": 3,
+      "cursor": "minecraft:bread*6",
+      "inventory": {
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": true,
+      "session": 2,
+      "sameMenu": true,
+      "screenRef": 2051457456,
+      "menuRef": 1654775146,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "minecraft:emerald*6",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    }
+  },
+  "manual-after": {
+    "frameTick": 3827,
+    "action": "189c71a77cd8",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 3808,
+      "event": "sample",
+      "id": 3,
+      "cursor": "minecraft:emerald*6",
+      "inventory": {
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": true,
+      "session": 2,
+      "sameMenu": true,
+      "screenRef": 2051457456,
+      "menuRef": 1654775146,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "minecraft:bread*6",
+      "slot1": "-",
+      "slot2": "-"
+    }
+  },
+  "manual-return": {
+    "frameTick": 3873,
+    "action": "9762395fb6c4",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 3855,
+      "event": "sample",
+      "id": 3,
+      "cursor": "minecraft:emerald*6",
+      "inventory": {
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": false,
+      "session": 2,
+      "sameMenu": true,
+      "screenRef": 2051457456,
+      "menuRef": 1654775146,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "minecraft:bread*6",
+      "slot1": "-",
+      "slot2": "-"
+    }
+  },
+  "swap-back": {
+    "frameTick": 4038,
+    "action": "1ec2f4d2ebc8",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 4020,
+      "event": "sample",
+      "id": 3,
+      "cursor": "minecraft:bread*6",
+      "inventory": {
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": false,
+      "session": 2,
+      "sameMenu": true,
+      "screenRef": 2051457456,
+      "menuRef": 1654775146,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "minecraft:emerald*6",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    }
+  },
+  "restored-second": {
+    "frameTick": 4097,
+    "action": "dfb142d49501",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 4078,
+      "event": "sample",
+      "id": 3,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6",
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": false,
+      "session": 2,
+      "sameMenu": true,
+      "screenRef": 2051457456,
+      "menuRef": 1654775146,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "minecraft:emerald*6",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    }
+  },
+  "close-covered": {
+    "frameTick": 4139,
+    "action": "d0a8b177958d",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 4121,
+      "event": "sample",
+      "id": 3,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6",
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": true,
+      "session": 2,
+      "sameMenu": true,
+      "screenRef": 2051457456,
+      "menuRef": 1654775146,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "minecraft:emerald*6",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    },
+    "sha256": "a0146d45fa9d2857f0903e3522287cce9a32a78f4c2c0ac0f17a2d24dc0b83dc"
+  },
+  "closed-covered": {
+    "frameTick": 4337,
+    "action": "82f19733184e",
+    "screen": "BeltScreen",
+    "sample": {
+      "tick": 4318,
+      "event": "sample",
+      "id": 4,
+      "cursor": "-",
+      "inventory": {
+        "0": "minecraft:emerald*6",
+        "1": "minecraft:bread*6",
+        "9": "coppermine:barrel_drawer*1"
+      }
+    }
+  },
+  "settled": {
+    "frameTick": 4449,
+    "action": "fdfef900a010",
+    "screen": "BeltScreen",
+    "sample": {
+      "tick": 4429,
+      "event": "sample",
+      "id": 5,
+      "cursor": "-",
+      "inventory": {
+        "0": "minecraft:emerald*6",
+        "1": "minecraft:bread*6",
+        "9": "coppermine:barrel_drawer*1"
+      }
+    }
+  },
+  "split-start": {
+    "frameTick": 4855,
+    "action": "140d8f6085d5",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 4838,
+      "event": "sample",
+      "id": 6,
+      "cursor": "minecraft:bread*6",
+      "inventory": {
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": true,
+      "session": 3,
+      "sameMenu": true,
+      "screenRef": 316243277,
+      "menuRef": 1146677674,
+      "hover": 0,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "minecraft:emerald*6",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    }
+  },
+  "split-press": {
+    "frameTick": 4889,
+    "action": "0cbb07f0dce6",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 4870,
+      "event": "sample",
+      "id": 6,
+      "cursor": "minecraft:bread*6",
+      "inventory": {
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": true,
+      "session": 3,
+      "sameMenu": true,
+      "screenRef": 316243277,
+      "menuRef": 1146677674,
+      "hover": 0,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "minecraft:emerald*6",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    },
+    "sha256": "3d2dd1944c72fe757303b02e3321ae08766d3e25a79b4d234a022c7d2ba8c37d"
+  },
+  "split-release": {
+    "frameTick": 4925,
+    "action": "a7dca8ea5618",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 4905,
+      "event": "sample",
+      "id": 6,
+      "cursor": "minecraft:emerald*6",
+      "inventory": {
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": true,
+      "session": 3,
+      "sameMenu": true,
+      "screenRef": 316243277,
+      "menuRef": 1146677674,
+      "hover": 0,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "minecraft:bread*6",
+      "slot1": "-",
+      "slot2": "-"
+    },
+    "sha256": "fb51ca9fef4526945827989ab61abf4feb9718c7c824e96bb3fccfe831634765"
+  },
+  "split-return": {
+    "frameTick": 4970,
+    "action": "fba5e9e19f92",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 4950,
+      "event": "sample",
+      "id": 6,
+      "cursor": "minecraft:emerald*6",
+      "inventory": {
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": false,
+      "session": 3,
+      "sameMenu": true,
+      "screenRef": 316243277,
+      "menuRef": 1146677674,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "minecraft:bread*6",
+      "slot1": "-",
+      "slot2": "-"
+    },
+    "sha256": "b4aeb2baafb2d58d1693fca775c0f87b0f211a950def18035c673a473c09b0b2"
+  },
+  "final-input": {
+    "frameTick": 5166,
+    "action": "a1a1733e5756",
+    "screen": "MerchantScreen",
+    "sample": {
+      "tick": 5146,
+      "event": "sample",
+      "id": 6,
+      "cursor": "-",
+      "inventory": {
+        "1": "minecraft:bread*6",
+        "9": "coppermine:barrel_drawer*1"
+      },
+      "covered": false,
+      "session": 3,
+      "sameMenu": true,
+      "screenRef": 316243277,
+      "menuRef": 1146677674,
+      "hover": -1,
+      "selected": 2,
+      "price": "minecraft:emerald*6",
+      "result": "coppermine:barrel_drawer*1",
+      "uses": 1,
+      "slot0": "minecraft:emerald*6",
+      "slot1": "-",
+      "slot2": "coppermine:barrel_drawer*1"
+    }
+  },
+  "final": {
+    "frameTick": 5287,
+    "action": "5edfc908bc10",
+    "screen": "BeltScreen",
+    "sample": {
+      "tick": 5268,
+      "event": "sample",
+      "id": 7,
+      "cursor": "-",
+      "inventory": {
+        "0": "minecraft:emerald*6",
+        "1": "minecraft:bread*6",
+        "9": "coppermine:barrel_drawer*1"
+      }
+    },
+    "sha256": "663e381df112026fda9f1dd037df2fe2c766d348f38e44bfaec23035636f57e3"
+  }
+}
