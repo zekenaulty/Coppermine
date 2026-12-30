@@ -26,6 +26,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -36,6 +37,40 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 @PrefixGameTestTemplate(false)
 public final class ConstructionWorkshopGameTests {
     private static final String BATCH = "construction_workshops";
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void rotatedWorkshopSamplesKeepCranksOnTheirAxles(GameTestHelper h) {
+        var axis = BlockStateProperties.AXIS;
+        var side = BlockStateProperties.FACING;
+        for (var facing : Direction.Plane.HORIZONTAL) {
+            var right = facing.getClockWise();
+            var mill = ConstructionPlan.preset("mill_house", false, false, true).oriented(facing);
+            var gear = part(mill, 'G');
+            var crank = part(mill, 'Y');
+            h.assertTrue(AllBlocks.COGWHEEL.has(gear.sample()) && gear.sample().getValue(axis) == Direction.Axis.Y
+                && gear.offset().equals(part(mill, 'M').offset().relative(facing))
+                && AllBlocks.HAND_CRANK.has(crank.sample()) && crank.sample().getValue(side) == Direction.UP
+                && crank.offset().equals(gear.offset().above()), "floor mill " + facing);
+
+            var mixer = ConstructionPlan.preset("mix_house", false, false).oriented(facing);
+            var drive = part(mixer, 'G');
+            h.assertTrue(drive.sample().getValue(axis) == Direction.Axis.Y
+                && drive.offset().equals(part(mixer, 'I').offset().relative(right))
+                && part(mixer, 'K').sample().getValue(side) == Direction.DOWN
+                && part(mixer, 'K').offset().equals(drive.offset().below()), "mixer " + facing);
+
+            var press = ConstructionPlan.preset("press_house", false, false).oriented(facing);
+            var head = part(press, 'H');
+            h.assertTrue(head.sample().getValue(BlockStateProperties.HORIZONTAL_FACING).getAxis() == right.getAxis()
+                && part(press, 'X').sample().getValue(side) == right
+                && part(press, 'X').offset().equals(head.offset().relative(right)), "press " + facing);
+        }
+        h.succeed();
+    }
+
+    private static ConstructionPlan.Cell part(List<ConstructionPlan.Cell> cells, char symbol) {
+        return cells.stream().filter(c -> c.symbol() == symbol).findFirst().orElseThrow();
+    }
 
     private static final class Shop {
         final GameTestHelper h;
@@ -267,7 +302,7 @@ public final class ConstructionWorkshopGameTests {
         var plan = tier == 1 ? ConstructionPlan.preset(family.name(), false, false)
                 : WorkshopPlan.of(family, tier, tier == 2 ? "water" : tier == 3 ? "automatic"
                         : WorkshopPlan.specialty(family)).plan();
-        return plan.oriented(facing).stream().filter(c -> c.symbol() == symbol).findFirst().orElseThrow();
+        return part(plan.oriented(facing), symbol);
     }
 
     private static MillUpgrade.Choice action(Shop s, int action) {

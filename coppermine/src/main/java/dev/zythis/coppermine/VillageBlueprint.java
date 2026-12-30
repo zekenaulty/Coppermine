@@ -49,7 +49,7 @@ enum VillageBlueprint {
             List.of("RRRRR", "R...R", "R...R", "R...R", "RRRRR"))),
     GARDEN("Village growing beds", "Harvest", 1024, 1024, 200, 80,
         () -> new ItemStack(GardenContent.CROP_POT.get()), List.of(
-            List.of("FFFFF", "FFWFF", "FFFFF"),
+            List.of("FOOOF", "FOWOF", "FOOOF"),
             List.of("ACCCA", "ACACA", "ACCCA"),
             List.of("AAAAA", "AAAAA", "AAAAA"))),
     DEPOT("Public receiving depot", "Building", 2048, 2048, 300, 120,
@@ -148,7 +148,8 @@ enum VillageBlueprint {
             case 'P' -> "fence or wall post";
             case 'L' -> "lantern or soul lantern";
             case 'R' -> "roof plank, slab, or stair";
-            case 'W' -> hot ? "soul sand" : "still water";
+            case 'O' -> hot ? "soul sand bed" : "farmland · till dirt with a hoe";
+            case 'W' -> hot ? "soul sand in the centre" : "water source in the centre";
             case 'C' -> hot ? "mature Nether wart above soul sand" : "ripe crop above farmland";
             case 'B' -> "barrel";
             case 'D' -> "Create Depot";
@@ -179,6 +180,7 @@ enum VillageBlueprint {
             case 'P' -> Blocks.OAK_FENCE.defaultBlockState();
             case 'L' -> Blocks.LANTERN.defaultBlockState();
             case 'R' -> Blocks.SPRUCE_SLAB.defaultBlockState();
+            case 'O' -> (hot ? Blocks.SOUL_SAND : Blocks.FARMLAND).defaultBlockState();
             case 'W' -> (hot ? Blocks.SOUL_SAND : Blocks.WATER).defaultBlockState();
             case 'C' -> hot ? Blocks.NETHER_WART.defaultBlockState().setValue(net.minecraft.world.level.block.NetherWartBlock.AGE, 3)
                 : Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 7);
@@ -213,7 +215,8 @@ enum VillageBlueprint {
         return switch (symbol) {
             case 'A' -> state.getCollisionShape(level, pos).isEmpty() && state.getFluidState().isEmpty();
             case 'Q' -> AllBlocks.DEPOT.has(state) || AllBlocks.BASIN.has(state);
-            case 'F', 'Z' -> (symbol == 'Z' && basinHeater(state)) || gardenSoil(level, pos, state) || ((state.is(BlockTags.PLANKS)
+            // Beds retain the historical floor check. The crop above still requires its own soil.
+            case 'F', 'Z', 'O' -> (symbol == 'Z' && basinHeater(state)) || gardenSoil(level, pos, state) || ((state.is(BlockTags.PLANKS)
                 || state.is(Blocks.COBBLESTONE) || state.is(Blocks.STONE_BRICKS) || state.is(Blocks.SMOOTH_STONE)
                 || state.is(Blocks.POLISHED_BLACKSTONE_BRICKS) || state.is(Blocks.END_STONE_BRICKS)
                 || state.is(Blocks.CUT_SANDSTONE) || state.is(Blocks.TERRACOTTA))

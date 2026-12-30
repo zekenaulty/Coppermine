@@ -1,6 +1,9 @@
 package dev.zythis.coppermine.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.zythis.coppermine.Blueprints;
+import dev.zythis.coppermine.GardenStep;
 import dev.zythis.coppermine.ConstructionPlan;
 import dev.zythis.coppermine.WaterMillPlan;
 import dev.zythis.coppermine.WorkshopLot;
@@ -15,6 +18,9 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -30,11 +36,12 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 /** The world is the progress bar. Read loaded client cells only and never place preview blocks. */
 @EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
 public final class BlueprintGuide {
-    private record Work(ConstructionPlan.Cell cell, BlockPos pos, boolean replace, boolean blocked) {}
+    private record Work(ConstructionPlan.Cell cell, BlockPos pos, boolean replace, boolean blocked, boolean growing) {}
     private static CompoundTag current;
     private static ConstructionPlan plan;
     private static Direction facing;
     private static List<ConstructionPlan.Cell> cells;
+    private static List<BlockPos> beds = List.of();
     private static final List<Work> work = new ArrayList<>();
     private static BlockPos corner;
     private static AABB footprint;
@@ -74,6 +81,7 @@ public final class BlueprintGuide {
         boolean moved = !origin.equals(corner) || direction != facing;
         if (direction != facing) {
             cells = plan.oriented(direction);
+            beds = cells.stream().filter(c -> c.symbol() == 'O').map(ConstructionPlan.Cell::offset).toList();
             if (upgrade && current.getInt("Layer") >= 0)
                 cells = cells.stream().filter(c -> c.offset().getY() == current.getInt("Layer")).toList();
         }
@@ -95,12 +103,15 @@ public final class BlueprintGuide {
                     unloaded = true;
                     continue;
                 }
-                if (cell.matches(mc.level, pos)) continue;
+                // Inspection historically accepts paving below a missing crop. Show the usable
+                // soil instead, including on old sheets, and leave a tilled bed alone.
+                if (cell.symbol() == 'O' ? GardenStep.prepared(mc.level, pos) : cell.matches(mc.level, pos)) continue;
                 var state = mc.level.getBlockState(pos);
+                boolean growing = cell.symbol() == 'C' && GardenStep.at(mc.level, pos.below()) == GardenStep.WAIT;
                 boolean swap = upgrade && current.getInt("Target") <= 2
                     && WaterMillPlan.starterCrank(lot, pos, state, current.getString("Design"));
                 boolean blocked = upgrade && !state.isAir() && !swap;
-                work.add(new Work(cell, pos, upgrade ? swap : !state.isAir() && !state.canBeReplaced(), blocked));
+                work.add(new Work(cell, pos, upgrade ? swap : !growing && !state.isAir() && !state.canBeReplaced(), blocked, growing));
             }
         }
         if (upgrade && work.isEmpty()) {
@@ -114,6 +125,14 @@ public final class BlueprintGuide {
             .min(java.util.Comparator.comparingInt(w -> Math.abs(w.pos.getY() - hit.getY()))).orElse(null);
         String legend = upgrade ? "Blue · add    Gold · swap crank    Red · check"
             : "Blue · add    Gold · replace    Red · clear";
+        if (!beds.isEmpty() && hit != null && (focus == null || GardenStep.isBed(focus.cell.symbol()))) {
+            for (var bed : beds) {
+                var soil = corner.offset(bed);
+                if (hit.getX() != soil.getX() || hit.getZ() != soil.getZ() || !mc.level.hasChunkAt(soil)) continue;
+                hint = "Y " + soil.getY() + "   " + GardenStep.at(mc.level, soil).hint;
+                return true;
+            }
+        }
         hint = focus == null ? legend
             : "Y " + focus.pos.getY() + "   " + (focus.blocked ? "Check obstruction · Review with book"
                 : focus.cell.clearance() ? "Clear passage"
@@ -140,16 +159,21 @@ public final class BlueprintGuide {
         var ghost = new WrenchPreviewClient.FadedVertexConsumer(buffers.getBuffer(type), .55f);
         var renderer = mc.getBlockRenderer();
         for (var w : work) {
-            if (w.blocked) continue;
+            if (w.blocked || w.growing) continue;
             var state = w.cell.sample();
-            if (state.getRenderShape() != RenderShape.MODEL || !event.getFrustum().isVisible(new AABB(w.pos))) continue;
+            if (w.cell.clearance() || !event.getFrustum().isVisible(new AABB(w.pos))) continue;
             pose.pushPose();
             pose.translate(w.pos.getX() + .5, w.pos.getY() + .5, w.pos.getZ() + .5);
             pose.scale(1.009f, 1.009f, 1.009f);
             pose.translate(-.5, -.5, -.5);
-            renderer.getModelRenderer().renderModel(pose.last(), ghost, state, renderer.getBlockModel(state),
-                w.replace ? 1f : .45f, .86f, w.replace ? .35f : 1f, LightTexture.FULL_BRIGHT,
-                OverlayTexture.NO_OVERLAY, ModelData.EMPTY, type);
+            // Lift the tilled surface just above a full dirt or paving block.
+            if (w.replace && state.is(Blocks.FARMLAND)) pose.translate(0, 1 / 16f, 0);
+            if (w.cell.symbol() == 'W' && state.is(Blocks.WATER)) water(mc, pose, ghost);
+            if (state.getRenderShape() == RenderShape.MODEL)
+                renderer.getModelRenderer().renderModel(pose.last(), ghost, state, renderer.getBlockModel(state),
+                    w.replace ? 1f : .45f, .86f, w.replace ? .35f : 1f, LightTexture.FULL_BRIGHT,
+                    OverlayTexture.NO_OVERLAY, ModelData.EMPTY, type);
+            BlueprintParts.render(state, pose, ghost, w.replace);
             pose.popPose();
         }
         buffers.endBatch(type);
@@ -184,6 +208,16 @@ public final class BlueprintGuide {
         }
         pose.popPose();
         buffers.endBatch(RenderType.lines());
+    }
+
+    // Fluid blocks have no baked block model. Mark the source without simulating flow.
+    private static void water(Minecraft mc, PoseStack pose, VertexConsumer ghost) {
+        var sprite = mc.getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(ResourceLocation.withDefaultNamespace("block/water_still"));
+        for (int i = 0; i < 4; i++) {
+            int x = i < 2 ? 0 : 1, z = i == 1 || i == 2 ? 1 : 0;
+            ghost.addVertex(pose.last(), x, 1, z).setColor(55, 145, 255, 255).setUv(sprite.getU(x), sprite.getV(z))
+                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(pose.last(), 0, 1, 0);
+        }
     }
 
     @SubscribeEvent static void hud(RenderGuiEvent.Post event) {

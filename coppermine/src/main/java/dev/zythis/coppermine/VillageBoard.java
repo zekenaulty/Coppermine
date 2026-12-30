@@ -53,7 +53,7 @@ final class VillageBoard {
         Map.entry("wash_house", "Build a 5×4 wash house. Close the trough before adding water. Set iron fines on the depot and crouch-use the crank for washed grain."),
         Map.entry("blast_house", "Build a 5×4 blast house. Fit the stop, hood and Sealed Blast Grate before the crank. Never pour lava. Crouch-use the crank to fire sand into glass on the depot."),
         Map.entry("canopy", "Raise a roof over an open meeting space from the plan."),
-        Map.entry("garden", "Lay out the growing beds from the plan and raise their crops."),
+        Map.entry("garden", "Pave three blocks at each end. Grow eight crops around the centre."),
         Map.entry("depot", "Build the covered public receiving depot from the plan."),
         Map.entry("ore_mill", "Build the ore mill. A powered Cobble Crucible must supply all three milling passes."),
         Map.entry("ore_crusher", "Build the crushing plant. The two-pass gravel column must supply the paired rolls."),
@@ -289,7 +289,8 @@ final class VillageBoard {
         if (!project.getString("Dimension").equals(level.dimension().location().toString())) return place + " · in another world";
         var cells = VillageCommissions.cells(project);
         if (cells.stream().anyMatch(cell -> !level.hasChunkAt(cell.pos()))) return place;
-        long done = cells.stream().filter(cell -> VillageBlueprint.matches(level, cell)).count();
+        long done = cells.stream().filter(cell -> cell.symbol() == 'O'
+            ? GardenStep.prepared(level, cell.pos()) : VillageBlueprint.matches(level, cell)).count();
         return place + " · " + done + " of " + cells.size() + " blocks match.";
     }
 
