@@ -128,13 +128,13 @@ public final class MillUpgradeScreen extends Screen {
         if (data.hasUUID("Fitting"))
             fitting = button("Fit 2 funnels", RIGHT, 48, 116, "See the cost of a pair for your next workshop.",
                 () -> minecraft.setScreen(new FittingScreen()));
-        prev = button("Prev", RIGHT, 188, 43, "Previous page", () -> turn(page - 1));
-        next = button("Next", 261, 188, 43, "Next page", () -> turn(page + 1));
+        prev = button("Prev", RIGHT, 189, 43, "Previous page", () -> turn(page - 1));
+        next = button("Next", 261, 189, 43, "Next page", () -> turn(page + 1));
         var alternate = data.getString("Alternative");
         if (!alternate.isBlank())
-            button(fit(alternate, 104), 8, 188, 112, "View the other plan for this site.\n" + alternate, () -> choose(22));
+            button(fit(alternate, 104), 8, 189, 112, "View the other plan for this site.\n" + alternate, () -> choose(22));
         if (data.contains("Bench"))
-            button("Clockmaker", 8, 188, 112, "Build the side bench for your first Precision Mechanism.", () ->
+            button("Clockmaker", 8, 189, 112, "Build the side bench for your first Precision Mechanism.", () ->
                 minecraft.setScreen(new MillUpgradeScreen(data.getCompound("Bench"), this)));
         if (data.getBoolean("ReadOnly")) {
             if (parent != null) button("Workshop", 8, 211, 82, "Return to the workshop.", () -> minecraft.setScreen(parent));
@@ -303,7 +303,7 @@ public final class MillUpgradeScreen extends Screen {
         centered(g, "Layer " + layer, 64, 48);
         centered(g, "Y " + (data.getInt("GroundY") + layer), 64, 58);
         int x = left + GRID_X, y = top + GRID_Y;
-        StationUi.well(g, x - 2, y - 2, 112, 112);
+        StationUi.well(g, x - 2, y - 2, 111, 111);
         for (int i = 0; i < 9; i++) for (int j = 0; j < 9; j++) {
             int cx = x + i * STEP + 5, cy = y + j * STEP + 5;
             g.fill(cx, cy, cx + 1, cy + 1, StationUi.COPPER);
@@ -314,7 +314,7 @@ public final class MillUpgradeScreen extends Screen {
             g.fill(cx, cy, cx + STEP - 1, cy + STEP - 1, cell.mark.fill);
             g.drawCenteredString(font, cell.mark.symbol, cx + 5, cy + 2, cell.mark.ink);
         }
-        centered(g, "Front", 64, 181);
+        centered(g, "Front", 64, 180);
         if (data.getString("Alternative").isBlank() && !data.contains("Bench"))
             centered(g, "Scroll for layers", 64, 193);
     }
