@@ -63,6 +63,14 @@ building a request. This example should print a transparent job with zero guide 
 the sprite flag is false or the declaration is absent, stop before spending. The standalone
 study also needs its locked provider even for a prompt preview.
 
+For the oak door, run the same dry run with `art-and-assets/copper-canvas/plans/pilot-506.json`
+and the configured style reference. The object expands into two jobs. Only the linked upper
+and lower block textures use the magenta layout guide. The inventory face declares its own
+`sprite` and `item_policy` and uses `alone` to exclude the block guide instructions.
+Check for four clear upper panes in two rows and a clear outer margin on the drawing and
+each edition. A historical explicit target bypasses face expansion and still needs a policy
+before repainting. Do not copy the declaration to another wood or a shared copper sprite.
+
 A new independent consumer needs renderer evidence and model and texture hashes in
 `canvas_item_sheet.REVIEWED`. Verify the parent and exact layer, look for other consumers,
 tint providers and client rendering hooks, and identify the previous master pair if it exists.
