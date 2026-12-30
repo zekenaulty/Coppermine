@@ -1493,6 +1493,32 @@ class PlanTest(unittest.TestCase):
         self.sources = FakeSources({"minecraft:block/grass_block_top": grey, "create:block/gearbox": texture(),
                                     "minecraft:block/stone": texture()})
 
+    def test_review_uses_paint_outputs_and_never_expands_an_empty_plan_to_all_masters(self):
+        plan = self.root / "plan.json"
+        args = argparse.Namespace(plan=plan, only=None, out=self.root / "review.png", per_page=0)
+        face = "minecraft:block/dirt"
+        door = ["test:block/top", "test:block/bottom"]
+        for name in [face, *door, "minecraft:block/stone"]:
+            self.library.save_master(name, texture(), dict(kind="guided", wrap=False, style="study"))
+        art = mock.Mock()
+        art.entries.return_value = [dict(target=door[0], kind="door", bottom=door[1])]
+        with mock.patch.object(canvas, "Library", return_value=self.library), \
+                mock.patch.object(copper_canvas, "Sources", return_value=FakeSources({})), \
+                mock.patch.object(copper_canvas, "Art", return_value=art):
+            plan.write_text(json.dumps(dict(style="study", jobs=[dict(object="test:block/door")])))
+            with contextlib.redirect_stdout(io.StringIO()) as log:
+                self.assertEqual(copper_canvas.review(args), 0)
+            self.assertIn("2 masters", log.getvalue())
+            args.out = self.root / "empty.png"
+            plan.write_text(json.dumps(dict(jobs=[dict(kind="derive", target=face)])))
+            self.assertEqual(copper_canvas.review(args), 1)
+            self.assertFalse(args.out.exists())
+            args.only = [face]
+            self.assertEqual(copper_canvas.review(args), 0)
+            plan.write_text(json.dumps(dict(style="other", jobs=[dict(kind="guided", target=face)])))
+            with self.assertRaisesRegex(ValueError, "style"):
+                copper_canvas.review(args)
+
     def test_images_are_labelled_in_prompt_order(self):
         entry = {"target": "create:block/gearbox", "kind": "guided", "brief": "a gearbox",
                  "anchors": ["minecraft:block/stone"]}

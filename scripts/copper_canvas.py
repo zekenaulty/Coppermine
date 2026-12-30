@@ -4055,11 +4055,22 @@ def review(args):
     paint plan's targets; --per-page splits the sheet into numbered pages (OUT-001.png ...)."""
     library, sources = canvas.Library(), Sources()
     only = set(args.only or [])
+    planned = set()
+    expected_style = None
     if args.plan:
-        jobs = json.loads(Path(args.plan).read_text(encoding="utf-8"))["jobs"]
-        only |= {job["target"] for job in jobs if "target" in job and job.get("kind") not in ("recolor", "derive", "state")}
+        plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
+        planned = set(unit_resources(selected(plan, None)))
+        expected_style = plan.get("style")
+        only.update(planned)
+        if not only:  # masters treats an empty filter as the whole library
+            print("no masters")
+            return 1
     cells = []
     for record, path in masters(library, only or None):
+        resource = record["resource"]
+        if (resource in planned and expected_style and record.get("style")
+                and record["style"] != expected_style):
+            raise ValueError(f"{resource}: master style {record['style']} differs from plan style {expected_style}")
         try:
             source = sources.image(record["resource"])
         except KeyError:
