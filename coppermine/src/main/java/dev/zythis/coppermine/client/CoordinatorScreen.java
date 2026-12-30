@@ -175,6 +175,15 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         for (var entry : orders()) if (((CompoundTag)entry).getLong("Id")==selected) return (CompoundTag)entry;
         return new CompoundTag();
     }
+    private String selectedNotice() {
+        return menu.snapshot.getLong("SavedId")==0 ? menu.snapshot.getString("Notice") : "";
+    }
+    private String orderTip(CompoundTag row) {
+        long pending=row.getLong("Pending");
+        return row.getString("Status")+"\n"+pending+" pending at this station\n"
+            +"All orders for this item show the same total of paid output awaiting delivery."
+            +(pending==0 ? " Workers may still be making parts." : "");
+    }
     private List<String> variants() {
         if (draft.isEmpty() || !ItemStack.isSameItemSameComponents(draft,item(menu.snapshot,"Inspected"))) return List.of();
         return menu.snapshot.getList("Variants",Tag.TAG_STRING).stream().map(Tag::getAsString).toList();
@@ -334,10 +343,11 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             if (keep||once) line(g,"Units",108,150,32,StationUi.INK);
             var row=selectedRow();
             String notice=menu.snapshot.getString("Notice");
-            if(!row.isEmpty())line(g,!notice.isEmpty() && menu.snapshot.getLong("SavedId")==0
-                ?notice:row.getLong("Pending")+" pending",98,170,105,StationUi.MUTED);
-            if (!row.isEmpty()) line(g,row.getString("Status"),7,187,196,StationUi.INK);
-            else if(!notice.isEmpty()){
+            if (!row.isEmpty()) {
+                String message=selectedNotice();
+                line(g,message.isEmpty()?row.getLong("Pending")+" pending":message,98,170,105,StationUi.MUTED);
+                line(g,row.getString("Status"),7,187,196,StationUi.INK);
+            } else if(!notice.isEmpty()){
                 boolean delivered=once&&menu.snapshot.getLong("SavedId")>0&&notice.equals("Order saved");
                 line(g,delivered?"Delivered to belt supplies":notice,7,187,196,StationUi.INK);
             }
@@ -357,7 +367,11 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
                 tip(g,entries.getCompound(row).getString("Status"),x,y);
         } else if (x>=leftPos+6 && x<leftPos+206 && y>=topPos+35 && y<topPos+83) {
             var row=order(offset+(y-topPos-35)/16);
-            if(!row.isEmpty()) tip(g,row.getString("Status")+" · "+row.getLong("Pending")+" pending",x,y);
+            if(!row.isEmpty()) tip(g,orderTip(row),x,y);
+        } else if (x>=leftPos+98 && x<leftPos+203 && y>=topPos+166 && y<topPos+182) {
+            var row=selectedRow();
+            String message=selectedNotice();
+            if(!row.isEmpty()) tip(g,message.isEmpty()?orderTip(row):message,x,y);
         } else if (targetArea().contains(x,y)) tip(g,"Drag from JEI or click with a hotbar item. You keep the sample.",x,y);
         else if (x>=leftPos+6 && x<leftPos+168 && y>=topPos+126 && y<topPos+142) tip(g,recipe,x,y);
         else if (x>=leftPos+6 && x<leftPos+206 && y>=topPos+183 && y<topPos+198)
