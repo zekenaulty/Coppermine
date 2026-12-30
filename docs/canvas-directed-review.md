@@ -57,11 +57,52 @@ supply an initial observation. A current receipt makes no judgment about quality
   source review. No events means unassessed. No archive or ledger is opened or modified.
 * The runtime receipt binds the source, complete ZIP, member path and bytes, optional .mcmeta
   bytes or absence, edition, model and renderer IDs and file hashes, scene, state, required views,
-  crops, PNGs and capture sidecars. Capture JSON must include the runtime context shown in the
-  fixture, recorded at capture time. An older screenshot without that context needs a fresh capture.
-  Matching the declaration checks consistency. It cannot independently verify a client's active pack.
+  crops, PNGs and capture sidecars. The fixture's inline runtime declaration is for synthetic
+  examples only. Acquire McBotty frames as described below. Never annotate an older screenshot.
 * Drift suppresses the matched set's findings. Changed exports or frozen answers block reporting.
   Use a new batch for new evidence. Keep raw material and scorer outputs outside the repository.
+
+## Capture one stationary McBotty view
+
+Use an already prepared disposable client and a trusted private plan for an open scene. In each
+case set `"acquisition": "mcbotty"` and point each capture at a fresh directory under the plan,
+for example `"captures": {"front": "attempt-01/frame.png"}`. Keep the source ZIP in `pack`.
+Before launching, stage a byte-identical copy named `cc-<full lowercase ZIP SHA-256>.zip` as the
+only user pack with McBotty's existing `packs` command. Use a clean launch for each selection.
+
+Position the player and let the scene settle first. Use fixed first-person cameras, the same
+lighting, hidden HUD and frozen daylight and weather as in the pack scene. For each case and view run
+
+```sh
+python3 -B tools/mcbotty/directed_capture.py "$WORK/plan.json" "$ALIAS" front --game-dir "$QA_CLIENT"
+```
+
+The adapter calls the existing frame action. Its step is the digest of the context sampled before
+the request. The native sidecar stays intact. Only after checking the returned frame, tick range
+and a second sample does the adapter write a private `.capture.json` with the context, action ID
+and exact PNG and native JSON hashes. Prepare checks that binding again and matches member path,
+player pose, configured FOV, window, dimension, daylight, weather and underlying pack order across
+cases. Continue with the same independent first pass above. Never send capture folders to readers.
+
+A timeout, changing context, menu, failed reload check or incomplete frame earns no coverage.
+Keep failed attempts private. Retry in a new directory or omit the failed view from captures and
+crops on **both** sides before preparing. Leave it in required so it remains unassessed. Without
+a matched captured view and a planned crop there is no batch.
+
+This checks the selected copy, options, last logged resource stack and subsequent GUI atlas build.
+These are observations around the frame. The bridge cannot attest to the effective provider, camera
+projection, model, renderer, animation phase or subject visibility. The scorer supplies model and
+renderer identities and files, edition, scene, state and view, and checks the visible match separately.
+The receipt detects drift in trusted evidence. It does not authenticate the operator.
+
+For the offline acquisition regression run
+
+```sh
+python3 -B -m unittest discover -s scripts -p 'canvas_capture_test.py'
+```
+
+It uses the public synthetic pair, temporary pack staging and synthetic reload lines. Only bridge
+transport is mocked. No client, art library or reviewer is needed.
 
 ## Text-only pilot result
 

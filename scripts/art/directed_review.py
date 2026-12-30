@@ -45,12 +45,10 @@ def rectangle(box, size):
     return box
 
 
-def capture(path, binding):
+def capture(path):
     raw = path.read_bytes()
     meta = path.with_suffix(".json").read_bytes()
     info = json.loads(meta)
-    if binding is not None:
-        require(info.get("runtime") == binding, "capture context mismatch")
     with Image.open(BytesIO(raw)) as im:
         require(im.format == "PNG" and im.n_frames == 1 and im.convert("RGBA").getchannel("A").getextrema()
                 == (255, 255), "use a single opaque capture")
@@ -59,10 +57,11 @@ def capture(path, binding):
                 "mismatched capture or menu visible")
         # Start from pixels only. Even a plain PNG copy can carry filenames, prompts and EXIF.
         clean = Image.frombytes("RGB", im.size, im.convert("RGB").tobytes())
-    return clean, {"png": sha(raw), "sidecar": sha(meta), "size": size}
+    return clean, {"png": sha(raw), "sidecar": sha(meta), "size": size}, info
 
 
-def receipt(root, case, *, preparing=False):
+def runtime_inputs(root, case):
+    """Resolve the same private identities at acquisition, preparation and reporting."""
     required = case["required"]
     require(required and len(required) == len(set(required)) and set(required) <=
             {"front", "back", "side", "top", "bottom", "idle", "moving"}, "invalid required views")
@@ -70,7 +69,7 @@ def receipt(root, case, *, preparing=False):
             "unsupported public context")
     require(case["captures"] and set(case["captures"]) <= set(required), "invalid capture set")
     require(case["crops"] and set(case["crops"]) <= set(case["captures"]), "missing crop view")
-    record = {k: case[k] for k in ("texture", "member", "scene", "state", "class", "edition", "required", "crops")}
+    record = {k: case[k] for k in ("texture", "member", "scene", "state", "class", "edition")}
     for key in ("texture", "member", "scene", "state"):
         require(record[key].strip(), "missing identity")
     record["master"] = file_sha(root / case["master"])
@@ -86,10 +85,30 @@ def receipt(root, case, *, preparing=False):
         require(z.namelist().count(member) == 1 and z.namelist().count(meta) <= 1, "ambiguous or absent member")
         record["png"] = sha(z.read(member))
         record["mcmeta"] = sha(z.read(meta)) if meta in z.namelist() else None
+    return record
+
+
+def receipt(root, case):
+    assets = runtime_inputs(root, case)
+    record = dict(assets, required=case["required"], crops=case["crops"])
     images, record["views"] = {}, {}
     for view, filename in case["captures"].items():
-        binding = {k: record[k] for k in ("pack", "edition", "model", "renderer", "scene", "state")}
-        image, details = capture(root / filename, dict(binding, view=view) if preparing else None)
+        path = root / filename
+        image, details, info = capture(path)
+        if case.get("acquisition") == "mcbotty":
+            proof = path.with_suffix(".capture.json")
+            require(proof.is_file() and info.get("action"), "unassessed McBotty capture")
+            raw = proof.read_bytes()
+            stamp = json.loads(raw)
+            context = stamp["context"]
+            require(context["inputs"] == dict(assets, view=view) and info["step"] == fingerprint(context)
+                    and stamp["frame"] == details and stamp["action"] == info["action"],
+                    "unassessed McBotty capture")
+            details.update(acquisition=sha(raw), camera=context["camera"])
+        else:
+            require("action" not in info and "acquisition" not in case, "unassessed McBotty capture")
+            binding = {k: assets[k] for k in ("pack", "edition", "model", "renderer", "scene", "state")}
+            require(info.get("runtime") == dict(binding, view=view), "capture context mismatch")
         images[view] = image
         record["views"][view] = details
         if view in case["crops"]:
@@ -126,13 +145,13 @@ def prepare(root, plan, out):
     signatures, captures = set(), set()
     for alias, spec in plan["cases"].items():
         token = secrets.token_hex(16)
-        record, images[token] = receipt(root, spec, preparing=True)
+        record, images[token] = receipt(root, spec)
         for frame in record["views"].values():
             require(frame["sidecar"] not in captures, "reused capture")
             captures.add(frame["sidecar"])
-        match = {k: record[k] for k in ("texture", "class", "edition", "model", "renderer", "scene",
+        match = {k: record[k] for k in ("texture", "member", "class", "edition", "model", "renderer", "scene",
                                        "state", "required", "crops")}
-        match["views"] = {k: v["size"] for k, v in record["views"].items()}
+        match["views"] = {k: [v["size"], v.get("camera")] for k, v in record["views"].items()}
         signatures.add(fingerprint(match))
         cases[token] = {"alias": alias, "answer": spec["answer"], "expected": spec["expected"],
                         "record": record, "id": fingerprint(record)}
@@ -193,7 +212,7 @@ def review(root, plan, out, action, observations):
                 source = "current"
             record, images[token] = receipt(root, spec)
             current = fingerprint(record) == case["id"]
-        except (OSError, KeyError, ValueError, BadZipFile):
+        except (OSError, KeyError, TypeError, ValueError, BadZipFile):
             current = False
         report[token] = {"alias": case["alias"], "answer": case["answer"], "expected": case["expected"],
                          "source_review": source,
