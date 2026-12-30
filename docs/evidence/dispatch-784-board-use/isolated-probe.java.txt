@@ -1,0 +1,20 @@
+    @GameTest(template = "test_room")
+    public static void boardAdviceOnBothSheetTypes(GameTestHelper helper) {
+        var p = viewer(helper.getLevel(), "BoardHover");
+        for (boolean commission : new boolean[]{true, false}) {
+            var ticket = new CompoundTag();
+            var item = Blueprints.print(p, ticket, "Footpath lanterns", commission);
+            String title = (commission ? "Commission" : "Blueprint") + " · Footpath lanterns";
+            helper.assertTrue(item.getHoverName().getString().equals(title), "Wrong sheet title");
+            var lines = new ArrayList<Component>();
+            item.getItem().appendHoverText(item, net.minecraft.world.item.Item.TooltipContext.of(helper.getLevel()),
+                    lines, net.minecraft.world.item.TooltipFlag.NORMAL);
+            helper.assertTrue(lines.stream().map(Component::getString).toList().equals(List.of(
+                "Face into the site and use on the ground corner.",
+                "Select an empty hotbar slot to read a noticeboard.",
+                "Recover by crouch-using an empty hand near the corner.")), "Unexpected tooltip on " + title);
+            helper.assertTrue(item.getCount() == 1 && ticket.getUUID("Copy").equals(Blueprints.copy(item, p.getUUID())),
+                    "Hover changed " + title);
+        }
+        helper.succeed();
+    }

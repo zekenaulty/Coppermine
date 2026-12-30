@@ -1,0 +1,341 @@
+{
+  "runtimes": [
+    "75d32b1f613aae4269d5a02947a7e3ee8d556ec550bb2c35bd8600263ad3f366",
+    "c0699a582d4afc0a14b6b9dfd048056b149fcb6c31a6f9c8047e2e67571a1660"
+  ],
+  "samples": {
+    "issued": {
+      "client": {
+        "screen": "",
+        "gamemode": "survival",
+        "selected": 8,
+        "inventory": [
+          {
+            "empty": false,
+            "id": "coppermine:construction_blueprint",
+            "count": 1,
+            "damage": 0,
+            "max_damage": 0,
+            "slot": 0
+          }
+        ]
+      },
+      "server": [
+        "The time is 550",
+        "Dev has the following entity data: 0",
+        "Dev has the following entity data: 8",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"minecraft:custom_name\": '\"Commission · Footpath lanterns\"', \"minecraft:custom_data\": {Owner: <owner>, Copy: <same-copy>}}, id: \"coppermine:construction_blueprint\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <id>}}, id: \"coppermine:work_belt\"}]",
+        "Dev has the following entity data: {ContactDimension: \"minecraft:overworld\", BoardJob: {Requester: <requester>, Board: 549755813968L, Dimension: \"minecraft:overworld\", Job: \"walk\", Village: \"<village>\", Copy: <same-copy>}, Contact: <requester>}",
+        "[Dev] No item drops within 48",
+        "[Dev] Board intact"
+      ]
+    },
+    "empty": {
+      "client": {
+        "screen": "dev.zythis.coppermine.client.VillageBoardScreen",
+        "gamemode": "survival",
+        "selected": 8,
+        "inventory": [
+          {
+            "empty": false,
+            "id": "coppermine:construction_blueprint",
+            "count": 1,
+            "damage": 0,
+            "max_damage": 0,
+            "slot": 0
+          }
+        ]
+      },
+      "server": [
+        "The time is 1083",
+        "Dev has the following entity data: 0",
+        "Dev has the following entity data: 8",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"minecraft:custom_name\": '\"Commission · Footpath lanterns\"', \"minecraft:custom_data\": {Owner: <owner>, Copy: <same-copy>}}, id: \"coppermine:construction_blueprint\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <id>}}, id: \"coppermine:work_belt\"}]",
+        "Dev has the following entity data: {ContactDimension: \"minecraft:overworld\", BoardJob: {Requester: <requester>, Board: 549755813968L, Dimension: \"minecraft:overworld\", Job: \"walk\", Village: \"<village>\", Copy: <same-copy>}, Contact: <requester>}",
+        "[Dev] No item drops within 48",
+        "[Dev] Board intact"
+      ],
+      "target": [
+        2,
+        80,
+        0,
+        "north"
+      ],
+      "before_use_slot": 8,
+      "before_use_inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:construction_blueprint",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 0
+        }
+      ]
+    },
+    "held": {
+      "client": {
+        "screen": "",
+        "gamemode": "survival",
+        "selected": 0,
+        "inventory": []
+      },
+      "server": [
+        "The time is 1511",
+        "Dev has the following entity data: 0",
+        "Dev has the following entity data: 0",
+        "Dev has the following entity data: [{count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <id>}}, id: \"coppermine:work_belt\"}]",
+        "Dev has the following entity data: {ActiveProject: {Anchor: 549755813969L, Facing: \"south\", Village: \"<village>\", Blueprint: {Requester: <requester>, Board: 549755813968L, Dimension: \"minecraft:overworld\", Job: \"walk\", Village: \"<village>\", Copy: <same-copy>}, Dimension: \"minecraft:overworld\", Plan: \"WALK\", Marks: 256, OriginalSheet: {count: 1, components: {\"minecraft:custom_name\": '\"Commission · Footpath lanterns\"', \"minecraft:custom_data\": {Copy: <same-copy>, Owner: <owner>}}, id: \"coppermine:construction_blueprint\"}}, ContactDimension: \"minecraft:overworld\", Contact: <requester>}",
+        "[Dev] No item drops within 48",
+        "[Dev] Board intact"
+      ],
+      "target": [
+        2,
+        80,
+        0,
+        "north"
+      ],
+      "before_use_slot": 0,
+      "before_use_inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:construction_blueprint",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 0
+        }
+      ]
+    },
+    "recovered": {
+      "client": {
+        "screen": "dev.zythis.coppermine.client.VillageBoardScreen",
+        "gamemode": "survival",
+        "selected": 8,
+        "inventory": []
+      },
+      "server": [
+        "The time is 2198",
+        "Dev has the following entity data: 0",
+        "Dev has the following entity data: 8",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"minecraft:custom_name\": '\"Commission · Footpath lanterns\"', \"minecraft:custom_data\": {Owner: <owner>, Copy: <same-copy>}}, id: \"coppermine:construction_blueprint\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <id>}}, id: \"coppermine:work_belt\"}]",
+        "Dev has the following entity data: {ContactDimension: \"minecraft:overworld\", BoardJob: {Requester: <requester>, Board: 549755813968L, Dimension: \"minecraft:overworld\", Job: \"walk\", Village: \"<village>\", Copy: <same-copy>}, Contact: <requester>}",
+        "[Dev] No item drops within 48",
+        "[Dev] Board intact"
+      ],
+      "later_before_close": {
+        "screen": "dev.zythis.coppermine.client.VillageBoardScreen",
+        "inventory": []
+      }
+    },
+    "closed": {
+      "client": {
+        "screen": "",
+        "gamemode": "survival",
+        "selected": 8,
+        "inventory": [
+          {
+            "empty": false,
+            "id": "coppermine:construction_blueprint",
+            "count": 1,
+            "damage": 0,
+            "max_damage": 0,
+            "slot": 0
+          }
+        ]
+      },
+      "server": [
+        "The time is 2571",
+        "Dev has the following entity data: 0",
+        "Dev has the following entity data: 8",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"minecraft:custom_name\": '\"Commission · Footpath lanterns\"', \"minecraft:custom_data\": {Owner: <owner>, Copy: <same-copy>}}, id: \"coppermine:construction_blueprint\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <id>}}, id: \"coppermine:work_belt\"}]",
+        "Dev has the following entity data: {ContactDimension: \"minecraft:overworld\", BoardJob: {Requester: <requester>, Board: 549755813968L, Dimension: \"minecraft:overworld\", Job: \"walk\", Village: \"<village>\", Copy: <same-copy>}, Contact: <requester>}",
+        "[Dev] No item drops within 48",
+        "[Dev] Board intact"
+      ]
+    },
+    "reload": {
+      "client": {
+        "screen": "",
+        "gamemode": "survival",
+        "selected": 8,
+        "inventory": [
+          {
+            "empty": false,
+            "id": "coppermine:construction_blueprint",
+            "count": 1,
+            "damage": 0,
+            "max_damage": 0,
+            "slot": 0
+          }
+        ]
+      },
+      "server": [
+        "The time is 3272",
+        "Dev has the following entity data: 0",
+        "Dev has the following entity data: 8",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"minecraft:custom_name\": '\"Commission · Footpath lanterns\"', \"minecraft:custom_data\": {Owner: <owner>, Copy: <same-copy>}}, id: \"coppermine:construction_blueprint\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <id>}}, id: \"coppermine:work_belt\"}]",
+        "Dev has the following entity data: {ContactDimension: \"minecraft:overworld\", BoardJob: {Requester: <requester>, Board: 549755813968L, Dimension: \"minecraft:overworld\", Job: \"walk\", Village: \"<village>\", Copy: <same-copy>}, Contact: <requester>}",
+        "[Dev] No item drops within 48",
+        "[Dev] Board intact"
+      ]
+    },
+    "after-empty": {
+      "client": {
+        "screen": "dev.zythis.coppermine.client.VillageBoardScreen",
+        "gamemode": "survival",
+        "selected": 8,
+        "inventory": [
+          {
+            "empty": false,
+            "id": "coppermine:construction_blueprint",
+            "count": 1,
+            "damage": 0,
+            "max_damage": 0,
+            "slot": 0
+          }
+        ]
+      },
+      "server": [
+        "The time is 3652",
+        "Dev has the following entity data: 0",
+        "Dev has the following entity data: 8",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"minecraft:custom_name\": '\"Commission · Footpath lanterns\"', \"minecraft:custom_data\": {Owner: <owner>, Copy: <same-copy>}}, id: \"coppermine:construction_blueprint\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <id>}}, id: \"coppermine:work_belt\"}]",
+        "Dev has the following entity data: {ContactDimension: \"minecraft:overworld\", BoardJob: {Requester: <requester>, Board: 549755813968L, Dimension: \"minecraft:overworld\", Job: \"walk\", Village: \"<village>\", Copy: <same-copy>}, Contact: <requester>}",
+        "[Dev] No item drops within 48",
+        "[Dev] Board intact"
+      ],
+      "target": [
+        2,
+        80,
+        0,
+        "north"
+      ],
+      "before_use_slot": 8,
+      "before_use_inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:construction_blueprint",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 0
+        }
+      ]
+    }
+  },
+  "feedback": [
+    "Plan anchored. Use paper on an idle Artisan to build. Crouch-use an empty hand within two blocks of the corner to recover it.",
+    "Recovered the blueprint. Work already built stays in place."
+  ],
+  "views": {
+    "tip-before": {
+      "frame": {
+        "action": "4aa71155cb57",
+        "cmd": "frame",
+        "game_time_after": 989,
+        "game_time_before": 987,
+        "image": "tip-before.png",
+        "step": "tip-before",
+        "wall": "2026-12-30T06:43:35"
+      },
+      "sha256": "ec7b19ad624e92f4f18736b3d85b19d8983de29a514cedfa34426e16cb2428fb"
+    },
+    "empty": {
+      "frame": {
+        "action": "7848dfe3390c",
+        "cmd": "frame",
+        "game_time_after": 1073,
+        "game_time_before": 1071,
+        "image": "empty.png",
+        "step": "empty",
+        "wall": "2026-12-30T06:43:39"
+      },
+      "sha256": "f85d5adada1ae6d397121cd2441f79f78a7e275edbbcd4e8177ec8b75cccabd9"
+    },
+    "held": {
+      "frame": {
+        "action": "4cf8bb59606e",
+        "cmd": "frame",
+        "game_time_after": 1495,
+        "game_time_before": 1492,
+        "image": "held.png",
+        "step": "held",
+        "wall": "2026-12-30T06:44:00"
+      },
+      "sha256": "132f94556823c9d99864b2ef85fb0616e5efb96ce0cf6e74ee7dc0aef29ce861"
+    },
+    "recover": {
+      "frame": {
+        "action": "fde710d5aa1a",
+        "cmd": "frame",
+        "game_time_after": 2127,
+        "game_time_before": 2125,
+        "image": "recover.png",
+        "step": "recover",
+        "wall": "2026-12-30T06:44:32"
+      },
+      "sha256": "1ef457a74ea3a3b4fda406424f102def1f23c9e9db39a586bdb8d074e30bf89a"
+    },
+    "recovered": {
+      "frame": {
+        "action": "0eb2855e6a74",
+        "cmd": "frame",
+        "game_time_after": 2185,
+        "game_time_before": 2183,
+        "image": "recovered.png",
+        "step": "recovered",
+        "wall": "2026-12-30T06:44:35"
+      },
+      "sha256": "ffdb5fb2180cf0aaa888a08e4ee7e3a35928675dd2a883dd17c53f1fb20153f9"
+    },
+    "closed": {
+      "frame": {
+        "action": "7d3c9002126b",
+        "cmd": "frame",
+        "game_time_after": 2562,
+        "game_time_before": 2561,
+        "image": "closed.png",
+        "step": "closed",
+        "wall": "2026-12-30T06:44:54"
+      },
+      "sha256": "897096497feb073bdc2ee0b6a10cf65187d7c61340612977a9321de025600e6b"
+    },
+    "tooltip": {
+      "frame": {
+        "action": "cc5134293599",
+        "cmd": "frame",
+        "game_time_after": 3557,
+        "game_time_before": 3556,
+        "image": "tooltip.png",
+        "step": "tooltip",
+        "wall": "2026-12-30T06:47:28"
+      },
+      "sha256": "3aa1279042eae2d8ac8da82614b441f03319c0ca8582ffdcc8f0ac067dd794a3"
+    },
+    "after-empty": {
+      "frame": {
+        "action": "313555602992",
+        "cmd": "frame",
+        "game_time_after": 3641,
+        "game_time_before": 3640,
+        "image": "after-empty.png",
+        "step": "after-empty",
+        "wall": "2026-12-30T06:47:33"
+      },
+      "sha256": "e35f439d8ea693e15655a29cb35e7e9762271e0c898a1ab15c39e6fbc1a48181"
+    },
+    "personal-sample": {
+      "frame": {
+        "action": "e0e85cac4638",
+        "cmd": "frame",
+        "game_time_after": 369,
+        "game_time_before": 368,
+        "image": "personal-sample.png",
+        "step": "personal-sample",
+        "wall": "2026-12-30T06:48:25"
+      },
+      "sha256": "f09cf0028a2726db8a9fc60a9b27ee6405a6a62112c20897c2c50378a36b5a0e"
+    }
+  }
+}
