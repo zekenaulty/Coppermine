@@ -339,9 +339,14 @@ public final class WorkshopCoordinator {
             long stock=ProductionSettings.physical(ws,table.getLevel(),j.target);
             long pending=ProductionSettings.pending(ws,table.getLevel(),j.target);
             String status=reasons.getOrDefault(j.orderId,"Queued");
-            var working=attached.stream().filter(w->w.stationJob()!=null && w.stationJob().station.equals(stationId)
-                    && w.stationJob().orderId==j.orderId).findFirst();
-            if(working.isPresent()) {
+            var working=attached.stream().filter(w->{
+                var job=w.stationJob();
+                if(job==null || !job.station.equals(stationId) || job.orderId!=j.orderId)return false;
+                // Pause is reported before unpaid assignments clear. Paid helpers can make a different product for this version.
+                return !entry.paused || (job.version==j.version && w.dispatchPaid());
+            }).findFirst();
+            if(entry.paused) status=working.isPresent()?"Paused · finishing paid work":"Paused";
+            else if(working.isPresent()) {
                 var w=working.get();
                 status=w.getName().getString()+" · "+w.stationJob().target.getHoverName().getString()+" · "+w.reportAction();
             } else if(j.keepStock && stock>=j.quantity) status="Stock satisfied";
@@ -360,7 +365,6 @@ public final class WorkshopCoordinator {
                     }
                 }
             }
-            if(entry.paused) status=working.isPresent()?"Paused · finishing paid work":"Paused";
             list.add(new OrderView(j.orderId,j.target.copy(),j.recipe,j.keepStock,j.quantity,entry.paused,stock,pending,status,j.once));
         }
         return list;
