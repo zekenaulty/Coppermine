@@ -44,7 +44,14 @@
     },
     "minecraft:item/oak_door": {
       "part": "Inventory representation of the full closed door, combining the upper windowed half and lower solid half in one icon.",
-      "direction": "Front-facing upright door icon with the same silhouette and hardware positions; its four panes stay flat magenta holes exactly where the shape has them."
+      "alone": true,
+      "sprite": true,
+      "item_policy": {
+        "parent": "minecraft:item/generated",
+        "layer0": "minecraft:item/oak_door",
+        "alpha_policy": "painted-cutout"
+      },
+      "direction": "Draw a single upright honey oak leaf with a clear transparent margin on every side. Leave four fully transparent window panes in two rows of two above the solid lower panels. Separate the panes with solid oak bars. Keep the iron hinges on the left and the ring pull on the right."
     }
   },
   "shared": [],
