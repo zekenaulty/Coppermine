@@ -1804,6 +1804,37 @@ def copy_meta(resource, sources, out):
     return True
 
 
+# Create 6.0.10 shifts a full face down one static sprite. Only these targets share
+# the Mechanical Belt renderer (#838). The bogey, casings and source faces do not.
+BELT_DYES = "white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black"
+BELT_SCROLLS = {
+    f"create:block/belt{dye}{slope}_scroll"
+    for dye in [""] + ["/" + colour for colour in BELT_DYES.split()]
+    for slope in ("", "_diagonal")
+}
+
+
+def write_still(resource, image, sources, out, size):
+    """Finish painted and recoloured stills at the same boundary, before writing their PNG."""
+    target = out / Sources.entry(resource)
+    if resource in BELT_SCROLLS:
+        if (sources.image(resource).size != (16, 32) or image.size != (size, size) or size % 4
+                or image.mode != "RGB" or Sources.entry(resource, suffix=".png.mcmeta") in sources.index
+                or target.with_suffix(".png.mcmeta").exists()):
+            raise ValueError(f"Unexpected Mechanical Belt sprite layout or metadata for {resource}")
+        # BeltRenderer and BeltVisual translate V by up to 1/2 (straight) or 3/8
+        # (incline) of the two-high target. Repeat a complete turn at that pitch,
+        # including the partial last turn, so the phase wrap has identical pixels.
+        pitch = size * 3 // 4 if resource.endswith("_diagonal_scroll") else size
+        turn = image if pitch == size else image.resize((size, pitch), Image.Resampling.LANCZOS)
+        image = Image.new(turn.mode, (size, 2 * size))
+        for y in range(0, image.height, pitch):
+            image.paste(turn, (0, y))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    image.save(target)
+    copy_meta(resource, sources, out)
+
+
 def masters(library, only=None):
     records = {}
     for record_path in sorted((library.root / "masters").glob("*/**/*.json")):
@@ -2813,10 +2844,7 @@ def pack(args):
                 continue
         image = still_edition(resource, record, path, library, sources, args.size, variants, cache=cache,
                               layers=layers)
-        target = out / Sources.entry(resource)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        image.save(target)
-        copy_meta(resource, sources, out)
+        write_still(resource, image, sources, out, args.size)
         if resource in GLOW:
             procedural.add(resource)
         written += 1
@@ -2831,10 +2859,7 @@ def pack(args):
                               sources.image(base_name).width * args.size // 16)
         if target_name in FRINGE_FIX:
             image = guides.despill(image, rounds=16, mask=guides.guide_pink)
-        target = out / Sources.entry(target_name)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        image.save(target)
-        copy_meta(target_name, sources, out)
+        write_still(target_name, image, sources, out, args.size)
         written += 1
     for target_name, base_name in recolored.items():
         if (args.only and target_name not in args.only and base_name not in args.only) \
@@ -2851,10 +2876,7 @@ def pack(args):
                 written += 1
                 continue
         image = edition(found[0], found[1], target_source.width * args.size // 16, target_source)
-        target = out / Sources.entry(target_name)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        image.save(target)
-        copy_meta(target_name, sources, out)
+        write_still(target_name, image, sources, out, args.size)
         written += 1
     for texture in sorted(FRAME_SHEETS):
         if (args.only and texture not in args.only) or not sources.has(texture) or sources.animation(texture) is None:
