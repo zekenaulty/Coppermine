@@ -381,7 +381,9 @@ final class VillageIndustry {
             CommissionSession.tell(player, "Wait for the dispatched golem to deliver the required cargo.");
             return 0;
         }
-        if (!RewardDelivery.giveToBackpack(player, entry.parcel())) {
+        var parcel = entry.parcel();
+        var receipt = RewardDelivery.giveWithReceipt(player, parcel);
+        if (receipt.isEmpty()) {
             CommissionSession.tell(player, "Make belt or backpack space for the matching reward before claiming.");
             return 0;
         }
@@ -399,7 +401,8 @@ final class VillageIndustry {
         Copperline.child(site, "Plots").putLongArray(project.getUUID("Id").toString(), space.stream().mapToLong(Long::longValue).toArray());
         registry.setDirty();
         Copperline.record(player, entry.fact());
-        CommissionSession.tell(player, plan.title() + " accepted · " + VillageCommissions.parcelLabel(entry.parcel()) + " · +" + entry.xp + " XP · +" + project.getInt("Marks")
+        CommissionSession.tell(player, plan.title() + " accepted · " + VillageCommissions.paidParcel(parcel, receipt.orElseThrow())
+            + " · +" + entry.xp + " XP · +" + project.getInt("Marks")
             + " " + entry.skill + " marks · +" + civic + " village XP and reputation · +" + job + " job XP and trust.");
         Blueprints.learn(player, entry.key(), entry.plan().title());
         ledger.remove(ACTIVE);

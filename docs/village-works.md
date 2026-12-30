@@ -144,6 +144,8 @@ Hold the sheet and look at the near corner. Face into the plot and rotate until 
 
 A completed structure uses up its blueprint. Open **any noticeboard in that village** or choose **Commissions** while trading there. Read who will receive trust, then choose **Inspect and claim**. You can leave your original board in place and collect elsewhere. Keep the plot loaded and leave room in your belt or backpack. If the parcel won't fit, make space and try again.
 
+Check the receipt beside the item name. It shows how many went to your **Work Belt** or **backpack**. If the reward split between them, the receipt lists both counts.
+
 - **Public works.** The trading resident can inspect. A board prefers your current village contact, then the blueprint requester, then another local adult. The inspector can be away from the board. The placement hint on an **Accepted** notice still refers to the blueprint requester.
 - **Specialist contracts.** Finish the required production and deliveries. A board or trader can pass the request to the original specialist while they are alive and loaded. Otherwise another loaded adult of that profession in the same village can inspect. Check the name and coordinates again if the inspector changes.
 - **Chat.** Crouch-use an eligible inspector with an empty main hand. Choose **Inspect and claim** for public work or **Inspect and claim industrial work** for a specialist contract.

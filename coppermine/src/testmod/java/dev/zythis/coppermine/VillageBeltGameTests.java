@@ -287,7 +287,7 @@ public class VillageBeltGameTests {
             helper.assertTrue(failed.stream().noneMatch(line -> line.contains(" accepted · "))
                 && failed.getLast().contains("Make belt or backpack room"), "failed inspection showed a receipt or hid retry advice");
             var receipt = plan.title + " accepted · " + VillageCommissions.parcelLabel(plan.reward.get())
-                + " · +384 XP · +256 Mining marks · +100 village rep · +40 trust.";
+                + " (1 to backpack) · +384 XP · +256 Mining marks · +100 village rep · +40 trust.";
             helper.assertTrue(paid.stream().anyMatch(line -> line.startsWith("[" + VillageBlueprint.MILL_HOUSE.title + " · "))
                 && paid.stream().anyMatch(line -> line.contains("[Open Mining"))
                 && paid.getLast().endsWith(receipt), "itemized receipt must follow the refreshed job offers and skill hint");
