@@ -16,6 +16,12 @@ Architectury 13.0.12 is required transitively through FTB Chunks. Its `NetworkAg
 
 On an Architectury update, recheck the field names, descriptors and initialization order. Retire this version-specific shim and its guard assertion if upstream protects registration. Keep the wire round trips and [dedicated checks](evidence/ultimine-813/README.md). A one-worker GameTest boot alone cannot exercise parallel registration.
 
+## Resident commissions (#784)
+
+`MerchantCommissionMixin` reads Minecraft 1.21.1's `MerchantMenu.trader` and holds a transient `CommissionSession` per container. The server checks the live trading player, entity, village and proximity. The physical noticeboard and resident share the existing production view and the `commission_choice` payload. A button ticket expires with its job, recipient or menu. No merchant slots or prices are patched.
+
+On Minecraft or NeoForge updates check the trader field, `ScreenEvent.Opening`, slot hover and mouse release handling. `ResidentTradeScreen` wraps only the ordinary merchant screen. Check with JEI present, payment in the input and a drag in progress. Run `commission_routes` and the existing board and blueprint checks.
+
 ## Workshop tier trials (#784)
 
 The [upgrade book](workshop-tiers.md) reads the same loaded Create 6.0.10 networks as the first mill. The mixer uses two 2× meshes to reach 32 RPM. The saw must deliver toward its rear Depot. The fan must push through the correct catalyst and terminate at the stone stop. The ordinary wheel must have a water current and be the only visible source of the starter line. Rear sockets accept compact drives or a correctly aligned shaft or horizontal gearbox on a loaded compact network. Check both network membership and the machine’s source direction before granting work.

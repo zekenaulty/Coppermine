@@ -40,7 +40,7 @@ public final class ResidentTradeScreen extends MerchantScreen {
     }
 
     private int tabX() { return (width - imageWidth) / 2; }
-    private int tabY() { return Math.max(0, (height - CommissionPanel.HEIGHT) / 2 - 18); }
+    private int tabY() { return Math.max(0, Math.min(topPos, height - CommissionPanel.HEIGHT) - 18); }
 
     @Override protected void init() {
         super.init();
@@ -61,7 +61,7 @@ public final class ResidentTradeScreen extends MerchantScreen {
     }
 
     private void openNotices() {
-        if (!held.isEmpty() || isQuickCrafting || !menu.getCarried().isEmpty()) return;
+        if (!commissions.visible || !held.isEmpty() || isQuickCrafting || !menu.getCarried().isEmpty()) return;
         hoveredSlot = null;
         setFocused(null);
         notices.panel.sync();

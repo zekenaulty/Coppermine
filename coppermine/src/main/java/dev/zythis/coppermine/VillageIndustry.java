@@ -202,7 +202,7 @@ final class VillageIndustry {
             var at = VillageSchematics.at(origin, cell.offset(), rotation);
             if (level.isOutsideBuildHeight(at) || !level.hasChunkAt(at) || !level.getWorldBorder().isWithinBounds(at)
                     || !IntegrationContent.mayModify(p, at, InteractionHand.MAIN_HAND)) {
-                Copperline.say(p, "Load the entire plot and check building access at " + at.toShortString() + ".");
+                CommissionSession.tell(p, "Load the entire plot and check building access at " + at.toShortString() + ".");
                 return false;
             }
         }
@@ -324,7 +324,7 @@ final class VillageIndustry {
         var plan = recognizePlan(player, entry, project);
         if (!allowed(player, plan, anchor, rotation)) return null;
         var errors = plan.cells().stream().filter(cell -> !cell.matches(level, anchor, rotation)).limit(5).toList();
-        for (var cell : errors) Copperline.say(player, VillageSchematics.at(anchor, cell.offset(), rotation).toShortString()
+        for (var cell : errors) CommissionSession.tell(player, VillageSchematics.at(anchor, cell.offset(), rotation).toShortString()
             + " needs " + cell.block() + (cell.properties().isEmpty() ? "" : " " + cell.state().rotate(rotation)));
         return errors.isEmpty() ? plan : null;
     }

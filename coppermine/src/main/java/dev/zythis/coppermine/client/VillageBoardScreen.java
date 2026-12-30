@@ -1,5 +1,6 @@
 package dev.zythis.coppermine.client;
 
+import dev.zythis.coppermine.CommissionSession;
 import dev.zythis.coppermine.VillageBoardContent;
 import dev.zythis.coppermine.VillageBoardMenu;
 import net.minecraft.client.gui.GuiGraphics;
@@ -10,7 +11,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import dev.zythis.coppermine.CommissionSession;
 
 @EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoardMenu> {

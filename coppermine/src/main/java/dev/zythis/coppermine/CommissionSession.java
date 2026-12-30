@@ -49,8 +49,12 @@ public final class CommissionSession {
     @SubscribeEvent static void tick(PlayerTickEvent.Post event) {
         if (event.getEntity() instanceof ServerPlayer player && player.containerMenu instanceof MerchantMenu menu) {
             var session = of(menu);
-            if (session != null && player.level().getGameTime() >= session.nextRefresh) session.refresh(player);
+            if (session != null) session.tick(player);
         }
+    }
+
+    void tick(ServerPlayer player) {
+        if (!acting && player.level().getGameTime() >= nextRefresh) refresh(player);
     }
 
     static void tell(ServerPlayer player, String text) {

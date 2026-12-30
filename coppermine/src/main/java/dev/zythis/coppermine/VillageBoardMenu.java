@@ -3,12 +3,14 @@ package dev.zythis.coppermine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 /**
  * The noticeboard's screen (#258). The server lists the jobs ({@link VillageBoard#snapshot}) and sends the list again
@@ -16,15 +18,13 @@ import net.minecraft.world.item.ItemStack;
  * commission's plan or cancel it, each through the commission's own command or accept path.
  */
 public final class VillageBoardMenu extends AbstractContainerMenu {
-    public static final String INSPECT_HINT = "Use a noticeboard in the same village. Check who will receive trust before claiming.";
+    static final String INSPECT_HINT = "Use a noticeboard in the same village. Check who will receive trust before claiming.";
     public static final int CANCEL_ACCEPTED = 1, PLAN = 2, CANCEL_ACTIVE = 3, INSPECT = 4, ACCEPT = 100;
-    private static final int REFRESH_TICKS = 20;
 
     public final BlockPos board;
     private final Player player;
-    private final net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension;
+    private final ResourceKey<Level> dimension;
     final CommissionSession commissions = new CommissionSession();
-    private long nextRefresh;
 
     VillageBoardMenu(int id, Inventory inventory, BlockPos board) {
         super(VillageBoardContent.MENU.get(), id);
@@ -50,10 +50,7 @@ public final class VillageBoardMenu extends AbstractContainerMenu {
 
     @Override public void broadcastChanges() {
         super.broadcastChanges();
-        if (player instanceof ServerPlayer sp && sp.containerMenu == this && sp.level().getGameTime() >= nextRefresh) {
-            nextRefresh = sp.level().getGameTime() + REFRESH_TICKS;
-            commissions.refresh(sp);
-        }
+        if (player instanceof ServerPlayer sp && sp.containerMenu == this) commissions.tick(sp);
     }
 
     @Override public ItemStack quickMoveStack(Player who, int slot) { return ItemStack.EMPTY; }

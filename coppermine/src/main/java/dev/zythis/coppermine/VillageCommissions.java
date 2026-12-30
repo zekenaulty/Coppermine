@@ -572,7 +572,7 @@ final class VillageCommissions {
         if (cells.stream().anyMatch(cell -> !level.hasChunkAt(cell.pos()) || level.isOutsideBuildHeight(cell.pos())
                 || !level.getWorldBorder().isWithinBounds(cell.pos())
                 || !IntegrationContent.mayModify(player, cell.pos(), InteractionHand.MAIN_HAND))) {
-            Copperline.say(player, "A part of this blueprint is outside your building access or its terrain is unloaded.");
+            CommissionSession.tell(player, "A part of this blueprint is outside your building access or its terrain is unloaded.");
             return false;
         }
         return true;

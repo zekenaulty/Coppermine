@@ -172,7 +172,7 @@ public final class VillageBoardGameTests {
             helper.assertTrue(ledger.getCompound(VillageBoard.PENDING).getString("Job").equals("watch_store")
                     && ledger.getUUID("Contact").equals(mason.getUUID()) && !VillageIndustry.active(player)
                     && notice(menu.commissions.snapshot(), "watch_store").getInt("Status") == VillageBoard.Status.ACCEPTED.ordinal()
-                    && !notice(menu.commissions.snapshot(), "watch_store").contains("Placement"),
+                    && notice(menu.commissions.snapshot(), "watch_store").getString("Placement").contains("Mason"),
                 "accepting at the board should make the Mason the contact and start nothing yet");
 
             // Speaking to someone else in between doesn't change who issues the job.
