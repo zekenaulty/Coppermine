@@ -14,6 +14,15 @@ On the Press, select Iron Sheet, open **Order**, choose **Maintain stock**, ente
 
 ![Workshop production showing four of four iron sheets in stock and zero pending](evidence/workshop-production.webp)
 
+### Keep one Order Ledger in stock
+
+Use the [connected Mixing and Pressing Houses](workshop-tiers.md#supply-the-press-from-a-mixing-house). Keep the powered Artisan diagonally in front of the press’s collection barrel. If you used **Craft 1**, click **Clear** on the Artisan to free it for station work.
+
+1. Fit a Workshop Coordinator to the Project Table. Leave one Order Ledger in the drawer with one Precision Mechanism, one Book and one Electron Tube.
+2. In **Production**, choose **Order Ledger**, set **Keep in stock** to **1** and click **Add order** once. Feed the mixer one copper ingot and one zinc ingot with Kindled heat.
+3. Check the press’s front barrel. Both Brass Sheets wait there while Orders says **Stock satisfied** and Crew says **Ready**.
+4. Shift-click the ledger out of the drawer. The Artisan takes both sheets and replaces the ledger. If **Crew** briefly says **Make room** as the sheets arrive, check the order again. **Paid 1** and **Short 0** in **Trip** mean the replacement is underway. Leave the order running.
+
 ## Before a trip
 
 Open **Production → Trip** at a placed Project Table with a Workshop Coordinator. Select a **Keep in stock** row in Orders first. With no selection, Trip prefers Stone Bricks. Switching between 30, 60 and 90 minutes keeps the same orders and stock. The clock shows the ticks each trip would take at 20 TPS. No time estimate is available for the work. The crew needs loaded chunks and a builder needs you online, in the same dimension and less than 128 blocks from the plan anchor.
