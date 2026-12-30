@@ -1,0 +1,21 @@
+// Opt-in outside the shipping and regular GameTest source trees.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def trial = p.findProperty('pressTrial')
+    def dir = p.findProperty('pressScratch')
+    if (!p.shippingGame || !p.hasProperty('copperTests') || !dir || !(trial in ['reach', 'raised']))
+        throw new GradleException('Use replay.py in a disposable checkout')
+    def scratch = p.file(dir)
+    def game = new File(scratch, 'game')
+    if (!new File(scratch, 'new-trial').isFile() || game.exists())
+        throw new GradleException('Need a fresh test directory')
+    p.sourceSets.main.java.srcDir('docs/evidence/filtered-press-810/java')
+    p.layout.buildDirectory = p.file('build/filtered-press-810')
+    p.tasks.named('compileCopperlineQuests').configure { enabled = false }
+    p.neoForge.runs.named('gameTestServer') {
+        gameDirectory = game
+        systemProperty 'coppermine.gameTests', 'filtered_press_810'
+        systemProperty 'coppermine.pressTrial', trial
+        jvmArgument '-Xmx2400m'
+    }
+}

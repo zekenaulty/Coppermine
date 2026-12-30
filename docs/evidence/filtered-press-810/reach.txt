@@ -1,0 +1,15 @@
+[20:49:13] [modloading-worker-0/INFO] [co.si.cr.Create/]: Create 6.0.10 initializing! Commit hash: ac0c444d9828da3453ae8cc65338e8de063286fb
+[20:49:14] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[20:49:25] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+[20:49:33] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[20:49:35] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'filtered_press_810:0' (1 tests)...
+[20:49:35] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 0 layout depot=6, 2, 5 raised=false reachesDepot=true mill=west of gearbox
+[20:49:35] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 0 opened mill, table and Artisan from aisle
+[20:49:35] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 0 north From block deny Brass Ingot, south To block, both inputs retained=2
+[20:49:35] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 60 rpm press=-8.0 artisan=-64.0 depot=0 minecraft:air drawerIngot=0 sheets=0 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 2 × Brass Sheet to workshop stock
+[20:49:35] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 60 fed 1
+[20:49:35] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 61 reach control depot=0 minecraft:air drawerIngot=1 sheets=0 others=1/1/1 fetched=1 pending=0 ledger=0 batches=0 Preparing Brass Sheet
+[20:49:35] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 63 control accepted=0 offered=0
+[20:49:35] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+[20:49:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 47s

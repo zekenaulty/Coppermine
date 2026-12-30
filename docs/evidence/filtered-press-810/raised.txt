@@ -1,0 +1,24 @@
+[20:50:02] [modloading-worker-0/INFO] [co.si.cr.Create/]: Create 6.0.10 initializing! Commit hash: ac0c444d9828da3453ae8cc65338e8de063286fb
+[20:50:03] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[20:50:13] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+[20:50:18] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[20:50:23] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'filtered_press_810:0' (1 tests)...
+[20:50:23] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 0 layout depot=6, 2, 5 raised=true reachesDepot=false mill=west of gearbox
+[20:50:23] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 0 opened mill, table and Artisan from aisle
+[20:50:23] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 0 north From block deny Brass Ingot, up To block, both inputs retained=2
+[20:50:23] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 60 rpm press=-8.0 artisan=-64.0 depot=0 minecraft:air drawerIngot=0 sheets=0 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 2 × Brass Sheet to workshop stock
+[20:50:23] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 60 fed 1
+[20:50:24] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 186 pressed 1 rawTicks=125 runningWithRaw=120 depot=1 create:brass_sheet drawerIngot=0 sheets=0 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 2 × Brass Sheet to workshop stock
+[20:50:24] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 189 first sheet arrived depot=0 minecraft:air drawerIngot=0 sheets=1 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 2 × Brass Sheet to workshop stock
+[20:50:24] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 190 transfer 1 ticks=129 pulses=7 excluded=6 offered=1 accepted=1 elsewhere=0
+[20:50:24] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 289 wait confirmed depot=0 minecraft:air drawerIngot=0 sheets=1 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 1 × Brass Sheet to workshop stock
+[20:50:24] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 309 fed 2
+[20:50:24] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 435 pressed 2 rawTicks=125 runningWithRaw=120 depot=1 create:brass_sheet drawerIngot=0 sheets=1 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 1 × Brass Sheet to workshop stock
+[20:50:24] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 449 second sheet transferred depot=0 minecraft:air drawerIngot=0 sheets=2 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 1 × Brass Sheet to workshop stock
+[20:50:24] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 450 transfer 2 ticks=140 pulses=7 excluded=6 offered=1 accepted=1 elsewhere=0
+[20:50:24] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 450 paid depot=0 minecraft:air drawerIngot=0 sheets=0 others=0/0/0 fetched=0 pending=1 ledger=0 batches=0 Working · Crafting
+[20:50:24] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 482 finished depot=0 minecraft:air drawerIngot=0 sheets=0 others=0/0/0 fetched=0 pending=0 ledger=1 batches=1 Batch deposited
+[20:50:24] [Server thread/INFO] [de.zy.co.FilteredPress810$Trial/]: FILTER810 602 stable depot=0 minecraft:air drawerIngot=0 sheets=0 others=0/0/0 fetched=0 pending=0 ledger=1 batches=1 Craft complete · 1 requested
+[20:50:24] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+[20:50:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 43s
