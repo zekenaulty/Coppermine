@@ -1,0 +1,221 @@
+{
+  "base": "ac484b6546afc23cc6fc327470c9c9ed428d5b31",
+  "base_jar": "6bb60d88f9587136115fe82ea24fd4129b713b1cacf4e5d0662415cc514c1346",
+  "candidate": "bc26ac8af178d1d204a36eac295209fb4d597388",
+  "tree": "6a2e22f548528de48861c11f05d0aa6d5fb7576e",
+  "jar": "d8b46dc718f244db8acbc6887286be663925bce4b28f6748372e8d6e063cb935",
+  "receipt": [
+    "Coppermine  Village growing beds accepted · Crop Pot (1 to Work Belt) · +1024 XP · +1024 Harvest marks · +200 village rep · +80 trust."
+  ],
+  "server": {
+    "pre": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Dev has the following entity data: [{count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1781659003, -2013116877, -1896900854, 19360374]}}, id: \"coppermine:work_belt\"}]",
+      "Dev has the following entity data: 0",
+      "Dev has the following entity data: {ActiveProject: {Anchor: 824633737296L, Facing: \"east\", Village: \"f88771cb-faf0-4aa3-9712-c9e3532cbe84\", Blueprint: {Requester: [I; 188354029, 300499800, -1811525024, 135628180], Board: 1099511636048L, Dimension: \"minecraft:overworld\", Job: \"garden\", Village: \"f88771cb-faf0-4aa3-9712-c9e3532cbe84\", Copy: [I; 293068714, -1733538936, -1186546583, 1074896927]}, Built: 1b, Consumed: 1b, Dimension: \"minecraft:overworld\", Plan: \"GARDEN\", Marks: 1024}, ContactDimension: \"minecraft:overworld\", Contact: [I; 188354029, 300499800, -1811525024, 135628180]}",
+      "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.Harvest.Marks",
+      "Dev has the following entity data: {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1781659003, -2013116877, -1896900854, 19360374]}}, id: \"coppermine:work_belt\"}",
+      "Test failed"
+    ],
+    "post": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Dev has the following entity data: [{count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1781659003, -2013116877, -1896900854, 19360374], Stock: [{Type: {count: 1, id: \"coppermine:crop_pot\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}]",
+      "Dev has the following entity data: 1024",
+      "Dev has the following entity data: {Paid: {f88771cb-faf0-4aa3-9712-c9e3532cbe84: {GARDEN: 1b}}, Reputation: {f88771cb-faf0-4aa3-9712-c9e3532cbe84: 200}, Schematics: {garden: 1b}, Trust: {0b3a0ded-11e9-4358-9406-526008158594: 80}, ContactDimension: \"minecraft:overworld\", Contact: [I; 188354029, 300499800, -1811525024, 135628180]}",
+      "Dev has the following entity data: 1024L",
+      "Dev has the following entity data: {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1781659003, -2013116877, -1896900854, 19360374], Stock: [{Type: {count: 1, id: \"coppermine:crop_pot\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}",
+      "Test failed"
+    ],
+    "closed": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Dev has the following entity data: [{count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1781659003, -2013116877, -1896900854, 19360374], Stock: [{Type: {count: 1, id: \"coppermine:crop_pot\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}]",
+      "Dev has the following entity data: 1024",
+      "Dev has the following entity data: {Paid: {f88771cb-faf0-4aa3-9712-c9e3532cbe84: {GARDEN: 1b}}, Reputation: {f88771cb-faf0-4aa3-9712-c9e3532cbe84: 200}, Schematics: {garden: 1b}, Trust: {0b3a0ded-11e9-4358-9406-526008158594: 80}, ContactDimension: \"minecraft:overworld\", Contact: [I; 188354029, 300499800, -1811525024, 135628180]}",
+      "Dev has the following entity data: 1024L",
+      "Dev has the following entity data: {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1781659003, -2013116877, -1896900854, 19360374], Stock: [{Type: {count: 1, id: \"coppermine:crop_pot\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}",
+      "Test failed"
+    ]
+  },
+  "tests": [
+    "[16:56:29] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_golem:0' (4 tests)...",
+    "[16:56:30] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_workshops:0' (2 tests)...",
+    "[16:56:30] [Server thread/INFO] [minecraft/GameTestServer]: All 6 required tests passed :)"
+  ],
+  "frames": {
+    "base-accepted": {
+      "tick": 3533,
+      "sha256": "c27dedd893d02f05edfa8f0d3e988122bb4ed6abaa7405e046ec3acbb982072f",
+      "screen": null
+    },
+    "rejoined": {
+      "tick": 3758,
+      "sha256": "17876fc02257a104cc78fd75a1825cf13283511f992f4b14ee12e359fdc1c514",
+      "screen": null
+    },
+    "progress": {
+      "tick": 4317,
+      "sha256": "cfe0245625a491ff558cfd351d13832324360512b757907c257de9166d51b9b1",
+      "screen": "dev.zythis.coppermine.client.VillageBoardScreen"
+    },
+    "one-left": {
+      "tick": 4462,
+      "sha256": "c738ba36ec1a69888e2da7dacce8864b8e56efc560dcbcdf811ca91bfed927bd",
+      "screen": null
+    },
+    "ready": {
+      "tick": 4546,
+      "sha256": "2aba97fec90f090c84c13441d2fda733ae340ea2fc9d3ffdba6f53253044772c",
+      "screen": null
+    },
+    "board": {
+      "tick": 4677,
+      "sha256": "bae443dd3cec019b6fdd058fe2978c0c169d4bf2be925e908de197af83d9151f",
+      "screen": "dev.zythis.coppermine.client.VillageBoardScreen"
+    },
+    "paid": {
+      "tick": 4842,
+      "sha256": "a6423f251f4bd2b71ff15b9b6c50a77fc97a69dbf829777486626a13f18d87af",
+      "screen": "dev.zythis.coppermine.client.VillageBoardScreen"
+    },
+    "reopened": {
+      "tick": 4998,
+      "sha256": "970c3d89b12d3aa767e1c8a004d23f166f1658c8e45edd2b694093259275cb03",
+      "screen": "dev.zythis.coppermine.client.VillageBoardScreen"
+    },
+    "replace": {
+      "tick": 6688,
+      "sha256": "968485f8c797355b91c5299604a9eac5f863331d78f5d92545053c6b37b7e1ea",
+      "screen": null
+    },
+    "clear": {
+      "tick": 6724,
+      "sha256": "68f9cfe49468bdd79768511a2964786058722695369b694c1e91c9820f1767fa",
+      "screen": null
+    },
+    "after-south": {
+      "tick": 6987,
+      "sha256": "ec99b508df30e56d6b4e5b98a1ff41c9c69989016a0dbf12ab5224ebb0923b1b",
+      "screen": null
+    },
+    "after-south-placed": {
+      "tick": 7026,
+      "sha256": "53925a092ff8fe453dfaede64fda87f74c799ee69b73451a19fc1c6a06828d60",
+      "screen": null
+    },
+    "before-source": {
+      "tick": 1389,
+      "sha256": "4b1a8e55f639ac310c2e4ab963eb4232daf98c8fbadc111ae5cf3af0d0e1d2aa",
+      "screen": null
+    },
+    "after-source": {
+      "tick": 3981,
+      "sha256": "6dabbe95db2ca4e7c69c68830b46396134a931da221888654260db1d3eb909fe",
+      "screen": null
+    },
+    "before-till": {
+      "tick": 1430,
+      "sha256": "4172d07eac9371744cc63849737b6d201d6ec30e0ccd3d45aec84599155aeca6",
+      "screen": null
+    },
+    "after-till": {
+      "tick": 4017,
+      "sha256": "e1a48f0cf0eae2b4ae3be15b32c39496de487a2b35309524a27e7a4c0965e521",
+      "screen": null
+    },
+    "before-bare": {
+      "tick": 1499,
+      "sha256": "85790395ccd4f28a37410a9ce2861eb95026a1c418d90c51a00132856645d944",
+      "screen": null
+    },
+    "after-bare": {
+      "tick": 4088,
+      "sha256": "706c135a1d13c49cc836da7913b79d99feae8216c4391d9741b242c8e8c4a0db",
+      "screen": null
+    },
+    "before-paving": {
+      "tick": 1537,
+      "sha256": "1998c0b1c4e2237e3449d4f0ad205d381a6fedf4bc89445a394cdb635175b992",
+      "screen": null
+    },
+    "after-paving": {
+      "tick": 4126,
+      "sha256": "7ee6681c7c3361acdaadd9d554b90baa30fe877f765acc93c9dad853c9fb7ff6",
+      "screen": null
+    },
+    "before-young": {
+      "tick": 1575,
+      "sha256": "f56b9ea8ee58ef915969e84d857255c6fbfd308b5313bcbddbda3dc7dc13aaa1",
+      "screen": null
+    },
+    "after-young": {
+      "tick": 4165,
+      "sha256": "deb96d600c5c51b8c2752604393919108a50d05bb3e1f666080be85497eb2748",
+      "screen": null
+    },
+    "before-mature": {
+      "tick": 1617,
+      "sha256": "4ddfad0dc936b779ba269d42659ffc54b7b0c6c9536f6259d9118dbb1e356722",
+      "screen": null
+    },
+    "after-mature": {
+      "tick": 4204,
+      "sha256": "c3530002d1d875afd28d96ecfc574f91f7326b8eff1976fea2410897a61e5447",
+      "screen": null
+    },
+    "before-end": {
+      "tick": 1654,
+      "sha256": "c54ba37e7bd9d69fcde1638e44b6a4cbc9f3316775f621dada66328643368cd0",
+      "screen": null
+    },
+    "after-end": {
+      "tick": 4242,
+      "sha256": "7aef7454f355b145f382b9b236ec792cfb4d9eeaec8b1b8743063b34b96f30e3",
+      "screen": null
+    },
+    "before-mill": {
+      "tick": 2140,
+      "sha256": "5bf4a86e17292e01b76a5a6c402fc443cde5c9ccb9b1ea1cb1429b86aa9540d0",
+      "screen": null
+    },
+    "after-mill": {
+      "tick": 5447,
+      "sha256": "453d006efda519dccd1c2ce5d9cb8ee6058d2422e15740f3d11109bd5a205c2c",
+      "screen": null
+    },
+    "after-mill-placed": {
+      "tick": 5492,
+      "sha256": "e6705e51ec13c611847f38c036b13fe32586ca79736e3ca402f5b6e3411a53a8",
+      "screen": null
+    },
+    "before-mix": {
+      "tick": 2883,
+      "sha256": "b1083ba76f1b62409cf0c2a80bd80560c766b364381422af8b9ebbffd09dc071",
+      "screen": null
+    },
+    "after-mix": {
+      "tick": 5805,
+      "sha256": "0e86d204f54d2ab09fd3544a68272b799aac07e8d6bf09e4040966f4fc848020",
+      "screen": null
+    },
+    "after-mix-placed": {
+      "tick": 5848,
+      "sha256": "60276f18603f1de630bda7accbc537012b8590b65ece28b1c805bf2cb1d96372",
+      "screen": null
+    },
+    "before-press": {
+      "tick": 3071,
+      "sha256": "22205c7890d1807bb8d6b3ee355e37e0dbcaaedea5e8dfc803ddb53661f80f0a",
+      "screen": null
+    },
+    "after-press": {
+      "tick": 6161,
+      "sha256": "3b56b7cd2122011e0b719005583b9ac8abb6b51da504b0eaa2886fe613c76ab6",
+      "screen": null
+    },
+    "after-press-placed": {
+      "tick": 6201,
+      "sha256": "267633cc7c58650bd60669bbc6cecd215f08379b118fa48e4f2134274e5205fe",
+      "screen": null
+    }
+  }
+}
