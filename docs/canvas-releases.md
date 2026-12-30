@@ -52,6 +52,19 @@ prerelease. The same workflow builds first, checks the assets, creates the missi
 in that run. No second event is needed. Never use the request branch for stable releases. Use only one trigger.
 The create event ignores updates to existing refs. No routine pushes to main, assets or development branches publish.
 
+## Check inherited icons
+
+Snapshot 6 inherits regeneration and the red and blue map banners from the game at
+every size. The reader also accepts a complete set of three reviewed plates. When
+present, use the exact banner cells at 16×, 32× and 64× and the regeneration cells
+at 32× and 64×. At 16× the effect stays inherited. At 128× all three stay inherited.
+Never stretch or crop a smaller cell to supply an unreviewed edition.
+
+Use a fresh output folder. Inheritance requires the PNG and its metadata to be absent.
+A selective ZIP includes the entire folder, so an old icon or sidecar can invalidate
+a ZIP even when the selection contains only unrelated textures. The packer reports
+the conflicting resource before writing the ZIP.
+
 ## Verify and recover
 
 - Keep publish authority with trusted maintainers. Restrict creation, movement and deletion of release tags and
