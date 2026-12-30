@@ -1,0 +1,6 @@
+frame	request_utc	input	screen_after	target_after	slot_after	offhand_after	xyz_after	yaw_pitch_after	inventory_after
+f001.png	2026-12-30T12:21:39.820+00:00	key escape	-	coppermine:village_noticeboard	1	construction_blueprintx1	30.5,-60.0,37.5	0.0,19.5	-
+f002.png	2026-12-30T12:21:48.849+00:00	hold a 19	-	miss	1	construction_blueprintx1	35.029,-60.0,37.5	0.0,19.5	-
+f003.png	2026-12-30T12:21:57.850+00:00	look -90 20	-	minecraft:grass_block	1	construction_blueprintx1	35.029,-60.0,37.5	-90.0,39.5	-
+f004.png	2026-12-30T12:22:05.610+00:00	hold wd 16	-	minecraft:grass_block	1	construction_blueprintx1	38.726,-60.0,40.164	-90.0,39.5	-
+f005.png	2026-12-30T12:22:14.426+00:00	right	-	minecraft:grass_block	1	-	38.726,-60.0,40.164	-90.0,39.5	-

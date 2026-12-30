@@ -1,0 +1,42 @@
+from common import *
+import csv
+def rows(f):
+    return [json.loads(x) for x in (S/f).read_text().splitlines()]
+def table(f,fields,data):
+    with (E/f).open('w') as stream:
+        out=csv.writer(stream,delimiter='\t',lineterminator='\n')
+        out.writerow(fields.split())
+        out.writerows(data)
+def utc(a):
+    return datetime.datetime.fromisoformat(a['wall']).replace(tzinfo=datetime.timezone(datetime.timedelta(hours=-6))).astimezone(datetime.timezone.utc).isoformat()
+def pretty(d):
+    p=d['player']
+    t=d['target'] or {}
+    return [d['screen'].split('.')[-1] or '-',t.get('name',t.get('id',t.get('type','-'))),
+            p['selected_slot']+1,'-' if p['offhand']['empty'] else p['offhand']['id'].split(':')[-1]+'x'+str(p['offhand']['count']),','.join(str(round(p[c],3)) for c in ('x','y','z')),','.join(str(round(p[c],3)) for c in ('yaw','pitch')),
+            ' '.join(f"{i['slot']+1}:{i['id'].split(':')[-1]}x{i['count']}" for i in p['inventory']) or '-']
+assert (S/'done').exists() and not (S/'enabled').exists()
+a=[json.loads(x) for x in (Q/'actions.jsonl').read_text().splitlines()]
+data=rows('input.jsonl')
+for f in ('build.txt','checks.jsonl','messages.jsonl','bounds.jsonl','windows.jsonl','input.jsonl','raw.jsonl','isolation.jsonl','unavailable.jsonl','lifecycle.txt','bytecode.txt','pin.txt','instructions.txt'):
+    shutil.copyfile(S/f,E/f)
+    assert digest(S/f)==digest(E/f)
+for f in ('common','stage','hand','direct','pad','seal','post','archive'):
+    shutil.copyfile(S/(f+'.py'),E/(f+'.py.txt'))
+assert digest(S/'pad.py')==digest(O/'pad.py')
+frames=[x['image'] for x in a if x['cmd']=='frame']
+assert frames==['a.png','b.png','check.png','held.png','initial.png']+[r['frame'] for r in data]
+for f in frames:
+    shutil.copyfile(Q/f,E/f)
+    assert digest(Q/f)==digest(E/f)
+    if f not in frames[:4]:assert digest(Q/f)==digest(O/('01.png' if f=='initial.png' else f))
+assert len(frames)==len(list(E.glob('*.png')))==len(list(Q.glob('*.png')))
+table('timeline.tsv','frame request_utc input screen_after target_after slot_after offhand_after xyz_after yaw_pitch_after inventory_after',(
+    [r['frame'],stamp,r['line'],*pretty(r['after'])] for r,(stamp,_) in zip(data,rows('raw.jsonl'))))
+events=[]
+for x in a:
+    events.append(dict(utc=utc(x),step=x['step'],cmd=x['cmd'],request=x.get('request',{}),image=x.get('image'),
+                       tick_before=x.get('game_time_before'),tick_after=x.get('game_time_after'),status=x.get('status')))
+with (E/'events.jsonl').open('w') as out:
+    for e in events:print(json.dumps(e,separators=(',',':')),file=out)
+print(len(events),'events',len(data),'requests',len(frames),'frames')

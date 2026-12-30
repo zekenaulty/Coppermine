@@ -1,0 +1,109 @@
+from common import *
+ledger="data get entity @s NeoForgeData.PlayerPersisted.CoppermineCopperline.VillageCommissions"
+def run(cmd):act('stage','command',cmd)
+def wait(n):act('stage','settle',n)
+def check(tag,cmd,token):
+    mark=s.chat_mark()
+    act(tag,'command',cmd)
+    for _ in range(20):
+        act(tag,'settle',2)
+        for r in s.chat_since(mark):
+            if token in r or (token=='optional' and 'has the following' in r) or (r.startswith('Found no elements') and token=='optional'):
+                save('checks.jsonl',[tag,now(),cmd,r])
+                print(r[:119],flush=True)
+                return r
+    raise ValueError((tag,cmd,s.chat_since(mark)))
+board="coppermine:village_noticeboard"
+sheet="coppermine:construction_blueprint"
+def query(tag,cmd):
+    return check(tag,cmd,"has the following")
+def capture(name):
+    act('fixture','frame',name,'--settle',5)
+def clear_chat():
+    for k,t in [('f3','down'),('d','click'),('f3','up')]:act('clear','raw-key','key.keyboard.'+k,t)
+    wait(8)
+def setup():
+    assert not s.screen_class()
+    assert not (Q/'a.png').exists()
+    for cmd in ['gamerule doMobSpawning false','gamerule doDaylightCycle false','time set noon','difficulty peaceful','weather clear','gamerule doWeatherCycle false','clear @s','tp @s 37.5 -60 37.5 0 19.5']:run(cmd)
+    wait(60)
+    check('surface','execute if block 30 -61 40 grass_block if block 37 -61 40 grass_block if block 35 -61 43 grass_block if block 27 -61 42 grass_block','Test passed')
+    run('setblock 31 -60 48 bell[attachment=floor,facing=north]')
+    for x in (37,30):run(f'setblock {x} -60 40 {board}[facing=north]')
+    for x,z,prof in [(35.5,43.5,'farmer'),(27.5,42.5,'mason')]:
+        run(f'summon villager {x} -60 {z} '+'{Rotation:[180f,0f],NoAI:1b,PersistenceRequired:1b,VillagerData:{type:"minecraft:plains",profession:"minecraft:'+prof+'",level:1}}')
+    wait(15)
+    run('gamemode survival @s')
+    wait(20)
+    check('surface','execute if entity @s[gamemode=survival] if block 30 -60 40 '+board+' if block 37 -60 40 '+board+' if block 31 -60 48 bell','Test passed')
+    p=snap('firstBoard')
+    assert not p['player']['inventory'] and p['target']['id']==board and p['target']['x']==37
+    clear_chat()
+    act('offer','key','key.use','click')
+    wait(18)
+    assert s.screen_class().endswith('VillageBoardScreen')
+    capture('a')
+def take():
+    assert not (Q/'b.png').exists() and s.screen_class().endswith('VillageBoardScreen')
+    with (S/'actions.log').open('a') as f,contextlib.redirect_stdout(f):s.click('accept','Accept')
+    wait(30)
+    if s.screen_class():
+        act('accept','mouse','move','--x',8,'--y',8)
+        capture('b')
+        act('accept','raw-key','key.keyboard.escape','click')
+        wait(9)
+    assert not s.screen_class()
+    issued=query('atA',ledger)
+    assert 'Job: "walk"' in issued and 'BoardJob' in issued and 'ActiveProject' not in issued
+    held=query('atA','data get entity @s SelectedItem')
+    assert sheet in held
+    run('tp @s 30.5 -60 37.5 0 19.5')
+    wait(16)
+    p=snap('secondBoard')
+    assert p['target']['id']==board and p['target']['x']==30
+    assert p['player']['selected_slot']==0 and p['player']['inventory']==[dict(slot=0,id=sheet,count=1)]
+    before=query('atB',ledger)
+    assert before==issued and query('atB','data get entity @s SelectedItem')==held
+    query('atB','data get entity @s Inventory')
+    for x,z,role in [(35.5,43.5,'Farmer'),(27.5,42.5,'Mason')]:
+        selector=f'@e[type=villager,x={x},y=-60,z={z},distance=..0.4,limit=1]'
+        for k in ('UUID','Pos','Age','NeoForgeData.CopperlineSettlement'):
+            msg=query('atB','data get entity '+selector+' '+k)
+            assert role in msg
+            if k=='UUID':
+                uid=msg.split('data: ')[-1]
+                assert ('Requester: '+uid in before)==(role=='Farmer')
+            if k.endswith('Settlement'):assert msg.split('data: ')[-1] in before
+    check('atB','execute if block 37 -61 46 grass_block if block 35 -61 40 grass_block if block 25 -61 44 grass_block if block 28 -61 39 grass_block','Test passed')
+def open_second():
+    assert not s.screen_class() and not (Q/'initial.png').exists()
+    assert not (S/'enabled').exists()
+    clear_chat()
+    # Pick the same physical sheet back up while the second menu is open.
+    act('handoff','look',0,90)
+    wait(3)
+    act('handoff','key','key.drop','click')
+    wait(3)
+    act('handoff','look',0,19.5)
+    wait(3)
+    d=snap('openEmpty')
+    assert d['target']['id']==board and d['target']['x']==30 and not d['player']['inventory']
+    act('handoff','key','key.use','click')
+    wait(90)
+    d=snap('onBoard')
+    assert s.screen_class().endswith('VillageBoardScreen')
+    act('handoff','mouse','move','--x',8,'--y',8)
+    capture('check')
+def start():
+    assert not (S/'enabled').exists() and not (Q/'initial.png').exists()
+    d=snap('ready')
+    p=d['player']
+    assert p['gamemode']=='survival' and p['selected_slot']==0 and not p['inventory']
+    assert p['offhand']['id']==sheet and p['offhand']['count']==1
+    assert s.screen_class().endswith('VillageBoardScreen')
+    assert s.status()['input_isolation']['enabled']
+    (S/'mark').write_text(str(s.chat_mark()))
+    act('start','frame','initial','--settle',4)
+    snap('start')
+if __name__=='__main__':
+    {'setup':setup,'take':take,'open':open_second,'start':start}[sys.argv[1]]()

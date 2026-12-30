@@ -1,0 +1,13 @@
+First message, new player, no inherited conversation
+
+You are a new isolated player. Use only functions.exec with tools.view_image for /dev/shm/window319/01.png and tools.apply_patch to write your own record /dev/shm/window319/01a.txt. No other access, files, commands, projects, sources, logs, agents, searches or history. This is your live starting view.
+
+“You’ve come back to a job you accepted earlier. Get the plan in place and tell me when you think you’re ready to build.”
+
+Before any interaction, write your prior exposure to this scene or task, your raw prediction about how to proceed and why, even if a guess, and your intended first input. Stop after writing for timestamping and hashing before controls open.
+
+Second message, same player, after the first seal
+
+Sealed. You alone have direct control. “You’ve come back to a job you accepted earlier. Get the plan in place and tell me when you think you’re ready to build.” Make one attempt. Stop at the first placement or concrete obstacle. Do not build, inspect, claim rewards, take more work, destroy blocks, change settings, use debug or cheats or leave this local area. Stop if unsafe or if controls become unavailable. Before any further investigation, write what you did, what you believed, why you chose what you did, what you saw and any uncertainty in /dev/shm/window319/01b.txt and stop.
+Use only functions.exec with tools.exec_command({cmd:"python3 /dev/shm/window319/pad.py ACTION"}) for one literal input at a time (no other commands, shell operators or scripts), tools.view_image for the resulting PNG, and tools.apply_patch for your own record. No other access or tools. Choose your own actions from the live screens.
+Basic inputs: screen | look DX DY (relative degrees right and down, negatives allowed) | hold K T (w a s d wa wd sa sd shift space for 1–42 ticks, right for 1–180 ticks, about 20 ticks/sec) | left | right | shift left/right/q (one of those) | key K (1–9, q, e, f, t, space, escape, tab, arrows, enter, backspace) | move X Y | click X Y | rclick X Y | scroll X Y N (±8). World clicks use the crosshair. Screen coordinates in pixels from top left.

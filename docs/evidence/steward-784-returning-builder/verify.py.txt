@@ -1,0 +1,140 @@
+"""Offline consistency checks for this single observation. No game, network or third-party packages."""
+import csv
+import json
+import math
+import re
+from hashlib import sha256
+from pathlib import Path
+
+if not __debug__:
+    raise SystemExit("Run with assertions enabled")
+root = Path(__file__).resolve().parent
+
+def lines(file):
+    return (root / file).read_text().splitlines()
+
+def records(name):
+    return [json.loads(s) for s in lines(name + '.jsonl')]
+
+def digest(name):
+    return sha256((root / name).read_bytes()).hexdigest()
+
+pin, tree, parent, source, buildtree, check, runtime, package, index, opened = lines('build.txt')
+assert pin == source == '89985ea5afbebb6aa75c770c75f2bd2cc701a1d4'
+assert tree == buildtree == '41e04900fa249457d00bc0076d0647367bdc9baa'
+assert parent == '1feb4e3cb95a413e051424214e21f77056b2f8c7'
+live = lines('pin.txt')
+assert json.loads(live[1])['headRefOid'] == pin == live[3].split()[0]
+assert live[-1].split() == [live[2].split()[0], tree, parent]
+assert runtime.split()[0] == package.split()[0] == opened.split()[0] == check.split()[-1]
+assert records('isolation')[0]['input_isolation']['enabled']
+assert records('isolation')[0]['input_isolation']['mode'] == 'process_local_virtual'
+first, last = csv.DictReader(lines('seals.tsv'), delimiter='\t')
+for seal in (first, last):
+    assert digest(seal['record'] + '.txt') == seal['sha256']
+    assert digest(seal['last_frame']) == seal['frame_sha256']
+    assert seal['file_utc'] <= seal['sealed_utc']
+assert first['last_frame'] == 'initial.png' and first['inputs'] == '0'
+assert last['last_frame'] == 'f005.png' and last['inputs'] == '5'
+(_, opened), (_, closed) = records('windows')
+assert records('windows') == [['open', opened], ['locked', closed]]
+assert all(t < first['file_utc'] and cmd == 'screen' for t, cmd in records('unavailable'))
+assert first['sealed_utc'] < opened < closed < last['file_utc']
+raw, samples = records('raw'), records('input')
+assert [cmd for _, cmd in raw] == ['key escape','hold a 19','look -90 20','hold wd 16','right']
+t = opened
+sheet = 'coppermine:construction_blueprint'
+bounds = dict(records('bounds'))
+assert bounds['start']['screen'].endswith('VillageBoardScreen')
+assert bounds['start']['player'] == samples[0]['before']['player']
+assert bounds['end']['time'] > last['sealed_utc']
+for i, ((stamp, cmd), sample) in enumerate(zip(raw, samples, strict=True), 1):
+    before, after = sample['before'], sample['after']
+    assert t < stamp <= before['time'] < after['time'] < closed
+    t = after['time']
+    assert sample['frame'] == f'f{i:03d}.png' and cmd == sample['line']
+    assert before['player']['offhand']['id'] == sheet
+    assert before['player']['offhand']['count'] == 1
+    assert after['player']['offhand']['count'] == int(i < 5)
+    for p in [before['player'], after['player']]:
+        assert p['on_ground'] and p['gamemode'] == 'survival' and not p['inventory']
+
+events = records('events')
+a = next(i for i,e in enumerate(events) if e['step']=='start')
+b = next(i for i,e in enumerate(events) if e['step']=='post')
+play = events[a+1:b]
+assert [e['step'] for e in play] == [f'f{i:03d}' for i,n in enumerate((2,4,2,6,2),1) for _ in range(n)]
+assert all(e['status'] in (None,200) for e in play)
+assert [e['step'] for e in events if e['status']==504] == ['world','world']
+assert events[-1]['cmd']=='close' and events[-1]['status']==200
+assert [e['image'] for e in play if e['cmd']=='frame'] == [s['frame'] for s in samples]
+assert [e['cmd'] for e in play] == (
+    'raw-key frame key settle key frame look frame key key settle key key frame key frame'.split())
+assert play[0]['request'] == dict(action='click',key='key.keyboard.escape')
+assert play[6]['request'] == dict(relative=True,yaw=-90,pitch=20)
+assert [(e['request']['mapping'],e['request']['action']) for e in play if e['cmd']=='key'] == [
+    ('key.left','down'), ('key.left','up'), ('key.forward','down'), ('key.right','down'),
+    ('key.right','up'), ('key.forward','up'), ('key.use','click')]
+assert sum(e['cmd']=='mouse' and e['request']['action']=='click' for e in events[:a] if e['step']!='world') == 1
+assert all(e['step'] in ('post','shutdown') for e in events[b:])
+print('Verified pin, package records, both seals, input window and five requests.')
+
+checks = records('checks')
+def read(tag, suffix, who='Dev'):
+    return [msg.split('data: ')[1] for step,_,cmd,msg in checks
+            if step==tag and cmd.endswith(suffix) and msg.startswith(who+' has')]
+
+ledger = 'CoppermineCopperline.VillageCommissions'
+initial, = read('atA',ledger)
+assert read('atB',ledger) == [initial] and read('hand',ledger) == [initial,initial]
+assert 'BoardJob:' in initial and 'Job: "walk"' in initial and 'ActiveProject' not in initial
+assert read('atA','SelectedItem') == read('atB','SelectedItem')
+early, held = read('hand','Inventory')
+assert read('atB','Inventory') == [early] and early.replace('Slot: 0b','Slot: -106b') == held
+assert held.count(sheet) == 1 and held.startswith('[{count: 1, Slot: -106b,')
+assert all(stamp > last['sealed_utc'] for tag,stamp,_,_ in checks if tag == 'post')
+project, = read('post',ledger)
+inventory, = read('post','Inventory')
+assert sheet not in inventory and inventory == '[{count: 1, Slot: 94b' + held.split('}, {count: 1, Slot: 94b')[1]
+assert 'BoardJob:' not in project and project.count('ActiveProject:') == 1
+assert 'Plan: "WALK"' in project and 'Facing: "east"' in project
+assert 'OriginalSheet: {count: 1,' in project and project.count(sheet) == 1
+assert 'Built:' not in project and 'Paid:' not in project
+copy = re.search(r'Copy: \[I; [^\]]+\]', initial)[0]
+assert held.count(copy) == 1 and project.count(copy) == 2
+assert re.search(r'Owner: \[I; [^\]]+\]', held)[0] in project
+assert records('messages')[0].count('Plan anchored.') == 1 and len(records('messages')) == 1
+
+def pos(n):
+    return n >> 38, (n+2048)%4096-2048, ((n>>12)+2**25)%2**26-2**25
+
+def coords(r):
+    return tuple(r[k] for k in 'xyz')
+
+def center(p):
+    return tuple(a+0.5 for a in p)
+
+board_a = pos(int(re.search(r'Board: (-?\d+)L',initial)[1]))
+board_b = coords(bounds['start']['target'])
+assert board_a == (37,-60,40) and board_b == (30,-60,40)
+attempt = samples[-1]['before']
+ground = coords(attempt['target'])
+anchor = pos(int(re.search(r'Anchor: (-?\d+)L',project)[1]))
+assert ground == (40,-61,40) and attempt['target']['id']=='minecraft:grass_block'
+assert attempt['player']['yaw'] == -90 and attempt['target']['face']=='up'
+assert anchor == (ground[0],ground[1]+1,ground[2])
+assert checks[-1][3]=='Test passed' and '40 -61 40 grass_block if block 40 -60 40 air' in checks[-1][2]
+print('Clicked',ground,'=> anchor',anchor,'east. One sheet held, then zero. Same copy stored once.')
+for role in ('Farmer','Mason'):
+    uid, = read('atB','UUID',role)
+    location, = read('atB','Pos',role)
+    village, = read('atB','CopperlineSettlement',role)
+    assert read('atB','Age',role)==['0'] and village in initial and village in project
+    assert read('post','UUID',role)==[uid] and read('post','Pos',role)==[location]
+    for s in [initial,project]:
+        assert ('Requester: '+uid in s) == ('Contact: '+uid in s) == (role=='Farmer')
+    v = json.loads(location.replace('d',''))
+    distances = [math.dist(center(p),v) for p in (board_a,board_b,ground)]
+    assert all(d<40 for d in distances)
+    assert list(map(round, distances)) == ([4,6,6] if role=='Farmer' else [10,4,13])
+    print(role,'from board A, board B and clicked block',*(round(d,3) for d in distances))

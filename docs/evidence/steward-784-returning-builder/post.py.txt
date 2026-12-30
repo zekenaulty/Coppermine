@@ -1,0 +1,22 @@
+from stage import *
+assert (S/'done').is_file() and (S/'locked').is_file() and (E/'01b.txt').is_file()
+assert not (O/'input').exists() and not (S/'enabled').exists()
+snap('end')
+(S/'messages.jsonl').touch(exist_ok=False)
+for msg in s.chat_since(int((S/'mark').read_text())):
+    save('messages.jsonl',msg)
+    print(msg[:350])
+result=query('post',ledger)
+print(result[:1900])
+query('post','data get entity @s Inventory')
+for x,z in [(35.5,43.5),(27.5,42.5)]:
+    for k in ['UUID','Pos']:
+        query('post',f'data get entity @e[type=villager,x={x},y=-60,z={z},distance=..0.4,limit=1] {k}')
+n=re.search(r'Anchor: (-?\d+)L',result)
+if n:
+    a=int(n.group(1))
+    x=(a>>38)
+    y=((a+2048)%4096)-2048
+    z=(((a>>12)+33554432)%67108864)-33554432
+    print(x,y,z)
+    check('post',f'execute if entity @s[gamemode=survival] if block {x} {y-1} {z} grass_block if block {x} {y} {z} air','Test passed')

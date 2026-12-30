@@ -1,0 +1,9 @@
+  private static java.lang.String placementHint(net.minecraft.world.entity.npc.Villager, net.minecraft.core.BlockPos);
+       4: ldc           #134                // String Blueprint contact unavailable here.
+     916: invokestatic  #497                // Method placementHint:(Lnet/minecraft/world/entity/npc/Villager;Lnet/minecraft/core/BlockPos;)Ljava/lang/String;
+     253: invokevirtual #773                // Method dev/zythis/coppermine/VillageBoard$Job.placement:()Ljava/lang/String;
+     269: invokevirtual #773                // Method dev/zythis/coppermine/VillageBoard$Job.placement:()Ljava/lang/String;
+     114: invokevirtual #708                // Method dev/zythis/coppermine/client/VillageBoardScreen$Job.placement:()Ljava/lang/String;
+     126: invokevirtual #708                // Method dev/zythis/coppermine/client/VillageBoardScreen$Job.placement:()Ljava/lang/String;
+     404: invokevirtual #708                // Method dev/zythis/coppermine/client/VillageBoardScreen$Job.placement:()Ljava/lang/String;
+     419: ldc_w         #732                // String Face into the plot. Use your blueprint on the ground corner.

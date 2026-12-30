@@ -1,0 +1,26 @@
+from stage import *
+assert not (S/'enabled').exists() and not (Q/'initial.png').exists()
+assert s.screen_class().endswith('VillageBoardScreen')
+prior=[json.loads(r) for r in (S/'checks.jsonl').read_text().splitlines()]
+def same():
+    assert query('hand',ledger)==next(r[3] for r in prior if r[0]=='atA' and r[2]==ledger)
+    return query('hand','data get entity @s Inventory')
+act('hand','raw-key','key.keyboard.escape','click')
+wait(12)
+p=snap('resync')
+before=same()
+assert p['player']['inventory']==[dict(slot=0,id=sheet,count=1)]
+assert before==next(r[3] for r in prior if r[0]=='atB' and r[2].endswith(' Inventory'))
+act('hand','key','key.swapOffhand','click')
+wait(10)
+p=snap('offhand')
+assert same()==before.replace('Slot: 0b','Slot: -106b')
+assert p['target']['id']==board and p['target']['x']==30
+clear_chat()
+act('hand','key','key.use','click')
+wait(25)
+assert s.screen_class().endswith('VillageBoardScreen')
+act('hand','mouse','move','--x',280,'--y',79)
+wait(5)
+snap('boardWithSheet')
+capture('held')
