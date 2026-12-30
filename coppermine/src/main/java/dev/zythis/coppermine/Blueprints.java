@@ -99,11 +99,11 @@ public final class Blueprints {
                 pending.putUUID("Copy", previous.getUUID("Copy"));
                 return true;
             }
-            Copperline.say(player, "Your blueprint is already in your inventory.");
+            CommissionSession.tell(player, "Your blueprint is already in your inventory.");
             return false;
         }
         if (player.getInventory().getFreeSlot() < 0) {
-            Copperline.say(player, "Make one free inventory slot for the blueprint.");
+            CommissionSession.tell(player, "Make one free inventory slot for the blueprint.");
             return false;
         }
         // Replacing a lost paper rotates its serial. An old copy in a chest cannot start a second plot.
@@ -240,7 +240,7 @@ public final class Blueprints {
         var ticket = plot.getCompound(PAPER);
         var sheet = ItemStack.parseOptional(player.registryAccess(), plot.getCompound("OriginalSheet"));
         if (sheet.isEmpty() || player.getInventory().getFreeSlot() < 0 || !player.getInventory().add(sheet)) {
-            Copperline.say(player, "Make one free inventory slot to recover your plan.");
+            CommissionSession.tell(player, "Make one free inventory slot to recover your plan.");
             return 0;
         }
         if (plot == ledger.getCompound(PERSONAL)) {

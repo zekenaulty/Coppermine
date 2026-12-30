@@ -52,7 +52,8 @@ final class VillageCommissions {
     private VillageCommissions() {}
 
     static String inspectionHint(CompoundTag project) {
-        String start = "With an empty main hand, crouch-use ";
+        String start = "Choose Inspect and claim at a village board or in Commissions while trading there. "
+            + "With an empty main hand, crouch-use ";
         if (!project.contains("Origin"))
             return start + "any adult resident of the same village. In chat, choose " + CLAIM + ".";
 
@@ -482,6 +483,10 @@ final class VillageCommissions {
         return data.getCompound("Paid").getCompound(village).getBoolean(plan.name());
     }
 
+    static boolean resident(ServerLevel level, Villager villager) {
+        return villager != null && villager.isAlive() && !villager.isBaby() && level.getEntity(villager.getUUID()) == villager;
+    }
+
     static Villager contact(ServerPlayer player, CompoundTag data, int range) {
         if (!data.hasUUID("Contact") || !data.getString("ContactDimension").equals(player.level().dimension().location().toString()))
             return null;
@@ -567,7 +572,7 @@ final class VillageCommissions {
         if (cells.stream().anyMatch(cell -> !level.hasChunkAt(cell.pos()) || level.isOutsideBuildHeight(cell.pos())
                 || !level.getWorldBorder().isWithinBounds(cell.pos())
                 || !IntegrationContent.mayModify(player, cell.pos(), InteractionHand.MAIN_HAND))) {
-            Copperline.say(player, "A part of this blueprint is outside your building access or its terrain is unloaded.");
+            CommissionSession.tell(player, "A part of this blueprint is outside your building access or its terrain is unloaded.");
             return false;
         }
         return true;
@@ -601,17 +606,21 @@ final class VillageCommissions {
     }
 
     private static int inspect(ServerPlayer player) {
+        return inspect(player, contact(player, ledger(player), 8));
+    }
+
+    /** Conversation supplies its nearby contact. A physical commission menu supplies the displayed inspector. */
+    static int inspect(ServerPlayer player, Villager villager) {
         var data = ledger(player);
         var project = data.getCompound(PROJECT);
         if (!mayBuild(player) || project.isEmpty() || !project.getString("Dimension").equals(player.level().dimension().location().toString()))
             return 0;
         var level = player.serverLevel();
-        var villager = contact(player, data, 8);
-        var current = villager == null ? "" : settlement(level, villager);
+        var current = resident(level, villager) ? settlement(level, villager) : "";
         if (!current.isEmpty()) adoptRecords(data, Villages.in(level).site(current), current);
         var id = project.getString("Village");
         if (current.isEmpty() || !current.equals(id)) {
-            Copperline.say(player, inspectionHint(project) + " " + VillageBoardMenu.INSPECT_HINT);
+            CommissionSession.tell(player, inspectionHint(project) + " " + VillageBoardMenu.INSPECT_HINT);
             return 0;
         }
         var plan = plan(project);
@@ -623,13 +632,13 @@ final class VillageCommissions {
         var positionSet = footprint(player, plan, Blueprints.ground(project), Blueprints.facing(project), cells);
         if (positionSet == null) return 0;
         if (registry.overlaps(positionSet)) {
-            Copperline.say(player, "Another commission already claimed these blocks. Cancel and choose a fresh plot.");
+            CommissionSession.tell(player, "Another commission already claimed these blocks. Cancel and choose a fresh plot.");
             return 0;
         }
         var problems = cells.stream().filter(cell -> !VillageBlueprint.matches(level, cell)).limit(5).toList();
         if (!problems.isEmpty()) {
             for (var cell : problems)
-                Copperline.say(player, cell.pos().toShortString() + " needs " + VillageBlueprint.material(cell.symbol(), level.dimensionType().ultraWarm()) + ".");
+                CommissionSession.tell(player, cell.pos().toShortString() + " needs " + VillageBlueprint.material(cell.symbol(), level.dimensionType().ultraWarm()) + ".");
             return 0;
         }
         // The player file owns the complete reward bundle, including vanilla XP and equipped belt/inventory.
@@ -637,7 +646,7 @@ final class VillageCommissions {
         var parcel = plan.reward.get();
         String receipt = parcelLabel(parcel);
         if (!RewardDelivery.giveToBackpack(player, parcel)) {
-            Copperline.say(player, "Make belt or backpack room for " + receipt + " and ask me again.");
+            CommissionSession.tell(player, "Make belt or backpack room for " + receipt + " and ask me again.");
             return 0;
         }
         Copperline.child(Copperline.child(data, "Paid"), id).putBoolean(plan.name(), true);
@@ -659,8 +668,8 @@ final class VillageCommissions {
         boards(player, villager, id);
         guidance.ifPresent(player::sendSystemMessage);
         if (plan == VillageBlueprint.GARDEN)
-            Copperline.say(player, "Flax seeds are in the shop. Field finds require Harvesting level 15 and Harvest Discoveries II.");
-        Copperline.say(player, plan.title + " accepted · " + receipt + " · +" + plan.xp
+            CommissionSession.tell(player, "Flax seeds are in the shop. Field finds require Harvesting level 15 and Harvest Discoveries II.");
+        CommissionSession.tell(player, plan.title + " accepted · " + receipt + " · +" + plan.xp
             + " XP · +" + project.getInt("Marks") + " " + plan.skill + " marks · +" + plan.reputation + " village rep · +" + plan.trust + " trust.");
         return 1;
     }

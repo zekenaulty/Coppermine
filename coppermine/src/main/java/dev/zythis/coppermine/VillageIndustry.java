@@ -202,7 +202,7 @@ final class VillageIndustry {
             var at = VillageSchematics.at(origin, cell.offset(), rotation);
             if (level.isOutsideBuildHeight(at) || !level.hasChunkAt(at) || !level.getWorldBorder().isWithinBounds(at)
                     || !IntegrationContent.mayModify(p, at, InteractionHand.MAIN_HAND)) {
-                Copperline.say(p, "Load the entire plot and check building access at " + at.toShortString() + ".");
+                CommissionSession.tell(p, "Load the entire plot and check building access at " + at.toShortString() + ".");
                 return false;
             }
         }
@@ -324,29 +324,37 @@ final class VillageIndustry {
         var plan = recognizePlan(player, entry, project);
         if (!allowed(player, plan, anchor, rotation)) return null;
         var errors = plan.cells().stream().filter(cell -> !cell.matches(level, anchor, rotation)).limit(5).toList();
-        for (var cell : errors) Copperline.say(player, VillageSchematics.at(anchor, cell.offset(), rotation).toShortString()
+        for (var cell : errors) CommissionSession.tell(player, VillageSchematics.at(anchor, cell.offset(), rotation).toShortString()
             + " needs " + cell.block() + (cell.properties().isEmpty() ? "" : " " + cell.state().rotate(rotation)));
         return errors.isEmpty() ? plan : null;
     }
 
+    static boolean inspector(ServerLevel level, CompoundTag project, Contract entry, Villager candidate) {
+        if (!project.hasUUID("Giver") || candidate == null || !entry.role.matches(candidate)) return false;
+        return !(level.getEntity(project.getUUID("Giver")) instanceof Villager original && original.isAlive())
+            || candidate == original;
+    }
+
     private static int inspect(ServerPlayer player) {
+        return inspect(player, VillageCommissions.contact(player, VillageCommissions.ledger(player), 8));
+    }
+
+    static int inspect(ServerPlayer player, Villager giver) {
         var project = current(player);
         var entry = contract(project.getString("Plan"));
         if (entry == null || !VillageCommissions.mayBuild(player) || !here(player, project)) return 0;
         if (project.getInt("Version") != VillageSchematics.version()) {
-            Copperline.say(player, "The schematic version has changed. Cancel this job and request the current plan.");
+            CommissionSession.tell(player, "The schematic version has changed. Cancel this job and request the current plan.");
             return 0;
         }
         var ledger = VillageCommissions.ledger(player);
-        var giver = VillageCommissions.contact(player, ledger, 8);
         var level = player.serverLevel();
-        var currentVillage = giver == null ? "" : VillageCommissions.settlement(level, giver);
+        var currentVillage = VillageCommissions.resident(level, giver) ? VillageCommissions.settlement(level, giver) : "";
         if (!currentVillage.isEmpty())
             VillageCommissions.adoptRecords(ledger, VillageCommissions.Villages.in(level).site(currentVillage), currentVillage);
         var village = project.getString("Village");
-        if (giver == null || !entry.role.matches(giver) || !currentVillage.equals(village)
-                || level.getEntity(project.getUUID("Giver")) instanceof Villager original && original.isAlive() && giver != original) {
-            Copperline.say(player, VillageCommissions.inspectionHint(project) + " " + VillageBoardMenu.INSPECT_HINT);
+        if (currentVillage.isEmpty() || !currentVillage.equals(village) || !inspector(level, project, entry, giver)) {
+            CommissionSession.tell(player, VillageCommissions.inspectionHint(project) + " " + VillageBoardMenu.INSPECT_HINT);
             return 0;
         }
         if (paid(player, village, entry)) return 0;
@@ -355,7 +363,7 @@ final class VillageIndustry {
         var registry = VillageCommissions.Villages.in(level);
         var space = footprint(plan, origin(project), rotation(project));
         if (registry.overlaps(space)) {
-            Copperline.say(player, "Another commission claimed these blocks. Choose another site.");
+            CommissionSession.tell(player, "Another commission claimed these blocks. Choose another site.");
             return 0;
         }
         for (var stage : plan.proof()) {
@@ -365,16 +373,16 @@ final class VillageIndustry {
             var baseline = stamp.equals(project.getCompound("Machines").getString(stage.stage()))
                 ? project.getCompound("Baseline").getLong(stage.stage()) : 0;
             if (VillageSchematics.completed(machine, stage.stage()) <= baseline) {
-                Copperline.say(player, "Complete a new " + stage.stage() + " operation at " + at.toShortString() + ".");
+                CommissionSession.tell(player, "Complete a new " + stage.stage() + " operation at " + at.toShortString() + ".");
                 return 0;
             }
         }
         if (!entry.cargo.isEmpty() && project.getInt("Delivered") < DELIVERY) {
-            Copperline.say(player, "Wait for the dispatched golem to deliver the required cargo.");
+            CommissionSession.tell(player, "Wait for the dispatched golem to deliver the required cargo.");
             return 0;
         }
         if (!RewardDelivery.giveToBackpack(player, entry.parcel())) {
-            Copperline.say(player, "Make belt or backpack space for the matching reward before claiming.");
+            CommissionSession.tell(player, "Make belt or backpack space for the matching reward before claiming.");
             return 0;
         }
         int civic = Math.max(150, entry.xp / 5), job = Math.max(45, entry.xp / 16);
@@ -391,7 +399,7 @@ final class VillageIndustry {
         Copperline.child(site, "Plots").putLongArray(project.getUUID("Id").toString(), space.stream().mapToLong(Long::longValue).toArray());
         registry.setDirty();
         Copperline.record(player, entry.fact());
-        Copperline.say(player, plan.title() + " accepted · +" + entry.xp + " XP · +" + project.getInt("Marks")
+        CommissionSession.tell(player, plan.title() + " accepted · " + VillageCommissions.parcelLabel(entry.parcel()) + " · +" + entry.xp + " XP · +" + project.getInt("Marks")
             + " " + entry.skill + " marks · +" + civic + " village XP and reputation · +" + job + " job XP and trust.");
         Blueprints.learn(player, entry.key(), entry.plan().title());
         ledger.remove(ACTIVE);

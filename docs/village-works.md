@@ -2,7 +2,7 @@
 
 Crouch-use an adult villager near a meeting bell to open commissions. A normal right-click opens its native trade menu. The villager keeps its profession, regular offers and work schedule. Working residents carry an additional parcel. Farmers sell flax seeds, leatherworkers and cartographers sell Work Belts, and masons and toolsmiths sell Barrel Drawers. Existing cartographer Field Bag offers become Work Belt offers without changing their prices, demand or remaining trades.
 
-A resident's offer and a noticeboard job both issue a handheld blueprint. Keep a slot open. No table, markers or printing supplies are required. The resident still inspects the work.
+A resident's offer and a noticeboard job both issue a handheld blueprint. Keep a slot open. No table, markers or printing supplies are required. You can accept at one and [finish at the other](#inspection).
 
 | Commission | Matching supply | Vanilla XP | Base skill marks | Village reputation / resident trust |
 | --- | --- | ---: | --- | ---: |
@@ -116,7 +116,9 @@ On a fresh Sky Island or Ocean World, look beside the arrival path between the l
 
 A **Village Noticeboard** pins up every job a village offers in one place. Craft one from three paper, three planks of any wood and two sticks, and place it within 40 blocks of the village's meeting bell, where its residents gather. Anyone can use it. You don't need a command or operator rights. Placing the board changes nothing else in the village: it reads the bell and residents already there.
 
-Use the board to open its notices. Each notice shows the following:
+Open the board or trade with an adult resident and choose **Commissions**. **Trades** opens first. Leave the payment in its trade slot, put down anything on your cursor and finish any drag before switching. Return to **Trades** to finish the exchange. With a resident who cannot trade, crouch-use them with an empty main hand for the chat options.
+
+The two views share your job. A resident can offer public work and contracts for their own profession. A board looks for local specialists. Each notice shows the following.
 
 - **Tier and kind.** The Village Works commissions here are tier I, except the receiving depot, which is tier II. A [Village on the Clock](village-industry.md) contract's tier is the village level it needs. Its kind is its district: Industry, Agriculture, Logistics, Civic or Works.
 - **Requester and contact.** Any resident can issue a Works commission, and the board picks the nearest. A contract comes from its specialist, and the board picks the one here with the highest job level.
@@ -140,10 +142,11 @@ Hold the sheet and look at the near corner. Face into the plot and rotate until 
 
 ### Inspection
 
-- A complete structure uses up its blueprint. For public works, crouch-use any adult resident of the same village with an empty main hand and choose **Inspect and claim** in chat.
-- For specialist contracts, finish the required production and deliveries. Crouch-use the specialist who gave you the job with an empty main hand and choose **Inspect and claim industrial work** in chat. While the original specialist is alive and loaded, only they can inspect. Otherwise another adult of that profession in the same village can inspect.
-- **Inspect** at the noticeboard uses your current contact. Stay within eight blocks of that resident when you press it. Crouch-use an eligible resident with an empty main hand to change contacts.
-- For finished public works, you can use **Inspect** at another noticeboard in the same village. When the board can find the blueprint’s requester, **Accepted** shows who to build near. Your current inspection contact can be someone else.
+A completed structure uses up its blueprint. Open **any noticeboard in that village** or choose **Commissions** while trading there. Read who will receive trust, then choose **Inspect and claim**. You can leave your original board in place and collect elsewhere. Keep the plot loaded and leave room in your belt or backpack. If the parcel won't fit, make space and try again.
+
+- **Public works.** The trading resident can inspect. A board prefers your current village contact, then the blueprint requester, then another local adult. The inspector can be away from the board. The placement hint on an **Accepted** notice still refers to the blueprint requester.
+- **Specialist contracts.** Finish the required production and deliveries. A board or trader can pass the request to the original specialist while they are alive and loaded. Otherwise another loaded adult of that profession in the same village can inspect. Check the name and coordinates again if the inspector changes.
+- **Chat.** Crouch-use an eligible inspector with an empty main hand. Choose **Inspect and claim** for public work or **Inspect and claim industrial work** for a specialist contract.
 - Disturbing the structure before inspection brings the repair guide back. **Cancel job** requires two clicks and grants no design.
 
 ### Personal blueprints
