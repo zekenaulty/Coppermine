@@ -1,8 +1,8 @@
 """Exercise the actual station plates and synthetic HUD states without a Minecraft client."""
-from collections import Counter
 from io import BytesIO
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 try:
     import numpy as np
@@ -26,28 +26,52 @@ def draw(name, data, meta=None, **changes):
 
 
 class SurfaceTests(unittest.TestCase):
-    def test_native_station_portraits_and_reviewed_crop_rows(self):
-        methods = Counter()
-        for namespace, name in sorted(surfaces.SUPPORTED):
-            if namespace != "coppermine":
-                continue
-            data = (ROOT / (name + ".png")).read_bytes()
-            outputs, method = draw(name, data)
-            methods[method] += 1
-            self.assertEqual({16, 32, 64}, set(outputs))
-            self.assertEqual(1, len(set(outputs.values())))
-            plate = name.split("/")[-1]
-            if plate not in surfaces.REPAIRS:
-                self.assertEqual(data, outputs[64], name)
-                continue
-            y = surfaces.REPAIRS[plate][0]
-            old = Image.open(BytesIO(data)).convert("RGBA")
-            new = Image.open(BytesIO(outputs[64])).convert("RGBA")
-            self.assertEqual(old.size, new.size)
-            self.assertEqual(old.getchannel("A").tobytes(), new.getchannel("A").tobytes())
-            self.assertEqual(old.crop((0, 0, 192, y)).tobytes(), new.crop((0, 0, 192, y)).tobytes())
-            self.assertNotEqual(old.tobytes(), new.tobytes())
-        self.assertEqual({"native station painting": 20, "native station repair": 4}, methods)
+    def test_native_plates_are_complete_at_every_tier(self):
+        names = [name for ns, name in surfaces.SUPPORTED if ns == "coppermine"]
+        self.assertEqual(24, len(names))
+        for name in sorted(names):
+            with self.subTest(name=name):
+                data = (ROOT / (name + ".png")).read_bytes()
+                side = 214 if name in ("gui/station/ports", "gui/station/watch") else 192
+                self.assertEqual((side, side), Image.open(BytesIO(data)).size)
+                outputs, method = draw(name, data)
+                self.assertEqual("native station painting", method)
+                self.assertEqual(dict.fromkeys((16, 32, 64), data), outputs)
+                plate = name.split("/")[-1]
+                if plate in surfaces.FINISHED:
+                    self.assertEqual(digest(data), surfaces.FINISHED[plate])
+                    changed = png(Image.new("RGB", (side, side), "tan"))
+                    self.assertIsNone(draw(name, changed)[0])
+                    self.assertIsNone(draw(name, data, b"{}")[0])
+                    self.assertIsNone(draw(name, data, Width="191")[0])
+                    self.assertIsNone(draw(name, data, **{"SHA-256": "0"*64})[0])
+
+    def test_only_the_old_pinned_sources_get_footer_repairs(self):
+        fixture = Image.new("RGB", (192, 192), "tan")
+        data = png(fixture)
+        for plate, (y, _) in surfaces.REPAIRS.items():
+            name = "gui/station/" + plate
+            with self.subTest(plate=plate), patch.dict(surfaces.REPAIRS, {plate: (y, digest(data))}):
+                outputs, method = draw(name, data)
+                self.assertEqual("native station repair", method)
+                self.assertEqual({16, 32, 64}, set(outputs))
+                self.assertEqual(1, len(set(outputs.values())))
+                new = Image.open(BytesIO(outputs[64])).convert("RGBA")
+                old = fixture.convert("RGBA")
+                self.assertEqual(old.size, new.size)
+                self.assertEqual(old.getchannel("A").tobytes(), new.getchannel("A").tobytes())
+                self.assertEqual(old.crop((0, 0, 192, y)).tobytes(), new.crop((0, 0, 192, y)).tobytes())
+                self.assertNotEqual(old.tobytes(), new.tobytes())
+
+    def test_historical_ports_and_watch_keep_their_original_dimensions(self):
+        data = png(Image.new("RGB", (192, 192), "tan"))
+        for plate in ("ports", "watch"):
+            name = "gui/station/" + plate
+            self.assertIsNone(draw(name, data)[0])
+            with patch.dict(surfaces.ORIGINAL_192, {plate: digest(data)}):
+                outputs, method = draw(name, data)
+                self.assertEqual("native station painting", method)
+                self.assertEqual(dict.fromkeys((16, 32, 64), data), outputs)
 
     def test_selection_cutout_translucent_wells_and_indicator_masks(self):
         for sprite in ("hud/hotbar", "hud/hotbar_selection", "hud/heart/frozen_half", "boss_bar/red_progress"):

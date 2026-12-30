@@ -1,6 +1,7 @@
 """Offline interface fixtures. No game installation or private source artwork required."""
 from io import BytesIO
 import json
+from pathlib import Path
 import unittest
 
 try:
@@ -9,8 +10,8 @@ try:
 except ModuleNotFoundError:
     raise unittest.SkipTest("The optional interface tools require Pillow and NumPy") from None
 
-from art.interface_materials import render
-from art.texture_sheets import png
+from art.interface_materials import FINISHED_PORTRAITS, render
+from art.texture_sheets import digest, png
 
 
 def sliced(size, border):
@@ -98,6 +99,21 @@ class InterfaceTests(unittest.TestCase):
         ImageDraw.Draw(slot).rectangle((0, 0, 24, 24), outline="#8a2222")
         layers, _ = self.paint("sprites/recipe_book/slot_uncraftable", slot)
         self.assertEqual(slot.getpixel((0, 4)), Image.open(BytesIO(layers[16])).getpixel((0, 4)))
+
+    def test_finished_portraits_keep_native_bytes_without_reapplying_the_footer(self):
+        root = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources/assets/coppermine/textures"
+        for name in ("gui/station/table", "gui/station/drawer"):
+            with self.subTest(name=name):
+                data = (root / (name + ".png")).read_bytes()
+                self.assertEqual(digest(data), FINISHED_PORTRAITS[name])
+                row = {"Namespace": "coppermine", "Texture": name, "Category": "gui", "Animated": "False",
+                       "Width": "192", "Height": "192", "SHA-256": digest(data)}
+                outputs, method = render(row, data, None, self.swatches)
+                self.assertEqual("native station painting", method)
+                self.assertEqual(dict.fromkeys((16, 32, 64), data), outputs)
+                self.assertIsNone(render(row, data, sliced((192, 192), 2), self.swatches)[0])
+                for change in ({"SHA-256": "0"*64}, {"Width": "191"}, {"Animated": "True"}):
+                    self.assertIsNone(render({**row, **change}, data, None, self.swatches)[0])
 
     def test_station_paper_contrast_and_unreviewed_portrait(self):
         tile = Image.new("RGBA", (192, 192), "#f8d397")
