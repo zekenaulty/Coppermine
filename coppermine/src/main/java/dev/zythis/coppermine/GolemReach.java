@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -39,9 +40,9 @@ public final class GolemReach {
     public static final TagKey<Block> CONVEYORS = TagKey.create(Registries.BLOCK, Copperline.id("golem_reach/conveyors"));
     public static final TagKey<Block> FLUID_SOURCES = TagKey.create(Registries.BLOCK, Copperline.id("golem_reach/fluid_sources"));
 
-    private record Port<T>(BlockPos pos, T handler, boolean takeOnly) {
-        Port(BlockPos pos, T handler) { this(pos, handler, false); }
-    }
+    private record Port<T>(BlockPos pos, T handler, boolean takeOnly, Block source) {}
+    record Pickup(Item item, Block source, BlockPos pos) {}
+    record Take(List<ItemStack> stacks, Pickup last) {}
     private final List<Port<IItemHandler>> stores;
     private final List<Port<IFluidHandler>> fluids;
 
@@ -67,11 +68,11 @@ public final class GolemReach {
             var pos = at.immutable();
             if (store) {
                 var h = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, face);
-                if (h != null) stores.add(new Port<>(pos, h, conveyor && !state.is(STORAGE)));
+                if (h != null) stores.add(new Port<>(pos, h, conveyor && !state.is(STORAGE), state.getBlock()));
             }
             if (source) {
                 var h = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, face);
-                if (h != null) fluids.add(new Port<>(pos, h));
+                if (h != null) fluids.add(new Port<>(pos, h, false, state.getBlock()));
             }
         }
         return stores.isEmpty() && fluids.isEmpty() ? NONE : new GolemReach(stores, fluids);
@@ -93,6 +94,11 @@ public final class GolemReach {
 
     /** Takes up to {@code max} items matching {@code filter}, as stacks of one kind each. */
     public List<ItemStack> take(Predicate<ItemStack> filter, int max) {
+        return takeWithSource(filter, max).stacks();
+    }
+
+    Take takeWithSource(Predicate<ItemStack> filter, int max) {
+        Pickup last = null;
         var out = new ArrayList<ItemStack>();
         for (var p : stores) {
             var h = p.handler();
@@ -102,10 +108,12 @@ public final class GolemReach {
                 var got = h.extractItem(i, Math.min(max, s.getMaxStackSize()), false);
                 if (got.isEmpty()) continue;
                 max -= got.getCount();
+                // Identical stacks from different ports can merge. Attribute only the last actual extraction.
+                last = new Pickup(got.getItem(), p.source(), p.pos());
                 merge(out, got);
             }
         }
-        return out;
+        return new Take(out, last);
     }
 
     boolean canTakeOne(Predicate<ItemStack> filter) {

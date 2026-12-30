@@ -1,8 +1,12 @@
 package dev.zythis.coppermine;
 
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
@@ -14,6 +18,8 @@ public final class ArtisanGolemMenu extends DockedWorkerMenu implements StorageT
     private final ArtisanGolemEntity be;
     private final BlockPos pos;
     private final TransferDock transferDock;
+    private final Player viewer;
+    private final DataSlot pickup = DataSlot.standalone();
     public ArtisanGolemMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),mirror(inv,buf,ArtisanGolemEntity.class));}
     public ArtisanGolemMenu(int id,Inventory inv,ArtisanGolemEntity e){this(id,inv,e.getBlockPos(),e);}
     private ArtisanGolemMenu(int id,Inventory inv,BlockPos p,ArtisanGolemEntity server){
@@ -29,13 +35,45 @@ public final class ArtisanGolemMenu extends DockedWorkerMenu implements StorageT
         transferDock=new TransferDock(this,inv.player,()->be==null?null:StorageTransfer.artisan(be),
             ()->be!=null&&!be.isRemoved(),186);
         addSlot(transferDock.slot());addDataSlots(transferDock.data());
+        viewer = inv.player;
+        refreshPickup();
+        addDataSlot(pickup);
     }
     @Override ArtisanGolemEntity subject(){return be;}
     public ArtisanGolemEntity golem(){return be;}
     public BlockPos pos(){return pos;}
     @Override public boolean stillValid(Player p){if(mounted())return validDock(p);return be!=null&&!be.isRemoved()&&net.minecraft.world.Container.stillValidBlockEntity(be,p);}
     @Override public TransferDock transferDock(){return transferDock;}
-    @Override public void broadcastChanges(){transferDock.refresh();super.broadcastChanges();}
+    @Override public void broadcastChanges(){transferDock.refresh();refreshPickup();super.broadcastChanges();}
+
+    private void refreshPickup() {
+        if (!(viewer instanceof ServerPlayer player)) return;
+        var last = be == null || mounted() ? null : be.recentPickup();
+        if (last == null || !stillValid(player) || player.level() != be.getLevel()
+                || !player.level().isLoaded(last.pos())
+                || !Copperline.canUse(player, pos, InteractionHand.MAIN_HAND)
+                || !Copperline.canUse(player, last.pos(), InteractionHand.MAIN_HAND)) {
+            pickup.set(0);
+            return;
+        }
+        // NeoForge sends a full int per slot. Keep the pair atomic, with no stacks or coordinates.
+        int item = BuiltInRegistries.ITEM.getId(last.item());
+        int block = BuiltInRegistries.BLOCK.getId(last.source());
+        pickup.set(item > 0 && item <= 0xffff && block > 0 && block < 0xffff ? block << 16 | item : 0);
+    }
+
+    public List<Component> workReport() {
+        var lines = be.workReport();
+        int item = pickup.get() & 0xffff;
+        int block = pickup.get() >>> 16;
+        // A short-only connection would zero- or sign-extend the low word. Suppress either case.
+        if (item > 0 && block > 0 && block < 0xffff) {
+            lines.add(Component.literal("Last direct pickup · ")
+                    .append(Component.translatable(BuiltInRegistries.ITEM.byId(item).getDescriptionId()))
+                    .append(" from ").append(BuiltInRegistries.BLOCK.byId(block).getName()));
+        }
+        return lines;
+    }
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
     @Override public boolean clickMenuButton(Player p,int b){
         if(b>=BACK&&b<=POTS)return super.clickMenuButton(p,b);

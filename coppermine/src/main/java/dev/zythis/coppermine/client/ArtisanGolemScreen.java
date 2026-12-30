@@ -59,7 +59,7 @@ public final class ArtisanGolemScreen extends TransferDockScreen<ArtisanGolemMen
         var e=menu.golem();
         StationUi.learningTooltip(g,font,e,leftPos+11,topPos+74,164,mx,my);
         if(e!=null&&mx>=leftPos+11&&mx<leftPos+175&&my>=topPos+49&&my<topPos+72)
-            g.renderComponentTooltip(font,e.workReport(),mx,my);
+            g.renderComponentTooltip(font,menu.workReport(),mx,my);
         if(e!=null&&e.toolSlotLocked()&&mx>=leftPos+151&&mx<leftPos+169&&my>=topPos+25&&my<topPos+44)
             g.renderTooltip(font,StationUi.text("tool_in_use","Tool in use until this batch is delivered."),mx,my);
     }

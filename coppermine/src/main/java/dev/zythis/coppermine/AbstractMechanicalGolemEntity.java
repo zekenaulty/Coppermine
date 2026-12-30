@@ -785,9 +785,14 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             int have=view==null?ws.countAvailableIngredient(in):view.countAvailableIngredient(in);
             int shortfall=n-have;if(shortfall<=0)continue;
             if(table!=null&&fillBucket(reach,table,in)){moved++;continue;}
-            var got=reach.take(in::test,Math.min(shortfall,64));
+            var take=reach.takeWithSource(in::test,Math.min(shortfall,64));
+            var got=take.stacks();
             if(!got.isEmpty()){
-                if(ws.tryDepositOutputsAtomically(got)){for(var g:got){moved+=g.getCount();}continue;}
+                if(ws.tryDepositOutputsAtomically(got)){
+                    if(this instanceof ArtisanGolemEntity artisan)artisan.recordPickup(take.last());
+                    for(var g:got)moved+=g.getCount();
+                    continue;
+                }
                 reach.putAll(got);return moved; // the drawer is full: put it back and stop
             }
             if(depth>=3)continue;

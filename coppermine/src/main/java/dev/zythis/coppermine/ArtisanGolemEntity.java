@@ -139,6 +139,20 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     @Override protected ItemStack productionTarget(){return target;}
     @Override protected List<ItemStack> paidOutputs(){return products;}
     public String status(){return mobility.away()?mobility.status():beltStatus(state);}
+    // Server-only observation for the open Artisan menu. Never pack, save or broadcast it.
+    private GolemReach.Pickup pickup;
+    private long pickupUntil;
+
+    void recordPickup(GolemReach.Pickup accepted) {
+        pickup = accepted;
+        pickupUntil = level.getGameTime() + 200;
+    }
+
+    GolemReach.Pickup recentPickup() {
+        if (level == null || level.getGameTime() >= pickupUntil) pickup = null;
+        return pickup;
+    }
+
     @Override public String reportAction(){return status();}
     @Override protected String reportOrder(){
         var product=committed&&!products.isEmpty()?products.getFirst():target;
@@ -200,6 +214,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         var list=recipes();if(chosen!=null&&list.contains(chosen))return chosen;return list.isEmpty()?null:list.getFirst();
     }
     public void select(ItemStack sample,ResourceLocation recipe){
+        pickup=null;
         clearIngredientPreparation();target=sample.isEmpty()?ItemStack.EMPTY:sample.copyWithCount(1);chosen=recipe;
         recipePinned=recipe!=null;automaticResolved=false;
         if(recipe==null && !target.isEmpty())chooseAutomaticMode();
@@ -783,7 +798,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     }
     @Override protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
-        if (!clientPacket) builder.read(tag);
+        if (!clientPacket) { pickup=null; builder.read(tag); }
         if (!clientPacket) construction = ConstructionJob.read(tag.getCompound("ConstructionJob"));
     }
 
