@@ -1,0 +1,24 @@
+628bb50bc8a291f8f47ec9bf88d1b8a42bdb29d0
+e3d01fdb4e8638bce1ba59dc96db470a7dcc3130
+628bb50bc8a291f8f47ec9bf88d1b8a42bdb29d0
+e3d01fdb4e8638bce1ba59dc96db470a7dcc3130
+a2a47b8b1a86f566a3c80a1361b34d03af9014f0
+a2a47b8b1a86f566a3c80a1361b34d03af9014f0
+coppermine-0.41.0.jar: Coppermine 0.41.0, sha256 f6b0b7fe88830d65b55263822fdbc77cd01c2ee0c092cc67cbb9798744909932
+f6b0b7fe88830d65b55263822fdbc77cd01c2ee0c092cc67cbb9798744909932  .local/play-runtime/f6b0b7fe88830d65b55263822fdbc77cd01c2ee0c092cc67cbb9798744909932/coppermine-0.41.0.jar
+f6b0b7fe88830d65b55263822fdbc77cd01c2ee0c092cc67cbb9798744909932  .local/mcbotty/build-tree/build/copper-release/libs/coppermine-0.41.0.jar
+f6b0b7fe88830d65b55263822fdbc77cd01c2ee0c092cc67cbb9798744909932  open game process JAR
+143 files, 0 awaiting README entries, 0 missing
+Post-trial source comparison only, PR #836
+refreshed 28bcd6621800dd58584cc457b1020a5779f001ce tree 4d9186068af554cd100f89f5d8c564162d03f697
+landed 196745556e1b8bc4983dbc78ac030bf7dcb91bbf tree 4d9186068af554cd100f89f5d8c564162d03f697
+a2a47b8b1a86f566a3c80a1361b34d03af9014f0
+Changed paths in coppermine/src/main from trial to landed
+coppermine/src/main/resources/assets/coppermine/textures/gui/station/coordinator.png
+coppermine/src/main/resources/assets/coppermine/textures/gui/station/drawer.png
+coppermine/src/main/resources/assets/coppermine/textures/gui/station/grid.png
+coppermine/src/main/resources/assets/coppermine/textures/gui/station/navigation.png
+coppermine/src/main/resources/assets/coppermine/textures/gui/station/ports.png
+coppermine/src/main/resources/assets/coppermine/textures/gui/station/table.png
+coppermine/src/main/resources/assets/coppermine/textures/gui/station/tooling.png
+coppermine/src/main/resources/assets/coppermine/textures/gui/station/watch.png

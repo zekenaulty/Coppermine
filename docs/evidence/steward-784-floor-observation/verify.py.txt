@@ -1,0 +1,108 @@
+"""Check the published visit evidence with Python 3 without a client or repository."""
+import csv
+import hashlib
+import json
+import re
+from collections import Counter
+from datetime import datetime as dt
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+if not __debug__:
+    raise RuntimeError("run without -O")
+
+def sha(path):
+    return hashlib.sha256((root / path).read_bytes()).hexdigest()
+
+def rows(name):
+    return [json.loads(line) for line in (root / (name + ".jsonl")).read_text().splitlines()]
+
+def table(name):
+    with (root / (name + ".tsv")).open() as stream:
+        return list(csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE))
+
+def counts(player):
+    items = Counter()
+    for obj in player["inventory"]:
+        items[obj["id"]] += obj["count"]
+    return tuple(items[k] for k in ("minecraft:wheat","create:wheat_flour","minecraft:wheat_seeds"))
+
+def pose(player):
+    return tuple(player[k] for k in ("x","y","z","yaw","pitch"))
+
+stages = ["01","02","03","04"]
+seals = {r["record"]:r for r in table("seals")}
+times = {(k,b):t for k,b,t in rows("windows")}
+actions = rows("input")
+requests = rows("raw")
+events = table("events")
+bounds = dict(rows("bounds"))
+samples = rows("checks")
+ledger = {r["phase"]:r for r in table("mill")}
+assert len(times) == len(seals) == len(ledger) == len(bounds) == 8
+assert len(actions) == len(requests) == len(table("timeline")) == len(table("requests"))
+images = [x["request_or_image"] for x in events if x["command"] == "frame"]
+assert len(images) == len(set(images)) == len(list(root.glob("*.png")))
+assert all((root / x).is_file() for x in images)
+for (stage,t,line),a,r in zip(requests,actions,table("requests")):
+    assert stage == a["stage"] == r["site"]
+    assert line == a["line"] == r["literal_submission"] and "," not in line
+    assert a["frame"] == r["image_returned_to_player"] and a["frame"] in images
+    assert times[stage,"open"] <= t <= a["before"]["time"] <= a["after"]["time"] <= times[stage,"lock"]
+    for key in ("before","mid","after"):
+        if key in a:
+            p = a[key]["player"]
+            assert p["gamemode"] == "survival" and p["on_ground"] and p["y"] == 80 and p["health"] == 20
+
+stamps = set()
+throws = []
+for index,k in enumerate(stages):
+    first,last = seals[k+"a"],seals[k+"b"]
+    group = [r for r in actions if r["stage"] == k]
+    for s in (first,last):
+        assert sha(s["record"]+".txt") == s["sha256"]
+        assert sha(k+".png") == s["start_sha256"]
+    assert first["file_utc"] <= first["sealed_utc"] < times[k,"open"] < times[k,"lock"] <= last["sealed_utc"]
+    assert group[-1]["after"]["time"] <= last["file_utc"] <= times[k,"lock"]
+    assert last["sealed_utc"] <= bounds["after"+k]["time"]
+    start = next(i for i,x in enumerate(events) if x["request_or_image"] == k+".png")
+    end = next(i for i,x in enumerate(events) if x["step"] == "after"+k)
+    assert dt.fromisoformat(events[start]["utc"]) < dt.fromisoformat(first["file_utc"])
+    active = events[start+1:end]
+    assert all(x["command"] in {"key","raw-key","look","mouse","frame","settle"} for x in active)
+    assert [a["frame"][:-4] for a in group] == list(dict.fromkeys(x["step"] for x in active))
+    assert all(not times[k,"open"] <= t <= times[k,"lock"] for _,t,_,_ in samples)
+    if index:
+        assert pose(bounds["before"+k]["player"]) == pose(bounds["after"+stages[index-1]]["player"])
+    for prefix,offset in (("before",0),("after",1)):
+        tag = prefix+k
+        p = bounds[tag]["player"]
+        entry = ledger[tag]
+        assert counts(p) == tuple(int(entry[x+"_bag"]) for x in ("wheat","flour","seed"))
+        replies = [(t,c,s) for name,t,c,s in samples if name == tag]
+        tests = [(c,s) for t,c,s in replies if c.startswith("execute ")]
+        assert all(s.startswith("Test passed") for c,s in tests)
+        if tag == "before01":
+            # Two platform checks precede staging of the shelter.
+            assert tests[0][0] == "execute if block 24 79 32 stone if block 26 79 44 stone"
+            tests = tests[1:]
+        cells = {pos for c,s in tests for pos in re.findall(r"if block (\d+ \d+ \d+) ",c)}
+        assert len(cells) == (72 if index<2 else 89)
+        t,msg = [(t,s) for t,c,s in replies if c=="data get block 26 80 41"][-1]
+        assert t == entry["probe_utc"] and "InputInventory: {Size: 1, Items: []}" in msg
+        assert "OutputInventory: {Size: 9, Items: []}" in msg
+        assert float(re.search(r"Speed: ([-.\d]+)f",msg)[1]) == float(entry["rpm"]) == (0 if index<2 else 8)
+        n = re.search(r"grinding: (\d+)L",msg)
+        assert (int(n[1]) if n else 0) == int(entry["grinding"]) == index+offset
+        if n:
+            stamp = re.search(r"Stamp: \[I; ([^\]]+)\]",msg)[1]
+            assert stamp == entry["mill_stamp"]
+            stamps.add(stamp)
+    before,after = [counts(bounds[s+k]["player"]) for s in ("before","after")]
+    assert before[0]-after[0] == 1 and after[1]>before[1]
+    print(k,group[0]["line"],"seals and controls OK",before,"->",after)
+    for row in group:
+        if row["line"]=="key q":
+            throws.append(pose(row["before"]["player"]))
+assert len(stamps)==1
+print(len(actions),"actions,",len(images),"images,",len(throws),"drops at",len(set(throws)),"distinct poses")

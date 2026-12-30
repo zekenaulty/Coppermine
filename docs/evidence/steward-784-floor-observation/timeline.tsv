@@ -1,0 +1,44 @@
+site	frame	start_utc	literal_action	xyz_after	yaw_pitch_after	footing	target_after	face_after	selected_1_based	health	nonempty_slots_1_based_after
+01	f001	01:20:05.346	hold wa 6	25.99,80.00,34.70	0.0,0.0	ground	miss	-	1	20.0	1:wheat×1 2:wheat×1
+01	f002	01:20:15.006	hold w 16	25.99,80.00,39.02	0.0,0.0	ground	miss	-	1	20.0	1:wheat×1 2:wheat×1
+01	f003	01:20:20.324	look -12 15	25.99,80.00,39.02	-12.0,15.0	ground	millstone	up	1	20.0	1:wheat×1 2:wheat×1
+01	f004	01:20:24.881	right	25.99,80.00,39.02	-12.0,15.0	ground	millstone	up	1	20.0	1:wheat×1 2:wheat×1
+01	f005	01:20:30.723	look 0 -23	25.99,80.00,39.02	-12.0,-8.0	ground	miss	-	1	20.0	1:wheat×1 2:wheat×1
+01	f006	01:20:35.224	key q	25.99,80.00,39.02	-12.0,-8.0	ground	miss	-	1	20.0	2:wheat×1
+01	f007	01:20:40.374	look 9 9	25.99,80.00,39.02	-3.0,1.0	ground	miss	-	1	20.0	2:wheat×1
+01	f008	01:20:44.872	look -5 5	25.99,80.00,39.02	-8.0,6.0	ground	hand_crank	north	1	20.0	2:wheat×1
+01	f009	01:20:48.552	hold right 110	25.99,80.00,39.02	-8.0,6.0	ground	hand_crank	north	1	20.0	2:wheat×1
+01	f010	01:20:59.636	look -4 13	25.99,80.00,39.02	-12.0,19.0	ground	millstone	north	1	20.0	2:wheat×1
+01	f011	01:21:04.870	right	25.99,80.00,39.02	-12.0,19.0	ground	millstone	north	1	20.0	1:wheat_flour×2 2:wheat×1 3:wheat_seeds×1
+01	f012	01:21:11.215	look 12 -18	25.99,80.00,39.02	0.0,1.0	ground	miss	-	1	20.0	1:wheat_flour×2 2:wheat×1 3:wheat_seeds×1
+01	f013	01:21:15.265	hold s 31	25.99,80.00,32.11	0.0,1.0	ground	miss	-	1	20.0	1:wheat_flour×2 2:wheat×1 3:wheat_seeds×1
+02	f014	01:23:35.514	key 2	25.99,80.00,32.11	0.0,1.0	ground	miss	-	2	20.0	1:wheat_flour×2 2:wheat×1 3:wheat_seeds×1
+02	f015	01:23:40.037	look -3 1	25.99,80.00,32.11	-3.0,2.0	ground	miss	-	2	20.0	1:wheat_flour×2 2:wheat×1 3:wheat_seeds×1
+02	f016	01:23:45.124	hold w 28	26.15,80.00,38.79	-3.0,2.0	ground	hand_crank	up	2	20.0	1:wheat_flour×2 2:wheat×1 3:wheat_seeds×1
+02	f017	01:23:50.895	hold w 3	26.18,80.00,39.86	-3.0,2.0	ground	miss	-	2	20.0	1:wheat_flour×2 2:wheat×1 3:wheat_seeds×1
+02	f018	01:23:55.482	look -8 -1	26.18,80.00,39.86	-11.0,1.0	ground	miss	-	2	20.0	1:wheat_flour×2 2:wheat×1 3:wheat_seeds×1
+02	f019	01:23:59.434	key q	26.18,80.00,39.86	-11.0,1.0	ground	miss	-	2	20.0	1:wheat_flour×2 3:wheat_seeds×1
+02	f020	01:24:03.747	look 0 20	26.18,80.00,39.86	-11.0,21.0	ground	millstone	up	2	20.0	1:wheat_flour×2 3:wheat_seeds×1
+02	f021	01:24:07.626	look 4 -13	26.18,80.00,39.86	-7.0,8.0	ground	hand_crank	north	2	20.0	1:wheat_flour×2 3:wheat_seeds×1
+02	f022	01:24:11.666	hold right 97	26.18,80.00,39.86	-7.0,8.0	ground	hand_crank	north	2	20.0	1:wheat_flour×2 3:wheat_seeds×1
+02	f023	01:24:20.887	look -4 14	26.18,80.00,39.86	-11.0,22.0	ground	millstone	up	2	20.0	1:wheat_flour×2 3:wheat_seeds×1
+02	f024	01:24:25.096	right	26.18,80.00,39.86	-11.0,22.0	ground	millstone	up	2	20.0	1:wheat_flour×3 3:wheat_seeds×1
+02	f025	01:24:29.512	look 8 -20	26.18,80.00,39.86	-3.0,2.0	ground	miss	-	2	20.0	1:wheat_flour×3 3:wheat_seeds×1
+02	f026	01:24:34.112	hold s 36	25.98,80.00,31.46	-3.0,2.0	ground	miss	-	2	20.0	1:wheat_flour×3 3:wheat_seeds×1
+03	f027	01:25:44.740	hold w 30	26.14,80.00,38.35	-3.0,2.0	ground	gearbox	north	2	20.0	1:wheat_flour×3 2:wheat×1 3:wheat_seeds×1 4:wheat×1
+03	f028	01:25:50.483	look -4 10	26.14,80.00,38.35	-7.0,12.0	ground	millstone	up	2	20.0	1:wheat_flour×3 2:wheat×1 3:wheat_seeds×1 4:wheat×1
+03	f029	01:25:54.784	hold w 5	26.32,80.00,39.85	-7.0,12.0	ground	gearbox	north	2	20.0	1:wheat_flour×3 2:wheat×1 3:wheat_seeds×1 4:wheat×1
+03	f030	01:25:59.206	look 0 -13	26.32,80.00,39.85	-7.0,-1.0	ground	gearbox	north	2	20.0	1:wheat_flour×3 2:wheat×1 3:wheat_seeds×1 4:wheat×1
+03	f031	01:26:03.111	key q	26.32,80.00,39.85	-7.0,-1.0	ground	gearbox	north	2	20.0	1:wheat_flour×3 3:wheat_seeds×1 4:wheat×1
+03	f032	01:26:08.560	look 0 23	26.32,80.00,39.85	-7.0,22.0	ground	millstone	up	2	20.0	1:wheat_flour×3 3:wheat_seeds×1 4:wheat×1
+03	f033	01:26:13.172	screen	26.32,80.00,39.85	-7.0,22.0	ground	millstone	up	2	20.0	1:wheat_flour×3 3:wheat_seeds×1 4:wheat×1
+03	f034	01:26:17.412	right	26.32,80.00,39.85	-7.0,22.0	ground	millstone	up	2	20.0	1:wheat_flour×4 3:wheat_seeds×1 4:wheat×1
+03	f035	01:26:21.788	look 6 -20	26.32,80.00,39.85	-1.0,2.0	ground	gearbox	north	2	20.0	1:wheat_flour×4 3:wheat_seeds×1 4:wheat×1
+03	f036	01:26:25.759	hold s 38	26.25,80.00,31.22	-1.0,2.0	ground	miss	-	2	20.0	1:wheat_flour×4 3:wheat_seeds×1 4:wheat×1
+04	f037	01:27:41.441	key 4	26.25,80.00,31.22	-1.0,2.0	ground	miss	-	4	20.0	1:wheat_flour×4 3:wheat_seeds×1 4:wheat×1
+04	f038	01:27:45.784	hold w 33	26.31,80.00,39.20	-1.0,2.0	ground	gearbox	north	4	20.0	1:wheat_flour×4 3:wheat_seeds×1 4:wheat×1
+04	f039	01:27:54.470	look -4 -13	26.31,80.00,39.20	-5.0,-11.0	ground	miss	-	4	20.0	1:wheat_flour×4 3:wheat_seeds×1 4:wheat×1
+04	f040	01:27:58.788	key q	26.31,80.00,39.20	-5.0,-11.0	ground	miss	-	4	20.0	1:wheat_flour×4 3:wheat_seeds×1
+04	f041	01:28:05.437	look 0 27	26.31,80.00,39.20	-5.0,16.0	ground	millstone	up	4	20.0	1:wheat_flour×4 3:wheat_seeds×1
+04	f042	01:28:09.980	screen	26.31,80.00,39.20	-5.0,16.0	ground	millstone	up	4	20.0	1:wheat_flour×4 3:wheat_seeds×1
+04	f043	01:28:16.912	right	26.31,80.00,39.20	-5.0,16.0	ground	millstone	up	4	20.0	1:wheat_flour×5 3:wheat_seeds×1

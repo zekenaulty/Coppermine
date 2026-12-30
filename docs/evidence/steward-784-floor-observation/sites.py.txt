@@ -1,0 +1,127 @@
+from pathlib import Path
+import time,os,sys,hashlib,json,contextlib,datetime,shutil
+from ui import Session
+S,O,G,E=(Path(os.environ[x]).resolve() for x in ('S','O','G','E'))
+Q=G/'qa-784'
+assert (G/'.mcbotty-disposable').is_file()
+s=Session(G,Q)
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='milliseconds')
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def save(p,d):
+    with p.open('a') as f:print(json.dumps(d,separators=(',',':')),file=f)
+def act(step,*args):
+    with (S/'actions.log').open('a') as f,contextlib.redirect_stdout(f):s.act(step,*args)
+import re
+J=Path(os.environ['J'])
+layers=re.findall(r'"([A-Z.]+)"',(J/'VillageBlueprint.java').read_text().split('FLOOR_MILL = List.of(')[1].split(');')[0])
+assert layers==['FFFF']*4+['PAAP','AAAA','AMAA','PGAP','PAAP','AAAA','AAAA','PYAP','P..P','....','AAAA','P..P']+['RRRR']*4
+palette=dict(F='stone_bricks',A='air',R='spruce_slab[type=bottom]',P='oak_fence',M='create:millstone',G='create:cogwheel[axis=y]',Y='create:hand_crank[facing=up]',v='create:gearbox[axis=x]',s='create:shaft[axis=z]',w='create:water_wheel[facing=south]',b='cobblestone',U='water[level=0]',f='water[level=1]')
+def cells(water):
+    points={(x,j//4,j%4):c for j,row in enumerate(layers) for x,c in enumerate(row) if c!='.'}
+    if water:
+        points[1,2,3]='v'
+        points[1,2,4]='s'
+        points[1,2,5]='w'
+        for x in (1,2):
+            points[x,0,5]='b'
+            for z in (4,6):points[x,1,z]='b'
+        for x in (0,3):points[x,1,5]='b'
+        points[1,1,5]='U'
+        points[2,1,5]='f'
+        for x in range(3):
+            if x!=1:points[x,2,5]='A'
+            points[x,3,5]='A'
+    return {f'{27-x} {79+y} {39+z}':c for (x,y,z),c in points.items()}
+def state():
+    st=s.state()
+    p=st.get('player',{})
+    p['inventory']=[{k:i[k] for k in ('slot','id','count')} for i in p['inventory'] if i['count']]
+    return {'time':now(),'target':st.get('crosshair'),'player':{k:v for k,v in p.items() if k in ('x','y','z','yaw','pitch','inventory','on_ground','health','selected_slot','gamemode','food')}}
+def step(i,post=False):
+    assert not (S/'enabled').exists() and not s.screen_class()
+    prefix=f'{i:02d}'
+    tag=('after' if post else 'before')+prefix
+    def action(*a):act(tag,*a)
+    def run(cmd):action('command',cmd)
+    def wait(n):action('settle',n)
+    def read(cmd):
+        mark=s.chat_mark();run(cmd)
+        for _ in range(8):
+            wait(2)
+            for msg in s.chat_since(mark):
+                if msg.startswith(('Test ','Found no elements','No block entity','No entity','No targets')) or 'has the following' in msg or ' is not a block entity' in msg:
+                    save(S/'checks.jsonl',[tag,now(),cmd,msg])
+                    return msg
+        raise RuntimeError((cmd,s.chat_since(mark)))
+    def test(cmd):
+        result=read(cmd)
+        if not result.startswith('Test passed'):raise RuntimeError((cmd,result))
+    def verify():
+        tests=['if block '+pos+' '+palette[b] for pos,b in cells(i>=3).items()]
+        tests.append('if entity @s[gamemode=survival]')
+        while tests:
+            cmd='execute'
+            while tests and len(cmd)+len(tests[0])<224:cmd+=' '+tests.pop(0)
+            test(cmd)
+    def checkmill():
+        result=read('data get block 26 80 41')
+        assert 'create:millstone' in result
+        speed=float(re.search(r'Speed: ([-.0-9]+)f',result)[1])
+        print(tag,'speed',speed,'mill',result.split('data: ')[-1][:290],flush=True)
+        if i>=3:assert abs(speed)==8
+        if not post and i<=2:assert speed==0
+        return result
+    if post:
+        assert (S/('lock'+prefix)).is_file()
+        data=state()
+        save(S/'bounds.jsonl',[tag,data])
+        checkmill()
+        verify()
+        print('POST',prefix,data['player'],flush=True)
+        return
+    assert not (O/(prefix+'.png')).exists()
+    if i==1:
+        assert not (Q/'01.png').exists()
+        run('clear @s')
+        run('tp @s 24.75 84 32.6 0 0')
+        wait(80)
+        run('fill -8 79 0 60 79 70 stone')
+        wait(8)
+        test('execute if block 24 79 32 stone if block 26 79 44 stone')
+        run('tp @s 24.75 80 32.6 0 0')
+        for pos,b in cells(False).items():
+            if b not in ('A','R'):run(f'setblock {pos} {palette[b]}')
+        run('fill 24 83 39 27 83 42 spruce_slab[type=bottom]')
+        for j in (0,1):run(f'item replace entity @s hotbar.{j} with wheat 1')
+        run('gamemode survival @s')
+        wait(25)
+    else:
+        prev=state()
+        assert (S/f'lock{i-1:02d}').exists()
+        if i==3:
+            player=prev['player']
+            assert player['z']<37 or player['z']>48 or player['x']<21 or player['x']>31,player
+            original=read('data get block 26 80 41')
+            assert 'InputInventory: {Size: 1, Items: []}' in original and 'OutputInventory: {Size: 9, Items: []}' in original
+            old=cells(False)
+            for b in 'bvswU':
+                for pos,val in cells(True).items():
+                    if val==b and old.get(pos)!=b:run('setblock '+pos+' '+palette[b])
+            wait(100)
+            free=[j for j in range(9) if j not in [x['slot'] for x in player['inventory']]]
+            assert len(free)>=2
+            for j in free[:2]:run(f'item replace entity @s hotbar.{j} with wheat 1')
+            wait(10)
+    verify()
+    checkmill()
+    data=state()
+    save(S/'bounds.jsonl',[tag,data])
+    print(data['player'],flush=True)
+    assert data['player']['gamemode']=='survival' and data['player']['on_ground']
+    if i==1:assert data['player']['y']==80
+    if i>1:assert all(data['player'][k]==prev['player'][k] for k in ('x','y','z','yaw','pitch'))
+    wait(246)
+    action('frame',prefix,'--settle',4)
+    print('READY',prefix,now(),flush=True)
+if __name__=='__main__':
+    for a in sys.argv[1:]:step(abs(int(a)),int(a)<0)

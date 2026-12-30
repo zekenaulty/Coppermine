@@ -1,0 +1,91 @@
+from sites import *
+import socket,traceback
+def translate(line):
+    t,*a=line.split()
+    if ',' in line:raise ValueError
+    if t=='screen' and not a:return []
+    if t=='look' and len(a)==2:
+        x,y=map(float,a)
+        if abs(x)<=180 and abs(y)<=180:return [('look',x,y,'--relative')]
+    if t in ('left','right') and not a:return [('key','key.'+('attack' if t=='left' else 'use'),'click')]
+    if t=='key' and len(a)==1 and a[0] in '1 2 3 4 5 6 7 8 9 q e f escape tab enter f1 f5 up down left right'.split():
+        if a[0]=='q':return [('key','key.drop','click')]
+        return [('raw-key','key.keyboard.'+a[0],'click')]
+    if t in ('move','click','rclick','scroll') and len(a)==2+(t=='scroll'):
+        x,y=map(int,a[:2])
+        if 0<=x<960 and 0<=y<600:
+            m=['mouse','click' if t=='rclick' else t,'--x',x/2,'--y',y/2,'--button',int(t=='rclick')]
+            if t=='scroll':
+                if not -8<=int(a[2])<=8:raise ValueError
+                m.extend(['--scroll',int(a[2])])
+            return [tuple(m)]
+    if t=='hold' and len(a)==2:
+        k,n=a[0],int(a[1])
+        if k in ('wa','wd','sa','sd') and 1<=n<=42:
+            a,b=['key.'+dict(w='forward',s='back',a='left',d='right')[v] for v in k]
+            return [('key',a,'down'),('key',b,'down'),('settle',n),('key',b,'up'),('key',a,'up')]
+        if k in ('w','a','s','d','shift','right') and 1<=n<=(180 if k=='right' else 42):
+            key='key.'+dict(w='forward',a='left',s='back',d='right',space='jump',shift='sneak',right='use')[k]
+            return [('key',key,'down'),('settle',n),('key',key,'up')]
+    if t=='shift' and len(a)==1 and a[0] in ('right','left','q'):
+        return [('key','key.sneak','down'),('settle',3),('key','key.'+{'right':'use','left':'attack','q':'drop'}[a[0]],'click'),('settle',3),('key','key.sneak','up')]
+    raise ValueError
+def perform(stage,name,line):
+    commands=translate(line)
+    data=dict(stage=stage,frame=name+'.png',line=line,before=state())
+    def take(n):
+        act(name,'frame',n,'--settle',3)
+        os.link(Q/(n+'.png'),O/(n+'.png'))
+    def go(c):act(name,*c)
+    if len(commands)>1:
+        if s.screen_class():raise ValueError
+        try:
+            for c in commands[:-1]:
+                if c[0]=='settle' and c[1]>=24 and commands[0][1]=='key.use':
+                    go(('settle',c[1]//2));take(name+'m')
+                    data['mid']=state()
+                    go(('settle',c[1]-c[1]//2))
+                else:go(c)
+        finally:go(commands[-1])
+    else:
+        for c in commands:go(c)
+    time.sleep(.34)
+    take(name)
+    data['after']=state()
+    save(S/'input.jsonl',data)
+    return name+'.png'
+def serve():
+    port=O/'input'
+    num=len((S/'input.jsonl').read_text().splitlines()) if (S/'input.jsonl').exists() else 0
+    with socket.socket(socket.AF_UNIX) as server:
+        server.bind(str(port));server.listen(1);server.settimeout(1)
+        while not (S/'done').exists():
+            try:conn,_=server.accept()
+            except TimeoutError:continue
+            with conn:
+                conn.settimeout(3)
+                raw=conn.recv(280).decode().strip()
+                enabled=S/'enabled'
+                reply='Unavailable'
+                if enabled.exists():
+                    who=enabled.read_text().strip()
+                    save(S/'raw.jsonl',[who,now(),raw])
+                    try:
+                        parts=raw.split(',')
+                        if len(parts)>1:raise ValueError()
+                        for a in parts:translate(a)
+                        for a in parts:
+                            assert enabled.read_text().strip()==who
+                            n=f'f{num+1:03d}'
+                            assert not (O/(n+'.png')).exists()
+                            reply=perform(who,n,a.strip());num+=1
+                            print(who,n,a.strip(),flush=True)
+                    except (ValueError,IndexError):
+                        reply='Invalid input'
+                    except (Exception,SystemExit):
+                        traceback.print_exc()
+                        reply='Unavailable'
+                try:conn.sendall(reply.encode())
+                except BrokenPipeError:pass
+    port.unlink()
+if __name__=='__main__':serve()

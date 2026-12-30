@@ -1,0 +1,148 @@
+from direct import *
+from timeline import describe,rows
+from collections import Counter
+import csv
+n=int(sys.argv[1])
+def t(stamp):return datetime.datetime.fromisoformat(stamp)
+def wall(r):return t(r['wall']).replace(tzinfo=datetime.timezone(datetime.timedelta(hours=-6))).astimezone(datetime.timezone.utc)
+def write(f,lines):
+    with (E/f).open('w') as sink:
+        for line in lines:print('\t'.join(map(str,line)),file=sink)
+def copy(f):
+    if not (E/f).is_file():shutil.copyfile(S/f,E/f)
+    assert digest(E/f)==digest(S/f)
+def pairs(ds):return [(s,tt,a.strip()) for s,tt,r in ds for a in r.split(',')]
+seal={x['record']:x for x in csv.DictReader((E/'seals.tsv').open(),delimiter='\t')}
+win={(k,b):t(s) for k,b,s in rows('windows.jsonl')}
+A=[json.loads(line) for line in (Q/'actions.jsonl').read_text().splitlines()]
+I=rows('input.jsonl')
+D=rows('raw.jsonl')
+bounds=dict(rows('bounds.jsonl'))
+checks=rows('checks.jsonl')
+auth=[]
+for i in range(1,n+1):
+    k=f'{i:02d}'
+    a,b=seal[k+'a'],seal[k+'b']
+    for r in (a,b):
+        f=r['record']+'.txt'
+        assert r['sha256']==digest(O/f)==digest(E/f)
+        assert r['start_sha256']==digest(O/(k+'.png'))==digest(Q/(k+'.png'))
+    assert t(a['file_utc'])<=t(a['sealed_utc'])<=win[k,'open']<win[k,'lock']<=t(b['sealed_utc'])
+    st=[r for r in I if r['stage']==k]
+    entered=pairs([r for r in D if r[0]==k])
+    assert [r[2] for r in entered]==[r['line'] for r in st]
+    assert all(win[k,'open']<=t(tt)<=t(r['before']['time'])<=t(r['after']['time'])<=win[k,'lock'] for (_,tt,_),r in zip(entered,st))
+    assert t(st[-1]['after']['time'])<=t(b['file_utc'])
+    start=next(j for j,r in enumerate(A) if r.get('image')==(k+'.png'))
+    end=next(j for j,r in enumerate(A) if r.get('step')=='after'+k)
+    assert wall(A[start])<t(a['file_utc'])
+    acts=A[start+1:end]
+    assert all(r['step'].startswith('f') and r.get('status',200)==200 for r in acts)
+    assert list(dict.fromkeys(r['step'] for r in acts))==[r['frame'][:-4] for r in st]
+    for tag in ('before'+k,'after'+k):
+        commands=[x for x in checks if x[0]==tag and x[2].startswith('execute ')]
+        assert all(x[3].startswith('Test passed') for x in commands)
+        conditions=' '.join(x[2] for x in commands)
+        assert all(('if block '+p+' '+palette[b]) in conditions for p,b in cells(i>=3).items())
+        assert 'if entity @s[gamemode=survival]' in conditions
+    auth.append((k,str(len(st)),str(len(cells(i>=3))),str(len([x for x in D if x[0]==k])),str(len(acts))))
+    for r in st:
+        actions=[x for x in acts if x['step']==r['frame'][:-4] and x['cmd'] not in ('frame','settle')]
+        expect=[x for x in translate(r['line']) if x[0]!='settle']
+        assert [x['cmd'] for x in actions]==[x[0] for x in expect]
+        for x,y in zip(actions,expect):
+            p=x['request']
+            if y[0]=='key':assert (p['mapping'],p['action'])==tuple(y[1:])
+            if y[0]=='raw-key':assert (p['key'],p['action'])==tuple(y[1:])
+            if y[0]=='look':assert p['relative'] and (p['yaw'],p['pitch'])==tuple(y[1:3])
+            if y[0]=='mouse':assert (p['action'],p['x'],p['y'],p['button'])==(y[1],y[3],y[5],y[7])
+        for k2 in ['before','after','mid']:
+            if k2 not in r:continue
+            p=r[k2]['player']
+            assert p['gamemode']=='survival'
+            if p['y']!=80 or not p['on_ground'] or p['health']!=20:print('check position/health',r['frame'],k2,p['y'],p['on_ground'],p['health'])
+    print(*auth[-1])
+    assert all(',' not in row[2] for row in entered)
+    assert len(st)==len([r for r in D if r[0]==k])
+    assert bounds['before'+k]['player']['inventory']==st[0]['before']['player']['inventory']
+    assert bounds['after'+k]['player']['inventory']==st[-1]['after']['player']['inventory']
+
+if n<4:sys.exit(0)
+assert len(auth)==4 and len(seal)==8 and len(win)==8 and len(bounds)==8 and not (S/'enabled').exists()
+assert sum([int(z[1]) for z in auth])==len(I)
+assert len(I)==len(pairs(D))
+assert digest(O/'pad.py')==digest(S/'pad.py')
+for f in ('input.jsonl','checks.jsonl','bounds.jsonl','windows.jsonl','raw.jsonl'):copy(f)
+for f in ('direct.py','pad.py','sites.py','seal.py','timeline.py','audit.py'):
+    shutil.copyfile(S/f,E/(f+'.txt'))
+write('timeline.tsv',[['site','frame','start_utc','literal_action','xyz_after','yaw_pitch_after','footing','target_after','face_after','selected_1_based','health','nonempty_slots_1_based_after']]+[describe(x) for x in I])
+frames=[]
+events=[['utc','step','tick_before','tick_after','command','request_or_image','status']]
+for r in A:
+    step=r['step']
+    if step=='world':continue
+    detail=r.get('image',json.dumps(r.get('request',{}),separators=(',',':')))
+    events.append([wall(r).isoformat(),step,r.get('game_time_before','-'),r.get('game_time_after','-'),r['cmd'],detail,r.get('status','-')])
+    if r['cmd']=='frame':
+        f=r['image']
+        assert digest(Q/f)==digest(O/f)
+        if not (E/f).exists():shutil.copyfile(Q/f,E/f)
+        assert digest(Q/f)==digest(E/f)
+        frames.append(f)
+assert len(frames)==len(set(frames))==len(list(Q.glob('*.png')))==len(I)+4+sum('mid' in r for r in I)
+assert len(frames)==len(list(E.glob('*.png')))
+for (k,b),time in win.items():
+    if b!='open':continue
+    for r in A:
+        if time<wall(r)<win[k,'lock']:
+            if r['step'].startswith('f'):
+                assert r['cmd'] in ('mouse','key','raw-key','look','settle','frame')
+            else:
+                # Bridge time truncates fractional seconds. Resolve the lock second
+                # with the independent pre-query snapshot and timed responses.
+                assert wall(r)==win[k,'lock'].replace(microsecond=0)
+                assert r['step']=='after'+k
+                assert r['cmd']=='settle' or (r['cmd']=='command' and r['request']['command'].startswith(('data get block ','execute if block ')) and ' run ' not in r['request']['command'])
+    tag='after'+k
+    assert win[k,'lock']<=t(seal[k+'b']['sealed_utc'])<=t(bounds[tag]['time'])
+    probes=[x for x in checks if x[0]==tag]
+    assert all(t(bounds[tag]['time'])<=t(x[1]) for x in probes)
+    assert [x[2] for x in probes]==[r['request']['command'] for r in A if r['step']==tag and r['cmd']=='command']
+    assert all(not time<=t(x[1])<=win[k,'lock'] for x in checks)
+    if k!='01':
+        last=bounds['after'+f'{int(k)-1:02d}']['player']
+        assert all(last[field]==bounds['before'+k]['player'][field] for field in ['x','y','z','yaw','pitch'])
+    assert all(v['after']['player']['gamemode']=='survival' for v in I)
+write('events.tsv',events)
+print('Verified',len(seal),'records,',len(D),'requests,',len(I),'actions,',len(frames),'frames,',len(checks),'operator queries')
+submissions=[['site','utc','literal_submission','first_frame','image_returned_to_player']]
+p=0
+for tag,time,raw in D:
+    length=len(raw.split(','))
+    assert I[p]['stage']==I[p+length-1]['stage']==tag
+    submissions.append([tag,time,raw,I[p]['frame'],I[p+length-1]['frame']])
+    p+=length
+assert p==len(I)
+write('requests.tsv',submissions)
+for i in range(1,5):
+    k=f'{i:02d}'
+    st=[r for r in I if r['stage']==k]
+    print(k,st[0]['frame'],st[-1]['frame'],st[0]['line'],len({x[2] for x in checks if x[0]=='before'+k}),len([x for x in st if 'mid' in x]))
+
+def count(p,item):
+    return sum(r['count'] for r in p['inventory'] if r['id']==item)
+ledger=[['phase','probe_utc','rpm','grinding','mill_stamp','wheat_bag','flour_bag','seed_bag','player_xyz','yaw_pitch']]
+for tag,d in bounds.items():
+    # Before03 also includes a check of the empty mill prior to staging.
+    query=next(x for x in reversed(checks) if x[0]==tag and x[2]=='data get block 26 80 41')
+    p=d['player']
+    def field(pattern,default='-'):
+        a=re.search(pattern,query[3])
+        return a[1] if a else default
+    ledger.append([tag,query[1],field(r'Speed: ([-.0-9]+)f'),field(r'grinding: (\d+)L','0'),field(r'Stamp: \[I; ([^\]]+)\]'),count(p,'minecraft:wheat'),count(p,'create:wheat_flour'),count(p,'minecraft:wheat_seeds'),','.join(str(round(p[j],4)) for j in ('x','y','z')),','.join(str(p[j]) for j in ('yaw','pitch'))])
+write('mill.tsv',ledger)
+for r in A:
+    if r['cmd']!='command' or r['step'] in ('setup','before01'):continue
+    cmd=r['request']['command']
+    assert cmd.startswith(('data get block ','execute if block ','execute if entity ')) or (r['step']=='before03' and cmd.startswith(('setblock ','item replace entity ')))
+    assert not cmd.startswith('setblock 26 80 41 ')

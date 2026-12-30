@@ -1,0 +1,3 @@
+Prior exposure: I have general knowledge of Minecraft and modded Minecraft. I have not seen this particular scene or attempted this task before the prompt and initial view. No inputs yet.
+Raw prediction: That looks like a hand-cranked mill under the wooden shelter. My guess is I can right-click the body with one wheat to load it, then hold right-click on the crank with an empty hand until it grinds, then right-click the mill with an empty hand to collect Wheat Flour. I'm unsure if the wheat has to be dropped in from above instead.
+Intended first input: Hold W and A briefly to approach the mill ahead and to my left, with the first wheat still selected.

@@ -1,0 +1,23 @@
+from sites import *
+n=sys.argv[1];k=n[:2];gate=S/'enabled'
+assert (O/(n+'.txt')).is_file() and not (E/(n+'.txt')).exists()
+if n.endswith('b'):
+    assert gate.read_text().strip()==k
+    gate.rename(S/('open'+k))
+    (S/('lock'+k)).write_text(now())
+else:
+    assert not gate.exists()
+    if k!='01':assert (S/('lock'+f'{int(k)-1:02d}')).exists()
+    assert digest(Q/(k+'.png'))==digest(O/(k+'.png'))
+r=O/(n+'.txt')
+shutil.copyfile(r,E/r.name)
+assert digest(r)==digest(E/r.name)
+stamp=now()
+row=[n,datetime.datetime.fromtimestamp(r.stat().st_mtime,datetime.timezone.utc).isoformat(timespec='milliseconds'),stamp,digest(r),digest(O/(k+'.png'))]
+with (E/'seals.tsv').open('a') as f:print(*row,sep='\t',file=f)
+print(row);print(r.read_text())
+if n.endswith('a'):
+    assert now()>stamp or time.sleep(.01)==None
+    save(S/'windows.jsonl',[k,'open',now()])
+    gate.write_text(k)
+else:save(S/'windows.jsonl',[k,'lock',(S/('lock'+k)).read_text()])
