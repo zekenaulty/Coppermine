@@ -45,6 +45,7 @@ public final class CoordinatorContent {
         });
         bus.addListener((RegisterPayloadHandlersEvent event) -> {
             var registrar = event.registrar("1");
+            registrar.playToServer(CommissionSession.Choice.TYPE, CommissionSession.Choice.CODEC, CommissionSession.Choice::handle);
             registrar.playToServer(CoordinatorMenu.Edit.TYPE, CoordinatorMenu.Edit.CODEC, CoordinatorMenu.Edit::handle);
             registrar.playToClient(CoordinatorMenu.View.TYPE, CoordinatorMenu.View.CODEC, CoordinatorMenu.View::handle);
             registrar.playToServer(WorkshopRequestMenu.Pick.TYPE, WorkshopRequestMenu.Pick.CODEC, WorkshopRequestMenu.Pick::handle);

@@ -96,6 +96,13 @@ public final class VillageBoardGameTests {
         return villager;
     }
 
+    static boolean press(VillageBoardMenu menu, ServerPlayer player, int button) {
+        var session = menu.commissions;
+        session.refresh(player);
+        return session.available(button) && session.act(player, button,
+            session.snapshot().getCompound("Buttons").getUUID(Integer.toString(button)));
+    }
+
     private static CompoundTag notice(CompoundTag snapshot, String id) {
         var jobs = snapshot.getList("Jobs", Tag.TAG_COMPOUND);
         for (int i = 0; i < jobs.size(); i++) if (jobs.getCompound(i).getString("Id").equals(id)) return jobs.getCompound(i);
@@ -141,7 +148,7 @@ public final class VillageBoardGameTests {
 
             // Opening the board sends the listing and records the visit for the quest book.
             helper.assertTrue(VillageBoardMenu.open(player, village.board()) && player.containerMenu instanceof VillageBoardMenu menu
-                    && menu.snapshot.getList("Jobs", Tag.TAG_COMPOUND).size() == listing.jobs().size()
+                    && menu.commissions.snapshot().getList("Jobs", Tag.TAG_COMPOUND).size() == listing.jobs().size()
                     && Copperline.has(player, "village/noticeboard"), "opening the board did not list the jobs or record the visit");
             farmer.discard();
             helper.succeed();
@@ -160,12 +167,12 @@ public final class VillageBoardGameTests {
             var menu = new VillageBoardMenu(7, player.getInventory(), village.board());
             player.containerMenu = menu;
             var ledger = VillageCommissions.ledger(player);
-            helper.assertTrue(menu.clickMenuButton(player, VillageBoardMenu.ACCEPT + VillageBoard.ids().indexOf("watch_store")),
+            helper.assertTrue(press(menu, player, VillageBoardMenu.ACCEPT + VillageBoard.ids().indexOf("watch_store")),
                 "the board refused the Mason's open contract");
             helper.assertTrue(ledger.getCompound(VillageBoard.PENDING).getString("Job").equals("watch_store")
                     && ledger.getUUID("Contact").equals(mason.getUUID()) && !VillageIndustry.active(player)
-                    && notice(menu.snapshot, "watch_store").getInt("Status") == VillageBoard.Status.ACCEPTED.ordinal()
-                    && !notice(menu.snapshot, "watch_store").contains("Placement"),
+                    && notice(menu.commissions.snapshot(), "watch_store").getInt("Status") == VillageBoard.Status.ACCEPTED.ordinal()
+                    && !notice(menu.commissions.snapshot(), "watch_store").contains("Placement"),
                 "accepting at the board should make the Mason the contact and start nothing yet");
 
             // Speaking to someone else in between doesn't change who issues the job.
@@ -187,7 +194,7 @@ public final class VillageBoardGameTests {
             String progress = VillageBoard.listing(player, village.board()).find("watch_store").progress();
             helper.assertTrue(village.chat.stream().anyMatch(s -> s.contains("Structure complete") && s.contains(claim)
                     && s.contains("empty main hand") && s.contains("crouch-use the original Mason"))
-                    && progress.contains(claim) && progress.contains("8 blocks") && !progress.contains("any adult resident"),
+                    && progress.contains(claim) && progress.contains("Commissions") && !progress.contains("any adult resident"),
                 "specialist completion lost the original inspector or board condition: " + progress);
             // The Mason is still here when the builder checks the plan from another dimension.
             player.setServerLevel(level.getServer().getLevel(Level.NETHER));
@@ -198,11 +205,14 @@ public final class VillageBoardGameTests {
                     && away.contains("original Mason") && away.contains("If they died or aren't loaded, use another Mason")
                     && away.contains(claim), "remote plan guessed who is present at the village: " + away);
             ledger.putUUID("Contact", farmer.getUUID());
-            menu.clickMenuButton(player, VillageBoardMenu.PLAN);
-            helper.assertTrue(player.totalExperience == 0 && village.chat.getLast().contains("Mason")
-                    && village.chat.getLast().contains("current contact"), "wrong specialist did not explain how to return");
-            ledger.putUUID("Contact", mason.getUUID());
             var commands = level.getServer().getCommands();
+            commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry inspect");
+            helper.assertTrue(player.totalExperience == 0 && village.chat.getLast().contains("Mason")
+                    && village.chat.getLast().contains("noticeboard"), "wrong specialist did not explain how to return");
+            helper.assertTrue(press(menu, player, VillageBoardMenu.INSPECT) && ledger.getUUID("Contact").equals(farmer.getUUID())
+                    && ledger.getCompound("Trust").getInt(mason.getStringUUID()) == 48,
+                "the board must inspect through the original Mason without switching conversation contacts");
+            ledger.putUUID("Contact", mason.getUUID());
             commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry inspect");
             commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry inspect");
             helper.assertTrue(player.totalExperience == 768 && player.getInventory().countItem(Items.LANTERN) == 12
@@ -256,18 +266,18 @@ public final class VillageBoardGameTests {
             var wire = new InventorySyncGameTests.Wire();
             p.inventoryMenu.setSynchronizer(wire);
             wire.reset();
-            helper.assertTrue(!menu.clickMenuButton(p, VillageBoardMenu.PLAN) && wire.total() == 0
+            helper.assertTrue(!press(menu, p, VillageBoardMenu.PLAN) && wire.total() == 0
                 && restored.getCompound(VillageCommissions.PROJECT).contains("OriginalSheet")
                 && inventory.countItem(original.getItem()) == 0, "full inventory lost or returned the anchored sheet");
 
             inventory.setItem(9, ItemStack.EMPTY); // Only a backpack slot is free.
-            helper.assertTrue(menu.clickMenuButton(p, VillageBoardMenu.PLAN) && p.containerMenu == menu
+            helper.assertTrue(press(menu, p, VillageBoardMenu.PLAN) && p.containerMenu == menu
                 && wire.contents == 1 && wire.total() == 1 && ItemStack.matches(original, inventory.getItem(9))
-                && notice(menu.snapshot, "walk").getInt("Status") == VillageBoard.Status.ACCEPTED.ordinal(),
+                && notice(menu.commissions.snapshot(), "walk").getInt("Status") == VillageBoard.Status.ACCEPTED.ordinal(),
                 "Recover did not refresh the inventory and accepted notice together");
             inventory.setItem(10, ItemStack.EMPTY); // Leave room so a stale request cannot hide behind the full check.
             wire.reset();
-            helper.assertTrue(!menu.clickMenuButton(p, VillageBoardMenu.PLAN) && wire.total() == 0
+            helper.assertTrue(!press(menu, p, VillageBoardMenu.PLAN) && wire.total() == 0
                 && Blueprints.recover(p) == 0 && inventory.countItem(original.getItem()) == 1
                 && level.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(3),
                     drop -> ItemStack.matches(original, drop.getItem())).isEmpty()
@@ -331,7 +341,7 @@ public final class VillageBoardGameTests {
         });
     }
 
-    private static void pave(ServerLevel level, BlockPos ground, Direction direction, boolean stone) {
+    static void pave(ServerLevel level, BlockPos ground, Direction direction, boolean stone) {
         for (var cell : VillageBlueprint.WALK.cells(ground.above(), direction)) {
             var block = switch (cell.symbol()) {
                 case 'F' -> stone ? Blocks.COBBLESTONE : Blocks.BIRCH_PLANKS;
@@ -372,8 +382,8 @@ public final class VillageBoardGameTests {
             level.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack(), "coppermine village plan");
             String progress = VillageBoard.listing(p, v.board).find("walk").progress();
             helper.assertTrue(v.chat.getLast().contains(route) && !v.chat.getLast().contains("Follow the guide")
-                    && progress.contains(route) && progress.contains(claim) && progress.contains("8 blocks")
-                    && progress.contains("current contact"), "built commission lost its return route: " + progress);
+                    && progress.contains(route) && progress.contains(claim) && progress.contains("Commissions")
+                    && !progress.contains("8 blocks"), "built commission lost its return route: " + progress);
             level.setBlock(passage, Blocks.STONE.defaultBlockState(), 3);
             Blueprints.refresh(p, project);
             helper.assertTrue(!project.getBoolean("Built") && Blueprints.recover(p) == 0, "repair failed to resume or duplicated paper");
@@ -381,7 +391,7 @@ public final class VillageBoardGameTests {
             Blueprints.refresh(p, project);
             var menu = new VillageBoardMenu(8, p.getInventory(), v.board);
             p.containerMenu = menu;
-            menu.clickMenuButton(p, VillageBoardMenu.PLAN);
+            press(menu, p, VillageBoardMenu.INSPECT);
             level.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack(), "coppermine village inspect");
             helper.assertTrue(!data.contains(VillageCommissions.PROJECT) && p.totalExperience == 384
                 && data.getCompound(Blueprints.LEARNED).getBoolean("walk"), "inspection did not grant one payout and unlock");

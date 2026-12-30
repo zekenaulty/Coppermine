@@ -39,7 +39,8 @@ import production_benchmark as benchmark
 # #784 adds five floor mill, legacy sheet and mixed-layout checks.
 # #784 adds one fitting shortage check across loose and worn supplies.
 # #784 adds two fitting checks for signal polarity and pulse state.
-MIN_REQUIRED = 2388
+# #784 checks seven resident and noticeboard commission routes.
+MIN_REQUIRED = 2395
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
