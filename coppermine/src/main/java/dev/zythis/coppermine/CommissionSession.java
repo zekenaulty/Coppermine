@@ -165,6 +165,18 @@ public final class CommissionSession {
                                    VillageBoard.Job job, int button) {
         var ledger = VillageCommissions.ledger(player);
         boolean works = ledger.contains(VillageCommissions.PROJECT);
+        // An accepted sheet in a payment slot is temporarily invisible to the backpack search.
+        // Neither replace nor invalidate that copy while the live trade still holds it.
+        if (job.status() == VillageBoard.Status.ACCEPTED && player.containerMenu instanceof MerchantMenu menu) {
+            var pending = ledger.getCompound(VillageBoard.PENDING);
+            for (int i = 0; i < 2; ++i) {
+                if (pending.hasUUID("Copy") && pending.getUUID("Copy").equals(
+                        Blueprints.copy(menu.getSlot(i).getItem(), player.getUUID()))) {
+                    tell(player, "Return your blueprint from Trades to your inventory first.");
+                    return false;
+                }
+            }
+        }
         return switch (button) {
             case VillageBoardMenu.INSPECT -> (works ? VillageCommissions.inspect(player, job.contact())
                 : VillageIndustry.inspect(player, job.contact())) > 0;

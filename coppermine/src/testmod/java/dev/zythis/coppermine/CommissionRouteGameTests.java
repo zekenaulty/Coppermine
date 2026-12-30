@@ -223,6 +223,26 @@ public final class CommissionRouteGameTests {
     }
 
     @GameTest(template = "works_lot", batch = BATCH)
+    public static void aSheetInThePriceSlotIsNotLost(GameTestHelper helper) {
+        scene(helper, r -> {
+            var view = r.trade(r.mason);
+            int walk = VillageBoardMenu.ACCEPT + VillageBoard.ids().indexOf("walk");
+            helper.assertTrue(view.act(r.player, walk, token(view, walk)), "no blueprint");
+            var ticket = r.ledger().getCompound(VillageBoard.PENDING).copy();
+            var input = r.player.containerMenu.getSlot(0);
+            input.set(Blueprints.find(r.player, ticket).split(1));
+            for (int button : new int[]{walk, VillageBoardMenu.CANCEL_ACCEPTED}) {
+                helper.assertTrue(!view.act(r.player, button, token(view, button))
+                        && view.snapshot().getString("Feedback").contains("Trades")
+                        && r.ledger().getCompound(VillageBoard.PENDING).equals(ticket)
+                        && ticket.getUUID("Copy").equals(Blueprints.copy(input.getItem(), r.player.getUUID()))
+                        && r.player.getInventory().countItem(VillageBoardContent.BLUEPRINT.get()) == 0,
+                    "trade input silently voided or reissued a live copy");
+            }
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH)
     public static void oldMenuWrongVillageAndEndedTradeCannotAct(GameTestHelper helper) {
         scene(helper, r -> {
             r.start(r.trade(r.mason), "walk");
