@@ -653,8 +653,6 @@ final class VillageCommissions {
             WorkshopLot.floorMill(project.getCompound(Blueprints.PAPER)));
         if (lot != null) lot.record(player, plan, project, id);
         registry.setDirty();
-        Copperline.say(player, plan.title + " accepted · " + receipt + " · +" + plan.xp
-            + " XP · +" + project.getInt("Marks") + " " + plan.skill + " marks · +" + plan.reputation + " village rep · +" + plan.trust + " trust.");
         Blueprints.learn(player, plan.name(), plan.title);
         data.remove(PROJECT);
         Copperline.record(player, "village/" + plan.name().toLowerCase(Locale.ROOT));
@@ -662,6 +660,8 @@ final class VillageCommissions {
         guidance.ifPresent(player::sendSystemMessage);
         if (plan == VillageBlueprint.GARDEN)
             Copperline.say(player, "Flax seeds are in the shop. Field finds require Harvesting level 15 and Harvest Discoveries II.");
+        Copperline.say(player, plan.title + " accepted · " + receipt + " · +" + plan.xp
+            + " XP · +" + project.getInt("Marks") + " " + plan.skill + " marks · +" + plan.reputation + " village rep · +" + plan.trust + " trust.");
         return 1;
     }
 
