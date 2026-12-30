@@ -1,0 +1,15 @@
+[23:02:41] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+[23:02:49] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[23:02:52] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'recognition_810:0' (9 tests)...
+[23:02:52] [Server thread/INFO] [de.zy.co.WorkshopRecognition810/]: OBS810 FILTER_ONLY no-press raw=0 sheet=1 anyChannel=1 tableRoutes=1 accepts=1 other=0
+[23:02:52] [Server thread/INFO] [de.zy.co.WorkshopRecognition810/]: OBS810 CHEST chest
+[23:02:52] [Server thread/INFO] [de.zy.co.WorkshopRecognition810/]: OBS810 WRONG_CHANNEL rpm=8 recipe=create:pressing/brass_ingot raw=0 sheet=1 anyChannel=1 tableRoutes=0 accepts=0 other=0
+[23:02:52] [Server thread/INFO] [de.zy.co.WorkshopRecognition810/]: OBS810 POWERED rpm=8 recipe=create:pressing/brass_ingot raw=0 sheet=1 anyChannel=1 tableRoutes=1 accepts=1 other=0
+[23:02:52] [Server thread/INFO] [de.zy.co.WorkshopRecognition810/]: OBS810 STOPPED rpm=0 recipe=create:pressing/brass_ingot raw=0 sheet=1 anyChannel=1 tableRoutes=1 accepts=1 other=0
+[23:02:52] [Server thread/INFO] [de.zy.co.WorkshopRecognition810/]: OBS810 DISCONNECTED rpm=8 recipe=create:pressing/brass_ingot no-extractor
+[23:02:52] [Server thread/INFO] [de.zy.co.WorkshopRecognition810/]: OBS810 SAME_OTHER_INTENT rpm=8 recipe=create:pressing/brass_ingot raw=0 sheet=1 anyChannel=1 tableRoutes=1 accepts=1 other=0
+[23:02:52] [Server thread/INFO] [de.zy.co.WorkshopRecognition810/]: OBS810 SHARED rpm=8 recipe=create:pressing/brass_ingot raw=0 sheet=1 anyChannel=1 tableRoutes=1 accepts=1 other=1
+[23:02:53] [Server thread/INFO] [de.zy.co.WorkshopRecognition810/]: OBS810 INSERT_BLOCKED rpm=8 recipe=create:pressing/brass_ingot raw=0 sheet=1 anyChannel=1 tableRoutes=1 accepts=0 other=0
+[23:02:53] [Server thread/INFO] [minecraft/GameTestServer]: All 9 required tests passed :)
+[23:02:54] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 50s

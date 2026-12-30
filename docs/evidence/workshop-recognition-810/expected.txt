@@ -1,0 +1,9 @@
+CHEST chest
+DISCONNECTED rpm=8 recipe=create:pressing/brass_ingot no-extractor
+FILTER_ONLY no-press raw=0 sheet=1 anyChannel=1 tableRoutes=1 accepts=1 other=0
+INSERT_BLOCKED rpm=8 recipe=create:pressing/brass_ingot raw=0 sheet=1 anyChannel=1 tableRoutes=1 accepts=0 other=0
+POWERED rpm=8 recipe=create:pressing/brass_ingot raw=0 sheet=1 anyChannel=1 tableRoutes=1 accepts=1 other=0
+SAME_OTHER_INTENT rpm=8 recipe=create:pressing/brass_ingot raw=0 sheet=1 anyChannel=1 tableRoutes=1 accepts=1 other=0
+SHARED rpm=8 recipe=create:pressing/brass_ingot raw=0 sheet=1 anyChannel=1 tableRoutes=1 accepts=1 other=1
+STOPPED rpm=0 recipe=create:pressing/brass_ingot raw=0 sheet=1 anyChannel=1 tableRoutes=1 accepts=1 other=0
+WRONG_CHANNEL rpm=8 recipe=create:pressing/brass_ingot raw=0 sheet=1 anyChannel=1 tableRoutes=0 accepts=0 other=0

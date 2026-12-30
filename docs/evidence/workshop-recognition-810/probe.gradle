@@ -1,0 +1,19 @@
+// Opt-in outside the shipping and regular GameTest source trees.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def dir = p.findProperty('recognitionScratch')
+    if (!p.shippingGame || !p.hasProperty('copperTests') || !dir)
+        throw new GradleException('Use replay.py in a disposable checkout')
+    def scratch = p.file(dir)
+    def game = new File(scratch, 'game')
+    if (!new File(scratch, 'new-trial').isFile() || game.exists())
+        throw new GradleException('Need a fresh test directory')
+    p.sourceSets.main.java.srcDir('docs/evidence/workshop-recognition-810/java')
+    p.layout.buildDirectory = p.file('build/workshop-recognition-810')
+    p.tasks.named('compileCopperlineQuests').configure { enabled = false }
+    p.neoForge.runs.named('gameTestServer') {
+        gameDirectory = game
+        systemProperty 'coppermine.gameTests', 'recognition_810'
+        jvmArgument '-Xmx2400m'
+    }
+}
