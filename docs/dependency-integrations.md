@@ -16,6 +16,14 @@ Architectury 13.0.12 is required transitively through FTB Chunks. Its `NetworkAg
 
 On an Architectury update, recheck the field names, descriptors and initialization order. Retire this version-specific shim and its guard assertion if upstream protects registration. Keep the wire round trips and [dedicated checks](evidence/ultimine-813/README.md). A one-worker GameTest boot alone cannot exercise parallel registration.
 
+## Artisan press supply (#810)
+
+For the [Order Ledger line](village-workshop-houses.md#from-presswright-to-order-ledger), `WorkshopPressSupply` expects Create 6.0.10’s `MechanicalPressBlockEntity` two blocks above a `DepotBlockEntity`, with air between them for the stroke. Even when stopped with an empty Depot, `getRecipe` must resolve a Brass Ingot to one guaranteed Brass Sheet. Recheck the recipe ID against the workshop planner, `getSpeed()` for stopped power and `getHeldItem()` before and after pressing.
+
+The Depot must expose a NeoForge item handler on the configured face. Its extractor must pass sheets and retain ingots. The matching item channel must lead to a Project Table face whose filtered handler accepts a simulated sheet without mutating stock. An attached extractor also protects Depot brass from direct Artisan pickup when it serves another destination.
+
+After a Create or NeoForge update, run [WorkshopPressSupplyGameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/WorkshopPressSupplyGameTests.java) with `-PgameTests=press_supply`. Check the cold wait, two powered strokes for one ledger, blocked and shared routes, independent and explicit pressing, and unrelated station work. For a personal **Craft 1**, **Make here** may spend only unreserved Artisan buffer ingots. Recheck stale offers, delivery before debit and a late sheet left in stock.
+
 ## Workshop tier trials (#784)
 
 The [upgrade book](workshop-tiers.md) reads the same loaded Create 6.0.10 networks as the first mill. The mixer uses two 2× meshes to reach 32 RPM. The saw must deliver toward its rear Depot. The fan must push through the correct catalyst and terminate at the stone stop. The ordinary wheel must have a water current and be the only visible source of the starter line. Rear sockets accept compact drives or a correctly aligned shaft or horizontal gearbox on a loaded compact network. Check both network membership and the machine’s source direction before granting work.
