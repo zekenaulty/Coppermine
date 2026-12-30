@@ -231,7 +231,8 @@ public class VillageBeltGameTests {
     @GameTest(template = "test_room")
     public static void bellVillagerInspectsRotatedBlueprintAndPaysOnce(GameTestHelper helper) {
         var level = helper.getLevel();
-        var p = player(helper, "VillageBuilder");
+        var chat = new java.util.ArrayList<String>();
+        var p = VillageBoardGameTests.viewer(level, "VillageBuilder", chat::add);
         var anchor = helper.absolutePos(new BlockPos(6, 3, 2));
         p.setPos(anchor.getX() + .5, anchor.getY(), anchor.getZ() + .5);
         p.setYRot(90);
@@ -269,8 +270,11 @@ public class VillageBeltGameTests {
                 p.getInventory().items.set(i, new ItemStack(Items.DIRT, 64));
             commands.performPrefixedCommand(p.createCommandSourceStack(), "coppermine village inspect");
             helper.assertTrue(p.totalExperience == 0 && MiningSkill.marks(p) == 0, "full inventory caused a partial award");
+            var failed = java.util.List.copyOf(chat);
+            chat.clear();
             p.getInventory().items.set(9, ItemStack.EMPTY);
             commands.performPrefixedCommand(p.createCommandSourceStack(), "coppermine village inspect");
+            var paid = java.util.List.copyOf(chat);
             commands.performPrefixedCommand(p.createCommandSourceStack(), "coppermine village inspect");
             var ledger = Copperline.data(p).getCompound("VillageCommissions");
             var id = resident.getPersistentData().getString("CopperlineSettlement");
@@ -280,6 +284,15 @@ public class VillageBeltGameTests {
                 && ledger.getCompound("Trust").getInt(resident.getUUID().toString()) == plan.trust
                 && Copperline.has(p, "village/walk"), "expected one complete reward and its published quest witness");
             resident.discard();
+            helper.assertTrue(failed.stream().noneMatch(line -> line.contains(" accepted · "))
+                && failed.getLast().contains("Make belt or backpack room"), "failed inspection showed a receipt or hid retry advice");
+            var receipt = plan.title + " accepted · " + VillageCommissions.parcelLabel(plan.reward.get())
+                + " · +384 XP · +256 Mining marks · +100 village rep · +40 trust.";
+            helper.assertTrue(paid.stream().anyMatch(line -> line.startsWith("[" + VillageBlueprint.MILL_HOUSE.title + " · "))
+                && paid.stream().anyMatch(line -> line.contains("[Open Mining"))
+                && paid.getLast().endsWith(receipt), "itemized receipt must follow the refreshed job offers and skill hint");
+            helper.assertTrue(chat.stream().filter(line -> line.contains(" accepted · ")).count() == 1,
+                "repeated inspection printed a second receipt");
             helper.succeed();
         });
     }
