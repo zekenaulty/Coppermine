@@ -1,0 +1,431 @@
+{
+  "64": {
+    "base": "ca6720940617faaec1993cfadd0898c477e2a2b04bbf051a3c237275ac5fcba4",
+    "overlay": "a3722cd77424163295b35aea68a1c75acdb2c0dc64e563e7ca53f85630e9c7f0",
+    "verified_pre": 37,
+    "diff": {
+      "assets/create/textures/block/belt/black_diagonal_scroll.png": [
+        "245eabcc71d4ab4a5f5a296339d8dcb7425d8eca68f386745d4fa6f92a7f12a8",
+        "9be4c3885b918ebd8f9c9d7806987c1c475cee55252bcc07f6bd45cdf0986754"
+      ],
+      "assets/create/textures/block/belt/black_scroll.png": [
+        "961c78ed088c792cc817bb908fca39f92961e2b6144e3dd48050ec266d9ed4d8",
+        "d680c3e49d133b5fe224f1e65a791bccb699c6ddd8f9909df8daca53a5b19e52"
+      ],
+      "assets/create/textures/block/belt/blue_diagonal_scroll.png": [
+        "f6c7f8c5ebc2b115d9c9c2744567a69815194e2913f9af13cfde961ab44acc0c",
+        "6bfb11542ebe44e33961c6e2c871afed4913e47ee8275792e51709caf40ca04e"
+      ],
+      "assets/create/textures/block/belt/blue_scroll.png": [
+        "45c1034f5325711de8d00eec23a86077932aeca694e8bb412420035e0a202e47",
+        "5e4f16da7c45ce2bc377d44492f35d7f7c2d977ee6141af12627656d4eefa932"
+      ],
+      "assets/create/textures/block/belt/brown_diagonal_scroll.png": [
+        "eae08cf02353079926c173ee44fb5ec08d146647cec7bdcccfed9dedf8110b12",
+        "409acffe09babd609d9fa8a97e8412776ecedbf47942c6545e818830731bde3a"
+      ],
+      "assets/create/textures/block/belt/brown_scroll.png": [
+        "15943540265f89c2c8034d825e6ccf562a029cc2ed104ee470b7c8eba4f4d6c9",
+        "9266d9c684116ddd883337eac639506843a80e08a3e52a022811f00e94401b6b"
+      ],
+      "assets/create/textures/block/belt/cyan_diagonal_scroll.png": [
+        "ca9cb51603c0d085365a0c87f8df2616b0102fc581118856101628bc954df119",
+        "778ac3f208cc7f440f5f299252031512440e047bba08805eeb56face89611e14"
+      ],
+      "assets/create/textures/block/belt/cyan_scroll.png": [
+        "9576b817548c24ec0466a0e2d30574372561293470703909af42d885e80ef549",
+        "fabdf9d72ddef32693fe5d74d1b7ff56360b092c0f85911797ff76c8af485e28"
+      ],
+      "assets/create/textures/block/belt/gray_diagonal_scroll.png": [
+        "8ed41ac440e731237848471a9f7ef82a66bd20bad52189d1ebd925be78ed9b49",
+        "0b32ed89f89a04652a68ea959dd38566cfb4116c6c985a1f9607fbd40e6d892f"
+      ],
+      "assets/create/textures/block/belt/gray_scroll.png": [
+        "53bf8f89fdd60d74713d3a153b66454a11d01ce43dd3b9d03c1389a09ecc9231",
+        "89eabc9c9d7b684fd070ea8ebe8b793894db29ca58e73dbe49dd6a9b14099f07"
+      ],
+      "assets/create/textures/block/belt/green_diagonal_scroll.png": [
+        "d0c787ecead8963f41f03261310a8bb8a4b3332cae9f5e12ec953a14ea3d65ab",
+        "7812ff93066c43445c59bcacd7d4f9e29c4690bbfd9e2525229f0141ec11095a"
+      ],
+      "assets/create/textures/block/belt/green_scroll.png": [
+        "7c5a922c8c59992b25391be543b5a32f165de00274dd44e477963f9422d07db1",
+        "1a9fbf3e73f3ee1f3189888fd0beb542ee62302bfef5bc95adfc4661ef62c577"
+      ],
+      "assets/create/textures/block/belt/light_blue_diagonal_scroll.png": [
+        "9bc6c1dfcccfa7f41179b3ac221f0192f7198064494242c8264c3b9186f928c9",
+        "3a8d152e8aa775964737cabbcdb3aefba5abcf2a02b744b843de6157bacb027c"
+      ],
+      "assets/create/textures/block/belt/light_blue_scroll.png": [
+        "9a65952bccb467bbe80a9010c64b0812ed3532f931c84df8e976556698eff64f",
+        "bf10cb258f85d20ac5253918140b606df1a08f7f5562ff9cd51e7de5f05aa0ea"
+      ],
+      "assets/create/textures/block/belt/light_gray_diagonal_scroll.png": [
+        "49ed494efed0d18cb123bdf972bfa5f7120ce4be83eb6d79a55b523fc8ef3188",
+        "15657c44b0a67cdc53c8945abeef94e9ef117d63c04552ee9fea021ca9549218"
+      ],
+      "assets/create/textures/block/belt/light_gray_scroll.png": [
+        "39017f84851af47405b95bf7642ef91d6620570c172c50fdd6194fd4718c738e",
+        "de7b305a11fc246991fb585abcf12a7baf3e3a0bcafd738549e09e1dcbffdf42"
+      ],
+      "assets/create/textures/block/belt/lime_diagonal_scroll.png": [
+        "05b836a9c969109c5a253ba644e877f3535f354b5861378e9e6391d3db58de15",
+        "56c59d1570ed4241370796b8b97e3ac801218dde3d01ef1d2bbb37d0dea88d16"
+      ],
+      "assets/create/textures/block/belt/lime_scroll.png": [
+        "6f0baeaba45d0a7245279655ace7cbad12278d50fc2a55039e47b4be8c6b7d65",
+        "3b779165368f70cca1adb7c83bc19f8281e6207a722c1cd67109114f0bb05d39"
+      ],
+      "assets/create/textures/block/belt/magenta_diagonal_scroll.png": [
+        "ebb9c00f2ce03fb5eb754c665ffe91a6c28fe66f877fb1b80c2816edb24e2842",
+        "6e3296b0e0ea3055d41dd142a5e1316d857ed2e9fedcc7008b91d6a21bc7c01b"
+      ],
+      "assets/create/textures/block/belt/magenta_scroll.png": [
+        "c3829db705136ecea240ee1f53a5277e08cb168580db79003fcedd7890c23c14",
+        "98305bce11cdc0beec68e263905cf520254b0dac8c1c39163f3379153d73882c"
+      ],
+      "assets/create/textures/block/belt/orange_diagonal_scroll.png": [
+        "972ac6804465a65af7e9614448938dfedbfe5220a4e535929845d6a34448fb19",
+        "a63da2489623e52a62a54ee9998ef304f287135b4df9e20a77c5a2e4026f2556"
+      ],
+      "assets/create/textures/block/belt/orange_scroll.png": [
+        "f9edd9e861cf2b646d17a5ea47c1e9a7bfb4002fed6c1dc2196f178f680d857e",
+        "585c9a057b992ec48fb0c47adc3f8aa5dfb87a4edf55852b3a288cbeb50321b4"
+      ],
+      "assets/create/textures/block/belt/pink_diagonal_scroll.png": [
+        "9f7312b11b467780aef3985bc0b61c8e274bc1c4a56550a9c786b36ee71603c3",
+        "b9a6b7a963c0a8e61daecb5f69cae4bcc198378ec4754a2812fe7e0e24865ce4"
+      ],
+      "assets/create/textures/block/belt/pink_scroll.png": [
+        "5242a56962a429c3a5b2eb33e3b073e2eb067347dbd5f4b19ace92dacb1b12d8",
+        "ef94b55e2485db719b6866cdc9692b5cce2c20e641a684bd0b5c5d86c5072335"
+      ],
+      "assets/create/textures/block/belt/purple_diagonal_scroll.png": [
+        "6ea9d83869c3569a40d4f1fa8632d0df7490194394fb74dc63844740ea548ca0",
+        "a96ced9a7c0e5848128521ed15eefe9e3f6df28585e2d81a3719e978a864f9dc"
+      ],
+      "assets/create/textures/block/belt/purple_scroll.png": [
+        "12a0888a97c3020496a14ab73b352ddd59405d1bbb6bdab0546b1064f25ac14b",
+        "7053f02a1f66011790c50cc5d186a8c22325c510f1762ba608423e02bac679ac"
+      ],
+      "assets/create/textures/block/belt/red_diagonal_scroll.png": [
+        "b519e085b255cc53875feaea1d20a1eaf084c13fd7ad24f5acb0be848df6cd6a",
+        "68e7ee4c55f73f240618f6ca2d462f9df903ade57d0fd4c9395aafdcd4d98a5c"
+      ],
+      "assets/create/textures/block/belt/red_scroll.png": [
+        "db7d8ec7491666e907fa991f784fdc7193426955580b24439a216fd1f01d3fbf",
+        "38b08485bf766b71ec30f0ef56af733191dfb793d8214da449aadfa4a616fc7c"
+      ],
+      "assets/create/textures/block/belt/white_diagonal_scroll.png": [
+        "c0223181df3d47a120b3ba6614c12281b779d932ef6244c6b984c439cecab3a8",
+        "9116c5820eb58f3d9684d8a0ff823eac78abc022ed4315ab686e07185fa1ecb1"
+      ],
+      "assets/create/textures/block/belt/white_scroll.png": [
+        "003379f0a43fee1ae632df017449a7c058f72825ce626c385a1134b53905cc54",
+        "ca4e5ef0d56f3e2fe72fb6ce68d15700af1a3c0f31474e6e9f794454cacf0b1a"
+      ],
+      "assets/create/textures/block/belt/yellow_diagonal_scroll.png": [
+        "485a648e52b39161db12470bbcf96a466e3992c8af85ddc93ff1cecf4ec6adc6",
+        "55046e285c090394e583c4ae516492d18ffc92d7af9b1be783125d27b5fe4c2e"
+      ],
+      "assets/create/textures/block/belt/yellow_scroll.png": [
+        "b60f9465fb5a756b1cd41351e7c468c4caf9178eb30a518396ea5e17d9de0bef",
+        "69e3124f21a603be4357d1f113bcc815278cbaf88598f0e136560128def969b3"
+      ],
+      "assets/create/textures/block/belt_diagonal_scroll.png": [
+        "7d93adc2b0d55ee0102bbe5796106c66250b3d2bec37e26632606f3691ba476a",
+        "a370548d9add513448cab0691d3680e5f105c341af5aed0d99af168a2449da23"
+      ],
+      "assets/create/textures/block/belt_scroll.png": [
+        "7bd62ec5c9b4ceb22b7d67e79df8a5c0bd4c83a1c5cba625ab2c9c29bbfc9f9b",
+        "e275666052d3bf59c48fd0f16384091af77065ad1bea97416e7405cfeae0815a"
+      ]
+    }
+  },
+  "32": {
+    "base": "704883e9ac163e6186f577f4284cf53c57202ee90041bedd017e35084f88b5fc",
+    "overlay": "51b41dd9d498af99e6a2225555e8126a671a5f6131fc3b88c674681528a86add",
+    "verified_pre": 37,
+    "diff": {
+      "assets/create/textures/block/belt/black_diagonal_scroll.png": [
+        "eee77cf0ef164e17e3170e9429fd8e13fa49fcd9115718162e6c8f2c5f82d567",
+        "79447fbd121faa29fe4c9a6fb43db5e7bdd5f83c9e8929a35861e04cfd40fc22"
+      ],
+      "assets/create/textures/block/belt/black_scroll.png": [
+        "09c8aac0f19df98228aaffa0bf5bbf9dc211591f23d9f745633a0e39bc5ad390",
+        "e29a03bb8f7b0afac36f0b2fc434b77236940aef1dc53d41c5ce946c09af87b5"
+      ],
+      "assets/create/textures/block/belt/blue_diagonal_scroll.png": [
+        "241422592643840506575a91dd79278e67bc4f5e68bf0c5d9fb2e6414f768d5a",
+        "a37bb5a27c9ced2c6741fd2fb98de87bdea5be9a296a229948cf783eb4ef15a1"
+      ],
+      "assets/create/textures/block/belt/blue_scroll.png": [
+        "bf93496c43174c86f433389bc5ef31ad88e563b5e5d736d025980a3036d4a012",
+        "ef7d69b40bbafd22ee704cace1f00db3d63c05e80141ca89821c2ff23fe2d6ae"
+      ],
+      "assets/create/textures/block/belt/brown_diagonal_scroll.png": [
+        "6f3f462985fb5041b40c44ebe7afcd7716bd530c80a7003287c17c5a54303854",
+        "408167e12a1bc6490370f3dfe432a1138b8b0dc11a90da7a35bb02a837344697"
+      ],
+      "assets/create/textures/block/belt/brown_scroll.png": [
+        "2655997e10c6fe8865c25d00ab2e74799701a638510ea032225c92f2306fd890",
+        "17e90e60f090f13e48916dc28ede1ac8085fb7fa03c125bf2144fe53c9501779"
+      ],
+      "assets/create/textures/block/belt/cyan_diagonal_scroll.png": [
+        "5f4cb9e9aac60ce19050130e3561228909529927f9b75dcfdba069e2fc045ffd",
+        "967a131f0eeda47ada20595f285fc32dba35d80f5e9757c1ab19e6dcaeec73ee"
+      ],
+      "assets/create/textures/block/belt/cyan_scroll.png": [
+        "7e05b2bab56e016f72dd21f552992ec2ad907ba13ad005ffae3d321b96fb5b7d",
+        "37e27d2248e318078b80aa15963b6c947eb5acefecf41d8a2bbe4e3c49f215c8"
+      ],
+      "assets/create/textures/block/belt/gray_diagonal_scroll.png": [
+        "85e5dcab67e0c6a90f60fc7d92d24d485018bafe43c7f596e97a78fb84b82f87",
+        "4ba717849d76bf9de167399ca54c9f9bbf058c83e704cc399a74855105177e8c"
+      ],
+      "assets/create/textures/block/belt/gray_scroll.png": [
+        "b6ba1eabea58e631a19571715c72c53deb58f0fc99863d6a01cc1c7c521c6fb7",
+        "27a87634ecb2a0d422d59be6e9cd824dcb4ab1eaf20634bed74c05cd1a7cf42a"
+      ],
+      "assets/create/textures/block/belt/green_diagonal_scroll.png": [
+        "c79b546c2523432c9dbefb9c6550a7eb97cf1d90486e16271cd4949180bec050",
+        "4f39f2e68532d3b19b7b76c4e162399b01be3103fa83bfab9383423b1b911d7a"
+      ],
+      "assets/create/textures/block/belt/green_scroll.png": [
+        "55ebcee333050af02079191133c28058b0a31dc37956b15b5b58be4e9e7757ff",
+        "f3ef59f09d1e0bbd981bb0e08f23bf719b45e391e721841aa1aec3ed371f8f08"
+      ],
+      "assets/create/textures/block/belt/light_blue_diagonal_scroll.png": [
+        "fc3717fe902bc6d297897a9fdecd72d43435d6d2d72137959292e04b6971a88b",
+        "f3308394cfb669268ea83cbaca4770b4dde273b007f3a50e79b0c0bd9392749b"
+      ],
+      "assets/create/textures/block/belt/light_blue_scroll.png": [
+        "2df3815cd1e13b33821c28752e3c6e969eaeec817ba26678a0a5541ffa19cbf3",
+        "6cf4bb81c5c94378eea1307eeaa640a4b550c0a7ecb86a73a86d9716ea5bc5cb"
+      ],
+      "assets/create/textures/block/belt/light_gray_diagonal_scroll.png": [
+        "bcb34583fc7448589fe199cbed38dcf76ee99fe81c2238bd629e8e7ec8255622",
+        "5ecae384071c53550d6230c33db4b6f0ea2f4df48a7fe22cd58103866b3dfb79"
+      ],
+      "assets/create/textures/block/belt/light_gray_scroll.png": [
+        "fb935f826738200deae820b562f878117886a330e63b8f24acd53eac567e4acf",
+        "1982f4f1eddd50ed60adefb0dacc82eb50e46996ef846a6e56144f998b9bfb2f"
+      ],
+      "assets/create/textures/block/belt/lime_diagonal_scroll.png": [
+        "b8cff1f7c067670d572d0c5ad4c0c50a5cc75aff4b55a93b42a43cc99d1829c8",
+        "a89a0956bf52e20d79150a89c1e99314fa4e220d579c3b7642f44d5ff3391d45"
+      ],
+      "assets/create/textures/block/belt/lime_scroll.png": [
+        "6364182376fadaa3a02f4212815c0479e35c5a906eec599a9e80d5242bdbc3bc",
+        "5712e7eff443c26820e7099618dd549f029278744b2c88f215492839abeb4158"
+      ],
+      "assets/create/textures/block/belt/magenta_diagonal_scroll.png": [
+        "fcc825af4c15729383a60a71fb0e6326888f5c7bef468f25122077e8a9ed2046",
+        "00bfbd8fc7892a9819ad825c0c61c92329aff88d385ced66c6085cc65ce4b6bf"
+      ],
+      "assets/create/textures/block/belt/magenta_scroll.png": [
+        "4c20c61740071e4293eb81a54f7115298000c0f2c231fae1a1c73c47c608b9e9",
+        "2733df651ac1ae6d38bc96424b20f190d891d5fd4c46761e279c526b141923fa"
+      ],
+      "assets/create/textures/block/belt/orange_diagonal_scroll.png": [
+        "e0a20bd338a60e1ce46631fe1256be1da856cfc9bbf304a3a84751c096717146",
+        "471edb6d89797c3607e916066b1987f91a840439395cfced8fddd5104bad802a"
+      ],
+      "assets/create/textures/block/belt/orange_scroll.png": [
+        "67329489b9d657e8674637a42dcbfc48fce11959e6c216461afda61404b692f7",
+        "ad83317d42c50d390036b84e52e9bf2d0280fdb9d9540aa9e6296365543f755b"
+      ],
+      "assets/create/textures/block/belt/pink_diagonal_scroll.png": [
+        "f3c0c2fa4f26f24d56fd0b34ddd62f6a7daa2df2034f6b823f286ab223572028",
+        "7dffdeb533bf7c47e1fb7ab54ebfe1fb8f1e9ff0453b9512f981bc26798752f2"
+      ],
+      "assets/create/textures/block/belt/pink_scroll.png": [
+        "e68a2501759001e69b88d9d93b0ef8d3753568b6e99388e3d3bed00bab917d7e",
+        "34f8c5778bdbff263a14ec1d2e79db1ce2358e6d946257bd980ff73f0b56fbdb"
+      ],
+      "assets/create/textures/block/belt/purple_diagonal_scroll.png": [
+        "d1de145c5579507c7e4c359bb519c951530e2469c5f43dfcbd0bf481459339d4",
+        "5f0b18d75f11281b4417e9a83ce8f10052bef8b98482acf0287b9fab1ceb115d"
+      ],
+      "assets/create/textures/block/belt/purple_scroll.png": [
+        "48cde935acf758695ea5bc12711482fd48c2ab947dbcc7d2d7aab1ab82ec0e88",
+        "9fa3c83fc9ae95627b0c0527475bd5ac37c4a96a2c7940a9c4809cabdc0c0ca3"
+      ],
+      "assets/create/textures/block/belt/red_diagonal_scroll.png": [
+        "bba729e1c8242692a34f0e75fdfaf040392e15efc70e528fdef04522362584f6",
+        "9464252d9afa32f5c20a2874f0910f625c697452469649a29b37619890d40f89"
+      ],
+      "assets/create/textures/block/belt/red_scroll.png": [
+        "e370f09eb6eabfd302c4cc425d49726bf27fb1d799d07a1b69f7dd89b8b35a9a",
+        "d672782bc7f0a5976f6b35b4b4e7919224f26ba695444bfbc8ddf78d05a76873"
+      ],
+      "assets/create/textures/block/belt/white_diagonal_scroll.png": [
+        "e356c0ce1286a3d7030d4743e3b75249815fab58f0debc398ecc5ccb6edf40c8",
+        "57eaae794f0f18b7ca42f6217a443258ea260bfdafd009834f99582828691d0c"
+      ],
+      "assets/create/textures/block/belt/white_scroll.png": [
+        "72357ffc726d239e3108806b563cb40b2006999a9450b59b7e6c498ce6af4a07",
+        "474167fa8dac5c4faf4cf17adea5dc182efa7f95805f1a40dc7fe8944d2c8e33"
+      ],
+      "assets/create/textures/block/belt/yellow_diagonal_scroll.png": [
+        "08563ae7003cff411c49c97fed1420e083c89ce57df910a3c3f601fbde3e9c17",
+        "40493f1e0d80318e900789121e9f2844a3b508e58f629893feb23e470e477d78"
+      ],
+      "assets/create/textures/block/belt/yellow_scroll.png": [
+        "e121e741516a48196fe9ba215d4a7d48f2ab0e2b6af282ed5dc4b42ca4eb5b4f",
+        "d19a381a4bcb6072062b63353c4ba725bfab1c9685d0e2f2b92876d0616577d8"
+      ],
+      "assets/create/textures/block/belt_diagonal_scroll.png": [
+        "57e746ec5c9ec8d1f682380710c3b8c9b6c2163d81f774292222a438f601338d",
+        "db1c0d4d98d1fbd4c24ed3be4ed00ea0564d6f5d318b8713bf0df4224eb676b1"
+      ],
+      "assets/create/textures/block/belt_scroll.png": [
+        "1d218dfd64dc31aa8dfb622d8ee6696e065f0d7d1aa6631ae154c82bb66d2cb3",
+        "e4a78055f0ff0bd052494d649f32fe643943d816a4656d01d17e02d631b18650"
+      ]
+    }
+  },
+  "16": {
+    "base": "d02cdcb3e46f9de65334842d899470e1776acd7e9fbf7f557406ffd0be41a4b1",
+    "overlay": "5dfe99282675dc76e66536d5772a8025ef52b0bfba0e974139638020e626826e",
+    "verified_pre": 37,
+    "diff": {
+      "assets/create/textures/block/belt/black_diagonal_scroll.png": [
+        "02e2fdee10f889a1d5009b830faf8fd85d8cf2a689cdf30e4af772250e45e06a",
+        "06f4c4fd297dd9d59b8a7f1288f69e12bcfc34a9f29af4e764a5254b934c74b3"
+      ],
+      "assets/create/textures/block/belt/black_scroll.png": [
+        "fcc3d4d7545d3af06f20e7ffe3d3339439c0b978038f63f2cb7775483f85af44",
+        "10668813fddd8e17d14ebba3f7bcf086707914876571a04e806b7c2aaacc2a54"
+      ],
+      "assets/create/textures/block/belt/blue_diagonal_scroll.png": [
+        "3c9700ce954e9f79414e32cf8fe875043b31543216587bbf1e99a42675847a03",
+        "8500810addf9088662261f5cd1779036258958ad049e525255d590b6eadb9132"
+      ],
+      "assets/create/textures/block/belt/blue_scroll.png": [
+        "d5cdb7ac3212b23ba0a63afcde77dd51dd52dabbb8be9c194c0d73c1a70a7e37",
+        "8a542ee4b0e413b4d4ace836f8a781574c147b8282f662fc1fe4e379a9392276"
+      ],
+      "assets/create/textures/block/belt/brown_diagonal_scroll.png": [
+        "5580c5d562a18f7705d9ac4c4a62c2074655f51d183d4ed7b5b48cf58c5ff53d",
+        "0e0ae563958c63f9e5f2895ee16fd19dda9719e4d8e3b94bf55546b00c0f2923"
+      ],
+      "assets/create/textures/block/belt/brown_scroll.png": [
+        "2f6658bbee705d1faaa3beabc06d4a47312e358a540fcded48a37a3571145d6c",
+        "002429a1876b38aeccf32c03c0b9b4b4ef335f614945375455999e17ca6453c6"
+      ],
+      "assets/create/textures/block/belt/cyan_diagonal_scroll.png": [
+        "bb05d0c8fccd780791efd197e9fff4e2aff1ca74aa983b5f142a1f562fbce88e",
+        "ae394363c88d74f4c3b2fddcf4d552acdb02f6e32db4c6e7d68fe029b7da8fd1"
+      ],
+      "assets/create/textures/block/belt/cyan_scroll.png": [
+        "2438890366baf54372490ae2403d2a3d955bf878da908f58a71e9c4176b0507e",
+        "a65d7d57f3727cdb3e9d2560201ed217549429aa7016e04dbe8074e253c216aa"
+      ],
+      "assets/create/textures/block/belt/gray_diagonal_scroll.png": [
+        "c7d7fef96ab80c768313be3e597e7d8149597739492bbd7c2c520c4c1de11452",
+        "a9e472a389437eb298876b3b9ba0f0e30e67490e22cff934044d24651d3edca5"
+      ],
+      "assets/create/textures/block/belt/gray_scroll.png": [
+        "a40fb0a45d4b8b5045fdafa2e68f047e01244f2623d4ea2cc6e1da581e899a94",
+        "7630e55478f82ad38323199d4f83ec027aef3394fc10e98d15b2bd81759481c4"
+      ],
+      "assets/create/textures/block/belt/green_diagonal_scroll.png": [
+        "215d20bf6f4b8561a5b58ffb51092352227c0daa8eae5916810b9fdebe7c28bb",
+        "1f25292d1e99794582d2204e47cb0a5b294a14e366a74965638faba134675878"
+      ],
+      "assets/create/textures/block/belt/green_scroll.png": [
+        "60dcf87dbb0d59fd6808ca82d9686cd13b0260e09b8ecbf5797434e2e02c5cbe",
+        "a4736bf5b933a0b2d6b9951a9a77bee1b6f055853b69e32c6d5ab5fb021731f1"
+      ],
+      "assets/create/textures/block/belt/light_blue_diagonal_scroll.png": [
+        "bf266c19874b1d6a25a45ea92f364945849d7fc694d2455ed86ef15c5efc7d0a",
+        "647de6cf274b8be1cdffb41217d4839c6b2f526915425d83cbce71fac9cb3bdc"
+      ],
+      "assets/create/textures/block/belt/light_blue_scroll.png": [
+        "eccc2aa2d22174fb59eb6cf75e84d6e74e758de096e443544768060fb18e0ad9",
+        "9f7c6c559be2750cb5465348ec54f681714b83c8954881902eef697bb2f86356"
+      ],
+      "assets/create/textures/block/belt/light_gray_diagonal_scroll.png": [
+        "0c57edc2b0189a63727fc74e80325b258da8c8141b800443e7fa87e1ba9e7a90",
+        "8431a279fe9041c56e13196b381a46b1bf5f64c578671412293c131b5ed6d77b"
+      ],
+      "assets/create/textures/block/belt/light_gray_scroll.png": [
+        "9a92b3da7f1408015fd01c22a788e22f7abd2cce5bb83901617b20aaff3b6a7a",
+        "b4987fbb44366940b9006c5a0f5912d421efc93ef43460879df44cdfffa78121"
+      ],
+      "assets/create/textures/block/belt/lime_diagonal_scroll.png": [
+        "14964cadaed3893340c74d080be0b1d2f22ab12eba5962198c09262130aa4e95",
+        "8e1db6ce177fc695de307156568fbf60879068f89bf8a10e2d1fe68bc4254ea9"
+      ],
+      "assets/create/textures/block/belt/lime_scroll.png": [
+        "a9cf017000de4e1277d0abc6c8ab310c4b9106c2e6f8b99be3c3c900c1395f0b",
+        "ef25b9149f117dba09bfc232bcca358eccb37d8f4de0b0f6c6b1f7ce6c83e7f9"
+      ],
+      "assets/create/textures/block/belt/magenta_diagonal_scroll.png": [
+        "5320e8f6d653266855b749632e96a954a4a3538890602d8aa2c72eb188fedd85",
+        "a66a62079841dc4c6fa6de952df67b5dc024232b448ed8b6ca20b8269b26286d"
+      ],
+      "assets/create/textures/block/belt/magenta_scroll.png": [
+        "a6dc888db3314a79824c003bb70b31afd05d6d557e9f740ec86b0352f335facb",
+        "f83568d35ef0dcda2596295bd3f8251bf16dacde8f721a1e26b39e37a944fb6d"
+      ],
+      "assets/create/textures/block/belt/orange_diagonal_scroll.png": [
+        "f1243fc2001c6b6c48378d952f2e069711bc2ab65624a511f99ea03ccd30c7fd",
+        "ae0aa0a96920716eff062d09c6cd529440a7df84665cbe983d37ec3dbcbfeac2"
+      ],
+      "assets/create/textures/block/belt/orange_scroll.png": [
+        "fcc9ccb737ebaf26d9c84ca7711ba8ed8fc106a32b3dc6aab9a5b5855129e860",
+        "f3b4e49a5e63e7ad72372dc96776e9b08bb3e887a4a7a1707700e112b4a7f00f"
+      ],
+      "assets/create/textures/block/belt/pink_diagonal_scroll.png": [
+        "2a5d558db872237d876a91014b63d48e0209c402545ac7e863a596acfc54b6ac",
+        "838f7ad8cd488ca4f1ced713d50cf84e64f0a48598aaf4725d89633bdfc4cee2"
+      ],
+      "assets/create/textures/block/belt/pink_scroll.png": [
+        "4b0aab5229991dc97431a372d9ca373936f86509a82153bb029af55b65a46b06",
+        "06550f6a17ad5b79facb5a72782a107b7753277d98c852ebe4ed0824bb73b11a"
+      ],
+      "assets/create/textures/block/belt/purple_diagonal_scroll.png": [
+        "a18052b3a6fd671ef73881850dbdef9edb08ca9501c43a378d564047913aec9b",
+        "1a249d06b85c15494ea56974cefd713882e0aa717383a4bb82aae962d2514ee8"
+      ],
+      "assets/create/textures/block/belt/purple_scroll.png": [
+        "e242f9da9412904fae9e67e6092b6e7ea59d074e08da19a0d74f4dd41e3cf4e4",
+        "fa1ebe7371368908d0659521eab3c81873dc5d943e8008ee46e172a2c6f4aa01"
+      ],
+      "assets/create/textures/block/belt/red_diagonal_scroll.png": [
+        "fe53a1cc6407ec5bcaed85839801ab18ee5e36cd02ab5566ddfee26ab332d72c",
+        "1e3f3f6c1e8c6e228ba5444a352acb0169348b2efbce2bed3f533c39aba66f73"
+      ],
+      "assets/create/textures/block/belt/red_scroll.png": [
+        "83cfc1c4a901dc279ee6b1db2c2c79082e24daf73bae333b580f68839ec4fd15",
+        "c55b4af64475dc953206bb4e4ca4da7b92c0ccdfcfc9e6f4383ccb14b8290c60"
+      ],
+      "assets/create/textures/block/belt/white_diagonal_scroll.png": [
+        "9142000f7cd5c0c81fc229134a89f9da97904ad601bdce07f91f2a26178f2d34",
+        "6414cc3c1595ec5ad2d45d02cda8ad406a34af6721729dfa1051d8b09665ee77"
+      ],
+      "assets/create/textures/block/belt/white_scroll.png": [
+        "07340d5d864caf6763843003fbbb5a573b5d07f5066e8263c29f0db74f4beea4",
+        "f94848341d57894718437ed3131d3a482b20233227638675b14158172fdc6b5f"
+      ],
+      "assets/create/textures/block/belt/yellow_diagonal_scroll.png": [
+        "6545f3f8a32accd919a66d8444ab1de346721660975a8f98c851dd1fb9e33332",
+        "fe58afa37b3c880a6788efdb481408d32d261c7ab4c6f529e84a4d4a3cc5fc53"
+      ],
+      "assets/create/textures/block/belt/yellow_scroll.png": [
+        "28f5f89722dedf2df1e27aae8961f42dfc4385796059f365e9e5b26052284844",
+        "49b54339f8f46ecc8d3e8891c24f87cb6887d3d3454c828267d6662fd908363a"
+      ],
+      "assets/create/textures/block/belt_diagonal_scroll.png": [
+        "0e01d2a52aec83ab09474be489f84cd7191b42bc9aa92f6996caf691f207220c",
+        "487a07cfe36e3e6d22351bd17141fa68cc1eee5fd698e5ac2d395cbe61f53cd2"
+      ],
+      "assets/create/textures/block/belt_scroll.png": [
+        "d460a341dce0a87f8d34fce91edab57e09a3e5da7df46b3a86d3ceefe19e264a",
+        "5f8de74728ad4154b594e0de5934ccc8c274060ed36b4a4d9550b8c55cb62a2f"
+      ]
+    }
+  }
+}
