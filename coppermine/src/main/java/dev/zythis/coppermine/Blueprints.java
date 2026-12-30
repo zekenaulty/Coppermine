@@ -52,6 +52,7 @@ public final class Blueprints {
 
         @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
             lines.add(Component.literal("Face into the site and use on the ground corner."));
+            lines.add(Component.literal("Select an empty hotbar slot to read a noticeboard."));
             lines.add(Component.literal("Recover by crouch-using an empty hand near the corner."));
         }
 
