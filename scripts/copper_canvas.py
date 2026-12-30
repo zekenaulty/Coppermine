@@ -36,7 +36,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from art import banner_cloth, boat_planks, canvas, chest_interior, creature_materials, material_entities, fire_family, campfire_logs, sheet_patches, potion_fluid, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
-from art import approved_icons, approved_items, approved_repairs, item_contours
+from art import approved_icons, approved_items, approved_repairs, item_contours, model_sheets
 from art.descriptions import Art, sha
 from art import melon
 import canvas_portal
@@ -1969,7 +1969,7 @@ def masters(library, only=None):
             raise ValueError(f"Wrong master location for {resource}")
         records[resource] = record
     approved_items.validate_set(records)
-    approved_icons.validate(records)
+    approved_icons.validate(records, library.master_path)
     for resource, record in records.items():
         if (not only or resource in only) and "@" not in resource:  # pack stacks individual frames itself
             yield record, library.master_path(resource)
@@ -3021,6 +3021,11 @@ def pack(args):
         args.only = sorted(layer_dependents(args.only, layers))
     # Load the approved set before filtering ordinary masters. A new fitting can
     # be a valid native-only selection with no earlier painting of its own.
+    sheets = model_sheets.selected(library, sources, args.size, args.only)
+    if args.only and model_sheets.WARM in sheets:
+        args.only = sorted(set(args.only) | {model_sheets.PREFIX + model_sheets.WARM,
+                                            model_sheets.PREFIX + model_sheets.COLD})
+    fresh_stills = set()
     plates = approved_repairs.selected(library, sources, args.size, args.only)
     native = {}
     procedural = set()
@@ -3028,6 +3033,10 @@ def pack(args):
         resource = record["resource"]
         expected = checked_item_master(resource, path, record, sources, args.size, library)
         if expected is not None:
+            if (out / Sources.entry(resource, suffix=".png.mcmeta")).exists():
+                raise ValueError(f"Unexpected painted item metadata for {resource}")
+            if items.inherit_belt(resource, record, args.size):
+                continue  # no override, including stale output checked below
             expected_items[resource] = expected
         elif resource in items.REVIEWED:
             legacy_items.add(resource)
@@ -3069,6 +3078,7 @@ def pack(args):
         if resource == "minecraft:block/melon_side":
             image = melon.accepted_melon(image, args.size, path.read_bytes())
         write_still(resource, image, sources, out, args.size)
+        fresh_stills.add(resource)
         if record.get("sprite") and ":item/" in resource:
             painted_items[resource] = path, sources.image(resource).width * args.size // 16
         if resource in GLOW:
@@ -3103,6 +3113,7 @@ def pack(args):
                 continue
         image = edition(found[0], found[1], target_source.width * args.size // 16, target_source)
         write_still(target_name, image, sources, out, args.size)
+        fresh_stills.add(target_name)
         written += 1
     for texture in sorted(FRAME_SHEETS):
         if (args.only and texture not in args.only) or not sources.has(texture) or sources.animation(texture) is None:
@@ -3371,6 +3382,10 @@ def pack(args):
         native[resource] = data
     if plates:
         print(f"{len(plates)} native repairs verified at {args.size}px")
+    completed = model_sheets.complete(sheets, out, sources, args.size, fresh_stills)
+    if completed.keys() & native.keys():
+        raise ValueError("Conflicting native and model sheet repairs")
+    native.update(completed)
     for resource, data in native.items():
         target = out / Sources.entry(resource)
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -3393,15 +3408,32 @@ def pack(args):
             with Image.open(path) as original, Image.open(out / Sources.entry(resource)) as final:
                 guides.check_painted_alpha(original, final, width, resource)
     for resource in items.REVIEWED.keys() - expected_items.keys() - legacy_items:
-        if (not args.only or resource in args.only or getattr(args, "zip", None)) and (out / Sources.entry(resource)).exists():
+        if not args.only or resource in args.only or getattr(args, "zip", None):
+            path = out / Sources.entry(resource)
+            if not path.exists() and not path.with_suffix(".png.mcmeta").exists():
+                continue
             raise ValueError(f"Unverified painted item in output folder: {resource}")
     for resource, expected in expected_items.items():
         if (out / Sources.entry(resource)).read_bytes() != expected:
             raise ValueError(f"Packed file differs from transparent cell for {resource}")
+    for resource, expected in completed.items():
+        path = out / Sources.entry(resource)
+        if path.read_bytes() != expected or path.with_suffix(".png.mcmeta").exists():
+            raise ValueError(f"Changed static model sheet for {resource}")
     # A ZIP includes the whole folder, even after a selective rebuild.
     approved_icons.check_output(out, Sources.entry, expected_icons,
                                 None if getattr(args, "zip", None) else args.only)
     if getattr(args, "zip", None):
+        # The four static consumers cannot carry metadata. A leftover sheet has
+        # no proof of edition or style, even when no reviewed repair applies.
+        # Fresh ordinary 128px and alternate-style stills keep their own bytes.
+        for key in model_sheets.PROVIDERS:
+            name = model_sheets.PREFIX + key
+            path = out / Sources.entry(name)
+            if path.with_suffix(".png.mcmeta").exists():
+                raise ValueError(f"Unexpected static model metadata for {name}")
+            if path.exists() and name not in fresh_stills:
+                raise ValueError(f"Stale static model in ZIP folder: {name}. Rebuild it or use a fresh folder.")
         print(f"zipped {zip_pack(out, args.zip)}")
     return 0
 
