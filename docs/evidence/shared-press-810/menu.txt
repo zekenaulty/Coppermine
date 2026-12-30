@@ -1,0 +1,3 @@
+[02:12:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No items were found on player Foundry810
+[02:14:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No items were found on player Foundry810
+[02:14:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 3, -60, 0 has the following block data: {Domains: ["heat", "item", "energy", "fluid", "redstone"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: 3, Ports: {item: {north: {ExtractFilter: {Items: [{count: 1, Slot: 0b, id: "create:brass_sheet"}]}, Extract: 1b, Insert: 0b}}}, y: -60, z: 0, id: "coppermine:copperline_conduit", Telemetry: "Coppermine Conduit [Heat, Items, Energy, Fluids, Redstone] • 0/0 sun panels • 0.0 kW generated • no receiver"}

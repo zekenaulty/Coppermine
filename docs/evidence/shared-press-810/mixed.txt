@@ -1,0 +1,29 @@
+[02:17:44] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+[02:17:50] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[02:17:54] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'shared_press_810:0' (1 tests)...
+[02:17:55] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 0 layout depot=6, 2, 5 raised reachesDepot=false mill=west of gearbox
+[02:17:55] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 0 opened mill, table and Artisan from aisle
+[02:17:55] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 0 north From block Allow Brass Sheet, up To block, brass retained=2
+[02:17:55] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 60 rpm press=-8.0 artisan=-64.0 depot=0 minecraft:air playerIronSheets=0 drawerIngot=0 sheets=0 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 2 × Brass Sheet to workshop stock
+[02:17:55] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 60 fed 1 depot=1 create:brass_ingot playerIronSheets=0 drawerIngot=0 sheets=0 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 2 × Brass Sheet to workshop stock
+[02:17:55] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 122 first 60 ticks excluded=3 offered=0 accepted=0
+[02:17:55] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 186 pressed 1 rawTicks=125 runningWithRaw=120 depot=1 create:brass_sheet playerIronSheets=0 drawerIngot=0 sheets=0 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 2 × Brass Sheet to workshop stock
+[02:17:55] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 194 first sheet arrived depot=0 minecraft:air playerIronSheets=0 drawerIngot=0 sheets=1 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 2 × Brass Sheet to workshop stock
+[02:17:55] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 195 transfer 1 ticks=74 pulses=4 excluded=3 offered=1 accepted=1 elsewhere=0
+[02:17:55] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 294 wait confirmed depot=0 minecraft:air playerIronSheets=0 drawerIngot=0 sheets=1 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 1 × Brass Sheet to workshop stock
+[02:17:55] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 314 fed 2 depot=1 minecraft:iron_ingot playerIronSheets=0 drawerIngot=0 sheets=1 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 1 × Brass Sheet to workshop stock
+[02:17:55] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 375 first 60 ticks excluded=3 offered=0 accepted=0
+[02:17:55] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 440 pressed 2 rawTicks=125 runningWithRaw=120 depot=1 create:iron_sheet playerIronSheets=0 drawerIngot=0 sheets=1 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 1 × Brass Sheet to workshop stock
+[02:17:56] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 490 iron further exclusions before sheet=3 sheet=2 offered=0 accepted=0
+[02:17:56] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 490 iron collected with empty hand depot=0 minecraft:air playerIronSheets=1 drawerIngot=0 sheets=1 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 1 × Brass Sheet to workshop stock
+[02:17:56] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 490 fed 3 depot=1 create:brass_ingot playerIronSheets=1 drawerIngot=0 sheets=1 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 1 × Brass Sheet to workshop stock
+[02:17:56] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 552 first 60 ticks excluded=3 offered=0 accepted=0
+[02:17:56] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 683 pressed 3 rawTicks=192 runningWithRaw=190 depot=1 create:brass_sheet playerIronSheets=1 drawerIngot=0 sheets=1 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 1 × Brass Sheet to workshop stock
+[02:17:56] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 694 second sheet transferred depot=0 minecraft:air playerIronSheets=1 drawerIngot=0 sheets=2 others=1/1/1 fetched=0 pending=0 ledger=0 batches=0 Supply 1 × Brass Sheet to workshop stock
+[02:17:56] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 695 transfer 2 ticks=144 pulses=8 excluded=7 offered=1 accepted=1 elsewhere=0
+[02:17:56] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 695 paid depot=0 minecraft:air playerIronSheets=1 drawerIngot=0 sheets=0 others=0/0/0 fetched=0 pending=1 ledger=0 batches=0 Working · Crafting
+[02:17:56] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 727 finished depot=0 minecraft:air playerIronSheets=1 drawerIngot=0 sheets=0 others=0/0/0 fetched=0 pending=0 ledger=1 batches=1 Batch deposited
+[02:17:56] [Server thread/INFO] [de.zy.co.SharedPress810$Trial/]: SHARED810 847 stable depot=0 minecraft:air playerIronSheets=1 drawerIngot=0 sheets=0 others=0/0/0 fetched=0 pending=0 ledger=1 batches=1 Craft complete · 1 requested
+[02:17:56] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+[02:17:57] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 46s
