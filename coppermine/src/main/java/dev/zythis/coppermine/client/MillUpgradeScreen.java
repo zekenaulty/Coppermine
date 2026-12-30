@@ -249,8 +249,6 @@ public final class MillUpgradeScreen extends Screen {
         if (fitting != null) fitting.visible = help;
         scope.visible = !help;
         scope.setMessage(Component.literal(layerOnly ? "All layers" : "This layer"));
-        StationUi.select(tips, help);
-        StationUi.select(scope, layerOnly);
         tips.setMessage(Component.literal(help ? "Supplies" : "How to"));
         counts.clear();
         var remaining = new LinkedHashMap<String, Integer>();
@@ -286,7 +284,7 @@ public final class MillUpgradeScreen extends Screen {
         String mode = parent != null ? "Side bench" : data.getBoolean("ReadOnly") ? data.getBoolean("Working") ? "Working" : "Paused"
             : data.getBoolean("Proven") ? "Proven" : data.getBoolean("Armed") ? "Testing"
             : data.getBoolean("Active") ? "Building" : "Preview";
-        g.drawString(font, mode, x + 301 - font.width(mode), y + 10, StationUi.SUCCESS, false);
+        g.drawString(font, mode, x + 301 - font.width(mode), y + 10, StationUi.PANEL_TEXT, false);
         for (int i = 0; i < Math.min(status.size(), 2); i++)
             g.drawString(font, status.get(i), x + 10, y + 26 + 10 * i, StationUi.INK, false);
         StationUi.rule(g, x + 124, y + 48, 1, 158);
@@ -316,7 +314,7 @@ public final class MillUpgradeScreen extends Screen {
             g.fill(cx, cy, cx + STEP - 1, cy + STEP - 1, cell.mark.fill);
             g.drawCenteredString(font, cell.mark.symbol, cx + 5, cy + 2, cell.mark.ink);
         }
-        centered(g, "Front", 64, 180);
+        centered(g, "Front", 64, 181);
         if (data.getString("Alternative").isBlank() && !data.contains("Bench"))
             centered(g, "Scroll for layers", 64, 193);
     }
@@ -328,12 +326,15 @@ public final class MillUpgradeScreen extends Screen {
         for (Mark mark : Mark.values()) {
             int n = mark.ordinal();
             g.drawString(font, mark.symbol + " " + mark.label + " " + counts.getOrDefault(mark, 0),
-                x + 5 + 79 * (n % 2), top + 72 + 11 * (n / 2), mark.ink, false);
+                x + 5 + 79 * (n % 2), top + 72 + 11 * (n / 2), mark.ink);
         }
         String billName = palette.visible ? island ? "Island" : "Style" : "Needed";
         g.drawString(font, billName + (layerOnly ? " · Layer " + layer : " · All layers"), x + 3, top + 99, StationUi.INK, false);
         StationUi.paper(g, x, top + BILL_Y - 2, 175, ROWS * 10 + 4);
-        if (bill.isEmpty()) g.drawString(font, "No materials missing", x + 5, top + BILL_Y + 3, StationUi.MUTED, false);
+        if (bill.isEmpty()) {
+            g.drawString(font, "No materials missing", x + 5, top + BILL_Y + 3, StationUi.MUTED, false);
+            return;
+        }
         for (int i = 0; i < ROWS && page * ROWS + i < bill.size(); i++) {
             var entry = bill.get(page * ROWS + i);
             int y = top + BILL_Y + 10 * i;

@@ -143,13 +143,15 @@ public final class SchematicScreen extends Screen {
                 StationUi.line(g, font, Component.literal(lines.getString(page * ROWS + i)), x + 16, rowY + 1, 280, StationUi.INK);
             }
             if (more.visible) {
-                String count = (page + 1) + "/" + pages();
+                String count = "Page " + (page + 1) + "/" + pages();
                 g.drawString(font, count, x + 299 - font.width(count), y + 157, StationUi.MUTED, false);
             }
         }
         g.drawString(font, "Personal copy", x + 13, y + 157, StationUi.INK, false);
+        StationUi.well(g, x + 97, y + 152, 18, 18);
         g.renderItem(Items.PAPER.getDefaultInstance(), x + 98, y + 153);
         g.drawString(font, "1 paper", x + 117, y + 157, StationUi.INK, false);
+        StationUi.well(g, x + 170, y + 152, 18, 18);
         g.renderItem(Items.INK_SAC.getDefaultInstance(), x + 171, y + 153);
         g.drawString(font, "1 ink sac", x + 190, y + 157, StationUi.INK, false);
         StationUi.rule(g, x + 10, y + 172, 292, 1);

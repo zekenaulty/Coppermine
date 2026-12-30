@@ -205,7 +205,8 @@ public final class SurveyClient {
             super.render(g, mouseX, mouseY, tick);
             int y = mouseY - (height / 2 - 12);
             if (Math.abs(mouseX - width / 2) > 130 || y < 10 || y >= 52) return;
-            if (y < 21 && font.width(boundsLabel()) > 254 || y >= 32 && font.split(Component.literal(state.message()), 254).size() > 2)
+            if ((y < 21 && font.width(boundsLabel()) > 254)
+                    || (y >= 32 && font.split(Component.literal(state.message()), 254).size() > 2))
                 g.renderTooltip(font, font.split(Component.literal(y < 21 ? boundsLabel() : state.message()),
                     Math.min(208, Math.max(mouseX, width - mouseX) - 23)), mouseX, mouseY);
         }
