@@ -10,6 +10,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
@@ -21,11 +22,11 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import static dev.zythis.coppermine.ConduitDomain.ITEM;
 
 /** Physical evidence behind an extracting arm. Never infer a supplier from nearby stock. */
-record WorkshopSupplier(WorkshopPlanner.Producer recipe, boolean exposesInput, String reason) {
+record WorkshopSupplier(ItemStack product, WorkshopPlanner.Producer alternative, boolean exposesInput, String reason) {
     String store() { return exposesInput ? "Depot" : "barrel"; }
 
     private static WorkshopSupplier uncertain(String reason) {
-        return new WorkshopSupplier(null, false, reason);
+        return new WorkshopSupplier(ItemStack.EMPTY, null, false, reason);
     }
 
     // Ownership at pickup is independent of the destination. Leave working stock alone
@@ -65,7 +66,7 @@ record WorkshopSupplier(WorkshopPlanner.Producer recipe, boolean exposesInput, S
         for (var need : missing) for (var sample : need.getItems()) {
             if (++probes > MAX_SAMPLES) return true;
             for (var p : WorkshopPlanner.producersFor(level, sample.getItem()))
-                if (p.kind() == WorkshopPlanner.Kind.STRIP || !sawOnly && pressing(p)) return true;
+                if (p.kind() == WorkshopPlanner.Kind.STRIP || plankCut(p) || !sawOnly && pressing(p)) return true;
         }
         return false;
     }
@@ -105,14 +106,24 @@ record WorkshopSupplier(WorkshopPlanner.Producer recipe, boolean exposesInput, S
         return found != null && outlets > 1 ? uncertain("Check shared saw output") : found;
     }
 
-    private static boolean single(WorkshopPlanner.Producer p) {
+    // The planner indexes guaranteed outputs. Also exclude extra rolled products.
+    private static boolean singleResult(WorkshopPlanner.Producer p) {
         return p.inputs().size() == 1 && p.fluids().isEmpty() && p.outputs().size() == 1
-                && p.outputs().getFirst().getCount() == 1 && p.holder() != null
+                && p.holder() != null
                 && p.holder().value() instanceof ProcessingRecipe<?,?> r && r.getRollableResults().size() == 1;
     }
 
+    private static boolean oneForOne(WorkshopPlanner.Producer p) {
+        return singleResult(p) && p.outputs().getFirst().getCount() == 1;
+    }
+
+    private static boolean plankCut(WorkshopPlanner.Producer p) {
+        return singleResult(p) && p.holder().value().getType() == AllRecipeTypes.CUTTING.getType()
+                && p.outputs().getFirst().getCount() > 1 && p.outputs().getFirst().is(ItemTags.PLANKS);
+    }
+
     private static boolean pressing(WorkshopPlanner.Producer p) {
-        return single(p) && p.holder().value().getType() == AllRecipeTypes.PRESSING.getType();
+        return oneForOne(p) && p.holder().value().getType() == AllRecipeTypes.PRESSING.getType();
     }
 
     private static WorkshopSupplier press(ServerLevel level, MechanicalPressBlockEntity press, DepotBlockEntity depot,
@@ -136,7 +147,7 @@ record WorkshopSupplier(WorkshopPlanner.Producer recipe, boolean exposesInput, S
                     if (++probes > MAX_SAMPLES) return uncertain("Check press recipe");
                     var selected = press.getRecipe(raw).orElse(null);
                     if (selected == null || !selected.id().equals(p.id())) continue;
-                    if (found != null && !found.recipe.id().equals(p.id())) return uncertain("Check shared press lines");
+                    if (found != null && !found.alternative.id().equals(p.id())) return uncertain("Check shared press lines");
                     var held = depot.getHeldItem();
                     String why;
                     if (ItemStack.isSameItemSameComponents(held, product)) why = "Awaiting conduit delivery";
@@ -145,25 +156,30 @@ record WorkshopSupplier(WorkshopPlanner.Producer recipe, boolean exposesInput, S
                     else if (held.isEmpty()) why = "Feed press " + raw.getHoverName().getString();
                     else if (!p.inputs().getFirst().test(held)) why = "Check Depot input";
                     else why = "Waiting for press";
-                    found = new WorkshopSupplier(p, true, why);
+                    found = new WorkshopSupplier(p.outputs().getFirst(), p, true, why);
                 }
             }
         }
         return found;
     }
 
-    // The exit's single sample selects the cut before the first log arrives. Verify the
-    // Create cutting recipe and its one-for-one vanilla stripping equivalent independently.
+    private static boolean acceptsPlankCut(List<WorkshopPlanner.Producer> candidates, ItemStack product,
+                                           ExtractionPolicy feed) {
+        int probes = 0;
+        for (var p : candidates) {
+            if (!plankCut(p) || !ItemStack.isSameItemSameComponents(p.outputs().getFirst(), product)) continue;
+            for (var raw : p.inputs().getFirst().getItems()) {
+                if (++probes > MAX_SAMPLES) return false;
+                if (feed.matches(raw)) return true;
+            }
+        }
+        return false;
+    }
+
+    // A configured cut can justify waiting. Only one-for-one stripping can also offer
+    // a local substitute. Never turn the saw's batch size into a promise to any worker.
     private static WorkshopSupplier saw(ServerLevel level, SawBlockEntity saw, DepotBlockEntity depot,
                                         PrecisionExtractorEntity exit, ItemStack product) {
-        var candidates = WorkshopPlanner.producersFor(level, product.getItem());
-        var strip = candidates.stream().filter(p -> p.kind() == WorkshopPlanner.Kind.STRIP).findFirst().orElse(null);
-        if (strip == null || !ItemStack.isSameItemSameComponents(strip.outputs().getFirst(), product))
-            return uncertain("Check saw recipe");
-        var raw = strip.inputs().getFirst().getItems()[0];
-        if (candidates.stream().noneMatch(p -> single(p) && p.holder().value().getType() == AllRecipeTypes.CUTTING.getType()
-                && p.inputs().getFirst().test(raw) && ItemStack.isSameItemSameComponents(p.outputs().getFirst(), product)))
-            return uncertain("Check saw recipe");
         var flow = exit.output();
         var inlet = saw.getBlockPos().relative(flow.getOpposite());
         var supply = inlet.relative(flow.getOpposite());
@@ -174,8 +190,21 @@ record WorkshopSupplier(WorkshopPlanner.Producer recipe, boolean exposesInput, S
         if (saw.getBlockState().getValue(BlockStateProperties.FACING) != Direction.UP
                 || movement == 0 || saw.getSpeed() != 0 && movement < 0) return uncertain("Check saw direction");
         var selection = saw.getBehaviour(FilteringBehaviour.TYPE);
-        if (!feed.policy.matches(raw) || selection == null || !selection.test(product))
-            return uncertain("Check saw filter");
+        if (selection == null || !selection.test(product)) return uncertain("Check saw filter");
+        var candidates = WorkshopPlanner.producersFor(level, product.getItem());
+        WorkshopPlanner.Producer strip = null;
+        if (product.is(ItemTags.PLANKS)) {
+            if (!acceptsPlankCut(candidates, product, feed.policy)) return uncertain("Check saw recipe or feed");
+        } else {
+            strip = candidates.stream().filter(p -> p.kind() == WorkshopPlanner.Kind.STRIP).findFirst().orElse(null);
+            if (strip == null || !ItemStack.isSameItemSameComponents(strip.outputs().getFirst(), product))
+                return uncertain("Check saw recipe");
+            var raw = strip.inputs().getFirst().getItems()[0];
+            if (!feed.policy.matches(raw)) return uncertain("Check saw filter");
+            if (candidates.stream().noneMatch(p -> oneForOne(p) && p.holder().value().getType() == AllRecipeTypes.CUTTING.getType()
+                    && p.inputs().getFirst().test(raw) && ItemStack.isSameItemSameComponents(p.outputs().getFirst(), product)))
+                return uncertain("Check saw recipe");
+        }
         if (level.getCapability(Capabilities.ItemHandler.BLOCK, supply, flow) == null
                 || level.getCapability(Capabilities.ItemHandler.BLOCK, saw.getBlockPos(), flow.getOpposite()) == null
                 || level.getCapability(Capabilities.ItemHandler.BLOCK, depot.getBlockPos(), flow) == null)
@@ -192,6 +221,6 @@ record WorkshopSupplier(WorkshopPlanner.Producer recipe, boolean exposesInput, S
         else if (!feed.enabledForFitting()) why = "Feed funnel paused";
         else if (feed.buffered() > 0) why = "Check saw feed";
         else why = "Waiting for saw";
-        return new WorkshopSupplier(strip, false, why);
+        return new WorkshopSupplier(product.copyWithCount(1), strip, false, why);
     }
 }

@@ -196,6 +196,17 @@ Angus waits even before the first cut. If you see **Feed funnel paused**, check 
 
 **Want Angus to strip a spare instead?** For this personal order, fit an axe and put an unreserved Oak Log in **Buffer → Supplies**. Reopen the Artisan and choose **Make here**. The sawmill keeps running independently. If its log arrives before Angus uses the spare, you keep the spare. A later cut stays in stock.
 
+### Split a sawmill batch between two orders
+
+Use the [same barrel, conduit and table](#let-a-sawmill-supply-andesite-casings) after the Tier III trial. Change the output funnel to **Oak Planks** alone. Leave the inlet filter empty, both funnels on **Always** and the conduit filters empty. Start with no spare planks.
+
+1. Face two powered Artisans toward opposite sides of the table. Set one to **Chest** and the other to **Oak Slab**. Check **Mode** on each. If Oak Slab starts in **Process** and asks for a saw, click **Mode** to switch to **Crafting**. Set both personal orders to **Craft 1**.
+2. Put two **Stripped Oak Logs** in the supply barrel. Each cut sends six planks to the drawer. One chest uses eight and one craft of six slabs uses three. You’ll have one plank left.
+
+The workers can spend only delivered, unreserved planks. The slab order can spend three from the first cut while the chest waits for five more.
+
+**Barrel keeps 2** means the conduit’s extract filter holds two back. Clear its **Stock** limit to send those, too. A spare raw log won’t trigger a shortcut. **Make here** doesn’t apply to plank batches.
+
 ## Mixer and Press Golems
 
 Fabricate both at a Project Table. The **Mixer Golem** includes a real Mechanical Mixer and Basin. The **Press Golem** includes a Mechanical Press, Depot and Basin. Their plans also require brass sheets, cogwheels, a shaft and an electron tube. Both plans, and the Artisan Golem's, open with golemwork, which you learn by fabricating your first Gardener Golem. The golem quests are in The Toolmaker's Bench.
