@@ -1,0 +1,90 @@
+{
+  "a-before": {
+    "cord_belt": 0,
+    "cord_pack": 0,
+    "lantern_belt": 0,
+    "lantern_pack": 0,
+    "xp": 0,
+    "mining": 0,
+    "building": 0,
+    "emeralds": 12,
+    "nearby_item_entities": 0
+  },
+  "a-after": {
+    "cord_belt": 1,
+    "cord_pack": 0,
+    "lantern_belt": 0,
+    "lantern_pack": 0,
+    "xp": 384,
+    "mining": 256,
+    "building": 0,
+    "emeralds": 12,
+    "nearby_item_entities": 0
+  },
+  "b-full": {
+    "cord_belt": 1,
+    "cord_pack": 0,
+    "lantern_belt": 251,
+    "lantern_pack": 0,
+    "xp": 384,
+    "mining": 256,
+    "building": 0,
+    "emeralds": 12,
+    "nearby_item_entities": 0
+  },
+  "b-rejected": {
+    "cord_belt": 1,
+    "cord_pack": 0,
+    "lantern_belt": 251,
+    "lantern_pack": 0,
+    "xp": 384,
+    "mining": 256,
+    "building": 0,
+    "emeralds": 12,
+    "nearby_item_entities": 0
+  },
+  "b-retry": {
+    "cord_belt": 1,
+    "cord_pack": 0,
+    "lantern_belt": 251,
+    "lantern_pack": 0,
+    "xp": 384,
+    "mining": 256,
+    "building": 0,
+    "emeralds": 12,
+    "nearby_item_entities": 0
+  },
+  "b-settled": {
+    "cord_belt": 1,
+    "cord_pack": 0,
+    "lantern_belt": 256,
+    "lantern_pack": 7,
+    "xp": 1152,
+    "mining": 256,
+    "building": 768,
+    "emeralds": 12,
+    "nearby_item_entities": 0
+  },
+  "c-before": {
+    "cord_belt": 1,
+    "cord_pack": 0,
+    "lantern_belt": 256,
+    "lantern_pack": 7,
+    "xp": 1152,
+    "mining": 256,
+    "building": 768,
+    "emeralds": 12,
+    "nearby_item_entities": 0
+  },
+  "c-after": {
+    "cord_belt": 1,
+    "cord_pack": 0,
+    "lantern_belt": 256,
+    "lantern_pack": 19,
+    "xp": 1920,
+    "mining": 256,
+    "building": 1536,
+    "emeralds": 12,
+    "nearby_item_entities": 0
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "head": "36dc961747c2824e7c2dd97af89d390ccbf1a5b2",
+  "tree": "4881c4a09765fb72c7204e39e073b452ea1bd504",
+  "jar": "bee4a9d21480772d647f7d54c7280321e19bb155929177e214bd97ef3e80d7a8",
+  "chat": [
+    "Coppermine  Footpath lanterns accepted · Survey Cord (1 to Work Belt) · +384 XP · +256 Mining marks · +100 village rep · +40 trust.",
+    "Coppermine  Make belt or backpack space for the matching reward before claiming.",
+    "Coppermine  Mason's watch store accepted · 12 × Lantern (5 to Work Belt, 7 to backpack) · +768 XP · +768 Building marks · +153 village XP and reputation · +48 job XP and trust.",
+    "Coppermine  Mason's watch store accepted · 12 × Lantern (12 to backpack) · +768 XP · +768 Building marks · +153 village XP and reputation · +48 job XP and trust."
+  ],
+  "tests": [
+    "Running test batch 'commission_routes:0' (10 tests)...",
+    "Running test batch 'defaultBatch:0' (4 tests)...",
+    "Running test batch 'construction_blueprints:0' (1 tests)...",
+    "All 15 required tests passed :)"
+  ],
+  "frames_tick_screen_sha256": {
+    "a-pending": [
+      1540,
+      "dev.zythis.coppermine.client.ResidentTradeScreen",
+      "5cb754090d24a5af604073671bea01d5d029782651febfc2a38fc13c4dd442e0"
+    ],
+    "a-ready": [
+      1585,
+      "dev.zythis.coppermine.client.ResidentTradeScreen",
+      "071130e5056a1a97384ca77ee661ce24ad33f12ea43b69814915f2de5f904be5"
+    ],
+    "a-paid": [
+      1789,
+      "dev.zythis.coppermine.client.ResidentTradeScreen",
+      "7deaadec0a124f535f9edf7b05b72f049ab2ba87ca3d9fff630d4db5f9eb8d7a"
+    ],
+    "a-preserved": [
+      1829,
+      "dev.zythis.coppermine.client.ResidentTradeScreen",
+      "398d00d3f5d8008d95a57c766119b7895008857c24127f8b6eb46e737fdafb18"
+    ],
+    "b-ready": [
+      3199,
+      "dev.zythis.coppermine.client.VillageBoardScreen",
+      "3a469ae77f396535158d5c4b58bca3ecb51020691cfb546f1e7d07fd9d3cd6ab"
+    ],
+    "b-refused": [
+      3512,
+      "dev.zythis.coppermine.client.VillageBoardScreen",
+      "ac97327573dbda80bf04c0d187ef3414e0979590a2380defa24b71a10e7bd842"
+    ],
+    "b-paid": [
+      4000,
+      "dev.zythis.coppermine.client.VillageBoardScreen",
+      "e47c9d322a6bbc568f0f6462d273cc91a87aa272718b92fe11d588ee86a6c4c7"
+    ],
+    "c-pending": [
+      5015,
+      "dev.zythis.coppermine.client.ResidentTradeScreen",
+      "6183dbe684de074a0a58361ae2c48efbae346ef1a7fb7c62991a64cd00886cc1"
+    ],
+    "c-ready": [
+      5061,
+      "dev.zythis.coppermine.client.ResidentTradeScreen",
+      "0dd83e70ef01f61bfbcc2b98235a6a103d272f5663a05feb9f879e2b0a380b47"
+    ],
+    "c-paid": [
+      5181,
+      "dev.zythis.coppermine.client.ResidentTradeScreen",
+      "82400a3c49ff5f3edb75b835c34ab67929759969867c662924e7286761e5c713"
+    ],
+    "c-preserved": [
+      5220,
+      "dev.zythis.coppermine.client.ResidentTradeScreen",
+      "b9e57d1a5d7a8f95bfe920c128ccab942f169fb06833d0d9cade699ff1226d99"
+    ]
+  }
+}
