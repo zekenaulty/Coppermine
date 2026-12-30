@@ -41,12 +41,26 @@ Work from the aisle. Leave the press on its water drive. Use the two floor space
 
 1. Face the wall and crouch-place the gearbox under the roof, shafts toward the aisle and down. Mount an [Advanced Compact Water Mill](waterwheel-gearing.md#seal-the-water-in-advanced-and-industrial-mills) over the aisle with its shaft into the gearbox. Stand upright and right-click the mill empty-handed to select **64 RPM**.
 2. Place the bed-side conduit and the table above it facing the aisle. Place the [Artisan](advanced-refinery.md#artisan-golem) against the wall under the gearbox so it links to the table. Add the depot-side conduit.
-3. Use the Omni-Tool on the depot-side conduit. Select **Items** and the face touching the Depot. Switch **Insert filter** to [**Extract filter**](conduits.md#filters). Click one of your two Brass Ingots in **Samples** to copy it. Choose **Deny** and enable **From block**. Other items can pass, so dedicate the Depot to brass. On the second conduit enable **To block** facing up. Keep the default channels and table settings.
-4. Put one Precision Mechanism, one Book and one Electron Tube in the empty drawer. Drag **Order Ledger** from JEI to the Artisan’s target. Check **Crafting**. In its personal **Order** choose **Craft**, enter **1** and click **Apply**.
+3. Use the Omni-Tool on the depot-side conduit. Select **Items** and the face touching the Depot. Switch **Insert filter** to [**Extract filter**](conduits.md#filters). Keep **From block** off while you choose a filter. An empty filter passes everything.
+   - **Brass only.** Click one of your two Brass Ingots in **Samples** to copy it. Choose **Deny**. Other items can pass, so dedicate the Depot to brass.
+   - **Shared press.** Right-click any old samples to remove them. Select **Allow**, leave **Stock** off and drag **Brass Sheet** from JEI into the first filter slot. You don’t need to own a sheet.
+4. Enable **From block**. On the second conduit enable **To block** facing up toward the table. Keep both item channels white and leave the table settings alone.
+5. Put one Precision Mechanism, one Book and one Electron Tube in the empty drawer. Drag **Order Ledger** from JEI to the Artisan’s target. Check **Crafting**. In its personal **Order** choose **Craft**, enter **1** and click **Apply**.
 
-**First ingot.** Put it on the Depot. The press makes a Brass Sheet that waits in the drawer with all three ingredients. The Artisan asks for one more sheet.
+**First Brass Ingot.** Put it on the Depot. The press makes a Brass Sheet that waits in the drawer with all three ingredients. The Artisan asks for one more sheet.
 
-**Second ingot.** Put it on the Depot. Once its sheet arrives, the Artisan spends both sheets and all three ingredients, leaves **one Order Ledger** in the drawer and stops.
+**Sharing the press?** While the first Brass Sheet waits in the drawer, put an Iron Ingot on the same Depot. The Iron Sheet stays there. Right-click the Depot with an empty hand to collect it. Leave the filter alone.
+
+**Second Brass Ingot.** Put it on the Depot. Once its sheet arrives, the Artisan spends both sheets and all three ingredients, leaves **one Order Ledger** in the drawer and stops.
+
+<details>
+<summary>Where did the ingot go?</summary>
+
+**Gone before the press moved?** Open the Artisan with an empty hand and hover its work status right away. **Last direct pickup · Brass Ingot from Depot** means the Artisan reached a Depot itself. Check the height diagram and the empty gap under the Artisan. The line lasts up to 200 game ticks (about ten seconds). If you miss it, an empty report can’t rule out a pickup.
+
+**Ingot still there?** Check power to the press. **Brass Sheet still there?** Check that the Depot face extracts, the table face inserts and their item channels match. On a shared press, check that the only allowed sample is a Brass Sheet and **Stock** is off.
+
+</details>
 
 ## Other building repairs
 
