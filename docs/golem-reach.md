@@ -13,7 +13,7 @@ Every golem reaches the 26 blocks around it: beside, above, below and diagonally
 ## What golems do with reach
 
 - **Fetch.** A golem short of an ingredient takes it from storage into the drawer. If the storage doesn't hold the ingredient itself, the golem looks up to three steps down for what makes it. A chest holding only a log is enough for an Artisan asked for sticks: it fetches the log, saws or crafts planks, then sticks. A golem makes at most one trip a second, and only while a job is short.
-- **Workshop press.** Artisans leave Brass Ingots and Brass Sheets on a press Depot with a conduit set to extract from it, even if the line feeds another table. For an Order Ledger, [connect the press to the Project Table](village-workshop-houses.md#from-presswright-to-order-ledger) to have the Artisan wait for delivery.
+- **Workshop supplies.** Artisans leave a press Depot with a conduit extractor alone, even if it serves another table. They also leave the sawmill’s feed barrel, working Depot and conduit-linked collection barrel alone. Connect the [press](village-workshop-houses.md#from-presswright-to-order-ledger) or [sawmill](advanced-refinery.md#let-a-sawmill-supply-andesite-casings) to the Project Table so the Artisan waits for the missing part.
 - **Overflow.** Finished items go to the drawer first. When the drawer is full, the whole batch goes into storage in reach, or the golem waits. A batch is never split.
 - **Fluids.** Artisan and Process golems fill their basins from a Spring or tank in reach before they reach for filled buckets. The Gardener waters pots from one.
 - **Buckets.** When a recipe needs a water or lava bucket and the drawer has an empty bucket, the golem fills it at a source in reach.

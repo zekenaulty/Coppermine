@@ -186,6 +186,16 @@ An **Omni-Tool** in its slot learns woodcutting from the logs it strips and spee
 
 It makes missing parts the same careful way as the other golems, and keeps those parts in its own **Buffer** (open it from its screen). Only finished targets go into the table or refinery, so spare shafts from an alloy pair stay in the buffer for the next order. From logs, andesite and iron nuggets it makes andesite alloy, shafts, cogwheels, large cogwheels and andesite casings.
 
+### Let a sawmill supply Andesite Casings
+
+1. On a [Tier III Sawmill](workshop-tiers.md#iii--ship-a-batch), set the output Precision Funnel to **Stripped Oak Log** alone. Keep both funnels pointing along the line. Leave the wheel driving the saw.
+2. Put one item conduit directly behind the collection barrel and a Project Table one block farther back at the same height. With the Omni-Tool, set **From block** toward the barrel and **To block** toward the table. Leave both item channels white and the conduit filters empty. Give this line just one destination.
+3. Face a powered Artisan toward the table. Put one Andesite Alloy in the drawer. Choose **Andesite Casing** in **Process** using the stripped log recipe. Set the Artisan’s **Order** to **Craft 1**. Put one Oak Log in the feed barrel.
+
+Angus waits even before the first cut. If you see **Feed funnel paused**, check its redstone setting. Once the stripped log reaches the drawer, Angus uses it and the alloy for one casing. A stopped line never times out.
+
+**Want Angus to strip a spare instead?** For this personal order, fit an axe and put an unreserved Oak Log in **Buffer → Supplies**. Reopen the Artisan and choose **Make here**. The sawmill keeps running independently. If its log arrives before Angus uses the spare, you keep the spare. A later cut stays in stock.
+
 ## Mixer and Press Golems
 
 Fabricate both at a Project Table. The **Mixer Golem** includes a real Mechanical Mixer and Basin. The **Press Golem** includes a Mechanical Press, Depot and Basin. Their plans also require brass sheets, cogwheels, a shaft and an electron tube. Both plans, and the Artisan Golem's, open with golemwork, which you learn by fabricating your first Gardener Golem. The golem quests are in The Toolmaker's Bench.
