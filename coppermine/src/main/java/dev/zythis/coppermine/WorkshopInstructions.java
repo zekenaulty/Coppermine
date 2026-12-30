@@ -45,7 +45,7 @@ final class WorkshopInstructions {
         if (family == VillageBlueprint.WASH_HOUSE)
             add(out, "Keep the wash water, both dams and the stone stop in place.");
         switch (plan.stage()) {
-            case 2 -> water(out, family);
+            case 2 -> water(out, family, plan.floorMill());
             case 3 -> shipping(out, family);
             case 4, 5 -> {
                 boolean top = plan.stage() == 5;
@@ -134,11 +134,12 @@ final class WorkshopInstructions {
         };
     }
 
-    private static void water(ListTag out, VillageBlueprint family) {
+    private static void water(ListTag out, VillageBlueprint family, boolean floorMill) {
         add(out, "Crouch-use a Create wrench to take off just the Hand Crank.");
         String flow = switch (family) {
             case MILL_HOUSE -> {
-                add(out, "Fit two small cogs with vertical axles, one under the Millstone and one behind it.");
+                if (floorMill) add(out, "Keep the floor Millstone and the small cog behind it. Leave the top of the Millstone clear.");
+                else add(out, "Fit two small cogs with vertical axles, one under the Millstone and one behind it.");
                 add(out, "Put a Vertical Gearbox on the rear cog. Extend a Shaft toward the rear.");
                 yield "right";
             }
@@ -170,7 +171,9 @@ final class WorkshopInstructions {
             if (!processChoices(out, family)) add(out, "Clear all workpieces from the machine and Depots.");
             test(out);
         }
-        if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE)
+        if (family == VillageBlueprint.MILL_HOUSE && floorMill)
+            add(out, "Walk up to the Millstone. Look into the top and drop 1 Wheat. Collect Wheat Flour empty-handed.");
+        else if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE)
             add(out, "Load just the chosen batch. Wait for the result.");
         else {
             var trial = batch(family);

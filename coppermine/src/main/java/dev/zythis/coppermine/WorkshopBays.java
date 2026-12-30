@@ -10,30 +10,34 @@ import net.minecraft.world.level.block.HopperBlock;
 final class WorkshopBays {
     private WorkshopBays() {}
 
-    static WorkshopPlan.Proof input(VillageBlueprint family) {
+    static WorkshopPlan.Proof input(VillageBlueprint family) { return input(family, false); }
+
+    static WorkshopPlan.Proof input(VillageBlueprint family, boolean floorMill) {
         return switch (family) {
-            case MILL_HOUSE -> new WorkshopPlan.Proof(0, 2, 2, "intake");
+            case MILL_HOUSE -> new WorkshopPlan.Proof(0, floorMill ? 1 : 2, 2, "intake");
             case SAWMILL -> new WorkshopPlan.Proof(1, 1, 1, "intake");
             default -> new WorkshopPlan.Proof(1, 1, 3, "intake");
         };
     }
 
-    static WorkshopPlan.Proof output(VillageBlueprint family) {
+    static WorkshopPlan.Proof output(VillageBlueprint family) { return output(family, false); }
+
+    static WorkshopPlan.Proof output(VillageBlueprint family, boolean floorMill) {
         return switch (family) {
-            case MILL_HOUSE -> new WorkshopPlan.Proof(2, 2, 2, "delivery");
+            case MILL_HOUSE -> new WorkshopPlan.Proof(2, floorMill ? 1 : 2, 2, "delivery");
             case SAWMILL -> new WorkshopPlan.Proof(1, 1, 4, "delivery");
             default -> new WorkshopPlan.Proof(1, 1, 1, "delivery");
         };
     }
 
-    static void ports(WorkshopPlan.Builder b, VillageBlueprint family) {
+    static void ports(WorkshopPlan.Builder b, VillageBlueprint family, boolean floorMill) {
         Direction flow = switch (family) {
             case MILL_HOUSE -> Direction.WEST;
             case SAWMILL -> Direction.SOUTH;
             default -> Direction.NORTH;
         };
-        port(b, input(family), flow, true);
-        port(b, output(family), flow, false);
+        port(b, input(family, floorMill), flow, true);
+        port(b, output(family, floorMill), flow, false);
     }
 
     private static void port(WorkshopPlan.Builder b, WorkshopPlan.Proof p, Direction flow, boolean in) {

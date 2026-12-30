@@ -42,7 +42,7 @@ final class WorkshopTrial {
 
     /** The exit selects a single job. A mixed filter cannot earn credit for either recipe. */
     private static Item exitFilter(ServerLevel level, WorkshopLot lot, VillageBlueprint family) {
-        if (!(level.getBlockEntity(WorkshopBays.output(family).at(lot)) instanceof PrecisionExtractorEntity out))
+        if (!(level.getBlockEntity(WorkshopBays.output(family, lot.floorMill()).at(lot)) instanceof PrecisionExtractorEntity out))
             return Items.AIR;
         Item selected = Items.AIR;
         for (var ghost : out.policy.ghosts) if (!ghost.isEmpty()) {
@@ -114,9 +114,9 @@ final class WorkshopTrial {
 
     /** All calls follow the full loaded-site check. Never consume a resource to inspect. */
     static String fittingIssue(ServerLevel level, WorkshopLot lot, VillageBlueprint family) {
-        var plan = WorkshopPlan.of(family, 3, "automatic");
+        var plan = WorkshopPlan.of(family, 3, "automatic", lot.floorMill());
         if (!plan.ready(level, lot) || !powered(level, lot, family)) return "Restore the original automatic line and water power.";
-        for (var port : java.util.List.of(WorkshopBays.input(family), WorkshopBays.output(family))) {
+        for (var port : java.util.List.of(WorkshopBays.input(family, lot.floorMill()), WorkshopBays.output(family, lot.floorMill()))) {
             if (!(level.getBlockEntity(port.at(lot)) instanceof PrecisionExtractorEntity funnel)
                     || !funnel.enabledForFitting()) return "Enable both installed Precision Funnels.";
         }
@@ -204,6 +204,7 @@ final class WorkshopTrial {
             tag.putLong("Ground", lot.ground().asLong());
             tag.putString("Facing", lot.forward().getName());
             tag.putString("Design", plan.family().name());
+            if (lot.floorMill()) tag.putInt("LayoutVersion", lot.version());
             tag.putInt("Target", plan.stage());
             tag.putString("Branch", plan.branch());
             tag.putBoolean(ALTERNATE, alternate);
@@ -253,7 +254,7 @@ final class WorkshopTrial {
             && output == AllItems.BRASS_INGOT.get();
         if (plan.stage() <= 3 && !activity.equals("intake") && !brassByHand
                 && output != product(plan.family(), tag.getBoolean(ALTERNATE))) return;
-        var lot = WorkshopLot.of(plan.family(), BlockPos.of(tag.getLong("Ground")), facing);
+        var lot = WorkshopLot.of(plan.family(), BlockPos.of(tag.getLong("Ground")), facing, plan.floorMill());
         var id = tag.getUUID(KEY);
         if (machine.isRemoved() || level.getBlockEntity(machine.getBlockPos()) != machine
                 || plan.proofs().stream().noneMatch(p -> p.activity().equals(activity) && p.at(lot).equals(machine.getBlockPos()))
@@ -262,7 +263,7 @@ final class WorkshopTrial {
         if (plan.stage() == 3) {
             if (exitFilter(level, lot, plan.family()) != product(plan.family(), tag.getBoolean(ALTERNATE))) return;
             // The starter proof is always first in the plan. Require a paid feed, then work, then shipment.
-            if (!activity.equals("intake") && !done(level.getBlockEntity(WorkshopBays.input(plan.family()).at(lot)), id)) return;
+            if (!activity.equals("intake") && !done(level.getBlockEntity(WorkshopBays.input(plan.family(), lot.floorMill()).at(lot)), id)) return;
             if (activity.equals("delivery")) {
                 if (!done(level.getBlockEntity(plan.proofs().getFirst().at(lot)), id)) return;
                 int need = switch (plan.family()) {
@@ -292,9 +293,9 @@ final class WorkshopTrial {
         var plan = WorkshopPlan.read(tag);
         var facing = Direction.byName(tag.getString("Facing"));
         if (plan == null || plan.stage() != 3 || facing == null || !facing.getAxis().isHorizontal()) return false;
-        var lot = WorkshopLot.of(f, BlockPos.of(tag.getLong("Ground")), facing);
+        var lot = WorkshopLot.of(f, BlockPos.of(tag.getLong("Ground")), facing, plan.floorMill());
         // A partial batch must meet the same live requirements as its last ingredient.
-        if (!WorkshopBays.input(f).at(lot).equals(funnel.getBlockPos()) || !plan.ready(level, lot)
+        if (!WorkshopBays.input(f, lot.floorMill()).at(lot).equals(funnel.getBlockPos()) || !plan.ready(level, lot)
                 || !sameDrive(level, lot, plan, tag.getUUID(KEY)) || !powered(level, lot, f)
                 || exitFilter(level, lot, f) != product(f, tag.getBoolean(ALTERNATE))) return false;
         boolean alternate = tag.getBoolean(ALTERNATE);
@@ -335,7 +336,7 @@ final class WorkshopTrial {
         var id = ticket.getUUID(KEY);
         if (!sameDrive(level, lot, plan, id)) return "Drive changed. Start a new test.";
         if (plan.stage() == 3) {
-            var feed = level.getBlockEntity(WorkshopBays.input(plan.family()).at(lot));
+            var feed = level.getBlockEntity(WorkshopBays.input(plan.family(), lot.floorMill()).at(lot));
             if (feed == null || !feed.getPersistentData().getCompound(KEY).hasUUID(KEY))
                 return "Feed funnel changed. Start a new test.";
             boolean alternate = feed.getPersistentData().getCompound(KEY).getBoolean(ALTERNATE);

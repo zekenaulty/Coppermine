@@ -34,7 +34,7 @@ public final class MillUpgradeGameTests {
     }
 
     private static UUID establish(ServerPlayer player, WorkshopLot lot) {
-        for (var cell : HAND.cells(lot.ground().above(), lot.forward()))
+        for (var cell : HAND.cells(lot.ground().above(), lot.forward(), lot.floorMill()))
             player.level().setBlockAndUpdate(cell.pos(), cell.sample(false));
         var id = UUID.randomUUID();
         var project = new CompoundTag();
@@ -44,17 +44,26 @@ public final class MillUpgradeGameTests {
     }
 
     private static MillUpgrade.Choice action(ServerPlayer player, WorkshopLot lot, int button) {
-        var offer = MillUpgrade.open(player, lot.local(1, 2, 2));
+        var offer = MillUpgrade.open(player, WorkshopPlan.anchor(lot, HAND));
         if (!offer.hasUUID("Token")) throw new AssertionError("no review for " + lot);
         return new MillUpgrade.Choice(offer.getUUID("Token"), button);
     }
 
     @GameTest(template = "works_lot", batch = "mill_upgrade")
     public static void fourRotationsKeepTheMillAndPriceOnlyUnfinishedWork(GameTestHelper h) {
+        surveyRotations(h, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "mill_upgrade")
+    public static void fourFloorRotationsKeepTheCogAndSwapOnlyTheCrank(GameTestHelper h) {
+        surveyRotations(h, true);
+    }
+
+    private static void surveyRotations(GameTestHelper h, boolean floorMill) {
         var level = h.getLevel();
         for (var facing : Direction.Plane.HORIZONTAL) {
-            var lot = WorkshopLot.of(HAND, h.absolutePos(new BlockPos(11, 1, 12)), facing);
-            var cells = WaterMillPlan.target().oriented(facing);
+            var lot = WorkshopLot.of(HAND, h.absolutePos(new BlockPos(11, 1, 12)), facing, floorMill);
+            var cells = WaterMillPlan.target(floorMill).oriented(facing);
             h.assertTrue(cells.stream().map(ConstructionPlan.Cell::offset).distinct().count() == cells.size(),
                 "upgrade contains conflicting targets");
             for (var cell : cells) {
@@ -62,7 +71,7 @@ public final class MillUpgradeGameTests {
                 h.assertTrue(lot.bounds().isInside(pos), "retrofit left the reservation");
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
             }
-            for (var cell : HAND.cells(lot.ground().above(), facing)) level.setBlock(cell.pos(), cell.sample(false), 2);
+            for (var cell : HAND.cells(lot.ground().above(), facing, floorMill)) level.setBlock(cell.pos(), cell.sample(false), 2);
             var floor = lot.local(1, 0, 5);
             level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);
             level.setBlock(lot.local(2, 0, 2), Blocks.BIRCH_PLANKS.defaultBlockState(), 2);
@@ -84,10 +93,11 @@ public final class MillUpgradeGameTests {
                 if (!row.getString("Item").isEmpty()) price++;
                 level.setBlock(pos, cell.sample(), 2);
             }
-            h.assertTrue(kept > 60 && swaps == 1 && price == 13 && WaterMillPlan.ready(level, lot),
+            h.assertTrue(kept > 60 && swaps == 1 && price == (floorMill ? 11 : 13) && WaterMillPlan.ready(level, lot),
                 "wrong remaining bill or layout for " + facing + " (" + price + ")");
             h.assertTrue(level.getBlockState(floor).is(Blocks.STONE) && level.getBlockState(lot.local(2, 0, 2)).is(Blocks.BIRCH_PLANKS)
-                && AllBlocks.MILLSTONE.has(level.getBlockState(lot.local(1, 2, 2))), "valid substitute lost");
+                && AllBlocks.MILLSTONE.has(level.getBlockState(lot.local(1, floorMill ? 1 : 2, 2))), "valid substitute lost");
+            h.assertFalse(WorkshopPlan.of(HAND, 2, "water", !floorMill).ready(level, lot), "wrong layout accepted");
             var wheel = level.getBlockState(lot.local(1, 2, 5));
             for (var unsafe : java.util.List.of(Blocks.ICE, Blocks.SPONGE, Blocks.SAND, Blocks.BARREL)) {
                 level.setBlock(floor, unsafe.defaultBlockState(), 2);
@@ -153,8 +163,17 @@ public final class MillUpgradeGameTests {
 
     @GameTest(template = "works_lot", batch = "mill_upgrade", timeoutTicks = 750)
     public static void onlyTheChosenMillAdvancesBesideAnOperatingHandMill(GameTestHelper h) {
+        upgradeBesideRaisedMill(h, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "mill_upgrade", timeoutTicks = 750)
+    public static void floorRetrofitPreservesItsRaisedNeighborAndBothSavedLayouts(GameTestHelper h) {
+        upgradeBesideRaisedMill(h, true);
+    }
+
+    private static void upgradeBesideRaisedMill(GameTestHelper h, boolean floorMill) {
         var level = h.getLevel();
-        var lot = WorkshopLot.of(HAND, h.absolutePos(new BlockPos(8, 1, 8)), Direction.SOUTH);
+        var lot = WorkshopLot.of(HAND, h.absolutePos(new BlockPos(8, 1, 8)), Direction.SOUTH, floorMill);
         var next = WorkshopLot.of(HAND, lot.ground().east(9), Direction.SOUTH);
         var owner = builder(h, lot);
         var neighbor = builder(h, next);
@@ -163,7 +182,7 @@ public final class MillUpgradeGameTests {
         var registry = VillageCommissions.Villages.in(level);
         var expected = registry.workshop(id).copy();
         var untouched = registry.workshop(siblingId).copy();
-        var stone = lot.local(1, 2, 2);
+        var stone = WorkshopPlan.anchor(lot, HAND);
         var mill = (MillstoneBlockEntity) level.getBlockEntity(stone);
         var hand = (MillstoneBlockEntity) level.getBlockEntity(next.local(1, 2, 2));
         var crank = next.drive(HAND);
@@ -181,7 +200,7 @@ public final class MillUpgradeGameTests {
             .thenWaitUntil(() -> h.assertTrue(hand.getSpeed() != 0, "hand-driven neighbor stalled"))
             .thenExecute(() -> {
                 h.assertTrue(MillUpgrade.choose(owner, action(owner, lot, -1)), "could not select mill");
-                var cells = WaterMillPlan.target().oriented(lot.forward());
+                var cells = WaterMillPlan.target(floorMill).oriented(lot.forward());
                 for (var cell : cells) {
                     var pos = lot.ground().offset(cell.offset());
                     if (cell.symbol() != 'U' && cell.symbol() != 'f' && !cell.matches(level, pos))

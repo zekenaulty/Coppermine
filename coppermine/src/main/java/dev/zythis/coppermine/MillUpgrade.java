@@ -108,11 +108,11 @@ public final class MillUpgrade {
         String branch = record.getString("Branch");
         var facing = Direction.byName(record.getString("Facing"));
         if (facing == null || !facing.getAxis().isHorizontal() || !record.contains("Ground", Tag.TAG_LONG)
-                || !dimension(player).equals(record.getString("Dimension")) || record.getInt("LayoutVersion") != 1
+                || !dimension(player).equals(record.getString("Dimension")) || !WorkshopLot.knownLayout(family, record)
                 || !WorkshopPlan.valid(family, current, branch))
             return reject(player, "The registered workshop layout or tier is unknown.");
         if (level.dimensionType().ultraWarm()) return reject(player, "These drives need a world where water stays.");
-        var lot = WorkshopLot.of(family, BlockPos.of(record.getLong("Ground")), facing);
+        var lot = WorkshopLot.of(family, BlockPos.of(record.getLong("Ground")), facing, WorkshopLot.floorMill(record));
         var box = lot.bounds();
         if (!stone.equals(WorkshopPlan.anchor(lot, family)) || record.getLong("Entrance") != lot.local(WorkshopLot.ENTRY, 0, 0).asLong()
                 || record.getLong("Min") != BlockPos.asLong(box.minX(), box.minY(), box.minZ())
@@ -127,7 +127,7 @@ public final class MillUpgrade {
             case 3 -> family == VillageBlueprint.MILL_HOUSE && selected.equals("crusher") ? "crusher" : WorkshopPlan.specialty(family);
             default -> branch;
         };
-        WorkshopPlan target = WorkshopPlan.of(family, Math.min(current + 1, 5), path);
+        WorkshopPlan target = WorkshopPlan.of(family, Math.min(current + 1, 5), path, lot.floorMill());
         if (ticket.isEmpty()) {
             if (Blueprints.occupied(ledger) || ledger.contains(VillageBoard.PENDING))
                 return reject(player, "Finish or set aside the other blueprint first.");
@@ -135,7 +135,7 @@ public final class MillUpgrade {
             target = WorkshopPlan.read(ticket);
             if (!ticket.hasUUID("BuildingId") || !id.equals(ticket.getUUID("BuildingId")) || !ticket.hasUUID("Copy")
                     || !dimension(player).equals(ticket.getString("Dimension")) || !lot.ground().equals(Blueprints.ground(ticket))
-                    || !lot.forward().getName().equals(ticket.getString("Facing")) || ticket.getInt("LayoutVersion") != 1
+                    || !lot.forward().getName().equals(ticket.getString("Facing")) || ticket.getInt("LayoutVersion") != lot.version()
                     || target == null || target.family() != family || target.stage() != current + 1
                     || current == 4 && !target.branch().equals(branch))
                 return reject(player, "Return to the selected workshop or use /coppermine village board recover.");
@@ -288,7 +288,7 @@ public final class MillUpgrade {
             plan.putString("Dimension", dimension(player));
             plan.putLong("Ground", site.lot.ground().asLong());
             plan.putString("Facing", site.lot.forward().getName());
-            plan.putInt("LayoutVersion", 1);
+            plan.putInt("LayoutVersion", site.lot.version());
             plan.putBoolean(KEY, true);
             plan.putString("Design", target.family().name());
             plan.putInt("Target", target.stage());
@@ -309,7 +309,7 @@ public final class MillUpgrade {
         var target = WorkshopPlan.read(plan);
         if (target != null && plan.hasUUID("Copy") && facing != null && facing.getAxis().isHorizontal()
                 && dimension(player).equals(plan.getString("Dimension"))) {
-            var lot = WorkshopLot.of(target.family(), Blueprints.ground(plan), facing);
+            var lot = WorkshopLot.of(target.family(), Blueprints.ground(plan), facing, target.floorMill());
             var stone = WorkshopPlan.anchor(lot, target.family());
             if (target.originalMill()) {
                 if (Blueprints.access(player, stone, true) && player.level().getBlockEntity(stone) instanceof MillstoneBlockEntity mill)

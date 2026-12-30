@@ -23,40 +23,47 @@ public final class WorkshopTierGameTests {
         int routes = 0;
         for (var family : VillageBlueprint.values()) {
             if (!family.workshop()) continue;
-            for (var face : Direction.Plane.HORIZONTAL) {
-                var lot = WorkshopLot.of(family, BlockPos.ZERO, face);
-                for (var branch : family == VillageBlueprint.MILL_HOUSE ? List.of("ore", "crusher") : List.of(WorkshopPlan.specialty(family))) {
-                    routes++;
-                    var previous = ConstructionPlan.preset(family.name(), false, false);
-                    for (int tier = 2; tier <= 5; tier++) {
-                        var plan = WorkshopPlan.of(family, tier, tier == 2 ? "water" : tier == 3 ? "automatic" : branch);
-                        var cells = new HashMap<BlockPos, ConstructionPlan.Cell>();
-                        String id = family + "/" + tier + "/" + branch + "/" + face;
-                        for (var cell : plan.plan().oriented(face)) {
-                            h.assertTrue(lot.bounds().isInside(cell.offset()) && cells.put(cell.offset(), cell) == null,
-                                "duplicate or escaped cell " + id + cell.offset());
-                            for (var key : cell.properties())
-                                h.assertTrue(cell.sample().getBlock().getStateDefinition().getProperty(key) != null,
-                                    id + " unknown property " + key);
-                        }
-                        for (var old : previous.oriented(face)) {
-                            if (old.clearance() || tier == 2 && old.offset().equals(lot.drive(family))) continue;
-                            h.assertTrue(old.equals(cells.get(old.offset())), "would rebuild " + id + " at " + old.offset());
-                        }
-                        h.assertTrue(!plan.proofs().isEmpty() && !WorkshopInstructions.steps(plan).isEmpty(), "incomplete plan " + id);
-                        for (var proof : plan.proofs())
-                            h.assertTrue(cells.get(proof.at(lot)).sample().hasBlockEntity(), "no proof machine " + proof + " " + id);
-                        for (int y : new int[]{1, 2}) {
-                            var door = cells.get(lot.local(WorkshopLot.ENTRY, y, 0));
-                            h.assertTrue(door == null || door.clearance(), "blocked entrance " + id);
-                        }
-                        previous = plan.plan();
+            routes += checkGrowth(h, family, false);
+            if (family == VillageBlueprint.MILL_HOUSE) routes += checkGrowth(h, family, true);
+        }
+        h.assertTrue(routes == 28 + 8, "missing family, drawing or branch");
+        h.succeed();
+    }
+
+    private static int checkGrowth(GameTestHelper h, VillageBlueprint family, boolean floorMill) {
+        int routes = 0;
+        for (var face : Direction.Plane.HORIZONTAL) {
+            var lot = WorkshopLot.of(family, BlockPos.ZERO, face, floorMill);
+            for (var branch : family == VillageBlueprint.MILL_HOUSE ? List.of("ore", "crusher") : List.of(WorkshopPlan.specialty(family))) {
+                routes++;
+                var previous = ConstructionPlan.preset(family.name(), false, false, floorMill);
+                for (int tier = 2; tier <= 5; tier++) {
+                    var plan = WorkshopPlan.of(family, tier, tier == 2 ? "water" : tier == 3 ? "automatic" : branch, floorMill);
+                    var cells = new HashMap<BlockPos, ConstructionPlan.Cell>();
+                    String id = family + "/" + lot.version() + "/" + tier + "/" + branch + "/" + face;
+                    for (var cell : plan.plan().oriented(face)) {
+                        h.assertTrue(lot.bounds().isInside(cell.offset()) && cells.put(cell.offset(), cell) == null,
+                            "duplicate or escaped cell " + id + cell.offset());
+                        for (var key : cell.properties())
+                            h.assertTrue(cell.sample().getBlock().getStateDefinition().getProperty(key) != null,
+                                id + " unknown property " + key);
                     }
+                    for (var old : previous.oriented(face)) {
+                        if (old.clearance() || tier == 2 && old.offset().equals(lot.drive(family))) continue;
+                        h.assertTrue(old.equals(cells.get(old.offset())), "would rebuild " + id + " at " + old.offset());
+                    }
+                    h.assertTrue(!plan.proofs().isEmpty() && !WorkshopInstructions.steps(plan).isEmpty(), "incomplete plan " + id);
+                    for (var proof : plan.proofs())
+                        h.assertTrue(cells.get(proof.at(lot)).sample().hasBlockEntity(), "no proof machine " + proof + " " + id);
+                    for (int y : new int[]{1, 2}) {
+                        var door = cells.get(lot.local(WorkshopLot.ENTRY, y, 0));
+                        h.assertTrue(door == null || door.clearance(), "blocked entrance " + id);
+                    }
+                    previous = plan.plan();
                 }
             }
         }
-        h.assertTrue(routes == 28, "missing family or branch");
-        h.succeed();
+        return routes;
     }
 
     @GameTest(template = "works_lot", batch = "workshop_tiers")

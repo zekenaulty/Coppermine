@@ -59,6 +59,14 @@ enum VillageBlueprint {
             List.of("PAAAP", "AAAAA", "AAAAA", "AAAAA", "PAAAP"),
             List.of("RRRRR", "RRRRR", "RRRRR", "RRRRR", "RRRRR")));
 
+    // Same occupied cells as the raised drawing. Only new mill sheets request this variant.
+    private static final List<List<String>> FLOOR_MILL = List.of(
+        List.of("FFFF", "FFFF", "FFFF", "FFFF"),
+        List.of("PAAP", "AAAA", "AMAA", "PGAP"),
+        List.of("PAAP", "AAAA", "AAAA", "PYAP"),
+        List.of("P..P", "....", "AAAA", "P..P"),
+        List.of("RRRR", "RRRR", "RRRR", "RRRR"));
+
     final String title, skill;
     final int xp, marks, reputation, trust;
     final Supplier<ItemStack> reward;
@@ -113,6 +121,11 @@ enum VillageBlueprint {
     }
 
     List<Cell> cells(BlockPos anchor, Direction forward) {
+        return cells(anchor, forward, false);
+    }
+
+    List<Cell> cells(BlockPos anchor, Direction forward, boolean floorMill) {
+        var layers = floorMill && this == MILL_HOUSE ? FLOOR_MILL : this.layers;
         var cells = new java.util.ArrayList<Cell>();
         for (int y = 0; y < layers.size(); y++) {
             var layer = layers.get(y);
@@ -142,6 +155,7 @@ enum VillageBlueprint {
             case 'Q' -> "Depot for sheets or Basin for compacting";
             case 'Z' -> "Floor, Solar Heat Receiver, Solar Hearth or fueled Blaze Burner";
             case 'K' -> "hand crank under the shaft";
+            case 'Y' -> "hand crank on top of the rear cog";
             case 'M' -> "millstone";
             case 'H' -> "mechanical press, shaft toward crank";
             case 'X' -> "hand crank on the right end of the shaft";
@@ -170,6 +184,7 @@ enum VillageBlueprint {
                 : Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 7);
             case 'B' -> Blocks.BARREL.defaultBlockState();
             case 'D', 'Q' -> AllBlocks.DEPOT.getDefaultState();
+            case 'Y' -> AllBlocks.HAND_CRANK.getDefaultState().setValue(BlockStateProperties.FACING, Direction.UP);
             case 'K', 'X' -> AllBlocks.HAND_CRANK.getDefaultState().setValue(BlockStateProperties.FACING,
                 symbol == 'K' ? Direction.DOWN : Direction.WEST);
             case 'S' -> AllBlocks.MECHANICAL_SAW.getDefaultState().setValue(BlockStateProperties.FACING, Direction.UP)
@@ -219,7 +234,7 @@ enum VillageBlueprint {
             case 'S' -> state.is(expected.getBlock()) && state.getValue(BlockStateProperties.FACING) == Direction.UP
                 && state.getValue(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE)
                     == expected.getValue(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE);
-            case 'K', 'X', 'N' -> state.is(expected.getBlock())
+            case 'K', 'X', 'Y', 'N' -> state.is(expected.getBlock())
                 && state.getValue(BlockStateProperties.FACING) == expected.getValue(BlockStateProperties.FACING);
             case 'H' -> state.is(expected.getBlock())
                 && state.getValue(BlockStateProperties.HORIZONTAL_FACING).getAxis()

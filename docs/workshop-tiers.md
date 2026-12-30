@@ -63,18 +63,20 @@ Build a two-cell trough under one ordinary Water Wheel. Give both cells a solid 
 
 | Workshop | Wheel hub | Water flows toward | Follow the drive |
 | --- | --- | --- | --- |
-| Mill | `(1,2,5)` | Right | Rear shaft to a Vertical Gearbox above the rear cog. Two small upright axles drive the Millstone from below. See the [trough drawing](village-works.md#build-from-the-doorway-toward-the-back). |
+| Mill | `(1,2,5)` | Right | Rear shaft to a Vertical Gearbox above the rear cog. The floor Millstone meshes with the rear cog. A raised mill also has a cog underneath. See the [trough drawing](village-works.md#build-from-the-doorway-toward-the-back). |
 | Press or saw | `(5,2,2)` | Door | Run a shaft left to the small cog at `(3,2,2)`. Fit a second cog directly above for the press or below for the saw. Extend left into the old crank socket. All axles run across the doorway. |
 | Mixer | `(4,2,7)` | Right | Run a shaft toward the door into a Vertical Gearbox at `(4,2,5)`. Follow the gear train below. |
 | Wash or blast | `(5,2,5)` | Left | Run two shafts toward the door into a horizontal Gearbox at `(5,2,2)`. Fit small cogs at `(4,2,2)` and `(4,1,2)` with axles across the doorway. Leave the corner post standing. |
 
-**Water first on Sky Island.** The [paid hand mill](evidence/784-mill-commission/inventory.tsv) left seven shafts. You need eight. Empty the Millstone and select **Guide all** before removing the crank. Keep the Millstone in place.
+**Floor mill on Sky Island, estimated from the raised run.** Spend one of the seven spare shafts and one plank on the starter’s rear cog. The other six shafts cover the [water upgrade](village-works.md#build-from-the-doorway-toward-the-back). Allow twelve planks for its gears and wheel and a stripped log plus one Andesite Alloy for the casing. Budget zero spare shafts unless you craft another eight. Keep the original Millstone and cog. Crouch-use a plain book, select **Guide all** and recover just the crank. Walk up, look into the opening and drop fresh wheat once the wheel turns. Collect the flour empty-handed. Reopen the book and choose **Finish** when it shows **Proven**. [Shelter and drive trial](evidence/mill-access-784/README.md).
+
+**Raised mill, water first on Sky Island.** The [paid hand mill](evidence/784-mill-commission/inventory.tsv) left seven shafts. You need eight. Empty the Millstone and select **Guide all** before removing the crank. Keep the Millstone in place.
 
 * Fire the loose iron fines with one plank. Use the new iron nugget and the saved one with two andesite for one Andesite Alloy. Use four zinc nuggets and four andesite for two more. Stack two pieces of alloy to make eight shafts. Apply the third to a stripped log for the casing.
 * Turn four more logs into 16 planks. Use six shafts and six planks for six small cogs. Put four cogs in the corners around the casing for the Vertical Gearbox. Install one cog under the Millstone and one under the gearbox, both axles upright. Surround the seventh shaft with eight planks for the wheel. The eighth joins the gearbox to the wheel.
 * Fill the saved bucket. Solid ground under both cells meant six stone were enough for the [trough banks](village-works.md#build-from-the-doorway-toward-the-back). Keep the empty bucket. Budget **seven spare shafts** for later. The [inventory](evidence/784-island-water-commission/inventory.tsv) shows eleven, including four whose source is unknown.
 
-**Feed from the floor.** On this island, stand just east of the Millstone, face west and look down about 35°. Jump and drop one wheat about two ticks into the jump. Check it went in. Collect the flour with an empty hand, reopen the book and choose **Finish** when it shows **Proven**.
+**Earlier raised mill only.** On this island, stand just east of the Millstone, face west and look down about 35°. Jump and drop one wheat about two ticks into the jump. Check it went in. Collect the flour with an empty hand, reopen the book and choose **Finish** when it shows **Proven**.
 
 In the [assisted Survival replay](evidence/784-island-water-commission/README.md#fresh-production-and-persistence), the first three feeds used positioning above the mill. After restart, the original Millstone still ran at 8 RPM. The player harvested and replanted a crop, then fed one wheat from the floor. The four batches yielded two, two, two and one flour. The same builder kept the paid plot, 75 reputation and 30 trust.
 
@@ -102,7 +104,7 @@ At **180 village reputation**, complete the Public receiving depot for your firs
 
 **Getting to 180.** The [Sky Island mill](evidence/784-mill-commission/README.md) earned 75 reputation. Water power left it at 75, **105 short**. Footpath lanterns add 100, leaving you five short. The Meeting canopy pays 180 on its own. Three different starter workshops also work, at 75 each. Claim the receiving depot in the same village. On [Sky Island 784](evidence/784-island-shipment/README.md#earn-the-public-works), the canopy raised reputation from 75 to 255. Inspecting and claiming the depot raised it to 555 and paid both funnels.
 
-**Planning the canopy and depot on Normal.** Choose one row based on what you have already built. Both rows budget the same two jobs on clear sites. The water-first route was played in assisted Survival. Depot first is an estimate. Neither includes the workshop roof or its own barrels.
+**Planning the canopy and depot on Normal.** These stock counts start from the raised mill. For a floor starter deduct one shaft and one plank from the hand mill stock. The listed gathering budgets also cover the floor mill if you craft the extra batch of eight shafts in the raised route. Skipping that batch changes your leftover stock. Both rows budget the same two jobs on clear sites. The water-first route was played in assisted Survival. Depot first is an estimate. Neither includes the workshop roof or its own barrels.
 
 | Order | Stock on hand | Gather for the canopy and depot together |
 | --- | --- | --- |
@@ -120,14 +122,14 @@ Leave those barrels and the Create Depot in place. The depot paid for the two fu
 **Adding water power after the depot.** For the depot-first route only, budget **up to 24 more cobblestone, five logs and two wheat**, plus the plain book. Refill your bucket. This is a calculation from the hand mill stock and [staged rinses](evidence/784-v1-island/README.md).
 
 * Craft a Fiber Mesh with four sticks in the corners and four wheat between them. Use 16 cobblestone for four rinses in flowing water and up to eight for the trough. The rinses bring the two remaining andesite to six. Fire the loose fines. The saved nugget, the fired one and four from rinsing give six iron nuggets for three Andesite Alloy.
-* Strip one log for the casing. Add 16 planks from four logs to the two saved planks. Spend 14 on the drive, two to make four sticks to go with the three on hand and one on firing. One plank remains.
+* Strip one log for the casing. Add 16 planks from four logs to the two saved planks. Spend 14 on the drive, two to make four sticks to go with the three on hand and one on firing. One plank remains. For the floor design start with one saved plank, spend twelve on the drive, two for sticks and one for firing. Two planks remain.
 * Add two wheat to the three stored in the starter barrel. Spend four on the mesh and keep one for the wheel trial.
 
 Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate barrels. The narrow nozzles point in the direction of travel.
 
 | Line | Route through the workshop |
 | --- | --- |
-| Mill | Left to right at height 2, depth 2. Supply at right −1 → funnel → Millstone → funnel → collection at right 3. |
+| Mill | Left to right at height 1 for the floor mill or 2 for the raised mill, depth 2. Supply at right −1 → funnel → Millstone → funnel → collection at right 3. |
 | Saw | Front to back at right 1, height 1. Supply at depth 0 → funnel → saw → rear Depot → funnel → collection at depth 5. |
 | Press, mixer, wash, blast | Back to front at right 1, height 1. Supply at depth 4 → funnel → Depot or Basin → funnel → collection at depth 0. |
 

@@ -21,7 +21,7 @@ public final class MillTrial {
 
     private static boolean installed(MillstoneBlockEntity mill, WorkshopLot lot) {
         return mill != null && lot != null && mill.getLevel() instanceof ServerLevel level && !mill.isRemoved()
-            && mill.getBlockPos().equals(lot.local(1, 2, 2)) && level.hasChunkAt(mill.getBlockPos())
+            && mill.getBlockPos().equals(WorkshopPlan.anchor(lot, VillageBlueprint.MILL_HOUSE)) && level.hasChunkAt(mill.getBlockPos())
             && level.getBlockEntity(mill.getBlockPos()) == mill;
     }
 
@@ -32,6 +32,7 @@ public final class MillTrial {
         tag.putUUID("Attempt", attempt);
         tag.putString("Dimension", mill.getLevel().dimension().location().toString());
         tag.putLong("Ground", lot.ground().asLong());
+        if (lot.floorMill()) tag.putInt("LayoutVersion", lot.version());
         tag.putString("Facing", lot.forward().getName());
         mill.getPersistentData().put(TRIAL, tag);
         mill.getLevel().blockEntityChanged(mill.getBlockPos());
@@ -61,14 +62,14 @@ public final class MillTrial {
     private static WorkshopLot site(CompoundTag tag) {
         var facing = Direction.byName(tag.getString("Facing"));
         if (facing == null || !facing.getAxis().isHorizontal() || !tag.contains("Ground")) return null;
-        return WorkshopLot.of(VillageBlueprint.MILL_HOUSE, BlockPos.of(tag.getLong("Ground")), facing);
+        return WorkshopLot.of(VillageBlueprint.MILL_HOUSE, BlockPos.of(tag.getLong("Ground")), facing, WorkshopLot.floorMill(tag));
     }
 
     static boolean powered(MillstoneBlockEntity mill, WorkshopLot lot) {
         return drive(mill, lot) != null;
     }
 
-    /** Follow only the two cogs, vertical gearbox and shaft to the one working, loaded generator. */
+    /** Follow only the installed cog train, vertical gearbox and shaft to the one working, loaded generator. */
     private static WaterWheelBlockEntity drive(MillstoneBlockEntity mill, WorkshopLot lot) {
         if (!installed(mill, lot) || !HydraulicCommission.running(mill) || !HydraulicCommission.sourcesVisible(mill))
             return null;
@@ -76,8 +77,12 @@ public final class MillTrial {
         var net = mill.getOrCreateNetwork();
         if (net.sources.size() != 1 || !net.members.containsKey(mill)) return null;
         KineticBlockEntity part = mill;
-        for (var pos : new BlockPos[] {lot.local(1, 1, 2), lot.local(1, 1, 3), lot.local(1, 2, 3),
-                lot.local(1, 2, 4), lot.local(1, 2, 5)}) {
+        // The floor Millstone meshes directly with the rear cog. The raised layout
+        // first takes rotation through the cog below its own shaft.
+        var line = new BlockPos[] {lot.local(1, 1, 2), lot.local(1, 1, 3), lot.local(1, 2, 3),
+            lot.local(1, 2, 4), lot.local(1, 2, 5)};
+        for (int i = lot.floorMill() ? 1 : 0; i < line.length; i++) {
+            var pos = line[i];
             if (!pos.equals(part.source) || !level.hasChunkAt(pos)
                 || !(level.getBlockEntity(pos) instanceof KineticBlockEntity next) || next.isRemoved()
                 || !HydraulicCommission.running(next) || !net.members.containsKey(next)) return null;

@@ -86,7 +86,7 @@ public final class BlueprintGuide {
             work.clear();
             if (moved) {
                 footprint = new AABB(origin);
-                lot = WorkshopLot.preview(current.getString("Design"), origin, direction);
+                lot = WorkshopLot.preview(current, origin, direction);
             }
             for (var cell : cells) {
                 var pos = origin.offset(cell.offset());

@@ -84,10 +84,14 @@ public record ConstructionPlan(String title, List<Cell> cells) {
     }
 
     static ConstructionPlan preset(String key, boolean hot, boolean legacy) {
+        return preset(key, hot, legacy, false);
+    }
+
+    static ConstructionPlan preset(String key, boolean hot, boolean legacy, boolean floorMill) {
         var works = works(key);
         if (works != null) {
             // Public works' historic Anchor is the player's feet, one block above ground.
-            return new ConstructionPlan(works.title, works.cells(BlockPos.ZERO.above(), Direction.SOUTH).stream()
+            return new ConstructionPlan(works.title, works.cells(BlockPos.ZERO.above(), Direction.SOUTH, floorMill).stream()
                 .map(c -> new Cell(c.pos(), c.symbol(), c.sample(hot), Set.of())).toList());
         }
         var plan = legacy ? VillageSchematics.legacy(key) : VillageSchematics.get(key);
@@ -102,7 +106,7 @@ public record ConstructionPlan(String title, List<Cell> cells) {
             return upgrade == null ? null : upgrade.plan();
         }
         if (!design.contains("Palette")) return preset(design.getString("Design"),
-            level.dimensionType().ultraWarm(), design.getBoolean("Legacy"));
+            level.dimensionType().ultraWarm(), design.getBoolean("Legacy"), WorkshopLot.floorMill(design));
         var states = design.getList("Palette", 10);
         var lookup = level.registryAccess().lookupOrThrow(Registries.BLOCK);
         List<BlockState> palette = new ArrayList<>();
