@@ -16,6 +16,14 @@ Architectury 13.0.12 is required transitively through FTB Chunks. Its `NetworkAg
 
 On an Architectury update, recheck the field names, descriptors and initialization order. Retire this version-specific shim and its guard assertion if upstream protects registration. Keep the wire round trips and [dedicated checks](evidence/ultimine-813/README.md). A one-worker GameTest boot alone cannot exercise parallel registration.
 
+## Artisan press supply (#810)
+
+For the [Order Ledger line](village-workshop-houses.md#from-presswright-to-order-ledger), `WorkshopPressSupply` expects Create 6.0.10’s `MechanicalPressBlockEntity` two blocks above a `DepotBlockEntity`, with air between them for the stroke. Even when stopped with an empty Depot, `getRecipe` must resolve a Brass Ingot to one guaranteed Brass Sheet. Recheck the recipe ID against the workshop planner, `getSpeed()` for stopped power and `getHeldItem()` before and after pressing.
+
+The Depot must expose a NeoForge item handler on the configured face. Its extractor must pass sheets and retain ingots. The matching item channel must lead to a Project Table face whose filtered handler accepts a simulated sheet without mutating stock. An attached extractor also protects Depot brass from direct Artisan pickup when it serves another destination.
+
+After a Create or NeoForge update, run [WorkshopPressSupplyGameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/WorkshopPressSupplyGameTests.java) with `-PgameTests=press_supply`. Check the cold wait, two powered strokes for one ledger, blocked and shared routes, independent and explicit pressing, and unrelated station work. For a personal **Craft 1**, **Make here** may spend only unreserved Artisan buffer ingots. Recheck stale offers, delivery before debit and a late sheet left in stock.
+
 ## Resident commissions (#784)
 
 `MerchantCommissionMixin` reads Minecraft 1.21.1's `MerchantMenu.trader` and holds a transient `CommissionSession` per container. The server checks the live trading player, entity, village and proximity. The physical noticeboard and resident share the existing production view and the `commission_choice` payload. A button ticket expires with its job, recipient or menu. No merchant slots or prices are patched.

@@ -12,13 +12,17 @@ import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
-/** Buttons: 0 clear, 1/2 previous/next recipe, 3 next mode, 4 open the buffer. Slot 0 is the tool. */
+/** Buttons: 0 clear, 1/2 previous/next recipe, 3 next mode, 4 open the buffer, 5 prepare missing sheets for this personal order. Slot 0 is the tool. */
 public final class ArtisanGolemMenu extends DockedWorkerMenu implements StorageTransferMenu {
-    public static final int CLEAR=0,PREV=1,NEXT=2,MODE=3,BUFFER=4;
+    public static final int CLEAR=0,PREV=1,NEXT=2,MODE=3,BUFFER=4,MAKE_HERE=5;
     private final ArtisanGolemEntity be;
     private final BlockPos pos;
     private final TransferDock transferDock;
     private final Player viewer;
+    private final DataSlot makeHere = DataSlot.standalone();
+    private ArtisanGolemEntity.PressChoice offered;
+    public boolean canMakeHere() { return makeHere.get()!=0; }
+
     private final DataSlot pickup = DataSlot.standalone();
     public ArtisanGolemMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),mirror(inv,buf,ArtisanGolemEntity.class));}
     public ArtisanGolemMenu(int id,Inventory inv,ArtisanGolemEntity e){this(id,inv,e.getBlockPos(),e);}
@@ -36,18 +40,22 @@ public final class ArtisanGolemMenu extends DockedWorkerMenu implements StorageT
             ()->be!=null&&!be.isRemoved(),186);
         addSlot(transferDock.slot());addDataSlots(transferDock.data());
         viewer = inv.player;
-        refreshPickup();
+        refreshFeedback();
         addDataSlot(pickup);
+        addDataSlot(makeHere);
     }
     @Override ArtisanGolemEntity subject(){return be;}
     public ArtisanGolemEntity golem(){return be;}
     public BlockPos pos(){return pos;}
     @Override public boolean stillValid(Player p){if(mounted())return validDock(p);return be!=null&&!be.isRemoved()&&net.minecraft.world.Container.stillValidBlockEntity(be,p);}
     @Override public TransferDock transferDock(){return transferDock;}
-    @Override public void broadcastChanges(){transferDock.refresh();refreshPickup();super.broadcastChanges();}
+    @Override public void broadcastChanges(){transferDock.refresh();refreshFeedback();super.broadcastChanges();}
 
-    private void refreshPickup() {
+    private void refreshFeedback() {
         if (!(viewer instanceof ServerPlayer player)) return;
+        var choice = be==null || mounted() ? null : be.offerPressing();
+        if (offered==null) offered=choice;
+        makeHere.set(choice!=null && choice==offered ? 1 : 0);
         var last = be == null || mounted() ? null : be.recentPickup();
         if (last == null || !stillValid(player) || player.level() != be.getLevel()
                 || !player.level().isLoaded(last.pos())
@@ -85,6 +93,12 @@ public final class ArtisanGolemMenu extends DockedWorkerMenu implements StorageT
             case CLEAR->be.select(ItemStack.EMPTY,null);
             case PREV,NEXT->be.cycle(b==PREV?-1:1);
             case MODE->be.nextMode();
+            case MAKE_HERE->{
+                if (!mounted() && be.makeSheetsHere(offered)) return true;
+                sp.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                        "Check the press line and put enough spare Brass Ingots in the Artisan’s buffer."),true);
+                return false;
+            }
             case BUFFER->sp.openMenu(be.buffer(),pos);
             default->{return false;}
         }
