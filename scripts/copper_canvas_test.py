@@ -32,6 +32,10 @@ class FakeSources:
         self.images, self._tinted, self._drawn = images, set(tinted), {t: [("part", "up", [0, 0, 8, 8])] for t in drawn}
         self.index = {"assets/a/models/item/thing.json": None} if drawn else {}
 
+    def item_policy(self, item, *, sprite=False):
+        # Synthetic sheet and replay fixtures exercise the existing layout path.
+        return None
+
     def tinted(self):
         return self._tinted
 

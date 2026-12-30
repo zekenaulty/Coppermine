@@ -31,6 +31,7 @@ class SpriteTest(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         self.assets = self.root / "assets"
+        self.enterContext(patch.object(sprites, "PROJECT_CUTOUTS", set(IDS)))
         self.enterContext(patch.object(sprites, "ASSETS", self.assets))
         self.sheet = self.root / "sheet.png"
         self.base = self.root / "baseline.zip"
@@ -73,6 +74,9 @@ class SpriteTest(unittest.TestCase):
                 row = self.build(size=size)["items"][IDS[0]]
                 self.assertEqual(len(row["holes"]), 1)
                 self.assertEqual(row["baseline_size"], 64)
+                self.assertEqual(row["alpha_policy"], "painted-cutout")
+                self.assertEqual(row["layer0"], IDS[0])
+                self.assertEqual(row["parent"], "minecraft:item/handheld")
                 with Image.open(self.output / self.hammer) as image:
                     self.assertEqual(image.size, (size, size))
                     rgba = np.asarray(image)
@@ -146,6 +150,10 @@ class SpriteTest(unittest.TestCase):
                        {"textures": {"layer0": IDS[1]}}, {"overrides": [{}]}):
             model.write_text(json.dumps(original | change))
             self.reject("Unsupported item model")
+
+    def test_custom_renderer_needs_review_even_for_a_direct_model(self):
+        with patch.object(sprites, "PROJECT_CUTOUTS", set()):
+            self.reject("Unresolved project item renderer")
 
     def test_other_model_consumers_and_partial_alpha_are_not_simple_cutouts(self):
         other = self.assets / "example/models/item/other.json"
