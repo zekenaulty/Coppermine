@@ -1,0 +1,254 @@
+{
+  "artisan": {
+    "ArtisanMode": "CRAFTING",
+    "ArtisanState": "Craft complete · 1 requested",
+    "ArtisanTarget": {
+      "count": 1,
+      "id": "coppermine:order_ledger"
+    },
+    "Batches": 1,
+    "CraftRemaining": 0,
+    "GolemSkills": {
+      "crafting": 1,
+      "ledgers": {
+        "building": {
+          "Dry": 1
+        }
+      },
+      "pressing": 1
+    },
+    "KeepStock": 0,
+    "LastPractice": "coppermine:order_ledger",
+    "LeaseState": "ACQUIRED",
+    "LeasedWorkstation": 10445360635844,
+    "Mobility": {
+      "Enabled": 0,
+      "Fittings": {
+        "Items": [],
+        "Size": 2
+      },
+      "HarvestCargo": [],
+      "Mode": "FETCH",
+      "Owner": [
+        940439953,
+        -167562164,
+        -1601161573,
+        -1389718966
+      ],
+      "Phase": "DOCKED",
+      "PortDimension": "",
+      "Ports": [],
+      "Started": -1,
+      "Status": "Mobility off"
+    },
+    "NeoForgeData": {
+      "VillageProduction": {
+        "Dimension": "minecraft:overworld",
+        "Position": 10445360631748,
+        "Stamp": [
+          155130998,
+          -1049670748,
+          -1147876351,
+          -392998346
+        ],
+        "workshop": 1
+      }
+    },
+    "Network": {
+      "AddedStress": 24.0,
+      "Capacity": 4194304.0,
+      "Id": 10445360627652,
+      "Size": 2,
+      "Stress": 6144.0
+    },
+    "PracticedSkill": "crafting",
+    "ProductionPolicy": "CRAFT_COUNT",
+    "RecipePinned": 0,
+    "RecipePractice": {
+      "coppermine:order_ledger": 1,
+      "create:pressing/brass_ingot": 1
+    },
+    "Remaining": 0.0,
+    "Source": [
+      38,
+      -60,
+      39
+    ],
+    "Speed": 256.0,
+    "StockQuantity": 1,
+    "SubCrafts": 1,
+    "Total": 2048.0,
+    "WaitReason": "Craft complete · 1 requested",
+    "WaitStarted": 5048,
+    "WorkerId": [
+      -1903032293,
+      533220417,
+      -2113310552,
+      597805798
+    ],
+    "WorkstationDy": 0,
+    "id": "coppermine:artisan_golem",
+    "keepPacked": 0,
+    "x": 38,
+    "y": -60,
+    "z": 40
+  },
+  "beltPresent": true,
+  "bothPlayerRecordsAgree": true,
+  "depot": {
+    "HeldItem": {
+      "Angle": 0,
+      "InDirection": 0,
+      "InSegment": 0,
+      "Item": {
+        "count": 1,
+        "id": "create:brass_ingot"
+      },
+      "Offset": 0.0,
+      "Pos": 0.5,
+      "PrevOffset": 0.0,
+      "PrevPos": 0.5
+    },
+    "OutputBuffer": {
+      "Items": [],
+      "Size": 8
+    },
+    "id": "create:depot",
+    "keepPacked": 0,
+    "x": 39,
+    "y": -60,
+    "z": 41
+  },
+  "motor": {
+    "HasAttachedComputer": 0,
+    "Network": {
+      "AddedCapacity": 16384.0,
+      "Capacity": 4194304.0,
+      "Id": 10445360627652,
+      "Size": 2,
+      "Stress": 6144.0
+    },
+    "ScrollValue": 256,
+    "Speed": 256.0,
+    "id": "create:motor",
+    "keepPacked": 0,
+    "x": 38,
+    "y": -60,
+    "z": 39
+  },
+  "player": {
+    "Inventory": [],
+    "Pos": [
+      35.5,
+      -60.0,
+      40.5
+    ],
+    "UUID": [
+      940439953,
+      -167562164,
+      -1601161573,
+      -1389718966
+    ],
+    "playerGameType": 0
+  },
+  "press": {
+    "Finished": 0,
+    "Mode": 0,
+    "NeedsUpdate": 0,
+    "Running": 0,
+    "Speed": 0.0,
+    "Ticks": 0,
+    "id": "create:mechanical_press",
+    "keepPacked": 0,
+    "x": 39,
+    "y": -58,
+    "z": 41
+  },
+  "sink": {
+    "Domains": [
+      "heat",
+      "item",
+      "energy",
+      "fluid",
+      "redstone"
+    ],
+    "NeedsSpeedUpdate": 1,
+    "Ports": {
+      "item": {
+        "north": {
+          "Extract": 0,
+          "Insert": 1
+        }
+      }
+    },
+    "Speed": 0.0,
+    "id": "coppermine:copperline_conduit",
+    "keepPacked": 0,
+    "x": 38,
+    "y": -60,
+    "z": 42
+  },
+  "source": {
+    "Domains": [
+      "heat",
+      "item",
+      "energy",
+      "fluid",
+      "redstone"
+    ],
+    "NeedsSpeedUpdate": 1,
+    "Ports": {
+      "item": {
+        "north": {
+          "Extract": 1,
+          "ExtractFilter": {
+            "Items": [
+              {
+                "Slot": 0,
+                "count": 1,
+                "id": "create:brass_sheet"
+              }
+            ]
+          },
+          "Insert": 0
+        }
+      }
+    },
+    "Speed": 0.0,
+    "id": "coppermine:copperline_conduit",
+    "keepPacked": 0,
+    "x": 39,
+    "y": -60,
+    "z": 42
+  },
+  "table": {
+    "GolemLeases": [
+      {
+        "Id": [
+          -1903032293,
+          533220417,
+          -2113310552,
+          597805798
+        ],
+        "Pos": 10445360631748,
+        "Role": "artisan"
+      }
+    ],
+    "Items": [],
+    "TableDrawerGroups": [
+      {
+        "Quantity": 1,
+        "Slot": 0,
+        "Type": {
+          "count": 1,
+          "id": "coppermine:order_ledger"
+        }
+      }
+    ],
+    "id": "coppermine:project_table",
+    "keepPacked": 0,
+    "x": 38,
+    "y": -60,
+    "z": 41
+  }
+}

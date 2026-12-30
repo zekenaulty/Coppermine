@@ -1,0 +1,70 @@
+from common import *
+A='38 -60 40'
+T='38 -60 41'
+D='39 -60 41'
+P='39 -58 41'
+F='39 -60 42'
+R='38 -60 42'
+M='38 -60 39'
+blocks={'artisan':A,'table':T,'depot':D,'press':P,'source':F,'sink':R,'motor':M}
+sheet='create:brass_sheet'
+ingot='create:brass_ingot'
+ledger='coppermine:order_ledger'
+materials=['minecraft:book','create:electron_tube','create:precision_mechanism',sheet]
+def wait(t):act('stage','settle',t)
+def run(cmd):
+    assert len(cmd)<256
+    act('stage','command',cmd)
+def read(tag,cmd,pattern='has the following'):
+    start=s.chat_mark()
+    act(tag,'command',cmd)
+    for _ in range(16):
+        act(tag,'settle',2)
+        for m in s.chat_since(start):
+            if pattern in m:
+                save('checks.jsonl',[tag,now(),cmd,m])
+                print(tag,cmd[:52],m[:96],flush=True)
+                return m
+    raise ValueError((cmd,str(s.chat_since(start))[:410]))
+def test(tag,args):
+    return read(tag,'execute '+args,'Test passed')
+def data(tag):
+    snap(tag)
+    d={k:read(tag,'data get block '+pos) for k,pos in blocks.items()}
+    d['inventory']=read(tag,'data get entity @s Inventory')
+    d['uid']=read(tag,'data get entity @s UUID').split('data: ')[-1]
+    test(tag,'if entity @s[gamemode=survival] unless entity @e[type=item,distance=..14] if block '+P+' create:mechanical_press if block '+D+' create:depot')
+    return d
+def setup():
+    assert not (S/'checks.jsonl').exists() and not s.screen_class()
+    for c in ('gamerule doMobSpawning false','gamerule doDaylightCycle false','time set noon','weather clear','gamerule doWeatherCycle false','difficulty peaceful','clear @s','tp @s 35.5 -60 40.5 -90 20.5'):run(c)
+    wait(46)
+    uid=read('stage','data get entity @s UUID').split('data: ')[-1]
+    assert uid.startswith('[I;')
+    test('stage','if block 38 -61 40 grass_block if block 39 -61 41 grass_block '+' '.join('if block '+p+' air' for p in blocks.values()))
+    run('setblock '+T+' coppermine:project_table[facing=north]')
+    run('setblock '+D+' create:depot')
+    run('setblock '+P+' create:mechanical_press[facing=east]')
+    run('setblock '+F+' coppermine:copperline_conduit')
+    run('setblock '+R+' coppermine:copperline_conduit')
+    wait(10)
+    run('data merge block '+F+' {Ports:{item:{north:{Extract:1b,Insert:0b,ExtractFilter:{Items:[{Slot:0b,id:"create:brass_sheet",count:1}]}}}}}')
+    run('data merge block '+R+' {Ports:{item:{north:{Insert:1b,Extract:0b}}}}')
+    run('data merge block '+D+' {HeldItem:{Item:{id:"create:brass_ingot",count:1},Pos:0.5f,PrevPos:0.5f}}')
+    for i,item in enumerate(materials):
+        slot='{Slot:'+str(i)+',Type:{id:"'+item+'",count:1},Quantity:1}'
+        run('data modify block '+T+' TableDrawerGroups '+('append value '+slot if i else 'set value ['+slot+']'))
+    run('setblock '+A+' coppermine:artisan_golem[facing=south]')
+    wait(6)
+    run('data merge block '+A+' {Mobility:{Owner:'+uid+',Mode:"FETCH",Phase:"DOCKED"}}')
+    run('data merge block '+A+' {ArtisanTarget:{id:"coppermine:order_ledger",count:1},ArtisanMode:"PROCESS",StockQuantity:1,ProductionPolicy:"CRAFT_COUNT",CraftRemaining:1L}')
+    run('setblock '+M+' create:creative_motor[facing=south]')
+    run('data merge block '+M+' {ScrollValue:256}')
+    run('gamemode survival @s')
+    run('item replace entity @s hotbar.8 with create:brass_ingot 1')
+    wait(92)
+    data('pre')
+def clear():
+    for k,t in [('f3','down'),('d','click'),('f3','up')]:act('clear','raw-key','key.keyboard.'+k,t)
+    wait(9)
+if __name__=='__main__':setup()

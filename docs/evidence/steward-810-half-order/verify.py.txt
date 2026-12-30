@@ -1,0 +1,149 @@
+"""Read only the local evidence. Python 3.11+ with assertions enabled."""
+import csv
+import json
+import re
+from hashlib import sha256
+from pathlib import Path
+
+if not __debug__:
+    raise SystemExit('Run with assertions enabled')
+root = Path(__file__).resolve().parent
+
+def lines(path):
+    return (root / path).read_text().splitlines()
+
+def records(name):
+    return [json.loads(row) for row in lines(name + '.jsonl')]
+
+def digest(path):
+    return sha256((root / path).read_bytes()).hexdigest()
+
+head, tree, parent, base, source, built, package, runtime, release, bridge, index, jar = lines('build.txt')
+assert head == source == '864c8fa28cc7fc05324123cff44f20c28e291f0f'
+assert tree == built == 'f66996c35e30709a6c73850437a1b17476ed9a94'
+assert base == 'e2b3e0839e860f25d41a8c2d4816f0e733c64dc4'
+live = lines('pin.txt')
+assert json.loads(live[1])['headRefOid'] == head == live[3].split()[0]
+assert live[2].split()[0] == base
+landing, merged = lines('landed.txt')
+pr=json.loads(landing)
+assert pr['state']=='MERGED' and pr['headRefOid']==head
+assert merged.split()==[pr['mergeCommit']['oid'],tree,base]
+assert live[4].split() == [head,tree,parent] and live[5].split()[::2] == [parent,base]
+assert package.split()[-1] == runtime.split()[0] == release.split()[0] == jar.split()[0]
+isolation = records('isolation')[0]['input_isolation']
+assert isolation['enabled'] and isolation['mode']=='process_local_virtual'
+
+first, final = csv.DictReader(lines('seals.tsv'),delimiter='\t')
+for item in first, final:
+    assert item['sha256'] == digest(item['record']+'.txt')
+    assert item['frame_sha256'] == digest(item['last_frame'])
+    assert item['file_utc'] <= item['sealed_utc']
+assert first['inputs']=='0' and first['last_frame']=='initial.png'
+(_, opened), (_, closed) = records('windows')
+assert records('windows') == [['open',opened],['locked',closed]]
+assert all(t < first['file_utc'] and cmd=='screen' for t,cmd in records('unavailable'))
+raw, data, events = records('raw'), records('input'), records('events')
+assert first['sealed_utc'] < opened < raw[0][0] < final['file_utc'] < closed <= final['sealed_utc']
+assert raw[0][1]=='click 637 398' and len(raw)==len(data)==int(final['inputs'])
+assert data[-1]['frame']==final['last_frame']
+bounds = dict(records('bounds'))
+assert bounds['start']['screen'].endswith('ArtisanGolemScreen')
+assert bounds['start']['player']==data[0]['before']['player']
+assert final['sealed_utc'] < bounds['end']['time']
+start = next(i for i,e in enumerate(events) if e['step']=='start')
+post = next(i for i,e in enumerate(events) if e['step']=='post')
+play = events[start+1:post]
+assert all(re.fullmatch('f[0-9]{3}',e['step']) and e['status'] in (None,200) for e in play)
+assert all(e['cmd'] in {'frame','mouse','key','raw-key','look','settle'} for e in play)
+assert [e['image'] for e in play if e['cmd']=='frame']==[d['frame'] for d in data]
+assert all(e['step'] in ('post','shutdown') for e in events[post:])
+assert events[-1]['cmd']=='close' and events[-1]['status']==200
+t=opened
+for i, ((stamp,cmd),d) in enumerate(zip(raw,data,strict=True),1):
+    assert t < stamp <= d['before']['time'] < d['after']['time'] < final['file_utc']
+    assert d['frame']==f'f{i:03}.png' and d['line']==cmd
+    t=d['after']['time']
+    assert d['before']['player']['gamemode']==d['after']['player']['gamemode']=='survival'
+    seq=[e for e in play if e['step']==f'f{i:03}']
+    assert seq[-1]['image']==d['frame']
+    op,*args=cmd.split()
+    if op in ('click','move','rclick','shiftclick','shiftrclick','scroll'):
+        mouse, = [e['request'] for e in seq if e['cmd']=='mouse']
+        assert mouse['x']==int(args[0])/2 and mouse['y']==int(args[1])/2
+        assert mouse['action']==(op if op in ('move','scroll') else 'click')
+        assert mouse['button']==int('rclick' in op)
+        if op.startswith('shift'):
+            assert [e['request']['action'] for e in seq if e['cmd']=='raw-key']==['down','up']
+print('Verified pin, build records, both seals and',len(data),'player requests.')
+
+checks=records('checks')
+assert all(stamp>final['sealed_utc'] for tag,stamp,_,_ in checks if tag=='post')
+def read(tag):
+    return {cmd.split('get ')[-1]:s.split('data: ')[1] for step,_,cmd,s in checks
+            if step==tag and 'data: ' in s}
+
+A,T,D,P,F,R,M=('block '+pos for pos in ('38 -60 40','38 -60 41','39 -60 41',
+    '39 -58 41','39 -60 42','38 -60 42','38 -60 39'))
+I='entity @s Inventory'
+U='entity @s UUID'
+book,tube,mech,sheet='minecraft:book','create:electron_tube','create:precision_mechanism','create:brass_sheet'
+ingot,ledger='create:brass_ingot','coppermine:order_ledger'
+early, before, after = (read(tag) for tag in ('powered','ready','post'))
+assert early[U]==before[U]==after[U]
+for d in (early, before, after):
+    for k in (D,P,F,R):
+        assert d[k]==before[k]
+    assert 'Speed: 0.0f' in d[P] and 'Running: 0b' in d[P] and 'Ticks: 0' in d[P]
+    assert 'Item: {count: 1, id: "create:brass_ingot"}' in d[D] and 'Items: []' in d[D]
+    assert 'Extract: 1b' in d[F] and 'Insert: 0b' in d[F] and 'ExtractFilter:' in d[F] and sheet in d[F]
+    assert 'Insert: 1b' in d[R] and 'Extract: 0b' in d[R] and 'north:' in d[R] and 'north:' in d[F]
+    assert 'Owner: '+d[U] in d[A] and 'StationJob:' not in d[A]
+    assert 'Speed: 256.0f' in d[M] and 'Speed: 256.0f' in d[A]
+    assert 'Source: [I; 38, -60, 39]' in d[A]
+    assert 'ProductionPolicy: "CRAFT_COUNT"' in d[A] and 'StockQuantity: 1' in d[A]
+    assert re.search(r'WorkerId: (\[I; [^\]]+\])',d[A])[1] in d[T]
+for d in (early,before):
+    assert d[T]==before[T] and d[I]==before[I]
+    assert 'ArtisanState: "Need 1 Brass Sheet · Press stopped"' in d[A]
+    assert 'CraftRemaining: 1L' in d[A] and 'Batches: 0L' in d[A]
+    assert 'Buffer:' not in d[A] and 'SubCrafts:' not in d[A] and 'ArtisanProducts:' not in d[A]
+    assert 'ArtisanTarget: {count: 1, id: "coppermine:order_ledger"}' in d[A]
+    assert d[T].count('Quantity: 1}')==4 and ledger not in d[T] and ingot not in d[T]
+    assert all(d[T].count(name)==1 for name in (book,tube,mech,sheet))
+    assert d[I].count(ingot)==1 and '{count: 1, Slot: 8b, id: "create:brass_ingot"}' in d[I]
+print('Two powered preflights with a single missing sheet. Stopped press, one Depot ingot and route unchanged.')
+
+assert [c for _,c in raw] == ['click 637 398','click 733 362','shiftclick 745 568',
+                              'key escape','right','click 637 398']
+assert [e['cmd'] for e in play]==('mouse frame mouse frame raw-key mouse raw-key frame '
+    'raw-key frame key frame mouse frame').split()
+assert play[8]['request']=={'key':'key.keyboard.escape','action':'click'}
+assert play[10]['request']=={'mapping':'key.use','action':'click','exact':False}
+assert all(e['request']['key']=='key.keyboard.left.shift' for e in [play[4],play[6]])
+assert all(d['before']['player']['x']==35.5 and d['after']['player']['x']==35.5 for d in data)
+assert [d['after']['player']['inventory'] for d in data]==[[dict(slot=8,id=ingot,count=1)]]*2+[[]]*4
+assert [d['after']['screen'].split('.')[-1] for d in data]==[
+    'ArtisanGolemScreen','ProjectTableScreen','ProjectTableScreen','','ArtisanGolemScreen','ArtisanGolemScreen']
+assert data[4]['before']['target']['id']=='coppermine:artisan_golem'
+assert after[I]==before[I].replace('{count: 1, Slot: 8b, id: "create:brass_ingot"}, ','')
+assert 'CraftRemaining: 0L' in after[A] and 'Batches: 1L' in after[A] and 'SubCrafts: 1L' in after[A]
+assert 'Buffer:' not in after[A] and 'ArtisanProducts:' not in after[A]
+assert 'ArtisanState: "Craft complete · 1 requested"' in after[A]
+assert all(name not in after[T] for name in (book,tube,mech,sheet,ingot))
+assert after[T].count(ledger)==1 and 'Quantity: 1}' in after[T] and 'Items: []' in after[T]
+assert all(any(t==tag and 'unless entity @e[type=item,distance=..14]' in cmd and msg=='Test passed'
+               for t,_,cmd,msg in checks) for tag in ('powered','ready','post'))
+stored=json.loads((root/'saved.json').read_text())
+a=stored['artisan']
+assert a['WorkerId']==stored['table']['GolemLeases'][0]['Id']
+assert a['Mobility']['Owner']==stored['player']['UUID'] and stored['player']['Inventory']==[]
+assert stored['player']['playerGameType']==0 and stored['bothPlayerRecordsAgree']
+assert a['Batches']==a['SubCrafts']==1 and a['CraftRemaining']==0
+assert a['RecipePractice']=={'create:pressing/brass_ingot':1,ledger:1}
+assert 'Buffer' not in a and 'ArtisanProducts' not in a and 'PrepProduct' not in a
+assert stored['table']['TableDrawerGroups']==[dict(Slot=0,Type=dict(count=1,id=ledger),Quantity=1)]
+assert stored['depot']['HeldItem']['Item']==dict(count=1,id=ingot)
+assert not stored['depot']['OutputBuffer']['Items']
+assert stored['press']['Speed']==stored['press']['Running']==stored['press']['Ticks']==0
+print('One spare consumed, one subcraft, one batch, zero left. Saved one ledger at table and one Depot ingot.')

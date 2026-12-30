@@ -1,0 +1,10 @@
+from stage import *
+assert not s.screen_class() and not (S/'enabled').exists()
+motor=read('power','data get block '+M)
+if 'Speed: 0.0f' in motor:
+    run('setblock '+M+' air')
+    wait(6)
+    run('setblock '+M+' create:creative_motor[facing=south]{ScrollValue:256}')
+act('aim','look',-90,14)
+wait(70)
+data('powered')

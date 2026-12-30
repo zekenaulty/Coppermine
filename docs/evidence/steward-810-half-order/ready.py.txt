@@ -1,0 +1,27 @@
+from stage import *
+assert not (Q/'initial.png').exists() and not (S/'enabled').exists()
+assert not s.screen_class() and s.status()['input_isolation']['enabled']
+d=data('ready')
+a=d['artisan']
+for x in ('ProductionPolicy: "CRAFT_COUNT"','CraftRemaining: 1L','StockQuantity: 1','Need 1 Brass Sheet · Press stopped','Batches: 0L','Owner: '+d['uid'],ledger):assert x in a,x
+for x in ('StationJob:','Buffer:','ArtisanCommitted:','ArtisanProducts:','PrepProduct:','SubCrafts:'):assert x not in a,x
+assert d['table'].count('Quantity: 1')==4
+assert all(d['table'].count(m)==1 for m in materials)
+assert ledger not in d['table'] and ingot not in d['table']
+assert ingot in d['depot'] and sheet not in d['depot']
+assert 'Speed: 256.0f' in a and 'Speed: 0.0f' in d['press'] and 'Running: 0b' in d['press']
+assert 'Insert: 1b' in d['sink'] and 'Extract: 0b' in d['sink']
+assert sheet in d['source'] and 'Extract: 1b' in d['source']
+p=state()
+assert p['target']['id']=='coppermine:artisan_golem'
+assert p['player']['inventory']==[dict(slot=8,id=ingot,count=1)] and p['player']['offhand']['empty']
+clear()
+act('setup','frame','fixture','--settle',3)
+act('setup','key','key.use','click')
+wait(19)
+assert s.screen_class().endswith('ArtisanGolemScreen')
+act('setup','mouse','move','--x',174,'--y',45)
+wait(13)
+(S/'mark').write_text(str(s.chat_mark()))
+act('start','frame','initial','--settle',5)
+snap('start')

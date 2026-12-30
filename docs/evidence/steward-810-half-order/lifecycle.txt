@@ -1,0 +1,10 @@
+Verified create 6.0.10 SHA-256
+		NeoForge 21.1.268 (neoforge)
+[13:19:18] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+[13:25:18] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[13:25:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[13:25:30] [MineClient-Bridge-Shutdown/WARN] [MineClient Bridge/]: Failed to release held input while stopping bridge
+BUILD SUCCESSFUL in 11m 16s
+{"action": "2f29dbbcb9ac", "cmd": "mouse", "game_time_before": null, "reply": {"error": "minecraft_thread_timeout", "message": "Minecraft did not complete the operation within the configured timeout", "ok": false}, "request": {"action": "click", "button": 0, "x": 320.0, "y": 132.0}, "status": 504, "step": "world", "wall": "2026-12-30T13:19:21"}
+{"action": "056a43fc934a", "cmd": "mouse", "game_time_before": null, "reply": {"error": "minecraft_thread_timeout", "message": "Minecraft did not complete the operation within the configured timeout", "ok": false}, "request": {"action": "click", "button": 0, "x": 240.0, "y": 166.0}, "status": 504, "step": "world", "wall": "2026-12-30T13:19:47"}
+{"action": "28c0ca69ab10", "cmd": "close", "game_time_before": 6119, "reply": {"closing": true, "ok": true, "raw_keys_released": 0, "released": true}, "request": {}, "status": 200, "step": "shutdown", "wall": "2026-12-30T13:25:17"}

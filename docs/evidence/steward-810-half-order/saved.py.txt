@@ -1,0 +1,28 @@
+"""Read-only check of the stopped, marked disposable world. Keep only scoped fields."""
+import json, os
+from pathlib import Path
+from world_files import chunk, read
+
+G,S,E=(Path(os.environ[k]) for k in ('G','S','E'))
+assert G.name=='qa-client-greenqa810' and (G/'.mcbotty-disposable').is_file()
+assert 'All dimensions are saved' in (S/'lifecycle.txt').read_text()
+assert 'BUILD SUCCESSFUL' in (S/'lifecycle.txt').read_text() and (S/'done').exists()
+level,=(G/'saves').glob('*/level.dat')
+playerfile,=(level.parent/'playerdata').glob('*.dat')
+player=read(playerfile)
+p=read(level)['Data']['Player']
+assert p['UUID']==player['UUID'] and p['Inventory']==player['Inventory']==[]
+assert p['Pos']==player['Pos']==[35.5,-60.,40.5]
+assert p['playerGameType']==player['playerGameType']==0
+assert 'create:brass_ingot' not in str(p) and 'create:brass_ingot' not in str(player)
+assert 'coppermine:work_belt' in str(p) and 'coppermine:work_belt' in str(player)
+data={'player':{k:player[k] for k in ('UUID','Pos','Inventory','playerGameType')},
+      'bothPlayerRecordsAgree':True,'beltPresent':True}
+entities=chunk(level.parent/'region',2,2)['block_entities']
+parts={(38,-60,40):'artisan',(38,-60,41):'table',(39,-60,41):'depot',
+       (39,-58,41):'press',(39,-60,42):'source',(38,-60,42):'sink',(38,-60,39):'motor'}
+for obj in entities:
+    pos=tuple(obj[k] for k in 'xyz')
+    if pos in parts:data[parts[pos]]=obj
+assert set(parts.values()).issubset(data)
+(E/'saved.json').write_text(json.dumps(data,indent=2,sort_keys=True,ensure_ascii=False)+'\n')

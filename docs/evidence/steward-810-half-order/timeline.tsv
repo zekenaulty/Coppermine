@@ -1,0 +1,7 @@
+frame	request_utc	input	screen_after	target_after	slot_after	offhand_after	xyz_after	yaw_pitch_after	inventory_after
+f001.png	2026-12-30T19:23:18.402+00:00	click 637 398	ArtisanGolemScreen	coppermine:artisan_golem	1	-	35.5,-60.0,40.5	-90.0,14.0	9:brass_ingotx1
+f002.png	2026-12-30T19:23:28.497+00:00	click 733 362	ProjectTableScreen	coppermine:artisan_golem	1	-	35.5,-60.0,40.5	-90.0,14.0	9:brass_ingotx1
+f003.png	2026-12-30T19:23:42.945+00:00	shiftclick 745 568	ProjectTableScreen	coppermine:artisan_golem	1	-	35.5,-60.0,40.5	-90.0,14.0	-
+f004.png	2026-12-30T19:23:57.032+00:00	key escape	-	coppermine:artisan_golem	1	-	35.5,-60.0,40.5	-90.0,14.0	-
+f005.png	2026-12-30T19:24:09.785+00:00	right	ArtisanGolemScreen	coppermine:artisan_golem	1	-	35.5,-60.0,40.5	-90.0,14.0	-
+f006.png	2026-12-30T19:24:21.196+00:00	click 637 398	ArtisanGolemScreen	coppermine:artisan_golem	1	-	35.5,-60.0,40.5	-90.0,14.0	-

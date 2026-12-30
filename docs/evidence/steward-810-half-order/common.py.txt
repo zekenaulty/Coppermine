@@ -1,0 +1,41 @@
+import time,os,sys,hashlib,json,contextlib,datetime,shutil,re
+from pathlib import Path
+from ui import Session
+S,O,G,E=(Path(os.environ[x]).resolve() for x in ('S','O','G','E'))
+Q=G/'qa-810'
+assert (G/'.mcbotty-disposable').is_file()
+s=Session(G,Q)
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='milliseconds')
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def save(p,d):
+    with (S/p).open('a') as f:print(json.dumps(d,separators=(',',':')),file=f)
+def act(step,*args):
+    with (S/'actions.log').open('a') as f,contextlib.redirect_stdout(f):s.act(step,*args)
+def state():
+    st=s.state()
+    p=st['player']
+    p['inventory']=[{k:i[k] for k in ('slot','id','count')} for i in p['inventory'] if i['count']]
+    return {'time':now(),'screen':s.screen_class(),'target':st.get('crosshair'),'player':{k:v for k,v in p.items() if k in ('x','y','z','yaw','pitch','inventory','on_ground','health','selected_slot','offhand','gamemode','food','experience_level','level','xp')}}
+def snap(tag):
+    d=state()
+    save('bounds.jsonl',[tag,d])
+    print(tag,d,flush=True)
+    return d
+if __name__=='__main__':
+    assert not (Q/'actions.jsonl').exists()
+    for _ in range(230):
+        if (G/'config/mineclient-bridge.token').is_file():break
+        time.sleep(1)
+    act('boot','wait-ready')
+    b=s.status()
+    assert b['input_isolation']['enabled'] and b['input_isolation']['mode']=='process_local_virtual' and not b['in_world']
+    save('isolation.jsonl',{k:b[k] for k in ('protocol','window','input_isolation')})
+    jar=G.parent.parent/'.local/play-runtime'/(S/'dig').read_text().strip()/'coppermine-0.41.0.jar'
+    s.wait_for('title',lambda st:(st.get('screen') or {}).get('class','').endswith('TitleScreen'),timeout=430,retry_transport=True)
+    found=[f for f in Path('/proc',str(b['process_id']),'fd').iterdir() if f.resolve()==jar]
+    assert found and digest(found[0])==jar.parent.name
+    with (S/'build.txt').open('a') as out:print(digest(found[0]),' open game JAR',file=out)
+    print("JAR and virtual controls verified",flush=True)
+    with (S/'world.log').open('w') as f,contextlib.redirect_stdout(f):s.create_world('86813')
+    act('setup','settle',35)
+    snap('spawn')

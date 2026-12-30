@@ -1,0 +1,3 @@
+Prior exposure: None to this scene or task before this prompt and starting view.
+Raw prediction: The Artisan Golem needs one Brass Sheet for the selected ledger. I think “Make here” will have the golem make the missing sheet locally, bypassing the stopped workshop press. I expect it to use the gold-colored ingot in my last hotbar slot, which I guess is brass. I would then check if the ledger finishes automatically.
+Intended first input: Left-click “Make here” once, around (637, 398).

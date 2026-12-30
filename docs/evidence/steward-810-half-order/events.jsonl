@@ -1,0 +1,160 @@
+{"utc":"2026-12-30T19:15:13+00:00","step":"boot","cmd":"wait-ready","request":{},"image":null,"tick_before":null,"tick_after":null,"status":null}
+{"utc":"2026-12-30T19:19:21+00:00","step":"world","cmd":"mouse","request":{"action":"click","button":0,"x":320.0,"y":132.0},"image":null,"tick_before":null,"tick_after":null,"status":504}
+{"utc":"2026-12-30T19:19:34+00:00","step":"world","cmd":"mouse","request":{"action":"click","button":0,"x":320.0,"y":106.0},"image":null,"tick_before":null,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:19:36+00:00","step":"world","cmd":"mouse","request":{"action":"click","button":0,"x":320.0,"y":106.0},"image":null,"tick_before":null,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:19:38+00:00","step":"world","cmd":"mouse","request":{"action":"click","button":0,"x":320.0,"y":12.0},"image":null,"tick_before":null,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:19:39+00:00","step":"world","cmd":"raw-key","request":{"action":"down","key":"key.keyboard.left.alt"},"image":null,"tick_before":null,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:19:41+00:00","step":"world","cmd":"mouse","request":{"action":"click","button":0,"x":240.0,"y":65.0},"image":null,"tick_before":null,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:19:42+00:00","step":"world","cmd":"raw-key","request":{"action":"up","key":"key.keyboard.left.alt"},"image":null,"tick_before":null,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:19:43+00:00","step":"world","cmd":"mouse","request":{"action":"click","button":0,"x":319.0,"y":106.0},"image":null,"tick_before":null,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:19:45+00:00","step":"world","cmd":"text","request":{"submit":false,"text":"86813"},"image":null,"tick_before":null,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:19:46+00:00","step":"world","cmd":"mouse","request":{"action":"click","button":0,"x":241.0,"y":344.0},"image":null,"tick_before":null,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:19:47+00:00","step":"world","cmd":"mouse","request":{"action":"click","button":0,"x":240.0,"y":166.0},"image":null,"tick_before":null,"tick_after":null,"status":504}
+{"utc":"2026-12-30T19:20:31+00:00","step":"setup","cmd":"settle","request":{},"image":null,"tick_before":389,"tick_after":427,"status":null}
+{"utc":"2026-12-30T19:20:40+00:00","step":"stage","cmd":"command","request":{"command":"gamerule doMobSpawning false"},"image":null,"tick_before":541,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:40+00:00","step":"stage","cmd":"command","request":{"command":"gamerule doDaylightCycle false"},"image":null,"tick_before":545,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:40+00:00","step":"stage","cmd":"command","request":{"command":"time set noon"},"image":null,"tick_before":562,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:40+00:00","step":"stage","cmd":"command","request":{"command":"weather clear"},"image":null,"tick_before":582,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:41+00:00","step":"stage","cmd":"command","request":{"command":"gamerule doWeatherCycle false"},"image":null,"tick_before":587,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:41+00:00","step":"stage","cmd":"command","request":{"command":"difficulty peaceful"},"image":null,"tick_before":593,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:41+00:00","step":"stage","cmd":"command","request":{"command":"clear @s"},"image":null,"tick_before":607,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:42+00:00","step":"stage","cmd":"command","request":{"command":"tp @s 35.5 -60 40.5 -90 20.5"},"image":null,"tick_before":612,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:42+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":629,"tick_after":677,"status":null}
+{"utc":"2026-12-30T19:20:45+00:00","step":"stage","cmd":"command","request":{"command":"data get entity @s UUID"},"image":null,"tick_before":689,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:46+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":704,"tick_after":708,"status":null}
+{"utc":"2026-12-30T19:20:46+00:00","step":"stage","cmd":"command","request":{"command":"execute if block 38 -61 40 grass_block if block 39 -61 41 grass_block if block 38 -60 40 air if block 38 -60 41 air if block 39 -60 41 air if block 39 -58 41 air if block 39 -60 42 air if block 38 -60 42 air if block 38 -60 39 air"},"image":null,"tick_before":711,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:47+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":718,"tick_after":722,"status":null}
+{"utc":"2026-12-30T19:20:47+00:00","step":"stage","cmd":"command","request":{"command":"setblock 38 -60 41 coppermine:project_table[facing=north]"},"image":null,"tick_before":723,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:48+00:00","step":"stage","cmd":"command","request":{"command":"setblock 39 -60 41 create:depot"},"image":null,"tick_before":731,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:48+00:00","step":"stage","cmd":"command","request":{"command":"setblock 39 -58 41 create:mechanical_press[facing=east]"},"image":null,"tick_before":739,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:48+00:00","step":"stage","cmd":"command","request":{"command":"setblock 39 -60 42 coppermine:copperline_conduit"},"image":null,"tick_before":746,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:49+00:00","step":"stage","cmd":"command","request":{"command":"setblock 38 -60 42 coppermine:copperline_conduit"},"image":null,"tick_before":749,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:53+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":834,"tick_after":847,"status":null}
+{"utc":"2026-12-30T19:20:54+00:00","step":"stage","cmd":"command","request":{"command":"data merge block 39 -60 42 {Ports:{item:{north:{Extract:1b,Insert:0b,ExtractFilter:{Items:[{Slot:0b,id:\"create:brass_sheet\",count:1}]}}}}}"},"image":null,"tick_before":852,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:54+00:00","step":"stage","cmd":"command","request":{"command":"data merge block 38 -60 42 {Ports:{item:{north:{Insert:1b,Extract:0b}}}}"},"image":null,"tick_before":859,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:54+00:00","step":"stage","cmd":"command","request":{"command":"data merge block 39 -60 41 {HeldItem:{Item:{id:\"create:brass_ingot\",count:1},Pos:0.5f,PrevPos:0.5f}}"},"image":null,"tick_before":862,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:54+00:00","step":"stage","cmd":"command","request":{"command":"data modify block 38 -60 41 TableDrawerGroups set value [{Slot:0,Type:{id:\"minecraft:book\",count:1},Quantity:1}]"},"image":null,"tick_before":868,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:55+00:00","step":"stage","cmd":"command","request":{"command":"data modify block 38 -60 41 TableDrawerGroups append value {Slot:1,Type:{id:\"create:electron_tube\",count:1},Quantity:1}"},"image":null,"tick_before":874,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:55+00:00","step":"stage","cmd":"command","request":{"command":"data modify block 38 -60 41 TableDrawerGroups append value {Slot:2,Type:{id:\"create:precision_mechanism\",count:1},Quantity:1}"},"image":null,"tick_before":879,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:55+00:00","step":"stage","cmd":"command","request":{"command":"data modify block 38 -60 41 TableDrawerGroups append value {Slot:3,Type:{id:\"create:brass_sheet\",count:1},Quantity:1}"},"image":null,"tick_before":886,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:56+00:00","step":"stage","cmd":"command","request":{"command":"setblock 38 -60 40 coppermine:artisan_golem[facing=south]"},"image":null,"tick_before":892,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:56+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":898,"tick_after":906,"status":null}
+{"utc":"2026-12-30T19:20:57+00:00","step":"stage","cmd":"command","request":{"command":"data merge block 38 -60 40 {Mobility:{Owner:[I; 940439953, -167562164, -1601161573, -1389718966],Mode:\"FETCH\",Phase:\"DOCKED\"}}"},"image":null,"tick_before":911,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:57+00:00","step":"stage","cmd":"command","request":{"command":"data merge block 38 -60 40 {ArtisanTarget:{id:\"coppermine:order_ledger\",count:1},ArtisanMode:\"PROCESS\",StockQuantity:1,ProductionPolicy:\"CRAFT_COUNT\",CraftRemaining:1L}"},"image":null,"tick_before":918,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:57+00:00","step":"stage","cmd":"command","request":{"command":"setblock 38 -60 39 create:creative_motor[facing=south]"},"image":null,"tick_before":922,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:57+00:00","step":"stage","cmd":"command","request":{"command":"data merge block 38 -60 39 {ScrollValue:256}"},"image":null,"tick_before":922,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:58+00:00","step":"stage","cmd":"command","request":{"command":"gamemode survival @s"},"image":null,"tick_before":930,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:58+00:00","step":"stage","cmd":"command","request":{"command":"item replace entity @s hotbar.8 with create:brass_ingot 1"},"image":null,"tick_before":937,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:20:58+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":943,"tick_after":1037,"status":null}
+{"utc":"2026-12-30T19:21:03+00:00","step":"pre","cmd":"command","request":{"command":"data get block 38 -60 40"},"image":null,"tick_before":1045,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:04+00:00","step":"pre","cmd":"settle","request":{},"image":null,"tick_before":1051,"tick_after":1056,"status":null}
+{"utc":"2026-12-30T19:21:04+00:00","step":"pre","cmd":"command","request":{"command":"data get block 38 -60 41"},"image":null,"tick_before":1060,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:04+00:00","step":"pre","cmd":"settle","request":{},"image":null,"tick_before":1066,"tick_after":1070,"status":null}
+{"utc":"2026-12-30T19:21:05+00:00","step":"pre","cmd":"command","request":{"command":"data get block 39 -60 41"},"image":null,"tick_before":1074,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:05+00:00","step":"pre","cmd":"settle","request":{},"image":null,"tick_before":1082,"tick_after":1085,"status":null}
+{"utc":"2026-12-30T19:21:05+00:00","step":"pre","cmd":"command","request":{"command":"data get block 39 -58 41"},"image":null,"tick_before":1088,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:06+00:00","step":"pre","cmd":"settle","request":{},"image":null,"tick_before":1095,"tick_after":1098,"status":null}
+{"utc":"2026-12-30T19:21:06+00:00","step":"pre","cmd":"command","request":{"command":"data get block 39 -60 42"},"image":null,"tick_before":1099,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:06+00:00","step":"pre","cmd":"settle","request":{},"image":null,"tick_before":1107,"tick_after":1110,"status":null}
+{"utc":"2026-12-30T19:21:07+00:00","step":"pre","cmd":"command","request":{"command":"data get block 38 -60 42"},"image":null,"tick_before":1114,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:07+00:00","step":"pre","cmd":"settle","request":{},"image":null,"tick_before":1122,"tick_after":1125,"status":null}
+{"utc":"2026-12-30T19:21:08+00:00","step":"pre","cmd":"command","request":{"command":"data get block 38 -60 39"},"image":null,"tick_before":1128,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:08+00:00","step":"pre","cmd":"settle","request":{},"image":null,"tick_before":1138,"tick_after":1143,"status":null}
+{"utc":"2026-12-30T19:21:08+00:00","step":"pre","cmd":"command","request":{"command":"data get entity @s Inventory"},"image":null,"tick_before":1146,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:09+00:00","step":"pre","cmd":"settle","request":{},"image":null,"tick_before":1152,"tick_after":1156,"status":null}
+{"utc":"2026-12-30T19:21:09+00:00","step":"pre","cmd":"command","request":{"command":"data get entity @s UUID"},"image":null,"tick_before":1159,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:09+00:00","step":"pre","cmd":"settle","request":{},"image":null,"tick_before":1162,"tick_after":1165,"status":null}
+{"utc":"2026-12-30T19:21:10+00:00","step":"pre","cmd":"command","request":{"command":"execute if entity @s[gamemode=survival] unless entity @e[type=item,distance=..14] if block 39 -58 41 create:mechanical_press if block 39 -60 41 create:depot"},"image":null,"tick_before":1168,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:10+00:00","step":"pre","cmd":"settle","request":{},"image":null,"tick_before":1174,"tick_after":1177,"status":null}
+{"utc":"2026-12-30T19:21:23+00:00","step":"power","cmd":"command","request":{"command":"data get block 38 -60 39"},"image":null,"tick_before":1439,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:23+00:00","step":"power","cmd":"settle","request":{},"image":null,"tick_before":1447,"tick_after":1450,"status":null}
+{"utc":"2026-12-30T19:21:24+00:00","step":"stage","cmd":"command","request":{"command":"setblock 38 -60 39 air"},"image":null,"tick_before":1454,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:24+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":1459,"tick_after":1468,"status":null}
+{"utc":"2026-12-30T19:21:25+00:00","step":"stage","cmd":"command","request":{"command":"setblock 38 -60 39 create:creative_motor[facing=south]{ScrollValue:256}"},"image":null,"tick_before":1472,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:25+00:00","step":"aim","cmd":"look","request":{"pitch":14.0,"relative":false,"yaw":-90.0},"image":null,"tick_before":1479,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:25+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":1487,"tick_after":1569,"status":null}
+{"utc":"2026-12-30T19:21:32+00:00","step":"powered","cmd":"command","request":{"command":"data get block 38 -60 40"},"image":null,"tick_before":1609,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:33+00:00","step":"powered","cmd":"settle","request":{},"image":null,"tick_before":1649,"tick_after":1659,"status":null}
+{"utc":"2026-12-30T19:21:34+00:00","step":"powered","cmd":"command","request":{"command":"data get block 38 -60 41"},"image":null,"tick_before":1669,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:36+00:00","step":"powered","cmd":"settle","request":{},"image":null,"tick_before":1689,"tick_after":1699,"status":null}
+{"utc":"2026-12-30T19:21:36+00:00","step":"powered","cmd":"command","request":{"command":"data get block 39 -60 41"},"image":null,"tick_before":1709,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:37+00:00","step":"powered","cmd":"settle","request":{},"image":null,"tick_before":1722,"tick_after":1728,"status":null}
+{"utc":"2026-12-30T19:21:38+00:00","step":"powered","cmd":"command","request":{"command":"data get block 39 -58 41"},"image":null,"tick_before":1733,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:38+00:00","step":"powered","cmd":"settle","request":{},"image":null,"tick_before":1744,"tick_after":1749,"status":null}
+{"utc":"2026-12-30T19:21:39+00:00","step":"powered","cmd":"command","request":{"command":"data get block 39 -60 42"},"image":null,"tick_before":1754,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:39+00:00","step":"powered","cmd":"settle","request":{},"image":null,"tick_before":1767,"tick_after":1773,"status":null}
+{"utc":"2026-12-30T19:21:40+00:00","step":"powered","cmd":"command","request":{"command":"data get block 38 -60 42"},"image":null,"tick_before":1779,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:41+00:00","step":"powered","cmd":"settle","request":{},"image":null,"tick_before":1790,"tick_after":1796,"status":null}
+{"utc":"2026-12-30T19:21:41+00:00","step":"powered","cmd":"command","request":{"command":"data get block 38 -60 39"},"image":null,"tick_before":1804,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:42+00:00","step":"powered","cmd":"settle","request":{},"image":null,"tick_before":1821,"tick_after":1828,"status":null}
+{"utc":"2026-12-30T19:21:43+00:00","step":"powered","cmd":"command","request":{"command":"data get entity @s Inventory"},"image":null,"tick_before":1835,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:44+00:00","step":"powered","cmd":"settle","request":{},"image":null,"tick_before":1854,"tick_after":1861,"status":null}
+{"utc":"2026-12-30T19:21:44+00:00","step":"powered","cmd":"command","request":{"command":"data get entity @s UUID"},"image":null,"tick_before":1866,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:45+00:00","step":"powered","cmd":"settle","request":{},"image":null,"tick_before":1889,"tick_after":1896,"status":null}
+{"utc":"2026-12-30T19:21:46+00:00","step":"powered","cmd":"command","request":{"command":"execute if entity @s[gamemode=survival] unless entity @e[type=item,distance=..14] if block 39 -58 41 create:mechanical_press if block 39 -60 41 create:depot"},"image":null,"tick_before":1903,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:46+00:00","step":"powered","cmd":"settle","request":{},"image":null,"tick_before":1909,"tick_after":1914,"status":null}
+{"utc":"2026-12-30T19:21:55+00:00","step":"ready","cmd":"command","request":{"command":"data get block 38 -60 40"},"image":null,"tick_before":2076,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:55+00:00","step":"ready","cmd":"settle","request":{},"image":null,"tick_before":2084,"tick_after":2089,"status":null}
+{"utc":"2026-12-30T19:21:56+00:00","step":"ready","cmd":"command","request":{"command":"data get block 38 -60 41"},"image":null,"tick_before":2095,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:56+00:00","step":"ready","cmd":"settle","request":{},"image":null,"tick_before":2109,"tick_after":2116,"status":null}
+{"utc":"2026-12-30T19:21:57+00:00","step":"ready","cmd":"command","request":{"command":"data get block 39 -60 41"},"image":null,"tick_before":2128,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:58+00:00","step":"ready","cmd":"settle","request":{},"image":null,"tick_before":2140,"tick_after":2145,"status":null}
+{"utc":"2026-12-30T19:21:58+00:00","step":"ready","cmd":"command","request":{"command":"data get block 39 -58 41"},"image":null,"tick_before":2145,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:21:59+00:00","step":"ready","cmd":"settle","request":{},"image":null,"tick_before":2166,"tick_after":2172,"status":null}
+{"utc":"2026-12-30T19:22:00+00:00","step":"ready","cmd":"command","request":{"command":"data get block 39 -60 42"},"image":null,"tick_before":2179,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:22:00+00:00","step":"ready","cmd":"settle","request":{},"image":null,"tick_before":2184,"tick_after":2191,"status":null}
+{"utc":"2026-12-30T19:22:01+00:00","step":"ready","cmd":"command","request":{"command":"data get block 38 -60 42"},"image":null,"tick_before":2199,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:22:02+00:00","step":"ready","cmd":"settle","request":{},"image":null,"tick_before":2214,"tick_after":2219,"status":null}
+{"utc":"2026-12-30T19:22:02+00:00","step":"ready","cmd":"command","request":{"command":"data get block 38 -60 39"},"image":null,"tick_before":2224,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:22:03+00:00","step":"ready","cmd":"settle","request":{},"image":null,"tick_before":2235,"tick_after":2244,"status":null}
+{"utc":"2026-12-30T19:22:03+00:00","step":"ready","cmd":"command","request":{"command":"data get entity @s Inventory"},"image":null,"tick_before":2249,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:22:04+00:00","step":"ready","cmd":"settle","request":{},"image":null,"tick_before":2259,"tick_after":2265,"status":null}
+{"utc":"2026-12-30T19:22:05+00:00","step":"ready","cmd":"command","request":{"command":"data get entity @s UUID"},"image":null,"tick_before":2272,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:22:06+00:00","step":"ready","cmd":"settle","request":{},"image":null,"tick_before":2289,"tick_after":2299,"status":null}
+{"utc":"2026-12-30T19:22:07+00:00","step":"ready","cmd":"command","request":{"command":"execute if entity @s[gamemode=survival] unless entity @e[type=item,distance=..14] if block 39 -58 41 create:mechanical_press if block 39 -60 41 create:depot"},"image":null,"tick_before":2309,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:22:08+00:00","step":"ready","cmd":"settle","request":{},"image":null,"tick_before":2329,"tick_after":2335,"status":null}
+{"utc":"2026-12-30T19:22:09+00:00","step":"clear","cmd":"raw-key","request":{"action":"down","key":"key.keyboard.f3"},"image":null,"tick_before":2355,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:22:09+00:00","step":"clear","cmd":"raw-key","request":{"action":"click","key":"key.keyboard.d"},"image":null,"tick_before":2367,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:22:11+00:00","step":"clear","cmd":"raw-key","request":{"action":"up","key":"key.keyboard.f3"},"image":null,"tick_before":2389,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:22:11+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":2408,"tick_after":2418,"status":null}
+{"utc":"2026-12-30T19:22:12+00:00","step":"setup","cmd":"frame","request":{},"image":"fixture.png","tick_before":2449,"tick_after":2489,"status":null}
+{"utc":"2026-12-30T19:22:16+00:00","step":"setup","cmd":"key","request":{"action":"click","exact":false,"mapping":"key.use"},"image":null,"tick_before":2499,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:22:17+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":2515,"tick_after":2549,"status":null}
+{"utc":"2026-12-30T19:22:19+00:00","step":"setup","cmd":"mouse","request":{"action":"move","button":0,"x":174.0,"y":45.0},"image":null,"tick_before":2564,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:22:20+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":2572,"tick_after":2585,"status":null}
+{"utc":"2026-12-30T19:22:21+00:00","step":"start","cmd":"frame","request":{},"image":"initial.png","tick_before":2604,"tick_after":2625,"status":null}
+{"utc":"2026-12-30T19:23:19+00:00","step":"f001","cmd":"mouse","request":{"action":"click","button":0,"x":318.5,"y":199.0},"image":null,"tick_before":3755,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:23:20+00:00","step":"f001","cmd":"frame","request":{},"image":"f001.png","tick_before":3794,"tick_after":3812,"status":null}
+{"utc":"2026-12-30T19:23:29+00:00","step":"f002","cmd":"mouse","request":{"action":"click","button":0,"x":366.5,"y":181.0},"image":null,"tick_before":3969,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:23:31+00:00","step":"f002","cmd":"frame","request":{},"image":"f002.png","tick_before":4026,"tick_after":4048,"status":null}
+{"utc":"2026-12-30T19:23:44+00:00","step":"f003","cmd":"raw-key","request":{"action":"down","key":"key.keyboard.left.shift"},"image":null,"tick_before":4249,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:23:45+00:00","step":"f003","cmd":"mouse","request":{"action":"click","button":0,"x":372.5,"y":284.0},"image":null,"tick_before":4289,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:23:46+00:00","step":"f003","cmd":"raw-key","request":{"action":"up","key":"key.keyboard.left.shift"},"image":null,"tick_before":4308,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:23:47+00:00","step":"f003","cmd":"frame","request":{},"image":"f003.png","tick_before":4346,"tick_after":4365,"status":null}
+{"utc":"2026-12-30T19:23:58+00:00","step":"f004","cmd":"raw-key","request":{"action":"click","key":"key.keyboard.escape"},"image":null,"tick_before":4529,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:23:59+00:00","step":"f004","cmd":"frame","request":{},"image":"f004.png","tick_before":4609,"tick_after":4649,"status":null}
+{"utc":"2026-12-30T19:24:10+00:00","step":"f005","cmd":"key","request":{"action":"click","exact":false,"mapping":"key.use"},"image":null,"tick_before":4775,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:24:11+00:00","step":"f005","cmd":"frame","request":{},"image":"f005.png","tick_before":4828,"tick_after":4869,"status":null}
+{"utc":"2026-12-30T19:24:22+00:00","step":"f006","cmd":"mouse","request":{"action":"click","button":0,"x":318.5,"y":199.0},"image":null,"tick_before":5009,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:24:23+00:00","step":"f006","cmd":"frame","request":{},"image":"f006.png","tick_before":5066,"tick_after":5089,"status":null}
+{"utc":"2026-12-30T19:24:52+00:00","step":"post","cmd":"command","request":{"command":"data get block 38 -60 40"},"image":null,"tick_before":5619,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:24:53+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":5639,"tick_after":5649,"status":null}
+{"utc":"2026-12-30T19:24:54+00:00","step":"post","cmd":"command","request":{"command":"data get block 38 -60 41"},"image":null,"tick_before":5669,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:24:55+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":5689,"tick_after":5696,"status":null}
+{"utc":"2026-12-30T19:24:56+00:00","step":"post","cmd":"command","request":{"command":"data get block 39 -60 41"},"image":null,"tick_before":5702,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:24:57+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":5711,"tick_after":5716,"status":null}
+{"utc":"2026-12-30T19:24:57+00:00","step":"post","cmd":"command","request":{"command":"data get block 39 -58 41"},"image":null,"tick_before":5724,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:24:58+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":5734,"tick_after":5739,"status":null}
+{"utc":"2026-12-30T19:24:58+00:00","step":"post","cmd":"command","request":{"command":"data get block 39 -60 42"},"image":null,"tick_before":5744,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:24:59+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":5754,"tick_after":5760,"status":null}
+{"utc":"2026-12-30T19:24:59+00:00","step":"post","cmd":"command","request":{"command":"data get block 38 -60 42"},"image":null,"tick_before":5764,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:25:00+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":5775,"tick_after":5780,"status":null}
+{"utc":"2026-12-30T19:25:00+00:00","step":"post","cmd":"command","request":{"command":"data get block 38 -60 39"},"image":null,"tick_before":5783,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:25:01+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":5795,"tick_after":5805,"status":null}
+{"utc":"2026-12-30T19:25:01+00:00","step":"post","cmd":"command","request":{"command":"data get entity @s Inventory"},"image":null,"tick_before":5811,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:25:02+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":5824,"tick_after":5830,"status":null}
+{"utc":"2026-12-30T19:25:03+00:00","step":"post","cmd":"command","request":{"command":"data get entity @s UUID"},"image":null,"tick_before":5835,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:25:04+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":5851,"tick_after":5857,"status":null}
+{"utc":"2026-12-30T19:25:04+00:00","step":"post","cmd":"command","request":{"command":"execute if entity @s[gamemode=survival] unless entity @e[type=item,distance=..14] if block 39 -58 41 create:mechanical_press if block 39 -60 41 create:depot"},"image":null,"tick_before":5863,"tick_after":null,"status":200}
+{"utc":"2026-12-30T19:25:05+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":5871,"tick_after":5877,"status":null}
+{"utc":"2026-12-30T19:25:17+00:00","step":"shutdown","cmd":"close","request":{},"image":null,"tick_before":6119,"tick_after":null,"status":200}

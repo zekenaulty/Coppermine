@@ -1,0 +1,10 @@
+from stage import *
+assert (S/'done').exists() and not (S/'enabled').exists()
+assert (S/'locked').exists() and (E/'01b.txt').exists() and not (O/'input').exists()
+snap('end')
+(S/'messages.jsonl').touch(exist_ok=False)
+for m in s.chat_since(int((S/'mark').read_text())):
+    save('messages.jsonl',m)
+# Query only after the unaided account has been sealed. Keep the last menu as the player left it.
+d=data('post')
+for k in d:print(k,len(d[k]))

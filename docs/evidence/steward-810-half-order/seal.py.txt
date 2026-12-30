@@ -1,0 +1,34 @@
+from direct import *
+a=sys.argv[1]
+assert a in ('01a','01b')
+r=O/(a+'.txt')
+assert r.exists() and not (E/r.name).exists()
+assert digest(O/'01.png')==digest(Q/'initial.png')
+gate=S/'enabled'
+if a=='01b':
+    assert (E/'01a.txt').is_file()
+    if gate.exists():lock()
+    assert (S/'locked').is_file()
+else:
+    assert not gate.exists() and not (S/'locked').exists() and not (S/'input.jsonl').exists()
+    assert not (S/'raw.jsonl').exists()
+    assert s.status()['input_isolation']['enabled']
+    p=state()
+    last=json.loads((S/'bounds.jsonl').read_text().splitlines()[-1])
+    assert last[0]=='start' and last[1]['player']==p['player'] and p['screen'].endswith('ArtisanGolemScreen')
+shutil.copyfile(r,E/r.name)
+assert digest(r)==digest(E/r.name)
+filetime=datetime.datetime.fromtimestamp(r.stat().st_mtime,datetime.timezone.utc).isoformat(timespec='milliseconds')
+stamp=now()
+items=(S/'input.jsonl').read_text().splitlines() if (S/'input.jsonl').exists() else []
+frame=json.loads(items[-1])['frame'] if items else 'initial.png'
+row=[a,filetime,stamp,digest(r),len(items),frame,digest(Q/frame)]
+with (E/'seals.tsv').open('a') as f:
+    if a=='01a':print('record','file_utc','sealed_utc','sha256','inputs','last_frame','frame_sha256',sep='\t',file=f)
+    print(*row,sep='\t',file=f)
+print(row)
+if a=='01a':
+    time.sleep(.015)
+    save('windows.jsonl',['open',now()])
+    gate.write_text('01')
+print((S/'windows.jsonl').read_text())
