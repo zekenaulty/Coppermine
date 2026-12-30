@@ -21,17 +21,22 @@ public final class WaterMillPlan {
     private WaterMillPlan() {}
 
     private static final class Layout {
-        static final ConstructionPlan TARGET = build();
+        static final ConstructionPlan TARGET = build(false);
+        static final ConstructionPlan FLOOR = build(true);
     }
 
     static ConstructionPlan target() { return Layout.TARGET; }
 
-    private static ConstructionPlan build() {
+    static ConstructionPlan target(boolean floorMill) { return floorMill ? Layout.FLOOR : Layout.TARGET; }
+
+    private static ConstructionPlan build(boolean floorMill) {
         var cells = new LinkedHashMap<BlockPos, ConstructionPlan.Cell>();
-        for (var cell : ConstructionPlan.preset("MILL_HOUSE", false, false).cells()) cells.put(cell.offset(), cell);
+        for (var cell : ConstructionPlan.preset("MILL_HOUSE", false, false, floorMill).cells()) cells.put(cell.offset(), cell);
         // Facing south, local right is west. The crank and the two former rear openings change.
         var cog = AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y);
-        for (int z : List.of(2, 3)) put(cells, 1, 1, z, 'G', cog);
+        if (!floorMill) {
+            for (int z : List.of(2, 3)) put(cells, 1, 1, z, 'G', cog);
+        }
         put(cells, 1, 2, 3, 'v', AllBlocks.GEARBOX.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
         put(cells, 1, 2, 4, 's', AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
         put(cells, 1, 2, 5, 'w', AllBlocks.WATER_WHEEL.getDefaultState().setValue(BlockStateProperties.FACING, Direction.SOUTH));
@@ -108,14 +113,14 @@ public final class WaterMillPlan {
 
     static boolean ready(ServerLevel level, WorkshopLot lot) {
         if (level.dimensionType().ultraWarm()) return false;
-        for (var cell : target().oriented(lot.forward())) {
+        for (var cell : target(lot.floorMill()).oriented(lot.forward())) {
             var pos = lot.ground().offset(cell.offset());
             if (!level.hasChunkAt(pos) || !cell.matches(level, pos)) return false;
         }
         return true;
     }
 
-    /** Protected additions are blockers. The one expected removal is the starter's downward crank. */
+    /** Protected additions are blockers. The one expected removal is the starter's crank. */
     public static boolean starterCrank(WorkshopLot lot, BlockPos pos, BlockState state) {
         return starterCrank(lot, pos, state, VillageBlueprint.MILL_HOUSE.name());
     }
@@ -123,13 +128,15 @@ public final class WaterMillPlan {
     public static boolean starterCrank(WorkshopLot lot, BlockPos pos, BlockState state, String design) {
         var family = ConstructionPlan.works(design);
         if (lot == null || family == null || !family.workshop() || !AllBlocks.HAND_CRANK.has(state)) return false;
+        if (lot.floorMill() && family == VillageBlueprint.MILL_HOUSE)
+            return lot.drive(family).equals(pos) && state.getValue(BlockStateProperties.FACING) == Direction.UP;
         boolean down = family == VillageBlueprint.MILL_HOUSE || family == VillageBlueprint.MIX_HOUSE;
         return lot.drive(family).equals(pos) && state.getValue(BlockStateProperties.FACING)
             == (down ? Direction.DOWN : lot.forward().getClockWise());
     }
 
     static ListTag survey(ServerLevel level, WorkshopLot lot) {
-        return survey(level, lot, WorkshopPlan.of(VillageBlueprint.MILL_HOUSE, 2, "water"));
+        return survey(level, lot, WorkshopPlan.of(VillageBlueprint.MILL_HOUSE, 2, "water", lot.floorMill()));
     }
 
     static ListTag survey(ServerLevel level, WorkshopLot lot, WorkshopPlan upgrade) {

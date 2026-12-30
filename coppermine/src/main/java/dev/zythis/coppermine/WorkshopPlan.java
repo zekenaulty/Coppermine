@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** One cumulative retrofit. Its only coordinate system is the registered starter's lot. */
-record WorkshopPlan(VillageBlueprint family, int stage, String branch, ConstructionPlan plan, List<Proof> proofs) {
-    private record Key(VillageBlueprint family, int stage, String branch) {}
+record WorkshopPlan(VillageBlueprint family, int stage, String branch, ConstructionPlan plan, List<Proof> proofs, boolean floorMill) {
+    private record Key(VillageBlueprint family, int stage, String branch, boolean floorMill) {}
     private record Orientation(Key plan, Direction forward) {}
     private static final Map<Orientation, List<ConstructionPlan.Cell>> ORIENTED = new ConcurrentHashMap<>();
     private static final Map<Key, WorkshopPlan> PLANS = new ConcurrentHashMap<>();
@@ -50,24 +50,30 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
     }
 
     static WorkshopPlan of(VillageBlueprint family, int stage, String branch) {
+        return of(family, stage, branch, false);
+    }
+
+    static WorkshopPlan of(VillageBlueprint family, int stage, String branch, boolean floorMill) {
+        if (floorMill && family != VillageBlueprint.MILL_HOUSE) throw new IllegalArgumentException("Only mills have a floor variant");
         if (stage < 2 || !valid(family, stage, branch)) throw new IllegalArgumentException("Unknown workshop upgrade");
-        return PLANS.computeIfAbsent(new Key(family, stage, branch), WorkshopPlan::build);
+        return PLANS.computeIfAbsent(new Key(family, stage, branch, floorMill), WorkshopPlan::build);
     }
 
     static WorkshopPlan read(CompoundTag ticket) {
         // Existing #799 guides lack Target and Branch. Their persisted attempt and water trial stay valid.
         if (!ticket.contains("Target")) return of(VillageBlueprint.MILL_HOUSE, 2, "water");
         var family = WorkshopLot.family(ticket);
+        if (ticket.contains("LayoutVersion") && !WorkshopLot.knownLayout(family, ticket)) return null;
         int stage = ticket.getInt("Target");
         String branch = ticket.getString("Branch");
-        return stage >= 2 && valid(family, stage, branch) ? of(family, stage, branch) : null;
+        return stage >= 2 && valid(family, stage, branch) ? of(family, stage, branch, WorkshopLot.floorMill(ticket)) : null;
     }
 
     boolean originalMill() { return family == VillageBlueprint.MILL_HOUSE && stage == 2; }
 
     boolean ready(ServerLevel level, WorkshopLot lot) {
-        if (level.dimensionType().ultraWarm()) return false;
-        var key = new Orientation(new Key(family, stage, branch), lot.forward());
+        if (floorMill != lot.floorMill() || level.dimensionType().ultraWarm()) return false;
+        var key = new Orientation(new Key(family, stage, branch, floorMill), lot.forward());
         for (var cell : ORIENTED.computeIfAbsent(key, k -> plan.oriented(k.forward))) {
             var pos = lot.ground().offset(cell.offset());
             if (!level.hasChunkAt(pos) || !cell.matches(level, pos)) return false;
@@ -77,7 +83,7 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
 
     static BlockPos anchor(WorkshopLot lot, VillageBlueprint family) {
         return switch (family) {
-            case MILL_HOUSE -> lot.local(1, 2, 2);
+            case MILL_HOUSE -> lot.local(1, lot.floorMill() ? 1 : 2, 2);
             case PRESS_HOUSE, MIX_HOUSE -> lot.local(1, 3, 2);
             case SAWMILL -> lot.local(1, 1, 2);
             case WASH_HOUSE, BLAST_HOUSE -> lot.local(3, 1, 2);
@@ -105,15 +111,15 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
         var family = key.family;
         var b = new Builder();
         boolean mill = family == VillageBlueprint.MILL_HOUSE;
-        var start = mill ? WaterMillPlan.target() : ConstructionPlan.preset(family.name(), false, false);
+        var start = mill ? WaterMillPlan.target(key.floorMill) : ConstructionPlan.preset(family.name(), false, false);
         for (var c : start.cells()) b.cells.put(c.offset(), c);
         switch (family) {
-            case MILL_HOUSE -> b.proof(1, 2, 2, "grinding");
+            case MILL_HOUSE -> b.proof(1, key.floorMill ? 1 : 2, 2, "grinding");
             case WASH_HOUSE, BLAST_HOUSE -> WorkshopFanDrive.add(b, family);
             default -> WorkshopDrives.add(b, family);
         }
         if (key.stage >= 3) {
-            WorkshopBays.ports(b, family);
+            WorkshopBays.ports(b, family, key.floorMill);
             WorkshopArchitecture.front(b, family);
         }
         if (key.stage >= 4) {
@@ -125,7 +131,7 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
             WorkshopArchitecture.annex(b, family, top, key.branch);
         }
         var plan = new ConstructionPlan(name(family, key.stage, key.branch), List.copyOf(b.cells.values()));
-        return new WorkshopPlan(family, key.stage, key.branch, plan, List.copyOf(b.proofs));
+        return new WorkshopPlan(family, key.stage, key.branch, plan, List.copyOf(b.proofs), key.floorMill);
     }
 
     static final class Builder {

@@ -28,11 +28,11 @@ final class WorkshopSpecialists {
     // record so promotion needs no scan, serialized capability or update to unrelated machines.
     void index(String key, CompoundTag record) {
         if (!record.hasUUID("BuildingId") || !record.getUUID("BuildingId").toString().equals(key)
-                || !record.contains("Ground", Tag.TAG_LONG) || record.getInt("LayoutVersion") != 1) return;
+                || !record.contains("Ground", Tag.TAG_LONG)) return;
         var family = ConstructionPlan.works(record.getString("Family"));
         var facing = Direction.byName(record.getString("Facing"));
-        if (family == null || !family.workshop() || facing == null || !facing.getAxis().isHorizontal()) return;
-        var lot = WorkshopLot.of(family, BlockPos.of(record.getLong("Ground")), facing);
+        if (family == null || !family.workshop() || !WorkshopLot.knownLayout(family, record) || facing == null || !facing.getAxis().isHorizontal()) return;
+        var lot = WorkshopLot.of(family, BlockPos.of(record.getLong("Ground")), facing, WorkshopLot.floorMill(record));
         var bounds = lot.bounds();
         if (!record.hasUUID("Builder") || !record.contains("Drive", Tag.TAG_LONG)
                 || record.getLong("Drive") != lot.drive(family).asLong()
@@ -120,7 +120,7 @@ final class WorkshopSpecialists {
         var branch = site.record.getString("Branch");
         if (!WorkshopPlan.valid(site.family, 5, branch)) return false;
         // Includes unloaded cells, blast guards, actual shaft, water and crew links.
-        return WorkshopTrial.check(level, site.lot, WorkshopPlan.of(site.family, 5, branch), false).isEmpty();
+        return WorkshopTrial.check(level, site.lot, WorkshopPlan.of(site.family, 5, branch, site.lot.floorMill()), false).isEmpty();
     }
 
     static boolean standardRoll(List<ProcessingOutput> results, net.minecraft.resources.ResourceLocation product) {

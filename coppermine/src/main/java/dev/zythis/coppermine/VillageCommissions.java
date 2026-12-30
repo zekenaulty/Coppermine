@@ -215,7 +215,7 @@ final class VillageCommissions {
                 if (!family.name().equals(record.getString("Family")) || !record.contains("Ground", 4)) continue;
                 var facing = net.minecraft.core.Direction.byName(record.getString("Facing"));
                 if (facing == null || !facing.getAxis().isHorizontal()) continue;
-                var lot = WorkshopLot.of(family, BlockPos.of(record.getLong("Ground")), facing);
+                var lot = WorkshopLot.of(family, BlockPos.of(record.getLong("Ground")), facing, WorkshopLot.floorMill(record));
                 if (!WorkshopPlan.anchor(lot, family).equals(machine)) continue;
                 if (found != null || !record.hasUUID("BuildingId") || !key.equals(record.getUUID("BuildingId").toString())
                         || !record.contains("Drive", 4) || record.getLong("Drive") != lot.drive(family).asLong())
@@ -510,7 +510,7 @@ final class VillageCommissions {
             Copperline.say(player, "The receiving depot calls for 180 village reputation.");
             return 0;
         }
-        var cells = plan.cells(anchor, direction);
+        var cells = plan.cells(anchor, direction, WorkshopLot.floorMill(data.getCompound(VillageBoard.PENDING)));
         if (!validPlot(player, cells)) return 0;
         var covered = footprint(player, plan, anchor.below(), direction, cells);
         if (covered == null) return 0;
@@ -563,8 +563,9 @@ final class VillageCommissions {
         return VillageBlueprint.valueOf(project.getString("Plan"));
     }
 
-    private static java.util.List<VillageBlueprint.Cell> cells(CompoundTag project) {
-        return plan(project).cells(BlockPos.of(project.getLong("Anchor")), Direction.byName(project.getString("Facing")));
+    static java.util.List<VillageBlueprint.Cell> cells(CompoundTag project) {
+        return plan(project).cells(BlockPos.of(project.getLong("Anchor")), Direction.byName(project.getString("Facing")),
+            WorkshopLot.floorMill(project.getCompound(Blueprints.PAPER)));
     }
 
     private static int describe(ServerPlayer player) {
@@ -633,7 +634,8 @@ final class VillageCommissions {
         var guidance = commissionMarks(player, plan.skill, project.getInt("Marks"));
         player.giveExperiencePoints(plan.xp);
         plots.putLongArray(player.getUUID() + "/" + plan.name(), cells.stream().mapToLong(cell -> cell.pos().asLong()).toArray());
-        var lot = WorkshopLot.of(plan, Blueprints.ground(project), Blueprints.facing(project));
+        var lot = WorkshopLot.of(plan, Blueprints.ground(project), Blueprints.facing(project),
+            WorkshopLot.floorMill(project.getCompound(Blueprints.PAPER)));
         if (lot != null) lot.record(player, plan, project, id);
         registry.setDirty();
         Copperline.say(player, plan.title + " accepted · " + receipt + " · +" + plan.xp

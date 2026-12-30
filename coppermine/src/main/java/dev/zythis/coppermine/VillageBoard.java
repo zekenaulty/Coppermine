@@ -46,7 +46,7 @@ final class VillageBoard {
 
     private static final Map<String, String> OBJECTIVES = Map.ofEntries(
         Map.entry("walk", "Build a lit footpath from the plan on a fresh plot."),
-        Map.entry("mill_house", "Build a 4×4 mill. Fit the crank underneath. Drop wheat in the top, turn, then use the mill to collect flour. A 9×9 plot leaves room to grow."),
+        Map.entry("mill_house", "Build a 4×4 mill. Follow your sheet for the crank. Drop wheat onto the Millstone, turn and collect empty-handed. Reserve a 9×9 lot."),
         Map.entry("press_house", "Build a 4×4 press. Leave one gap over the depot. Put copper on it and crank the side shaft for a sheet. Allow a 9×9 plot."),
         Map.entry("mix_house", "Build a 4×4 mixer. Crank beneath the small upright cog. Mix sand, gravel and a clay ball in the basin for two dirt. Allow a 9×9 plot."),
         Map.entry("sawmill", "Build a 4×4 sawmill. Face the blade up with the crank on its right. Drop an oak log onto the saw, crank and feed the stripped log back for planks."),
@@ -234,11 +234,9 @@ final class VillageBoard {
     }
 
     private static String worksProgress(ServerLevel level, CompoundTag project) {
-        var plan = VillageBlueprint.valueOf(project.getString("Plan"));
-        var anchor = BlockPos.of(project.getLong("Anchor"));
         String place = "Plot at " + Blueprints.ground(project).toShortString() + " facing " + project.getString("Facing");
         if (!project.getString("Dimension").equals(level.dimension().location().toString())) return place + " · in another world";
-        var cells = plan.cells(anchor, Direction.byName(project.getString("Facing")));
+        var cells = VillageCommissions.cells(project);
         if (cells.stream().anyMatch(cell -> !level.hasChunkAt(cell.pos()))) return place;
         long done = cells.stream().filter(cell -> VillageBlueprint.matches(level, cell)).count();
         return place + " · " + done + " of " + cells.size() + " blocks match. Return to a resident for inspection.";
@@ -331,6 +329,11 @@ final class VillageBoard {
         }
         var pending = new CompoundTag();
         pending.putString("Job", id);
+        // Reissuing an older job must keep its drawing, even if the resident changes.
+        var prior = ledger.getCompound(PENDING);
+        if (works(id) == VillageBlueprint.MILL_HOUSE
+                && (!id.equals(prior.getString("Job")) || WorkshopLot.floorMill(prior)))
+            pending.putInt("LayoutVersion", 2);
         pending.putString("Village", listing.village());
         pending.putString("Dimension", dimension);
         pending.putUUID("Requester", job.contact().getUUID());

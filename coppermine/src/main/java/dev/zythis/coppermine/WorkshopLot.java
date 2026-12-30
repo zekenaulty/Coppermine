@@ -10,16 +10,34 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /** Coordinates are measured right, up and forward from the clicked corner. The door stays on the street. */
-public record WorkshopLot(BlockPos ground, Direction forward, int height) {
+public record WorkshopLot(BlockPos ground, Direction forward, int height, boolean floorMill) {
     public static final int WIDTH = 9, ENTRY = 2;
     private static final String ID = "BuildingId";
 
     static WorkshopLot of(VillageBlueprint plan, BlockPos ground, Direction forward) {
-        return plan == null || !plan.workshop() ? null : new WorkshopLot(ground, forward, plan == VillageBlueprint.MILL_HOUSE ? 16 : 9);
+        return of(plan, ground, forward, false);
+    }
+
+    static WorkshopLot of(VillageBlueprint plan, BlockPos ground, Direction forward, boolean floorMill) {
+        return plan == null || !plan.workshop() ? null : new WorkshopLot(ground, forward, plan == VillageBlueprint.MILL_HOUSE ? 16 : 9,
+            plan == VillageBlueprint.MILL_HOUSE && floorMill);
+    }
+
+    // Unversioned starter papers and trial tags predate floor mills.
+    static boolean floorMill(CompoundTag tag) { return tag.getInt("LayoutVersion") == 2; }
+
+    int version() { return floorMill ? 2 : 1; }
+
+    static boolean knownLayout(VillageBlueprint family, CompoundTag record) {
+        return record.getInt("LayoutVersion") == 1 || family == VillageBlueprint.MILL_HOUSE && floorMill(record);
     }
 
     static VillageBlueprint family(CompoundTag ticket) {
         return ConstructionPlan.works(ticket.getString(ticket.contains("Job") ? "Job" : "Design"));
+    }
+
+    public static WorkshopLot preview(CompoundTag design, BlockPos ground, Direction forward) {
+        return of(family(design), ground, forward, floorMill(design));
     }
 
     public static WorkshopLot preview(String design, BlockPos ground, Direction forward) {
@@ -39,7 +57,7 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height) {
 
     // The hand crank marks the removable drive coupling on each starter.
     BlockPos drive(VillageBlueprint plan) {
-        return plan.cells(ground.above(), forward).stream().filter(c -> c.symbol() == 'K' || c.symbol() == 'X')
+        return plan.cells(ground.above(), forward, floorMill).stream().filter(c -> "KXY".indexOf(c.symbol()) >= 0)
             .findFirst().orElseThrow().pos();
     }
 
@@ -79,7 +97,7 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height) {
         data.putString("Family", plan.name());
         data.putString("Branch", "manual");
         data.putInt("Stage", 1);
-        data.putInt("LayoutVersion", 1);
+        data.putInt("LayoutVersion", version());
         data.putLong("Ground", ground.asLong());
         data.putString("Facing", forward.getName());
         data.putLong("Entrance", local(ENTRY, 0, 0).asLong());

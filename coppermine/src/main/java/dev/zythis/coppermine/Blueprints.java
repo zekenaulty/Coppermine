@@ -259,6 +259,7 @@ public final class Blueprints {
         if (!ticket.contains("Job")) return ticket;
         var design = new CompoundTag();
         design.putString("Design", ticket.getString("Job"));
+        if (WorkshopLot.floorMill(ticket)) design.putInt("LayoutVersion", 2);
         return design;
     }
 
@@ -309,7 +310,7 @@ public final class Blueprints {
         var ledger = VillageCommissions.ledger(player);
         if (plot == ledger.getCompound(PERSONAL)) {
             var family = WorkshopLot.family(ticket);
-            var lot = WorkshopLot.of(family, anchor, direction);
+            var lot = WorkshopLot.of(family, anchor, direction, WorkshopLot.floorMill(ticket));
             if (lot != null) {
                 // An unfinished guide never locks land. A neighbor may have finished first.
                 var area = lot.accessible(player, true);

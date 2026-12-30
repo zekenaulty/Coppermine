@@ -99,6 +99,7 @@ public final class SchematicShelf {
         if (ledger.getCompound(Blueprints.LEARNED).getBoolean(key)) {
             var preset = new CompoundTag();
             preset.putString("Design", key);
+            if (ConstructionPlan.works(key) == VillageBlueprint.MILL_HOUSE) preset.putInt("LayoutVersion", 2);
             return preset;
         }
         return ledger.getCompound(SURVEYS).getCompound(key);
