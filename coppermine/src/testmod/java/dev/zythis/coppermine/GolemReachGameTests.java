@@ -1,9 +1,14 @@
 package dev.zythis.coppermine;
 
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.*;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -91,5 +96,109 @@ public class GolemReachGameTests {
         g.fetchFromReach(t,List.of(Ingredient.of(Items.WATER_BUCKET)));
         h.assertTrue(t.countItem(Items.WATER_BUCKET)==1&&t.countItem(Items.BUCKET)==0,"bucket not filled at the spring");
         h.succeed();
+    }
+
+    private static ArtisanGolemMenu inspect(GameTestHelper h, ArtisanGolemEntity artisan) {
+        var player = VillageBoardGameTests.viewer(h.getLevel(), "Inspector");
+        player.setPos(artisan.getBlockPos().west().getBottomCenter());
+        var menu = new ArtisanGolemMenu(1, player.getInventory(), artisan);
+        player.containerMenu = menu;
+        return menu;
+    }
+
+    @GameTest(template="test_room", timeoutTicks=240)
+    public static void artisanPickupReportNamesOnlyTheAcceptedSourceAndExpires(GameTestHelper h) {
+        var table = WorkshopPlanningGameTests.table(h, new BlockPos(3, 2, 3));
+        var artisan = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        artisan.select(new ItemStack(CoordinatorContent.LEDGER.get()), null);
+        var menu = inspect(h, artisan);
+        var at = artisan.getBlockPos().east().above();
+        h.getLevel().setBlockAndUpdate(at, AllBlocks.DEPOT.getDefaultState());
+        var depot = (DepotBlockEntity) h.getLevel().getBlockEntity(at);
+        var brass = new ItemStack(AllItems.BRASS_INGOT.get());
+        brass.set(DataComponents.CUSTOM_NAME, Component.literal("private ingot"));
+        depot.setHeldItem(brass);
+        var other = chest(h, artisan.getBlockPos().east());
+        other.setItem(0, new ItemStack(Items.APPLE));
+        h.assertTrue(artisan.fetchFromReach(table, List.of(Ingredient.of(brass.getItem()))) == 1
+                && depot.getHeldItem().isEmpty() && table.physicalSupply(brass) == 1, "wrong direct transfer");
+        menu.broadcastChanges();
+        var lines = menu.workReport();
+        h.assertTrue(lines.getFirst().getString().contains("Order Ledger")
+                && lines.getLast().getString().equals("Last direct pickup · Brass Ingot from Depot")
+                && artisan.workReport().size() + 1 == lines.size(), "unexpected inspected report " + lines);
+        h.assertTrue(inspect(h, artisan).workReport().equals(lines), "reopening lost the observation");
+        h.runAfterDelay(201, () -> {
+            menu.broadcastChanges();
+            h.assertTrue(menu.workReport().equals(artisan.workReport()), "pickup lingered");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template="test_room", timeoutTicks=30)
+    public static void artisanPickupReportUsesLastPortEvenWhenStacksMerge(GameTestHelper h) {
+        var table = WorkshopPlanningGameTests.table(h, new BlockPos(3, 2, 3));
+        var artisan = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        var at = artisan.getBlockPos().east();
+        var first = chest(h, at);
+        first.setItem(0, new ItemStack(Items.IRON_INGOT));
+        h.getLevel().setBlockAndUpdate(at.above(), AllBlocks.DEPOT.getDefaultState());
+        var last = (DepotBlockEntity) h.getLevel().getBlockEntity(at.above());
+        last.setHeldItem(new ItemStack(Items.IRON_INGOT));
+        var iron = Ingredient.of(Items.IRON_INGOT);
+        h.assertTrue(artisan.fetchFromReach(table, List.of(iron, iron)) == 2 && first.isEmpty()
+                && last.getHeldItem().isEmpty() && table.countItem(Items.IRON_INGOT) == 2, "expected both ports");
+        var menu = inspect(h, artisan);
+        h.assertTrue(menu.workReport().getLast().getString().equals("Last direct pickup · Iron Ingot from Depot"),
+                "lost the source when combining stacks");
+        var distant = VillageBoardGameTests.viewer(h.getLevel(), "Away");
+        distant.setPos(at.east(16).getBottomCenter());
+        var invalid = new ArtisanGolemMenu(2, distant.getInventory(), artisan);
+        h.assertTrue(!invalid.stillValid(distant) && invalid.workReport().equals(artisan.workReport()), "invalid viewer saw pickup");
+        artisan.select(ItemStack.EMPTY, null);
+        menu.broadcastChanges();
+        h.assertTrue(menu.workReport().equals(artisan.workReport()), "cleared order kept pickup");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room", timeoutTicks=30)
+    public static void artisanPickupReportOmitsReturnedStock(GameTestHelper h) {
+        var table = WorkshopPlanningGameTests.table(h, new BlockPos(3, 2, 3));
+        var artisan = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        var store = chest(h, artisan.getBlockPos().east());
+        // The chest returns to the first free slot. A move from 8 to 0 proves the rejection path ran.
+        store.setItem(8, new ItemStack(Items.IRON_INGOT));
+        for (int i = 0; i < table.drawerSlots(); i++) {
+            var filler = new ItemStack(Items.PAPER);
+            filler.set(DataComponents.CUSTOM_NAME, Component.literal("group " + i));
+            table.depositDrawer(-1, filler, false);
+        }
+        h.assertTrue(table.occupiedDrawerGroups() == table.drawerSlots(), "drawer did not fill");
+        h.assertTrue(artisan.fetchFromReach(table, List.of(Ingredient.of(Items.IRON_INGOT))) == 0
+                && store.getItem(0).is(Items.IRON_INGOT) && store.getItem(8).isEmpty()
+                && store.countItem(Items.IRON_INGOT) == 1 && table.countItem(Items.IRON_INGOT) == 0, "return failed");
+        h.assertTrue(inspect(h, artisan).workReport().equals(artisan.workReport()), "reported returned item");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room", timeoutTicks=80)
+    public static void artisanPickupReportOmitsConduitDelivery(GameTestHelper h) {
+        var table = WorkshopPlanningGameTests.table(h, new BlockPos(3, 2, 3));
+        var artisan = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        var menu = inspect(h, artisan);
+        var at = table.getBlockPos().east();
+        var source = chest(h, at.east());
+        source.setItem(0, new ItemStack(AllItems.BRASS_SHEET.get()));
+        h.getLevel().setBlockAndUpdate(at, SolarThermalContent.CONDUIT.get().defaultBlockState());
+        var conduit = (CopperlineConduitEntity) h.getLevel().getBlockEntity(at);
+        conduit.port(ConduitDomain.ITEM, Direction.EAST).extract = true;
+        conduit.port(ConduitDomain.ITEM, Direction.WEST).insert = true;
+        conduit.portsChanged();
+        h.runAfterDelay(42, () -> {
+            menu.broadcastChanges();
+            h.assertTrue(source.isEmpty() && table.countItem(AllItems.BRASS_SHEET.get()) == 1, "sheet not delivered");
+            h.assertTrue(artisan.fetched() == 0 && menu.workReport().equals(artisan.workReport()), "reported conduit delivery");
+            h.succeed();
+        });
     }
 }
