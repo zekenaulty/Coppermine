@@ -1,0 +1,125 @@
+[
+  {
+    "us": 275083,
+    "event": "site",
+    "detail": {
+      "X": "-1120616, -36, 4016804",
+      "T": "-1120599, -35, 4016813",
+      "region": "r.-2189.7845.mca",
+      "gap": "-1120617, -36, 4016804"
+    }
+  },
+  {
+    "us": 281110,
+    "event": "consider X",
+    "detail": {
+      "ms": 280,
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": true,
+        "deadline": 9966,
+        "due": false
+      }
+    }
+  },
+  {
+    "us": 281153,
+    "event": "consider T",
+    "detail": {
+      "ms": 281,
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": false,
+        "deadline": 9976,
+        "due": false
+      }
+    }
+  },
+  {
+    "us": 658871,
+    "event": "end of observation",
+    "detail": {
+      "writes": 0,
+      "pair": {
+        "count": -1,
+        "floor": "minecraft:air",
+        "gap": "minecraft:air"
+      },
+      "readUs": 5202
+    }
+  },
+  {
+    "us": 658886,
+    "event": "finish",
+    "detail": {
+      "paid": false,
+      "tick": 1100
+    }
+  },
+  {
+    "us": 1471737,
+    "event": "write X",
+    "detail": true
+  },
+  {
+    "us": 1487964,
+    "event": "consider X",
+    "detail": {
+      "ms": 1488,
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": false,
+        "deadline": -1,
+        "due": true
+      }
+    }
+  },
+  {
+    "us": 1487979,
+    "event": "consider T",
+    "detail": {
+      "ms": 1488,
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": false,
+        "deadline": -1,
+        "due": true
+      }
+    }
+  },
+  {
+    "us": 1490794,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": true
+    }
+  },
+  {
+    "us": 1518790,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": true
+    }
+  },
+  {
+    "us": 1528202,
+    "event": "server stopped",
+    "detail": {
+      "writes": 1,
+      "pair": {
+        "count": -1,
+        "floor": "minecraft:air",
+        "gap": "minecraft:air"
+      },
+      "readUs": 1398
+    }
+  }
+]

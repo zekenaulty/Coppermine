@@ -1,0 +1,25 @@
+// Opt in only for this single GameTest. All resources and code stay in the disposable build.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def folder = p.findProperty('pavingScratch')
+    if (!p.shippingGame || !p.hasProperty('copperTests') || !folder)
+        throw new GradleException('Use replay.py in a fresh disposable checkout')
+    def scratch = p.file(folder)
+    def game = new File(scratch, 'game')
+    if (!scratch.isDirectory() || game.exists() || !new File(scratch, 'new-trial').isFile())
+        throw new GradleException('Expected fresh scratch directory')
+    p.sourceSets.main.java.srcDir('docs/evidence/paving-save-810/java')
+    p.layout.buildDirectory = p.file('build/paving-save-810')
+    p.tasks.named('compileCopperlineQuests').configure { enabled = false }
+    p.tasks.named('processResources').configure {
+        filesMatching('coppermine.gametest.mixins.json') {
+            filter { line -> line.replace('"GameTestServerMixin"', '"GameTestServerMixin","SaveChoice810","WriteReturn810"') }
+        }
+    }
+    p.neoForge.runs.named('gameTestServer') {
+        gameDirectory = game
+        systemProperty 'coppermine.gameTests', 'ordinary_save_810'
+        systemProperty 'coppermine.paving810', scratch.absolutePath
+        jvmArgument '-Xmx2400m'
+    }
+}

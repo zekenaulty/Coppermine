@@ -1,0 +1,538 @@
+[
+  {
+    "us": 308185,
+    "event": "site",
+    "detail": {
+      "X": "-7554552, -36, 6903732",
+      "gap": "-7554553, -36, 6903732",
+      "region": "r.-14755.13483.mca",
+      "T": "-7554535, -35, 6903741"
+    }
+  },
+  {
+    "us": 316601,
+    "event": "consider X",
+    "detail": {
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": true,
+        "deadline": 9947,
+        "due": false
+      },
+      "ms": 316
+    }
+  },
+  {
+    "us": 316625,
+    "event": "consider T",
+    "detail": {
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": false,
+        "deadline": 9954,
+        "due": false
+      },
+      "ms": 317
+    }
+  },
+  {
+    "us": 1727090,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": false
+    }
+  },
+  {
+    "us": 3607250,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": false
+    }
+  },
+  {
+    "us": 5084295,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": false
+    }
+  },
+  {
+    "us": 6556178,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": false
+    }
+  },
+  {
+    "us": 8359138,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": false
+    }
+  },
+  {
+    "us": 9863807,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": false
+    }
+  },
+  {
+    "us": 9946251,
+    "event": "consider X",
+    "detail": {
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": true,
+        "deadline": 9947,
+        "due": true
+      },
+      "ms": 9947
+    }
+  },
+  {
+    "us": 9948332,
+    "event": "selected X",
+    "detail": {
+      "ms": 9949,
+      "nextMs": 19947
+    }
+  },
+  {
+    "us": 9948705,
+    "event": "consider X",
+    "detail": {
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": false,
+        "deadline": 19947,
+        "due": false
+      },
+      "ms": 9949
+    }
+  },
+  {
+    "us": 9949451,
+    "event": "write X",
+    "detail": true
+  },
+  {
+    "us": 9954674,
+    "event": "disk",
+    "detail": {
+      "writes": 1,
+      "readUs": 5054,
+      "pair": {
+        "count": -1,
+        "floor": "minecraft:air",
+        "gap": "minecraft:air"
+      }
+    }
+  },
+  {
+    "us": 9955085,
+    "event": "consider T",
+    "detail": {
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": false,
+        "deadline": 9954,
+        "due": true
+      },
+      "ms": 9956
+    }
+  },
+  {
+    "us": 11450898,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": false
+    }
+  },
+  {
+    "us": 11984084,
+    "event": "stocked",
+    "detail": {
+      "artisan": "-7554535, -35, 6903742",
+      "available": 4,
+      "count": 68
+    }
+  },
+  {
+    "us": 11984786,
+    "event": "consider T",
+    "detail": {
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": true,
+        "deadline": 9954,
+        "due": true
+      },
+      "ms": 11985
+    }
+  },
+  {
+    "us": 11990750,
+    "event": "selected T",
+    "detail": {
+      "ms": 11991,
+      "nextMs": 21985
+    }
+  },
+  {
+    "us": 11992939,
+    "event": "write T",
+    "detail": true
+  },
+  {
+    "us": 11996880,
+    "event": "disk",
+    "detail": {
+      "writes": 2,
+      "readUs": 1919,
+      "pair": {
+        "count": 68,
+        "floor": "minecraft:air",
+        "gap": "minecraft:air"
+      }
+    }
+  },
+  {
+    "us": 11998217,
+    "event": "before",
+    "detail": {
+      "writes": 2,
+      "readUs": 1310,
+      "pair": {
+        "count": 68,
+        "floor": "minecraft:air",
+        "gap": "minecraft:air"
+      }
+    }
+  },
+  {
+    "us": 11999462,
+    "event": "advance",
+    "detail": {
+      "ms": 12000,
+      "tick": 44183
+    }
+  },
+  {
+    "us": 12015123,
+    "event": "paid",
+    "detail": {
+      "tick": 44183,
+      "count": 67,
+      "result": "Construction · 33 left · placed Stone Bricks at -7554552, -36, 6903732"
+    }
+  },
+  {
+    "us": 12015979,
+    "event": "consider X",
+    "detail": {
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": true,
+        "deadline": 19947,
+        "due": false
+      },
+      "ms": 12016
+    }
+  },
+  {
+    "us": 12015985,
+    "event": "consider T",
+    "detail": {
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": true,
+        "deadline": 21985,
+        "due": false
+      },
+      "ms": 12016
+    }
+  },
+  {
+    "us": 13101808,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": false
+    }
+  },
+  {
+    "us": 14687704,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": false
+    }
+  },
+  {
+    "us": 16298462,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": false
+    }
+  },
+  {
+    "us": 17840037,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": false
+    }
+  },
+  {
+    "us": 19659729,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": false
+    }
+  },
+  {
+    "us": 19946219,
+    "event": "consider X",
+    "detail": {
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": true,
+        "deadline": 19947,
+        "due": true
+      },
+      "ms": 19947
+    }
+  },
+  {
+    "us": 19948141,
+    "event": "selected X",
+    "detail": {
+      "ms": 19949,
+      "nextMs": 29947
+    }
+  },
+  {
+    "us": 19948776,
+    "event": "consider X",
+    "detail": {
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": false,
+        "deadline": 29947,
+        "due": false
+      },
+      "ms": 19949
+    }
+  },
+  {
+    "us": 19949282,
+    "event": "write X",
+    "detail": true
+  },
+  {
+    "us": 19950586,
+    "event": "disk",
+    "detail": {
+      "writes": 3,
+      "readUs": 1255,
+      "pair": {
+        "count": 68,
+        "floor": "minecraft:stone_bricks",
+        "gap": "minecraft:air"
+      }
+    }
+  },
+  {
+    "us": 21244427,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": false
+    }
+  },
+  {
+    "us": 21984044,
+    "event": "consider T",
+    "detail": {
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": true,
+        "deadline": 21985,
+        "due": true
+      },
+      "ms": 21985
+    }
+  },
+  {
+    "us": 21985541,
+    "event": "selected T",
+    "detail": {
+      "ms": 21986,
+      "nextMs": 31985
+    }
+  },
+  {
+    "us": 21986172,
+    "event": "consider T",
+    "detail": {
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": false,
+        "deadline": 31985,
+        "due": false
+      },
+      "ms": 21987
+    }
+  },
+  {
+    "us": 21986528,
+    "event": "write T",
+    "detail": true
+  },
+  {
+    "us": 21987493,
+    "event": "disk",
+    "detail": {
+      "writes": 4,
+      "readUs": 877,
+      "pair": {
+        "count": 67,
+        "floor": "minecraft:stone_bricks",
+        "gap": "minecraft:air"
+      }
+    }
+  },
+  {
+    "us": 23038536,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": false
+    }
+  },
+  {
+    "us": 24788194,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": false
+    }
+  },
+  {
+    "us": 26017169,
+    "event": "end of observation",
+    "detail": {
+      "writes": 4,
+      "readUs": 1595,
+      "pair": {
+        "count": 67,
+        "floor": "minecraft:stone_bricks",
+        "gap": "minecraft:air"
+      }
+    }
+  },
+  {
+    "us": 26017194,
+    "event": "finish",
+    "detail": {
+      "tick": 94375,
+      "paid": true
+    }
+  },
+  {
+    "us": 26571935,
+    "event": "consider X",
+    "detail": {
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": true,
+        "deadline": 29947,
+        "due": false
+      },
+      "ms": 26572
+    }
+  },
+  {
+    "us": 26722226,
+    "event": "write X",
+    "detail": true
+  },
+  {
+    "us": 26855445,
+    "event": "consider X",
+    "detail": {
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": false,
+        "deadline": -1,
+        "due": true
+      },
+      "ms": 26856
+    }
+  },
+  {
+    "us": 26855464,
+    "event": "consider T",
+    "detail": {
+      "gate": {
+        "accessible": true,
+        "ready": true,
+        "full": true,
+        "dirty": false,
+        "deadline": -1,
+        "due": true
+      },
+      "ms": 26856
+    }
+  },
+  {
+    "us": 26858570,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": true
+    }
+  },
+  {
+    "us": 26875044,
+    "event": "saveAllChunks",
+    "detail": {
+      "flush": true
+    }
+  },
+  {
+    "us": 26886649,
+    "event": "server stopped",
+    "detail": {
+      "writes": 5,
+      "readUs": 1064,
+      "pair": {
+        "count": 67,
+        "floor": "minecraft:stone_bricks",
+        "gap": "minecraft:air"
+      }
+    }
+  }
+]

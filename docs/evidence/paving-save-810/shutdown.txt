@@ -1,0 +1,12 @@
+[18:47:22] [modloading-worker-0/INFO] [co.si.cr.Create/]: Create 6.0.10 initializing! Commit hash: ac0c444d9828da3453ae8cc65338e8de063286fb
+[18:47:24] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[18:47:35] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+[18:47:40] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[18:47:44] [Server thread/INFO] [minecraft/GameTestServer]: 1 tests are now running at position -7554556, -59, 6903731!
+[18:47:44] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'ordinary_save_810:0' (1 tests)...
+[18:48:10] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+[18:48:10] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[18:48:11] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[18:48:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[18:48:11] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+BUILD SUCCESSFUL in 1m 10s
