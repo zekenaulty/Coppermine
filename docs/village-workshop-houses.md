@@ -26,6 +26,28 @@ The **Presswright's house** uses the toolsmith's L-shaped home and crossed oak g
 
 The Crusher wears a stone-grey apron and dust cap. The Presswright wears a copper-brown apron and green cap. Their corresponding zombie villager overlays are included, as are craftable job sites, block drops, mining tags and native points of interest. New residents can acquire the professions from the appropriate work site.
 
+### From Presswright to Order Ledger
+
+If your Brass Ingot disappears before the press moves, check the Artisan’s reach. It can take the ingot diagonally from the Depot. A filter only controls items passing through the conduit.
+
+Work from the aisle. Leave the press on its water drive. Use the two floor spaces between the Depot and the bed.
+
+| Height | Beside the Depot | Beside the bed |
+| --- | --- | --- |
+| Three blocks up | Vertical Gearbox | Leave clear |
+| Two up | Artisan Golem | Existing torch |
+| One up | **Leave this gap empty** | Project Table |
+| Depot level | Coppermine Conduit | Coppermine Conduit |
+
+1. Face the wall and crouch-place the gearbox under the roof, shafts toward the aisle and down. Mount an [Advanced Compact Water Mill](waterwheel-gearing.md#seal-the-water-in-advanced-and-industrial-mills) over the aisle with its shaft into the gearbox. Stand upright and right-click the mill empty-handed to select **64 RPM**.
+2. Place the bed-side conduit and the table above it facing the aisle. Place the [Artisan](advanced-refinery.md#artisan-golem) against the wall under the gearbox so it links to the table. Add the depot-side conduit.
+3. Use the Omni-Tool on the depot-side conduit. Select **Items** and the face touching the Depot. Switch **Insert filter** to [**Extract filter**](conduits.md#filters). Click one of your two Brass Ingots in **Samples** to copy it. Choose **Deny** and enable **From block**. Other items can pass, so dedicate the Depot to brass. On the second conduit enable **To block** facing up. Keep the default channels and table settings.
+4. Put one Precision Mechanism, one Book and one Electron Tube in the empty drawer. Drag **Order Ledger** from JEI to the Artisan’s target. Check **Crafting**. In its personal **Order** choose **Craft**, enter **1** and click **Apply**.
+
+**First ingot.** Put it on the Depot. The press makes a Brass Sheet that waits in the drawer with all three ingredients. The Artisan asks for one more sheet.
+
+**Second ingot.** Put it on the Depot. Once its sheet arrives, the Artisan spends both sheets and all three ingredients, leaves **one Order Ledger** in the drawer and stops.
+
 ## Other building repairs
 
 The Wash House gains a patinated copper awning edge, a viewing window, a lantern and a useful sign. The Blast House gains masonry forge piers, a brick flue, stone roof trim and entrance instructions. Their established fan and fluid arrangements stay in place.
