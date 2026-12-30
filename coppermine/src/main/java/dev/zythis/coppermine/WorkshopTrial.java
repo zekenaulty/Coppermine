@@ -116,12 +116,21 @@ final class WorkshopTrial {
     static String fittingIssue(ServerLevel level, WorkshopLot lot, VillageBlueprint family) {
         var plan = WorkshopPlan.of(family, 3, "automatic", lot.floorMill());
         if (!plan.ready(level, lot) || !powered(level, lot, family)) return "Restore the original automatic line and water power.";
-        for (var port : java.util.List.of(WorkshopBays.input(family, lot.floorMill()), WorkshopBays.output(family, lot.floorMill()))) {
-            if (!(level.getBlockEntity(port.at(lot)) instanceof PrecisionExtractorEntity funnel)
-                    || !funnel.enabledForFitting()) return "Enable both installed Precision Funnels.";
-        }
+        if (!(level.getBlockEntity(WorkshopBays.input(family, lot.floorMill()).at(lot)) instanceof PrecisionExtractorEntity feed)
+                || !(level.getBlockEntity(WorkshopBays.output(family, lot.floorMill()).at(lot)) instanceof PrecisionExtractorEntity output))
+            return "Both installed Precision Funnels must be present.";
         // The builder has already shipped a trial order. Keep later custom orders and filters intact.
-        return "";
+        return (fittingStop("Feed", feed) + " " + fittingStop("Output", output)).trim();
+    }
+
+    private static String fittingStop(String role, PrecisionExtractorEntity funnel) {
+        if (funnel.enabledForFitting()) return "";
+        return role + " funnel " + switch (funnel.policy.redstone) {
+            case WITH_SIGNAL -> "is waiting for a redstone signal.";
+            case WITHOUT_SIGNAL -> "is paused by a redstone signal.";
+            case ONE_BATCH_PER_PULSE -> "is waiting for a pulse.";
+            case ALWAYS -> "is stopped.";
+        };
     }
 
     static String check(ServerLevel level, WorkshopLot lot, WorkshopPlan plan, boolean starting) {

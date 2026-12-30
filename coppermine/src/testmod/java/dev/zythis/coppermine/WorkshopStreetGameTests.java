@@ -2,6 +2,7 @@ package dev.zythis.coppermine;
 
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import java.util.Comparator;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -15,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -48,6 +50,62 @@ public final class WorkshopStreetGameTests {
         return new Line(lot, plan, in, out,
             (BarrelBlockEntity) level.getBlockEntity(in.getBlockPos().relative(in.output().getOpposite())),
             (BarrelBlockEntity) level.getBlockEntity(out.getBlockPos().relative(out.output())));
+    }
+
+    private static void expectFitting(GameTestHelper h, Line line, String expected) {
+        String issue = WorkshopTrial.fittingIssue(h.getLevel(), line.lot, line.plan.family());
+        h.assertTrue(issue.equals(expected), "wrong port feedback, expected [" + expected + "], got [" + issue + "]");
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 300)
+    public static void fittingNamesTheStoppedPortsAndTheirSignalPolarity(GameTestHelper h) {
+        var level = h.getLevel();
+        var family = VillageBlueprint.PRESS_HOUSE;
+        var lot = WorkshopLot.of(family, h.absolutePos(new BlockPos(9, 1, 7)), Direction.SOUTH);
+        var press = install(h, lot, family, VillageBlueprint.DEPOT.reward.get(), AllItems.BRASS_SHEET.get());
+        h.startSequence().thenWaitUntil(() -> expectFitting(h, press, "")).thenExecute(() -> {
+            press.in.policy.redstone = ExtractionPolicy.Redstone.WITH_SIGNAL;
+            press.out.policy.redstone = ExtractionPolicy.Redstone.WITHOUT_SIGNAL;
+            expectFitting(h, press, "Feed funnel is waiting for a redstone signal.");
+            level.setBlockAndUpdate(press.out.getBlockPos().east(), Blocks.REDSTONE_TORCH.defaultBlockState());
+            expectFitting(h, press, "Feed funnel is waiting for a redstone signal. Output funnel is paused by a redstone signal.");
+            level.setBlockAndUpdate(press.in.getBlockPos().west(), Blocks.REDSTONE_TORCH.defaultBlockState());
+            expectFitting(h, press, "Output funnel is paused by a redstone signal.");
+            press.out.policy.redstone = ExtractionPolicy.Redstone.WITH_SIGNAL;
+            expectFitting(h, press, "");
+
+            press.in.policy.redstone = ExtractionPolicy.Redstone.WITHOUT_SIGNAL;
+            var machine = (KineticBlockEntity) level.getBlockEntity(WorkshopPlan.anchor(lot, family));
+            machine.setSpeed(0);
+            h.assertTrue(press.plan.ready(level, lot), "power fixture broke the structure");
+            expectFitting(h, press, "Restore the original automatic line and water power.");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 300)
+    public static void fittingChecksPulseStateWithoutConsumingTheBatch(GameTestHelper h) {
+        var level = h.getLevel();
+        var family = VillageBlueprint.PRESS_HOUSE;
+        var lot = WorkshopLot.of(family, h.absolutePos(new BlockPos(9, 1, 7)), Direction.SOUTH);
+        var press = install(h, lot, family, VillageBlueprint.DEPOT.reward.get(), AllItems.BRASS_SHEET.get());
+        var torch = press.in.getBlockPos().west();
+        h.startSequence().thenWaitUntil(() -> expectFitting(h, press, "")).thenExecute(() -> {
+            press.in.policy.redstone = ExtractionPolicy.Redstone.ONE_BATCH_PER_PULSE;
+            expectFitting(h, press, "Feed funnel is waiting for a pulse.");
+            level.setBlockAndUpdate(torch, Blocks.REDSTONE_TORCH.defaultBlockState());
+        }).thenIdle(3).thenExecute(() -> level.removeBlock(torch, false)).thenIdle(2).thenExecute(() -> {
+            // Empty supply leaves a pending pulse even after the signal falls.
+            press.out.policy.redstone = ExtractionPolicy.Redstone.ONE_BATCH_PER_PULSE;
+            expectFitting(h, press, "Output funnel is waiting for a pulse.");
+            press.out.buffer.add(new ItemStack(AllItems.BRASS_SHEET.get()));
+            expectFitting(h, press, "");
+            h.assertTrue(!level.hasNeighborSignal(press.in.getBlockPos()) && press.in.buffered() == 0
+                    && press.in.saveWithFullMetadata(level.registryAccess()).getBoolean("Pulse")
+                    && press.out.buffered() == 1, "fitting consumed the pending pulse or reserved sheet");
+            press.out.buffer.clear();
+            level.removeBlock(press.in.getBlockPos(), false);
+            expectFitting(h, press, "Restore the original automatic line and water power.");
+        }).thenSucceed();
     }
 
     private static MillUpgrade.Choice offer(ServerPlayer player, BlockPos at, int action) {
