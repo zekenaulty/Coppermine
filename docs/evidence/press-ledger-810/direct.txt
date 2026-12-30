@@ -1,0 +1,12 @@
+[20:18:49] [modloading-worker-0/INFO] [co.si.cr.Create/]: Create 6.0.10 initializing! Commit hash: ac0c444d9828da3453ae8cc65338e8de063286fb
+[20:18:50] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[20:18:59] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+[20:19:07] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[20:19:08] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'press_ledger_810:0' (1 tests)...
+[20:19:09] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 0 layout depot=6, 2, 5 table=south artisan=south+2 motor=above lever=false
+[20:19:09] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 60 rpm press=-8.0 artisan=64.0 depot=0 minecraft:air drawerIngot=0 sheets=0 others=1/1/1 pending=0 ledger=0 batches=0 Supply 2 × Brass Sheet to workshop stock
+[20:19:09] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 60 fed 1
+[20:19:09] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 81 raw ingot extracted depot=0 minecraft:air drawerIngot=1 sheets=0 others=1/1/1 pending=0 ledger=0 batches=0 Preparing Brass Sheet
+[20:19:09] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+[20:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 37s

@@ -1,0 +1,24 @@
+[20:18:06] [modloading-worker-0/INFO] [co.si.cr.Create/]: Create 6.0.10 initializing! Commit hash: ac0c444d9828da3453ae8cc65338e8de063286fb
+[20:18:08] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[20:18:17] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+[20:18:22] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[20:18:26] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'press_ledger_810:0' (1 tests)...
+[20:18:27] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 0 layout depot=6, 2, 5 table=south artisan=south+2 motor=above lever=true
+[20:18:27] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 0 pause
+[20:18:27] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 60 rpm press=-8.0 artisan=64.0 depot=0 minecraft:air drawerIngot=0 sheets=0 others=1/1/1 pending=0 ledger=0 batches=0 Paused by redstone
+[20:18:27] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 60 fed 1
+[20:18:27] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 186 pressed 1 depot=1 create:brass_sheet drawerIngot=0 sheets=0 others=1/1/1 pending=0 ledger=0 batches=0 Paused by redstone
+[20:18:27] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 226 release
+[20:18:27] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 241 first sheet arrived depot=0 minecraft:air drawerIngot=0 sheets=1 others=1/1/1 pending=0 ledger=0 batches=0 Supply 1 × Brass Sheet to workshop stock
+[20:18:27] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 341 wait confirmed depot=0 minecraft:air drawerIngot=0 sheets=1 others=1/1/1 pending=0 ledger=0 batches=0 Supply 1 × Brass Sheet to workshop stock
+[20:18:27] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 341 pause
+[20:18:27] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 361 fed 2
+[20:18:28] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 487 pressed 2 depot=1 create:brass_sheet drawerIngot=0 sheets=1 others=1/1/1 pending=0 ledger=0 batches=0 Paused by redstone
+[20:18:28] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 527 release
+[20:18:28] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 529 second sheet transferred depot=0 minecraft:air drawerIngot=0 sheets=0 others=0/0/0 pending=1 ledger=0 batches=0 Working · Crafting
+[20:18:28] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 529 paid depot=0 minecraft:air drawerIngot=0 sheets=0 others=0/0/0 pending=1 ledger=0 batches=0 Working · Crafting
+[20:18:28] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 561 finished depot=0 minecraft:air drawerIngot=0 sheets=0 others=0/0/0 pending=0 ledger=1 batches=1 Batch deposited
+[20:18:28] [Server thread/INFO] [de.zy.co.PressLedger810$Trial/]: PRESS810 681 stable depot=0 minecraft:air drawerIngot=0 sheets=0 others=0/0/0 pending=0 ledger=1 batches=1 Craft complete · 1 requested
+[20:18:28] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+[20:18:29] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 40s
