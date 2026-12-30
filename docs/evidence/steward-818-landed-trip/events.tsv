@@ -1,0 +1,122 @@
+utc	game_time_before	step	tester_request	bridge_action	detail	png_sha256
+2026-12-29T23:49:51+00:00	3901	start	-	frame	start.png	8019af7b4f36d89ccf5e4463c36d78969b25ae6f235ed98fd25f6219c3ebbc16
+2026-12-29T23:50:47+00:00	5017	f002	click 762 101	mouse	{"action":"click","button":0,"x":381.0,"y":50.5}	-
+2026-12-29T23:50:48+00:00	5036	f002	click 762 101	frame	f002.png	0c93b8abb872f46d36e275e60ed179f4fc9b80f46bb83a7d0b881617c9f2b722
+2026-12-29T23:50:53+00:00	5143	f003	move 600 207	mouse	{"action":"move","button":0,"x":300.0,"y":103.5}	-
+2026-12-29T23:50:54+00:00	5165	f003	move 600 207	frame	f003.png	969e9c14255087517bbb302c378ba0429d41ecabf915d6dd14fb69523f291841
+2026-12-29T23:51:01+00:00	5289	f004	key escape	raw-key	{"action":"click","key":"key.keyboard.escape"}	-
+2026-12-29T23:51:02+00:00	5309	f004	key escape	frame	f004.png	807b30cf8826592c519078e3788da6120884c7fece135f3b879bdd6dff5f7a86
+2026-12-29T23:51:07+00:00	5417	f005	look 43 2	look	{"pitch":2.0,"relative":true,"yaw":43.0}	-
+2026-12-29T23:51:08+00:00	5434	f005	look 43 2	frame	f005.png	bf4556d5999839caa0314545e909dae6526186257046072e85751c505721cb47
+2026-12-29T23:51:13+00:00	5544	f006	look 13 -4	look	{"pitch":-4.0,"relative":true,"yaw":13.0}	-
+2026-12-29T23:51:14+00:00	5561	f006	look 13 -4	frame	f006.png	ffd88eae01308f2c91ff9e3c221a11cf3cf47d2f7f5c655a31b5f6e0fd003fa8
+2026-12-29T23:51:20+00:00	5678	f007	right 640 360	mouse	{"action":"click","button":1,"x":320.0,"y":180.0}	-
+2026-12-29T23:51:21+00:00	5695	f007	right 640 360	frame	f007.png	3ccea424f325abfb8e8af1aaf03f412d623c42cbec270a155f83215cf5be295a
+2026-12-29T23:51:27+00:00	5819	f008	key escape	raw-key	{"action":"click","key":"key.keyboard.escape"}	-
+2026-12-29T23:51:28+00:00	5840	f008	key escape	frame	f008.png	6c8fca0cd16540fb236fcf836edb230c1da0259e4bee1ea2aef89ca71fc1a7e4
+2026-12-29T23:51:33+00:00	5943	f009	look -124 0	look	{"pitch":0.0,"relative":true,"yaw":-124.0}	-
+2026-12-29T23:51:34+00:00	5959	f009	look -124 0	frame	f009.png	5b01a4bf0413fccc68f80b7f02deb6d93ef333e69aa7b0c5e4f1260b0199dc91
+2026-12-29T23:51:39+00:00	6064	f010	walk w 12	key	{"action":"down","exact":false,"mapping":"key.forward"}	-
+2026-12-29T23:51:40+00:00	6080	f010	walk w 12	key	{"action":"up","exact":false,"mapping":"key.forward"}	-
+2026-12-29T23:51:41+00:00	6095	f010	walk w 12	frame	f010.png	f088fd195528355ad2f9ed7458346a02c7b1875608a79fb8be6d77f835c74259
+2026-12-29T23:51:46+00:00	6196	f011	right 640 360	mouse	{"action":"click","button":1,"x":320.0,"y":180.0}	-
+2026-12-29T23:51:47+00:00	6218	f011	right 640 360	frame	f011.png	a2c685642dba1dfb186480305006a7b68c15d6de96d205092dd1aa8dcc6d1301
+2026-12-29T23:51:55+00:00	6381	f012	click 750 102	mouse	{"action":"click","button":0,"x":375.0,"y":51.0}	-
+2026-12-29T23:51:56+00:00	6399	f012	click 750 102	frame	f012.png	d3092c8cc9ae59d0bf3715ff932db1cfd67a6da1928270594f6665a7a6e1fa3a
+2026-12-29T23:52:01+00:00	6502	f013	key escape	raw-key	{"action":"click","key":"key.keyboard.escape"}	-
+2026-12-29T23:52:02+00:00	6520	f013	key escape	frame	f013.png	7c3f106a9d09dd72538d1903c885a02ddb1ed79e223d7e2163ca88f83adf07d4
+2026-12-29T23:52:08+00:00	6646	f014	walk s 12	key	{"action":"down","exact":false,"mapping":"key.back"}	-
+2026-12-29T23:52:09+00:00	6661	f014	walk s 12	key	{"action":"up","exact":false,"mapping":"key.back"}	-
+2026-12-29T23:52:10+00:00	6677	f014	walk s 12	frame	f014.png	00734b95f85f4245c34cebc8f463233e021d1f35d3509e805152d74cf39dbac3
+2026-12-29T23:52:15+00:00	6779	f015	look 68 2	look	{"pitch":2.0,"relative":true,"yaw":68.0}	-
+2026-12-29T23:52:16+00:00	6797	f015	look 68 2	frame	f015.png	4a019743dbeb19d10e6f45951581551822c14c45d744ab10a1bc293a095e0b60
+2026-12-29T23:52:23+00:00	6939	f016	right 640 360	mouse	{"action":"click","button":1,"x":320.0,"y":180.0}	-
+2026-12-29T23:52:24+00:00	6955	f016	right 640 360	frame	f016.png	09de5cb70c9d0e51d58e8e87e741143cefc8da5929232b6bce5e5aa0fd64895a
+2026-12-29T23:52:30+00:00	7074	f017	click 755 102	mouse	{"action":"click","button":0,"x":377.5,"y":51.0}	-
+2026-12-29T23:52:31+00:00	7099	f017	click 755 102	frame	f017.png	19ed8cb888387b7e5d8a3785f4f3cafdd38bca4ee6defa338dec7ec192af2ada
+2026-12-29T23:52:37+00:00	7209	f018	click 710 169	mouse	{"action":"click","button":0,"x":355.0,"y":84.5}	-
+2026-12-29T23:52:38+00:00	7227	f018	click 710 169	frame	f018.png	7693a8977683bc8b224d44ac08297d862838a749183819c3a7c4b5fc1c406b55
+2026-12-29T23:52:44+00:00	7344	f019	click 728 424	mouse	{"action":"click","button":0,"x":364.0,"y":212.0}	-
+2026-12-29T23:52:44+00:00	7369	f019	click 728 424	frame	f019.png	98ee26d935876ca96a7975ca88a43de881203a8355c84878f0e7d823e35864bb
+2026-12-29T23:52:52+00:00	7524	f020	move 680 480	mouse	{"action":"move","button":0,"x":340.0,"y":240.0}	-
+2026-12-29T23:52:53+00:00	7546	f020	move 680 480	frame	f020.png	ac77f9288b33942327ccf470bc29facbfc4ea22eaa9f39fe9073471457c58b6f
+2026-12-29T23:52:59+00:00	7666	f021	click 680 480	mouse	{"action":"click","button":0,"x":340.0,"y":240.0}	-
+2026-12-29T23:53:00+00:00	7687	f021	click 680 480	frame	f021.png	c673e2c721bea896eb8de5daff9fb626ea2512b3ec3779b291cad3ffb86bad15
+2026-12-29T23:53:08+00:00	7829	f022	click 610 478	mouse	{"action":"click","button":0,"x":305.0,"y":239.0}	-
+2026-12-29T23:53:08+00:00	7847	f022	click 610 478	frame	f022.png	c87fc69f34118d3a2d994166b360fbd5a9b1e24e8beb16bb8447b2058f56a171
+2026-12-29T23:53:16+00:00	7994	f023	click 610 478	mouse	{"action":"click","button":0,"x":305.0,"y":239.0}	-
+2026-12-29T23:53:17+00:00	8011	f023	click 610 478	frame	f023.png	bb375659b060a9a4d2100a24a66f2be77730a206c25b34644cb59f2489f5ed43
+2026-12-29T23:53:23+00:00	8139	f024	move 426 578	mouse	{"action":"move","button":0,"x":213.0,"y":289.0}	-
+2026-12-29T23:53:24+00:00	8160	f024	move 426 578	frame	f024.png	288552d5a36bfbb482442fe3e7e885d0761c99996da12091d1852f0a4ac70269
+2026-12-29T23:53:31+00:00	8290	f025	key escape	raw-key	{"action":"click","key":"key.keyboard.escape"}	-
+2026-12-29T23:53:31+00:00	8306	f025	key escape	frame	f025.png	2cde627b86f17585bd77eb966405f0f3f64e13b6072825780d941b36d3cbd358
+2026-12-29T23:55:50+00:00	11076	operator	-	command	data modify block 41 80 129 TableDrawerGroups append value {Slot:1,Type:{id:"minecraft:stone",count:1},Quantity:4}	-
+2026-12-29T23:56:49+00:00	12259	f026	screen	frame	f026.png	a59677221ed3b59800de03bac3dd603e0333510de4f0b17fc9ee5564f8da180d
+2026-12-29T23:56:56+00:00	12395	f027	right 640 360	mouse	{"action":"click","button":1,"x":320.0,"y":180.0}	-
+2026-12-29T23:56:57+00:00	12418	f027	right 640 360	frame	f027.png	7968df34eb7c7bc6e010f8679f0de7e892d6781f6569a25a8ce273a9bb6114a1
+2026-12-29T23:57:03+00:00	12541	f028	click 756 101	mouse	{"action":"click","button":0,"x":378.0,"y":50.5}	-
+2026-12-29T23:57:04+00:00	12560	f028	click 756 101	frame	f028.png	0d31ee9b2faef572840865c38000109d0b66173bcbefc42535a70ddcd002d3ac
+2026-12-29T23:57:10+00:00	12677	f029	click 704 173	mouse	{"action":"click","button":0,"x":352.0,"y":86.5}	-
+2026-12-29T23:57:11+00:00	12694	f029	click 704 173	frame	f029.png	81987378e576f8778411f7622936adce937d28ba8dfc33c78fa0b178e3afd358
+2026-12-29T23:57:17+00:00	12823	f030	key escape	raw-key	{"action":"click","key":"key.keyboard.escape"}	-
+2026-12-29T23:57:18+00:00	12841	f030	key escape	frame	f030.png	cd36e2ce11af810d317223d2ced0de8c35026ad587bde024017ce94a64c6b533
+2026-12-29T23:57:25+00:00	12979	f031	look -68 -2	look	{"pitch":-2.0,"relative":true,"yaw":-68.0}	-
+2026-12-29T23:57:26+00:00	12994	f031	look -68 -2	frame	f031.png	c21c90e6c9177cf11871e9892ac9f73fb7d4754f77a08d7aa62df2f255034238
+2026-12-29T23:57:33+00:00	13126	f032	walk w 12	key	{"action":"down","exact":false,"mapping":"key.forward"}	-
+2026-12-29T23:57:33+00:00	13142	f032	walk w 12	key	{"action":"up","exact":false,"mapping":"key.forward"}	-
+2026-12-29T23:57:34+00:00	13158	f032	walk w 12	frame	f032.png	86157feeb12311edde96f99ed84e5ca92da485cb986ab1c9dda99f2a7d27c5c7
+2026-12-29T23:57:41+00:00	13292	f033	look 100 -7	look	{"pitch":-7.0,"relative":true,"yaw":100.0}	-
+2026-12-29T23:57:42+00:00	13307	f033	look 100 -7	frame	f033.png	1cf0ba8e17a60418d0e9577be1e4b8356e7ef6270807e53fc0a2a04a239cfb65
+2026-12-29T23:57:49+00:00	13448	f034	look -32 0	look	{"pitch":0.0,"relative":true,"yaw":-32.0}	-
+2026-12-29T23:57:49+00:00	13465	f034	look -32 0	frame	f034.png	d7a310066af450585719397e47c35209848c17f0722a3a6b689c1764f1345135
+2026-12-29T23:57:55+00:00	13582	f035	walk w 35	key	{"action":"down","exact":false,"mapping":"key.forward"}	-
+2026-12-29T23:57:57+00:00	13621	f035	walk w 35	key	{"action":"up","exact":false,"mapping":"key.forward"}	-
+2026-12-29T23:57:58+00:00	13638	f035	walk w 35	frame	f035.png	2238b53c80d7e9fe6e21eb82f1003adee3ee70d712cfc224f060b230eb784cee
+2026-12-29T23:58:06+00:00	13790	f036	look 90 3	look	{"pitch":3.0,"relative":true,"yaw":90.0}	-
+2026-12-29T23:58:07+00:00	13808	f036	look 90 3	frame	f036.png	e93e82372a5ef4e492f532be03dfebf3b154fbfe7d1cb8e56685246b4766373f
+2026-12-29T23:58:13+00:00	13931	f037	walk a 10	key	{"action":"down","exact":false,"mapping":"key.left"}	-
+2026-12-29T23:58:14+00:00	13946	f037	walk a 10	key	{"action":"up","exact":false,"mapping":"key.left"}	-
+2026-12-29T23:58:14+00:00	13963	f037	walk a 10	frame	f037.png	520438fbbbf1d8c0ac03315e3c085fdbd143654406a4a39aedf3cecf3cd3233e
+2026-12-29T23:58:21+00:00	14101	f038	walk w 36	key	{"action":"down","exact":false,"mapping":"key.forward"}	-
+2026-12-29T23:58:23+00:00	14142	f038	walk w 36	key	{"action":"up","exact":false,"mapping":"key.forward"}	-
+2026-12-29T23:58:24+00:00	14158	f038	walk w 36	frame	f038.png	3397d0957d4e19c80c82937f535cc68e50495317cad51985532fd0446cc906ce
+2026-12-29T23:58:30+00:00	14279	f039	look 96 13	look	{"pitch":13.0,"relative":true,"yaw":96.0}	-
+2026-12-29T23:58:31+00:00	14296	f039	look 96 13	frame	f039.png	3f101c7eca70f4441575c5c8a2c4abe8454980b9a55783a5d6494dc7232d32c2
+2026-12-29T23:58:38+00:00	14426	f040	walk a 10	key	{"action":"down","exact":false,"mapping":"key.left"}	-
+2026-12-29T23:58:38+00:00	14446	f040	walk a 10	key	{"action":"up","exact":false,"mapping":"key.left"}	-
+2026-12-29T23:58:39+00:00	14464	f040	walk a 10	frame	f040.png	ad5ac11cebe963022f3f6ada2d0118e0f795b6a6763bb48ca873bda851d7c419
+2026-12-29T23:58:47+00:00	14622	f041	look -55 -5	look	{"pitch":-5.0,"relative":true,"yaw":-55.0}	-
+2026-12-29T23:58:48+00:00	14643	f041	look -55 -5	frame	f041.png	c5a14f5fde8952e2039e7c52ab4906a3f51dafc03e9c907e2d483c642e21f510
+2026-12-29T23:59:33+00:00	15546	operator	-	command	data modify block 41 80 129 TableDrawerGroups append value {Slot:1,Type:{id:"minecraft:stone",count:1},Quantity:4}	-
+2026-12-30T00:00:33+00:00	16747	f042	screen	frame	f042.png	9c7fe8bb02348b2b41d29064fa5483b8df4fa4d039c20280e94547008049b0e9
+2026-12-30T00:00:41+00:00	16897	f043	look 55 5	look	{"pitch":5.0,"relative":true,"yaw":55.0}	-
+2026-12-30T00:00:42+00:00	16918	f043	look 55 5	frame	f043.png	7a6cd591158d86486d85ea48f17353dd245ca00552d4b05bbc7a694614809572
+2026-12-30T00:00:49+00:00	17052	f044	look 84 0	look	{"pitch":0.0,"relative":true,"yaw":84.0}	-
+2026-12-30T00:00:50+00:00	17069	f044	look 84 0	frame	f044.png	3b3e017bb9e0fb60771bce06c2a006b2ed239e895e7f3a084634b6df008d3011
+2026-12-30T00:00:57+00:00	17223	f045	walk w 46	key	{"action":"down","exact":false,"mapping":"key.forward"}	-
+2026-12-30T00:01:00+00:00	17275	f045	walk w 46	key	{"action":"up","exact":false,"mapping":"key.forward"}	-
+2026-12-30T00:01:01+00:00	17292	f045	walk w 46	frame	f045.png	732cbc015a3e5c1fb7de718f0187eb5b71655d11799e1f75ede2efbf8d27d829
+2026-12-30T00:01:08+00:00	17441	f046	look -70 -5	look	{"pitch":-5.0,"relative":true,"yaw":-70.0}	-
+2026-12-30T00:01:09+00:00	17458	f046	look -70 -5	frame	f046.png	256fc51dd085fd8a3ec632bf8e68f883b11ca88a47280f35c39d4ae55dbf2bb6
+2026-12-30T00:01:18+00:00	17644	f047	walk w 29	key	{"action":"down","exact":false,"mapping":"key.forward"}	-
+2026-12-30T00:01:20+00:00	17678	f047	walk w 29	key	{"action":"up","exact":false,"mapping":"key.forward"}	-
+2026-12-30T00:01:21+00:00	17693	f047	walk w 29	frame	f047.png	3eb551bd9bfcc5cbcd1038cae5203b116df398c4a599d7cadd8feb909e2eaa6f
+2026-12-30T00:01:28+00:00	17838	f048	look 19 -4	look	{"pitch":-4.0,"relative":true,"yaw":19.0}	-
+2026-12-30T00:01:29+00:00	17858	f048	look 19 -4	frame	f048.png	c6b44689f5a26fa8f6588646da40e40b629b6ce7f4ac8a9e19a75efce7943b8d
+2026-12-30T00:01:37+00:00	18024	f049	look -100 0	look	{"pitch":0.0,"relative":true,"yaw":-100.0}	-
+2026-12-30T00:01:38+00:00	18042	f049	look -100 0	frame	f049.png	e081c1d3b7876763b61ff6421c0eca668949e0125cd18aabca0e19e4ac253822
+2026-12-30T00:01:46+00:00	18203	f050	walk w 6	key	{"action":"down","exact":false,"mapping":"key.forward"}	-
+2026-12-30T00:01:47+00:00	18218	f050	walk w 6	key	{"action":"up","exact":false,"mapping":"key.forward"}	-
+2026-12-30T00:01:48+00:00	18235	f050	walk w 6	frame	f050.png	c6e5dfc8e4e2e663771b75cce4b9e8a2f85e3e4ea13e712621c53faaa74c1571
+2026-12-30T00:01:56+00:00	18389	f051	look 19 5	look	{"pitch":5.0,"relative":true,"yaw":19.0}	-
+2026-12-30T00:01:57+00:00	18414	f051	look 19 5	frame	f051.png	b4f6753a216e02d14f7909c3c96664b33829f928c2ffaef809cd0dba31458655
+2026-12-30T00:02:05+00:00	18570	f052	right 640 360	mouse	{"action":"click","button":1,"x":320.0,"y":180.0}	-
+2026-12-30T00:02:06+00:00	18595	f052	right 640 360	frame	f052.png	d760074adbb1483ce43573167e3e0e57972b163637e0bdb167b941bddf0d6bca
+2026-12-30T00:02:16+00:00	18791	f053	click 762 101	mouse	{"action":"click","button":0,"x":381.0,"y":50.5}	-
+2026-12-30T00:02:17+00:00	18811	f053	click 762 101	frame	f053.png	47f66676d0cd103c6901d9ed9a13814d62fd4844c236dac5ef5dc5a0ae7e5442
+2026-12-30T00:02:25+00:00	18979	f054	click 703 168	mouse	{"action":"click","button":0,"x":351.5,"y":84.0}	-
+2026-12-30T00:02:26+00:00	19002	f054	click 703 168	frame	f054.png	5bdcab882b558193a00e7132cf212efae1f079c56c90996bf954326df0e57af1
+2026-12-30T00:02:34+00:00	19147	f055	move 613 332	mouse	{"action":"move","button":0,"x":306.5,"y":166.0}	-
+2026-12-30T00:02:35+00:00	19167	f055	move 613 332	frame	f055.png	87bc9b42e30d0fdf3bf0e8fbfce04800efffed49fc6d0135061de924d35f626d
+2026-12-30T00:02:44+00:00	19347	f056	key escape	raw-key	{"action":"click","key":"key.keyboard.escape"}	-
+2026-12-30T00:02:45+00:00	19378	f056	key escape	frame	f056.png	fc7b33c82e4ef208b1fe488d2074c490664b56135b98c9afe783a6f48d917be1

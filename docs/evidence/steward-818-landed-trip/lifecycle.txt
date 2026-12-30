@@ -1,0 +1,6 @@
+{"action": "7e263e2540d0", "cmd": "mouse", "game_time_before": null, "reply": {"error": "minecraft_thread_timeout", "message": "Minecraft did not complete the operation within the configured timeout", "ok": false}, "request": {"action": "click", "button": 0, "x": 320.0, "y": 132.0}, "status": 504, "step": "world", "wall": "2026-12-29T17:46:12"}
+{"action": "200fe1509bb0", "cmd": "mouse", "game_time_before": null, "reply": {"error": "minecraft_thread_timeout", "message": "Minecraft did not complete the operation within the configured timeout", "ok": false}, "request": {"action": "click", "button": 0, "x": 240.0, "y": 166.0}, "status": 504, "step": "world", "wall": "2026-12-29T17:46:25"}
+{"action": "2290928c480b", "cmd": "close", "game_time_before": 20219, "reply": {"closing": true, "ok": true, "raw_keys_released": 0, "released": true}, "request": {}, "status": 200, "step": "operator", "wall": "2026-12-29T18:03:29"}
+[18:03:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[18:03:43] [MineClient-Bridge-Shutdown/WARN] [MineClient Bridge/]: Failed to release held input while stopping bridge
+BUILD SUCCESSFUL in 19m 38s

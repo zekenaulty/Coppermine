@@ -1,0 +1,13 @@
+Creating new Superflat world
+Inspected commission and design verified
+Printed copy, assignment, station and four gaps verified
+Two powered workers at 16 RPM and three idle batch counters verified
+Docked, unladen courier with 24000 DU and one matching receiver verified
+Active order, one protected stack and no inputs verified
+Preflight passed. Check the visible figures before handing over the client.
+coppermine-0.41.0.jar: Coppermine 0.41.0, sha256 13d9752e3ea269e4c9b1acb4a23830e969517024dc794cfa3022296a91169c46
+e42f02c62b7bc5ec2a26d690468cb0be1c0aed46
+250d2c9cd29021cdb87e5c06292ff9d4ba96e64b
+13d9752e3ea269e4c9b1acb4a23830e969517024dc794cfa3022296a91169c46  .local/play-runtime/13d9752e3ea269e4c9b1acb4a23830e969517024dc794cfa3022296a91169c46/coppermine-0.41.0.jar
+13d9752e3ea269e4c9b1acb4a23830e969517024dc794cfa3022296a91169c46  .local/mcbotty/build-tree/build/copper-release/libs/coppermine-0.41.0.jar
+13d9752e3ea269e4c9b1acb4a23830e969517024dc794cfa3022296a91169c46  open game process JAR
