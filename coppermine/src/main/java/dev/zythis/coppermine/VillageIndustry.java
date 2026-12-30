@@ -301,7 +301,8 @@ final class VillageIndustry {
             Copperline.say(player, "Demonstrate fresh work in each stage · " + String.join(", ", plan.proof().stream()
                 .map(VillageSchematics.Proof::stage).toList()));
         if (project.getBoolean("Built"))
-            Copperline.say(player, VillageCommissions.inspectionHint(player.serverLevel(), project));
+            Copperline.say(player, (here(player, project) ? "" : "Return to the village in " + project.getString("Dimension") + ". ")
+                + VillageCommissions.inspectionHint(project));
         if (!project.contains(Blueprints.PAPER) && here(player, project)) paint(player, plan, anchor, rotation(project));
         return 1;
     }
@@ -345,7 +346,7 @@ final class VillageIndustry {
         var village = project.getString("Village");
         if (giver == null || !entry.role.matches(giver) || !currentVillage.equals(village)
                 || level.getEntity(project.getUUID("Giver")) instanceof Villager original && original.isAlive() && giver != original) {
-            Copperline.say(player, VillageCommissions.inspectionHint(level, project) + " " + VillageBoardMenu.INSPECT_HINT);
+            Copperline.say(player, VillageCommissions.inspectionHint(project) + " " + VillageBoardMenu.INSPECT_HINT);
             return 0;
         }
         if (paid(player, village, entry)) return 0;

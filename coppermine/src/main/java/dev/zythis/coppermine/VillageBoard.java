@@ -163,7 +163,7 @@ final class VillageBoard {
             else if (!worksProject.isEmpty() && worksProject.getString("Plan").equals(plan.name())
                     && worksProject.getString("Village").equals(village)) {
                 status = Status.ACTIVE;
-                progress = inspectionProgress(level, worksProject) + worksProgress(level, worksProject);
+                progress = inspectionProgress(worksProject) + worksProgress(level, worksProject);
             } else {
                 if (plan.needsCoolerWorld(level)) notes.add(VillageBlueprint.WATER_WARNING);
                 if (plan == VillageBlueprint.DEPOT && reputation < 180)
@@ -197,7 +197,7 @@ final class VillageBoard {
             else if (!industryProject.isEmpty() && industryProject.getString("Plan").equals(id)
                     && industryProject.getString("Village").equals(village)) {
                 status = Status.ACTIVE;
-                progress = inspectionProgress(level, industryProject) + industryProgress(contract, industryProject);
+                progress = inspectionProgress(industryProject) + industryProgress(contract, industryProject);
             } else {
                 if (villageLevel < contract.villageRank())
                     notes.add("Village level " + contract.villageRank() + " (now " + villageLevel + ")");
@@ -233,10 +233,10 @@ final class VillageBoard {
             && pending.getString("Dimension").equals(dimension);
     }
 
-    private static String inspectionProgress(ServerLevel level, CompoundTag project) {
+    private static String inspectionProgress(CompoundTag project) {
         if (project.getBoolean("Built"))
-            return VillageCommissions.inspectionHint(level, project) + " " + VillageBoardMenu.INSPECT_HINT + " ";
-        return project.contains(Blueprints.PAPER) ? "" : VillageCommissions.inspectionHint(level, project) + " ";
+            return VillageCommissions.inspectionHint(project) + " " + VillageBoardMenu.INSPECT_HINT + " ";
+        return project.contains(Blueprints.PAPER) ? "" : VillageCommissions.inspectionHint(project) + " ";
     }
 
     private static String worksProgress(ServerLevel level, CompoundTag project) {

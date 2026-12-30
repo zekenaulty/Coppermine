@@ -27,6 +27,7 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -183,9 +184,17 @@ public final class VillageBoardGameTests {
             String claim = "[Inspect and claim industrial work]";
             String progress = VillageBoard.listing(player, village.board()).find("watch_store").progress();
             helper.assertTrue(village.chat.stream().anyMatch(s -> s.contains("Structure complete") && s.contains(claim)
-                    && s.contains("empty main hand") && s.contains("crouch-use the Mason who gave you this job"))
+                    && s.contains("empty main hand") && s.contains("crouch-use the original Mason"))
                     && progress.contains(claim) && progress.contains("8 blocks") && !progress.contains("any adult resident"),
                 "specialist completion lost the original inspector or board condition: " + progress);
+            // The Mason is still here when the builder checks the plan from another dimension.
+            player.setServerLevel(level.getServer().getLevel(Level.NETHER));
+            level.getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry plan");
+            player.setServerLevel(level);
+            String away = village.chat.getLast();
+            helper.assertTrue(level.getEntity(mason.getUUID()) == mason && away.contains("Return to the village in minecraft:overworld")
+                    && away.contains("original Mason") && away.contains("If they died or aren't loaded, use another Mason")
+                    && away.contains(claim), "remote plan guessed who is present at the village: " + away);
             ledger.putUUID("Contact", farmer.getUUID());
             menu.clickMenuButton(player, VillageBoardMenu.PLAN);
             helper.assertTrue(player.totalExperience == 0 && village.chat.getLast().contains("Mason")
@@ -199,7 +208,7 @@ public final class VillageBoardGameTests {
             helper.assertTrue(VillageBoard.listing(player, village.board()).find("watch_store").status() == VillageBoard.Status.DONE,
                 "the finished job was not marked done");
             mason.discard();
-            helper.assertTrue(VillageCommissions.inspectionHint(level, project).contains("another Mason in the same village"),
+            helper.assertTrue(VillageCommissions.inspectionHint(project).contains("another Mason in that village"),
                 "missing specialist still sent the player to the original giver");
             farmer.discard();
             helper.succeed();
