@@ -1,0 +1,113 @@
+04:41:06 The difficulty is Normal
+04:41:06 Dev has the following entity data: 0
+04:41:07 Farmer has the following entity data: <Farmer>
+04:41:07 Mason has the following entity data: <Mason>
+04:41:07 Farmer has the following entity data: 0
+04:41:07 Mason has the following entity data: 0
+04:41:08 Test passed
+04:41:09 Gamerule sendCommandFeedback is now set to: true
+04:41:09 The time is 457
+04:41:09 Dev has the following entity data: [2.5d, 80.0d, -2.5d]
+04:41:10 Farmer has the following entity data: [4.5d, 80.0d, 1.5d]
+04:41:10 Mason has the following entity data: [19.5d, 80.0d, 0.5d]
+04:41:10 Dev has the following entity data: [{count: 1, Slot: 94b, components: {"minecraft:custom_data": {Pages: 1, BeltFormat: 1, BeltId: <omitted>}}, id: "coppermine:work_belt"}]
+04:41:10 Test passed
+04:41:11 Dev has the following entity data: {}
+04:41:11 Dev has the following entity data: 0
+04:41:11 Test passed
+04:41:12 Test passed
+04:41:33 Coppermine  Footpath lanterns · Take the blueprint near Farmer, 2 blocks away. Face into your plot and use it on the ground corner.
+04:41:36 Gamerule sendCommandFeedback is now set to: true
+04:41:36 The time is 1004
+04:41:37 Dev has the following entity data: [2.5d, 80.0d, -2.5d]
+04:41:37 Farmer has the following entity data: [4.5d, 80.0d, 1.5d]
+04:41:37 Mason has the following entity data: [19.5d, 80.0d, 0.5d]
+04:41:37 Dev has the following entity data: [{count: 1, Slot: 0b, components: {"minecraft:custom_name": '"Commission · Footpath lanterns"', "minecraft:custom_data": {Owner: <omitted>, Copy: <omitted>}}, id: "coppermine:construction_blueprint"}, {count: 1, Slot: 94b, components: {"minecraft:custom_data": {Pages: 1, BeltFormat: 1, BeltId: <omitted>}}, id: "coppermine:work_belt"}]
+04:41:38 Test passed
+04:41:38 Dev has the following entity data: {ContactDimension: "minecraft:overworld", BoardJob: {Requester: <Farmer>, Board: 549755813968L, Dimension: "minecraft:overworld", Job: "walk", Village: "<bell-village>", Copy: <omitted>}, Contact: <Farmer>}
+04:41:38 Dev has the following entity data: 0
+04:41:39 Test passed
+04:41:39 Test passed
+04:41:40 Gamerule sendCommandFeedback is now set to: true
+04:41:40 Farmer has the following entity data: "<bell-village>"
+04:41:41 Mason has the following entity data: "<bell-village>"
+04:41:41 Farmer has the following entity data: <Farmer>
+04:41:41 Mason has the following entity data: <Mason>
+04:41:41 Dev has the following entity data: <Farmer>
+04:41:42 Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.VillageCommissions.Trust
+04:41:59 Gamerule sendCommandFeedback is now set to: true
+04:41:59 The time is 1454
+04:41:59 Dev has the following entity data: [18.5d, 80.0d, -2.5d]
+04:42:00 Farmer has the following entity data: [22.5d, 80.0d, 1.5d]
+04:42:00 Mason has the following entity data: [19.5d, 80.0d, 0.5d]
+04:42:00 Dev has the following entity data: [{count: 1, Slot: 0b, components: {"minecraft:custom_name": '"Commission · Footpath lanterns"', "minecraft:custom_data": {Owner: <omitted>, Copy: <omitted>}}, id: "coppermine:construction_blueprint"}, {count: 1, Slot: 94b, components: {"minecraft:custom_data": {Pages: 1, BeltFormat: 1, BeltId: <omitted>}}, id: "coppermine:work_belt"}]
+04:42:01 Test passed
+04:42:01 Dev has the following entity data: {ContactDimension: "minecraft:overworld", BoardJob: {Requester: <Farmer>, Board: 549755813968L, Dimension: "minecraft:overworld", Job: "walk", Village: "<bell-village>", Copy: <omitted>}, Contact: <Farmer>}
+04:42:02 Dev has the following entity data: 0
+04:42:02 Test passed
+04:42:02 Test passed
+04:42:22 Coppermine  Plan anchored. Use paper on an idle Artisan to build. Crouch-use an empty hand within two blocks of the corner to recover it.
+04:42:28 Coppermine  Structure complete. With an empty main hand, crouch-use any adult resident of the same village. In chat, choose [Inspect and claim].
+04:42:46 Gamerule sendCommandFeedback is now set to: true
+04:42:46 The time is 2394
+04:42:46 Dev has the following entity data: [18.5d, 80.0d, -2.5d]
+04:42:47 Farmer has the following entity data: [22.5d, 80.0d, 1.5d]
+04:42:47 Mason has the following entity data: [19.5d, 80.0d, 0.5d]
+04:42:47 Dev has the following entity data: [{count: 1, Slot: 94b, components: {"minecraft:custom_data": {Pages: 1, BeltFormat: 1, BeltId: <omitted>}}, id: "coppermine:work_belt"}]
+04:42:47 Test passed
+04:42:48 Dev has the following entity data: {ActiveProject: {Anchor: 3023656996944L, Facing: "south", Village: "<bell-village>", Blueprint: {Requester: <Farmer>, Board: 549755813968L, Dimension: "minecraft:overworld", Job: "walk", Village: "<bell-village>", Copy: <omitted>}, Built: 1b, Consumed: 1b, Dimension: "minecraft:overworld", Plan: "WALK", Marks: 256}, ContactDimension: "minecraft:overworld", Contact: <Farmer>}
+04:42:48 Dev has the following entity data: 0
+04:42:49 Test passed
+04:42:49 Test passed
+04:43:02 Coppermine  Schematic learned · Footpath lanterns. Print another at a Schematic Table with paper and ink.
+04:43:02 Coppermine  Village commissions · Village reputation 100 · Farmer trust 40
+04:43:02 [Milling house · 448 XP · 320 Mining · 4 × Wheat]
+04:43:02 [Pressing house · 512 XP · 384 Building · 2 × Copper Ingot]
+04:43:02 [Mixing house · 640 XP · 448 Building · 4 × Clay Ball]
+04:43:02 [Sawmill · 512 XP · 384 Building · 2 × Oak Log]
+04:43:02 [Wash house · 576 XP · 384 Mining · 4 × Gravel]
+04:43:02 [Blast house · 640 XP · 448 Building · 4 × Sand]
+04:43:02 [Meeting canopy · 768 XP · 768 Building · Barrel Drawer]
+04:43:02 [Village growing beds · 1024 XP · 1024 Harvest · Crop Pot]
+04:43:02 Coppermine  Choose a commission for a handheld blueprint. Face into your plot and use it on the ground corner.
+04:43:02 Coppermine  A village noticeboard lists every job here, with what each needs and pays.
+04:43:02 Coppermine  Village level 1/8 · 100 village XP · 20 XP to next level · Completed projects 1
+04:43:02 Coppermine  Job level 2 · 40 job XP
+04:43:02 Coppermine  Village specialties · civic 3 (100 XP)
+04:43:02 [Gardener crew yard · 1024 XP · 1536 Harvest]
+04:43:02 [Open Mining · level 3/40] Spend marks as Practice XP here. Use Minecraft XP for General perks or shop goods.
+04:43:02 Coppermine  Footpath lanterns accepted · Survey Cord · +384 XP · +256 Mining marks · +100 village rep · +40 trust.
+04:43:03 New on Ada’s shelf: Cobbled Deepslate · quest book
+04:43:06 Gamerule sendCommandFeedback is now set to: true
+04:43:06 The time is 2801
+04:43:07 Dev has the following entity data: [18.5d, 80.0d, -2.5d]
+04:43:07 Farmer has the following entity data: [22.5d, 80.0d, 1.5d]
+04:43:07 Mason has the following entity data: [19.5d, 80.0d, 0.5d]
+04:43:07 Dev has the following entity data: [{count: 1, Slot: 94b, components: {"minecraft:custom_data": {Pages: 1, BeltFormat: 1, BeltId: <omitted>, Stock: [{Type: {count: 1, id: "coppermine:survey_cord"}, Slot: 0, Quantity: 1}]}}, id: "coppermine:work_belt"}]
+04:43:08 Test passed
+04:43:08 Dev has the following entity data: {Paid: {<bell-village>: {WALK: 1b}}, Reputation: {<bell-village>: 100}, Schematics: {walk: 1b}, Trust: {<Farmer>: 40}, ContactDimension: "minecraft:overworld", Contact: <Farmer>}
+04:43:08 Dev has the following entity data: 384
+04:43:09 Test passed
+04:43:09 Test passed
+04:43:10 Gamerule sendCommandFeedback is now set to: true
+04:43:10 Dev has the following entity data: {<Farmer>: 40}
+04:43:11 Dev has the following entity data: {<bell-village>: {WALK: 1b}}
+04:43:11 Dev has the following entity data: <Farmer>
+04:43:11 Farmer has the following entity data: <Farmer>
+04:43:11 Mason has the following entity data: <Mason>
+04:43:32 Gamerule sendCommandFeedback is now set to: true
+04:43:33 The time is 3328
+04:43:33 Dev has the following entity data: [2.5d, 80.0d, -2.5d]
+04:43:33 Farmer has the following entity data: [22.5d, 80.0d, 1.5d]
+04:43:33 Mason has the following entity data: [19.5d, 80.0d, 0.5d]
+04:43:34 Dev has the following entity data: [{count: 1, Slot: 94b, components: {"minecraft:custom_data": {Pages: 1, BeltFormat: 1, BeltId: <omitted>, Stock: [{Type: {count: 1, id: "coppermine:survey_cord"}, Slot: 0, Quantity: 1}]}}, id: "coppermine:work_belt"}]
+04:43:34 Test passed
+04:43:34 Dev has the following entity data: {Paid: {<bell-village>: {WALK: 1b}}, Reputation: {<bell-village>: 100}, Schematics: {walk: 1b}, Trust: {<Farmer>: 40}, ContactDimension: "minecraft:overworld", Contact: <Farmer>}
+04:43:35 Dev has the following entity data: 384
+04:43:35 Test passed
+04:43:35 Test passed
+04:43:36 Gamerule sendCommandFeedback is now set to: true
+04:43:37 Dev has the following entity data: {<Farmer>: 40}
+04:43:37 Dev has the following entity data: 256L
+04:43:37 Dev has the following entity data: 0
+04:43:37 Test passed

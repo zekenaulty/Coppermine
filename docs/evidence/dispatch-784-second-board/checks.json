@@ -1,0 +1,114 @@
+{
+  "setup": [
+    "Gamerule sendCommandFeedback is now set to: true",
+    "The difficulty is Normal",
+    "Dev has the following entity data: 0",
+    "Farmer has the following entity data: <Farmer>",
+    "Mason has the following entity data: <Mason>",
+    "Farmer has the following entity data: 0",
+    "Mason has the following entity data: 0",
+    "Test passed"
+  ],
+  "initial": [
+    "Gamerule sendCommandFeedback is now set to: true",
+    "The time is 457",
+    "Dev has the following entity data: [2.5d, 80.0d, -2.5d]",
+    "Farmer has the following entity data: [4.5d, 80.0d, 1.5d]",
+    "Mason has the following entity data: [19.5d, 80.0d, 0.5d]",
+    "Dev has the following entity data: [{count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <omitted>}}, id: \"coppermine:work_belt\"}]",
+    "Test passed",
+    "Dev has the following entity data: {}",
+    "Dev has the following entity data: 0",
+    "Test passed",
+    "Test passed"
+  ],
+  "accepted": [
+    "Gamerule sendCommandFeedback is now set to: true",
+    "The time is 1004",
+    "Dev has the following entity data: [2.5d, 80.0d, -2.5d]",
+    "Farmer has the following entity data: [4.5d, 80.0d, 1.5d]",
+    "Mason has the following entity data: [19.5d, 80.0d, 0.5d]",
+    "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"minecraft:custom_name\": '\"Commission · Footpath lanterns\"', \"minecraft:custom_data\": {Owner: <omitted>, Copy: <omitted>}}, id: \"coppermine:construction_blueprint\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <omitted>}}, id: \"coppermine:work_belt\"}]",
+    "Test passed",
+    "Dev has the following entity data: {ContactDimension: \"minecraft:overworld\", BoardJob: {Requester: <Farmer>, Board: 549755813968L, Dimension: \"minecraft:overworld\", Job: \"walk\", Village: \"<bell-village>\", Copy: <omitted>}, Contact: <Farmer>}",
+    "Dev has the following entity data: 0",
+    "Test passed",
+    "Test passed"
+  ],
+  "settlement": [
+    "Gamerule sendCommandFeedback is now set to: true",
+    "Farmer has the following entity data: \"<bell-village>\"",
+    "Mason has the following entity data: \"<bell-village>\"",
+    "Farmer has the following entity data: <Farmer>",
+    "Mason has the following entity data: <Mason>",
+    "Dev has the following entity data: <Farmer>",
+    "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.VillageCommissions.Trust"
+  ],
+  "second-pending": [
+    "Gamerule sendCommandFeedback is now set to: true",
+    "The time is 1454",
+    "Dev has the following entity data: [18.5d, 80.0d, -2.5d]",
+    "Farmer has the following entity data: [22.5d, 80.0d, 1.5d]",
+    "Mason has the following entity data: [19.5d, 80.0d, 0.5d]",
+    "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"minecraft:custom_name\": '\"Commission · Footpath lanterns\"', \"minecraft:custom_data\": {Owner: <omitted>, Copy: <omitted>}}, id: \"coppermine:construction_blueprint\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <omitted>}}, id: \"coppermine:work_belt\"}]",
+    "Test passed",
+    "Dev has the following entity data: {ContactDimension: \"minecraft:overworld\", BoardJob: {Requester: <Farmer>, Board: 549755813968L, Dimension: \"minecraft:overworld\", Job: \"walk\", Village: \"<bell-village>\", Copy: <omitted>}, Contact: <Farmer>}",
+    "Dev has the following entity data: 0",
+    "Test passed",
+    "Test passed"
+  ],
+  "at-inspection": [
+    "Gamerule sendCommandFeedback is now set to: true",
+    "The time is 2394",
+    "Dev has the following entity data: [18.5d, 80.0d, -2.5d]",
+    "Farmer has the following entity data: [22.5d, 80.0d, 1.5d]",
+    "Mason has the following entity data: [19.5d, 80.0d, 0.5d]",
+    "Dev has the following entity data: [{count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <omitted>}}, id: \"coppermine:work_belt\"}]",
+    "Test passed",
+    "Dev has the following entity data: {ActiveProject: {Anchor: 3023656996944L, Facing: \"south\", Village: \"<bell-village>\", Blueprint: {Requester: <Farmer>, Board: 549755813968L, Dimension: \"minecraft:overworld\", Job: \"walk\", Village: \"<bell-village>\", Copy: <omitted>}, Built: 1b, Consumed: 1b, Dimension: \"minecraft:overworld\", Plan: \"WALK\", Marks: 256}, ContactDimension: \"minecraft:overworld\", Contact: <Farmer>}",
+    "Dev has the following entity data: 0",
+    "Test passed",
+    "Test passed"
+  ],
+  "after-inspect": [
+    "Gamerule sendCommandFeedback is now set to: true",
+    "The time is 2801",
+    "Dev has the following entity data: [18.5d, 80.0d, -2.5d]",
+    "Farmer has the following entity data: [22.5d, 80.0d, 1.5d]",
+    "Mason has the following entity data: [19.5d, 80.0d, 0.5d]",
+    "Dev has the following entity data: [{count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <omitted>, Stock: [{Type: {count: 1, id: \"coppermine:survey_cord\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}]",
+    "Test passed",
+    "Dev has the following entity data: {Paid: {<bell-village>: {WALK: 1b}}, Reputation: {<bell-village>: 100}, Schematics: {walk: 1b}, Trust: {<Farmer>: 40}, ContactDimension: \"minecraft:overworld\", Contact: <Farmer>}",
+    "Dev has the following entity data: 384",
+    "Test passed",
+    "Test passed"
+  ],
+  "trust": [
+    "Gamerule sendCommandFeedback is now set to: true",
+    "Dev has the following entity data: {<Farmer>: 40}",
+    "Dev has the following entity data: {<bell-village>: {WALK: 1b}}",
+    "Dev has the following entity data: <Farmer>",
+    "Farmer has the following entity data: <Farmer>",
+    "Mason has the following entity data: <Mason>"
+  ],
+  "after-return": [
+    "Gamerule sendCommandFeedback is now set to: true",
+    "The time is 3328",
+    "Dev has the following entity data: [2.5d, 80.0d, -2.5d]",
+    "Farmer has the following entity data: [22.5d, 80.0d, 1.5d]",
+    "Mason has the following entity data: [19.5d, 80.0d, 0.5d]",
+    "Dev has the following entity data: [{count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <omitted>, Stock: [{Type: {count: 1, id: \"coppermine:survey_cord\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}]",
+    "Test passed",
+    "Dev has the following entity data: {Paid: {<bell-village>: {WALK: 1b}}, Reputation: {<bell-village>: 100}, Schematics: {walk: 1b}, Trust: {<Farmer>: 40}, ContactDimension: \"minecraft:overworld\", Contact: <Farmer>}",
+    "Dev has the following entity data: 384",
+    "Test passed",
+    "Test passed"
+  ],
+  "last": [
+    "Gamerule sendCommandFeedback is now set to: true",
+    "Dev has the following entity data: {<Farmer>: 40}",
+    "Dev has the following entity data: 256L",
+    "Dev has the following entity data: 0",
+    "Test passed"
+  ]
+}

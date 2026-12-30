@@ -1,0 +1,520 @@
+{
+  "inspect-tip": [
+    {
+      "message": "Tier: All",
+      "visible": true,
+      "active": true,
+      "x": 170,
+      "y": 100,
+      "width": 62,
+      "height": 14
+    },
+    {
+      "message": "Kind: All",
+      "visible": true,
+      "active": true,
+      "x": 234,
+      "y": 100,
+      "width": 92,
+      "height": 14
+    },
+    {
+      "message": "Show: All",
+      "visible": true,
+      "active": true,
+      "x": 328,
+      "y": 100,
+      "width": 76,
+      "height": 14
+    },
+    {
+      "message": "Accept",
+      "visible": false,
+      "active": true,
+      "x": 318,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Set aside",
+      "visible": false,
+      "active": true,
+      "x": 396,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Inspect",
+      "visible": true,
+      "active": true,
+      "x": 318,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Cancel job",
+      "visible": true,
+      "active": true,
+      "x": 396,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "",
+      "visible": true,
+      "active": true,
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 51
+    }
+  ],
+  "square-accepted": [
+    {
+      "message": "Tier: All",
+      "visible": true,
+      "active": true,
+      "x": 170,
+      "y": 100,
+      "width": 62,
+      "height": 14
+    },
+    {
+      "message": "Kind: All",
+      "visible": true,
+      "active": true,
+      "x": 234,
+      "y": 100,
+      "width": 92,
+      "height": 14
+    },
+    {
+      "message": "Show: All",
+      "visible": true,
+      "active": true,
+      "x": 328,
+      "y": 100,
+      "width": 76,
+      "height": 14
+    },
+    {
+      "message": "Replace lost",
+      "visible": true,
+      "active": true,
+      "x": 318,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Set aside",
+      "visible": true,
+      "active": true,
+      "x": 396,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Show plan",
+      "visible": false,
+      "active": true,
+      "x": 318,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Cancel job",
+      "visible": false,
+      "active": true,
+      "x": 396,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "",
+      "visible": true,
+      "active": true,
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 51
+    }
+  ],
+  "square-final": [
+    {
+      "message": "Tier: All",
+      "visible": true,
+      "active": true,
+      "x": 170,
+      "y": 100,
+      "width": 62,
+      "height": 14
+    },
+    {
+      "message": "Kind: All",
+      "visible": true,
+      "active": true,
+      "x": 234,
+      "y": 100,
+      "width": 92,
+      "height": 14
+    },
+    {
+      "message": "Show: All",
+      "visible": true,
+      "active": true,
+      "x": 328,
+      "y": 100,
+      "width": 76,
+      "height": 14
+    },
+    {
+      "message": "Accept",
+      "visible": false,
+      "active": true,
+      "x": 318,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Set aside",
+      "visible": false,
+      "active": true,
+      "x": 396,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Show plan",
+      "visible": false,
+      "active": true,
+      "x": 318,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Cancel job",
+      "visible": false,
+      "active": true,
+      "x": 396,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "",
+      "visible": true,
+      "active": true,
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 51
+    }
+  ],
+  "square-open": [
+    {
+      "message": "Tier: All",
+      "visible": true,
+      "active": true,
+      "x": 170,
+      "y": 100,
+      "width": 62,
+      "height": 14
+    },
+    {
+      "message": "Kind: All",
+      "visible": true,
+      "active": true,
+      "x": 234,
+      "y": 100,
+      "width": 92,
+      "height": 14
+    },
+    {
+      "message": "Show: All",
+      "visible": true,
+      "active": true,
+      "x": 328,
+      "y": 100,
+      "width": 76,
+      "height": 14
+    },
+    {
+      "message": "Accept",
+      "visible": true,
+      "active": true,
+      "x": 318,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Set aside",
+      "visible": false,
+      "active": true,
+      "x": 396,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Show plan",
+      "visible": false,
+      "active": true,
+      "x": 318,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Cancel job",
+      "visible": false,
+      "active": true,
+      "x": 396,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "",
+      "visible": true,
+      "active": true,
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 51
+    }
+  ],
+  "work-accepted": [
+    {
+      "message": "Tier: All",
+      "visible": true,
+      "active": true,
+      "x": 170,
+      "y": 100,
+      "width": 62,
+      "height": 14
+    },
+    {
+      "message": "Kind: All",
+      "visible": true,
+      "active": true,
+      "x": 234,
+      "y": 100,
+      "width": 92,
+      "height": 14
+    },
+    {
+      "message": "Show: All",
+      "visible": true,
+      "active": true,
+      "x": 328,
+      "y": 100,
+      "width": 76,
+      "height": 14
+    },
+    {
+      "message": "Replace lost",
+      "visible": true,
+      "active": true,
+      "x": 318,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Set aside",
+      "visible": true,
+      "active": true,
+      "x": 396,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Show plan",
+      "visible": false,
+      "active": true,
+      "x": 318,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Cancel job",
+      "visible": false,
+      "active": true,
+      "x": 396,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "",
+      "visible": true,
+      "active": true,
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 51
+    }
+  ],
+  "work-active": [
+    {
+      "message": "Tier: All",
+      "visible": true,
+      "active": true,
+      "x": 170,
+      "y": 100,
+      "width": 62,
+      "height": 14
+    },
+    {
+      "message": "Kind: All",
+      "visible": true,
+      "active": true,
+      "x": 234,
+      "y": 100,
+      "width": 92,
+      "height": 14
+    },
+    {
+      "message": "Show: All",
+      "visible": true,
+      "active": true,
+      "x": 328,
+      "y": 100,
+      "width": 76,
+      "height": 14
+    },
+    {
+      "message": "Accept",
+      "visible": false,
+      "active": true,
+      "x": 318,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Set aside",
+      "visible": false,
+      "active": true,
+      "x": 396,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Inspect",
+      "visible": true,
+      "active": true,
+      "x": 318,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Cancel job",
+      "visible": true,
+      "active": true,
+      "x": 396,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "",
+      "visible": true,
+      "active": true,
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 51
+    }
+  ],
+  "work-result": [
+    {
+      "message": "Tier: All",
+      "visible": true,
+      "active": true,
+      "x": 170,
+      "y": 100,
+      "width": 62,
+      "height": 14
+    },
+    {
+      "message": "Kind: All",
+      "visible": true,
+      "active": true,
+      "x": 234,
+      "y": 100,
+      "width": 92,
+      "height": 14
+    },
+    {
+      "message": "Show: All",
+      "visible": true,
+      "active": true,
+      "x": 328,
+      "y": 100,
+      "width": 76,
+      "height": 14
+    },
+    {
+      "message": "Accept",
+      "visible": false,
+      "active": true,
+      "x": 318,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Set aside",
+      "visible": false,
+      "active": true,
+      "x": 396,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Show plan",
+      "visible": false,
+      "active": true,
+      "x": 318,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "Cancel job",
+      "visible": false,
+      "active": true,
+      "x": 396,
+      "y": 272,
+      "width": 74,
+      "height": 14
+    },
+    {
+      "message": "",
+      "visible": true,
+      "active": true,
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 51
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "square-open": {
+    "tick": 803,
+    "action": "2279a5a29ece",
+    "sha256": "f80bf4beb84d37502e4b8969cc30df966318c1e4940450aac23f861643d4d08d"
+  },
+  "square-accepted": {
+    "tick": 984,
+    "action": "f84352d9c7e0",
+    "sha256": "a5e10f4d3be6f751281773036e88a97588199c7849a5dc1d7561092676490902"
+  },
+  "workplace": {
+    "tick": 1345,
+    "action": "c99ab636e9a2",
+    "sha256": "382d00456d7b56898a2829b434634b81c76b8b519fbc7b117520d848761d54e6"
+  },
+  "work-accepted": {
+    "tick": 1426,
+    "action": "434bb8399951",
+    "sha256": "efbb9c4264dce19d2554afae824c94f5dbd6eaa9f2515eb09fd96812c1c96d62"
+  },
+  "anchored": {
+    "tick": 1954,
+    "action": "5906da13a3a0",
+    "sha256": "35ad50ea30ba12db89d327b0fc7b43369bae9999a66b98c135413950c231be5d"
+  },
+  "built": {
+    "tick": 2090,
+    "action": "417fbaafad91",
+    "sha256": "2b6808aefb6e02e0c355332b2a4461efd74bce81238efc2df55be55cabe617ac"
+  },
+  "work-active": {
+    "tick": 2333,
+    "action": "00898c4a0bd4",
+    "sha256": "3028a5851438bd9d2da9221835fe002ef4346d7d6edd216dc938bdad3d0e1556"
+  },
+  "inspect-tip": {
+    "tick": 2372,
+    "action": "73b8be5e194c",
+    "sha256": "ae8fa92665c7c8a689236df88408e68b599411602d033a325a6250f28caa5bd1"
+  },
+  "work-result": {
+    "tick": 2767,
+    "action": "87cc4bd8d926",
+    "sha256": "0587c8dbfe603a3020cc18f27a20558e12aa30dcd8a64994932a6f5af7de2f59"
+  },
+  "receipt": {
+    "tick": 2791,
+    "action": "c750edf40a0c",
+    "sha256": "a62b32eb8afe18bb9f486bfc909bc017ba753a365a7d837d8c5d8d7abc20722d"
+  },
+  "belt": {
+    "tick": 3225,
+    "action": "063d9be56988",
+    "sha256": "ee7d92c23f65885d6a8ed73bafe258afda0921037ec8d1f658c8789d73ae7259"
+  },
+  "square-final": {
+    "tick": 3307,
+    "action": "41ca8a6d06b6",
+    "sha256": "818f291f245beb373b4077c26eef49bb8cbe667a9c4d81113eba48745a8d5654"
+  }
+}
