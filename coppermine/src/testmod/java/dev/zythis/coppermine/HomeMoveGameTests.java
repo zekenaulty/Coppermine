@@ -314,13 +314,27 @@ public final class HomeMoveGameTests {
     @GameTest(template = "test_room")
     public static void changingArrivalKeepsTheBuildCenteredAcrossMoveReloadAndRevert(GameTestHelper h) {
         var level = h.getLevel();
+        var origin = h.absolutePos(new BlockPos(3, 2, 3));
+        var min = origin.offset(-2, -1, -2);
+        var max = origin.offset(2, 2, 2);
+        // The move is vertical. Both sites need the same chunks and their entity data.
+        var chunks = HomeRelocation.chunks(min, max);
+        h.startSequence().thenWaitUntil(() -> {
+            for (var chunk : chunks) {
+                h.assertTrue(level.getChunkSource().getChunkNow(chunk.x, chunk.z) != null,
+                    "home move waiting for chunk " + chunk);
+                h.assertTrue(level.areEntitiesLoaded(chunk.toLong()),
+                    "home move waiting for entity data in chunk " + chunk);
+            }
+        }).thenExecute(() -> checkChangedArrival(h, origin, min, max)).thenSucceed();
+    }
+
+    private static void checkChangedArrival(GameTestHelper h, BlockPos origin, BlockPos min, BlockPos max) {
+        var level = h.getLevel();
         var owner = UUID.randomUUID();
         var registry = HubContent.Registry.of(level.getServer());
         var wilds = HubContent.Home.WILDS;
-        var origin = h.absolutePos(new BlockPos(3, 2, 3));
         var arrival = origin.east(2);
-        var min = origin.offset(-2, -1, -2);
-        var max = origin.offset(2, 2, 2);
         var target = origin.above(10);
         registry.register(owner, wilds, origin);
         registry.setArrival(owner, wilds, arrival);
@@ -345,7 +359,6 @@ public final class HomeMoveGameTests {
         h.assertTrue(HomeRelocation.revert(level,owner).isEmpty() && registry.get(owner,wilds).equals(address)
             && level.getBlockState(origin.west(2)).is(Blocks.COPPER_BLOCK) && HubContent.safeHome(level,arrival),
             "revert lost the original center or arrival");
-        h.succeed();
     }
 
     @GameTest(template = "test_room")
