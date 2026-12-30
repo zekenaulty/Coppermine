@@ -76,7 +76,10 @@ def providers(pack, tier, plates):
         names = set(archive.namelist())
         if len(names) != len(archive.namelist()):
             raise ValueError("Duplicate ZIP entries")
-        description = json.loads(archive.read("pack.mcmeta"))["pack"]["description"]
+        metadata = json.loads(archive.read("pack.mcmeta"), object_pairs_hook=unique)
+        if "overlays" in metadata or "filter" in metadata:
+            raise ValueError("Review pack overlays and filters before inferring inheritance")
+        description = metadata["pack"]["description"]
         if not (description.startswith("Copper & Canvas ") and description.endswith(f"({tier}x)")):
             raise ValueError(f"Expected Copper & Canvas {tier}x")
         for path in plates:

@@ -49,10 +49,11 @@ class BookTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             json.loads('{"table":1,"table":2}', object_pairs_hook=books.unique)
 
-    def archive(self, tier, extra=None, broken=False, label="QA"):
+    def archive(self, tier, extra=None, broken=False, label="QA", metadata=None):
         path = self.root / f"proof-{tier}.zip"
         with ZipFile(path, "w") as z:
-            z.writestr("pack.mcmeta", json.dumps({"pack": {"description": f"Copper & Canvas test {label} ({tier}x)"}}))
+            pack = {"pack": {"description": f"Copper & Canvas test {label} ({tier}x)"}}
+            z.writestr("pack.mcmeta", json.dumps(pack | (metadata or {})))
             z.writestr("unrelated", b"keep")
             if extra:
                 z.writestr(books.PREFIX + extra, b"override")
@@ -93,3 +94,8 @@ class BookTest(unittest.TestCase):
         self.archive(32, label="stale")
         with self.assertRaisesRegex(ValueError, "Mixed"):
             books.editions(packs, plates)
+
+    def test_conditional_providers_need_review(self):
+        for key in ("filter", "overlays"):
+            with self.assertRaisesRegex(ValueError, "overlays and filters"):
+                books.providers(self.archive(16, metadata={key: {}}), 16, books.plan()["plates"])

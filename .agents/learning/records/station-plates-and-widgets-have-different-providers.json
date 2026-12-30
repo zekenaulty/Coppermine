@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "station-plates-and-widgets-have-different-providers",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "Trace the station illustration and control sprites separately at each tier",
+  "trigger": "Copper & Canvas station screen looks unchanged, unstyled or shifted after a pack update.",
+  "guidance": "Check the client draw call before commissioning new art. In the workshop pilot the navy backdrop came from a Java fill. The accepted paintings and parchment came from the mod at every tier. Test 0033 supplied the widget kit and theme only at 32x and 64x. Check the native kit in the 16x client and inspect the ZIP for shadowing before changing a shared painting.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8206409748",
+      "revision": "4aeb452fef1c120d774999cf83c1ea2f9774fe0d"
+    },
+    {
+      "kind": "source_review",
+      "reference": "scripts/copper_canvas.py",
+      "revision": "196745556e1b8bc4983dbc78ac030bf7dcb91bbf",
+      "note": "station_pass leaves the native kit under 32x."
+    }
+  ],
+  "recheck": "Recheck StationUi.frame, station_pass, the installed mod and the actual pack stack when a tier, provider or theme changes.",
+  "tags": ["canvas", "station", "gui", "screen", "sprites", "provider"],
+  "recorded_on": "2026-12-29"
+}
