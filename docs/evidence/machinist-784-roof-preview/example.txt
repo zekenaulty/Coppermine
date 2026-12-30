@@ -1,0 +1,32 @@
+MILLING HOUSE  /  mill_house, layout 2  /  Offline simulation  /  #836
+Front roof corner (0,4,0) · bottom slab, dry · 15 other roof cells unchanged.
+No sheet, job or inventory is changed in the game.
+
+Player     Roof inspection accepts planks, slabs, stairs. Spruce and brick slabs both pass.
+Builder    Eligible plain vanilla items only (planks, slabs). Stairs are excluded.
+           One item per successful placement, zero for a matching cell. Brick is optional.
+Future     Only new Milling House jobs and fresh prints of the learned plan.
+Pinned     Unversioned and v1 stay raised. Issued v2 stays on its own floor drawing.
+           Reissues, paperless jobs, existing lots, trials and upgrades keep their drawings.
+The first four cases start from spruce. Revert follows the example-only edit.
+
+Original drawing  ·  UNCHANGED
+  Requested           spruce slab -> spruce slab
+  Future sheet        spruce slab shown. No change to the drawing or cost.
+
+Example only  ·  SIMULATED
+  Requested           spruce slab -> brick slab
+  Future sheet        brick slab shown. Example only. Material choices stay the same.
+
+Require one brick slab  ·  DECLINED
+  Requested           spruce slab -> brick slab
+  Future sheet        spruce slab shown. The roof rule cannot require brick. Spruce still passes.
+
+Missing intent  ·  DECLINED
+  Requested           spruce slab -> brick slab
+  Future sheet        spruce slab shown. Intent missing or unknown. Choose example or require-brick.
+
+Revert example  ·  SIMULATED
+  Requested           brick slab -> spruce slab
+  Future sheet        spruce slab shown. Example only. Material choices stay the same.
+  Issued during edit  brick slab still shown.
