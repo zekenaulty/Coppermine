@@ -98,13 +98,17 @@ public final class GolemReach {
     }
 
     Take takeWithSource(Predicate<ItemStack> filter, int max) {
+        return takeWithSource(filter, max, (pos, stack) -> true);
+    }
+
+    Take takeWithSource(Predicate<ItemStack> filter, int max, java.util.function.BiPredicate<BlockPos, ItemStack> allowed) {
         Pickup last = null;
         var out = new ArrayList<ItemStack>();
         for (var p : stores) {
             var h = p.handler();
             for (int i = 0; i < h.getSlots() && max > 0; i++) {
                 var s = h.getStackInSlot(i);
-                if (s.isEmpty() || !filter.test(s)) continue;
+                if (s.isEmpty() || !filter.test(s) || !allowed.test(p.pos(), s)) continue;
                 var got = h.extractItem(i, Math.min(max, s.getMaxStackSize()), false);
                 if (got.isEmpty()) continue;
                 max -= got.getCount();

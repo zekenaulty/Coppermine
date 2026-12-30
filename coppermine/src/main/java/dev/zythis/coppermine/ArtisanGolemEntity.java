@@ -214,6 +214,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         var list=recipes();if(chosen!=null&&list.contains(chosen))return chosen;return list.isEmpty()?null:list.getFirst();
     }
     public void select(ItemStack sample,ResourceLocation recipe){
+        resetPressChoice();
         pickup=null;
         clearIngredientPreparation();target=sample.isEmpty()?ItemStack.EMPTY:sample.copyWithCount(1);chosen=recipe;
         recipePinned=recipe!=null;automaticResolved=false;
@@ -229,8 +230,8 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         }
         chosen=selected();setChanged();sendData();
     }
-    public void cycle(int delta){var list=recipes();if(list.isEmpty())return;clearIngredientPreparation();int i=Math.max(0,list.indexOf(selected()));chosen=list.get(Math.floorMod(i+delta,list.size()));recipePinned=true;setChanged();sendData();}
-    public void nextMode(){clearIngredientPreparation();recipePinned=true;mode=Mode.values()[(mode.ordinal()+1)%Mode.values().length];chosen=selected();setChanged();sendData();}
+    public void cycle(int delta){resetPressChoice();var list=recipes();if(list.isEmpty())return;clearIngredientPreparation();int i=Math.max(0,list.indexOf(selected()));chosen=list.get(Math.floorMod(i+delta,list.size()));recipePinned=true;setChanged();sendData();}
+    public void nextMode(){resetPressChoice();clearIngredientPreparation();recipePinned=true;mode=Mode.values()[(mode.ordinal()+1)%Mode.values().length];chosen=selected();setChanged();sendData();}
     public boolean editable(ServerPlayer p){return construction==null&&!isRemoved()&&p.containerMenu instanceof ArtisanGolemMenu m&&m.golem()==this&&(beltMounted()?dockValid(p):p.canInteractWithBlock(worldPosition,0)&&IntegrationContent.mayModify(p,worldPosition,net.minecraft.world.InteractionHand.MAIN_HAND));}
 
     // ---------------- abilities ----------------
@@ -574,6 +575,80 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     }
 
     // ---------------- work ----------------
+    // A menu may consent to this particular unpaid personal order only. Never save consent,
+    // reuse it for another target or carry it into a station assignment.
+    record PressChoice(ProjectTableEntity table, BlockPos depot, ResourceLocation recipe) {}
+    private PressChoice pressChoice;
+    private boolean makeHere;
+    private long nextPressCheck;
+    private String pressWait;
+    private void resetPressChoice() { pressChoice=null; makeHere=false; pressWait=null; }
+    @Override protected void productionConfigured() { resetPressChoice(); }
+
+    PressChoice offerPressing() {
+        return pressChoice!=null && pressChoice.depot!=null && !makeHere && !committed
+                && stationJob()==null && WorkshopPressSupply.ledger(target) && remainingCrafts()==1
+                && personalProduction().equals(ProductionSettings.NEW_ORDER) ? pressChoice : null;
+    }
+
+    boolean makeSheetsHere(PressChoice offer) {
+        if (offer==null || offer!=offerPressing() || offer.table.isRemoved()
+                || !(level instanceof ServerLevel sl) || !offer.table.getBlockPos().equals(locateCandidateWorkstationPos())) return false;
+        var supply=WorkshopPressSupply.find(sl,offer.table);
+        if (supply==null || supply.recipe()==null || !offer.depot.equals(supply.depot())
+                || !offer.recipe.equals(selected())) return false;
+        var ledger=order(sl,offer.recipe);
+        if (ledger==null) return false;
+        int missing=WorkshopPressSupply.sheets(stock(offer.table).view().missingIngredients(ledger.items()));
+        if (missing==0 || buffer.countAvailableIngredient(supply.recipe().inputs().getFirst())<missing) return false;
+        makeHere=true;
+        return true;
+    }
+
+    private boolean waitForSheets(ServerLevel sl, ProjectTableEntity table, WorkshopPlanner.Stock stock,
+                                  ResourceLocation id, List<Ingredient> inputs, float rpm) {
+        // Reuse a wait only, never authority to withdraw. A payable order bypasses this
+        // method, and a button click and every override step check the live route.
+        if (!makeHere && pressWait!=null && pressChoice.table==table && pressChoice.recipe.equals(id)
+                && sl.getGameTime()<nextPressCheck) {
+            idle(pressWait);
+            return true;
+        }
+        int missing=WorkshopPressSupply.sheets(stock.view().missingIngredients(inputs));
+        if (missing==0) return false;
+        var supply=WorkshopPressSupply.find(sl,table);
+        if (supply==null) return false;
+        var recipe=supply.recipe();
+        if (pressChoice==null || pressChoice.table!=table || !Objects.equals(pressChoice.depot,supply.depot())
+                || !pressChoice.recipe.equals(id)) {
+            clearIngredientPreparation();
+            pressChoice=new PressChoice(table,supply.depot(),id);
+            makeHere=false;
+        }
+        if (!makeHere || recipe==null) {
+            nextPressCheck=sl.getGameTime()+10;
+            pressWait=supply.status(missing);
+            idle(pressWait);
+            return true;
+        }
+        // One run at a time, from the private buffer only. Recount delivered sheets before
+        // every step, including the tick that would pay for it. Never fetch for an override.
+        var privateStock=WorkshopPlanner.tableStock(buffer);
+        if (!runsNative(recipe,table) || !privateStock.transform(recipe.inputs(),recipe.outputs(),true)) {
+            clearIngredientPreparation();
+            resetPressChoice();
+            idle("Check spare Brass Ingots and room in my buffer");
+            return true;
+        }
+        var need=Ingredient.of(recipe.outputs().getFirst());
+        var demand=Collections.nCopies(missing+buffer.countAvailableIngredient(need),need);
+        var step=new WorkshopPlanner.Step(recipe,recipe.outputs().getFirst(),need,demand,List.of());
+        state=prepare(table,demand,rpm,false,privateStock,step);
+        if (state==null) idle("Check my buffer for Brass Ingots");
+        else showPreparation(state);
+        return true;
+    }
+
     private void idle(String text){state=text;waitingFor(text);setActiveBlockState(false);}
     private record Order(List<Ingredient> items,List<SizedFluidIngredient> fluids,List<Ingredient> present,float work,HeatCondition heat){}
     private Order order(ServerLevel sl,ResourceLocation id){
@@ -744,6 +819,12 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             idle("Supply "+GolemWorkReport.items(absent)+" to workshop stock for the deployer to hold");return;
         }
         boolean ready=pay(stock,order.items(),order.fluids(),List.of(),true);
+        if (!ready && ws instanceof ProjectTableEntity table && WorkshopPressSupply.ledger(stockTarget())
+                && waitForSheets(sl, table, stock, id, order.items(), rpm)) return;
+        if (pressChoice != null) {
+            if (makeHere) clearIngredientPreparation();
+            resetPressChoice();
+        }
         if(!ready){
             var needs=new ArrayList<>(order.items());var extra=bucketsFor(order.fluids());if(extra!=null)needs.addAll(extra);needs.addAll(order.present());
             long beforeFetch=fetched();
@@ -799,7 +880,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     }
     @Override protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
-        if (!clientPacket) { pickup=null; builder.read(tag); }
+        if (!clientPacket) { resetPressChoice(); pickup=null; builder.read(tag); }
         if (!clientPacket) construction = ConstructionJob.read(tag.getCompound("ConstructionJob"));
     }
 
