@@ -2899,6 +2899,77 @@ def write_glow(out, size, library, sources, variants):
     return written
 
 
+def check_style_plan(plan, library, sources, out, style_sha256=None):
+    """Check the complete isolated trial before pack writes anything, even with --only.
+
+    A layer, variant or interface can read masters outside the requested outputs.
+    Rebuild request identities offline. Never use the saved job as the expected one.
+    """
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        raise ValueError("Use a fresh output directory for a style plan")
+    art = Art(ART)
+    ident = plan.get("style")
+    if not ident or ident not in art.layer_ids("styles") or art.layer("styles", ident).get("id") != ident:
+        raise ValueError("Style plan needs an explicit, known style ID")
+    words = style(ident, art)
+    if style_sha256 is not None and words["style_source"][1] != style_sha256:
+        raise ValueError(f"Unexpected style SHA-256 for {ident}")
+    for filename in ("derived.json", "recolored.json", "states.json"):
+        if (library.root / filename).exists():
+            raise ValueError(f"Unverified style mapping {filename}")
+    for entry in plan["jobs"]:
+        if entry.get("rejected"):
+            continue
+        if entry.get("kind") in ("derive", "recolor", "state"):
+            raise ValueError(f"Unverified style derivation for {entry['target']}")
+        if "target" not in entry:
+            # selected() normally reports and skips unresolved objects during exploration.
+            try:
+                art.entries(entry["object"])
+            except KeyError as exc:
+                raise ValueError(f"Unresolved style plan object {entry.get('object')}: {exc}") from exc
+
+    expected = set()
+    for name, group in editable_units(plan, None, art, library, sources):
+        entry = group[0]
+        target = entry["target"]
+        if name is not None or entry["kind"] in ("frames", "panorama") or entry.get("save_as"):
+            raise ValueError(f"Style plan requires independent requests for {target}")
+        if words.get("reference_image") and not entry.get("reference", True):
+            raise ValueError(f"Missing style reference for {target}")
+        if not sources.has(target) or not paintable(entry, library, sources):
+            raise ValueError(f"Unresolved style plan input for {target}")
+        job, _ = prepare(name, group, library, sources, words, art)
+        rules = recorded_rules(entry, words, art)
+        for resource in unit_resources(group):
+            path = library.master_path(resource)
+            sidecar = path.with_suffix(".json")
+            if path in expected:
+                raise ValueError(f"Duplicate style plan output {resource}")
+            expected.update((path, sidecar))
+            if not sidecar.is_file():
+                raise ValueError(f"Missing style lineage for {resource}")
+            try:
+                record = json.loads(sidecar.read_text(encoding="utf-8"))
+            except ValueError as exc:
+                raise ValueError(f"Unreadable style lineage for {resource}") from exc
+            if not isinstance(record, dict) or record.get("style") != ident:
+                raise ValueError(f"Missing or foreign master style for {resource}, expected {ident}")
+            if (record.get("target") != target or record.get("object") != entry.get("object")
+                    or record.get("origin") != sources.origin(target) or record.get("kind") != entry["kind"]
+                    or record.get("repairs")
+                    or record.get("rules") != rules or record.get("job") != job.name()
+                    or record.get("prompt_sha256") != sha(job.prompt.encode("utf-8"))
+                    or not intact_master(library, resource, record)):
+                raise ValueError(f"Stale or unverified style lineage for {resource}")
+    if not expected:
+        raise ValueError("No independent paintings in style plan")
+    root = library.root / "masters"
+    for path in root.rglob("*"):
+        if path.is_symlink() or (path.is_file() and path not in expected):
+            raise ValueError(f"Unclassified style input {path.relative_to(root)}")
+
+
 def pack(args):
     if not any(Path(MOD_CACHE).glob("*.jar")):
         # Without the mods' jars Sources indexes no mod textures, so every mod texture would be left out with no
@@ -2910,6 +2981,13 @@ def pack(args):
     expected_icons = {}
     legacy_items = set()
     out = Path(args.out)
+
+    scope = getattr(args, "style_plan", None)
+    pin = getattr(args, "style_sha256", None)
+    if scope is not None:
+        check_style_plan(json.loads(Path(scope).read_text(encoding="utf-8")), library, sources, out, pin)
+    elif pin is not None:
+        raise ValueError("--style-sha256 requires --style-plan")
 
     def master_bytes(resource):
         """A resource's master painting as bytes (the misread-painting fixes key on its hash), or None."""
@@ -4314,6 +4392,8 @@ def main(argv=None):
     p.add_argument("--only", nargs="+")
     p = sub.add_parser("pack")
     p.add_argument("out")
+    p.add_argument("--style-plan", help="require an isolated library matching this explicit style and paint plan")
+    p.add_argument("--style-sha256", help="also pin the exact style JSON bytes for --style-plan")
     p.add_argument("--size", type=int, required=True)
     p.add_argument("--only", nargs="+")
     p.add_argument("--name", default="pilot")
