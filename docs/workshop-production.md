@@ -23,6 +23,10 @@ Use the [connected Mixing and Pressing Houses](workshop-tiers.md#supply-the-pres
 3. Check the press’s front barrel. Both Brass Sheets wait there while Orders says **Stock satisfied** and Crew says **Ready**.
 4. Shift-click the ledger out of the drawer. The Artisan takes both sheets and replaces the ledger. **Crew** may briefly show **Collected ingredients** before crafting starts. **Paid 1** and **Short 0** in **Trip** mean the replacement is underway. Leave the order running.
 
+**Save two Brass Sheets for [the next pair of funnels](workshop-tiers.md#fit-the-next-pair).** If you’ve taken the ledger and the Artisan needs both sheets, pause **before feeding the mixer**. In **Production → Orders**, select the Order Ledger row and click **Pause**. Wait for **Paused** on its own with **0 pending**. Run one batch and shift-click both sheets out of the press’s front barrel. Run another batch, then click **Resume** on the same row to refill the ledger.
+
+If you pause with **1 pending**, the crew has already spent that pair. The ledger still finishes. Leave the order paused to take the next two sheets.
+
 ## Before a trip
 
 Open **Production → Trip** at a placed Project Table with a Workshop Coordinator. Select a **Keep in stock** row in Orders first. With no selection, Trip prefers Stone Bricks. Switching between 30, 60 and 90 minutes keeps the same orders and stock. The clock shows the ticks each trip would take at 20 TPS. No time estimate is available for the work. The crew needs loaded chunks and a builder needs you online, in the same dimension and less than 128 blocks from the plan anchor.
