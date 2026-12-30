@@ -29,12 +29,16 @@ Start with any resident. All six tier I workshop jobs are optional. Milling, pre
 
 | Workshop | Assemble | Try it |
 | --- | --- | --- |
-| Milling | Mount a Millstone with a one-block gap below it. Attach the Hand Crank underneath. | Drop wheat in the top, hold use on the crank and collect the flour from the mill. Try gravel to begin the first assay. |
+| Milling | Set the Millstone on the floor. Fit a small Cogwheel directly behind it with the axle upright. Attach the Hand Crank on top of the cog. | Walk up to the mill, look into the opening and drop wheat. Hold use on the crank. Use the mill empty-handed to take the flour. Try gravel to begin the first assay. |
 | Pressing | Leave one empty block between a Depot and the Mechanical Press above it. Add a Hand Crank to the right end of the horizontal shaft as you face into the doorway. | Put a copper ingot on the Depot and crank until the head presses a sheet. |
 | Mixing | Leave one block between the Basin and Mechanical Mixer. Fit a small Cogwheel beside the mixer, vertical axle, and a Hand Crank underneath the cog. | Put one sand, one gravel and one clay ball in the Basin. Turn the crank to make two dirt. |
 | Sawmill | Lay a Mechanical Saw blade up with the shaft running across the entrance. Put the Hand Crank on its right and a Depot behind the saw. | Drop an oak log onto the blade, stand clear and hold use on the crank. Feed the stripped log back for planks. |
 
 **Building help.** When an Artisan builds a starter, choose the press surface yourself. Use a Depot for sheets or a Basin for compaction. Fit a heater under the mixer first if you want one. Otherwise the Artisan can fill that square with a normal floor block. A matching machine and its contents stay in place. A [mobile builder](construction-supply.md) needs a route to the site. A blocked trip brings the floor material back to the drawer. You can still install the heater yourself. Use the book to guide upgrades by hand. See [the construction checks](evidence/784-construction/README.md).
+
+**Which mill do I have?** New job sheets and new prints use the floor design. Spend one shaft and one plank for the extra Cogwheel. The top of the Millstone stays clear. Walk right up to the rim, even if your feet rise slightly. Use Drop (Q by default). A throw from a step away can hit the front and come back to you. Check the wheat went in before turning the crank.
+
+If your drawing shows the crank underneath, follow that drawing. Set the Millstone one block above the floor with the handle below. Existing sheets, completed mills and their upgrades keep that height.
 
 ### Wash and blast houses
 
@@ -69,14 +73,14 @@ The plan looks down from above, entrance at the bottom. Use the arrows for floor
 | --- | --- |
 | = Keep | Leave matching blocks, access spaces and the original millstone in place. |
 | + Add | Supply the missing part. Let the second water cell fill from the first. |
-| / Swap | Recover the downward hand crank with a wrench or stone pick. Its spot becomes the new coupling. |
+| / Swap | Recover the Hand Crank with a wrench or stone pick. The floor mill takes the gearbox here. The raised mill takes a cog. |
 | ! Blocked | Inspect the obstruction. Preserve contents and connected machines before deciding what to move. The guide never moves or breaks anything. |
 
 #### Build from the doorway toward the back
 
-Start with two small Cogwheels, a Vertical Gearbox, a Shaft, one ordinary Water Wheel, one water bucket, wheat and up to eight full blocks such as cobblestone. Two form the trough bottom, so a sound existing floor saves two. Avoid ice, sponge, gravity blocks, waterloggable parts and containers. The guide flags a misaligned drive part so you can reorient it and reuse it.
+For a floor mill, bring a Vertical Gearbox, a Shaft, one ordinary Water Wheel, one water bucket, wheat and up to eight full blocks such as cobblestone. A raised mill also needs two small Cogwheels. Two solid blocks form the trough bottom, so a sound existing floor saves two. Avoid ice, sponge, gravity blocks, waterloggable parts and containers. The guide flags a misaligned drive part so you can reorient it and reuse it.
 
-1. Leave the millstone where it is, including goods inside. Recover the crank. Crouch-place one small cog on the floor under the stone and one on the next floor block toward the rear. Both axles point up.
+1. Leave the millstone where it is, including goods inside. Recover the crank. Keep the floor mill’s rear cog. Only on a raised mill, crouch-place a small cog under the stone and a second on the next floor block toward the rear. Both axles point up.
 2. Stand behind the shelter facing the millstone. Fit a **Vertical Gearbox** on top of the rear cog. A shaft should face the back. Extend it one block away from the building.
 3. Build the two-cell trough past the shaft. Follow the diagram looking into the building from the front. Each row runs left to right. The bottom of each water cell needs a full block. Build all six banks before pouring.
 4. Pour one bucket into the cell in line with the shaft. Let it flow to the right. Mount the wheel on the end of the shaft above the source. Both open sides of the wheel need clearance. If you need to take down a bank, collect the water first.
@@ -87,15 +91,16 @@ Start with two small Cogwheels, a Vertical Gearbox, a Shaft, one ordinary Water 
           #   S → ~   #
           ·   #   #   ·
           P   C   ·   P
-          ·   C   ·   ·
+          ·   M   ·   ·
           ·   ·   ·   ·
           P   ·   ·   P
                Door
 
 Layer 1   # bank   S source   ~ flow   C cog   P post
+          M Millstone (raised design has a cog here instead)
 ```
 
-A fresh set of drive parts takes eight shafts, fourteen planks and one Andesite Casing with Create’s standard recipes. Craft six cogs and use four around the casing in the corners for the Vertical Gearbox. Surround another shaft with eight planks for the wheel. The last shaft connects the two.
+With Create’s standard recipes, the floor mill upgrade uses **six shafts, twelve planks and one Andesite Casing**. Craft four cogs with one shaft and one plank each. Place them in the corners around the casing for the Vertical Gearbox. Surround another shaft with eight planks for the wheel. The last shaft connects the two. For a raised mill, the two extra cogs bring the upgrade to eight shafts and fourteen planks.
 
 #### Prove the new drive
 

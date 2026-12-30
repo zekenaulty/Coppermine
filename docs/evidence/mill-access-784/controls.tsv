@@ -1,0 +1,423 @@
+clock	tick	input	detail
+18:43:29	108037	frame	arrival
+18:43:37	108200	command	gamerule sendCommandFeedback true
+18:43:37	108205	command	data get entity @s NeoForgeData.PlayerPersisted.CoppermineCopperline.VillageCommissions.Schematics
+18:43:38	108209	command	data get entity @s Pos
+18:43:38	108215	command	data get entity @s Rotation
+18:43:38	108219	command	data get entity @s playerGameType
+18:43:38	108225	command	gamerule sendCommandFeedback false
+18:43:39	108239	look	relative 180.0 -15.0
+18:43:40	108261	frame	ground
+18:45:39	110638	command	time set noon
+18:45:39	110642	command	weather clear
+18:45:39	110646	command	clear @s
+18:45:40	110652	command	fill 176 86 -15 188 86 -28 cobblestone
+18:45:40	110656	command	fill 176 87 -15 188 92 -28 air
+18:45:40	110661	command	setblock 177 87 -17 lantern
+18:45:40	110666	command	setblock 177 87 -21 lantern
+18:45:41	110670	command	setblock 177 87 -25 lantern
+18:45:41	110675	command	setblock 185 87 -17 lantern
+18:45:41	110680	command	setblock 185 87 -21 lantern
+18:45:41	110684	command	setblock 185 87 -25 lantern
+18:45:42	110689	command	setblock 179 87 -16 coppermine:schematic_table
+18:45:42	110693	command	item replace entity @s hotbar.0 with book
+18:45:42	110698	command	item replace entity @s hotbar.1 with wheat 12
+18:45:42	110702	command	item replace entity @s hotbar.2 with paper 2
+18:45:42	110706	command	item replace entity @s hotbar.3 with ink_sac 2
+18:45:43	110711	command	item replace entity @s hotbar.7 with create:wrench
+18:45:43	110715	look	relative -25.0 23.0
+18:45:44	110737	frame	table
+18:45:47	110807	key	key.use click
+18:45:49	110837	mouse	click 0 410.0 99.0
+18:45:50	110844	frame	catalog
+18:45:55	110844	mouse	click 0 446.0 111.5
+18:45:56	110844	frame	millcatalog
+18:46:02	110844	mouse	click 0 434.0 136.5
+18:46:04	110844	frame	bill
+18:46:05	110844	mouse	click 0 333.5 266.5
+18:46:06	110844	raw-key	click key.keyboard.escape
+18:46:07	110857	command	gamerule sendCommandFeedback true
+18:46:07	110862	command	data get entity @s Inventory
+18:46:07	110867	command	gamerule sendCommandFeedback false
+18:46:08	110883	look	relative 25.0 2.0
+18:46:09	110893	key	key.forward down
+18:46:09	110905	key	key.forward up
+18:46:10	110932	frame	approach
+18:46:14	111000	key	key.hotbar.5 click
+18:46:15	111013	look	relative 0.0 8.0
+18:46:15	111027	key	key.use click
+18:46:16	111049	frame	guide
+18:46:22	111155	look	relative 0.0 -25.0
+18:46:22	111167	key	key.right down
+18:46:22	111171	key	key.right up
+18:46:24	111195	frame	outline
+18:46:24	111202	command	fill 180 86 -19 183 86 -22 cobblestone
+18:46:24	111207	command	fill 180 87 -19 180 89 -19 spruce_fence
+18:46:24	111212	command	fill 180 87 -22 180 89 -22 spruce_fence
+18:46:25	111217	command	fill 183 87 -19 183 89 -19 spruce_fence
+18:46:25	111222	command	fill 183 87 -22 183 89 -22 spruce_fence
+18:46:25	111227	command	fill 180 90 -19 183 90 -22 spruce_slab
+18:46:25	111232	command	setblock 181 87 -21 create:millstone
+18:46:26	111237	command	setblock 181 87 -22 create:cogwheel[axis=y]
+18:46:26	111241	command	setblock 181 88 -22 create:hand_crank[facing=up]
+18:46:29	111296	frame	shell
+18:46:34	111398	key	key.forward down
+18:46:35	111413	key	key.forward up
+18:46:35	111427	key	key.hotbar.2 click
+18:46:36	111439	look	relative 0.0 20.0
+18:46:37	111460	frame	feed
+18:46:37	111467	key	key.drop click
+18:46:39	111504	frame	d1
+18:46:39	111511	command	gamerule sendCommandFeedback true
+18:46:40	111515	command	say access-d1
+18:46:40	111519	command	data get block 181 87 -21
+18:46:40	111524	command	data get block 181 87 -22
+18:46:40	111529	command	data get entity @s Inventory
+18:46:41	111537	command	data get entity @s Pos
+18:46:41	111542	command	gamerule sendCommandFeedback false
+18:46:48	111676	key	key.hotbar.9 click
+18:46:48	111689	look	relative 0.0 -20.0
+18:46:49	111710	frame	reach
+18:46:50	111719	key	key.use down
+18:46:52	111763	frame	one-turn
+18:46:52	111768	command	gamerule sendCommandFeedback true
+18:46:53	111772	command	say access-one-turn
+18:46:53	111777	command	data get block 181 87 -21
+18:46:53	111782	command	data get block 181 87 -22
+18:46:53	111787	command	data get entity @s Inventory
+18:46:53	111792	command	data get entity @s Pos
+18:46:54	111796	command	gamerule sendCommandFeedback false
+18:46:57	111860	key	key.use up
+18:46:57	111872	look	relative 0.0 26.0
+18:46:58	111893	frame	flour
+18:46:59	111899	command	gamerule sendCommandFeedback true
+18:46:59	111904	command	say access-done
+18:46:59	111909	command	data get block 181 87 -21
+18:47:00	111914	command	data get block 181 87 -22
+18:47:00	111919	command	data get entity @s Inventory
+18:47:00	111924	command	data get entity @s Pos
+18:47:00	111928	command	gamerule sendCommandFeedback false
+18:47:07	112054	command	flywheel backend flywheel:instancing
+18:47:09	112109	frame	draw
+18:47:10	112119	key	key.use click
+18:47:11	112140	frame	collected
+18:47:11	112147	command	gamerule sendCommandFeedback true
+18:47:11	112152	command	say access-c1
+18:47:12	112157	command	data get block 181 87 -21
+18:47:12	112161	command	data get block 181 87 -22
+18:47:12	112166	command	data get entity @s Inventory
+18:47:12	112170	command	data get entity @s Pos
+18:47:13	112175	command	gamerule sendCommandFeedback false
+18:47:19	112308	key	key.forward down
+18:47:20	112313	key	key.forward up
+18:47:20	112327	look	relative 7.0 4.0
+18:47:21	112340	key	key.hotbar.2 click
+18:47:22	112352	key	key.drop click
+18:47:23	112374	frame	load2
+18:47:23	112381	key	key.hotbar.9 click
+18:47:24	112394	look	relative 0.0 -33.0
+18:47:25	112414	frame	aim2
+18:47:28	112489	look	relative 0.0 17.0
+18:47:29	112510	frame	view2
+18:47:34	112596	key	key.use down
+18:47:36	112642	frame	two-turn
+18:47:36	112648	command	gamerule sendCommandFeedback true
+18:47:37	112652	command	say access-two-turn
+18:47:37	112657	command	data get block 181 87 -21
+18:47:37	112662	command	data get block 181 87 -22
+18:47:37	112667	command	data get entity @s Inventory
+18:47:37	112672	command	data get entity @s Pos
+18:47:38	112676	command	gamerule sendCommandFeedback false
+18:47:41	112740	key	key.use up
+18:47:42	112752	look	relative 0.0 35.0
+18:47:47	112854	frame	flour2
+18:47:47	112861	key	key.use click
+18:47:48	112884	frame	collected2
+18:47:48	112890	command	gamerule sendCommandFeedback true
+18:47:49	112895	command	say access-c2
+18:47:49	112899	command	data get block 181 87 -21
+18:47:49	112903	command	data get block 181 87 -22
+18:47:49	112908	command	data get entity @s Inventory
+18:47:50	112912	command	data get entity @s Pos
+18:47:50	112917	command	gamerule sendCommandFeedback false
+18:47:51	112933	key	key.back down
+18:47:51	112936	key	key.back up
+18:47:51	112950	look	relative 5.0 -30.0
+18:47:52	112962	key	key.hotbar.2 click
+18:47:53	112984	frame	third
+18:47:53	112991	key	key.drop click
+18:47:55	113025	frame	third-in
+18:47:55	113031	look	relative -3.0 -16.0
+18:47:56	113043	key	key.hotbar.9 click
+18:48:05	113216	look	relative 0.0 8.0
+18:48:05	113227	key	key.hotbar.2 click
+18:48:06	113249	frame	miss
+18:48:07	113259	key	key.drop click
+18:48:09	113308	frame	retry
+18:48:10	113317	command	gamerule sendCommandFeedback true
+18:48:10	113322	command	say access-retry
+18:48:10	113327	command	data get block 181 87 -21
+18:48:10	113331	command	data get block 181 87 -22
+18:48:11	113337	command	data get entity @s Inventory
+18:48:11	113343	command	data get entity @s Pos
+18:48:11	113349	command	gamerule sendCommandFeedback false
+18:48:18	113478	key	key.forward down
+18:48:18	113486	key	key.forward up
+18:48:19	113500	look	relative -7.0 33.0
+18:48:20	113522	frame	close
+18:48:20	113530	key	key.drop click
+18:48:22	113565	frame	close-in
+18:48:22	113571	look	relative 0.0 -35.0
+18:48:23	113582	key	key.hotbar.9 click
+18:48:24	113595	key	key.use down
+18:48:26	113641	frame	three-turn
+18:48:26	113648	command	gamerule sendCommandFeedback true
+18:48:26	113652	command	say access-three-turn
+18:48:27	113657	command	data get block 181 87 -21
+18:48:27	113661	command	data get block 181 87 -22
+18:48:27	113666	command	data get entity @s Inventory
+18:48:27	113670	command	data get entity @s Pos
+18:48:28	113675	command	gamerule sendCommandFeedback false
+18:48:31	113738	key	key.use up
+18:48:31	113751	look	relative 0.0 32.0
+18:48:38	113873	key	key.hotbar.1 click
+18:48:38	113886	key	key.sneak down
+18:48:38	113892	frame	flour3
+18:48:39	113898	key	key.use click
+18:48:39	113898	key	key.use click
+18:48:39	113911	key	key.sneak up
+18:48:40	113922	frame	c3
+18:48:41	113934	command	gamerule sendCommandFeedback true
+18:48:41	113941	command	say access-c3
+18:48:41	113947	command	data get block 181 87 -21
+18:48:42	113954	command	data get block 181 87 -22
+18:48:41	113954	frame	plan
+18:48:42	113963	command	data get entity @s Inventory
+18:48:42	113969	command	data get entity @s Pos
+18:48:43	113978	command	gamerule sendCommandFeedback false
+18:48:47	114057	mouse	click 0 441.5 119.0
+18:48:48	114087	frame	how
+18:48:54	114204	raw-key	click key.keyboard.escape
+18:48:55	114222	key	key.hotbar.2 click
+18:48:56	114235	key	key.drop click
+18:48:56	114247	look	relative -6.0 -7.0
+18:48:57	114259	key	key.drop click
+18:48:57	114271	look	relative 9.0 12.0
+18:48:58	114282	key	key.drop click
+18:49:00	114327	frame	batch
+18:49:01	114332	key	key.hotbar.9 click
+18:49:01	114345	look	relative 0.0 -40.0
+18:49:02	114366	frame	handle
+18:49:03	114375	key	key.use down
+18:49:05	114421	frame	batch-turn
+18:49:05	114428	command	gamerule sendCommandFeedback true
+18:49:06	114433	command	say access-batch-turn
+18:49:06	114438	command	data get block 181 87 -21
+18:49:06	114442	command	data get block 181 87 -22
+18:49:06	114448	command	data get entity @s Inventory
+18:49:07	114452	command	data get entity @s Pos
+18:49:07	114457	command	gamerule sendCommandFeedback false
+18:49:10	114520	key	key.use up
+18:49:14	114592	command	gamerule sendCommandFeedback true
+18:49:14	114597	command	say access-checkbatch
+18:49:14	114602	command	data get block 181 87 -21
+18:49:14	114606	command	data get block 181 87 -22
+18:49:14	114611	command	data get entity @s Inventory
+18:49:15	114616	command	data get entity @s Pos
+18:49:15	114620	command	gamerule sendCommandFeedback false
+18:49:20	114723	key	key.use down
+18:49:22	114769	frame	last-turn
+18:49:23	114776	command	gamerule sendCommandFeedback true
+18:49:23	114781	command	say access-last-turn
+18:49:23	114785	command	data get block 181 87 -21
+18:49:23	114790	command	data get block 181 87 -22
+18:49:24	114793	command	data get entity @s Inventory
+18:49:24	114797	command	data get entity @s Pos
+18:49:24	114802	command	gamerule sendCommandFeedback false
+18:49:27	114866	key	key.use up
+18:49:28	114879	look	relative 0.0 35.0
+18:49:34	115000	frame	full
+18:49:34	115006	key	key.use click
+18:49:35	115028	frame	take
+18:49:36	115034	command	gamerule sendCommandFeedback true
+18:49:36	115038	command	say access-take
+18:49:36	115043	command	data get block 181 87 -21
+18:49:36	115048	command	data get block 181 87 -22
+18:49:36	115052	command	data get entity @s Inventory
+18:49:37	115056	command	data get entity @s Pos
+18:49:37	115061	command	gamerule sendCommandFeedback false
+18:49:45	115226	key	key.hotbar.1 click
+18:49:46	115239	key	key.sneak down
+18:49:46	115251	key	key.use click
+18:49:47	115263	key	key.sneak up
+18:49:49	115306	frame	plan2
+18:49:50	115325	mouse	click 0 202.5 282.0
+18:49:51	115343	key	key.hotbar.8 click
+18:49:52	115355	look	relative 0.0 -35.0
+18:49:53	115376	frame	recover
+18:49:53	115386	key	key.sneak down
+18:49:54	115397	key	key.use click
+18:49:54	115409	key	key.sneak up
+18:49:55	115432	frame	wrench
+18:49:56	115438	command	gamerule sendCommandFeedback true
+18:49:56	115442	command	data get block 181 88 -22
+18:49:56	115447	command	data get entity @s Inventory
+18:49:56	115451	command	gamerule sendCommandFeedback false
+18:50:02	115557	command	setblock 181 88 -22 create:gearbox[axis=x]
+18:50:02	115561	command	setblock 181 88 -23 create:shaft[axis=z]
+18:50:02	115565	command	setblock 181 87 -23 cobblestone
+18:50:02	115570	command	setblock 182 87 -23 cobblestone
+18:50:03	115574	command	setblock 181 87 -25 cobblestone
+18:50:03	115578	command	setblock 182 87 -25 cobblestone
+18:50:03	115583	command	setblock 180 87 -24 cobblestone
+18:50:03	115587	command	setblock 183 87 -24 cobblestone
+18:50:03	115592	command	setblock 181 87 -24 water
+18:50:05	115629	command	setblock 181 88 -24 create:water_wheel[facing=north]
+18:50:08	115673	key	key.hotbar.2 click
+18:50:08	115684	look	relative 0.0 40.0
+18:50:09	115705	frame	water1
+18:50:09	115711	key	key.drop click
+18:50:12	115756	frame	firstwater
+18:50:12	115763	command	gamerule sendCommandFeedback true
+18:50:12	115767	command	say access-w1
+18:50:12	115772	command	data get block 181 87 -21
+18:50:13	115776	command	data get block 181 87 -22
+18:50:13	115781	command	data get entity @s Inventory
+18:50:13	115786	command	data get entity @s Pos
+18:50:13	115790	command	gamerule sendCommandFeedback false
+18:50:21	115951	key	key.hotbar.9 click
+18:50:23	115974	frame	waterflour1
+18:50:23	115981	key	key.use click
+18:50:24	116004	frame	waterpickup1
+18:50:24	116009	command	gamerule sendCommandFeedback true
+18:50:25	116014	command	say access-wc1
+18:50:25	116018	command	data get block 181 87 -21
+18:50:25	116023	command	data get block 181 87 -22
+18:50:25	116027	command	data get entity @s Inventory
+18:50:25	116032	command	data get entity @s Pos
+18:50:26	116036	command	gamerule sendCommandFeedback false
+18:50:26	116050	key	key.hotbar.2 click
+18:50:27	116062	look	relative -14.0 -11.0
+18:50:28	116074	key	key.drop click
+18:50:30	116121	frame	waterfeed2
+18:50:30	116127	command	gamerule sendCommandFeedback true
+18:50:30	116132	command	say access-w2
+18:50:31	116136	command	data get block 181 87 -21
+18:50:31	116141	command	data get block 181 87 -22
+18:50:31	116145	command	data get entity @s Inventory
+18:50:31	116150	command	data get entity @s Pos
+18:50:32	116154	command	gamerule sendCommandFeedback false
+18:50:42	116368	key	key.hotbar.9 click
+18:50:43	116392	frame	waterflour2
+18:50:44	116400	key	key.use click
+18:50:45	116423	frame	waterpickup2
+18:50:45	116430	command	gamerule sendCommandFeedback true
+18:50:46	116435	command	say access-wc2
+18:50:46	116440	command	data get block 181 87 -21
+18:50:46	116445	command	data get block 181 87 -22
+18:50:46	116450	command	data get entity @s Inventory
+18:50:47	116457	command	data get entity @s Pos
+18:50:47	116462	command	gamerule sendCommandFeedback false
+18:50:48	116475	key	key.hotbar.2 click
+18:50:48	116492	look	relative 16.0 6.0
+18:50:49	116503	key	key.drop click
+18:50:51	116549	frame	waterfeed3
+18:50:52	116558	command	gamerule sendCommandFeedback true
+18:50:52	116562	command	say access-w3
+18:50:52	116567	command	data get block 181 87 -21
+18:50:52	116572	command	data get block 181 87 -22
+18:50:53	116574	command	data get entity @s Inventory
+18:50:53	116578	command	data get entity @s Pos
+18:50:53	116582	command	gamerule sendCommandFeedback false
+18:51:04	116796	key	key.hotbar.9 click
+18:51:05	116819	frame	waterflour3
+18:51:05	116826	key	key.use click
+18:51:06	116848	frame	waterpickup3
+18:51:07	116857	command	gamerule sendCommandFeedback true
+18:51:07	116861	command	say access-wc3
+18:51:07	116866	command	data get block 181 87 -21
+18:51:07	116871	command	data get block 181 87 -22
+18:51:08	116873	command	data get entity @s Inventory
+18:51:08	116878	command	data get entity @s Pos
+18:51:08	116883	command	gamerule sendCommandFeedback false
+18:51:12	116960	key	key.hotbar.1 click
+18:51:13	116973	key	key.sneak down
+18:51:13	116985	key	key.use click
+18:51:14	116999	key	key.sneak up
+18:51:16	117041	frame	pass
+18:51:17	117057	mouse	click 0 393.5 282.0
+18:51:18	117087	frame	paid
+18:51:19	117093	key	key.hotbar.1 click
+18:51:19	117105	key	key.sneak down
+18:51:20	117118	key	key.use click
+18:51:20	117130	key	key.sneak up
+18:51:22	117171	frame	next
+18:51:31	117341	mouse	click 0 274.0 119.0
+18:51:32	117370	frame	next2
+18:51:33	117390	mouse	click 0 274.0 119.0
+18:51:35	117425	frame	next3
+18:51:36	117446	mouse	click 0 274.0 119.0
+18:51:38	117475	frame	next4
+18:51:38	117492	mouse	click 0 274.0 119.0
+18:51:40	117524	frame	next5
+18:51:41	117547	raw-key	click key.keyboard.escape
+18:51:42	117561	key	key.hotbar.2 click
+18:51:43	117572	key	key.back down
+18:51:43	117582	key	key.back up
+18:51:44	117597	look	relative 0.0 -45.0
+18:51:45	117619	frame	outside
+18:51:55	117823	command	gamerule sendCommandFeedback true
+18:51:55	117827	command	execute if block 181 93 -19 stone run say roof-stone
+18:51:55	117831	command	data get entity @s playerGameType
+18:51:56	117836	command	gamerule sendCommandFeedback false
+18:51:56	117850	command	fill 179 93 -19 184 93 -22 air replace stone
+18:51:57	117854	key	key.forward down
+18:51:57	117868	key	key.forward up
+18:51:58	117882	look	relative -9.0 45.0
+18:51:59	117902	frame	backagain
+18:51:59	117908	key	key.drop click
+18:52:00	117921	key	key.drop click
+18:52:01	117934	key	key.drop click
+18:52:02	117970	frame	triplet
+18:52:03	117978	command	gamerule sendCommandFeedback true
+18:52:03	117983	command	say access-w4
+18:52:03	117987	command	data get block 181 87 -21
+18:52:03	117991	command	data get block 181 87 -22
+18:52:04	117995	command	data get entity @s Inventory
+18:52:04	118000	command	data get entity @s Pos
+18:52:04	118004	command	gamerule sendCommandFeedback false
+18:52:12	118157	key	key.hotbar.9 click
+18:52:13	118179	frame	wflour4
+18:52:13	118186	key	key.use click
+18:52:14	118209	frame	wc4
+18:52:15	118216	command	gamerule sendCommandFeedback true
+18:52:15	118221	command	say access-wc4
+18:52:15	118226	command	data get block 181 87 -21
+18:52:15	118230	command	data get block 181 87 -22
+18:52:16	118233	command	data get entity @s Inventory
+18:52:16	118238	command	data get entity @s Pos
+18:52:16	118243	command	gamerule sendCommandFeedback false
+18:52:17	118258	key	key.hotbar.1 click
+18:52:17	118271	key	key.sneak down
+18:52:18	118283	key	key.use click
+18:52:19	118296	key	key.sneak up
+18:52:21	118337	frame	arch
+18:52:29	118501	raw-key	click key.keyboard.escape
+18:52:30	118519	key	key.hotbar.9 click
+18:52:30	118531	look	relative -7.0 -41.0
+18:52:31	118543	key	key.right down
+18:52:32	118561	key	key.right up
+18:52:33	118575	key	key.forward down
+18:52:34	118593	key	key.forward up
+18:52:34	118606	look	relative -83.0 0.0
+18:52:35	118628	frame	rear
+18:52:40	118729	look	relative -19.0 -7.0
+18:52:41	118750	frame	power
+18:52:42	118759	command	gamerule sendCommandFeedback true
+18:52:42	118765	command	data get block 181 88 -24
+18:52:42	118769	command	data get block 181 87 -21
+18:52:43	118773	command	data get entity @s playerGameType
+18:52:43	118778	command	data get entity @s Inventory
+18:52:43	118784	command	gamerule sendCommandFeedback false
+18:52:44	118798	raw-key	click key.keyboard.escape
+18:52:45	118800	mouse	click 0 320.0 222.0

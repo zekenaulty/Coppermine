@@ -28,7 +28,9 @@ The [side bench](workshop-clockmaker.md) uses a Create downward Deployer at 16 R
 
 Create 6.0.10 initializes the Millstone's saved `timer` on one tick, decrements it while processing, and calls `process()` on the final decrement. `WorksMillMixin` keeps the existing grinding count and lets [MillTrial](../coppermine/src/main/java/dev/zythis/coppermine/MillTrial.java) observe those boundaries on the server. A fresh wheat batch must consume wheat and add flour in that call. A hopper may collect the output immediately. The mill stores the attempt, lot and wheel identity in persistent block data. A stopped timer pauses progress, including across reload. A batch already underway when the player starts the guide cannot qualify.
 
-On Create upgrades, verify the timer and inventory order, the five physical `source` links, network membership, unloaded generator capacity and water flow at the ordinary wheel. Check that changing drives mid-batch or replacing either machine invalidates that work. Confirm a neighboring hand mill still produces flour independently. The Millwright’s Ledger keeps its separate compact-mill requirement.
+The [floor drawing](evidence/mill-access-784/README.md) relies on Create’s horizontal mesh between the Millstone and a small Cogwheel with a vertical axle. Check falling-item input from ordinary walking height, empty-hand collection and the upward Hand Crank in the finished shelter. Existing raised drawings use an additional cog under the Millstone. The two layouts have four and five physical `source` links respectively, ending at the same wheel.
+
+On Create upgrades, verify the timer and inventory order, both drive paths, network membership, unloaded generator capacity and water flow at the ordinary wheel. Check that changing drives mid-batch or replacing either machine invalidates that work. Confirm a neighboring hand mill still produces flour independently. The Millwright’s Ledger keeps its separate compact-mill requirement.
 
 ## Create fan processing (#784)
 
