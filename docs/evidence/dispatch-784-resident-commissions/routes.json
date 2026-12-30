@@ -1,0 +1,269 @@
+{
+  "boardToTraderAndTraderToBoard": {
+    "a-built": {
+      "screen": "",
+      "survival": true,
+      "position": "[9.5d, 80.0d, 1.85d]",
+      "inventory": {},
+      "belt": {},
+      "dropsWithin48": 0,
+      "paid": [],
+      "contact": "farmer",
+      "trust": {
+        "farmer": 0,
+        "mason": 0
+      },
+      "jobXP": {
+        "farmer": 0,
+        "mason": 0
+      },
+      "villageReputation": 0,
+      "xpTotal": 0,
+      "mining": 0,
+      "building": 0,
+      "designs": []
+    },
+    "a-ledger": {
+      "screen": "ResidentTradeScreen",
+      "survival": true,
+      "position": "[19.5d, 80.0d, -1.5d]",
+      "inventory": {
+        "minecraft:bread": 6
+      },
+      "belt": {
+        "coppermine:survey_cord": 1
+      },
+      "dropsWithin48": 0,
+      "paid": [
+        "WALK"
+      ],
+      "contact": "farmer",
+      "trust": {
+        "farmer": 0,
+        "mason": 40
+      },
+      "jobXP": {
+        "farmer": 0,
+        "mason": 40
+      },
+      "villageReputation": 100,
+      "xpTotal": 384,
+      "mining": 256,
+      "building": 0,
+      "designs": [
+        "walk"
+      ]
+    },
+    "a-final": {
+      "screen": "",
+      "survival": true,
+      "position": "[19.5d, 80.0d, -1.5d]",
+      "inventory": {
+        "minecraft:emerald": 6,
+        "minecraft:bread": 6,
+        "coppermine:barrel_drawer": 1
+      },
+      "belt": {
+        "coppermine:survey_cord": 1
+      },
+      "dropsWithin48": 0,
+      "paid": [
+        "WALK"
+      ],
+      "contact": "farmer",
+      "trust": {
+        "farmer": 0,
+        "mason": 40
+      },
+      "jobXP": {
+        "farmer": 0,
+        "mason": 40
+      },
+      "villageReputation": 100,
+      "xpTotal": 387,
+      "mining": 256,
+      "building": 0,
+      "designs": [
+        "walk"
+      ]
+    },
+    "b-issued": {
+      "screen": "",
+      "survival": true,
+      "position": "[19.5d, 80.0d, -1.5d]",
+      "inventory": {
+        "minecraft:emerald": 6,
+        "coppermine:construction_blueprint": 1,
+        "minecraft:bread": 6,
+        "coppermine:barrel_drawer": 1
+      },
+      "belt": {
+        "coppermine:survey_cord": 1
+      },
+      "dropsWithin48": 0,
+      "paid": [
+        "WALK"
+      ],
+      "contact": "mason",
+      "trust": {
+        "farmer": 0,
+        "mason": 40
+      },
+      "jobXP": {
+        "farmer": 0,
+        "mason": 40
+      },
+      "villageReputation": 100,
+      "xpTotal": 387,
+      "mining": 256,
+      "building": 0,
+      "designs": [
+        "walk"
+      ]
+    },
+    "b-final": {
+      "screen": "VillageBoardScreen",
+      "survival": true,
+      "position": "[2.5d, 80.0d, -2.5d]",
+      "inventory": {
+        "minecraft:emerald": 6,
+        "minecraft:bread": 6,
+        "coppermine:barrel_drawer": 1
+      },
+      "belt": {
+        "coppermine:survey_cord": 1,
+        "minecraft:lantern": 12
+      },
+      "dropsWithin48": 0,
+      "paid": [
+        "WALK",
+        "watch_store"
+      ],
+      "contact": "mason",
+      "trust": {
+        "farmer": 0,
+        "mason": 88
+      },
+      "jobXP": {
+        "farmer": 0,
+        "mason": 88
+      },
+      "villageReputation": 253,
+      "xpTotal": 1155,
+      "mining": 256,
+      "building": 768,
+      "designs": [
+        "watch_store",
+        "walk"
+      ]
+    }
+  },
+  "traderToTraderAndBoardToBoard": {
+    "c-issued": {
+      "screen": "",
+      "survival": true,
+      "position": "[19.5d, 80.0d, -1.5d]",
+      "inventory": {
+        "coppermine:construction_blueprint": 1,
+        "minecraft:emerald": 12,
+        "minecraft:bread": 6
+      },
+      "belt": {},
+      "dropsWithin48": 0,
+      "paid": [],
+      "contact": "mason",
+      "trust": {
+        "farmer": 0,
+        "mason": 0
+      },
+      "jobXP": {
+        "farmer": 0,
+        "mason": 0
+      },
+      "villageReputation": 0,
+      "xpTotal": 0,
+      "mining": 0,
+      "building": 0,
+      "designs": []
+    },
+    "c-final": {
+      "screen": "",
+      "survival": true,
+      "position": "[4.5d, 80.0d, -0.5d]",
+      "inventory": {
+        "minecraft:emerald": 12,
+        "minecraft:bread": 6
+      },
+      "belt": {
+        "coppermine:survey_cord": 1
+      },
+      "dropsWithin48": 0,
+      "paid": [
+        "WALK"
+      ],
+      "contact": "mason",
+      "trust": {
+        "farmer": 40,
+        "mason": 0
+      },
+      "jobXP": {
+        "farmer": 40,
+        "mason": 0
+      },
+      "villageReputation": 100,
+      "xpTotal": 384,
+      "mining": 256,
+      "building": 0,
+      "designs": [
+        "walk"
+      ]
+    },
+    "d-final": {
+      "screen": "VillageBoardScreen",
+      "survival": true,
+      "position": "[2.5d, 80.0d, -2.5d]",
+      "inventory": {
+        "minecraft:emerald": 12,
+        "minecraft:bread": 6
+      },
+      "belt": {
+        "coppermine:survey_cord": 1,
+        "minecraft:lantern": 12
+      },
+      "dropsWithin48": 0,
+      "paid": [
+        "WALK",
+        "watch_store"
+      ],
+      "contact": "mason",
+      "trust": {
+        "farmer": 40,
+        "mason": 48
+      },
+      "jobXP": {
+        "farmer": 40,
+        "mason": 48
+      },
+      "villageReputation": 253,
+      "xpTotal": 1152,
+      "mining": 256,
+      "building": 768,
+      "designs": [
+        "watch_store",
+        "walk"
+      ]
+    }
+  },
+  "drag": {
+    "held_button": -1,
+    "drag_events": 10,
+    "last_drag_x": 410.0,
+    "last_drag_y": 142.0,
+    "ended": "released",
+    "trail": [
+      0,
+      5,
+      10
+    ]
+  }
+}

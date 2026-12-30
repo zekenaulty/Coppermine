@@ -1,0 +1,32 @@
+[
+  {
+    "source": "db4ddc0848d9d4bf2efd63f4422e794e5773244a",
+    "jarSha256": "ce324fad40b7dbaed6a1716434dd4ab99841dd21661a62a45afb210e6c556ee1",
+    "tests": [
+      "Running test batch 'commission_routes:0' (7 tests)...",
+      "Running test batch 'defaultBatch:0' (2 tests)...",
+      "Running test batch 'construction_blueprints:0' (3 tests)...",
+      "All 12 required tests passed :)"
+    ]
+  },
+  {
+    "source": "0c8c40b1e43a956de5d2c01cb8bca160b8793d65",
+    "jarSha256": "818b1a3d6c2d548c2b7b95cea2ad64fd7af6805348a9f270631aa407246bb9cf",
+    "tests": [
+      "Running test batch 'commission_routes:0' (7 tests)...",
+      "Running test batch 'defaultBatch:0' (4 tests)...",
+      "Running test batch 'construction_blueprints:0' (3 tests)...",
+      "All 14 required tests passed :)"
+    ]
+  },
+  {
+    "source": "e42e5fecd3c1e824e8d419f23637e8e58b3a17db",
+    "jarSha256": "32d5dc39a95bb04ca528f8a6b794abeb22cc52ee5fd33c82c471570933c72ddc",
+    "tests": [
+      "Running test batch 'commission_routes:0' (8 tests)...",
+      "Running test batch 'defaultBatch:0' (4 tests)...",
+      "Running test batch 'construction_blueprints:0' (3 tests)...",
+      "All 15 required tests passed :)"
+    ]
+  }
+]

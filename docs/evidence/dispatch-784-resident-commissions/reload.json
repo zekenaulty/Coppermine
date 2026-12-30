@@ -1,0 +1,76 @@
+{
+  "afterReload": {
+    "screen": "",
+    "survival": true,
+    "position": "[2.5d, 80.0d, -2.5d]",
+    "inventory": {
+      "minecraft:emerald": 12,
+      "minecraft:bread": 6
+    },
+    "belt": {
+      "coppermine:survey_cord": 1,
+      "minecraft:lantern": 12
+    },
+    "dropsWithin48": 0,
+    "paid": [
+      "WALK",
+      "watch_store"
+    ],
+    "contact": "mason",
+    "trust": {
+      "farmer": 40,
+      "mason": 48
+    },
+    "jobXP": {
+      "farmer": 40,
+      "mason": 48
+    },
+    "villageReputation": 253,
+    "xpTotal": 1152,
+    "mining": 256,
+    "building": 768,
+    "designs": [
+      "watch_store",
+      "walk"
+    ]
+  },
+  "afterEscape": {
+    "screen": "",
+    "survival": true,
+    "position": "[19.5d, 80.0d, -1.5d]",
+    "inventory": {
+      "coppermine:construction_blueprint": 1,
+      "minecraft:emerald": 12,
+      "minecraft:bread": 6
+    },
+    "belt": {
+      "coppermine:survey_cord": 1,
+      "minecraft:lantern": 12
+    },
+    "dropsWithin48": 0,
+    "paid": [
+      "WALK",
+      "watch_store"
+    ],
+    "contact": "mason",
+    "trust": {
+      "farmer": 40,
+      "mason": 48
+    },
+    "jobXP": {
+      "farmer": 40,
+      "mason": 48
+    },
+    "villageReputation": 253,
+    "xpTotal": 1152,
+    "mining": 256,
+    "building": 768,
+    "designs": [
+      "watch_store",
+      "walk"
+    ]
+  },
+  "matchOriginalCopyAndPendingJob": true,
+  "job": "mill_house",
+  "refusals": 2
+}
