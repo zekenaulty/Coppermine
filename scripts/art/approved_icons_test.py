@@ -1,6 +1,8 @@
 """Synthetic negative controls for the ordinary producer."""
 from hashlib import sha256
 from io import BytesIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -53,3 +55,40 @@ class ApprovedIconsTest(TestCase):
             spec['sizes']['32'] = digest(plate.crop((0, 0, 36, 36)).tobytes())
             with self.assertRaisesRegex(ValueError, 'geometry'):
                 icons.read(name, plate, raw.getvalue(), 32)
+
+    def test_128_inherits_every_icon_without_resampling(self):
+        for name in icons.CONFIG:
+            side = 18 if 'mob_effect' in name else 8
+            widths = [side * int(n) // 16 for n in icons.CONFIG[name]['sizes']]
+            raw = BytesIO()
+            Image.new('RGBA', (side, side), 'red').save(raw, 'PNG')
+            plate = Image.new('RGBA', (max(widths), sum(widths)), 'green')
+            sizes = {n: digest(Image.new('RGBA', (w, w), 'green').tobytes())
+                     for n, w in zip(icons.CONFIG[name]['sizes'], widths)}
+            spec = dict(source=digest(raw.getvalue()), sizes=sizes)
+            with self.subTest(name=name), patch.dict(icons.CONFIG, {name: spec}):
+                self.assertIsNone(icons.read(name, plate, raw.getvalue(), 128))
+                with self.assertRaisesRegex(ValueError, 'Unsupported'):
+                    icons.read(name, plate, raw.getvalue(), 256)
+
+    def test_stale_output_cannot_override_inherited_icons(self):
+        with TemporaryDirectory() as folder:
+            out = Path(folder)
+            name = 'minecraft:mob_effect/regeneration'
+
+            def entry(resource):
+                return resource.split('/')[-1] + '.png'
+
+            icons.check_output(out, entry, {})
+            path = out / entry(name)
+            path.write_bytes(b'old')
+            with self.assertRaisesRegex(ValueError, 'Stale'):
+                icons.check_output(out, entry, {})
+            icons.check_output(out, entry, {}, ['minecraft:block/melon_side'])
+            with self.assertRaisesRegex(ValueError, 'Changed'):
+                icons.check_output(out, entry, {name: b'new'})
+            icons.check_output(out, entry, {name: b'old'})
+            path.unlink()
+            path.with_suffix('.png.mcmeta').write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'metadata'):
+                icons.check_output(out, entry, {})

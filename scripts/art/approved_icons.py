@@ -1,10 +1,11 @@
 """Finished private plates. Each contains the exact reviewed sizes stacked vertically."""
+from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
 from PIL import Image
 
-from hashlib import sha256
+from canvas_build import SIZES
 
 PLAN = Path(__file__).resolve().parents[2] / "art-and-assets/copper-canvas/plans/icon-approved.json"
 SHEET = "74b1502ee39a1389bc3f49cac47e5f4f06e6b610ffdb38d276d4c16c96a756e7"
@@ -20,7 +21,6 @@ def checked(path, pin):
     if digest(data) != pin:
         raise ValueError("Unexpected approved icon inventory")
     return BytesIO(data)
-
 
 
 KIND = 'reviewed_icon'
@@ -47,6 +47,10 @@ def provider(raw, spec):
 
 
 def read(name, plate, raw, size):
+    # Only pinned cells may override the game. Inherit the 16x effect and
+    # all three 128x sprites. Never crop or upscale the largest available cell.
+    if size not in SIZES:
+        raise ValueError("Unsupported icon edition")
     spec = CONFIG[name]
     source = provider(raw, spec)
     widths = {int(n): source.width * int(n) // 16 for n in spec['sizes']}
@@ -64,4 +68,19 @@ def read(name, plate, raw, size):
             stream = BytesIO()
             tile.save(stream, 'PNG')
             selected = stream.getvalue()
-    return selected  # 16x effect UI is inherited
+    return selected
+
+
+def check_output(out, entry, expected, only=None):
+    """A reused output directory may still contain an earlier edition's icons."""
+    for name in CONFIG:
+        if only and name not in only:
+            continue
+        path = out / entry(name)
+        if path.with_suffix(".png.mcmeta").exists():
+            raise ValueError(f"Unexpected icon metadata for {name}")
+        if name in expected:
+            if not path.is_file() or path.read_bytes() != expected[name]:
+                raise ValueError(f"Changed packed icon for {name}")
+        elif path.exists():
+            raise ValueError(f"Stale icon would override inherited sprite for {name}")

@@ -2906,6 +2906,7 @@ def pack(args):
     library, sources = canvas.Library(), Sources()
     painted_items = {}
     expected_items = {}
+    expected_icons = {}
     legacy_items = set()
     out = Path(args.out)
 
@@ -2957,7 +2958,7 @@ def pack(args):
             with Image.open(path) as plate:
                 data = approved_icons.read(resource, plate, sources.read(resource), args.size)
             if data is not None:
-                native[resource] = data
+                native[resource] = expected_icons[resource] = data
                 written += 1
             continue
         if record["kind"] == approved_items.KIND:
@@ -3316,6 +3317,9 @@ def pack(args):
     for resource, expected in expected_items.items():
         if (out / Sources.entry(resource)).read_bytes() != expected:
             raise ValueError(f"Packed file differs from transparent cell for {resource}")
+    # A ZIP includes the whole folder, even after a selective rebuild.
+    approved_icons.check_output(out, Sources.entry, expected_icons,
+                                None if getattr(args, "zip", None) else args.only)
     if getattr(args, "zip", None):
         print(f"zipped {zip_pack(out, args.zip)}")
     return 0
