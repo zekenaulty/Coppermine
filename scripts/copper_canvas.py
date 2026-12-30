@@ -36,7 +36,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from art import banner_cloth, boat_planks, canvas, chest_interior, creature_materials, material_entities, fire_family, campfire_logs, sheet_patches, potion_fluid, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
-from art import approved_items, approved_repairs, item_contours
+from art import approved_icons, approved_items, approved_repairs, item_contours
 from art.descriptions import Art, sha
 import canvas_portal
 import canvas_item_sheet as items
@@ -1968,6 +1968,7 @@ def masters(library, only=None):
             raise ValueError(f"Wrong master location for {resource}")
         records[resource] = record
     approved_items.validate_set(records)
+    approved_icons.validate(records)
     for resource, record in records.items():
         if (not only or resource in only) and "@" not in resource:  # pack stacks individual frames itself
             yield record, library.master_path(resource)
@@ -2950,6 +2951,15 @@ def pack(args):
             expected_items[resource] = expected
         elif resource in items.REVIEWED:
             legacy_items.add(resource)
+        if record["kind"] == approved_icons.KIND:
+            if sources.read(resource, ".mcmeta") is not None or (out / (Sources.entry(resource) + ".mcmeta")).exists():
+                raise ValueError(f"Unexpected icon metadata for {resource}")
+            with Image.open(path) as plate:
+                data = approved_icons.read(resource, plate, sources.read(resource), args.size)
+            if data is not None:
+                native[resource] = data
+                written += 1
+            continue
         if record["kind"] == approved_items.KIND:
             meta = Sources.entry(resource, suffix=".png.mcmeta")
             if not sources.has(resource) or meta in sources.index or (out / meta).exists():
@@ -4047,7 +4057,12 @@ def review(args):
             source = sources.image(record["resource"])
         except KeyError:
             source = None
-        if record["kind"] == approved_items.KIND:
+        if record["kind"] == approved_icons.KIND:
+            resource = record["resource"]
+            with Image.open(path) as plate:
+                data = approved_icons.read(resource, plate, sources.read(resource), 64)
+            small = Image.open(io.BytesIO(data)).convert("RGBA")
+        elif record["kind"] == approved_items.KIND:
             data = approved_items.read(record["resource"], path.read_bytes(), record, 64)
             small = Image.open(io.BytesIO(data)).convert("RGBA")
         else:

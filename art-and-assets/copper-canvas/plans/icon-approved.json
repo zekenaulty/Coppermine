@@ -1,0 +1,28 @@
+{
+  "minecraft:mob_effect/regeneration": {
+    "cell": 0,
+    "source": "09bd2e8e8669322ab4a2b57ddf17a9a4518d074da6c0033d5e7b2a6c25ee2d30",
+    "sizes": {
+      "32": "9fb726fdca2ef906c9cc7250ba148eab396081e73f94adcdfec2a2622146e4fd",
+      "64": "ffbc7a5856a9b3db41c79dfd72c2aea31d549679e99c84b316d85a648cc10b30"
+    }
+  },
+  "minecraft:map/decorations/red_banner": {
+    "cell": 2,
+    "source": "57709f41b96cd58895fb190b4bdde84f069b63b3158d93107938992120b4fc8f",
+    "sizes": {
+      "16": "d8e41217ec42613828283ebbed30baaff717835877fb4023ccaaf1902ec0edc0",
+      "32": "7b095aa734ae1f1c45c5c5b85f96a684c9d0f2f7b005737b6f30a1ad22dd971c",
+      "64": "264047f3e36de6b3722fff9de96d09a90ffd1ca8e94fee0a275c4042cabb915a"
+    }
+  },
+  "minecraft:map/decorations/blue_banner": {
+    "cell": 3,
+    "source": "2b083eca05bc576e071665654d4bb0c076b9d90bae97c513f055aaa64e252a99",
+    "sizes": {
+      "16": "b84c11313a960205051a450432a221bd86dd5d54c01fb4ad8df70bd609b318ee",
+      "32": "b400c7d0428746da03a51889a2b46912e1510b502a737be404f627a08fc0f282",
+      "64": "8255effc2526c508eacc5b2e34a3304e7562fa8dca87f683b649dc8c9d0cd779"
+    }
+  }
+}
