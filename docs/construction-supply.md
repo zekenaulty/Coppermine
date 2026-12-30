@@ -20,7 +20,7 @@ Walking and rotor travel use [the existing travel reserve and drive cost](mobile
 3. Hold a **clay brick in your offhand** when assigning to ask for stone brick paving. Otherwise cobblestone and planks are usable floor stock. Already matching floors always count, even under the brick instruction.
 4. Read the action bar for the remaining count, missing input or blocked coordinate. Keep the site loaded and stay within 128 blocks. Move out of the path. Clear unwanted terrain yourself, including below the datum. For unsupported fittings or a specific block state, match the projection by hand.
 5. Use plain paper on the same Artisan again to stop. Use it on another idle Artisan to reassign. To pick up an unfinished plan, crouch-use an empty hand within two blocks of the corner. Paid materials stay at the workshop. Placed blocks stay in the world.
-6. Return to the requester or board to **Inspect**. The existing commission owns plan consumption, payment and the unlock. A personal plan ends when the structure matches and earns no commission.
+6. For public works, crouch-use any adult resident of the same village with an empty main hand and choose **Inspect and claim** in chat. For specialist work or board inspection, see the [inspection instructions](village-works.md#inspection). The existing commission owns plan consumption, payment and the unlock. A personal plan ends when the structure matches and earns no commission.
 
 ## Producing masonry
 

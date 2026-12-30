@@ -18,6 +18,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * commission's plan or cancel it, each through the commission's own command or accept path.
  */
 public final class VillageBoardMenu extends AbstractContainerMenu {
+    public static final String INSPECT_HINT = "To use Inspect at the board, stay within 8 blocks of your current contact.";
     public static final int CANCEL_ACCEPTED = 1, PLAN = 2, CANCEL_ACTIVE = 3, ACCEPT = 100;
     private static final int REFRESH_TICKS = 20;
 

@@ -161,7 +161,7 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
         plan.visible = cancel.visible = !problem && status == ACTIVE;
         boolean ready = menu.snapshot.getBoolean("Ready");
         plan.setMessage(Component.literal(ready ? "Inspect" : menu.snapshot.getBoolean("Anchored") ? "Recover" : "Show plan"));
-        plan.setTooltip(Tooltip.create(Component.literal(ready ? "Ask your nearby contact to inspect the work."
+        plan.setTooltip(Tooltip.create(Component.literal(ready ? VillageBoardMenu.INSPECT_HINT
             : "Return the unfinished blueprint. Your work stays in place.")));
         plan.active = !menu.snapshot.getBoolean("Consumed") || ready;
         if (status != ACTIVE) confirmCancel = false;
@@ -278,6 +278,8 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
             + STATUS[Math.clamp(job.status(), 0, STATUS.length - 1)]), width - 18, STATUS_COLOR[Math.clamp(job.status(), 0, STATUS_COLOR.length - 1)]);
         add(out, Component.literal("Requested by: " + job.requester()), width, StationUi.MUTED);
         if (!job.contact().isEmpty()) add(out, Component.literal("Contact: " + job.contact()), width, StationUi.MUTED);
+        boolean ready = job.status() == ACTIVE && menu.snapshot.getBoolean("Ready");
+        if (ready) add(out, Component.literal(job.progress()), width, STATUS_COLOR[ACTIVE]);
         add(out, Component.literal(job.objective()), width, StationUi.INK);
         if (!job.notes().isEmpty()) {
             add(out, Component.literal(job.status() == BUSY ? "Waiting on:" : "Needs:"), width, STATUS_COLOR[job.status() == BUSY ? BUSY : LOCKED]);
@@ -285,7 +287,7 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
         }
         if (job.status() == ACCEPTED)
             add(out, Component.literal("Hold your blueprint and face into the plot. Use it on the ground corner near your contact."), width, STATUS_COLOR[ACCEPTED]);
-        if (!job.progress().isEmpty()) add(out, Component.literal(job.progress()), width, STATUS_COLOR[ACTIVE]);
+        if (!ready && !job.progress().isEmpty()) add(out, Component.literal(job.progress()), width, STATUS_COLOR[ACTIVE]);
         add(out, Component.literal(job.status() == DONE ? "Paid:" : "Pays:"), width, StationUi.MUTED);
         for (var reward : job.rewards()) add(out, Component.literal("• " + reward), width, StationUi.INK);
         return out;

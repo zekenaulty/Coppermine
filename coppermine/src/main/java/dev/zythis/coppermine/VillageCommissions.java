@@ -47,7 +47,24 @@ final class VillageCommissions {
     private static final String RESIDENT = "CopperlineSettlement";
     static final String PROJECT = "ActiveProject";
 
+    private static final String CLAIM = "[Inspect and claim]";
+
     private VillageCommissions() {}
+
+    static String inspectionHint(ServerLevel level, CompoundTag project) {
+        String who = "any adult resident of the same village";
+        String action = CLAIM;
+        if (project.contains("Origin")) {
+            var contract = VillageIndustry.contract(project.getString("Plan"));
+            String role = contract == null ? "specialist" : contract.role().title;
+            // Only the loaded, living giver has priority. Never search for or load a missing resident.
+            boolean original = project.hasUUID("Giver")
+                && level.getEntity(project.getUUID("Giver")) instanceof Villager giver && giver.isAlive();
+            who = original ? "the " + role + " who gave you this job" : "another " + role + " in the same village";
+            action = VillageIndustry.CLAIM;
+        }
+        return "With an empty main hand, crouch-use " + who + ". In chat, choose " + action + ".";
+    }
 
     static String parcelLabel(ItemStack parcel) {
         return (parcel.getCount() == 1 ? "" : parcel.getCount() + " × ") + parcel.getHoverName().getString();
@@ -435,7 +452,7 @@ final class VillageCommissions {
         Copperline.say(player, "Village commissions · Village reputation " + reputation + " · " + villager.getName().getString() + " trust " + trust);
         if (data.contains(PROJECT)) {
             action(player, "[Plan and coordinates]", "plan");
-            action(player, "[Inspect and claim]", "inspect");
+            action(player, CLAIM, "inspect");
             action(player, "[Cancel commission]", "cancel");
             return;
         }
@@ -576,7 +593,8 @@ final class VillageCommissions {
         Copperline.say(player, plan.title + " · " + anchor.toShortString() + " facing " + project.getString("Facing")
             + " · " + project.getString("Dimension") + "\n" + plan.xp + " XP · " + project.getInt("Marks") + " "
             + plan.skill + " marks · +" + plan.reputation + " village rep · +" + plan.trust + " resident trust"
-            + (project.contains(Blueprints.PAPER) ? " · Follow the guide at the marked corner."
+            + (project.getBoolean("Built") ? "\n" + inspectionHint(player.serverLevel(), project)
+                : project.contains(Blueprints.PAPER) ? " · Follow the guide at the marked corner."
                 : plan.plan(player.level().dimensionType().ultraWarm())));
         if (project.getString("Dimension").equals(player.level().dimension().location().toString())
                 && player.serverLevel().hasChunkAt(anchor))
@@ -596,7 +614,7 @@ final class VillageCommissions {
         if (!current.isEmpty()) adoptRecords(data, Villages.in(level).site(current), current);
         var id = project.getString("Village");
         if (current.isEmpty() || !current.equals(id)) {
-            Copperline.say(player, "Return to a resident of this village and show the finished plan.");
+            Copperline.say(player, inspectionHint(level, project) + " " + VillageBoardMenu.INSPECT_HINT);
             return 0;
         }
         var plan = plan(project);

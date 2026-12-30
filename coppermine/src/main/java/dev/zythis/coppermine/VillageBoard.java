@@ -163,7 +163,7 @@ final class VillageBoard {
             else if (!worksProject.isEmpty() && worksProject.getString("Plan").equals(plan.name())
                     && worksProject.getString("Village").equals(village)) {
                 status = Status.ACTIVE;
-                progress = worksProgress(level, worksProject);
+                progress = inspectionProgress(level, worksProject) + worksProgress(level, worksProject);
             } else {
                 if (plan.needsCoolerWorld(level)) notes.add(VillageBlueprint.WATER_WARNING);
                 if (plan == VillageBlueprint.DEPOT && reputation < 180)
@@ -197,7 +197,7 @@ final class VillageBoard {
             else if (!industryProject.isEmpty() && industryProject.getString("Plan").equals(id)
                     && industryProject.getString("Village").equals(village)) {
                 status = Status.ACTIVE;
-                progress = industryProgress(contract, industryProject);
+                progress = inspectionProgress(level, industryProject) + industryProgress(contract, industryProject);
             } else {
                 if (villageLevel < contract.villageRank())
                     notes.add("Village level " + contract.villageRank() + " (now " + villageLevel + ")");
@@ -233,13 +233,19 @@ final class VillageBoard {
             && pending.getString("Dimension").equals(dimension);
     }
 
+    private static String inspectionProgress(ServerLevel level, CompoundTag project) {
+        if (project.getBoolean("Built"))
+            return VillageCommissions.inspectionHint(level, project) + " " + VillageBoardMenu.INSPECT_HINT + " ";
+        return project.contains(Blueprints.PAPER) ? "" : VillageCommissions.inspectionHint(level, project) + " ";
+    }
+
     private static String worksProgress(ServerLevel level, CompoundTag project) {
         String place = "Plot at " + Blueprints.ground(project).toShortString() + " facing " + project.getString("Facing");
         if (!project.getString("Dimension").equals(level.dimension().location().toString())) return place + " · in another world";
         var cells = VillageCommissions.cells(project);
         if (cells.stream().anyMatch(cell -> !level.hasChunkAt(cell.pos()))) return place;
         long done = cells.stream().filter(cell -> VillageBlueprint.matches(level, cell)).count();
-        return place + " · " + done + " of " + cells.size() + " blocks match. Return to a resident for inspection.";
+        return place + " · " + done + " of " + cells.size() + " blocks match.";
     }
 
     private static String industryProgress(VillageIndustry.Contract contract, CompoundTag project) {
@@ -247,7 +253,7 @@ final class VillageBoard {
         String text = "Floor corner " + corner.toShortString() + " · " + project.getString("Rotation").toLowerCase(Locale.ROOT).replace('_', ' ');
         if (!contract.cargo().isEmpty())
             text += " · Delivered " + project.getInt("Delivered") + "/" + VillageIndustry.DELIVERY;
-        return text + ". Show it to the " + contract.role().title + " who commissioned it to claim it.";
+        return text + ".";
     }
 
     /** The listing as the client reads it. */

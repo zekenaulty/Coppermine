@@ -54,6 +54,7 @@ final class VillageIndustry {
     }
 
     static final String ACTIVE = "IndustrialProject";
+    static final String CLAIM = "[Inspect and claim industrial work]";
     static final int[] VILLAGE_XP = {0, 120, 400, 900, 1800, 3400, 6000, 10000};
     static final int[] JOB_XP = {0, 40, 100, 220, 400, 700, 1100, 1800};
     static final int DELIVERY = 8;
@@ -142,7 +143,7 @@ final class VillageIndustry {
     static boolean offerBoard(ServerPlayer player, Villager resident, String village) {
         if (active(player)) {
             VillageCommissions.action(player, "[Industrial plan]", "industry plan");
-            VillageCommissions.action(player, "[Inspect and claim industrial work]", "industry inspect");
+            VillageCommissions.action(player, CLAIM, "industry inspect");
             VillageCommissions.action(player, "[Cancel industrial commission]", "industry cancel");
             return true;
         }
@@ -299,6 +300,8 @@ final class VillageIndustry {
         if (!plan.proof().isEmpty())
             Copperline.say(player, "Demonstrate fresh work in each stage · " + String.join(", ", plan.proof().stream()
                 .map(VillageSchematics.Proof::stage).toList()));
+        if (project.getBoolean("Built"))
+            Copperline.say(player, VillageCommissions.inspectionHint(player.serverLevel(), project));
         if (!project.contains(Blueprints.PAPER) && here(player, project)) paint(player, plan, anchor, rotation(project));
         return 1;
     }
@@ -342,7 +345,7 @@ final class VillageIndustry {
         var village = project.getString("Village");
         if (giver == null || !entry.role.matches(giver) || !currentVillage.equals(village)
                 || level.getEntity(project.getUUID("Giver")) instanceof Villager original && original.isAlive() && giver != original) {
-            Copperline.say(player, "Return to the " + entry.role.title + " who commissioned this building.");
+            Copperline.say(player, VillageCommissions.inspectionHint(level, project) + " " + VillageBoardMenu.INSPECT_HINT);
             return 0;
         }
         if (paid(player, village, entry)) return 0;
