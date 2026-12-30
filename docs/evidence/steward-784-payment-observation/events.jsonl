@@ -1,0 +1,126 @@
+{"utc":"2026-12-30T03:46:30+00:00","step":"boot","cmd":"wait-ready","request":{},"image":null,"tick_before":null,"tick_after":null,"status":null}
+{"utc":"2026-12-30T03:48:05+00:00","step":"setup","cmd":"settle","request":{},"image":null,"tick_before":154,"tick_after":189,"status":null}
+{"utc":"2026-12-30T03:48:11+00:00","step":"stage","cmd":"command","request":{"command":"gamerule doMobSpawning false"},"image":null,"tick_before":276,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:11+00:00","step":"stage","cmd":"command","request":{"command":"gamerule doDaylightCycle false"},"image":null,"tick_before":277,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:11+00:00","step":"stage","cmd":"command","request":{"command":"time set noon"},"image":null,"tick_before":278,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:11+00:00","step":"stage","cmd":"command","request":{"command":"difficulty peaceful"},"image":null,"tick_before":279,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:11+00:00","step":"stage","cmd":"command","request":{"command":"weather clear"},"image":null,"tick_before":280,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:11+00:00","step":"stage","cmd":"command","request":{"command":"gamerule doWeatherCycle false"},"image":null,"tick_before":282,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:11+00:00","step":"stage","cmd":"command","request":{"command":"clear @s"},"image":null,"tick_before":283,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:11+00:00","step":"stage","cmd":"command","request":{"command":"tp @s 28 84 42 0 0"},"image":null,"tick_before":284,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:11+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":285,"tick_after":360,"status":null}
+{"utc":"2026-12-30T03:48:15+00:00","step":"stage","cmd":"command","request":{"command":"fill -9 79 6 65 79 76 grass_block"},"image":null,"tick_before":360,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:15+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":362,"tick_after":375,"status":null}
+{"utc":"2026-12-30T03:48:16+00:00","step":"surface","cmd":"command","request":{"command":"execute if block 28 79 42 grass_block if block 30 79 38 grass_block"},"image":null,"tick_before":376,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:16+00:00","step":"surface","cmd":"settle","request":{},"image":null,"tick_before":378,"tick_after":380,"status":null}
+{"utc":"2026-12-30T03:48:16+00:00","step":"stage","cmd":"command","request":{"command":"fill 27 79 41 31 79 47 dirt_path"},"image":null,"tick_before":380,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:16+00:00","step":"stage","cmd":"command","request":{"command":"fill 27 79 44 34 79 48 stone_bricks"},"image":null,"tick_before":381,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:16+00:00","step":"stage","cmd":"command","request":{"command":"setblock 31 80 46 bell[attachment=floor,facing=north]"},"image":null,"tick_before":383,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:16+00:00","step":"stage","cmd":"command","request":{"command":"summon villager 28.5 80 45.5 {Rotation:[180f,0f],NoAI:1b,PersistenceRequired:1b,VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:farmer\",level:1}}"},"image":null,"tick_before":384,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:16+00:00","step":"stage","cmd":"command","request":{"command":"summon villager 33.5 80 44.5 {Rotation:[180f,0f],NoAI:1b,PersistenceRequired:1b,VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:mason\",level:1}}"},"image":null,"tick_before":385,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:17+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":386,"tick_after":401,"status":null}
+{"utc":"2026-12-30T03:48:17+00:00","step":"stage","cmd":"command","request":{"command":"tp @s 28.5 80 43.5 0 9"},"image":null,"tick_before":401,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:17+00:00","step":"stage","cmd":"command","request":{"command":"gamemode survival @s"},"image":null,"tick_before":402,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:18+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":405,"tick_after":420,"status":null}
+{"utc":"2026-12-30T03:48:18+00:00","step":"offer","cmd":"key","request":{"action":"down","exact":false,"mapping":"key.sneak"},"image":null,"tick_before":423,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:18+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":424,"tick_after":429,"status":null}
+{"utc":"2026-12-30T03:48:19+00:00","step":"offer","cmd":"key","request":{"action":"click","exact":false,"mapping":"key.use"},"image":null,"tick_before":430,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:19+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":431,"tick_after":437,"status":null}
+{"utc":"2026-12-30T03:48:19+00:00","step":"offer","cmd":"key","request":{"action":"up","exact":false,"mapping":"key.sneak"},"image":null,"tick_before":438,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:19+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":439,"tick_after":444,"status":null}
+{"utc":"2026-12-30T03:48:19+00:00","step":"stage","cmd":"command","request":{"command":"coppermine village board take walk"},"image":null,"tick_before":445,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:20+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":446,"tick_after":455,"status":null}
+{"utc":"2026-12-30T03:48:20+00:00","step":"issued","cmd":"command","request":{"command":"data get entity @s NeoForgeData.PlayerPersisted.CoppermineCopperline.VillageCommissions"},"image":null,"tick_before":456,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:20+00:00","step":"issued","cmd":"settle","request":{},"image":null,"tick_before":457,"tick_after":459,"status":null}
+{"utc":"2026-12-30T03:48:20+00:00","step":"stage","cmd":"command","request":{"command":"tp @s 30.5 80 36.5 0 39"},"image":null,"tick_before":459,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:20+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":461,"tick_after":475,"status":null}
+{"utc":"2026-12-30T03:48:24+00:00","step":"anchor","cmd":"key","request":{"action":"click","exact":false,"mapping":"key.use"},"image":null,"tick_before":540,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:24+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":542,"tick_after":557,"status":null}
+{"utc":"2026-12-30T03:48:25+00:00","step":"anchored","cmd":"command","request":{"command":"data get entity @s NeoForgeData.PlayerPersisted.CoppermineCopperline.VillageCommissions"},"image":null,"tick_before":558,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:25+00:00","step":"anchored","cmd":"settle","request":{},"image":null,"tick_before":559,"tick_after":561,"status":null}
+{"utc":"2026-12-30T03:48:25+00:00","step":"stage","cmd":"command","request":{"command":"fill 26 79 38 30 79 40 stone_bricks"},"image":null,"tick_before":561,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:25+00:00","step":"stage","cmd":"command","request":{"command":"setblock 26 80 38 oak_fence"},"image":null,"tick_before":562,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:25+00:00","step":"stage","cmd":"command","request":{"command":"setblock 26 81 38 lantern"},"image":null,"tick_before":563,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:25+00:00","step":"stage","cmd":"command","request":{"command":"setblock 26 80 40 oak_fence"},"image":null,"tick_before":565,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:26+00:00","step":"stage","cmd":"command","request":{"command":"setblock 26 81 40 lantern"},"image":null,"tick_before":566,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:26+00:00","step":"stage","cmd":"command","request":{"command":"setblock 30 80 38 oak_fence"},"image":null,"tick_before":568,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:26+00:00","step":"stage","cmd":"command","request":{"command":"setblock 30 80 40 oak_fence"},"image":null,"tick_before":569,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:26+00:00","step":"stage","cmd":"command","request":{"command":"setblock 30 81 40 lantern"},"image":null,"tick_before":570,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:26+00:00","step":"stage","cmd":"command","request":{"command":"tp @s 29.65 80 35.60 -16.34 11.57"},"image":null,"tick_before":571,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:26+00:00","step":"stage","cmd":"command","request":{"command":"item replace entity @s hotbar.0 with lantern 3"},"image":null,"tick_before":572,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:26+00:00","step":"stage","cmd":"command","request":{"command":"item replace entity @s hotbar.1 with oak_fence 4"},"image":null,"tick_before":574,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:26+00:00","step":"stage","cmd":"command","request":{"command":"item replace entity @s hotbar.2 with stone_bricks 9"},"image":null,"tick_before":575,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:26+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":576,"tick_after":603,"status":null}
+{"utc":"2026-12-30T03:48:27+00:00","step":"pre","cmd":"command","request":{"command":"data get entity @s NeoForgeData.PlayerPersisted.CoppermineCopperline.VillageCommissions"},"image":null,"tick_before":604,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:28+00:00","step":"pre","cmd":"settle","request":{},"image":null,"tick_before":605,"tick_after":608,"status":null}
+{"utc":"2026-12-30T03:48:28+00:00","step":"pre","cmd":"command","request":{"command":"data get entity @s XpTotal"},"image":null,"tick_before":608,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:28+00:00","step":"pre","cmd":"settle","request":{},"image":null,"tick_before":609,"tick_after":611,"status":null}
+{"utc":"2026-12-30T03:48:28+00:00","step":"pre","cmd":"command","request":{"command":"execute if entity @s[gamemode=survival] if block 30 81 38 air if block 31 80 46 bell"},"image":null,"tick_before":612,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:28+00:00","step":"pre","cmd":"settle","request":{},"image":null,"tick_before":613,"tick_after":615,"status":null}
+{"utc":"2026-12-30T03:48:28+00:00","step":"pre","cmd":"command","request":{"command":"data get entity @e[type=villager,sort=nearest,limit=1] UUID"},"image":null,"tick_before":615,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:28+00:00","step":"pre","cmd":"settle","request":{},"image":null,"tick_before":616,"tick_after":618,"status":null}
+{"utc":"2026-12-30T03:48:28+00:00","step":"pre","cmd":"command","request":{"command":"data get entity @e[type=villager,sort=furthest,limit=1,distance=..16] UUID"},"image":null,"tick_before":619,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:48:28+00:00","step":"pre","cmd":"settle","request":{},"image":null,"tick_before":620,"tick_after":622,"status":null}
+{"utc":"2026-12-30T03:49:08+00:00","step":"clear","cmd":"raw-key","request":{"action":"down","key":"key.keyboard.f3"},"image":null,"tick_before":1422,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:49:08+00:00","step":"clear","cmd":"raw-key","request":{"action":"click","key":"key.keyboard.d"},"image":null,"tick_before":1423,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:49:08+00:00","step":"clear","cmd":"raw-key","request":{"action":"up","key":"key.keyboard.f3"},"image":null,"tick_before":1424,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:49:09+00:00","step":"stage","cmd":"settle","request":{},"image":null,"tick_before":1426,"tick_after":1440,"status":null}
+{"utc":"2026-12-30T03:49:09+00:00","step":"finish","cmd":"key","request":{"action":"click","exact":false,"mapping":"key.use"},"image":null,"tick_before":1443,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:49:10+00:00","step":"finish","cmd":"settle","request":{},"image":null,"tick_before":1446,"tick_after":1450,"status":null}
+{"utc":"2026-12-30T03:49:10+00:00","step":"finish","cmd":"settle","request":{},"image":null,"tick_before":1451,"tick_after":1454,"status":null}
+{"utc":"2026-12-30T03:49:10+00:00","step":"finish","cmd":"settle","request":{},"image":null,"tick_before":1455,"tick_after":1459,"status":null}
+{"utc":"2026-12-30T03:49:10+00:00","step":"finish","cmd":"settle","request":{},"image":null,"tick_before":1460,"tick_after":1464,"status":null}
+{"utc":"2026-12-30T03:49:10+00:00","step":"finish","cmd":"settle","request":{},"image":null,"tick_before":1465,"tick_after":1468,"status":null}
+{"utc":"2026-12-30T03:49:11+00:00","step":"start","cmd":"frame","request":{},"image":"initial.png","tick_before":1479,"tick_after":1481,"status":null}
+{"utc":"2026-12-30T03:49:57+00:00","step":"f001","cmd":"raw-key","request":{"action":"click","key":"key.keyboard.4"},"image":null,"tick_before":2394,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:49:57+00:00","step":"f001","cmd":"frame","request":{},"image":"f001.png","tick_before":2408,"tick_after":2409,"status":null}
+{"utc":"2026-12-30T03:50:05+00:00","step":"f002","cmd":"look","request":{"pitch":-3.0,"relative":true,"yaw":23.0},"image":null,"tick_before":2554,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:50:05+00:00","step":"f002","cmd":"frame","request":{},"image":"f002.png","tick_before":2567,"tick_after":2568,"status":null}
+{"utc":"2026-12-30T03:50:16+00:00","step":"f003","cmd":"key","request":{"action":"down","exact":false,"mapping":"key.forward"},"image":null,"tick_before":2769,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:50:16+00:00","step":"f003","cmd":"settle","request":{},"image":null,"tick_before":2770,"tick_after":2806,"status":null}
+{"utc":"2026-12-30T03:50:18+00:00","step":"f003","cmd":"key","request":{"action":"up","exact":false,"mapping":"key.forward"},"image":null,"tick_before":2807,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:50:18+00:00","step":"f003","cmd":"frame","request":{},"image":"f003.png","tick_before":2820,"tick_after":2821,"status":null}
+{"utc":"2026-12-30T03:50:23+00:00","step":"f004","cmd":"key","request":{"action":"down","exact":false,"mapping":"key.sneak"},"image":null,"tick_before":2920,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:50:23+00:00","step":"f004","cmd":"settle","request":{},"image":null,"tick_before":2921,"tick_after":2924,"status":null}
+{"utc":"2026-12-30T03:50:23+00:00","step":"f004","cmd":"key","request":{"action":"click","exact":false,"mapping":"key.use"},"image":null,"tick_before":2924,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:50:23+00:00","step":"f004","cmd":"settle","request":{},"image":null,"tick_before":2925,"tick_after":2928,"status":null}
+{"utc":"2026-12-30T03:50:24+00:00","step":"f004","cmd":"key","request":{"action":"up","exact":false,"mapping":"key.sneak"},"image":null,"tick_before":2929,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:50:24+00:00","step":"f004","cmd":"frame","request":{},"image":"f004.png","tick_before":2942,"tick_after":2943,"status":null}
+{"utc":"2026-12-30T03:50:31+00:00","step":"f005","cmd":"key","request":{"action":"click","exact":false,"mapping":"key.chat"},"image":null,"tick_before":3073,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:50:31+00:00","step":"f005","cmd":"frame","request":{},"image":"f005.png","tick_before":3086,"tick_after":3086,"status":null}
+{"utc":"2026-12-30T03:50:40+00:00","step":"f006","cmd":"mouse","request":{"action":"click","button":0,"x":51.5,"y":246.5},"image":null,"tick_before":3265,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:50:41+00:00","step":"f006","cmd":"frame","request":{},"image":"f006.png","tick_before":3279,"tick_after":3280,"status":null}
+{"utc":"2026-12-30T03:51:09+00:00","step":"post","cmd":"command","request":{"command":"data get entity @s NeoForgeData.PlayerPersisted.CoppermineCopperline.VillageCommissions"},"image":null,"tick_before":3825,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:51:09+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3827,"tick_after":3829,"status":null}
+{"utc":"2026-12-30T03:51:09+00:00","step":"post","cmd":"command","request":{"command":"data get entity @s XpTotal"},"image":null,"tick_before":3830,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:51:09+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3831,"tick_after":3833,"status":null}
+{"utc":"2026-12-30T03:51:09+00:00","step":"post","cmd":"command","request":{"command":"data get entity @s NeoForgeData.PlayerPersisted.CoppermineCopperline.Mining.Marks"},"image":null,"tick_before":3834,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:51:09+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3835,"tick_after":3837,"status":null}
+{"utc":"2026-12-30T03:51:09+00:00","step":"post","cmd":"command","request":{"command":"data get entity @s Inventory[{id:\"coppermine:survey_cord\"}]"},"image":null,"tick_before":3838,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:51:09+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3839,"tick_after":3841,"status":null}
+{"utc":"2026-12-30T03:51:09+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3842,"tick_after":3844,"status":null}
+{"utc":"2026-12-30T03:51:09+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3844,"tick_after":3846,"status":null}
+{"utc":"2026-12-30T03:51:10+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3847,"tick_after":3850,"status":null}
+{"utc":"2026-12-30T03:51:10+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3850,"tick_after":3852,"status":null}
+{"utc":"2026-12-30T03:51:10+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3853,"tick_after":3855,"status":null}
+{"utc":"2026-12-30T03:51:10+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3855,"tick_after":3857,"status":null}
+{"utc":"2026-12-30T03:51:10+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3858,"tick_after":3860,"status":null}
+{"utc":"2026-12-30T03:51:10+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3861,"tick_after":3863,"status":null}
+{"utc":"2026-12-30T03:51:10+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3863,"tick_after":3865,"status":null}
+{"utc":"2026-12-30T03:51:11+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3866,"tick_after":3868,"status":null}
+{"utc":"2026-12-30T03:51:11+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3868,"tick_after":3870,"status":null}
+{"utc":"2026-12-30T03:51:11+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3871,"tick_after":3873,"status":null}
+{"utc":"2026-12-30T03:51:11+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3873,"tick_after":3875,"status":null}
+{"utc":"2026-12-30T03:51:11+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3875,"tick_after":3877,"status":null}
+{"utc":"2026-12-30T03:51:11+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3878,"tick_after":3881,"status":null}
+{"utc":"2026-12-30T03:51:11+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3881,"tick_after":3883,"status":null}
+{"utc":"2026-12-30T03:51:11+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3884,"tick_after":3887,"status":null}
+{"utc":"2026-12-30T03:51:12+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3887,"tick_after":3889,"status":null}
+{"utc":"2026-12-30T03:51:12+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":3889,"tick_after":3892,"status":null}
+{"utc":"2026-12-30T03:51:21+00:00","step":"post","cmd":"command","request":{"command":"data get entity @s Inventory"},"image":null,"tick_before":4072,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:51:21+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":4073,"tick_after":4076,"status":null}
+{"utc":"2026-12-30T03:51:21+00:00","step":"post","cmd":"command","request":{"command":"execute if entity @s[gamemode=survival] if block 30 81 38 lantern if block 31 80 46 bell"},"image":null,"tick_before":4076,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:51:21+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":4077,"tick_after":4079,"status":null}
+{"utc":"2026-12-30T03:51:30+00:00","step":"post","cmd":"command","request":{"command":"data get entity @s Inventory[{id:\"coppermine:work_belt\"}].components.\"minecraft:custom_data\".Stock"},"image":null,"tick_before":4247,"tick_after":null,"status":200}
+{"utc":"2026-12-30T03:51:30+00:00","step":"post","cmd":"settle","request":{},"image":null,"tick_before":4252,"tick_after":4256,"status":null}
+{"utc":"2026-12-30T03:51:39+00:00","step":"shutdown","cmd":"close","request":{},"image":null,"tick_before":4438,"tick_after":null,"status":200}

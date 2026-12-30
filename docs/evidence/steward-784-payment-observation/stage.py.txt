@@ -1,0 +1,96 @@
+from common import *
+ledger="data get entity @s NeoForgeData.PlayerPersisted.CoppermineCopperline.VillageCommissions"
+def run(cmd):act('stage','command',cmd)
+def wait(n):act('stage','settle',n)
+def check(tag,cmd,token):
+    mark=s.chat_mark()
+    act(tag,'command',cmd)
+    for _ in range(20):
+        act(tag,'settle',2)
+        for r in s.chat_since(mark):
+            if token in r:
+                save('checks.jsonl',[tag,now(),cmd,r])
+                print(r[:119],flush=True)
+                return r
+    raise ValueError((tag,cmd,s.chat_since(mark)))
+def yaw_setup():
+    assert not (Q/'initial.png').exists() and not (S/'enabled').exists()
+    assert not s.screen_class()
+    for cmd in ['gamerule doMobSpawning false','gamerule doDaylightCycle false','time set noon','difficulty peaceful','weather clear','gamerule doWeatherCycle false','clear @s','tp @s 28 84 42 0 0']:run(cmd)
+    wait(75)
+    run('fill -9 79 6 65 79 76 grass_block')
+    wait(12)
+    check('surface','execute if block 28 79 42 grass_block if block 30 79 38 grass_block','Test passed')
+    run('fill 27 79 41 31 79 47 dirt_path')
+    run('fill 27 79 44 34 79 48 stone_bricks')
+    run('setblock 31 80 46 bell[attachment=floor,facing=north]')
+    for x,z,prof in [(28.5,45.5,'farmer'),(33.5,44.5,'mason')]:
+        run(f'summon villager {x} 80 {z} '+'{Rotation:[180f,0f],NoAI:1b,PersistenceRequired:1b,VillagerData:{type:"minecraft:plains",profession:"minecraft:'+prof+'",level:1}}')
+    wait(14)
+    run('tp @s 28.5 80 43.5 0 9')
+    run('gamemode survival @s')
+    wait(15)
+    d=snap("offer")
+    assert d["player"]["gamemode"]=="survival" and not d["player"]["inventory"]
+    assert d['target'].get('type')=='entity'
+    mark=s.chat_mark()
+    act('offer','key','key.sneak','down')
+    try:
+        wait(5)
+        act('offer','key','key.use','click')
+        wait(6)
+    finally:act('offer','key','key.sneak','up')
+    wait(5)
+    assert any('Footpath lanterns' in m for m in s.chat_since(mark)),s.chat_since(mark)
+    run('coppermine village board take walk')
+    wait(9)
+    assert 'Job: "walk"' in check("issued",ledger,"has the following")
+    run('tp @s 30.5 80 36.5 0 39')
+    wait(14)
+    p=snap('toAnchor')
+    assert p['player']['inventory'][0]['id'].endswith('construction_blueprint')
+    hit=p['target']
+    assert hit.get('face')=='up' and hit['id']=='minecraft:grass_block'
+def anchor():
+    act('anchor','key','key.use','click')
+    wait(15)
+    res=check('anchored',ledger,'has the following')
+    assert 'Plan: "WALK"' in res and 'ActiveProject' in res and 'Facing: "south"' in res and 'OriginalSheet' in res
+    run('fill 26 79 38 30 79 40 stone_bricks')
+    for x in (26,30):
+        for z in (38,40):
+            run(f'setblock {x} 80 {z} oak_fence')
+            if (x,z)!=(30,38):run(f'setblock {x} 81 {z} lantern')
+    run('tp @s 29.65 80 35.60 -16.34 11.57')
+    for n,stack in [(0,'lantern 3'),(1,'oak_fence 4'),(2,'stone_bricks 9')]:
+        run(f'item replace entity @s hotbar.{n} with {stack}')
+    wait(26)
+    d=snap('toFinish')
+    assert d['target']['face']=='up' and d['target']['id']=='minecraft:oak_fence'
+    record=check('pre',ledger,'has the following')
+    assert 'Plan: "WALK"' in record and 'Built: 1b' not in record and 'WALK: 1b' not in record
+    check('pre','data get entity @s XpTotal','has the following')
+    check('pre','execute if entity @s[gamemode=survival] if block 30 81 38 air if block 31 80 46 bell','Test passed')
+    check('pre','data get entity @e[type=villager,sort=nearest,limit=1] UUID','has the following')
+    check('pre','data get entity @e[type=villager,sort=furthest,limit=1,distance=..16] UUID','has the following')
+def finish():
+    assert not (S/'enabled').exists() and not (Q/'initial.png').exists()
+    assert not s.screen_class()
+    for k,t in [('f3','down'),('d','click'),('f3','up')]:act('clear','raw-key','key.keyboard.'+k,t)
+    wait(14)
+    d=snap("prePlace")
+    assert d['target']['face']=='up' and d['target']['id']=='minecraft:oak_fence'
+    assert d['player']['gamemode']=='survival' and d['player']['selected_slot']==0
+    mark=s.chat_mark()
+    act('finish','key','key.use','click')
+    for _ in range(15):
+        act('finish','settle',3)
+        msgs=s.chat_since(mark)
+        if any('Structure complete.' in msg for msg in msgs):break
+    assert any('Structure complete.' in msg for msg in msgs),msgs
+    act('start','frame','initial','--settle',4)
+    (S/'mark').write_text(str(mark))
+    print(msgs,flush=True)
+    snap('start')
+if __name__=="__main__":
+    {"setup":yaw_setup,"anchor":anchor,"finish":finish}[sys.argv[1]]()

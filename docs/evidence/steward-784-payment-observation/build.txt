@@ -1,0 +1,9 @@
+a3ecd9542c91f9273ba2e54389f6d03b270be91d
+7c6d1918d4220ebc2979adb634ee978ae2c63938
+a3ecd9542c91f9273ba2e54389f6d03b270be91d
+7c6d1918d4220ebc2979adb634ee978ae2c63938
+coppermine-0.41.0.jar: Coppermine 0.41.0, sha256 2d4316fbe48ad91687121c094de4539ae4830b920908eafd9bc3bbdcacd18613
+2d4316fbe48ad91687121c094de4539ae4830b920908eafd9bc3bbdcacd18613  .local/play-runtime/2d4316fbe48ad91687121c094de4539ae4830b920908eafd9bc3bbdcacd18613/coppermine-0.41.0.jar
+2d4316fbe48ad91687121c094de4539ae4830b920908eafd9bc3bbdcacd18613  .local/mcbotty/build-tree/build/copper-release/libs/coppermine-0.41.0.jar
+2d4316fbe48ad91687121c094de4539ae4830b920908eafd9bc3bbdcacd18613  open game JAR
+143 files, 0 awaiting README entries, 0 missing

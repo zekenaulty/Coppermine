@@ -1,0 +1,3 @@
+Prior exposure: None to this scene or task before this starting view. I know the usual Minecraft controls.
+Raw prediction: The chat says to crouch-use any adult resident in the same village with an empty main hand. I think I can walk up to the straw-hatted villager, hold Shift and right-click him, then open chat and click [Inspect and claim] to collect my pay.
+Intended first input: Press 4 to select the first empty hotbar slot and put away the lantern.

@@ -1,0 +1,88 @@
+"""Offline checks. Run from this archive with python3 verify.py.txt."""
+from pathlib import Path
+import csv, json, hashlib, re
+from datetime import datetime as dt
+
+if not __debug__:
+    raise RuntimeError("Run without -O")
+root = Path(__file__).resolve().parent
+def read(f):
+    return (root/f).read_text()
+def rows(f):
+    return [json.loads(x) for x in read(f+'.jsonl').splitlines()]
+def sha(f):
+    return hashlib.sha256((root/f).read_bytes()).hexdigest()
+def table(f):
+    return list(csv.DictReader(read(f+'.tsv').splitlines(),delimiter='\t'))
+def stamp(s):
+    return dt.fromisoformat(s)
+
+pre,post = table('seals')
+times = dict(rows('windows'))
+opened,locked = times['open'],times['locked']
+states = dict(rows('bounds'))
+raw,inputs,events = rows('raw'),rows('input'),rows('events')
+for record in pre,post:
+    assert sha(record['record']+'.txt') == record['sha256']
+    assert record['start_sha256'] == sha('initial.png')
+assert states['start']['time'] < pre['file_utc'] <= pre['sealed_utc'] < opened
+assert opened < locked < post['file_utc'] <= post['sealed_utc'] < states['end']['time']
+assert len(raw)==len(inputs)==len(table('timeline'))==6
+assert [r[1] for r in raw]==['key 4','look 23 -3','hold w 36','shift right','key t','click 103 493']
+for (t,cmd),r,row in zip(raw,inputs,table('timeline')):
+    assert opened <= t <= r['before']['time'] <= r['after']['time'] <= locked
+    assert r['line']==cmd==row['input'] and t==row['request_utc'] and r['frame']==row['frame']
+    assert all(r[w]['player']['gamemode']=='survival' for w in ('before','after'))
+assert states['start']['player']==inputs[0]['before']['player']
+assert states['end']['player']==inputs[-1]['after']['player']
+assert states['prePlace']['player']['inventory'][0]['count']==3
+assert states['start']['player']['inventory'][0]=={'slot':0,'id':'minecraft:lantern','count':2}
+assert inputs[0]['after']['player']['selected_slot']==3
+assert not any(x['slot']==3 for x in inputs[3]['before']['player']['inventory'])
+assert inputs[3]['before']['target']['uuid']==states['offer']['target']['uuid']
+assert inputs[4]['after']['screen'].endswith('ChatScreen')
+requests = rows('unavailable')
+assert len(requests)==2 and requests[0][0]<opened and requests[0][1]=='screen'
+assert locked<requests[1][0]<post['file_utc'] and requests[1][1]=='scroll 192 298 6'
+images = [x['image'] for x in events if x['cmd']=='frame']
+assert images==['initial.png']+[r['frame'] for r in inputs]
+assert sorted(images)==sorted(p.name for p in root.glob('*.png'))
+start = next(i for i,x in enumerate(events) if x['step']=='start')
+end = next(i for i,x in enumerate(events) if x['step']=='post')
+play = events[start+1:end]
+assert stamp(events[start]['utc'])<stamp(pre['file_utc'])
+assert stamp(events[end]['utc'])>stamp(locked)
+assert all(x['status'] in (None,200) for x in play)
+assert [x['step'] for x in play]==[f'f{i:03d}' for i,n in enumerate((2,2,4,6,2,2),1) for j in range(n)]
+assert [x['cmd'] for x in play]==('raw-key frame look frame key settle key frame key settle key settle key frame key frame mouse frame').split()
+keys = [x['request'] for x in play if x['cmd'] in ('key','raw-key')]
+assert [(r.get('mapping',r.get('key')),r['action']) for r in keys]==[
+    ('key.keyboard.4','click'),('key.forward','down'),('key.forward','up'),
+    ('key.sneak','down'),('key.use','click'),('key.sneak','up'),('key.chat','click')]
+assert play[2]['request']==dict(yaw=23,pitch=-3,relative=True)
+assert play[5]['tick_after']-play[5]['tick_before']>=36
+assert play[-2]['request']==dict(action='click',button=0,x=51.5,y=246.5)
+print('Records, hashes, ordering, 6 direct inputs, 7 frames and refused post-lock scroll verified.')
+checks = rows('checks')
+assert all(not opened<=t<=locked for k,t,c,m in checks)
+def query(tag,part):
+    r=[m for k,t,c,m in checks if tag==k and c.endswith(part)]
+    assert len(r)==1
+    return r[0]
+a,b=[query(k,'.VillageCommissions') for k in ('pre','post')]
+village=re.search('Village: "([^"]+)"',a)[1]
+assert 'Plan: "WALK"' in a and 'ActiveProject:' in a and 'Paid:' not in a
+assert 'ActiveProject:' not in b and ('Paid: {'+village+': {WALK: 1b}}') in b
+assert 'Reputation: {'+village+': 100}' in b
+assert 'Trust: {'+states['offer']['target']['uuid']+': 40}' in b
+assert query('pre','@s XpTotal').endswith(': 0')
+assert query('post','@s XpTotal').endswith(': 384')
+assert query('post','Mining.Marks').endswith(': 256L')
+stock=query('post','.Stock')
+assert 'id: "coppermine:survey_cord"' in stock and 'Quantity: 1' in stock
+m=rows('messages')
+assert 'Structure complete.' in m[0] and 'Farmer trust 0' in m[1]
+assert m[3]=='[Inspect and claim]'
+assert sum('Footpath lanterns accepted' in x for x in m)==1
+assert 'Survey Cord · +384 XP · +256 Mining marks · +100 village rep · +40 trust.' in m[5]
+print('Paid WALK and cleared project, receipt, XP, marks, reputation, trust and belt stock verified.')
