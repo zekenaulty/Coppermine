@@ -294,8 +294,12 @@ def check_navigation(table_width, table_height):
     hand = numbers(equipment, r"newSlot\(inventory,40,layout.mainWidth\(\)\+(\d+),layout.equipmentY\(\)\+(\d+)\)")
     source("AdvancedRefineryMenu", "newStationPlayerInventory.Layout(186,12,142,200,92)")
     max_card, min_card = numbers(inventory, r"intWIDTH=(\d+),MIN_WIDTH=(\d+),")
-    source("client/StationInventoryScreen", "width-212-4-StationPlayerInventoryUi.WIDTH+rail",
-           "Math.max(rail,Math.min(anchor,width-imageWidth-right))")
+    station = source("client/StationInventoryScreen", "width-212-4-StationPlayerInventoryUi.WIDTH+rail",
+                     "Math.max(rail,Math.min(anchor,width-imageWidth-right))")
+    # A correct hit box can still disappear under the drawer wash or Belt paper (#867).
+    require("super.renderBackground(graphics,mouseX,mouseY,partialTick);"
+            "for(varbar:scrollbars)bar.render(graphics,mouseX,mouseY);" in station,
+            "Draw station scrollbars after the complete background")
     require(table_height == 240, "Review station footprint")
     for viewport, height in VIEWPORTS:
         anchor = (viewport - 212 - 4 - max_card + width + gap)//2

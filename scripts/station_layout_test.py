@@ -53,6 +53,12 @@ class StationLayoutTests(unittest.TestCase):
                 file = Path(url2pathname(uri.path)) if uri.scheme else path.parent / unquote(uri.path)
                 self.assertTrue(file.is_file(), file)
 
+    def test_scrollbar_cannot_be_painted_over_by_background(self):
+        background = "super.renderBackground(graphics, mouseX, mouseY, partialTick);"
+        bars = "for (var bar : scrollbars) bar.render(graphics, mouseX, mouseY);"
+        self.changed("client/StationInventoryScreen", background + "\n        " + bars,
+                     bars + "\n        " + background, "scrollbars after the complete background")
+
     def test_request_overlaps_arrow_only_when_paged(self):
         # Request is 44 wide from x 7 and the previous-page arrow starts at 52 (#636): 46 reaches it.
         self.changed(layout.SCREEN, "leftPos+7,topPos+74,44", "leftPos+7,topPos+74,46", "request overlaps prev")
