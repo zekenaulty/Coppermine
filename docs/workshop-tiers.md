@@ -192,6 +192,8 @@ Start with whichever job you want. A sawmill can supply a press, and a mill can 
 | Comparators | 2 | 2 |
 | Additional Electron Tubes | 0 | 4 |
 
+**Press your own sheets.** At a finished Tier III Pressing House, keep **Brass Sheet** as the only outlet sample and leave the inlet unfiltered. Feed two Brass Ingots into the rear barrel. **Shift-click both sheets out of the front barrel.** The book can’t spend them there. Crouch-use a plain book on the press. On the **Tier 4 Press shop** preview, choose **How to → Fit 2 funnels**. You can keep shipping Brass Sheets without starting the upgrade.
+
 The installed ports act as templates. Their filters, contents and both barrels stay in place. You can use this option again at IV and V. If redstone pauses a port, enable it first. You can always use the ordinary recipe away from a village.
 
 **Island supplies.** Hand-feed your heated mixer twice for four brass ingots. Press two into sheets. Use one more brass ingot with one Electron Tube and dried kelp for both Brass Funnels. Make the tube from a pressed iron sheet and Polished Rose Quartz. Each comparator takes three redstone torches, one quartz and three stone. Counting the tube’s eight dust, the fitting route costs **14 redstone**. Ordinary crafting needs 46. With quarry grit and quartz chips that works out to 56 grit and 12 chips for the fitting. These are recipe totals before machinery, firing, fuel and extra rolls.
