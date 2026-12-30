@@ -13,6 +13,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.item.Item;
@@ -28,19 +29,23 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class ProductionStatusGameTests {
     private static final String ROOM = "Make room in workshop stock for crafting returns";
+    private static final String FINISHING = "Paused · finishing paid work";
 
-    private record Update(long tick, String orders, String crew, long stock, long pending) {
-        boolean both(String text) { return orders.contains(text) && crew.contains(text); }
-        boolean either(String text) { return orders.contains(text) || crew.contains(text); }
+    private record Update(long tick, long id, boolean paused, String orders, String firstCrew, long stock, long pending) {
+        boolean both(String text) { return orders.contains(text) && firstCrew.contains(text); }
+        boolean either(String text) { return orders.contains(text) || firstCrew.contains(text); }
     }
 
     // Capture sends, not the server's cached snapshot. An omitted update leaves the previous text on screen.
     private static final class Viewer {
         final List<Update> sent = new ArrayList<>();
         final CoordinatorMenu menu;
+        final ServerPlayer player;
+        int rowIndex;
 
         Viewer(GameTestHelper h, ProjectTableEntity table, String name) {
             var p = VillageBoardGameTests.viewer(h.getLevel(), name);
+            player = p;
             p.setPos(Vec3.atBottomCenterOf(table.getBlockPos().north()));
             var wire = p.connection.getConnection();
             new EmbeddedChannel(wire);
@@ -50,9 +55,10 @@ public final class ProductionStatusGameTests {
                     if (packet instanceof ClientboundCustomPayloadPacket custom
                             && custom.payload() instanceof CoordinatorMenu.View view
                             && view.menu() == p.containerMenu.containerId) {
-                        var row = view.data().getList("Orders", Tag.TAG_COMPOUND).getCompound(0);
+                        var row = view.data().getList("Orders", Tag.TAG_COMPOUND).getCompound(rowIndex);
                         var worker = view.data().getList("Workers", Tag.TAG_COMPOUND).getCompound(0);
-                        var update = new Update(h.getTick(), row.getString("Status"), worker.getString("Status"),
+                        var update = new Update(h.getTick(), row.getLong("Id"), row.getBoolean("Paused"),
+                                row.getString("Status"), worker.getString("Status"),
                                 row.getLong("Stock"), row.getLong("Pending"));
                         sent.add(update);
                         LogUtils.getLogger().info("Production {} {}", name, update);
@@ -61,6 +67,18 @@ public final class ProductionStatusGameTests {
             };
             h.assertTrue(CoordinatorContent.open(p, table), "Production did not open");
             menu = (CoordinatorMenu)p.containerMenu;
+        }
+
+        Update pause(GameTestHelper h, ProjectTableEntity table, int index) {
+            rowIndex = index;
+            var order = table.coordinator().orders(table).get(index);
+            int before = sent.size();
+            menu.apply(player, new CoordinatorMenu.Edit(menu.containerId, CoordinatorMenu.Action.PAUSE,
+                    order.id(), order.target(), order.recipe(), order.keepStock(), order.quantity()));
+            h.assertTrue(sent.size() == before + 1, "expected immediate pause send " + sent);
+            var update = sent.getLast();
+            h.assertTrue(update.paused && update.id == order.id() && update.tick == h.getTick(), "wrong row " + update);
+            return update;
         }
 
         Update read() {
@@ -161,5 +179,99 @@ public final class ProductionStatusGameTests {
                     && table.physicalSupplyType(Items.GLASS_BOTTLE) == full
                     && table.physicalSupplyType(Items.HONEY_BOTTLE) == 0, "bottle accounting"))
             .thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = "production_status", timeoutTicks = 200)
+    public static void pauseBeforePaymentDoesNotClaimOrSpendInputs(GameTestHelper h) {
+        var table = order(h, Items.CRAFTING_TABLE, "minecraft:crafting_table", 1);
+        var worker = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        put(h, table, Items.OAK_PLANKS, 3);
+        var viewer = new Viewer(h, table, "Unpaid");
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(worker.stationJob() != null && !worker.dispatchPaid(),
+                "waiting for unpaid assignment"))
+            .thenExecute(() -> {
+                var update = viewer.pause(h, table, 0);
+                h.assertTrue(worker.stationJob() != null && worker.stationJob().orderId() == update.id && update.orders.equals("Paused")
+                        && update.pending == 0 && table.countItem(Items.OAK_PLANKS) == 3, "unpaid " + update);
+                put(h, table, Items.OAK_PLANKS, 1); // Now payable, but already paused.
+            }).thenExecuteAfter(60, () -> {
+                var update = viewer.read();
+                h.assertTrue(worker.stationJob() == null && worker.batches() == 0 && update.orders.equals("Paused")
+                        && update.pending == 0 && table.countItem(Items.OAK_PLANKS) == 4
+                        && table.countItem(Items.CRAFTING_TABLE) == 0, "spent after pause " + update);
+            }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = "production_status", timeoutTicks = 200)
+    public static void pauseDistinguishesTwoOrdersForTheSameProduct(GameTestHelper h) {
+        var table = order(h, Items.CRAFTING_TABLE, "minecraft:crafting_table", 1);
+        var first = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        put(h, table, Items.OAK_PLANKS, 4);
+        var viewer = new Viewer(h, table, "Shared");
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(first.dispatchPaid(), "first order unpaid"))
+            .thenExecute(() -> {
+                // Its pending table satisfies Keep 1. A second worker can claim Keep 2 but has no planks.
+                var second = ArtisanGolemGameTests.artisan(h, table, Direction.WEST);
+                long id = table.coordinator().add(h.getLevel(), new ItemStack(Items.CRAFTING_TABLE),
+                        ResourceLocation.parse("minecraft:crafting_table"), true, 2, 0);
+                h.assertTrue(id > 0, "second order rejected");
+                h.startSequence().thenWaitUntil(() -> h.assertTrue(second.stationJob() != null
+                        && second.stationJob().orderId() == id, "waiting for second assignment"))
+                    .thenExecute(() -> {
+                        h.assertTrue(first.dispatchPaid() && !second.dispatchPaid() && table.countItem(Items.OAK_PLANKS) == 0,
+                                "expected one payment");
+                        var paid = viewer.pause(h, table, 0);
+                        var unpaid = viewer.pause(h, table, 1);
+                        h.assertTrue(paid.id == first.stationJob().orderId() && unpaid.id == id && paid.id != id
+                                && paid.pending == 1 && unpaid.pending == 1 && paid.orders.equals(FINISHING)
+                                && unpaid.orders.equals("Paused"), "same product " + paid + " / " + unpaid);
+                    }).thenExecuteAfter(60, () -> {
+                        var update = viewer.read();
+                        h.assertTrue(first.batches() == 1 && second.batches() == 0 && table.countItem(Items.CRAFTING_TABLE) == 1
+                                && update.stock == 1 && update.pending == 0 && update.orders.equals("Paused")
+                                && table.coordinator().orders(table).stream().allMatch(o -> o.status().equals("Paused")),
+                                "expected one delivery " + update);
+                    }).thenSucceed();
+            });
+    }
+
+    @GameTest(template = "test_room", batch = "production_status", timeoutTicks = 200)
+    public static void pauseDoesNotAttributeAnEarlierRevisionToTheEditedOrder(GameTestHelper h) {
+        var table = order(h, Items.CRAFTING_TABLE, "minecraft:crafting_table", 1);
+        var worker = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        put(h, table, Items.OAK_PLANKS, 4);
+        var viewer = new Viewer(h, table, "Edited");
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(worker.dispatchPaid(), "waiting for payment"))
+            .thenExecute(() -> {
+                var job = worker.stationJob();
+                viewer.menu.apply(viewer.player, new CoordinatorMenu.Edit(viewer.menu.containerId,
+                        CoordinatorMenu.Action.SAVE, job.orderId(), job.target(), job.recipe(), true, 2));
+                var update = viewer.pause(h, table, 0);
+                h.assertTrue(update.id == job.orderId() && !table.coordinator().owns(job) && worker.dispatchPaid()
+                        && update.pending == 1 && update.orders.equals("Paused"), "wrong revision " + update);
+            }).thenExecuteAfter(60, () -> h.assertTrue(worker.batches() == 1 && table.countItem(Items.OAK_PLANKS) == 0
+                    && table.countItem(Items.CRAFTING_TABLE) == 1 && viewer.read().pending == 0, "lost paid delivery"))
+            .thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = "production_status", timeoutTicks = 200)
+    public static void pauseReportsPaidIntermediateWithNoFinalProductPending(GameTestHelper h) {
+        var table = order(h, Items.CRAFTING_TABLE, "minecraft:crafting_table", 1);
+        var worker = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        put(h, table, Items.OAK_LOG, 1);
+        var viewer = new Viewer(h, table, "Intermediate");
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(worker.pendingUnits(new ItemStack(Items.OAK_PLANKS)) == 4,
+                "waiting for plank payment " + worker.status()))
+            .thenExecute(() -> {
+                var update = viewer.pause(h, table, 0);
+                h.assertTrue(worker.stationJob() != null && worker.stationJob().orderId() == update.id && worker.stationJob().target().is(Items.OAK_PLANKS)
+                        && table.countItem(Items.OAK_LOG) == 0 && update.pending == 0 && update.orders.equals(FINISHING),
+                        "missed paid planks " + update);
+            }).thenExecuteAfter(60, () -> {
+                var update = viewer.read();
+                h.assertTrue(worker.batches() == 1 && table.countItem(Items.OAK_PLANKS) == 4
+                        && table.countItem(Items.CRAFTING_TABLE) == 0 && update.orders.equals("Paused")
+                        && update.pending == 0, "wrong intermediate delivery " + update);
+            }).thenSucceed();
     }
 }
