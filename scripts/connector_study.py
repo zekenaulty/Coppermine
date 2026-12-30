@@ -59,7 +59,9 @@ def job(jar, plan):
 def render(jar, source, output, plan):
     policy = contract(jar, plan)
     spec = plan["material"]
-    _, _, tiles = sheets.painted_cell(checked(source.read_bytes(), spec["sha256"]), policy, spec["padding"])
+    _, _, editions = sheets.painted_cell(checked(source.read_bytes(), spec["sha256"]), policy, spec["padding"])
+    # Only the reviewed study sizes have independent pixel pins.
+    tiles = {n: editions[n] for n in SIZES}
     for n, content in tiles.items():
         with Image.open(BytesIO(content)) as im:
             checked(im.tobytes(), plan["rgba"][str(n)])

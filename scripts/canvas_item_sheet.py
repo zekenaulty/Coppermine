@@ -17,10 +17,10 @@ from PIL import Image, ImageOps
 from art import approved_items
 from art.canvas_guides import _components, check_painted_alpha, sprite_edition
 from art.texture_sheets import cell_boxes, digest, grid_cells, png
+from canvas_build import SIZES
 from canvas_patch import HEADER, entries
 
 ASSETS = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources/assets"
-SIZES = (16, 32, 64, 128)
 
 
 PAINTED = "painted-cutout"
@@ -74,7 +74,7 @@ def painted_cell(raw, policy, padding=0):
     # Retain per-edition checks independently of the saved master's own checksum.
     editions = {}
     tiles = {}
-    for n in (16, 32, 64):
+    for n in SIZES:
         data, _ = render(cell, n, item, alpha_policy=PAINTED)
         tiles[n] = data
         editions[str(n)] = digest(data)

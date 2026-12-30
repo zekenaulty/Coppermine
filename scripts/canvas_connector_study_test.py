@@ -170,7 +170,7 @@ class ConnectorStudyTest(unittest.TestCase):
                                             self.sprite, False, library, sources)[0]
         path = library.save_master(item, master, record)
         args = SimpleNamespace(only=[item], no_font=True, no_variants=True, name="study", zip=root/"bad.zip")
-        for n in study.SIZES:
+        for n in study.sheets.SIZES:
             args.out, args.size = root/str(n), n
             old = self.sprite.resize((n, n), Image.Resampling.NEAREST)
             with patch.object(producer, "still_edition", return_value=old):
@@ -190,6 +190,39 @@ class ConnectorStudyTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Changed painted item"):
             producer.pack(args)
         self.assertFalse(args.zip.exists())
+
+    def test_release_receipts_admit_128_and_reject_stale_or_tampered_hashes(self):
+        root, sources, library = self.fixture()
+        item = self.entry["target"]
+        master, record, _ = producer.finish(self.entry, study.sheets.png(self.paint),
+                                            self.sprite, False, library, sources)[0]
+        editions = record["painted_item"]["editions"]
+        self.assertEqual(set(editions), {str(n) for n in study.sheets.SIZES})
+        expected, _ = study.sheets.render(self.paint, 128, item, alpha_policy=self.policy["alpha_policy"])
+        with Image.open(BytesIO(expected)) as image:
+            self.assertEqual(image.size, (128, 128))
+            self.assertEqual(image.getpixel((64, 64)), (0, 0, 0, 0))
+            self.assertEqual(image.getpixel((64, 88))[3], 255)
+        self.assertEqual(editions["128"], pin(expected))
+        for mode, only in (("full", None), ("selective", [item])):
+            for case, replacement in (("valid", editions), ("stale", {"128": editions["64"]}),
+                                      ("missing", {}), ("tampered", {"128": "0" * 64})):
+                with self.subTest(mode=mode, case=case):
+                    name = f"{mode}-{case}"
+                    args = SimpleNamespace(only=only, out=root / name, no_font=True,
+                                           no_variants=True, name=name, size=128,
+                                           zip=root / f"{name}.zip")
+                    hashes = {k: v for k, v in editions.items() if k != "128"}
+                    receipt = dict(record["painted_item"], editions=hashes | replacement)
+                    library.save_master(item, master, dict(record, painted_item=receipt))
+                    if case == "valid":
+                        producer.pack(args)
+                        with ZipFile(args.zip) as packed:
+                            self.assertEqual(packed.read(study.ITEM), expected)
+                    else:
+                        with self.assertRaisesRegex(ValueError, "Wrong painted edition .*128px"):
+                            producer.pack(args)
+                        self.assertFalse(args.zip.exists())
 
     def test_pack_checks_after_cleanup_before_zip(self):
         root, sources, library = self.fixture()

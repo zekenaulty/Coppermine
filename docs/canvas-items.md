@@ -74,9 +74,11 @@ and layered armor retain their own validation.
 Both native and requested single images pass through `painted_cell`. Keep the original PNG
 unchanged in private storage before finishing. Retrieve it by its recorded SHA-256 and check
 the bytes. The master retains the full padded RGBA cell. Its sidecar binds the original,
-policy, padding, pixel digest and three rendered file hashes. A cached response is checked
-when available. The same pack step checks the registry, master and final PNG in full and
-selective builds before ZIP creation. An exact registered legacy master and sidecar may still
+policy, padding, pixel digest and a rendered PNG hash for every edition in
+`canvas_build.SIZES` (16× through 128×). The connector study exports only its independently
+pinned 16×, 32× and 64× previews. A 128× receipt verifies the file. GPU qualification remains separate.
+When available, the packer checks the cached response. In full and selective builds it checks
+the registry, master and final PNG before ZIP creation. An exact registered legacy master and sidecar may still
 be packed. They do not authorize new opaque requests. Never infer original coverage from a
 master that has already lost the drawing's alpha.
 
