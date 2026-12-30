@@ -170,6 +170,17 @@ After **Finish**, take the trial Copper Sheet out of the Tier III Pressing House
 
 The second ingot can wait inside the inlet funnel. The Artisan takes each sheet from the front barrel, so it may look empty. Hover the worker’s status right away for **Last direct pickup · Brass Sheet from Barrel**. Look for one Order Ledger in the drawer. Restore **Copper Sheet** on the outlet before another house trial.
 
+### Supply the press from a Mixing House
+
+To make the two Brass Ingots on site, put the Mixing House directly behind the Pressing House. Face both the same way, with the mixer’s starting corner **nine blocks back** from the press’s. Finish both Tier III trials and clear the lines. Keep both water drives and the ledger setup above. Leave the press supply barrel empty.
+
+1. Set the mixer’s output funnel to **Brass Ingot** and the press’s to **Brass Sheet**. Leave both inlets unfiltered.
+2. From the right aisle, lay **four Coppermine Conduits** straight between the mixer’s front barrel and the press’s rear barrel. From the press corner they run at right 1, height 1, depths 5–8. With the Omni-Tool, open [**Items**](conduits.md#opening-a-face) at each end. Select the adjacent barrel on the map. Turn on **From block** at the mixer and **To block** at the press. Leave both on White.
+3. Fit a Blaze Burner with a captured blaze in the floor under the Basin. Dig down outside the left wall and leave two blocks of headroom under the floor.
+4. Walk up the left side and turn right behind the mixer to put **one Copper Ingot and one Zinc Ingot** in its rear barrel. Both sit in the Basin while the burner is cold. Feed it **one charcoal** from below for Kindled heat.
+
+Both Brass Ingots travel to the press. The first sheet waits in the drawer with the other ingredients. The second completes one Order Ledger.
+
 ### Fit the next pair
 
 Start with whichever job you want. A sawmill can supply a press, and a mill can supply a wash house. Keep the original line on water power with both funnels enabled. Use the finished workshop’s original machine and book. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.

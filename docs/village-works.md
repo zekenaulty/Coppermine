@@ -140,7 +140,9 @@ Hold the sheet and look at the near corner. Face into the plot and rotate until 
 
 - A complete structure uses up its blueprint. For public works, crouch-use any adult resident of the same village with an empty main hand and choose **Inspect and claim** in chat.
 - For specialist contracts, finish the required production and deliveries. Crouch-use the specialist who gave you the job with an empty main hand and choose **Inspect and claim industrial work** in chat. While the original specialist is alive and loaded, only they can inspect. Otherwise another adult of that profession in the same village can inspect.
-- **Inspect** at the noticeboard uses your current contact. Stay within eight blocks of that resident when you press it. Crouch-use an eligible resident with an empty main hand to change contacts. Disturbing the structure before inspection brings the repair guide back. **Cancel job** requires two clicks and grants no design.
+- **Inspect** at the noticeboard uses your current contact. Stay within eight blocks of that resident when you press it. Crouch-use an eligible resident with an empty main hand to change contacts.
+- For finished public works, you can use **Inspect** at another noticeboard in the same village. Its **Accepted** entry may show a nearer resident. If you took the job at a board and haven’t changed contacts, stay near the resident named when you accepted.
+- Disturbing the structure before inspection brings the repair guide back. **Cancel job** requires two clicks and grants no design.
 
 ### Personal blueprints
 
