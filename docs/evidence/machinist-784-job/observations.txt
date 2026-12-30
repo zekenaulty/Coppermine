@@ -1,0 +1,21 @@
+Uninstrumented compileJava: BUILD SUCCESSFUL in 1m 28s
+2756 baseline class files matched SHA-256 after probe compilation.
+Added: build/copper-tests/classes/java/main/dev/zythis/coppermine/MillingJobProbe$1.class
+Added: build/copper-tests/classes/java/main/dev/zythis/coppermine/MillingJobProbe.class
+[19:20:23] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'mill_job_784:0' (1 tests)...
+JOB784 mode=SURVIVAL board=coppermine:village_noticeboard id=mill_house title=Milling house type=Public works tier=1 status=AVAILABLE
+JOB784 BoardJob.Job=mill_house ticketKeys=[Board, Copy, Dimension, Job, Requester, Village] item=coppermine:construction_blueprint x1 name=Commission · Milling house data=[Copy, Owner] ownerAndCopyMatch=true
+JOB784 ActiveProject.Plan=MILL_HOUSE Blueprint.Job=mill_house sameCopy=true PersonalPlot=false facing=south guideMatchesWorks=72 clearance=26
+JOB784 guideSamples={A=minecraft:air=26, F=minecraft:stone_bricks=16, K=create:hand_crank=1, M=create:millstone=1, P=minecraft:oak_fence=12, R=minecraft:spruce_slab=16}
+JOB784 dimension=coppermine:proving_ground templates=70 layout=70 live=0 jobDictionary=null legacy=null
+JOB784 tableName=coppermine:mill_house bareCommand=minecraft:mill_house shipped=false sameLeaf=[]
+JOB784 control=ore_mill template=coppermine:village/v1/ore_mill title=Cobble feed ore mill
+JOB784 /coppermine qa select coppermine:village/v1/ore_mill result=0 messages=[Selections are made in the world you stand in. Use /coppermine qa goto coppermine:village/v1/ore_mill first.]
+JOB784 /coppermine qa select mill_house result=0 messages=[No showcase plot holds minecraft:mill_house.]
+JOB784 /coppermine qa select coppermine:mill_house result=0 messages=[No showcase plot holds coppermine:mill_house.]
+JOB784 /coppermine qa select coppermine:village/jobs/mill_house result=0 messages=[No showcase plot holds coppermine:village/jobs/mill_house.]
+JOB784 /coppermine qa select coppermine:village/v1/mill_house result=0 messages=[No showcase plot holds coppermine:village/v1/mill_house.]
+JOB784 indexRestored=true queueEmpty=true live=0
+[19:20:25] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1 GAME TESTS COMPLETE IN 4.278 s ======================
+[19:20:25] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+BUILD SUCCESSFUL in 1m 59s

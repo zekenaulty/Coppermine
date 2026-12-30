@@ -1,0 +1,144 @@
+package dev.zythis.coppermine;
+
+import java.util.List;
+import java.util.Locale;
+import java.util.TreeMap;
+import java.util.TreeSet;
+import net.minecraft.commands.CommandSource;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder("coppermine")
+@PrefixGameTestTemplate(false)
+public final class MillingJobProbe {
+    static void log(String s) { System.out.println("JOB784 " + s); }
+
+    @GameTest(template = "works_lot", batch = "mill_job_784", timeoutTicks = 120)
+    public static void noticeboardToShowcase(GameTestHelper h) {
+        var v = VillageBoardGameTests.village(h, "MillReader", new BlockPos(12, 1, 6));
+        var level = h.getLevel();
+        var p = v.player();
+        p.setGameMode(GameType.SURVIVAL);
+        level.setBlock(v.floor().north(), Blocks.STONE.defaultBlockState(), 3);
+        VillageBoardGameTests.resident(level, v.floor().north().above(), VillagerProfession.FARMER);
+        h.runAfterDelay(3, () -> {
+            var ledger = VillageCommissions.ledger(p);
+            h.assertTrue(p.gameMode.getGameModeForPlayer() == GameType.SURVIVAL && !p.getAbilities().instabuild
+                && !ledger.contains(VillageBoard.PENDING) && !Blueprints.occupied(ledger), "fresh actor");
+            var job = VillageBoard.listing(p, v.board()).find("mill_house");
+            log("mode=" + p.gameMode.getGameModeForPlayer() + " board=" + BuiltInRegistries.BLOCK.getKey(level.getBlockState(v.board()).getBlock())
+                + " id=" + job.id() + " title=" + job.title() + " type=" + job.type() + " tier=" + job.tier() + " status=" + job.status());
+            h.assertTrue(job.status() == VillageBoard.Status.AVAILABLE && VillageBoard.accept(p, v.board(), job.id()), "issue");
+            var ticket = ledger.getCompound(VillageBoard.PENDING);
+            var sheet = Blueprints.find(p, ticket);
+            var key = ticket.getString("Job");
+            h.assertTrue(job.id().equals(key) && sheet.getCount() == 1
+                && ticket.getUUID("Copy").equals(Blueprints.copy(sheet, p.getUUID())), "owner and serial");
+            log(VillageBoard.PENDING + ".Job=" + key + " ticketKeys=" + new TreeSet<>(ticket.getAllKeys())
+                + " item=" + BuiltInRegistries.ITEM.getKey(sheet.getItem()) + " x" + sheet.getCount()
+                + " name=" + sheet.getHoverName().getString() + " data=" + new TreeSet<>(sheet.get(DataComponents.CUSTOM_DATA).copyTag().getAllKeys())
+                + " ownerAndCopyMatch=true");
+            level.setBlock(v.floor(), Blocks.DIRT.defaultBlockState(), 3);
+            h.assertTrue(Blueprints.place(p, sheet, v.floor(), Direction.SOUTH), "anchor issued sheet");
+            var project = ledger.getCompound(VillageCommissions.PROJECT);
+            var paper = project.getCompound(Blueprints.PAPER);
+            var works = ConstructionPlan.works(key);
+            h.assertTrue(works == VillageBlueprint.MILL_HOUSE && works.name().equals(project.getString("Plan"))
+                && key.equals(paper.getString("Job")) && ticket.getUUID("Copy").equals(paper.getUUID("Copy"))
+                && !ledger.contains(Blueprints.PERSONAL), "job identity");
+            var guide = Blueprints.cells(p, project);
+            var nativeCells = works.cells(v.floor().above(), Direction.SOUTH);
+            h.assertTrue(!guide.isEmpty() && nativeCells.size() == guide.size(), "cell counts");
+            var counts = new TreeMap<String,Integer>();
+            for (int i = 0; i < guide.size(); i++) {
+                var g = guide.get(i);
+                var c = nativeCells.get(i);
+                h.assertTrue(c.pos().equals(v.floor().offset(g.offset())) && c.symbol() == g.symbol()
+                    && c.sample(level.dimensionType().ultraWarm()).equals(g.sample()), "cell " + i);
+                counts.merge(g.symbol() + "=" + BuiltInRegistries.BLOCK.getKey(g.sample().getBlock()), 1, Integer::sum);
+            }
+            log(VillageCommissions.PROJECT + ".Plan=" + project.getString("Plan") + " Blueprint.Job=" + paper.getString("Job")
+                + " sameCopy=true PersonalPlot=false facing=" + Blueprints.facing(project) + " guideMatchesWorks=" + guide.size()
+                + " clearance=" + guide.stream().filter(ConstructionPlan.Cell::clearance).count());
+            log("guideSamples=" + counts);
+            lookup(h, p, key);
+            h.succeed();
+        });
+    }
+
+    static void lookup(GameTestHelper h, ServerPlayer p, String key) {
+        var server = p.server;
+        var ground = server.getLevel(ProvingGround.DIMENSION);
+        h.assertTrue(ground != null && ProvingGround.allowed(p) && !ProvingGroundSite.busy(), "QA available and idle");
+        var manager = server.getStructureManager();
+        var catalog = ProvingGroundSite.catalog(server);
+        var plots = ProvingGroundSite.layout(manager, catalog, ProvingGroundSite.offsets(server, catalog), ProvingGroundSite.floor(ground));
+        var state = ProvingGroundSite.State.of(ground);
+        h.assertTrue(state.plots().isEmpty() && !catalog.isEmpty() && plots.size() == catalog.size(), "new save and populated layout");
+        var typed = SurveyContent.templateId(key).orElseThrow();
+        var bare = ResourceLocation.parse(key);
+        var dict = VillageSchematics.get(key);
+        var legacy = VillageSchematics.legacy(key);
+        var control = VillageSchematics.get("ore_mill");
+        log("dimension=" + ground.dimension().location() + " templates=" + catalog.size() + " layout=" + plots.size()
+            + " live=" + ProvingGroundTemplates.liveFiles(server).size() + " jobDictionary=" + dict + " legacy=" + legacy);
+        log("tableName=" + typed + " bareCommand=" + bare + " shipped=" + ProvingGroundTemplates.shipped(server, typed).isPresent()
+            + " sameLeaf=" + manager.listTemplates().filter(id -> id.getPath().equals(key) || id.getPath().endsWith("/" + key)).sorted().toList());
+        h.assertTrue(control != null, "ore mill control");
+        log("control=" + control.id() + " template=" + control.template() + " title=" + control.title());
+        // Mirror rebuildShowcase's index only, synchronously. Never queue a build, move a player or ticket a plot.
+        state.plots.addAll(plots);
+        try {
+            for (var plot : plots) {
+                var e = plot.entry();
+                var size = plot.size();
+                log("PLOT\t" + e.template() + "\t" + e.group() + "\t" + e.title() + "\t" + size.getX() + "x"
+                    + size.getY() + "x" + size.getZ() + "\t" + e.pools());
+                h.assertTrue(state.plot(e.template()).isPresent(), "missing indexed template");
+            }
+            h.assertTrue(state.plot(control.template()).isPresent(), "control missing");
+            select(h, p, control.template().toString(), "Selections are made in the world you stand in.");
+            for (var name : List.of(key, typed.toString(), "coppermine:village/jobs/" + key, "coppermine:village/v1/" + key)) {
+                var id = ResourceLocation.parse(name);
+                h.assertTrue(state.plot(id).isEmpty(), "inspect new mapping " + id);
+                select(h, p, name, "No showcase plot holds " + id + ".");
+            }
+            h.assertTrue(dict == null && legacy == null && !manager.get(typed).isPresent()
+                && plots.stream().noneMatch(a -> a.entry().title().toLowerCase(Locale.ROOT).equals("milling house")), "review mapping");
+        } finally {
+            state.plots.clear();
+        }
+        h.assertTrue(ProvingGroundTemplates.liveFiles(server).isEmpty() && !ProvingGroundSite.busy(), "no live files or queued work");
+        log("indexRestored=" + state.plots().isEmpty() + " queueEmpty=true live=0");
+    }
+
+    static void select(GameTestHelper h, ServerPlayer player, String name, String prefix) {
+        var messages = new java.util.ArrayList<String>();
+        var out = new CommandSource() {
+            public void sendSystemMessage(Component message) { messages.add(message.getString()); }
+            public boolean acceptsSuccess() { return true; }
+            public boolean acceptsFailure() { return true; }
+            public boolean shouldInformAdmins() { return false; }
+        };
+        String cmd = Copperline.COMMAND + " qa select " + name;
+        try {
+            int result = player.server.getCommands().getDispatcher().execute(cmd, player.createCommandSourceStack().withSource(out));
+            log("/" + cmd + " result=" + result + " messages=" + messages);
+            h.assertTrue(result == 0 && messages.stream().anyMatch(m -> m.startsWith(prefix)), "unexpected response to " + cmd);
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
+            h.fail(e.getMessage());
+        }
+    }
+}

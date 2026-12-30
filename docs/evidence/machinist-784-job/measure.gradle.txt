@@ -1,0 +1,6 @@
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    assert p.hasProperty('coppermine') && p.hasProperty('copperTests')
+    assert p.findProperty('gameTests') == 'mill_job_784'
+    p.sourceSets.main.java.srcDir(new File(p.projectDir, '.local/probe/src'))
+}
