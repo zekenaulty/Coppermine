@@ -797,7 +797,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             int shortfall=n-have;if(shortfall<=0)continue;
             if(table!=null&&fillBucket(reach,table,in)){moved++;continue;}
             var take=reach.takeWithSource(in::test,Math.min(shortfall,64),
-                    (pos,s) -> !(this instanceof ArtisanGolemEntity) || !WorkshopPressSupply.protectedInput(sl,pos,s));
+                    (pos,s) -> !(this instanceof ArtisanGolemEntity) || !WorkshopSupplier.protectedInput(sl,pos));
             var got=take.stacks();
             if(!got.isEmpty()){
                 if(ws.tryDepositOutputsAtomically(got)){

@@ -25,10 +25,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class WorkshopStreetGameTests {
-    private record Line(WorkshopLot lot, WorkshopPlan plan, PrecisionExtractorEntity in, PrecisionExtractorEntity out,
+    record Line(WorkshopLot lot, WorkshopPlan plan, PrecisionExtractorEntity in, PrecisionExtractorEntity out,
                         BarrelBlockEntity supply, BarrelBlockEntity goods) {}
 
-    private static Line install(GameTestHelper h, WorkshopLot lot, VillageBlueprint family, ItemStack pair, Item product) {
+    static Line install(GameTestHelper h, WorkshopLot lot, VillageBlueprint family, ItemStack pair, Item product) {
         var level = h.getLevel();
         var plan = WorkshopPlan.of(family, 3, "automatic");
         var cells = plan.plan().oriented(lot.forward()).stream()

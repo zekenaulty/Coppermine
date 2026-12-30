@@ -16,13 +16,14 @@ Architectury 13.0.12 is required transitively through FTB Chunks. Its `NetworkAg
 
 On an Architectury update, recheck the field names, descriptors and initialization order. Retire this version-specific shim and its guard assertion if upstream protects registration. Keep the wire round trips and [dedicated checks](evidence/ultimine-813/README.md). A one-worker GameTest boot alone cannot exercise parallel registration.
 
-## Artisan press supply (#810)
+## Artisan workshop supply (#810)
 
-For the [Order Ledger line](village-workshop-houses.md#from-presswright-to-order-ledger), `WorkshopPressSupply` expects Create 6.0.10’s `MechanicalPressBlockEntity` two blocks above a `DepotBlockEntity`, with air between them for the stroke. Even when stopped with an empty Depot, `getRecipe` must resolve a Brass Ingot to one guaranteed Brass Sheet. Recheck the recipe ID against the workshop planner, `getSpeed()` for stopped power and `getHeldItem()` before and after pressing.
+`WorkshopSupply` checks missing ingredients against the loaded item routes into a Project Table (32 conduit nodes, 64 active ports). The extracting face must expose a NeoForge item handler. Check both filters, the matching channel and simulated insertion on the actual table face. An ambiguous route grants no override. `WorkshopSupplier` checks the machine independently of the final order.
 
-The Depot must expose a NeoForge item handler on the configured face. Its extractor must pass sheets and retain ingots. The matching item channel must lead to a Project Table face whose filtered handler accepts a simulated sheet without mutating stock. An attached extractor also protects Depot brass from direct Artisan pickup when it serves another destination.
+- [Press](village-workshop-houses.md#from-presswright-to-order-ledger) · Create 6.0.10’s `MechanicalPressBlockEntity` sits two blocks above a `DepotBlockEntity` with room for a stroke. Check `getRecipe` against the planner’s guaranteed one-for-one pressing recipe even on an empty Depot. Check `getSpeed()`, `getHeldItem()` and extraction that passes the sheet but retains the ingot.
+- [Sawmill](advanced-refinery.md#let-a-sawmill-supply-andesite-casings) · Follow the collection barrel back through the filtered Precision Funnel, Depot, upward `SawBlockEntity`, feed funnel and barrel. Check `getItemMovementVec()`, `FilteringBehaviour`, item handler faces and both funnel policies. The output sample must have a guaranteed one-for-one Create cutting recipe matching the planner’s stripping step.
 
-After a Create or NeoForge update, run [WorkshopPressSupplyGameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/WorkshopPressSupplyGameTests.java) with `-PgameTests=press_supply`. Check the cold wait, two powered strokes for one ledger, blocked and shared routes, independent and explicit pressing, and unrelated station work. For a personal **Craft 1**, **Make here** may spend only unreserved Artisan buffer ingots. Recheck stale offers, delivery before debit and a late sheet left in stock.
+After a Create or NeoForge update run [WorkshopPressSupplyGameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/WorkshopPressSupplyGameTests.java) and [ArtisanSupplyLineGameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/ArtisanSupplyLineGameTests.java) with `-PgameTests=press_supply,artisan_supply`. Check cold waits, real strokes and cuts, blocked and shared routes, direct pickup protection, independent and unrelated work. For a personal **Craft 1**, recheck stale offers, unreserved buffer inputs, fitted tool wear and arrivals before and after payment.
 
 ## Resident commissions (#784)
 

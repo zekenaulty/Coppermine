@@ -40,7 +40,8 @@ import production_benchmark as benchmark
 # #784 adds one fitting shortage check across loose and worn supplies.
 # #784 adds two fitting checks for signal polarity and pulse state.
 # #784 checks eight resident and noticeboard commission routes.
-MIN_REQUIRED = 2398
+# #810 adds nine checks for saw and press supplies and safe local overrides.
+MIN_REQUIRED = 2407
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

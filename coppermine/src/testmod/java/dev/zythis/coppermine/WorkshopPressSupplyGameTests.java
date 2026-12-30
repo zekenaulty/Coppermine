@@ -41,7 +41,8 @@ public class WorkshopPressSupplyGameTests {
         final CopperlineConduitEntity pull, push;
         final ItemStack ledger = new ItemStack(CoordinatorContent.LEDGER.get());
 
-        Line(GameTestHelper h) {
+        Line(GameTestHelper h) { this(h,true); }
+        Line(GameTestHelper h, boolean ledgerInputs) {
             this.h=h;
             level=h.getLevel();
             table=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));
@@ -62,6 +63,7 @@ public class WorkshopPressSupplyGameTests {
             push.port(ITEM,NORTH).insert=true;
             pull.portsChanged();
             push.portsChanged();
+            if (!ledgerInputs) return;
             put(table,new ItemStack(Items.BOOK));
             put(table,AllItems.ELECTRON_TUBE.asStack());
             put(table,AllItems.PRECISION_MECHANISM.asStack());
@@ -233,6 +235,20 @@ public class WorkshopPressSupplyGameTests {
         });
     }
 
+    @GameTest(template="test_room",batch="artisan_supply",timeoutTicks=300)
+    public static void dedicatedIronOutletDoesNotClaimBrassForTheLedger(GameTestHelper h) {
+        var l=new Line(h);
+        l.pull.port(ITEM,NORTH).extractFilter.items[0]=AllItems.IRON_SHEET.asStack();
+        l.pull.portsChanged();
+        l.personal(l.ledger);
+        l.put(l.table,AllItems.BRASS_INGOT.asStack(2));
+        h.runAfterDelay(240,()->{
+            l.finished(2,0);
+            h.assertTrue(l.depot.getHeldItem().isEmpty() && !l.menu().canMakeHere(),l.trace());
+            h.succeed();
+        });
+    }
+
     @GameTest(template="test_room",batch="press_supply",timeoutTicks=300)
     public static void explicitPressingLeavesAnotherLinesDepotAlone(GameTestHelper h) {
         var l=new Line(h);
@@ -302,6 +318,29 @@ public class WorkshopPressSupplyGameTests {
             h.assertTrue(table.countItem(l.ledger.getItem())==1 && l.sheets()==0 && l.angus.fetched()==0
                     && table.countItem(Items.CRAFTING_TABLE)==1 && table.countItem(AllItems.BRASS_INGOT.get())==2
                     && AllItems.BRASS_INGOT.isIn(l.depot.getHeldItem()) && l.angus.batches()==2,l.trace());
+        }).thenSucceed();
+    }
+
+    @GameTest(template="test_room",batch="artisan_supply",timeoutTicks=400)
+    public static void aMoldWaitsForAnIronSheetFromTheSamePressRoute(GameTestHelper h) {
+        var l=new Line(h,false);
+        l.pull.port(ITEM,NORTH).extractFilter.items[0]=AllItems.IRON_SHEET.asStack();
+        l.pull.portsChanged();
+        l.put(l.table,new ItemStack(Items.BRICK,4));
+        l.put(l.table,new ItemStack(Items.SAND,4));
+        l.put(l.table,new ItemStack(Items.IRON_INGOT));
+        l.depot.setHeldItem(new ItemStack(Items.IRON_INGOT));
+        l.personal(new ItemStack(FoundryContent.MOLD.get()));
+        h.startSequence().thenExecuteAfter(70,()->{
+            h.assertTrue(l.angus.status().contains("Iron Sheet") && l.angus.status().contains("Press stopped")
+                    && l.depot.getHeldItem().is(Items.IRON_INGOT) && l.table.countItem(Items.IRON_INGOT)==1
+                    && l.table.countItem(FoundryContent.MOLD.get())==0,l.trace());
+            l.power();
+        }).thenExecuteAfter(220,()->{
+            h.assertTrue(l.table.countItem(FoundryContent.MOLD.get())==1 && l.angus.batches()==1
+                    && l.table.countItem(Items.SAND)==0 && l.table.countItem(Items.BRICK)==0
+                    && l.table.countItem(Items.IRON_INGOT)==1 && l.table.countItem(AllItems.IRON_SHEET.get())==0
+                    && l.depot.getHeldItem().isEmpty() && l.angus.fetched()==0 && l.angus.subCrafts()==0,l.trace());
         }).thenSucceed();
     }
 }

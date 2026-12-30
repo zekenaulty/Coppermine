@@ -29,7 +29,7 @@ public final class ArtisanGolemScreen extends TransferDockScreen<ArtisanGolemMen
         makeHere=addRenderableWidget(StationUi.button(Component.literal("Make here"),b->send(ArtisanGolemMenu.MAKE_HERE))
             .bounds(leftPos+63,topPos+122,58,14)
             .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(
-                "Put spare Brass Ingots in my buffer first. Press missing sheets for this Craft 1. The workshop press stays independent."))).build());
+                "Put spare inputs in Buffer → Supplies first. Fit an axe for logs. Make the missing part for this Craft 1. The line runs independently."))).build());
         makeHere.visible=menu.canMakeHere();
         addRenderableWidget(StationUi.button(Component.literal("Order"),b->send(WorkerProductionMenu.OPEN)).bounds(leftPos+124,topPos+122,52,14).build());
         String[] names={"Clear","<",">"};

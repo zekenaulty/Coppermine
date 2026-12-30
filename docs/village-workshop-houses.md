@@ -55,7 +55,7 @@ Work from the aisle. Leave the press on its water drive. Use the two floor space
 
 **Press stopped?** Open the Artisan to see how many sheets it needs. Restore power or feed the Depot. Waiting longer won’t make the Artisan take over. If it flags a filter, channel or shared route, check that the Depot sends sheets, keeps ingots and feeds just this table.
 
-**Want the Artisan to press them instead?** For this personal **Craft 1**, put one spare Brass Ingot per missing sheet in the Artisan’s **Buffer**. Reopen the Artisan and click **Make here**. This uses only unreserved buffer ingots and leaves the workshop press running independently. A sheet that arrives before the Artisan spends an ingot saves that ingot. Later sheets stay in stock. Changing the order or reloading clears the choice.
+**Want the Artisan to press them instead?** For this personal **Craft 1**, put one spare Brass Ingot per missing sheet in the Artisan’s **Buffer → Supplies**. Reopen the Artisan and click **Make here**. This uses only unreserved buffer ingots and leaves the workshop press running independently. A sheet that arrives before the Artisan spends an ingot saves that ingot. Later sheets stay in stock. Changing the order or reloading clears the choice.
 
 <details>
 <summary>Where did the ingot go?</summary>

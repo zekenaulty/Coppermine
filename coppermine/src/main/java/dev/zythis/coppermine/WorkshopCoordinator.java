@@ -474,12 +474,15 @@ public final class WorkshopCoordinator {
     /** Whether an unpaid assignment can continue against the current settings. Paid work belongs to the worker. */
     boolean valid(Job j) {
         // A line can be installed while a helper is still unpaid.
-        if (com.simibubi.create.AllItems.BRASS_SHEET.isIn(j.target) && table.getLevel() instanceof ServerLevel level) {
+        if (table.getLevel() instanceof ServerLevel level && WorkshopSupply.connected(level,table)) {
             var request = supply(j.orderId);
             int slot = index(j.orderId);
             var parent = request != null ? request.order : slot < 0 ? null : queue.get(slot).job;
-            if (parent != null && WorkshopPressSupply.ledger(parent.target)
-                    && WorkshopPressSupply.find(level,table) != null) return false;
+            if (parent != null && !parent.target.is(j.target.getItem())) {
+                var root = request == null ? task(level,parent.recipe) : null;
+                var inputs = request != null ? request.inputs : root == null ? List.<Ingredient>of() : root.inputs;
+                if (WorkshopSupply.find(level,table,table.missingIngredients(inputs)) != null) return false;
+            }
         }
         if(j.orderId<0){
             var request=supply(j.orderId);
@@ -547,13 +550,11 @@ public final class WorkshopCoordinator {
         }
         var missing=table.missingIngredients(inputs);
         if(missing.isEmpty() && direct)return order;
-        // Decide before assigning a helper, which would otherwise turn the missing sheet
-        // into an independent pressing job. Returning no claim leaves other work eligible.
-        if (ws == table && WorkshopPressSupply.ledger(order.target)) {
-            int count = WorkshopPressSupply.sheets(missing);
-            var supply = count == 0 ? null : WorkshopPressSupply.find(level, table);
+        // Decide before a missing part becomes a separate helper job. Other orders remain eligible.
+        if (ws == table && !missing.isEmpty() && WorkshopSupply.connected(level, table)) {
+            var supply = WorkshopSupply.find(level, table, missing);
             if (supply != null) {
-                reasons.put(order.orderId, supply.status(count));
+                reasons.put(order.orderId, supply.status());
                 return null;
             }
         }
