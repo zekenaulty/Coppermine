@@ -21,7 +21,7 @@ Use the [connected Mixing and Pressing Houses](workshop-tiers.md#supply-the-pres
 1. Fit a Workshop Coordinator to the Project Table. Leave one Order Ledger in the drawer with one Precision Mechanism, one Book and one Electron Tube.
 2. In **Production**, choose **Order Ledger**, set **Keep in stock** to **1** and click **Add order** once. Feed the mixer one copper ingot and one zinc ingot with Kindled heat.
 3. Check the press’s front barrel. Both Brass Sheets wait there while Orders says **Stock satisfied** and Crew says **Ready**.
-4. Shift-click the ledger out of the drawer. The Artisan takes both sheets and replaces the ledger. If **Crew** briefly says **Make room** as the sheets arrive, check the order again. **Paid 1** and **Short 0** in **Trip** mean the replacement is underway. Leave the order running.
+4. Shift-click the ledger out of the drawer. The Artisan takes both sheets and replaces the ledger. **Crew** may briefly show **Collected ingredients** before crafting starts. **Paid 1** and **Short 0** in **Trip** mean the replacement is underway. Leave the order running.
 
 ## Before a trip
 

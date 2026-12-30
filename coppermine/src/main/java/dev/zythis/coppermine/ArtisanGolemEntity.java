@@ -746,9 +746,10 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         boolean ready=pay(stock,order.items(),order.fluids(),List.of(),true);
         if(!ready){
             var needs=new ArrayList<>(order.items());var extra=bucketsFor(order.fluids());if(extra!=null)needs.addAll(extra);needs.addAll(order.present());
+            long beforeFetch=fetched();
             var preparing=needs.size()<=ProjectTableEntity.MAX_ORDER?prepare(ws,needs,rpm):null;
             if(preparing!=null){state=preparing;showPreparation(state);return;}
-            idle(stockShortage(ws,stock,needs));return;
+            idle(stockShortage(ws,stock,needs,fetched()!=beforeFetch));return;
         }
         // Roll before paying: a recipe that yields nothing must never eat its inputs.
         var made=results(sl,id);if(made.isEmpty()){idle("That recipe produced nothing here");return;}

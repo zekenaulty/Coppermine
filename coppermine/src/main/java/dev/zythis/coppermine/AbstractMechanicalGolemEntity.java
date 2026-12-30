@@ -320,6 +320,10 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     private String shortage = "";
     protected final String stockShortage(GolemWorkstation ws, WorkshopPlanner.Stock stock,
             java.util.List<net.minecraft.world.item.crafting.Ingredient> needs) {
+        return stockShortage(ws,stock,needs,false);
+    }
+    protected final String stockShortage(GolemWorkstation ws, WorkshopPlanner.Stock stock,
+            java.util.List<net.minecraft.world.item.crafting.Ingredient> needs, boolean justFetched) {
         if(clearDepletedOrder(ws,needs))return "Depleted · order cleared";
         if(!preparationBlocker.isEmpty())return preparationBlocker;
         long revision = ws.supplyRevision() + stockRevision();
@@ -334,6 +338,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             if(station!=null)shortage+=station.reserveHint(missing);
             shortageRevision = revision;
             shortageOrder = java.util.List.copyOf(needs);
+            // Payment was checked before this pickup. Keep the real return warning cached for the next attempt.
+            if (justFetched && missing.isEmpty()) return "Collected ingredients";
         }
         return shortage;
     }
