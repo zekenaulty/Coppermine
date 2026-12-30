@@ -3501,6 +3501,14 @@ class ApprovedPackTest(unittest.TestCase):
             self.assertEqual(z.read(name), self.editions[size])
             self.assertEqual((out / name).read_bytes(), z.read(name))
 
+    def test_selective_zip_rejects_unselected_inherited_icon_from_previous_build(self):
+        path = self.root / "out-16" / copper_canvas.Sources.entry("minecraft:mob_effect/regeneration")
+        path.parent.mkdir(parents=True)
+        Image.new("RGBA", (72, 72), "green").save(path)
+        with self.assertRaisesRegex(ValueError, "Stale icon"):
+            self.pack(self.core, 16)
+        self.assertFalse((self.root / "out-16.zip").exists())
+
     def test_one_tool_or_tint_in_a_new_folder(self):
         self.pack(self.hammer)
         self.pack(self.core, 16)
