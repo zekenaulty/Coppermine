@@ -1,0 +1,20 @@
+mill_house LayoutVersion=2 196745556e1b8bc4983dbc78ac030bf7dcb91bbf
+VillageBlueprint.java b01c3bfec9b80a7b938c32d4481aedfd3803ad6a9247f938ee5bb7c1017113b4
+village_schematics.py 5af42d9c497b5579c0cc7e0860fdb4986875ae06e54f76f9da1fcb4a65705138
+WorkshopLot.java fd247d79cd183cb5e4779e078b1bd7b7d0a00967160d3281ed15af754942ba51
+ConstructionPlan.java 05699c31de23fe86b50d9c782ada37026f11594b0a3d5406ef4ae29726b2637d
+unchanged palette 7 cells 72
+  writer gzip 7bd94076eb04584ddcd03821b36bfcf081d10f2924b00816c796d54693d41d0a raw 9c8b041b08de26194cc9ac2f00b37dba62891f5b493016df4ae2b42b35efa282
+  native tag reread equal, canonical writer bytes equal
+explicit air 25, omitted 8, dry inlet sample (1,2,2) air
+M (1,1,2) millstone, G (1,1,3) axis=y, Y (1,2,3) facing=up
+first lost rule (0,0,0) F vs T, identical structure bytes
+edited palette 8 cells 72
+  writer gzip 64715a679d6f15839d25ca0c79a9b54200567f37ef12592a2f86860fb0169fe8 raw c547c27878e4e51ab65c48e23a60efc368872cb35e33f88727d882f4494c1284
+  native tag reread equal, canonical writer bytes equal
+delta 1 at local (0,4,0), NBT (3,4,0), spruce_slab -> brick_slab, same properties
+reverted palette 7 cells 72
+  writer gzip 7bd94076eb04584ddcd03821b36bfcf081d10f2924b00816c796d54693d41d0a raw 9c8b041b08de26194cc9ac2f00b37dba62891f5b493016df4ae2b42b35efa282
+  native tag reread equal, canonical writer bytes equal
+unchanged and reverted vs original: 0 state or omission differences, writer bytes equal
+NBT has no per-cell rule, cost instruction or layout revision in any case

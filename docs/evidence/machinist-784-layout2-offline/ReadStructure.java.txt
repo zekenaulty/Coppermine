@@ -1,0 +1,17 @@
+import com.mojang.serialization.JsonOps;
+import java.nio.file.Path;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtOps;
+
+/** Standalone binary NBT I/O. No server, game registration, world or client. */
+public final class ReadStructure {
+    public static void main(String[] args) throws Exception {
+        var root = NbtIo.readCompressed(Path.of(args[0]), NbtAccounter.create(1048576));
+        var output = Path.of(args[1]);
+        NbtIo.writeCompressed(root, output);
+        var back = NbtIo.readCompressed(output, NbtAccounter.create(1048576));
+        if (!root.equals(back)) throw new AssertionError("native tag mismatch");
+        System.out.println(NbtOps.INSTANCE.convertTo(JsonOps.INSTANCE, back));
+    }
+}
