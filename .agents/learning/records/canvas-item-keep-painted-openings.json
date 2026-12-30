@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "canvas-item-keep-painted-openings",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "An open bend can fill while the enclosed-hole count stays zero",
+  "trigger": "Copper Canvas inventory item silhouette transparency wrong mask filled notch remask staircase belt whisk propeller",
+  "guidance": "A provider mask test can require exactly the wrong shape. Both a U and a solid block can have zero enclosed holes. For new independent flat items, classify the actual parent and layer, preserve the untouched transparent cell and compare its separately reduced alpha with each finished PNG. Verify the clear path to the outside and a solid landmark even when the source itself is wrong. A master already stamped with the old cutout cannot prove the original outline. Trace RGB conversion and edition → apply_alpha. UV layouts, armor layers, tint masks, strips, effects and map marks need their own consumer evidence.",
+  "evidence": [
+    {"kind":"user_instruction","reference":"https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8140197896","note":"Owner direction relayed by Lumina on natural contours and in-game slot review."},
+    {"kind":"report","reference":"https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8194456244","note":"Conductor traced the Create whisk and propeller and tested item-specific coverage."},
+    {"kind":"report","reference":"https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8195350293","note":"Conductor documented the next batch and unresolved model and state cases."},
+    {"kind":"user_instruction","reference":"https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8196811865","note":"Preserve original files privately and verify retrieval through the master link."},
+    {"kind":"offline_test","reference":"scripts/canvas_connector_study_test.py","revision":"e00c132a","note":"Old scaled masks, a closed passage and one filled pixel after cleanup are rejected."},
+    {"kind":"live_test","reference":"docs/evidence/838-connector/README.md","revision":"e00c132a","note":"The 32× slot background showed through the bend after removing the inherited mask."}
+  ],
+  "recheck": "Reclassify on changes to the model, layers, renderer, source, reduction filter, edition sizes or final cleanup.",
+  "tags": ["copper-canvas","alpha","item","transparency","silhouette","belt"],
+  "recorded_on": "2026-12-30"
+}

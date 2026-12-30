@@ -12,14 +12,95 @@ import re
 from zipfile import BadZipFile, ZipFile
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
-from art.canvas_guides import _components, sprite_edition
+from art import approved_items
+from art.canvas_guides import _components, check_painted_alpha, sprite_edition
 from art.texture_sheets import cell_boxes, digest, grid_cells, png
 from canvas_patch import HEADER, entries
 
 ASSETS = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources/assets"
 SIZES = (16, 32, 64, 128)
+
+
+PAINTED = "painted-cutout"
+PROJECT_CUTOUTS = {name for name in approved_items.RESOURCES if "/armor/" not in name}
+
+
+# Only reviewed independent consumers. A direct JSON model alone cannot rule out a
+# custom renderer. Pin the source, model and pre-policy master pair separately.
+BELT = "create:item/belt_connector"
+REVIEWED = {
+    BELT: (
+        "f81c762f897a86cccc88a533806b76c31aa1b88bfc1d878b099b297b3bc1972a",
+        "c6ee941707f0da0602568821fc9aa3f53ffd751a56c655a50ee2772069680488",
+        "a93a1a338f4ec4551d82397a48ea844c7a3a551e3c2881ee5e4ecef178d54b25",
+        "a86de341ec92a2567267735f46a0b32ceef2ae533b15601d03b3d699946fc52b"),
+    "minecraft:item/iron_sword": (
+        "16a6c0e3cc569db43956801f5062ffaaa86f04c9be8166af46b9a60c1ffc49dd",
+        "ed1fa2f83955583e70a19791455d13989e8bd93b1d7240e775a57141022bed6b",
+        "3d6f39fd0de679ff3e0d57aa834f47e9bebdb48aa9554cb48bd54b0cefa53b30",
+        "d8e83b7873bd139b0af9fe79e1ae38188d7795e794ce40dacc4b97bcbcdf4895"),
+}
+
+
+def verified_policy(item, model, sprite, metadata):
+    if item not in REVIEWED or (digest(model), digest(sprite)) != REVIEWED[item][:2]:
+        raise ValueError(f"Unresolved or stale item renderer, model or source for {item}")
+    return flat_policy(item, model, sprite, metadata=metadata)
+
+
+def check_passage(image, item, holes):
+    if item == BELT:
+        # This U opens to the exterior. A solid block also has zero enclosed holes.
+        n = image.width
+        gap = image.getchannel("A").crop((7*n//16, 0, 9*n//16, 17*n//32))
+        if holes or gap.getbbox() or not image.getpixel((n//2, 11*n//16))[3]:
+            raise ValueError("Expected clear passage between tips and solid lower strap")
+
+
+def painted_cell(raw, policy, padding=0):
+    """One immutable input for offline and requested drawings. Do not fit to the old mask."""
+    if type(padding) is not int or padding < 0:
+        raise ValueError("Invalid transparent padding")
+    with Image.open(BytesIO(raw), formats=["PNG"]) as image:
+        if (image.mode != "RGBA" or image.is_animated or image.width != image.height
+                or image.width < 64 or padding > image.width // 2):
+            raise ValueError("Expected a static square transparent RGBA illustration")
+        cell = ImageOps.expand(image, padding, fill=(0, 0, 0, 0))
+    item = policy["layer0"]
+    if policy["alpha_policy"] != PAINTED:
+        raise ValueError(f"Wrong alpha policy for {item}")
+    # Retain per-edition checks independently of the saved master's own checksum.
+    editions = {}
+    tiles = {}
+    for n in (16, 32, 64):
+        data, _ = render(cell, n, item, alpha_policy=PAINTED)
+        tiles[n] = data
+        editions[str(n)] = digest(data)
+    return cell, dict(policy=policy, original=digest(raw), padding=padding,
+                      pixels=digest(cell.tobytes()), editions=editions), tiles
+
+
+def flat_policy(item, model_bytes, source_bytes, *, metadata):
+    """Only a static, binary, direct layer0 can enter the free illustration route."""
+    data = json.loads(model_bytes)
+    if (not isinstance(data, dict) or set(data) != {"parent", "textures"}
+            or data["parent"] not in ("minecraft:item/generated", "minecraft:item/handheld")
+            or data["textures"] != {"layer0": item}):
+        raise ValueError(f"Unsupported item model for {item}")
+    if metadata:
+        raise ValueError(f"Unexpected sprite metadata for {item}")
+    check_sprite(source_bytes, (16,), item)
+    return dict(parent=data["parent"], layer0=item, alpha_policy=PAINTED)
+
+
+def check_sprite(raw, sizes, item):
+    with Image.open(BytesIO(raw), formats=["PNG"]) as image:
+        if (image.is_animated or image.width != image.height or image.width not in sizes
+                or set(np.unique(np.asarray(image.convert("RGBA").getchannel("A")))) != {0, 255}):
+            raise ValueError(f"Expected a static square cutout for {item}")
+        return image.width
 
 
 def checked_item(pack, names, item):
@@ -35,25 +116,18 @@ def checked_item(pack, names, item):
         raise ValueError(f"Missing project model, source or baseline sprite for {item}")
     if "assets/" + model in names:
         raise ValueError(f"Unexpected model override for {item}")
+    if item not in PROJECT_CUTOUTS:
+        raise ValueError(f"Unresolved project item renderer for {item}")
     model_bytes = (ASSETS / model).read_bytes()
-    data = json.loads(model_bytes)
-    if (not isinstance(data, dict) or set(data) != {"parent", "textures"}
-            or data["parent"] not in ("minecraft:item/generated", "minecraft:item/handheld")
-            or data["textures"] != {"layer0": item}):
-        raise ValueError(f"Unsupported item model for {item}")
-    if source.with_suffix(".png.mcmeta").exists() or name + ".mcmeta" in names:
-        raise ValueError(f"Unexpected sprite metadata for {item}")
+    policy = flat_policy(item, model_bytes, source.read_bytes(),
+                         metadata=source.with_suffix(".png.mcmeta").exists() or name + ".mcmeta" in names)
     old = pack.read(name)
-    for raw, sizes in ((source.read_bytes(), (16,)), (old, SIZES)):
-        with Image.open(BytesIO(raw), formats=["PNG"]) as image:
-            if (image.is_animated or image.width != image.height or image.width not in sizes
-                    or set(np.unique(np.asarray(image.convert("RGBA").getchannel("A")))) != {0, 255}):
-                raise ValueError(f"Expected a static square cutout for {item}")
-            baseline_size = image.width
-    return name, dict(baseline_size=baseline_size, baseline_sha256=digest(old), model_sha256=digest(model_bytes))
+    baseline_size = check_sprite(old, SIZES, item)
+    return name, dict(**policy, baseline_size=baseline_size, baseline_sha256=digest(old),
+                      model_sha256=digest(model_bytes))
 
 
-def check_references(pack, names, items):
+def check_references(read, names, items):
     """A matching layer0 can also supply another tool, a child model or an override."""
     owners = {item: "assets/" + item.replace(":", "/models/") + ".json" for item in items}
 
@@ -70,7 +144,7 @@ def check_references(pack, names, items):
         check(json.loads(path.read_bytes()), "assets/" + path.relative_to(ASSETS).as_posix())
     for name in names:
         if re.fullmatch(r"assets/[^/]+/models/.+\.json", name):
-            check(json.loads(pack.read(name)), name)
+            check(json.loads(read(name)), name)
 
 
 def silhouette(image, item):
@@ -91,10 +165,12 @@ def silhouette(image, item):
     return bounds, mask
 
 
-def render(cell, size, item):
+def render(cell, size, item, *, alpha_policy):
+    if alpha_policy != PAINTED or cell.mode != "RGBA":
+        raise ValueError(f"Expected independent painted RGBA for {item}")
     # Keep each square cell intact, including its padding and alignment.
     original, source = silhouette(cell, item)
-    sprite = sprite_edition(cell, size)
+    sprite = sprite_edition(cell.copy(), size)
     bounds, solid = silhouette(sprite, item)
     if (max(abs(x * size / cell.width - y) for x, y in zip(original, bounds)) > 1.5
             or not 0.8 <= solid.mean() / source.mean() <= 1.2):
@@ -105,7 +181,11 @@ def render(cell, size, item):
     clear, _ = _components(~solid)
     holes = np.bincount(clear.ravel())[2:].tolist()
     stats = dict(source_bounds=original, bounds=bounds, pixels=int(solid.sum()), holes=holes)
-    return png(Image.fromarray(rgba)), stats
+    content = png(Image.fromarray(rgba))
+    with Image.open(BytesIO(content)) as decoded:
+        check_painted_alpha(cell, decoded, size, item)
+        check_passage(decoded, item, holes)
+    return content, stats
 
 
 def build(baseline, sheet, output, *, size, columns, items, holes=None):
@@ -129,7 +209,7 @@ def build(baseline, sheet, output, *, size, columns, items, holes=None):
             raise ValueError("Expected a simple 1.21.1 resource pack")
         audit["header_sha256"] = digest(header)
         targets = [checked_item(pack, names, item) for item in items]
-        check_references(pack, names, items)
+        check_references(pack.read, names, items)
 
     files = {HEADER: header}
     with Image.open(BytesIO(raw), formats=["PNG"]) as image:
@@ -140,7 +220,7 @@ def build(baseline, sheet, output, *, size, columns, items, holes=None):
             raise ValueError("The source cell is smaller than the requested edition")
         cells = zip(items, targets, boxes, grid_cells(image, grid), strict=True)
         for index, (item, (name, baseline_info), box, cell) in enumerate(cells):
-            content, stats = render(cell, size, item)
+            content, stats = render(cell, size, item, alpha_policy=baseline_info["alpha_policy"])
             if holes is not None and len(stats["holes"]) != holes[index]:
                 raise ValueError(f"Expected {holes[index]} holes in {item} at {size}px, got {len(stats['holes'])}")
             files[name] = content

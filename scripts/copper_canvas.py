@@ -23,6 +23,7 @@ import argparse
 import io
 import json
 import math
+import re
 import shutil
 import sys
 import threading
@@ -38,6 +39,7 @@ from art import banner_cloth, boat_planks, canvas, chest_interior, creature_mate
 from art import approved_items, approved_repairs, item_contours
 from art.descriptions import Art, sha
 import canvas_portal
+import canvas_item_sheet as items
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "art-and-assets/copper-canvas"
@@ -155,6 +157,30 @@ class Sources:
     def read(self, resource, suffix=""):
         name = self.entry(resource) + suffix
         return self.raw(name) if name in self.index else None
+
+    def item_policy(self, item, *, sprite=False):
+        """Classify the effective consumer, never from the plan's choice of painting kind."""
+        base, _ = self.frame_of(item)
+        model_name = self.entry(base, "models", ".json")
+        if not self.has(item):
+            raise ValueError(f"Unresolved item texture for {item}")
+        if base not in items.REVIEWED:
+            # An actual timeline or explicit UV consumer is affirmative layout evidence.
+            if self.animation(base) is not None or (not sprite and self.uses(base.split(":")[0]).get(base)):
+                return None
+            data = self.json(base, "models") or {}
+            slots = data.get("textures", {})
+            # Vanilla layered equipment is colored and composed by the game.
+            if (item.startswith("minecraft:item/") and data.get("parent") == "minecraft:item/generated"
+                    and slots.get("layer0") == item and "layer1" in slots and "loader" not in data and not sprite):
+                return None
+            raise ValueError(f"Unresolved item renderer for {item}. Review its model, layers and tint first.")
+        if model_name not in self.index or base != item:
+            raise ValueError(f"Unresolved item model for {item}")
+        policy = items.verified_policy(item, self.raw(model_name), self.read(item),
+                                       self.read(item, ".mcmeta") is not None)
+        items.check_references(self.raw, self.index, [item])
+        return policy
 
     @staticmethod
     def frame_of(resource):
@@ -406,6 +432,8 @@ def reference_image(words, library):
 
 def profile_key(entry):
     """The technical profile a plan entry is painted with: its kind, or for a door the guide it uses."""
+    if entry.get("item_policy"):
+        return "painted_item"
     if entry["kind"] == "door":
         return "door_" + entry.get("guide", "silhouette" if entry["target"].startswith("minecraft:") else "guided")
     if entry.get("facesheet"):
@@ -451,15 +479,70 @@ def tints(entry, source, sources):
     return int((rgb.max(axis=1) - rgb.min(axis=1)).max()) <= 4
 
 
+def item_contract(entry, sources, *, grouped=False):
+    """Shared by planning, request building, cached replay and native finishing."""
+    target = entry["target"]
+    if entry.get("save_as", target) != target and ":item/" in entry["save_as"]:
+        raise ValueError("An item cannot borrow another painting's policy")
+    if ":item/" not in target:
+        if "item_policy" in entry:
+            raise ValueError(f"Item policy on non-item {target}")
+        return None
+    policy = sources.item_policy(target, sprite=entry.get("sprite", False))
+    if policy is None:
+        if "item_policy" in entry:
+            raise ValueError(f"Layout-bound item {target} cannot use an independent cutout")
+        return None
+    if (entry.get("item_policy") != policy or entry.get("sprite") is not True
+            or entry["kind"] != "silhouette" or entry.get("tint") or entry.get("wrap")
+            or entry.get("background", "transparent") != "transparent" or grouped
+            or entry.get("sheet") is not None or entry.get("save_as") or entry.get("facesheet")
+            or type(entry.get("padding", 0)) is not int or entry.get("padding", 0) < 0):
+        raise ValueError(f"{target} needs a single transparent drawing and verified item_policy. "
+                         "See docs/canvas-items.md")
+    return policy
+
+
+def checked_item_master(resource, path, record, sources, size, library):
+    """Only the exact historical pair may predate policy. Never infer a missing record."""
+    receipt = record.get("painted_item")
+    if resource not in items.REVIEWED and "painted_item" not in record:
+        return None
+    if (resource in items.REVIEWED and "painted_item" not in record
+            and (sha(path.read_bytes()), sha(path.with_suffix(".json").read_bytes())) == items.REVIEWED[resource][2:]):
+        return None
+    policy = sources.item_policy(resource)
+    if (not policy or not isinstance(receipt, dict) or receipt.get("policy") != policy
+            or record.get("sprite") is not True or record.get("kind") != "silhouette"
+            or not re.fullmatch("[0-9a-f]{64}", str(receipt.get("original", "")))):
+        raise ValueError(f"Missing or stale painted item policy for {resource}")
+    if record.get("job"):
+        original = library.raw_by_name(record["job"])
+        if original is not None and sha(original) != receipt["original"]:
+            raise ValueError(f"Saved original differs from painted item receipt for {resource}")
+    with Image.open(path) as cell:
+        if receipt.get("pixels") != sha(cell.tobytes()):
+            raise ValueError(f"Changed painted item master for {resource}")
+        data, _ = items.render(cell, size, resource, alpha_policy=policy["alpha_policy"])
+    if receipt.get("editions", {}).get(str(size)) != sha(data):
+        raise ValueError(f"Wrong painted edition for {resource} at {size}px")
+    return data
+
+
 def build(entry, library, sources, words, art=None):
     """The request for one plan entry: prompt and labelled images in order. An entry made from a description
     (it names its object) takes its subject from the description layers instead of a brief."""
     kind, target = entry["kind"], entry["target"]
+    policy = item_contract(entry, sources)
     source = sources.image(target) if sources.has(target) else None
     tint = tints(entry, source, sources)
     parts = [words["scene"] if kind == "panorama" else words["common"], words["kinds"][kind]]
     images = []
-    if kind == "layout":
+    if policy:
+        if tint:
+            raise ValueError(f"Unresolved tint for {target}")
+        parts[1] = words["kinds"]["painted_item"]
+    elif kind == "layout":
         options = dict(entry.get("layout", {}))
         images.append(("layout guide", canvas.png(guides.layout(options.pop("name"), **options))))
     elif kind == "overlay":
@@ -508,7 +591,7 @@ def build(entry, library, sources, words, art=None):
         parts.append("Subject: " + entry["brief"])
     if entry.get("variant"):  # an alternative painting of the same texture, for weighted models (alternates.json)
         parts.append("Alternative: " + entry["variant"])
-    if entry.get("sprite"):
+    if entry.get("sprite") and not policy:
         parts += [SPRITE, SPRITE_ONE]
     size = {"door": "1024x1536", "panorama": "1536x1024"}.get(kind, "1024x1024")
     job = canvas.Job(prompt=" ".join(parts), quality=entry.get("quality", "high"), images=images, size=size,
@@ -586,6 +669,8 @@ def build_sheet(name, entries, library, sources, words, art=None):
     the cells are said once, then each cell's own words. Returns the job and, per cell, (source, tint, hash): the
     hash covers everything that decides that cell's painting except its position, so a cell repainted on another
     sheet, or alone, still counts as current."""
+    for entry in entries:
+        item_contract(entry, sources, grouped=True)
     art = art or Art(ART)
     layout = sheet_layout(entries[0])
     capacity = layout["columns"] * layout["rows"]
@@ -650,11 +735,27 @@ def build_sheet(name, entries, library, sources, words, art=None):
     return job, info
 
 
+def decode_painting(raw, entries):
+    """Catch accidental loss of an illustrated item's alpha before any RGB conversion."""
+    image = Image.open(io.BytesIO(raw))
+    sprite = bool(entries[0].get("sprite"))
+    for entry in entries:
+        if ":item/" not in entry["target"] or entry["kind"] != "silhouette":
+            continue
+        alpha = image.convert("RGBA").getchannel("A").getextrema()
+        if bool(entry.get("sprite")) != sprite or sprite != (alpha[0] < 128 <= alpha[1]):
+            raise ValueError(f"Ambiguous item alpha for {entry['target']}. "
+                             "Classify the model and layer in docs/canvas-items.md before conversion.")
+    return image.convert("RGBA" if sprite else "RGB")
+
+
 def finish_sheet(name, entries, raw, info, library, sources):
     """Cut a painted sheet into its cells and finish each as its own kind. Returns (master, record, resource,
     entry) per cell; masters keep the cell's painted size (480 by default, less after a tile's seam). Each record
     keeps the canvas size the model returned and the cell's crop, before any resizing."""
-    painted = Image.open(io.BytesIO(raw)).convert("RGBA" if entries[0].get("sprite") else "RGB")
+    for entry in entries:
+        item_contract(entry, sources, grouped=True)
+    painted = decode_painting(raw, entries)
     layout = sheet_layout(entries[0])
     returned = list(painted.size)
     if painted.size != (layout["width"], layout["height"]):
@@ -949,6 +1050,7 @@ def painted_units(name, entries, library, sources, words, art):
     ([(job, finisher)], notes); a cell with no master is noted."""
     by_job, notes = {}, []
     for entry in entries:
+        item_contract(entry, sources, grouped=True)
         path = library.master_path(entry.get("save_as", entry["target"])).with_suffix(".json")
         record = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
         if not record.get("job"):
@@ -965,7 +1067,7 @@ def painted_units(name, entries, library, sources, words, art):
 
         def finisher(raw, cells=cells, transparent=job.transparent):
             done = []
-            image = Image.open(io.BytesIO(raw)).convert("RGBA" if transparent else "RGB")
+            image = decode_painting(raw, [dict(entry, sprite=transparent) for entry, _ in cells])
             for entry, old in cells:
                 entry = dict(entry, sprite=transparent)
                 source = sources.image(entry["target"])
@@ -994,7 +1096,15 @@ def painted_units(name, entries, library, sources, words, art):
 def finish(entry, raw, source, tint, library, sources):
     """Turn a response into (master, record, resource) tuples. Only keep() publishes them."""
     kind = entry["kind"]
-    painted = Image.open(io.BytesIO(raw)).convert("RGBA" if entry.get("sprite") else "RGB")
+    policy = item_contract(entry, sources)
+    if policy:
+        if tint:
+            raise ValueError("Cannot tint an independent illustration")
+        master, receipt, _ = items.painted_cell(raw, policy, entry.get("padding", 0))
+        record = dict(kind=kind, anchors=entry.get("anchors", []), layout="independent transparent cell",
+                      alpha=True, tint=False, wrap=False, sprite=True, painted_item=receipt)
+        return [(master, record, entry["target"])]
+    painted = decode_painting(raw, [entry])
     if kind == "panorama":
         wrapped = guides.wrap_horizontally(painted)
         record = {"kind": kind, "wrap": False, "tint": False, "alpha": False, "calibrate": 0.0, "anchors":
@@ -1037,6 +1147,8 @@ def layout_source(entry, resource, sources):
 
 def finish_one(entry, painted, source, tint, library=None, size=1024):
     """One painted texture to a master. size is the master's width when the source has alpha (None: as painted)."""
+    if entry["target"] in items.REVIEWED:
+        raise ValueError("Finish the transparent original with its item policy before resizing")
     kind = entry["kind"]
     if kind == "tile":
         master = canvas.seamless(painted)
@@ -1294,6 +1406,8 @@ def repair(args):
     resolved, records = [], {}
     for piece in spec["pieces"]:
         target = piece["target"]
+        if target in items.REVIEWED:
+            raise ValueError(f"Use the transparent cell workflow to replace {target}")
         if target in records:
             raise SystemExit(f"{target}: combine all repair selections for this master in one piece")
         master_path = library.master_path(target)
@@ -1412,13 +1526,21 @@ def finished(library, group, job, *, cached=False):
 
 def editable_units(plan, only, art, library, sources):
     """Check every output before registering derivatives, retiring jobs or requesting any paintings."""
-    groups = units(frame_batches(selected(plan, only, art), sources))
+    for job in plan["jobs"]:
+        if (job.get("kind") in ("derive", "recolor", "state") and not job.get("rejected")
+                and job["target"] in items.REVIEWED):
+            raise ValueError(f"Cannot derive an independent painted item: {job['target']}")
+    entries = selected(plan, only, art)
+    groups = units(frame_batches(entries, sources))
     for _, group in groups:
         for resource in unit_resources(group):
             canvas.require_editable(library, resource)
         for entry in group:
             if entry["kind"] == "overlay":
                 canvas.require_editable(library, entry["base"])
+    for name, group in groups:
+        for entry in group:
+            item_contract(entry, sources, grouped=name is not None)
     return groups
 
 
@@ -2012,6 +2134,8 @@ CUTOUT = {"on": False, "report": {}}
 
 def edition(image, record, size, source, resource=None):
     """One master at one size. Sizes up to 128 get a light sharpening so forms read at game distance."""
+    if record.get("sprite") and ":item/" in (resource or record.get("resource", "")) and image.mode != "RGBA":
+        raise ValueError("Missing painted item alpha. Refusing to substitute a provider mask.")
     if record.get("sprite") and image.mode == "RGBA":  # cut to its own painted outline
         return guides.sprite_edition(image, size)
     rgb = canvas.shrink(image.convert("RGB"), size, wrap=record["wrap"])
@@ -2779,6 +2903,9 @@ def pack(args):
         # warning (the Dec 26 audit, in a worktree whose .local had no mod cache).
         raise SystemExit(f"no mod jars in {MOD_CACHE}: link or copy the mod cache before building a pack")
     library, sources = canvas.Library(), Sources()
+    painted_items = {}
+    expected_items = {}
+    legacy_items = set()
     out = Path(args.out)
 
     def master_bytes(resource):
@@ -2818,6 +2945,11 @@ def pack(args):
     procedural = set()
     for record, path in masters(library, args.only):
         resource = record["resource"]
+        expected = checked_item_master(resource, path, record, sources, args.size, library)
+        if expected is not None:
+            expected_items[resource] = expected
+        elif resource in items.REVIEWED:
+            legacy_items.add(resource)
         if record["kind"] == approved_items.KIND:
             meta = Sources.entry(resource, suffix=".png.mcmeta")
             if not sources.has(resource) or meta in sources.index or (out / meta).exists():
@@ -2845,6 +2977,8 @@ def pack(args):
         image = still_edition(resource, record, path, library, sources, args.size, variants, cache=cache,
                               layers=layers)
         write_still(resource, image, sources, out, args.size)
+        if record.get("sprite") and ":item/" in resource:
+            painted_items[resource] = path, sources.image(resource).width * args.size // 16
         if resource in GLOW:
             procedural.add(resource)
         written += 1
@@ -3161,6 +3295,17 @@ def pack(args):
         write_procedural_strip(target, still, resource, GLOW[resource], source_meta)
     if procedural:
         print(f"procedural motion: {len(procedural)} painted stills animated")
+    # Check the actual file after cleanup. A reviewed native replacement has its own exact pins.
+    for resource, (path, width) in painted_items.items():
+        if resource not in native:
+            with Image.open(path) as original, Image.open(out / Sources.entry(resource)) as final:
+                guides.check_painted_alpha(original, final, width, resource)
+    for resource in items.REVIEWED.keys() - expected_items.keys() - legacy_items:
+        if (not args.only or resource in args.only or getattr(args, "zip", None)) and (out / Sources.entry(resource)).exists():
+            raise ValueError(f"Unverified painted item in output folder: {resource}")
+    for resource, expected in expected_items.items():
+        if (out / Sources.entry(resource)).read_bytes() != expected:
+            raise ValueError(f"Packed file differs from transparent cell for {resource}")
     if getattr(args, "zip", None):
         print(f"zipped {zip_pack(out, args.zip)}")
     return 0

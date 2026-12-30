@@ -8,6 +8,78 @@ at the sizes a player sees.
 See [the three in-game comparisons](evidence/504-field-kit/) for the original outlines,
 the new drawings and the limits of the higher-resolution overlay.
 
+## Decide who owns the outline before painting
+
+Record the exact texture, resolved parent, layer and every consumer, metadata, tint and alpha
+policy. Check renderer use too. Stop on an ambiguous consumer. A file under `textures/item`
+alone cannot settle this decision.
+
+* A new independent, static, binary cutout on a direct generated or handheld model with one
+  layer uses `painted-cutout`. Preserve the original transparent file privately, its SHA-256,
+  cell coordinates and padding. For a project item use the sheet command below. For a provider
+  item verify the model and sprite from the locked JAR with `canvas_item_sheet.verified_policy`,
+  rule out other consumers and use the same `render` function. Never flatten the cell to RGB,
+  borrow a mask, or enlarge a smaller edition to make another.
+* A UV layout, tint layer, partial alpha, shared layer, animation, map mark or HUD icon needs
+  its own verified geometry and compositing contract. Keep approved native cells in
+  `approved_items` and reviewed repairs in `approved_repairs`. Never bypass those checks
+  by declaring an item free.
+
+At each size compare the **decoded final PNG** with the untouched cell using
+`art.canvas_guides.check_painted_alpha`. It independently reduces the source alpha to the
+target size and checks every pixel at half coverage. Recheck the ZIP member against the
+reviewed PNG bytes. A count of enclosed holes cannot detect a filled notch. Record required
+clear paths and solid landmarks in the brief and test both. For the [Mechanical Belt](evidence/838-connector/),
+the slot background must show between the ends all the way down to the bend. The lower
+strap stays solid. Inspect on light and dark grounds and in inventory, hand and dropped views.
+Reject a failed comparison before promotion. A pixel match cannot judge an incorrect drawing.
+
+## Preflight an independent item
+
+For the generic producer declare one image per reviewed item. This example is a dry-run plan
+for Create 6.0.10. Save it as a private JSON file and point `PLAN` at it.
+
+```json
+{
+  "jobs": [{
+    "object": "create:item/belt_connector",
+    "reference": false,
+    "sprite": true,
+    "padding": 110,
+    "item_policy": {
+      "parent": "minecraft:item/generated",
+      "layer0": "create:item/belt_connector",
+      "alpha_policy": "painted-cutout"
+    }
+  }]
+}
+```
+
+    python scripts/copper_canvas.py paint "$PLAN" --dry-run --max-requests 0
+
+The padding is in source pixels and belongs to this drawing. Record a new choice for a new
+drawing. The producer checks the effective model, source, shared consumers and metadata before
+building a request. This example should print a transparent job with zero guide images. If
+the sprite flag is false or the declaration is absent, stop before spending. The standalone
+study also needs its locked provider even for a prompt preview.
+
+A new independent consumer needs renderer evidence and model and texture hashes in
+`canvas_item_sheet.REVIEWED`. Verify the parent and exact layer, look for other consumers,
+tint providers and client rendering hooks, and identify the previous master pair if it exists.
+Use the separate approved project list for the offline field-kit sheet. A custom renderer
+with no resolved contract remains blocked. Neither switching to a guided job nor borrowing
+another target authorizes a different outline. Existing animated strips, explicit UV surfaces
+and layered armor retain their own validation.
+
+Both native and requested single images pass through `painted_cell`. Keep the original PNG
+unchanged in private storage before finishing. Retrieve it by its recorded SHA-256 and check
+the bytes. The master retains the full padded RGBA cell. Its sidecar binds the original,
+policy, padding, pixel digest and three rendered file hashes. A cached response is checked
+when available. The same pack step checks the registry, master and final PNG in full and
+selective builds before ZIP creation. An exact registered legacy master and sidecar may still
+be packed. They do not authorize new opaque requests. Never infer original coverage from a
+master that has already lost the drawing's alpha.
+
 ## Plan the sheet
 
 1. Pin the [baseline and art](../.agents/skills/copperline-retexture/references/copper-canvas-checkpoint.md)
