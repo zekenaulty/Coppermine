@@ -1,0 +1,39 @@
+case	at_cut	attempts	table	owner	status	output	ids	delivered	used
+control:before-delivery:AB	68/-/free/-/0	A=settled B=sealed	67	A	settled	1	A	1	0
+control:before-delivery:BA	68/-/free/-/0	B=settled A=sealed	67	B	settled	1	B	1	0
+control:after-delivery:AB	68/-/free/A/1	A=settled B=sealed	67	A	settled	1	A	1	0
+control:after-delivery:BA	68/-/free/A/1	B=settled A=sealed	67	B	settled	2	AB	2	0
+control:before-settlement:AB	68/-/free/A/1	A=settled B=sealed	67	A	settled	1	A	1	0
+control:before-settlement:BA	68/-/free/A/1	B=settled A=sealed	67	B	settled	2	AB	2	0
+control:after-settlement:AB	67/A/settled/A/1	A=settled B=sealed	67	A	settled	1	A	1	0
+control:after-settlement:BA	67/A/settled/A/1	B=sealed A=settled	67	A	settled	1	A	1	0
+take:before-debit:AB	68/-/free/-/0	A=settled B=sealed	67	A	settled	1	A	1	0
+take:before-debit:BA	68/-/free/-/0	B=settled A=sealed	67	B	settled	1	B	1	0
+take:after-debit:AB	67/A/pending/-/0	A=settled B=sealed	67	A	settled	1	A	1	0
+take:after-debit:BA	67/A/pending/-/0	B=sealed A=settled	67	A	settled	1	A	1	0
+take:before-delivery:AB	67/A/pending/-/0	A=settled B=sealed	67	A	settled	1	A	1	0
+take:before-delivery:BA	67/A/pending/-/0	B=sealed A=settled	67	A	settled	1	A	1	0
+take:after-delivery:AB	67/A/pending/A/1	A=settled B=sealed	67	A	settled	1	A	1	0
+take:after-delivery:BA	67/A/pending/A/1	B=sealed A=settled	67	A	settled	1	A	1	0
+take:before-settlement:AB	67/A/pending/A/1	A=settled B=sealed	67	A	settled	1	A	1	0
+take:before-settlement:BA	67/A/pending/A/1	B=sealed A=settled	67	A	settled	1	A	1	0
+take:after-settlement:AB	67/A/settled/A/1	A=settled B=sealed	67	A	settled	1	A	1	0
+take:after-settlement:BA	67/A/settled/A/1	B=sealed A=settled	67	A	settled	1	A	1	0
+take:before-use:AB	67/A/pending/A/1	A=settled B=sealed	67	A	settled	1	A	1	0
+take:before-use:BA	67/A/pending/A/1	B=sealed A=settled	67	A	settled	1	A	1	0
+take:after-use:AB	67/A/pending/A/0	A=settled B=sealed	67	A	settled	0	A	1	1
+take:after-use:BA	67/A/pending/A/0	B=sealed A=settled	67	A	settled	0	A	1	1
+reply:available	67/A/pending/A/1	no-reply B=sealed A=settled A=settled	67	A	settled	1	A	1	0
+reply:used	67/A/pending/A/0	no-reply used B=sealed A=settled A=settled	67	A	settled	0	A	1	1
+delay:debit	68/-/free/-/0	A=sealed B=sealed A=settled B=sealed	67	A	settled	1	A	1	0
+delay:delivery	67/A/pending/-/0	A=sealed B=sealed A=settled B=sealed	67	A	settled	1	A	1	0
+delay:settlement	67/A/pending/A/1	A=sealed B=sealed A=settled B=sealed	67	A	settled	1	A	1	0
+delay:use	67/A/pending/A/1	A=sealed B=sealed A=settled B=sealed	67	A	settled	0	A	1	1
+missing:table	68/-/free/A/0	B=sealed A=sealed	68	-	free	0	A	1	1
+returned:table	67/A/pending/A/0	B=sealed A=settled	67	A	settled	0	A	1	1
+missing:recipient	67/A/pending/-/0	B=sealed A=sealed	67	A	pending	0	-	1	1
+returned:recipient	67/A/pending/A/0	B=sealed A=settled	67	A	settled	0	A	1	1
+uncertain:unsent	67/A/pending/-/0	A=sealed B=sealed	67	A	pending	0	-	0	0
+trust:unsent	67/A/pending/-/0	A=settled B=sealed	67	A	settled	1	A	1	0
+uncertain:spent-then-rewound	67/A/pending/-/0	A=sealed B=sealed	67	A	pending	0	-	1	1
+trust:spent-then-rewound	67/A/pending/-/0	A=settled B=sealed	67	A	settled	1	A	2	1
