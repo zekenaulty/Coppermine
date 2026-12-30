@@ -1,0 +1,122 @@
+{
+  "runtime": "75d32b1f613aae4269d5a02947a7e3ee8d556ec550bb2c35bd8600263ad3f366",
+  "screens": {
+    "open": {
+      "frame": {
+        "action": "22788668b086",
+        "cmd": "frame",
+        "game_time_after": 789,
+        "game_time_before": 787,
+        "image": "open.png",
+        "step": "open",
+        "wall": "2026-12-30T05:52:57"
+      },
+      "sha256": "7c088a06f914c6d19a7709178794289f0bd3be46b8ae108d3d50233125c4277c",
+      "controls": [
+        "Accept"
+      ]
+    },
+    "nearer-mason": {
+      "frame": {
+        "action": "3c1808367bcd",
+        "cmd": "frame",
+        "game_time_after": 1341,
+        "game_time_before": 1335,
+        "image": "nearer-mason.png",
+        "step": "nearer-mason",
+        "wall": "2026-12-30T05:53:24"
+      },
+      "sha256": "868c06040b0f308c1c5f489e845468fe57ddd66aa0940dbb5a6817b4b3ea7864",
+      "controls": [
+        "Replace lost",
+        "Set aside"
+      ]
+    },
+    "unavailable": {
+      "frame": {
+        "action": "06b392e725bc",
+        "cmd": "frame",
+        "game_time_after": 1736,
+        "game_time_before": 1734,
+        "image": "unavailable.png",
+        "step": "unavailable",
+        "wall": "2026-12-30T05:53:44"
+      },
+      "sha256": "22a46b99a05bbdef0b4f68c835d62360eda638bf9b1981215ae9d177687c6b7b",
+      "controls": [
+        "Replace lost",
+        "Set aside"
+      ]
+    },
+    "long-name": {
+      "frame": {
+        "action": "20886c7e2c48",
+        "cmd": "frame",
+        "game_time_after": 1806,
+        "game_time_before": 1804,
+        "image": "long-name.png",
+        "step": "long-name",
+        "wall": "2026-12-30T05:53:48"
+      },
+      "sha256": "3947853db248805636c1cc9d826fb2491a307b65285e5604243a689ecbf1c679",
+      "controls": [
+        "Replace lost",
+        "Set aside"
+      ]
+    },
+    "replacement": {
+      "frame": {
+        "action": "48cdb93b4f3c",
+        "cmd": "frame",
+        "game_time_after": 2198,
+        "game_time_before": 2197,
+        "image": "replacement.png",
+        "step": "replacement",
+        "wall": "2026-12-30T05:54:07"
+      },
+      "sha256": "5e1bb504c7a4446ebf31237a740f8f015a9a78f77b385ecc042d278f9434c36f",
+      "controls": [
+        "Replace lost",
+        "Set aside"
+      ]
+    }
+  },
+  "server": {
+    "setup": [
+      "The difficulty is Normal",
+      "Dev has the following entity data: 0",
+      "Farmer has the following entity data: <Farmer>",
+      "Mason has the following entity data: <Mason>",
+      "Farmer has the following entity data: 0",
+      "Mason has the following entity data: 0",
+      "Test passed"
+    ],
+    "settlement": [
+      "Farmer has the following entity data: \"<bell-village>\"",
+      "Mason has the following entity data: \"<bell-village>\"",
+      "Farmer has the following entity data: <Farmer>",
+      "Mason has the following entity data: <Mason>",
+      "Dev has the following entity data: <Farmer>",
+      "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.VillageCommissions.Trust"
+    ],
+    "near": [
+      "Farmer has the following entity data: [22.5d, 80.0d, 1.5d]",
+      "Mason has the following entity data: [19.5d, 80.0d, 0.5d]",
+      "Dev has the following entity data: {ContactDimension: \"minecraft:overworld\", BoardJob: {Requester: <Farmer>, Board: 549755813968L, Dimension: \"minecraft:overworld\", Job: \"walk\", Village: \"<bell-village>\", Copy: <omitted>}, Contact: <Farmer>}"
+    ],
+    "out": [
+      "Farmer has the following entity data: [22.5d, 170.0d, 1.5d]",
+      "Mason has the following entity data: [19.5d, 80.0d, 0.5d]",
+      "Dev has the following entity data: {ContactDimension: \"minecraft:overworld\", BoardJob: {Requester: <Farmer>, Board: 549755813968L, Dimension: \"minecraft:overworld\", Job: \"walk\", Village: \"<bell-village>\", Copy: <omitted>}, Contact: <Farmer>}"
+    ],
+    "restored": [
+      "Alexandra of the Old Mill by the Riverside has the following entity data: [22.5d, 80.0d, 1.5d]",
+      "Mason has the following entity data: [19.5d, 80.0d, 0.5d]",
+      "Dev has the following entity data: {ContactDimension: \"minecraft:overworld\", BoardJob: {Requester: <Farmer>, Board: 549755813968L, Dimension: \"minecraft:overworld\", Job: \"walk\", Village: \"<bell-village>\", Copy: <omitted>}, Contact: <Farmer>}"
+    ],
+    "reissued": [
+      "Dev has the following entity data: {ContactDimension: \"minecraft:overworld\", BoardJob: {Requester: <Mason>, Board: 4947802325072L, Dimension: \"minecraft:overworld\", Job: \"walk\", Village: \"<bell-village>\", Copy: <omitted>}, Contact: <Mason>}",
+      "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"minecraft:custom_name\": '\"Commission · Footpath lanterns\"', \"minecraft:custom_data\": {Owner: <omitted>, Copy: <omitted>}}, id: \"coppermine:construction_blueprint\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: <omitted>}}, id: \"coppermine:work_belt\"}]"
+    ]
+  }
+}
