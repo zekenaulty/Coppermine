@@ -121,7 +121,7 @@ enum VillageBlueprint {
 
     static final String WATER_WARNING = "Build where water can stay in the trough.";
 
-    record Cell(BlockPos pos, char symbol, Rotation rotation) {
+    record Cell(BlockPos pos, char symbol, Rotation rotation, boolean architectural) {
         BlockState sample(boolean hot) { return VillageBlueprint.sample(symbol, hot).rotate(rotation); }
     }
 
@@ -147,7 +147,8 @@ enum VillageBlueprint {
                 for (int x = 0; x < row.length(); x++) {
                     char symbol = row.charAt(x);
                     if (symbol != '.') cells.add(new Cell(anchor.relative(forward, z)
-                        .relative(forward.getClockWise(), x).above(y - 1), symbol, VillageSchematics.rotation(forward)));
+                        .relative(forward.getClockWise(), x).above(y - 1), symbol, VillageSchematics.rotation(forward),
+                        reservesLot() && "FZRT".indexOf(symbol) >= 0));
                 }
             }
         }
@@ -230,11 +231,27 @@ enum VillageBlueprint {
     }
 
     static boolean matches(Level level, Cell cell) {
-        return matches(level, cell.pos, cell.symbol, cell.sample(level.dimensionType().ultraWarm()));
+        return matches(level, cell.pos, cell.symbol, cell.sample(level.dimensionType().ultraWarm()), cell.architectural);
     }
 
+    // The drawing opts in by position. Check the installed support as well as the material it shows.
+    static BlockState materialAt(Level level, BlockPos pos, boolean architectural) {
+        var actual = level.getBlockState(pos);
+        if (!architectural || !(actual.getBlock() instanceof CopperlineConduitBlock)) return actual;
+        var cover = ConduitFacade.at(level, pos);
+        if (cover == null || !ConduitFacade.allowed(cover, level, pos) || !actual.getFluidState().isEmpty()
+            || !actual.isCollisionShapeFullBlock(level, pos)) return actual;
+        for (var face : Direction.values()) if (!actual.isFaceSturdy(level, pos, face)) return actual;
+        return cover;
+    }
+
+    // The fan safety check also reads the exact stone stop and dams outside a plan survey.
     static boolean matches(Level level, BlockPos pos, char symbol, BlockState expected) {
-        var state = level.getBlockState(pos);
+        return matches(level, pos, symbol, expected, symbol == 'T');
+    }
+
+    static boolean matches(Level level, BlockPos pos, char symbol, BlockState expected, boolean architectural) {
+        var state = materialAt(level, pos, architectural);
         boolean hot = level.dimensionType().ultraWarm();
         return switch (symbol) {
             case 'A' -> passage(level, pos, state);
@@ -246,7 +263,7 @@ enum VillageBlueprint {
                 && state.getValue(BlockStateProperties.SLAB_TYPE) == net.minecraft.world.level.block.state.properties.SlabType.BOTTOM;
             case 'Q' -> AllBlocks.DEPOT.has(state) || AllBlocks.BASIN.has(state);
             // A builder can fit the heater before placing the Basin. A Depot needs its ordinary floor.
-            case 'F', 'Z', 'O' -> (symbol == 'Z' && basinHeater(state)
+            case 'F', 'Z', 'O' -> (symbol == 'Z' && basinHeater(level.getBlockState(pos))
                 && (level.isEmptyBlock(pos.above()) || AllBlocks.BASIN.has(level.getBlockState(pos.above()))))
                 || gardenSoil(level, pos, state) || ((state.is(BlockTags.PLANKS)
                 || state.is(Blocks.COBBLESTONE) || state.is(Blocks.STONE_BRICKS) || state.is(Blocks.SMOOTH_STONE)

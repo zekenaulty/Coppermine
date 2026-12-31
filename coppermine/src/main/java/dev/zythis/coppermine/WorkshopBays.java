@@ -113,7 +113,7 @@ final class WorkshopBays {
             b.proof(1, 3, 6, "smelting");
         }
         for (int y = 1; y <= 7; y++) {
-            b.part(-1, y, 7, Blocks.STONE_BRICKS.defaultBlockState(), "Access pier");
+            WorkshopArchitecture.place(b, -1, y, 7, Blocks.STONE_BRICKS, "Access pier");
             b.part(-1, y, 6, Blocks.LADDER.defaultBlockState().setValue(HORIZONTAL_FACING, Direction.NORTH),
                 "Ladder on front of pier", "facing");
         }
