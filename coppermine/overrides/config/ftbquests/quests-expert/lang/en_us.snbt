@@ -13,7 +13,7 @@
     "On a Coppermine homestead, look in the workshop barrel for a Stone Hammer. It breaks stone or cobblestone into gravel, then gravel into sand.",
     "Find the Cobbleforge between the lanterns north of your arrival point. Hold mine with a pick for cobblestone or the Stone Hammer for gravel. The block stays solid between strikes. Crouch-use an Omni-Tool to move it.",
     "Use an empty hand to read its four levels. Forging adds gravel, sand and XP as you mine. Screening adds sand to hammer strikes. Honing helps your Omni-Tool learn Mining. A stationary Mechanical Drill trains the Flywheel for extra cobble. Put a hopper under the block to catch it.",
-    "In Stone Block, the surrounding cave walls are a quarry too: dig out useful space while collecting stone or hammering gravel. You can craft another hammer from seven cobblestone and two sticks."
+    "In Stone Block, the surrounding cave walls are a quarry too: dig out useful space while collecting stone or hammering gravel. You can craft another hammer from five cobblestone and two sticks."
   ],
   "task.1DBF959854E059C9.title": "Mine cobblestone with a Stone Hammer to collect 8 gravel",
   "quest.0C9AD686A9B3B6D0.title": "Finer still",
@@ -243,25 +243,25 @@
     "Take a pick along. Mining stone, ore and hand-sifting cobble build mining skill; chopping trees, clearing grass and harvesting ripe crops build harvest skill; crafting, Project Table work, building and machine commissions build your builder’s ledger. Ultimine counts too. Check all three with /coppermine skills (or /coppermine mining, /coppermine harvest and /coppermine build), and spend ordinary XP points in /coppermine shop.",
     "Open “Your first Project Table” to try a pinned recipe. Keep coal and sticks in the drawer and make a second batch of torches.",
     "Hungry already? Break grass for wheat seeds. Put two seeds in separate squares of your inventory crafting grid to make a Seed Patty. Eat it as it is, or read “The first supper” to see how to toast it for a better meal.",
-    "Prefer to build first? “Four stone for the sill” works in either order with the home station. When four stone reach the chest, claim the parts for an Integrated Kiln from “Parts for a second kiln”. They cover this world’s difficulty, and JEI at your Project Table shows how they fit together. Run /coppermine difficulty to check the active mode; a queued change waits for the next world start. This opening page is just a bookmark.",
+    "Prefer to build first? “Four stone for the sill” works in either order with the home station. When something else empties your furnace, claim the parts for an Integrated Kiln from “Parts for a second kiln”. They cover this world’s difficulty, and JEI at your Project Table shows how they fit together. Run /coppermine difficulty to check the active mode; a queued change waits for the next world start. This opening page is just a bookmark.",
     "Your Copperline journal follows your personal survey. Run /coppermine journal if you lose the book, or /coppermine status to check what the station knows.",
     "A loose envelope in The Lost Postmark opens an optional field mystery. Take any ordinary compass, or claim Ada’s when your crew has surveyed the far station."
   ],
   "quest.2B7622FE2C028996.title": "Two addresses and a working kiln",
   "quest.2B7622FE2C028996.quest_desc": [
-    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Finish the kiln trial and sign a far station.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Run a self-emptying kiln and sign a far station.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"The kiln and both addresses lead on to Resonance, where freight begins.\"}]}",
     "",
     "",
-    "Ada’s timetable finally has two addresses. Four stone can leave a furnace without a porter standing by, and there is a place out in the field where a shipment could do some good.",
+    "Ada’s timetable finally has two addresses. A finished load can leave a furnace without a porter standing by, and there is a place out in the field where a shipment could do some good.",
     "Open Resonance. The next job gives copper a second trade and asks a pair of stations to carry a real load.",
-    "The field record recognizes both demonstrations. Crouch and use a copper ingot on the press depot in the next chapter when your first sheet is ready.",
-    "Commission the press and tune the home station to start freight. You choose and send each load by hand. After the first load goes out and a return load comes back, the line will also carry you."
+    "The field record recognizes both. Your press in the next chapter counts whenever you build it, even if it came first.",
+    "Run a press and tune the home station to start freight. You choose and send each load by hand. After the first load goes out and a return load comes back, the line will also carry you."
   ],
-  "task.4B707507CACF5195.title": "Finish the kiln trial and sign a far station",
+  "task.4B707507CACF5195.title": "Run a self-emptying kiln and sign a far station",
   "quest.565BA1DB129C5F0C.title": "Four stone for the sill",
   "quest.565BA1DB129C5F0C.quest_desc": [
-    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Crouch-use a copper ingot on a furnace holding 4 cobblestone, then smelt it into the chest below.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Smelt any item and let a hopper, chute, funnel or conduit empty the furnace.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Opens for you: \", \"color\": \"light_purple\", \"bold\": true}, {\"text\": \"Gardener Golem, Industrial Foundry, Integrated Kiln, Kiln Liner, Lava Well at the Project Table.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Counts toward: \", \"color\": \"light_purple\", \"bold\": true}, {\"text\": \"Fuel Generator (Concentrated, Radiant, Master), Electric Kiln Heater, Thermal Exchanger, which need other lessons as well.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Earned by doing it: \", \"color\": \"yellow\", \"bold\": true}, {\"text\": \"16 builder marks, 10 XP and an engineering dividend, once per player.\"}]}",
@@ -269,14 +269,14 @@
     "",
     "",
     "Ada used to prop a warped door open with her boot while she unloaded the kiln. Your first job is to give the kiln somewhere else to put its stone.",
-    "Build a vertical stack with a single chest at the bottom, a downward-facing hopper in the middle, and a regular furnace on top.",
-    "Add fuel last. Put at least four cobblestone in the unlit furnace. Leave its output slot, the hopper and the chest empty. Crouch and use a copper ingot on the furnace. Wait for the “Batch witnessed” message, then add fuel. Stay nearby until four stone reach the chest.",
-    "That batch opens the Integrated Kiln plan for you. Your team can claim every part it needs, on any difficulty, in “Parts for a second kiln”. The stack you just built can keep firing.",
-    "Hint 1. Already fired a test batch? Pause any fuel feed, take out the remaining fuel and let the flame go out. Clear the furnace output, hopper and chest. Reload at least four cobblestone, use the ingot, then refuel after “Batch witnessed.”",
+    "Smelt anything in a furnace you placed, and have something other than your hands take the result out. A furnace, blast furnace, smoker or Integrated Kiln will do. So will a hopper, chute, funnel or conduit. Your folio signs itself when the first finished item leaves.",
+    "One easy layout is a chest at the bottom, a downward-facing hopper in the middle and a furnace on top. Load cobblestone and coal, then walk away.",
+    "That first load opens the Integrated Kiln plan for you. Your team can claim every part it needs, on any difficulty, in “Parts for a second kiln”. The stack you just built can keep firing.",
+    "Hint 1. Did it run before the game was watching? Crouch and use a copper ingot on the furnace to claim it, then let one more item through. A furnace that has already emptied itself signs at once. Items you take out by hand don’t count.",
     "Hint 2. Start with the chest. Crouch and place the hopper on its lid so the spout points straight down. Place the furnace on top. Keep the hopper clear of redstone power.",
     "Hint 3. Budget eight cobblestone for a furnace, five iron ingots and a chest for the hopper, a second chest for the output, and fuel. One coal or charcoal smelts the test batch."
   ],
-  "task.62A7B1C144213F4C.title": "Crouch-use a copper ingot on a furnace holding 4 cobblestone, then smelt it into the chest below",
+  "task.62A7B1C144213F4C.title": "Smelt any item and let a hopper, chute, funnel or conduit empty the furnace",
   "quest.73CF20AE9CC85EE5.title": "Your first Project Table",
   "quest.73CF20AE9CC85EE5.quest_subtitle": "Make a bench that remembers your torch recipe",
   "quest.73CF20AE9CC85EE5.quest_desc": [
@@ -323,21 +323,21 @@
     "",
     "",
     "Your first kiln put hot stone in a chest while you worked elsewhere. Suppose the next job is in a tunnel with room for one machine. The Integrated Kiln fits the feed, furnace and receiving chest in a single block.",
-    "After personally witnessing Four stone for the sill, open a Project Table and look up Integrated Kiln in JEI for your active difficulty. On Normal, the top row is chest, hopper, chest, the middle row is hopper, furnace, hopper, and the bottom row is copper ingot, chest, copper ingot. Easy uses two chests and one hopper; Expert replaces the copper ingots with a Pressure Frame and Thermal Regulator, and Extreme uses a Reinforced Frame Bank and Thermal Regulator Bank. Take the finished kiln to record the plan.",
+    "After finishing Four stone for the sill yourself, open a Project Table and look up Integrated Kiln in JEI for your active difficulty. On Normal, the top row is chest, hopper, chest, the middle row is hopper, furnace, hopper, and the bottom row is copper ingot, chest, copper ingot. Easy uses two chests and one hopper; Expert replaces the copper ingots with a Pressure Frame and Thermal Regulator, and Extreme uses a Reinforced Frame Bank and Thermal Regulator Bank. Take the finished kiln to record the plan.",
     "Open the kiln to stock Intake and Fuel or collect from Output. Each bay holds 32 stacks in all. Page one holds a chest’s 27 stacks and page two holds a hopper’s five. The three working slots belong to the furnace. It cooks at its usual speed.",
     "A hopper above the kiln feeds its intake. The walls accept fuel and the bottom supplies finished goods. If your workshop needs an outlet on a wall, open Sides, select that face and set it to Output. A hopper or a Create funnel can move the goods from there."
   ],
   "task.08503E86514F7A78.title": "Build 1 Integrated Kiln at a Project Table",
   "quest.6196AF250669C196.title": "Parts for a second kiln",
   "quest.6196AF250669C196.quest_desc": [
-    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Finish the kiln trial: 4 stone smelted into the chest below your furnace.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Run a kiln that empties itself.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Rewards (once per team): \", \"color\": \"gold\", \"bold\": true}, {\"text\": \"3 × Chest, Furnace, 3 × Hopper, Pressure Frame, Thermal Regulator.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Covers for this Integrated Kiln: \", \"color\": \"green\", \"bold\": true}, {\"text\": \"3 × Chest, Furnace, 3 × Hopper, Pressure Frame, Thermal Regulator.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"A second kiln fires stone in another workshop while the first keeps working.\"}]}",
     "",
     "",
     "Your first kiln passed its firing test. Leave it where it works. Claim every supply on this card. Together they cover the whole Integrated Kiln recipe for this world’s difficulty, as the list above shows.",
-    "At a Project Table, the player who witnessed the batch can fabricate an Integrated Kiln. Look up Integrated Kiln in JEI under Machine Integration for the active mode’s layout, or open “Fit the kiln through the door”.",
+    "At a Project Table, a player whose folio records a working kiln can fabricate an Integrated Kiln. Look up Integrated Kiln in JEI under Machine Integration for the active mode’s layout, or open “Fit the kiln through the door”.",
     "Each stack can be claimed once across your FTB team. You can split the parts among teammates and pass them to the fabricator. Future kilns use the same recipe and your own supplies."
   ],
   "reward.6086357EE66FDD22.title": "Three storage chests",
@@ -345,7 +345,7 @@
   "reward.6450E58AC7CDEFEA.title": "A furnace for the new kiln",
   "reward.2B442ECF7A1F6079.title": "A pressure frame for the new kiln",
   "reward.403749AD6720292F.title": "A thermal regulator for the new kiln",
-  "task.095D4D903AC0892A.title": "Finish the kiln trial: 4 stone smelted into the chest below your furnace",
+  "task.095D4D903AC0892A.title": "Run a kiln that empties itself",
   "quest.2711F1FEA1F8F492.title": "Room for another firing",
   "quest.2711F1FEA1F8F492.quest_desc": [
     "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Build 1 Kiln Liner at a Project Table.\"}]}",
@@ -353,7 +353,7 @@
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Each liner adds 27 slots to a kiln’s reserves, for longer unattended firings.\"}]}",
     "",
     "",
-    "If the kiln still has fire when the receiving bay fills up, give the bay another shelf. Your first witnessed kiln batch opens the Kiln Liner plan.",
+    "If the kiln still has fire when the receiving bay fills up, give the bay another shelf. Your first self-emptying kiln opens the Kiln Liner plan.",
     "At a Project Table, set a copper sheet, a chest and a copper sheet across the top. Put a chest at each side of the middle row and one more copper sheet in the bottom center. Leave the other squares empty.",
     "Take the liner to record its fabrication, then crouch and use it on an Integrated Kiln to install it. Each reserve gains 27 slots, growing from 32 to 59. Two full pages and a last page of five hold the lot. The same furnace does the firing. If you dismantle the kiln, you get the liner back."
   ],
@@ -386,12 +386,12 @@
   "quest.06702AA3A9C53BD7.title": "A bench at the water’s edge",
   "quest.06702AA3A9C53BD7.quest_desc": [
     "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Choose a layout for your press, then tick this card.\"}]}",
-    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"A steady drive and a clear depot make the press inspection easy.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"A steady drive and a clear depot keep the press working.\"}]}",
     "",
     "",
     "“If the wheel has to turn, I’d rather the stream did the turning.” Ada added this after a winter of cranking by hand.",
     "Pick a place for a small press. A water wheel beside moving water makes a steady drive. A hand crank on a small, lightly loaded setup lets you test indoors. Choose which fits the workshop, and leave a way to reach the depot.",
-    "Use JEI to find the parts and Create’s Ponder scene on the mechanical press to see the motion. File this sketch after you choose a layout. Press commissioning is available either way.",
+    "Use JEI to find the parts and Create’s Ponder scene on the mechanical press to see the motion. File this sketch after you choose a layout. Your first pressing counts either way.",
     "Hint 1. Keep the first drive short. A press takes a Shaft at either end of its horizontal axis. Confirm the wheel or crank is turning before adding more machinery."
   ],
   "task.758DB49444EB2635.title": "Choose a layout for your press, then tick this card",
@@ -406,7 +406,7 @@
   "task.3319576CF0ADED82.title": "Run /coppermine status and /coppermine waypoint, then tick this card",
   "quest.0E894A3C2FA32A04.title": "Name the stations",
   "quest.0E894A3C2FA32A04.quest_desc": [
-    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Press a Copper Sheet on a Depot, then crouch-use a copper ingot on the Depot.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Press any item in a mechanical press you placed.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Rewards (once per team): \", \"color\": \"gold\", \"bold\": true}, {\"text\": \"3 × Paper.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Named stations are easier to find, and paper pays for passenger rides.\"}]}",
     "",
@@ -415,7 +415,7 @@
     "Use /coppermine waypoint to see the names in your route book. The three paper fares are ready for passenger service once return freight is complete."
   ],
   "reward.60D2FCBB8EA920CD.title": "Three paper passenger fares",
-  "task.2CCFAE83D91357F6.title": "Press a Copper Sheet on a Depot, then crouch-use a copper ingot on the Depot",
+  "task.2CCFAE83D91357F6.title": "Press any item in a mechanical press you placed",
   "quest.1B4CF55A1CBE0057.title": "Return freight",
   "quest.1B4CF55A1CBE0057.quest_desc": [
     "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Load the other station, then crouch-use 1 redstone dust on it to send a load back.\"}]}",
@@ -442,28 +442,28 @@
   "task.251C818AA36B0588.title": "Crouch-use 1 paper on a signed station to ride to the other",
   "quest.2E58B3EE82F15346.title": "Ada’s copper ticket",
   "quest.2E58B3EE82F15346.quest_desc": [
-    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Press a Copper Sheet on a Depot, then crouch-use a copper ingot on the Depot.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Press any item in a mechanical press you placed.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Earned by doing it: \", \"color\": \"yellow\", \"bold\": true}, {\"text\": \"16 builder marks, 10 XP and an engineering dividend, once per player.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Copper sheets open the freight line and go into many later machines.\"}]}",
     "",
     "",
     "The old punching press printed a seat number on paper. This one needs to give a sheet of copper a clean, flat face. That sheet will carry a note across the line.",
-    "Build and power a Create mechanical press over a depot. Put a copper ingot on the depot. Let the press flatten it, leaving the finished sheet in place. While the press is rotating, crouch and use a copper ingot on the depot to register the working installation. Then take the sheet.",
-    "The field inspection looks for the powered press, the depot and the finished sheet together. Make the sheet on this rig so the inspection describes the work you actually did.",
-    "Keep that sheet. Use it at your signed home station to commission the line once both stops are loaded.",
+    "Build and power a Create mechanical press, then press any item. A depot two blocks below the press is the easy way to start. A belt works too, and a funnel can take the result away at once. Your folio signs itself. You don’t need the kiln or the survey first.",
+    "Pressing one item also teaches you and your team the trade. Ada then sells each kind of sheet once you have held one. A sheet ordered from a golem teaches it too.",
+    "Already running a press? It signs itself the next time it presses something. Keep one copper sheet for your home station. Freight still needs a self-emptying kiln and two signed stations.",
     "Hint 1. Check JEI for Mechanical Press, Depot and the drive you chose. An andesite casing starts with a stripped log and andesite alloy. Budget an iron block for the press.",
     "Hint 2. The press must reach the depot along the same vertical line. Check the press’s Ponder scene for the one-block working gap. If the machine stalls, disconnect other loads and test the drive again.",
-    "Hint 3. A hand-crank builder can turn the crank, release it and inspect the depot, but registration needs rotation at the moment of inspection. A water wheel supplies steady power for a solo inspection.",
+    "Hint 3. A hand-crank builder needs to keep turning until the press comes down once. A water wheel supplies steady power while you do something else. If a press built by someone else has no owner on record, crouch and use a copper ingot on it to claim it first.",
     "Hint 4. If placing an ingot on the depot by hand feels awkward, crouch-place a hopper so its spout points into the depot. Put the copper ingot in the hopper."
   ],
-  "task.04654AEA2AC86273.title": "Press a Copper Sheet on a Depot, then crouch-use a copper ingot on the Depot",
+  "task.04654AEA2AC86273.title": "Press any item in a mechanical press you placed",
   "quest.3E5A8DF754833EF6.title": "Open the line",
   "quest.3E5A8DF754833EF6.quest_desc": [
     "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Crouch-use 1 Copper Sheet on your home station to open the line.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"An open line carries freight between your two stations.\"}]}",
     "",
     "",
-    "Sign your home Project Table and the far node, finish the powered press lesson, and keep both ends loaded.",
+    "Sign your home Project Table and the far node, run a self-emptying kiln and a working press, and keep both ends loaded.",
     "At the home table, crouch-use one Create copper sheet to open the line. The sheet is spent only after the signed node answers.",
     "After freight runs both ways on a same-world line, crouch-use a Hearthstone on either signed address. Bring one paper for a ride to the other stop."
   ],
@@ -644,6 +644,7 @@
     "“The old crushing shed’s two wheels are spoken for,” Ada wrote. “Bring me a mill sample big enough to weigh all the same. The ledger needs it, and you’ll want a pair of your own.”",
     "Place and run your own Millstone to earn Create’s milling advancement. Your next inventory change records that credit. Existing stock counts, including fines from a village mill. Hold nine Iron Fines in one stack or one Pile of Iron Fines. Nine dug gravel need just one pass each. A steadily driven mill can work through them while you build the wash stand.",
     "On this difficulty the card pays no wheels. Create’s recipe makes both wheels in one craft on 21 powered Mechanical Crafters, in the shape shown in JEI, with 16 andesite alloy, four planks and one stone. Each craft of three Mechanical Crafters takes one Electron Tube and this mode’s industrial parts. Check JEI for the layout. At 8 RPM the 21 crafters draw 336 SU and a small water wheel supplies 256, so power them with two.",
+    "For your first brass, look for copper and zinc nuggets in mineral pockets while mining or hand-sifting cobblestone in flowing water. Craft nine matching nuggets into an ingot. You can do this before you have wheels.",
     "Seven tubes need seven Rose Quartz, which is 56 redstone before you have a pair. A Millstone takes cobbled deepslate: each block gives one gravel and a 25% chance of one Redstone Grit. Put four grit in a crafting grid for one Quarry Redstone, which Rose Quartz takes like any redstone. Plan on about 900 cobbled deepslate. A Millstone runs twice as fast at 32 RPM as at 16, so gearing up a stronger water mill shortens the wait."
   ],
   "task.06CC7CB014D14C7B.title": "Mill gravel to collect 9 Iron Fines",
@@ -884,7 +885,7 @@
     "",
     "The glaze-house ledger lists a new window and no fuel charge. Ada has folded the receipt around a few grains of sand.",
     "Follow the Blast house plan at the village board. Blow an Encased Fan through a Sealed Blast Grate onto a guarded Depot. End the draft with a full stone block. Keep the lava inside the crafted grate. Place ordinary sand on the depot until it becomes glass. Crouch-use paper on that depot to read the blast mark. The paper is yours to keep. A pane brought from home cannot make the mark.",
-    "The crew gets two fluid pipes. This mark and the earlier four-stone kiln trial unlock the Thermal Exchanger drawing at the Project Table."
+    "The crew gets two fluid pipes. This mark and a self-emptying kiln unlock the Thermal Exchanger drawing at the Project Table."
   ],
   "reward.15CEEFD615D37753.title": "Two pipes for the hot coupling",
   "task.79DE3C786B003EAF.title": "Blast sand into glass on a Depot with a fan, then crouch-use paper on the Depot",
@@ -1098,6 +1099,21 @@
     "Pass 3 runs the full mill. Only in this mode can you click an inventory sample to select a different bottom product. Other products go to an extracting rear funnel. Choose Clear in Pass 3 for mixed output. Your sample stays in your pocket."
   ],
   "task.01BDA39FA61D1654.title": "Build 1 Milling Column at a Project Table",
+  "quest.18607C4C982382D2.title": "Three metals from one stone",
+  "quest.18607C4C982382D2.quest_subtitle": "Run the whole Quarry on a single cobble",
+  "quest.18607C4C982382D2.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Run 1 Cobblestone through a Quarry Refinery on Full line with no mesh and stay within 8 blocks.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Rewards (once per team): \", \"color\": \"gold\", \"bold\": true}, {\"text\": \"Iron Mesh.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"One cobblestone can carry iron, copper and zinc.\"}]}",
+    "",
+    "",
+    "“Count the trays before you call it gravel,” says a note pinned inside the crate.",
+    "On a running Quarry Refinery, choose Full line, take out any mesh and leave room in the output. Hand-feed one cobblestone. Iron, copper and zinc fines all arrive from that one charge.",
+    "Is the line automated? Crouch-use paper on the machine before the next batch and stay within eight blocks. You keep the paper.",
+    "This run is optional. No recipe waits for it. The Iron Mesh reward lets you compare what the same line catches with one fitted."
+  ],
+  "reward.1150C9CF60D48B0C.title": "A mesh for the next run",
+  "task.38FE2F8BE9E8DE6D.title": "Run 1 Cobblestone through a Quarry Refinery on Full line with no mesh and stay within 8 blocks",
   "quest.117A40B5081AAB4F.title": "Weave your first mesh",
   "quest.117A40B5081AAB4F.quest_desc": [
     "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Craft 1 Fiber Mesh.\"}]}",
@@ -1238,6 +1254,21 @@
     "Sand has a separate crushing route: one clay ball is guaranteed, with a 15% chance of Gold Fines. For an earlier washing branch, fan-wash sand for its existing clay chance plus a 10% Gold Fines chance, or gravel for its existing flint and iron-nugget chances plus a 25% Tin Fines chance. Each branch consumes its feed."
   ],
   "task.61F1698EA91F0457.title": "Build 1 Paired Roll Crusher at a Project Table",
+  "quest.24853CFC5D370408.title": "Red in the deepslate",
+  "quest.24853CFC5D370408.quest_subtitle": "Try the rolls on a harder stone",
+  "quest.24853CFC5D370408.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Crush 1 Cobbled Deepslate in a running Paired Roll Crusher and stay within 8 blocks.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Rewards (once per team): \", \"color\": \"gold\", \"bold\": true}, {\"text\": \"4 × Redstone.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Redstone Grit makes redstone for circuits and freight.\"}]}",
+    "",
+    "",
+    "Ada keeps a chip of deepslate on the sill. “Heavier than it looks,” she wrote, “and redder inside.”",
+    "Set a Paired Roll Crusher turning and hand it one cobbled deepslate. You get gravel and at least one Redstone Grit. Four grit craft into one redstone.",
+    "Is the line automated? Crouch-use paper on the machine before the next batch and stay within eight blocks. You keep the paper.",
+    "This run is optional. No recipe waits for it."
+  ],
+  "reward.36FF527FA0736969.title": "What sixteen grit would buy",
+  "task.696A14AF15CF9E1F.title": "Crush 1 Cobbled Deepslate in a running Paired Roll Crusher and stay within 8 blocks",
   "quest.25019665CA1C9047.title": "Two springs, one works",
   "quest.25019665CA1C9047.quest_subtitle": "Fabricate the Twin-source Refinery Works",
   "quest.25019665CA1C9047.quest_desc": [
@@ -1246,7 +1277,7 @@
     "",
     "",
     "At a Project Table, fabricate the Twin-source Refinery Works from two empty Cobble Crucibles, a Deepslate Crucible Core, a Gearbox, a Paired Roll Crusher and a Quarry Refinery on Easy and Normal. Expert adds a Pressure Frame and a Geared Tool Bearing; Extreme uses a Reinforced Frame Bank, a Geared Tool Bearing and a Thermal Regulator Bank. Check JEI for the active mode's exact grid.",
-    "Easy needs the milling and crushing lessons. Normal, Expert and Extreme also require witnessing two live Works runs within 8 blocks: crushing cobbled deepslate into Redstone Grit at a Paired Roll Crusher, and running cobblestone on Full line without a mesh until iron, copper and zinc fines reach a Quarry Refinery's output tray (crouch-use paper on an automated machine to opt into its next charge).",
+    "You need the milling and crushing lessons, on every difficulty. Empty the Paired Roll Crusher and Quarry Refinery before you fit them. Curious what they make first? “Red in the deepslate” and “Three metals from one stone” are optional runs with a small reward.",
     "It is the heart of the Advanced Refinery: combine it with a Project Table, an Integrated Kiln, a Thermal Exchanger and a Hydraulic Washing Chamber in the next plan."
   ],
   "task.5543CF36A97F752F.title": "Build 1 Twin-source Refinery Works at a Project Table",
@@ -1259,7 +1290,7 @@
     "",
     "",
     "Need more conduits? Hover a One-Piece Bedplate and press U in JEI for the optional Refinery Hall. Draw 32 saves two Copper Sheets over four crafts. Choose Repeat for more batches. Stop lets the paid batch finish.",
-    "Fabricate Twin-source Refinery Works in the Project Table, then combine it with a Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. The milling, crushing, kiln, water-fan and lava-fan lessons open the constituent drawings, and Normal, Expert and Extreme also require the two live Works trials on the Refinery Works plan. Easy and Normal need no brass or lapis. Expert and Extreme add industrial parts and a brass Geared Tool Bearing (check JEI for the active mode's exact plans). A packed table or kiln carries its items into the new drawer. Empty the other parts before combining them.",
+    "Fabricate Twin-source Refinery Works in the Project Table, then combine it with a Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. The milling, crushing, kiln, water-fan and lava-fan lessons open the constituent drawings. Easy and Normal need no brass or lapis. Expert and Extreme add industrial parts and a brass Geared Tool Bearing (check JEI for the active mode's exact plans). A packed table or kiln carries its items into the new drawer. Empty the other parts before combining them.",
     "Add one bucket each of water and lava. Both stay in the refinery. Connect a shaft at the back to leave both sides free for the Hall. Open Refine to fit up to seven meshes. Hover the labels to find Fiber, Copper, Brass, Iron, Gold, Diamond and Netherite. Gravel crush, the default cobblestone route, highlights the highest-tier fitted mesh with a matching recipe. You keep the base metals and earlier tiers’ products even with older meshes still fitted. Gravel wash, Sand crush and Sand wash run without meshes. Washing turns each packed metal-fines pile into two washed piles, then the fan kiln produces ingots. Redstone grit, luminous grit, quartz chips and lapis concentrate consolidate automatically in the shared drawer.",
     "Ordinary use opens the Project Table grid and counted drawer. Choose Refine for machine controls or crouch-use the block to open Refine directly. Crouch-use a Barrel Drawer to expand the same storage. Higher RPM accelerates this advanced fan stage. Four golems can share this workbench. A redstone signal pauses the refinery. Mining it packs inventories, meshes, fluids, pinned recipes and pending output. Claim an extra packed drawer here for the new production line.",
     "Open More… then Item sides. Set a connected face to Products to export finished drawer stock, completed smelting and crafting results, and completed byproducts waiting behind a full drawer. Refine keeps mineral intermediates for finishing while it is enabled. Store allows access to raw drawer stock. Output supplies the pinned crafting result. Zinc washing can also yield Gunpowder alongside the metal. The chance is 1 in 18 per loose fine or 50% per nine-fines pile.",
@@ -3164,7 +3195,7 @@
     "Normal · 896 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Personally fabricate an Advanced Refinery and complete the Works production trials (except Easy or recognized older factories).",
+    "Personally fabricate an Advanced Refinery.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop machines\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.7527654BD5168B11.title": "1 × Refinery Works",
@@ -3175,7 +3206,7 @@
     "Normal · 384 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Personally fabricate Refinery Works and complete the Works production trials (except Easy or recognized older factories).",
+    "Personally fabricate Refinery Works.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop machines\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.75A2E45B3C9E31AB.title": "3 × Solar Thermal Panel",
@@ -3333,7 +3364,7 @@
     "Normal · 8 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Obtain your first Copper Sheet.",
+    "Obtain your first Copper Sheet, and press any item in your or your team's press or by golem order.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop materials\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.58C0AF94A7587455.title": "1 × Iron Ingot",
@@ -3355,7 +3386,7 @@
     "Normal · 10 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Obtain your first Iron Sheet.",
+    "Obtain your first Iron Sheet, and press any item in your or your team's press or by golem order.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop materials\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.0CF3AFABC8969FD0.title": "1 × Zinc Ingot",
@@ -3377,7 +3408,7 @@
     "Normal · 8 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Obtain your first Zinc Sheet.",
+    "Obtain your first Zinc Sheet, and press any item in your or your team's press or by golem order.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop materials\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.46D75428A7DB6E52.title": "1 × Tin Ingot",
@@ -3399,7 +3430,7 @@
     "Normal · 10 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Obtain your first Tin Sheet.",
+    "Obtain your first Tin Sheet, and press any item in your or your team's press or by golem order.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop materials\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.182AEA6AF630EF69.title": "1 × Bronze Ingot",
@@ -3421,7 +3452,7 @@
     "Normal · 10 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Obtain your first Bronze Sheet.",
+    "Obtain your first Bronze Sheet, and press any item in your or your team's press or by golem order.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop materials\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.4CA39E29FC0D9303.title": "1 × Brass Ingot",
@@ -3443,7 +3474,7 @@
     "Normal · 10 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Obtain your first Brass Sheet.",
+    "Obtain your first Brass Sheet, and press any item in your or your team's press or by golem order.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop materials\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.259F4BFB898E8414.title": "1 × Gold Ingot",
@@ -3465,7 +3496,7 @@
     "Normal · 30 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Obtain your first Golden Sheet.",
+    "Obtain your first Golden Sheet, and press any item in your or your team's press or by golem order.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop materials\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.5571ED82C65E7639.title": "1 × Rose Gold Ingot",
@@ -3487,7 +3518,7 @@
     "Normal · 28 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Obtain your first Rose Gold Sheet.",
+    "Obtain your first Rose Gold Sheet, and press any item in your or your team's press or by golem order.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop materials\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.384B21BFBFBD3436.title": "1 × Steel Ingot",
@@ -3509,7 +3540,7 @@
     "Normal · 30 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Obtain your first Steel Sheet.",
+    "Obtain your first Steel Sheet, and press any item in your or your team's press or by golem order.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop materials\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.221C879CB8AFDF63.title": "1 × Netherite Ingot",
@@ -3531,7 +3562,7 @@
     "Normal · 150 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Obtain your first Netherite Sheet.",
+    "Obtain your first Netherite Sheet, and press any item in your or your team's press or by golem order.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop materials\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.3BA413DF00236AA6.title": "1 × Diamond",

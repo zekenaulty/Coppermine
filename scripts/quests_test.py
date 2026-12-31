@@ -434,10 +434,10 @@ class Authoring(unittest.TestCase):
                  for q in json.loads(data)["quests"]}
         def node(key):
             return nodes[quests.stable_id("quest/" + key)]
-        def issued(key, requires, advance):
+        def issued(key, requires, advance, *also):
             q = node(key)
             self.assertTrue(q["optional"])
-            self.assertEqual(q["dependencies"], [quests.stable_id("quest/" + requires)])
+            self.assertEqual(q["dependencies"], [quests.stable_id("quest/" + r) for r in (requires, *also)])
             self.assertEqual([(t["type"], t["advancement"]) for t in q["tasks"]], [("advancement", advance)])
             self.assertFalse(q.get("can_repeat", False))
             parts = Counter()
@@ -461,7 +461,7 @@ class Authoring(unittest.TestCase):
         kiln = issued("fieldwork.kiln_commission", "fieldwork.kiln", "coppermine:field/kiln")
         plan = quests.load(quests.RES / "coppermine/recipe/integration/integrated_kiln.json")
         self.assertEqual(kiln, bill(plan["assembly"]))
-        notes = issued("resonance.tuning_commission", "resonance.pressed", "coppermine:resonance/pressed")
+        notes = issued("resonance.tuning_commission", "resonance.pressed", "coppermine:resonance/pressed", "fieldwork.age_two")
         self.assertEqual(notes, Counter({"minecraft:paper": 3}))
         self.assertEqual(nodes["52B79795A7F5FAD1"]["tasks"], [{
             "id": "329957D809398118", "type": "advancement", "advancement": "coppermine:field/survey"
@@ -617,7 +617,22 @@ class Authoring(unittest.TestCase):
         self.assertIn("half of that 1.5× bench rate", chapters["fieldwork"]["project_table"])
         self.assertIn("Mechanical Pump", chapters["fanworks"]["made_chamber"])
         self.assertIn("Solar Heat Receiver", chapters["quarryworks"]["solar_foundry"])
-        self.assertIn("Redstone Grit", chapters["quarryworks"]["refinery_works"])
+        self.assertIn("milling and crushing lessons, on every difficulty", chapters["quarryworks"]["refinery_works"])
+        self.assertIn("Redstone Grit", chapters["quarryworks"]["crusher_grit"])
+        for run in ("crusher_grit", "quarry_fines"):
+            self.assertIn("This run is optional", chapters["quarryworks"][run])
+        # The two runs reward curiosity. No later card, fabrication plan or shop offer may wait for them.
+        runs = {"crusher_grit", "quarry_fines"}
+        for path in quests.CHAPTERS.glob("*.json"):
+            for q in quests.load(path)["quests"]:
+                self.assertFalse({f"quarryworks.{r}" for r in runs} & set(q.get("requires", [])), q["id"])
+        for profile in quests.PROFILES:
+            for plan, (_, _, lessons) in quests.plans(quests.RES, profile).items():
+                self.assertFalse(runs & set(lessons), (profile, plan))
+        for offer in quests.load(quests.RES / "coppermine/copperline/shop.json")["offers"]:
+            self.assertFalse(any(f"quarry/{r}" in c for r in runs for c in offer.get("unlock", [])), offer["id"])
+        for profile in quests.PROFILES:
+            self.assertEqual(quests.plans(quests.RES, profile)["refinery_works"][2], ("quarry_mill", "quarry_rolls"), profile)
         self.assertIn("Geared Tool Bearing", chapters["quarryworks"]["advanced_refinery"])
 
         gearbox_jei = lang["jei.coppermine.compound_gearbox.crafting"]

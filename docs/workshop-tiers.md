@@ -225,7 +225,7 @@ Bring an iron pickaxe and **two extra Coppermine Conduits**. Measure from the Bl
 
 1. Switch **To block** off at depth 5. Let the front finish anything already inside. Leave the next grains in wash collection.
 2. Mine **only** the section at right 1, depth 6. Reuse it with the two extras one block left, at **right 0**, still one block above ground. Stand at depth 6 facing deeper into the lot. Place at 7, back up and place at 6, then back up and place at 5. Both configured ends stay put.
-3. Fit the metal barrel in the gap and the [kiln](#wash-and-blast-towers) above it. Leave the conduit faces toward that barrel off. Finish the kiln trial. The aisle at right 2 gives access to the kiln, barrels and manual feed.
+3. Fit the metal barrel in the gap and the [kiln](#wash-and-blast-towers) above it. Leave the conduit faces toward that barrel off. Run the kiln once with its outlet connected. The aisle at right 2 gives access to the kiln, barrels and manual feed.
 4. Turn **To block** back on at 5. Two waiting grains should give **two nuggets at the front**. The rear barrel collects only the kiln’s output.
 
 ### From gravel to iron across three lots

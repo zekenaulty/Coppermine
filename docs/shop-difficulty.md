@@ -38,9 +38,7 @@ A missing or duplicate industrial rule fails validation.
   advanced mills, metal sheets, brass ingots, crucible cores, processing
   machines, solar receivers and golems for production.
 * Works and Advanced replacements require the corresponding fabrication
-  receipt. Normal also checks both Works production trials, with migration
-  for recognized older factories. An Easy receipt alone does not qualify
-  a new Normal factory. Expert and Extreme offer neither replacement.
+  receipt. Expert and Extreme offer neither replacement.
 
 Hard-mode amounts below count **finished units per player, item and
 profile**. Personal crafts, paid golem orders and paid Create casing

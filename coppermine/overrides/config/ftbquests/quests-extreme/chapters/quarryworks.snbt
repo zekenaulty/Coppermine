@@ -352,6 +352,40 @@
       ]
     },
     {
+      "id": "18607C4C982382D2",
+      "x": 0,
+      "y": -2,
+      "icon": {
+        "id": "coppermine:iron_fines",
+        "count": 1
+      },
+      "dependencies": [
+        "55E912DCCE879893"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "rewards": [
+        {
+          "id": "1150C9CF60D48B0C",
+          "type": "item",
+          "item": {
+            "id": "coppermine:iron_mesh",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "38FE2F8BE9E8DE6D",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/quarry_fines"
+        }
+      ]
+    },
+    {
       "id": "117A40B5081AAB4F",
       "x": -10,
       "y": 0,
@@ -565,6 +599,40 @@
           "id": "61F1698EA91F0457",
           "type": "advancement",
           "advancement": "coppermine:quarry/made_crusher"
+        }
+      ]
+    },
+    {
+      "id": "24853CFC5D370408",
+      "x": -5,
+      "y": 3,
+      "icon": {
+        "id": "minecraft:cobbled_deepslate",
+        "count": 1
+      },
+      "dependencies": [
+        "6C09A45D41FA7D81"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "rewards": [
+        {
+          "id": "36FF527FA0736969",
+          "type": "item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "696A14AF15CF9E1F",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/crusher_grit"
         }
       ]
     },

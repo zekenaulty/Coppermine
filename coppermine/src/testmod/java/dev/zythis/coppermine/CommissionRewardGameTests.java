@@ -129,7 +129,7 @@ public class CommissionRewardGameTests {
         var f=(FurnaceBlockEntity)l.getBlockEntity(at);f.setItem(0,new ItemStack(Items.COBBLESTONE,4));CopperlineGameTests.use(p,at,Items.COPPER_INGOT,1);f.setItem(1,new ItemStack(Items.COAL));
         // Set aside the demonstration tool: every copper ingot in the later fabrication originates in a claim.
         p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
-        h.onEachTick(()->{Copperline.tickKiln(p);TickEvent.PLAYER_POST.invoker().tick(p);});
+        h.onEachTick(()->{WorksCredit.sync(p);TickEvent.PLAYER_POST.invoker().tick(p);});
         h.runAtTickTime(24,()->{
             h.assertTrue(t.isCompleted(quest(BENCH))&&!t.isCompleted(quest(KILN)),"origin should enable only the workbench supplies");
             bundle(h,p,BENCH);buildBench(h,p,work);

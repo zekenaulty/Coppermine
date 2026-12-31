@@ -5,7 +5,7 @@ Run `/coppermine difficulty` to see the active mode and any pending change. Ever
 | Mode | What to build | What Ada can sell after unlocks | Solar Heat Receiver in the Project Table |
 |---|---|---|---|
 | Easy | A short discovery route with direct assemblies | 102 offers, including replacement parts after discovery | [Copper ingot and stone](evidence/industrial-profiles/easy.png) |
-| Normal | Working rolls and a full Quarry line before Works | 102 offers with equipment and skill milestones | [Pressed copper and smooth stone](evidence/industrial-profiles/normal.png) |
+| Normal | Milling and crushing lessons before Refinery Works | 102 offers with equipment and skill milestones | [Pressed copper and smooth stone](evidence/industrial-profiles/normal.png) |
 | Expert | A saw, a press over a basin and a shared parts line | 48 offers, with personal production checks on selected spares | [Pressure Frame and Thermal Regulator](evidence/industrial-profiles/expert.png) |
 | Extreme | Parallel lines feeding banks of components | 34 offers, with sustained production required for selected spares | [Frame Bank and Thermal Regulator](evidence/industrial-profiles/extreme.png) |
 
@@ -15,7 +15,7 @@ The screenshots show the same recipe and six stock parts in a seeded client test
 
 [Mining and starter gear](mining-profiles.md) also follow these profiles. Check the companion’s effective Mining rank before leaving it at a forge.
 
-* Run the original mill and wheel lessons. From Normal upward, also feed cobbled deepslate to working rolls for redstone grit. Run one cobblestone through a **Full line** Quarry without a mesh and receive all three metal fines. On a shared or automated line crouch-use paper before each run and stay within eight blocks. The [Works guide](quarry-compaction.md#commission-the-twin-source-works) covers credit, older builders and packing.
+* Run the original mill and wheel lessons. They unlock the Refinery Works on every difficulty. The [Works guide](quarry-compaction.md#build-the-twin-source-works) covers packing the parts and two optional runs.
 * For Expert or Extreme, start with the standard Create press and saw. Use a depot for sheets and a basin for seals. The [parts guide](industrial-recipes.md) shows where to send the output. Plan for the pump, crafter, speed controller and steam engine to take additional parts.
 * Run `/coppermine shop parts` and `/coppermine shop machines` for your own progress and prices. On Easy and Normal, obtain a brass casing to discover the replacement parcel. On Expert, make eight. On Extreme, make 256. Each pair costs 20, 24, 36 or 48 XP respectively. Public factories can help through [commissioned orders](production-mastery.md). Gifts, purchases and standalone deployers give no personal production credit.
 * Check the [full shelf and XP comparison](shop-difficulty.md) before saving for a large purchase. Basic recovery and building supplies keep their prices. Some machines must always be made on harder modes.

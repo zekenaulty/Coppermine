@@ -58,11 +58,6 @@
         "id": "create:water_wheel",
         "count": 1
       },
-      "dependencies": [
-        "2B7622FE2C028996"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
       "optional": true,
       "tasks": [
         {
@@ -80,7 +75,8 @@
         "count": 1
       },
       "dependencies": [
-        "2E58B3EE82F15346"
+        "2E58B3EE82F15346",
+        "2B7622FE2C028996"
       ],
       "hide_until_deps_complete": true,
       "hide_details_until_startable": true,
@@ -101,7 +97,8 @@
         "count": 1
       },
       "dependencies": [
-        "2E58B3EE82F15346"
+        "2E58B3EE82F15346",
+        "2B7622FE2C028996"
       ],
       "hide_until_deps_complete": true,
       "hide_details_until_startable": true,
@@ -178,11 +175,6 @@
         "id": "create:mechanical_press",
         "count": 1
       },
-      "dependencies": [
-        "2B7622FE2C028996"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
       "tasks": [
         {
           "id": "04654AEA2AC86273",
@@ -200,7 +192,8 @@
         "count": 1
       },
       "dependencies": [
-        "2E58B3EE82F15346"
+        "2E58B3EE82F15346",
+        "2B7622FE2C028996"
       ],
       "hide_until_deps_complete": true,
       "hide_details_until_startable": true,

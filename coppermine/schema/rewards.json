@@ -189,6 +189,20 @@
     "count": 2,
     "team": true
   },
+  "quarry_grit_redstone": {
+    "title": "What sixteen grit would buy",
+    "item": "minecraft:redstone",
+    "requiresAdvancement": "coppermine:quarry/crusher_grit",
+    "count": 4,
+    "team": true
+  },
+  "quarry_fines_mesh": {
+    "title": "A mesh for the next run",
+    "item": "coppermine:iron_mesh",
+    "requiresAdvancement": "coppermine:quarry/quarry_fines",
+    "count": 1,
+    "team": true
+  },
   "quarry_sieve_sheet": {
     "title": "A sheet for the fine weave",
     "item": "create:copper_sheet",

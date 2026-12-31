@@ -75,20 +75,25 @@ public class CopperlineGameTests {
         furnace.setItem(0,new ItemStack(Items.COBBLESTONE,4));
         use(p,top,Items.COPPER_INGOT,1);
         furnace.setItem(1,new ItemStack(Items.COAL,2));
-        h.onEachTick(()->{ if(h.getTick()%20==0) Copperline.tickKiln(p); });
         h.runAtTickTime(860,()->{
             h.assertTrue(!l.getBlockState(hop).getValue(HopperBlock.ENABLED),"control hopper must remain locked");
             h.assertTrue(furnace.getItem(2).is(Items.STONE)&&furnace.getItem(2).getCount()==4&&chest.isEmpty(),
                     "negative control did not produce four held smelts");
-            chest.setItem(0,furnace.removeItem(2,4));
-            Copperline.tickKiln(p);
+            var menu=new net.minecraft.world.inventory.FurnaceMenu(5,p.getInventory(),furnace,new net.minecraft.world.inventory.SimpleContainerData(4));
+            p.containerMenu=menu;
+            menu.clicked(2,0,net.minecraft.world.inventory.ClickType.PICKUP,p);
+            h.assertTrue(menu.getCarried().getCount()==4,"hand did not take the four smelts");
+            chest.setItem(0,menu.getCarried());menu.setCarried(ItemStack.EMPTY);p.containerMenu=p.inventoryMenu;
+        });
+        h.runAtTickTime(864,()->{
+            WorksCredit.sync(p);
             h.assertTrue(!has(p,"field/kiln"),"four hand-delivered real smelts received hopper credit");
             chest.clearContent();
             furnace.setItem(0,new ItemStack(Items.COBBLESTONE,4));
-            use(p,top,Items.COPPER_INGOT,1);
             l.setBlockAndUpdate(hop.east(),Blocks.AIR.defaultBlockState());
         });
         h.runAtTickTime(1740,()->{
+            WorksCredit.sync(p);
             h.assertTrue(chest.countItem(Items.STONE)==4&&has(p,"field/kiln"),
                     "a fresh automated batch did not recover from a manually delivered first batch");
             h.succeed();
@@ -128,20 +133,8 @@ public class CopperlineGameTests {
         f.setItem(0,new ItemStack(Items.COBBLESTONE,4));
         chest.setItem(0,new ItemStack(Items.STONE,4));
         use(p,kiln,Items.COPPER_INGOT,1);
-        h.assertTrue(!Copperline.data(p).contains("batch"),"prestocked chest armed the witness");
-        chest.clearContent();
-        use(p,kiln,Items.COPPER_INGOT,1);
-        h.assertTrue(Copperline.data(p).contains("batch"),"clean rig did not arm");
-        chest.setItem(0,new ItemStack(Items.STONE,4));
-        Copperline.tickKiln(p);
         h.assertTrue(!has(p,"field/kiln"),"stocking the chest granted a kiln milestone without smelting");
         chest.clearContent();
-        // Replacing a participating block invalidates the in-progress observation.
-        l.setBlockAndUpdate(kiln.below(), Blocks.AIR.defaultBlockState());
-        l.setBlockAndUpdate(kiln.below(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING,Direction.DOWN));
-        Copperline.tickKiln(p);
-        h.assertTrue(!Copperline.data(p).contains("batch"),"replaced hopper preserved the original witness");
-        use(p,kiln,Items.COPPER_INGOT,1);
         f.setItem(1,new ItemStack(Items.COAL));
 
         // A real Create press and depot process an ordinary ingot. A creative motor is only the test power source.
@@ -152,8 +145,8 @@ public class CopperlineGameTests {
         var d=(DepotBlockEntity)l.getBlockEntity(depot);
         d.setHeldItem(new ItemStack(Items.COPPER_INGOT));
 
-        h.onEachTick(()->{ if(h.getTick()%20==0) Copperline.tickKiln(p); });
         h.runAtTickTime(860,()->{
+            WorksCredit.sync(p);
             h.assertTrue(chest.countItem(Items.STONE)==4,"furnace/hopper failed to deliver four stone");
             h.assertTrue(has(p,"field/kiln")&&has(p,"field/age_two"),"real batch and survey failed to unlock Age II");
             h.assertTrue(d.getHeldItem().is(sheet()),"Create did not press the ingot into a copper sheet");

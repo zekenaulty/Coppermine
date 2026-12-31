@@ -4,7 +4,7 @@ Check `/coppermine difficulty` before laying out a factory. JEI shows the active
 
 **Easy** shortens the first production line. A small cog and large cog make one Mill Gear Stage. The Integrated Kiln takes a furnace, a hopper, two chests and two copper ingots. Solar panels take ingots directly. The Refinery Works still needs both Crushers, one inside the Quarry Refinery, and the mill and wheel lessons.
 
-**Normal** uses the standard construction materials. Before converting the second Crusher and the Quarry into Works, feed cobbled deepslate to a powered Paired Roll Crusher. Run cobblestone on a Quarry Refinery set to full line with the mesh removed. Check both lessons on the Works plan at a Project Table. Empty the machines before packing them for assembly. The grit and fines can go into your next project.
+**Normal** uses the standard construction materials. Check the milling and crushing lessons on the Works plan at a Project Table. If you want the [optional rewards](quarry-compaction.md#two-optional-runs), feed cobbled deepslate to the powered Paired Roll Crusher and run cobblestone through the Quarry Refinery on Full line with no mesh. Empty both machines before packing them for assembly.
 
 **Expert** adds a shared parts line. Start by powering an ordinary Create Mechanical Press and Mechanical Saw. Neither tool needs one of the new parts. A press over a depot produces sheets. A press over a basin makes seals. A single press can do both jobs if you swap the equipment beneath it.
 

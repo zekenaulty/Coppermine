@@ -169,7 +169,7 @@ public class Copperline {
     static void age(ServerPlayer p) {
         if (!has(p,AGE) && has(p,KILN) && has(p,SURVEY)) {
             record(p,AGE);
-            say(p,"Age II · Resonance. The ledger has changed. A turning press can now commission the line.");
+            say(p,"Age II · Resonance. The ledger has changed. Once your press works, a copper sheet opens the line.");
             ring(p.serverLevel(),p.blockPosition(),1.35f);
         }
     }
@@ -246,14 +246,15 @@ public class Copperline {
         if(OmniTool.is(s)&&(OmniTool.mode(s)==OmniTool.Mode.SURVEY_CORD||OmniTool.mode(s)==OmniTool.Mode.SURVEY_COMPASS
             ||OmniTool.mode(s)==OmniTool.Mode.WRENCH))return false;
         var block=l.getBlockState(at);
-        // The Omni-Tool is also a wrench: it inspects only a station or kiln proper, so other barrels and furnaces still turn.
+        // The Omni-Tool is also a wrench: it inspects only a station or a furnace over a hopper and chest, so other barrels and furnaces still turn.
         boolean omni=OmniTool.usable(s);
         // Only a registered workshop changes the Omni-Tool's normal Create action.
         return (s.is(Items.BOOK) && MillUpgrade.machine(block))
             || (omni && MillUpgrade.machine(block) && l instanceof ServerLevel server && !MillUpgrade.registered(server, at).isEmpty())
             || (s.is(IntegrationContent.TRANSIT_NODE.get())&&StationEndpoint.isBlock(block))
             || (inspector(s) && (HydraulicCommission.target(block)
-            || block.is(Blocks.FURNACE) && (!omni || l instanceof ServerLevel sl && kilnShape(sl,at) || l.isClientSide && l.getBlockState(at.below()).is(Blocks.HOPPER))
+            || block.getBlock() instanceof net.minecraft.world.level.block.AbstractFurnaceBlock && (!omni || block.is(Blocks.FURNACE) && l.getBlockState(at.below()).is(Blocks.HOPPER) && l.getBlockState(at.below(2)).is(Blocks.CHEST))
+            || !omni && com.simibubi.create.AllBlocks.MECHANICAL_PRESS.has(block)
             || StationEndpoint.isBlock(block) && (!omni || block.is(IntegrationContent.STATION.get()) || StationEndpoint.isWorkshop(block) || rod(l,at))
             || BuiltInRegistries.BLOCK.getKey(block.getBlock()).toString().equals("create:depot")))
             || (reader(s) && (block.is(com.simibubi.create.AllBlocks.DEPOT.get())||RefinerCommission.target(block)))
@@ -302,12 +303,17 @@ public class Copperline {
             return;
         }
         if (inspector(s) && HydraulicCommission.target(l.getBlockState(at))) {HydraulicCommission.inspect(p,at);return;}
-        if (be instanceof FurnaceBlockEntity && inspector(s)) {armKiln(p,at);return;}
+        if (be instanceof AbstractFurnaceBlockEntity furnace && inspector(s)) {WorksCredit.inspect(p,furnace);return;}
+        if (be instanceof MechanicalPressBlockEntity press && inspector(s)) {WorksCredit.inspect(p,press,false);return;}
         if (reader(s) && RefinerCommission.target(l.getBlockState(at))) {RefinerCommission.read(p,be);return;}
         // The Omni-Tool does both depot jobs: under a press it checks the press, anywhere else it reads the fan marks.
         boolean underPress=l.getBlockEntity(at.above(2)) instanceof MechanicalPressBlockEntity;
         if (be instanceof DepotBlockEntity depot && (s.is(Items.PAPER)||OmniTool.usable(s)&&!underPress)) {FanCommission.read(p,depot);return;}
-        if (be instanceof DepotBlockEntity depot && inspector(s)) {press(p,at,depot);return;}
+        if (be instanceof DepotBlockEntity depot && inspector(s)) {
+            if (l.getBlockEntity(at.above(2)) instanceof MechanicalPressBlockEntity press) WorksCredit.inspect(p,press,foil(depot.getHeldItem()));
+            else say(p,"Set a press two blocks above this depot, then let it press one item.");
+            return;
+        }
         var barrel=StationEndpoint.storage(l,at);
         if (barrel==null) return;
         if (s.is(IntegrationContent.STATION_ITEM.get())) {StationEndpoint.install(p,at,s);return;}
@@ -332,64 +338,8 @@ public class Copperline {
         if (owesWater) HydraulicCommission.inspect(p,at);
         if (owesQuarry||!owesWater) RefinerCommission.read(p,mill);
     }
-    static boolean kilnShape(ServerLevel l,BlockPos at) {
-        return l.getBlockEntity(at) instanceof FurnaceBlockEntity
-            && l.getBlockEntity(at.below()) instanceof HopperBlockEntity
-            && l.getBlockState(at.below()).getValue(HopperBlock.FACING)==Direction.DOWN
-            && l.getBlockEntity(at.below(2)) instanceof ChestBlockEntity
-            && l.getBlockState(at.below(2)).is(Blocks.CHEST)
-            && l.getBlockState(at.below(2)).getValue(ChestBlock.TYPE)==ChestType.SINGLE;
-    }
-    static int smeltCount(ServerLevel l,FurnaceBlockEntity f) {
-        return f.saveWithoutMetadata(l.registryAccess()).getCompound("RecipesUsed").getInt("minecraft:stone");
-    }
-    static void armKiln(ServerPlayer p,BlockPos at) {
-        if (has(p,KILN)) {say(p,"Your folio already records a working kiln.");return;}
-        var l=p.serverLevel(); var d=data(p);
-        if (!kilnShape(l,at)) {say(p,"Build straight down: regular furnace, downward-facing hopper, single chest. Inspect the furnace.");return;}
-        if (!canUse(p,at.below(),InteractionHand.MAIN_HAND) || !canUse(p,at.below(2),InteractionHand.MAIN_HAND)) {
-            say(p,"You need access to all three parts of the kiln.");return;
-        }
-        var f=(FurnaceBlockEntity)l.getBlockEntity(at);
-        var h=(HopperBlockEntity)l.getBlockEntity(at.below());
-        var chest=(ChestBlockEntity)l.getBlockEntity(at.below(2));
-        if (!f.getItem(0).is(Items.COBBLESTONE)||f.getItem(0).getCount()<4||!f.getItem(2).isEmpty()||!h.isEmpty()||!chest.isEmpty()) {
-            say(p,"Load at least four cobblestone. Start with the furnace output, hopper and chest empty. Fuel may be added after inspection.");return;
-        }
-        var witness=child(d,"batch");
-        witness.putLong("pos",at.asLong());witness.putString("Dim",l.dimension().location().toString());witness.putInt("before",smeltCount(l,f));
-        var meter=h.getPersistentData();
-        String existing=meter.getString("CopperlineBatch");
-        boolean same=!existing.isEmpty() && existing.equals(f.getPersistentData().getString("CopperlineBatch")) && existing.equals(chest.getPersistentData().getString("CopperlineBatch"));
-        String mark=same?existing:java.util.UUID.randomUUID().toString();
-        if (!same) {meter.putInt("CopperlinePulled",0);meter.putInt("CopperlineDelivered",0);}
-        int base=meter.getInt("CopperlineDelivered");
-        witness.putInt("deliveredBefore",base);meter.putInt("CopperlineTarget",base+4);
-        meter.putBoolean("CopperlineWatching",true);((KilnMeter)h).copperline$startMeter();
-        witness.putString("seal",mark);
-        for (var be:java.util.List.of(f,h,chest)) {be.getPersistentData().putString("CopperlineBatch",mark);be.setChanged();}
-        say(p,"Batch witnessed. Add fuel, keep the kiln ticking and leave the output alone. Four smelts and four collected stone will seal the page.");
-    }
     static void tick(PlayerTickEvent.Post e) {
-        if (e.getEntity() instanceof ServerPlayer p && p.tickCount%20==0 && data(p).contains("batch")) tickKiln(p);
-    }
-    static void tickKiln(ServerPlayer p) {
-        var d=data(p);if (!d.contains("batch"))return;
-        var w=d.getCompound("batch"); var pos=BlockPos.of(w.getLong("pos"));
-        var l=p.server.getLevel(siteDimension(w,""));
-        if (l==null || !l.hasChunkAt(pos)) return;
-        if (!kilnShape(l,pos)) {d.remove("batch");say(p,"The kiln changed. Re-arm it with a fresh batch.");return;}
-        var f=(FurnaceBlockEntity)l.getBlockEntity(pos);
-        var h=(HopperBlockEntity)l.getBlockEntity(pos.below());
-        var c=(ChestBlockEntity)l.getBlockEntity(pos.below(2));
-        String mark=w.getString("seal");
-        if (java.util.List.of(f,h,c).stream().anyMatch(be->!mark.equals(be.getPersistentData().getString("CopperlineBatch")))) {
-            d.remove("batch");say(p,"The witnessed assembly was replaced. Start another batch.");return;
-        }
-        int n=c.countItem(Items.STONE);
-        if (n>=4 && smeltCount(l,f)-w.getInt("before")>=4 && h.getPersistentData().getInt("CopperlineDelivered")-w.getInt("deliveredBefore")>=4) {
-            d.remove("batch");record(p,KILN);age(p);say(p,"Four stone, delivered. Claim your workshop parts in Fieldwork.");ring(l,pos,.8f);
-        }
+        if (e.getEntity() instanceof ServerPlayer p && p.tickCount%20==0 && data(p).contains("batch")) WorksCredit.adoptBatch(p);
     }
     static boolean owns(net.minecraft.world.level.block.entity.BlockEntity b,ServerPlayer p) {
         var t=b.getPersistentData();return t.hasUUID(OWNER) && p.getUUID().equals(t.getUUID(OWNER));
@@ -424,14 +374,6 @@ public class Copperline {
         record(p,k.equals(HOME)?ORIGIN:SURVEY);age(p);Journal.refresh(p);
         say(p,"Signed the "+k+" ledger at "+coords(at)+". "+Journal.status(p));ring(p.serverLevel(),at,1f);
     }
-    static void press(ServerPlayer p,BlockPos pos,DepotBlockEntity depot) {
-        if (!has(p,AGE)) {say(p,"You can prototype this press now. The line's commission needs both Fieldwork observations.");return;}
-        var press=p.serverLevel().getBlockEntity(pos.above(2));
-        if (!(press instanceof MechanicalPressBlockEntity m) || m.getKineticSpeed()==0 || !foil(depot.getHeldItem())) {
-            say(p,"Inspect the depot while a press two blocks above it is turning and a copper sheet rests on the depot. A water wheel keeps turning while you inspect.");return;
-        }
-        record(p,PRESS);say(p,"Press commissioned. Take the copper sheet to your home station. Use it to commission your two signed stations.");ring(p.serverLevel(),pos,1.2f);
-    }
     static BaseContainerBlockEntity signed(ServerPlayer p,String k) {
         var d=data(p);if(!d.contains(k,4))return null;
         var pos=site(d,k);var l=p.server.getLevel(siteDimension(d,k));
@@ -448,7 +390,7 @@ public class Copperline {
     }
     static void tune(ServerPlayer p,BlockPos pos,ItemStack foil) {
         var d=data(p);
-        if (!has(p,AGE)||!has(p,PRESS)) {say(p,"The foil stays cold. Commission a powered press in Age II first.");return;}
+        if (!has(p,AGE)||!has(p,PRESS)) {say(p,has(p,AGE)?"The foil stays cold. Press any item in your own turning press first.":"The foil stays cold. Freight needs a self-emptying kiln and two signed stations first.");return;}
         if (!isSite(p,d,HOME,pos)||signed(p,HOME)==null||!d.contains(FIELD)) {say(p,"Commission the line at your own signed home address, with a signed node.");return;}
         if (d.getBoolean("attuned")) {say(p,"Already tuned. Open Resonance to claim 'The first two fares' if you still need your starter redstone. Crouch-use dust on a station to send cargo.");return;}
         var destination=p.server.getLevel(siteDimension(d,FIELD));

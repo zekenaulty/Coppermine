@@ -19,7 +19,7 @@ Two Easy surpluses are intentional (#432): the second-kiln parts include a chest
 
 | Card | ID | Requires | Reward | Easy | Normal | Expert | Extreme | Claimed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Name the stations | `resonance.tuning_commission` | `resonance.pressed` | Three paper passenger fares | 3 × `minecraft:paper` | 3 × `minecraft:paper` | 3 × `minecraft:paper` | 3 × `minecraft:paper` | team |
+| Name the stations | `resonance.tuning_commission` | `resonance.pressed`, `fieldwork.age_two` | Three paper passenger fares | 3 × `minecraft:paper` | 3 × `minecraft:paper` | 3 × `minecraft:paper` | 3 × `minecraft:paper` | team |
 | The first two fares | `resonance.first_fares` | `resonance.tuned` | Two pinches of postage | 2 × `minecraft:redstone` | 2 × `minecraft:redstone` | 2 × `minecraft:redstone` | 2 × `minecraft:redstone` | personal |
 
 ## The Assay Office
@@ -50,9 +50,11 @@ Two Easy surpluses are intentional (#432): the second-kiln parts include a chest
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | A light for the landing | `quarryworks.lamp_sample` | `quarryworks.coarse_sample` | Four redstone for the dock lamp | 4 × `minecraft:redstone` | 4 × `minecraft:redstone` | 4 × `minecraft:redstone` | 4 × `minecraft:redstone` | team |
 | A glint in the ballast | `quarryworks.coarse_sample` | — | A sheet for the fine weave | 1 × `create:copper_sheet` | 1 × `create:copper_sheet` | 1 × `create:copper_sheet` | 1 × `create:copper_sheet` | team |
+| Three metals from one stone | `quarryworks.quarry_fines` | `quarryworks.made_refinery` | A mesh for the next run | 1 × `coppermine:iron_mesh` | 1 × `coppermine:iron_mesh` | 1 × `coppermine:iron_mesh` | 1 × `coppermine:iron_mesh` | team |
 | The gravel measure | `quarryworks.mill_trial` | — | Two delivery chutes | 2 × `create:chute` | 2 × `create:chute` | 2 × `create:chute` | 2 × `create:chute` | team |
 | The shed that came by rail | `quarryworks.made_refinery` | `quarryworks.mill_trial`, `quarryworks.made_crusher` | Hoppers for the new siding | 2 × `minecraft:hopper` | 2 × `minecraft:hopper` | 2 × `minecraft:hopper` | 2 × `minecraft:hopper` | team |
 | The copper streak | `quarryworks.roll_trial` | — | Gearbox for the roll case | 1 × `create:gearbox` | 1 × `create:gearbox` | 1 × `create:gearbox` | 1 × `create:gearbox` | team |
+| Red in the deepslate | `quarryworks.crusher_grit` | `quarryworks.made_crusher` | What sixteen grit would buy | 4 × `minecraft:redstone` | 4 × `minecraft:redstone` | 4 × `minecraft:redstone` | 4 × `minecraft:redstone` | team |
 | Advanced Refinery to Refinery Hall | `quarryworks.advanced_refinery` | `quarryworks.refinery_works`, `fanworks.made_chamber`, `fanworks.made_exchanger`, `fieldwork.made_kiln` | Room for the next order | 1 × `coppermine:packed_barrel_drawer` | 1 × `coppermine:packed_barrel_drawer` | 1 × `coppermine:packed_barrel_drawer` | 1 × `coppermine:packed_barrel_drawer` | team |
 
 ## Beyond the Last Address

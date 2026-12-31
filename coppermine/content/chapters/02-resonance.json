@@ -11,15 +11,13 @@
       "text": [
         "“If the wheel has to turn, I’d rather the stream did the turning.” Ada added this after a winter of cranking by hand.",
         "Pick a place for a small press. A water wheel beside moving water makes a steady drive. A hand crank on a small, lightly loaded setup lets you test indoors. Choose which fits the workshop, and leave a way to reach the depot.",
-        "Use JEI to find the parts and Create’s Ponder scene on the mechanical press to see the motion. File this sketch after you choose a layout. Press commissioning is available either way."
+        "Use JEI to find the parts and Create’s Ponder scene on the mechanical press to see the motion. File this sketch after you choose a layout. Your first pressing counts either way."
       ],
       "icon": "create:water_wheel",
       "x": -4,
       "y": -2,
-      "requires": [
-        "fieldwork.age_two"
-      ],
-      "glance": {"benefit": "A steady drive and a clear depot make the press inspection easy."},
+      "requires": [],
+      "glance": {"benefit": "A steady drive and a clear depot keep the press working."},
       "tasks": [
         {
           "type": "checkmark",
@@ -36,28 +34,26 @@
       "title": "Ada’s copper ticket",
       "text": [
         "The old punching press printed a seat number on paper. This one needs to give a sheet of copper a clean, flat face. That sheet will carry a note across the line.",
-        "Build and power a Create mechanical press over a depot. Put a copper ingot on the depot. Let the press flatten it, leaving the finished sheet in place. While the press is rotating, crouch and use a copper ingot on the depot to register the working installation. Then take the sheet.",
-        "The field inspection looks for the powered press, the depot and the finished sheet together. Make the sheet on this rig so the inspection describes the work you actually did.",
-        "Keep that sheet. Use it at your signed home station to commission the line once both stops are loaded."
+        "Build and power a Create mechanical press, then press any item. A depot two blocks below the press is the easy way to start. A belt works too, and a funnel can take the result away at once. Your folio signs itself. You don’t need the kiln or the survey first.",
+        "Pressing one item also teaches you and your team the trade. Ada then sells each kind of sheet once you have held one. A sheet ordered from a golem teaches it too.",
+        "Already running a press? It signs itself the next time it presses something. Keep one copper sheet for your home station. Freight still needs a self-emptying kiln and two signed stations."
       ],
       "icon": "create:mechanical_press",
       "x": -2,
       "y": 0,
-      "requires": [
-        "fieldwork.age_two"
-      ],
+      "requires": [],
       "glance": {"benefit": "Copper sheets open the freight line and go into many later machines."},
       "tasks": [
         {
           "type": "advancement",
           "value": "coppermine:resonance/pressed",
-          "title": "Press a Copper Sheet on a Depot, then crouch-use a copper ingot on the Depot"
+          "title": "Press any item in a mechanical press you placed"
         }
       ],
       "hints": [
         "Check JEI for Mechanical Press, Depot and the drive you chose. An andesite casing starts with a stripped log and andesite alloy. Budget an iron block for the press.",
         "The press must reach the depot along the same vertical line. Check the press’s Ponder scene for the one-block working gap. If the machine stalls, disconnect other loads and test the drive again.",
-        "A hand-crank builder can turn the crank, release it and inspect the depot, but registration needs rotation at the moment of inspection. A water wheel supplies steady power for a solo inspection.",
+        "A hand-crank builder needs to keep turning until the press comes down once. A water wheel supplies steady power while you do something else. If a press built by someone else has no owner on record, crouch and use a copper ingot on it to claim it first.",
         "If placing an ingot on the depot by hand feels awkward, crouch-place a hopper so its spout points into the depot. Put the copper ingot in the hopper."
       ]
     },
@@ -72,14 +68,15 @@
       "x": -2.2,
       "y": -1.6,
       "requires": [
-        "resonance.pressed"
+        "resonance.pressed",
+        "fieldwork.age_two"
       ],
       "glance": {"benefit": "Named stations are easier to find, and paper pays for passenger rides."},
       "tasks": [
         {
           "type": "advancement",
           "value": "coppermine:resonance/pressed",
-          "title": "Press a Copper Sheet on a Depot, then crouch-use a copper ingot on the Depot"
+          "title": "Press any item in a mechanical press you placed"
         }
       ],
       "rewards": [
@@ -112,13 +109,13 @@
       "facts": [
         "coppermine:resonance/pressed"
       ],
-      "journal": "I registered a turning press with a copper sheet on its depot. Now the copper ticket in Ada’s notebook feels like something I could actually make."
+      "journal": "My press turned out its first piece today. Now the copper ticket in Ada’s notebook feels like something I could actually make."
     },
     {
       "id": "tuned",
       "title": "Open the line",
       "text": [
-        "Sign your home Project Table and the far node, finish the powered press lesson, and keep both ends loaded.",
+        "Sign your home Project Table and the far node, run a self-emptying kiln and a working press, and keep both ends loaded.",
         "At the home table, crouch-use one Create copper sheet to open the line. The sheet is spent only after the signed node answers.",
         "After freight runs both ways on a same-world line, crouch-use a Hearthstone on either signed address. Bring one paper for a ride to the other stop."
       ],
@@ -126,7 +123,8 @@
       "x": 0,
       "y": 0,
       "requires": [
-        "resonance.pressed"
+        "resonance.pressed",
+        "fieldwork.age_two"
       ],
       "glance": {"benefit": "An open line carries freight between your two stations."},
       "tasks": [
@@ -147,7 +145,8 @@
       "x": 0,
       "y": -2,
       "requires": [
-        "resonance.pressed"
+        "resonance.pressed",
+        "fieldwork.age_two"
       ],
       "glance": {"benefit": "The status command names the next step whenever you are stuck."},
       "tasks": [

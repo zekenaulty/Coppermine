@@ -18,30 +18,13 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 
 import static dev.zythis.coppermine.IntegrationPlan.Mastery.*;
 
-/** A player watches a real run at one installed machine. Only the earned lesson travels. */
+/**
+ * An optional quest: a player watches a real run at one installed machine. No recipe or shop offer requires it.
+ * Older saves may already hold the lesson bit without the advancement, so only the advancement counts as done.
+ */
 @EventBusSubscriber(modid="coppermine")
 final class WorksCommission {
-    private static final String PREVIOUS_MAKER = "WorksBeforeCommissioning";
     private static final int WAITING = -1, IRON = 1, COPPER = 2, ZINC = 4;
-    private static final int BOTH = CRUSHER_GRIT.bit | QUARRY_FINES.bit;
-
-    // Snapshot old receipts on the first knowledge check (normally login). Persist a negative decision too.
-    // A later Easy craft, a gift or the current drawing's requirements cannot sign the trials.
-    static int previousMaker(ServerPlayer player) {
-        var data = Copperline.data(player);
-        if (!data.contains(PREVIOUS_MAKER)) {
-            data.putBoolean(PREVIOUS_MAKER, Copperline.has(player, "quarry/made_refinery_works")
-                    || Copperline.has(player, "quarry/made_advanced_refinery"));
-        }
-        return data.getBoolean(PREVIOUS_MAKER) ? BOTH : 0;
-    }
-
-    /** Read the actual drawing, including a profile change, when offering a replacement in the shop. */
-    static boolean qualified(ServerPlayer player) {
-        var recipe = player.serverLevel().getRecipeManager().byKey(Copperline.id("integration/refinery_works"));
-        return recipe.isPresent() && recipe.get().value() instanceof IntegrationPlan plan
-                && (plan.missing(earned(player)) & BOTH) == 0;
-    }
 
     private final BlockEntity machine;
     private final IntegrationPlan.Mastery lesson;
@@ -68,14 +51,14 @@ final class WorksCommission {
 
     void watch(ServerPlayer player, boolean requested) {
         if (!permitted(player)) return;
-        if (lesson.in(earned(player))) {
-            if (requested) Copperline.say(player, "You have already learned this Works operation.");
+        if (Copperline.has(player, lesson.advancement)) {
+            if (requested) Copperline.say(player, "You have already signed this Works run.");
             return;
         }
         if (crew.putIfAbsent(player, WAITING) == null || requested)
             Copperline.say(player, lesson == CRUSHER_GRIT
-                    ? "Works trial · Stay within 8 blocks while the rolls turn cobbled deepslate into redstone grit."
-                    : "Works trial · Stay within 8 blocks. Run Full line without a mesh and leave room for iron, copper and zinc fines.");
+                    ? "Optional Works run · Stay within 8 blocks while the rolls turn cobbled deepslate into redstone grit."
+                    : "Optional Works run · Stay within 8 blocks. Run Full line without a mesh and leave room for iron, copper and zinc fines.");
     }
 
     /** Automated workshops and other permitted players can opt into the next charge without handling inputs. */
@@ -136,12 +119,12 @@ final class WorksCommission {
     }
 
     private void complete(ServerPlayer player) {
-        if (!permitted(player) || lesson.in(earned(player))
+        if (!permitted(player) || Copperline.has(player, lesson.advancement)
                 || player.server.getAdvancements().get(Copperline.id(lesson.advancement)) == null) return;
         Copperline.record(player, lesson.advancement);
         Copperline.say(player, lesson == CRUSHER_GRIT
-                ? "Works trial signed · Redstone grit from the Paired Roll Crusher."
-                : "Works trial signed · Iron, copper and zinc fines from the Quarry.");
+                ? "Works run signed · Redstone grit from the Paired Roll Crusher."
+                : "Works run signed · Iron, copper and zinc fines from the Quarry.");
         Copperline.ring(player.serverLevel(), machine.getBlockPos(), 1.1f);
     }
 }

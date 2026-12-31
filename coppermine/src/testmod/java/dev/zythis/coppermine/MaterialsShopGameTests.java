@@ -32,7 +32,7 @@ public final class MaterialsShopGameTests {
         return CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),name));
     }
     private static ItemStack item(String id){return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));}
-    private static MiningShop.Offer offer(String id){
+    static MiningShop.Offer offer(String id){
         return MiningShop.STOCK.stream().filter(o->o.shelf()==MiningShop.Shelf.MATERIALS
             &&o.itemId().equals(ResourceLocation.parse(id))).findFirst().orElseThrow();
     }
@@ -92,8 +92,10 @@ public final class MaterialsShopGameTests {
         h.assertTrue(ingot.unlocked(restored)&&!sheet.unlocked(restored)&&restored.getInventory().isEmpty(),
             "consumption or saved reload lost discovery or inferred a sheet");
         acquire(restored,"coppermine:bronze_sheet");restored.getInventory().clearContent();
+        h.assertTrue(!sheet.unlocked(restored),"holding a sheet was enough without any pressing");
+        Copperline.record(restored,WorksCredit.PRESSING);MiningShop.restock(restored);
         h.assertTrue(sheet.unlocked(restored)&&Copperline.has(restored,MiningShop.stockFact(sheet)),"native sheet acquisition did not persist");
-        var independent=actor(h,"SheetFirst");acquire(independent,"coppermine:steel_sheet");
+        var independent=actor(h,"SheetFirst");acquire(independent,"coppermine:steel_sheet");Copperline.record(independent,WorksCredit.PRESSING);
         h.assertTrue(offer("coppermine:steel_sheet").unlocked(independent)&&!offer("coppermine:steel_ingot").unlocked(independent),
             "getting a sheet implicitly unlocked its ingot");h.succeed();
     }
@@ -136,7 +138,7 @@ public final class MaterialsShopGameTests {
         player.getInventory().setItem(9,ItemStack.EMPTY);player.setItemInHand(InteractionHand.OFF_HAND,carried);
         var before=carried.copy();ShopDiscovery.reconcile(player);
         h.assertTrue(offer("coppermine:steel_ingot").unlocked(player)&&ItemStack.matches(before,carried),"legacy worn stock was consumed or missed");
-        player.containerMenu.setCarried(item("coppermine:rose_gold_sheet"));ShopDiscovery.reconcile(player);
+        Copperline.record(player,WorksCredit.PRESSING);player.containerMenu.setCarried(item("coppermine:rose_gold_sheet"));ShopDiscovery.reconcile(player);
         h.assertTrue(offer("coppermine:rose_gold_sheet").unlocked(player)&&!offer("coppermine:rose_gold_ingot").unlocked(player),
             "real cursor stock failed exact-form acquisition");
         var other=actor(h,"ForeignMetal");

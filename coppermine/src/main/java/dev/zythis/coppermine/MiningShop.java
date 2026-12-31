@@ -50,20 +50,19 @@ public final class MiningShop {
         Item item(){return BuiltInRegistries.ITEM.get(itemId);}
         boolean unlocked(ServerPlayer p){return denial(p, IndustrialProfile.active(p.server)) == null;}
 
-        /** A card, a previous mode's stock fact and a team reveal never confer permission to buy. */
+        /** A card or a team reveal never confers permission to buy. A stock fact does only where the offer lists it. */
         String denial(ServerPlayer p, IndustrialProfile profile){
             var terms = prices.get(profile);
             if (!terms.sold()) return "Factory only on " + profile.id() + ". Check JEI for production routes.";
             boolean eligible = unlock.isEmpty() || unlock.stream().anyMatch(all -> all.stream().allMatch(c -> holds(p,c,profile)));
-            if (eligible && profile != IndustrialProfile.EASY && (id.equals("refinery_works") || id.equals("advanced_refinery"))
-                    && !WorksCommission.qualified(p))
-                return "Run cobbled deepslate in a Paired Roll Crusher and a full-line cobble batch in an unmeshed Quarry.";
             if (terms.units() > 0) {
                 int made = ProductionMastery.count(p,itemId,profile);
                 if (made < terms.units()) return (eligible ? "" : requirement + ". ") + "Made on " + profile.id()
                         + " · " + made + "/" + terms.units() + ". Craft personally or use a paid golem order.";
             }
-            return eligible ? null : requirement + ".";
+            if (eligible) return null;
+            var half = unlock.stream().map(all -> WorksCredit.missing(p, all)).filter(java.util.Objects::nonNull).findFirst();
+            return half.orElse(requirement + ".");
         }
     }
 

@@ -33,7 +33,7 @@
   "2B7622FE2C028996": {
     "needs": [
       {
-        "title": "Finish the kiln trial with 4 stone in the chest",
+        "title": "Run a kiln that empties itself",
         "advancement": "coppermine:field/kiln",
         "criteria": []
       },
@@ -180,6 +180,8 @@
   "01CCC96C39488380": {},
   "389AA8851A15D9A7": {},
   "19193D7A1287214A": {},
+  "24853CFC5D370408": {},
+  "18607C4C982382D2": {},
   "25019665CA1C9047": {},
   "117A40B5081AAB4F": {},
   "438F1FFE461A9413": {},

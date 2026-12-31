@@ -128,8 +128,8 @@ public final class CopperlineQaCommands {
             case "fire" ->{
                 check(done(p,"field/survey")&&!done(p,"field/kiln"),"wrong firing phase");
                 var f=(FurnaceBlockEntity)l.getBlockEntity(KILN);f.setItem(0,new ItemStack(Items.COBBLESTONE,4));
-                click(p,KILN,Items.COPPER_INGOT,1,true);check(data.contains("batch"),"physical block-use failed to arm");
-                f.setItem(1,new ItemStack(Items.COAL));stand(p,HOME);return "witness armed; live furnace ticking";
+                click(p,KILN,Items.COPPER_INGOT,1,true);check(!done(p,"field/kiln"),"an idle furnace was credited");
+                f.setItem(1,new ItemStack(Items.COAL));stand(p,HOME);return "furnace claimed; live furnace ticking";
             }
             case "age" ->{
                 var completed=proof(p);check(completed.size()==4&&completed.contains("field/age_two"),"incorrect field facts "+completed);
