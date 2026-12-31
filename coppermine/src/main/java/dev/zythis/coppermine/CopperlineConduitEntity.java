@@ -593,12 +593,6 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         }
     }
 
-    public boolean toggleSideClosed(Direction side) {
-        boolean next = !isSideClosed(side);
-        setSideClosed(side, next);
-        return next;
-    }
-
     void applyNetworkSummary(SolarThermalNetwork.Summary summary) {
         heatUntil = level.getGameTime() + SolarThermalNetwork.STEP_TICKS * 2;
         int watts = Math.max(summary.solarWatts(), summary.receiverWatts());
