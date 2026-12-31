@@ -8,7 +8,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-/** The old Units/MetalBonuses/MetalOffsets ledger stays frozen. Investments includes every payment.
+/** The per-material credit ledger shared by armor (#740) and both firearms (#899), kept in each item's own progress data.
+ * The old Units/MetalBonuses/MetalOffsets ledger (CopperInvestments/MetalBonuses/MetalOffsets on a firearm) stays
+ * frozen. Investments (Metals on a firearm) includes every payment.
  * New stat credits are runs of zero-based payment positions [start,end) per material. A core-only
  * payment leaves a gap. Ten consecutive gains cost the same two integers as a single gain. */
 final class ArmorInvestments {
@@ -20,7 +22,7 @@ final class ArmorInvestments {
     record Terms(Metalwork.Payment payment,Map<ResourceKey<Item>,OmniMaterial> materials,
                  double base,double growth,double falloff,double armorCap){}
     static Terms terms(ItemStack piece,ItemStack offer){
-        if(!(piece.getItem() instanceof EquipmentContent.Armor)||offer.isEmpty())return null;
+        if(!Metalwork.independent(piece)||offer.isEmpty())return null;
         // Laminate has no metal payment, but existing metals determine how many plates still fit under the cap.
         return new Terms(Metalwork.payment(offer),Map.copyOf(BuiltInRegistries.ITEM.getDataMap(OmniMaterial.MAP)),
             CopperlineConfig.investBaseCost(),
@@ -42,6 +44,14 @@ final class ArmorInvestments {
         return total;
     }
 
+    /** Every stat credit in this ledger, across all materials. */
+    static int total(CompoundTag data){
+        var credits=credits(data);
+        int total=0;
+        for(var id:credits.getAllKeys())total+=count(credits,id);
+        return total;
+    }
+
     static int count(CompoundTag credits,String id){
         var runs=credits.getIntArray(id);
         int total=0;
@@ -52,7 +62,8 @@ final class ArmorInvestments {
     /** Compare against the very same payment without a stat credit. Neither a newly earned
      * core nor catching up an old durability component should make a no-op look profitable. */
     static ItemStack credit(ItemStack paidOnly,String id,int position){
-        var data=EquipmentProgress.data(paidOnly);
+        boolean pistol=PistolProgression.is(paidOnly);
+        var data=pistol?PistolProgression.data(paidOnly):EquipmentProgress.data(paidOnly);
         var credits=credits(data);
         var runs=credits.getIntArray(id);
         int n=runs.length;
@@ -64,8 +75,13 @@ final class ArmorInvestments {
         credits.putIntArray(id,runs);
         data.put(CREDITS,credits);
         var withStats=paidOnly.copy();
-        EquipmentProgress.write(withStats,data);
-        EquipmentProgress.refreshDurability(withStats);
+        if(pistol){
+            PistolProgression.write(withStats,data);
+            PistolProgression.refresh(withStats);
+        }else{
+            EquipmentProgress.write(withStats,data);
+            EquipmentProgress.refreshDurability(withStats);
+        }
         return Metalwork.improved(paidOnly,withStats)?withStats:ItemStack.EMPTY;
     }
 }
