@@ -1,0 +1,352 @@
+{
+  "base": "2b73189518ecdf857f59b48881ab943f32d2a427",
+  "base_jar": "9f8af993176a170d134d78133ab73f114d04b6584488dc11db166def38c4c499",
+  "candidate": "7b01dd29b0f3346a50a8893ee73b68069d536b35",
+  "tree": "ba3fcff870cff902a25b3594f2c714c92435d4a9",
+  "jar": "e4589aeea20fefe84a3625456b23c449ae0a4ab2ce28c39b590cc821ad609ed0",
+  "pack": "88fd51c92d8775404084393fab2327bc22f86827cfded21d79b94f5acf3e89e0",
+  "receipt": [
+    "Coppermine  Meeting canopy accepted · Barrel Drawer (1 to Work Belt) · +768 XP · +768 Building marks · +180 village rep · +75 trust."
+  ],
+  "server": {
+    "legacy-job": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Dev has the following entity data: [{count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357]}}, id: \"coppermine:work_belt\"}]",
+      "Dev has the following entity data: 0",
+      "Dev has the following entity data: {ActiveProject: {Anchor: 1374389551184L, Facing: \"south\", Village: \"6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0\", Blueprint: {Requester: [I; -1059767405, -370785988, -1920607549, -852129948], Board: 1099511636048L, Dimension: \"minecraft:overworld\", Job: \"canopy\", Village: \"6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0\", Copy: [I; 751366791, 811879117, -1913635796, -1247508654]}, Dimension: \"minecraft:overworld\", Plan: \"CANOPY\", Marks: 768, OriginalSheet: {count: 1, components: {\"minecraft:custom_name\": '\"Commission · Meeting canopy\"', \"minecraft:custom_data\": {Copy: [I; 751366791, 811879117, -1913635796, -1247508654], Owner: [I; 940439953, -167562164, -1601161573, -1389718966]}}, id: \"coppermine:construction_blueprint\"}}, ContactDimension: \"minecraft:overworld\", Contact: [I; -1059767405, -370785988, -1920607549, -852129948]}",
+      "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.Mining.Marks",
+      "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.Building.Marks",
+      "Dev has the following entity data: {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357]}}, id: \"coppermine:work_belt\"}",
+      "Mason has the following entity data: {Recipes: [{maxUses: 12, sell: {count: 1, id: \"minecraft:bread\"}, buy: {count: 6, id: \"minecraft:emerald\"}}]}",
+      "Mason has the following entity data: {}",
+      "Test failed"
+    ],
+    "base-old": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Dev has the following entity data: [{count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357]}}, id: \"coppermine:work_belt\"}]",
+      "Dev has the following entity data: 0",
+      "Dev has the following entity data: {ActiveProject: {Anchor: 1374389551184L, Facing: \"south\", Village: \"6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0\", Blueprint: {Requester: [I; -1059767405, -370785988, -1920607549, -852129948], Board: 1099511636048L, Dimension: \"minecraft:overworld\", Job: \"canopy\", Village: \"6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0\", Copy: [I; 751366791, 811879117, -1913635796, -1247508654]}, Dimension: \"minecraft:overworld\", Plan: \"CANOPY\", Marks: 768, OriginalSheet: {count: 1, components: {\"minecraft:custom_name\": '\"Commission · Meeting canopy\"', \"minecraft:custom_data\": {Copy: [I; 751366791, 811879117, -1913635796, -1247508654], Owner: [I; 940439953, -167562164, -1601161573, -1389718966]}}, id: \"coppermine:construction_blueprint\"}}, ContactDimension: \"minecraft:overworld\", Contact: [I; -1059767405, -370785988, -1920607549, -852129948]}",
+      "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.Mining.Marks",
+      "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.Building.Marks",
+      "Dev has the following entity data: {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357]}}, id: \"coppermine:work_belt\"}",
+      "Mason has the following entity data: {Recipes: [{maxUses: 12, sell: {count: 1, id: \"minecraft:bread\"}, buy: {count: 6, id: \"minecraft:emerald\"}}]}",
+      "Mason has the following entity data: {}",
+      "Test failed"
+    ],
+    "base-new": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Dev has the following entity data: [{count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357]}}, id: \"coppermine:work_belt\"}]",
+      "Dev has the following entity data: 0",
+      "Dev has the following entity data: {ActiveProject: {Anchor: 1374389551184L, Facing: \"south\", Village: \"6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0\", Blueprint: {Requester: [I; -1059767405, -370785988, -1920607549, -852129948], Board: -274877890480L, Village: \"6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0\", Copy: [I; 1183252040, -1151646686, -1348486956, 26458530], Dimension: \"minecraft:overworld\", Job: \"canopy\", LayoutVersion: 2}, Dimension: \"minecraft:overworld\", Plan: \"CANOPY\", Marks: 768, OriginalSheet: {count: 1, components: {\"minecraft:custom_name\": '\"Commission · Meeting canopy\"', \"minecraft:custom_data\": {Copy: [I; 1183252040, -1151646686, -1348486956, 26458530], Owner: [I; 940439953, -167562164, -1601161573, -1389718966]}}, id: \"coppermine:construction_blueprint\"}}, ContactDimension: \"minecraft:overworld\", Contact: [I; -1059767405, -370785988, -1920607549, -852129948]}",
+      "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.Mining.Marks",
+      "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.Building.Marks",
+      "Dev has the following entity data: {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357]}}, id: \"coppermine:work_belt\"}",
+      "Mason has the following entity data: {Recipes: [{maxUses: 12, sell: {count: 1, id: \"minecraft:bread\"}, buy: {count: 6, id: \"minecraft:emerald\"}}]}",
+      "Mason has the following entity data: {}",
+      "Test failed"
+    ],
+    "post": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Dev has the following entity data: [{count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357], Stock: [{Type: {count: 1, id: \"coppermine:barrel_drawer\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}]",
+      "Dev has the following entity data: 768",
+      "Dev has the following entity data: {Paid: {6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0: {CANOPY: 1b}}, Reputation: {6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0: 180}, Schematics: {canopy: 1b}, Trust: {c0d53b93-e9e6-413c-8d85-dac3cd358764: 75}, ContactDimension: \"minecraft:overworld\", Contact: [I; -1059767405, -370785988, -1920607549, -852129948]}",
+      "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.Mining.Marks",
+      "Dev has the following entity data: 768L",
+      "Dev has the following entity data: {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357], Stock: [{Type: {count: 1, id: \"coppermine:barrel_drawer\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}",
+      "Mason has the following entity data: {Recipes: [{maxUses: 12, sell: {count: 1, id: \"minecraft:bread\"}, buy: {count: 6, id: \"minecraft:emerald\"}}]}",
+      "Mason has the following entity data: {CopperlineSettlement: \"6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0\"}",
+      "Test failed"
+    ],
+    "supplies": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Dev has the following entity data: [{count: 2, Slot: 0b, id: \"minecraft:paper\"}, {count: 2, Slot: 1b, id: \"minecraft:ink_sac\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357], Stock: [{Type: {count: 1, id: \"coppermine:barrel_drawer\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}]",
+      "Dev has the following entity data: 768",
+      "Dev has the following entity data: {Paid: {6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0: {CANOPY: 1b}}, Reputation: {6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0: 180}, Schematics: {canopy: 1b}, Trust: {c0d53b93-e9e6-413c-8d85-dac3cd358764: 75}, ContactDimension: \"minecraft:overworld\", Contact: [I; -1059767405, -370785988, -1920607549, -852129948]}",
+      "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.Mining.Marks",
+      "Dev has the following entity data: 768L",
+      "Dev has the following entity data: {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357], Stock: [{Type: {count: 1, id: \"coppermine:barrel_drawer\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}",
+      "Mason has the following entity data: {Recipes: [{maxUses: 12, sell: {count: 1, id: \"minecraft:bread\"}, buy: {count: 6, id: \"minecraft:emerald\"}}]}",
+      "Mason has the following entity data: {CopperlineSettlement: \"6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0\"}",
+      "Test failed"
+    ],
+    "printed": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Dev has the following entity data: [{count: 1, Slot: 0b, id: \"minecraft:paper\"}, {count: 1, Slot: 1b, id: \"minecraft:ink_sac\"}, {count: 1, Slot: 2b, components: {\"minecraft:custom_name\": '\"Blueprint · Meeting canopy\"', \"minecraft:custom_data\": {Owner: [I; 940439953, -167562164, -1601161573, -1389718966], Copy: [I; -1088054155, -1431285790, -1158843822, 1788726957]}}, id: \"coppermine:construction_blueprint\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357], Stock: [{Type: {count: 1, id: \"coppermine:barrel_drawer\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}]",
+      "Dev has the following entity data: 768",
+      "Dev has the following entity data: {PrintedPlans: {bf259c75-aab0-4fe2-baed-72526a9dcead: {Design: \"canopy\", LayoutVersion: 2, Copy: [I; -1088054155, -1431285790, -1158843822, 1788726957]}}, Schematics: {canopy: 1b}, ContactDimension: \"minecraft:overworld\", Paid: {6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0: {CANOPY: 1b}}, Reputation: {6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0: 180}, Trust: {c0d53b93-e9e6-413c-8d85-dac3cd358764: 75}, Contact: [I; -1059767405, -370785988, -1920607549, -852129948]}",
+      "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.Mining.Marks",
+      "Dev has the following entity data: 768L",
+      "Dev has the following entity data: {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357], Stock: [{Type: {count: 1, id: \"coppermine:barrel_drawer\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}",
+      "Mason has the following entity data: {Recipes: [{maxUses: 12, sell: {count: 1, id: \"minecraft:bread\"}, buy: {count: 6, id: \"minecraft:emerald\"}}]}",
+      "Mason has the following entity data: {CopperlineSettlement: \"6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0\"}",
+      "Test failed"
+    ],
+    "without": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Dev has the following entity data: [{count: 1, Slot: 0b, id: \"minecraft:paper\"}, {count: 1, Slot: 1b, id: \"minecraft:ink_sac\"}, {count: 1, Slot: 2b, components: {\"minecraft:custom_name\": '\"Blueprint · Meeting canopy\"', \"minecraft:custom_data\": {Owner: [I; 940439953, -167562164, -1601161573, -1389718966], Copy: [I; -1088054155, -1431285790, -1158843822, 1788726957]}}, id: \"coppermine:construction_blueprint\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357], Stock: [{Type: {count: 1, id: \"coppermine:barrel_drawer\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}]",
+      "Dev has the following entity data: 768",
+      "Dev has the following entity data: {PrintedPlans: {bf259c75-aab0-4fe2-baed-72526a9dcead: {Design: \"canopy\", LayoutVersion: 2, Copy: [I; -1088054155, -1431285790, -1158843822, 1788726957]}}, Schematics: {canopy: 1b}, ContactDimension: \"minecraft:overworld\", Paid: {6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0: {CANOPY: 1b}}, Reputation: {6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0: 180}, Trust: {c0d53b93-e9e6-413c-8d85-dac3cd358764: 75}, Contact: [I; -1059767405, -370785988, -1920607549, -852129948]}",
+      "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.Mining.Marks",
+      "Dev has the following entity data: 768L",
+      "Dev has the following entity data: {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357], Stock: [{Type: {count: 1, id: \"coppermine:barrel_drawer\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}",
+      "Mason has the following entity data: {Recipes: [{maxUses: 12, sell: {count: 1, id: \"minecraft:bread\"}, buy: {count: 6, id: \"minecraft:emerald\"}}]}",
+      "Mason has the following entity data: {CopperlineSettlement: \"6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0\"}",
+      "Test failed"
+    ],
+    "reopen": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Dev has the following entity data: [{count: 1, Slot: 0b, id: \"minecraft:paper\"}, {count: 1, Slot: 1b, id: \"minecraft:ink_sac\"}, {count: 1, Slot: 2b, components: {\"minecraft:custom_name\": '\"Blueprint · Meeting canopy\"', \"minecraft:custom_data\": {Owner: [I; 940439953, -167562164, -1601161573, -1389718966], Copy: [I; -1088054155, -1431285790, -1158843822, 1788726957]}}, id: \"coppermine:construction_blueprint\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357], Stock: [{Type: {count: 1, id: \"coppermine:barrel_drawer\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}]",
+      "Dev has the following entity data: 768",
+      "Dev has the following entity data: {PrintedPlans: {bf259c75-aab0-4fe2-baed-72526a9dcead: {Design: \"canopy\", LayoutVersion: 2, Copy: [I; -1088054155, -1431285790, -1158843822, 1788726957]}}, Schematics: {canopy: 1b}, ContactDimension: \"minecraft:overworld\", Paid: {6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0: {CANOPY: 1b}}, Reputation: {6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0: 180}, Trust: {c0d53b93-e9e6-413c-8d85-dac3cd358764: 75}, Contact: [I; -1059767405, -370785988, -1920607549, -852129948]}",
+      "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.Mining.Marks",
+      "Dev has the following entity data: 768L",
+      "Dev has the following entity data: {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357], Stock: [{Type: {count: 1, id: \"coppermine:barrel_drawer\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}",
+      "Mason has the following entity data: {Recipes: [{maxUses: 12, sell: {count: 1, id: \"minecraft:bread\"}, buy: {count: 6, id: \"minecraft:emerald\"}}]}",
+      "Mason has the following entity data: {CopperlineSettlement: \"6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0\"}",
+      "Test failed"
+    ],
+    "canvas-rejoin": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Dev has the following entity data: [{count: 1, Slot: 0b, id: \"minecraft:paper\"}, {count: 1, Slot: 1b, id: \"minecraft:ink_sac\"}, {count: 1, Slot: 2b, components: {\"minecraft:custom_name\": '\"Blueprint · Meeting canopy\"', \"minecraft:custom_data\": {Owner: [I; 940439953, -167562164, -1601161573, -1389718966], Copy: [I; -1088054155, -1431285790, -1158843822, 1788726957]}}, id: \"coppermine:construction_blueprint\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357], Stock: [{Type: {count: 1, id: \"coppermine:barrel_drawer\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}]",
+      "Dev has the following entity data: 768",
+      "Dev has the following entity data: {PrintedPlans: {bf259c75-aab0-4fe2-baed-72526a9dcead: {Design: \"canopy\", LayoutVersion: 2, Copy: [I; -1088054155, -1431285790, -1158843822, 1788726957]}}, Schematics: {canopy: 1b}, ContactDimension: \"minecraft:overworld\", Paid: {6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0: {CANOPY: 1b}}, Reputation: {6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0: 180}, Trust: {c0d53b93-e9e6-413c-8d85-dac3cd358764: 75}, Contact: [I; -1059767405, -370785988, -1920607549, -852129948]}",
+      "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.Mining.Marks",
+      "Dev has the following entity data: 768L",
+      "Dev has the following entity data: {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -2009220701, 1654801235, -1927488886, 1812336357], Stock: [{Type: {count: 1, id: \"coppermine:barrel_drawer\"}, Slot: 0, Quantity: 1}]}}, id: \"coppermine:work_belt\"}",
+      "Mason has the following entity data: {Recipes: [{maxUses: 12, sell: {count: 1, id: \"minecraft:bread\"}, buy: {count: 6, id: \"minecraft:emerald\"}}]}",
+      "Mason has the following entity data: {CopperlineSettlement: \"6fe88c8f-2bcb-40b9-b3c0-11f858d37ff0\"}",
+      "Test failed"
+    ]
+  },
+  "bell": {
+    "zero-stat": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Can't get value of pavilionBell for Dev; none is set"
+    ],
+    "standing-stat": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Dev has 1 [pavilionBell]"
+    ],
+    "raised-stat": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Dev has 2 [pavilionBell]"
+    ]
+  },
+  "meeting": {
+    "another-ai": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Fisherman has the following entity data: [-0.7221135589670987d, 80.0d, 6.5686821292270015d]",
+      "Fisherman has the following entity data: {\"minecraft:meeting_point\": {value: {pos: [I; 3, 82, 6], dimension: \"minecraft:overworld\"}}, \"minecraft:job_site\": {value: {pos: [I; -2, 80, 2], dimension: \"minecraft:overworld\"}}}"
+    ],
+    "first-ai": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Unemployed has the following entity data: [2.0268197943917503d, 80.0d, -2.0268197943917503d]",
+      "Unemployed has the following entity data: {\"minecraft:meeting_point\": {value: {pos: [I; 3, 82, 6], dimension: \"minecraft:overworld\"}}, \"minecraft:potential_job_site\": {value: {pos: [I; -2, 80, 2], dimension: \"minecraft:overworld\"}}}"
+    ],
+    "late-ai": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Fisherman has the following entity data: [-0.7221135589670987d, 80.0d, 6.5686821292270015d]",
+      "Fisherman has the following entity data: {\"minecraft:meeting_point\": {value: {pos: [I; 3, 82, 6], dimension: \"minecraft:overworld\"}}, \"minecraft:job_site\": {value: {pos: [I; -2, 80, 2], dimension: \"minecraft:overworld\"}}}"
+    ],
+    "meeting-ai": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Fisherman has the following entity data: [-6.073127295573075d, 80.0d, 7.9434341222829525d]",
+      "Fisherman has the following entity data: {\"minecraft:meeting_point\": {value: {pos: [I; 3, 82, 6], dimension: \"minecraft:overworld\"}}, \"minecraft:job_site\": {value: {pos: [I; -2, 80, 2], dimension: \"minecraft:overworld\"}}}"
+    ],
+    "party0-ai": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Fisherman has the following entity data: [2.3815370270193204d, 80.0d, 7.547157109050434d]",
+      "Fisherman has the following entity data: {\"minecraft:meeting_point\": {value: {pos: [I; 3, 82, 6], dimension: \"minecraft:overworld\"}}, \"minecraft:job_site\": {value: {pos: [I; -2, 80, 2], dimension: \"minecraft:overworld\"}}}",
+      "Fisherman has the following entity data: [-0.1992223640600381d, 80.0d, 6.247616562410796d]",
+      "Fisherman has the following entity data: {\"minecraft:meeting_point\": {value: {pos: [I; 3, 82, 6], dimension: \"minecraft:overworld\"}}, \"minecraft:job_site\": {value: {pos: [I; -2, 80, 3], dimension: \"minecraft:overworld\"}}}",
+      "Fisherman has the following entity data: [3.2194753086895185d, 80.0d, 6.535860504084568d]",
+      "Fisherman has the following entity data: {\"minecraft:meeting_point\": {value: {pos: [I; 3, 82, 6], dimension: \"minecraft:overworld\"}}, \"minecraft:job_site\": {value: {pos: [I; -2, 80, 10], dimension: \"minecraft:overworld\"}}}"
+    ],
+    "party1-ai": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Fisherman has the following entity data: [2.699999988079071d, 80.0d, 8.129724249700898d]",
+      "Fisherman has the following entity data: {\"minecraft:meeting_point\": {value: {pos: [I; 3, 82, 6], dimension: \"minecraft:overworld\"}}, \"minecraft:job_site\": {value: {pos: [I; -2, 80, 2], dimension: \"minecraft:overworld\"}}}",
+      "Fisherman has the following entity data: [2.699999988079071d, 80.9715999507904d, 7.351135180267267d]",
+      "Fisherman has the following entity data: {\"minecraft:meeting_point\": {value: {pos: [I; 3, 82, 6], dimension: \"minecraft:overworld\"}}, \"minecraft:job_site\": {value: {pos: [I; -2, 80, 3], dimension: \"minecraft:overworld\"}}}",
+      "Fisherman has the following entity data: [3.2194753086895185d, 80.0d, 6.535860504084568d]",
+      "Fisherman has the following entity data: {\"minecraft:meeting_point\": {value: {pos: [I; 3, 82, 6], dimension: \"minecraft:overworld\"}}, \"minecraft:job_site\": {value: {pos: [I; -2, 80, 10], dimension: \"minecraft:overworld\"}}}"
+    ],
+    "party2-ai": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Fisherman has the following entity data: [4.474778569556337d, 80.0d, 4.271390056290363d]",
+      "Fisherman has the following entity data: {\"minecraft:meeting_point\": {value: {pos: [I; 3, 82, 6], dimension: \"minecraft:overworld\"}}, \"minecraft:job_site\": {value: {pos: [I; -2, 80, 2], dimension: \"minecraft:overworld\"}}}",
+      "Fisherman has the following entity data: [2.4936423839498194d, 80.0d, 9.619240793371475d]",
+      "Fisherman has the following entity data: {\"minecraft:meeting_point\": {value: {pos: [I; 3, 82, 6], dimension: \"minecraft:overworld\"}}, \"minecraft:job_site\": {value: {pos: [I; -2, 80, 3], dimension: \"minecraft:overworld\"}}}",
+      "Fisherman has the following entity data: [4.16746674117176d, 80.0d, 6.006892522195626d]",
+      "Fisherman has the following entity data: {\"minecraft:meeting_point\": {value: {pos: [I; 3, 82, 6], dimension: \"minecraft:overworld\"}}, \"minecraft:job_site\": {value: {pos: [I; -2, 80, 10], dimension: \"minecraft:overworld\"}}}"
+    ]
+  },
+  "tests": [
+    "[21:14:26] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_golem:0' (4 tests)...",
+    "[21:14:28] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'mill_upgrade:0' (1 tests)...",
+    "[21:14:29] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_blueprints:0' (6 tests)...",
+    "[21:14:29] [Server thread/INFO] [minecraft/GameTestServer]: All 11 required tests passed :)"
+  ],
+  "frames": {
+    "old-active": {
+      "tick": 1215,
+      "sha256": "8c2bac30ddcf87d52455b7848f679d4b4ecb7107b7f187fbbc49f089d1b1b82a",
+      "screen": null
+    },
+    "old-eye": {
+      "tick": 1480,
+      "sha256": "ccd2c026f7bdded2a82272910a1c3cd6cb7b638668e4f4119b2c59faef4e3386",
+      "screen": null
+    },
+    "base-legacy": {
+      "tick": 1769,
+      "sha256": "3e7e48bf8a86c31553d0c038c27ac216625457e95209a157a8a83924309ce736",
+      "screen": null
+    },
+    "guide": {
+      "tick": 2366,
+      "sha256": "5453f5e1a4fe4138ae1c5594d2b5197fc711b1738c253f77fd0397429f384325",
+      "screen": null
+    },
+    "lanterns": {
+      "tick": 2560,
+      "sha256": "ecd51d9f4a22414501d7c7d48209d080840a7ae91302cb27b506584c791d6ba2",
+      "screen": null
+    },
+    "stacked-streetwide": {
+      "tick": 2864,
+      "sha256": "a1ac67ca2e2206e85d4b27c460993f716c7bcdaa099d79451fec1dfc035608eb",
+      "screen": null
+    },
+    "stacked-eye": {
+      "tick": 2957,
+      "sha256": "7779b327781837bff6066d0819579da7595507e9ae5b8b7f06a7fad159df83cd",
+      "screen": null
+    },
+    "standing-target": {
+      "tick": 6448,
+      "sha256": "c088e7a1a9bf299385c8d0609b04bc11366e8dcb733459e7090f5748c1fe39b1",
+      "screen": null
+    },
+    "built": {
+      "tick": 3193,
+      "sha256": "8def5f689872fd2c53059e6a5a1ef01dbc155446f8458c0a2d5c8c49eb9e4313",
+      "screen": "dev.zythis.coppermine.client.VillageBoardScreen"
+    },
+    "paid": {
+      "tick": 5733,
+      "sha256": "f1f9cb7152caac262f0dcca4b74135f26b4c9e8355c03752cad3b90531928111",
+      "screen": "dev.zythis.coppermine.client.VillageBoardScreen"
+    },
+    "done": {
+      "tick": 5897,
+      "sha256": "19213f6e94b046b2952362906ef248d1cf0b3cc8e8c39056a1cc0dee70bd979c",
+      "screen": "dev.zythis.coppermine.client.VillageBoardScreen"
+    },
+    "table": {
+      "tick": 6062,
+      "sha256": "b3f9d856aa7a67107031fc1da0290c1de3a96cf2418b7c06b8e53fec893fa90d",
+      "screen": "dev.zythis.coppermine.client.SurveyClient$SurveyScreen"
+    },
+    "bill": {
+      "tick": 6077,
+      "sha256": "e679243599574d79c49d5bd333dec7f101c806c1da236edf7384ae0423bd8c0f",
+      "screen": "dev.zythis.coppermine.client.SchematicScreen"
+    },
+    "optional": {
+      "tick": 6077,
+      "sha256": "41b52a328a162e0affc44fd199f6ac35818c6998ed189028601e5eb33d313873",
+      "screen": "dev.zythis.coppermine.client.SchematicScreen"
+    },
+    "print": {
+      "tick": 6077,
+      "sha256": "71f2f06b255b38cedf47962578ff62d261f5ba6a56fc7772073067d0bc8d89dd",
+      "screen": "dev.zythis.coppermine.client.SchematicScreen"
+    },
+    "removed": {
+      "tick": 6605,
+      "sha256": "8a28900b63c4c05c920faf27880af60e1c600ba54b2b374b53d13c5a6fed9aa0",
+      "screen": "dev.zythis.coppermine.client.VillageBoardScreen"
+    },
+    "high-target": {
+      "tick": 6989,
+      "sha256": "f04ebaddd50f1ac1cc936fa11e84330a4c1b39152e489e81bf147eabbd21407e",
+      "screen": null
+    },
+    "fitted": {
+      "tick": 7141,
+      "sha256": "d33c60edccbb23305c037d3440fe6872b6d9ea888e1acc475417472e4a367153",
+      "screen": "dev.zythis.coppermine.client.VillageBoardScreen"
+    },
+    "final-streetwide": {
+      "tick": 7550,
+      "sha256": "86c7d48b95e31ce4240ceed7a020149f0863f437dd3d502c186ff785c6d70ca2",
+      "screen": null
+    },
+    "final-street": {
+      "tick": 7585,
+      "sha256": "349af9f93a7d2e33d537e18d21560bb036ba741d9dd6c882c48caf1e97036b82",
+      "screen": null
+    },
+    "final-under": {
+      "tick": 7657,
+      "sha256": "85d4009c8f84176485e220a50a0c026ee885a17484e86cba9474d2f545e321d4",
+      "screen": null
+    },
+    "evening": {
+      "tick": 7787,
+      "sha256": "7f763ee88e1c405d3dee629b81c49832257fa98db4e097ebd1179147bf483cd0",
+      "screen": null
+    },
+    "canvas-before": {
+      "tick": 1888,
+      "sha256": "7e24738d7a1e18cbc8a5ea5d792ec22c06324728d82b9190b3985df43d3cfc1c",
+      "screen": null
+    },
+    "canvas-old-eye": {
+      "tick": 1966,
+      "sha256": "5c5a8515a46fb179eef74e829296bb9c789975dc74a483b91efecd30f4b04e1f",
+      "screen": null
+    },
+    "canvas-after-streetwide": {
+      "tick": 8237,
+      "sha256": "c8b905270f51715c67760ae37f94b9a9bb36f2701d9c9bf67afc8de8c282e6c6",
+      "screen": null
+    },
+    "canvas-after-under": {
+      "tick": 8348,
+      "sha256": "26b08bbbeea1cfd5edf2349969f2bfe9f69d4db9c1c05df1edd38f5b56ba4fcc",
+      "screen": null
+    },
+    "canvas-fitted": {
+      "tick": 8428,
+      "sha256": "e8f76aeba70a690e28bf6c9e077c05ac82f268d0bf71e463819d8ed492716d3e",
+      "screen": "dev.zythis.coppermine.client.VillageBoardScreen"
+    },
+    "canvas-table": {
+      "tick": 8585,
+      "sha256": "1f4f3a42e3ab8bde623b8445b7a1c7d044259646a76f55927d3c516710bac46e",
+      "screen": "dev.zythis.coppermine.client.SurveyClient$SurveyScreen"
+    },
+    "canvas-stack-streetwide": {
+      "tick": 10958,
+      "sha256": "06df4bd18b015de108f182b32708d79c34f23cd23d03b95c20d7edcdb700d3ae",
+      "screen": null
+    },
+    "canvas-stack-eye": {
+      "tick": 11032,
+      "sha256": "71e9c0961cd6cb5ace4c80c974c7f7d327bfa4687b71dfb208017a2930dc93c5",
+      "screen": null
+    },
+    "visitors": {
+      "tick": 9798,
+      "sha256": "34f97aa5796c1123908bd5b5b98fb9cd83d8ac547684b93a4d2a5b1e00d138a4",
+      "screen": null
+    },
+    "party1": {
+      "tick": 10387,
+      "sha256": "a7ab8f97999b38942640a961796b5e88aa7d296023b6f8e749fa51e76d6b396a",
+      "screen": null
+    }
+  }
+}
