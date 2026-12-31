@@ -1,0 +1,45 @@
+# Workshop drives · directed engineering checks for #887
+
+Contains answers. Keep separate from discovery trials. Tested on December 30 Central, with a disposable NeoForge 21.1.268 dedicated server, Create 6.0.10 and a matching McBotty client at 1280 × 800, GUI scale 2. The operator staged buildings, replacement parts, player position and one ingredient. The Survival player used the actual Smart Omni-Tool without an Engineering attachment, selected the guide, loaded the Depot and finished each tier through the normal UI. This checks a retrofit on a claimed building. It does not measure unaided discovery, crafting cost or earning progression. The wrench changes in #891 are separate.
+
+| Build | Commit | Coppermine jar SHA-256 |
+|---|---|---|
+| Main after #892 | `280c3275dcc0e0c3c22bdbc4953f9af830289e47` | `587fa751477106421cee7bee2ac45b41d5682497a93b2f6c45980b026935a478` |
+| Local release package | `e7a8d172144181faf18a9e4ffddf92b8bcd9f902` | `2c30257d5d0982b156378182157669a8b903ef597d01c74263b2422058a77d85` |
+
+## Carry a saved guide across versions
+
+Use a claimed Pressing House facing south. Our starting corner was (32, −60, 32), building 79dfa487. On #892, select the Tier II guide, install the water drive and leave the Depot empty. Choose Test once. Reopen with Shift + Use on the press. [All 89 cells kept, waiting for pressing](waiting887.png). Stop the server cleanly and keep a disposable copy here. On the old build [just the correctly aligned 2× box](pre887-gear.png) drives the press at 16 RPM but fails inspection. The old basic mill experiment also left water outside the race, so its extra blocked square does not establish a machine fault.
+
+Load the saved Testing copy on the candidate. Keep the original press, Depot and cogs. For each row reopen the guide. Wait for the network to settle after fitting a part. Read the press Speed and the hub Network Stress and Capacity. The sign below is Create's signed shaft speed. In overload the network may still carry theoretical speed in NBT, so check actual stopped motion and the server refusal too.
+
+| Drive at (27, −58, 34) | Connection at (28, −58, 34) | Press RPM | Load / available SU | Server and guide |
+|---|---|---:|---:|---|
+| Wheel | X shaft | −8 | 64 / 256 | [Ready](post887-stock.png) |
+| Wheel | 2× HIGH west | +4 | 32 / 256 | [Blocked, HIGH east required. No purchase](post887-wrong.png) |
+| Wheel | 2× HIGH east | +16 | 128 / 256 | [Ready](post887-geared2.png) |
+| Wheel | 8× HIGH east | stopped | 512 / 256 | [Overload, Finish disabled](post887-over.png) |
+| Compact at 32 | X shaft | −32 | 256 / 1,024 | [Ready](post887-compact.png) |
+| Compact at 32 | 2× HIGH east | +64 | 512 / 1,024 | [Ready](post887-both.png) |
+
+A direct command flip of the powered gearbox left an empty cell on one attempt. The guide marked it missing. For the geared row above I disconnected it, fitted HIGH east, restored the wheel and waited for flow. Command replacement is not a wrench test.
+
+[Installed drive](post887-drive.png). Collect the old source, dam the old outlet at (27, −59, 33) and place a full block at (26, −59, 35). Put a bottom cobblestone stair at (26, −59, 34) facing west. Waterlog it. The back closes the lot edge and the current runs east under the mill. Set the mill to 32 RPM **before** connecting the 2× box. The stock gear pair stays where it was.
+
+## Finish and restart
+
+1. Finish II with the Depot still empty and no production. The legacy proof markers cleared from the press and Depot. Open Guide all for III. Supply one copper ingot and use it on top of the Depot. The press recorded one operation and the Depot held one Copper Sheet. The new outlet transferred that sheet to the front barrel at (31, −59, 32). No selected sample filter or new ordered run was required.
+2. Stage the remaining additions following the existing guide. [III kept 142](post887-auto.png). Finish, then fit the rear Project Table and Press Golem on a separate 64 RPM sealed drive. [IV kept 181](post887-four.png). Finish and add the assembly dock, another independent drive and the hammer detail. Leave both workers without orders.
+3. Stop the server cleanly with the Tier V guide active. Restart the dedicated server and reconnect. [V kept 190, Finish available](post887-restart.png). Confirm the same building ID and choose Finish once. The original mill retained 32 RPM. The press ran at +64 RPM, 512 of 1,024 SU. The front barrel still held one sheet.
+4. Replace the inlet stair with stone. [Clockworks paused](post887-stopped.png), the guide named the cell and axis, and press speed fell to zero. Restore water. With just the shaft the press returned to −32 RPM at 256 SU. Refit the 2× gearbox. [Working at Tier V](post887-vboth.png), +64 RPM, 512 SU. The same sheet remained in the barrel throughout.
+
+## Automated replay
+
+On the candidate use a private test world and select these batches with the repository's focused GameTest procedure.
+
+```text
+construction_workshops,mill_routes,mill_upgrade,starter_workshops,workshop_tiers,workshop_upgrades,workshop_drives,press_clockworks,sawmill_stock
+All 137 required tests passed :)
+```
+
+The 33 added cases are in `workshop_drives:0`. The 26 fan cases each run four cardinal houses, alongside two existing stock cases. They check actual current and treatment, goods, guard removal, interruption or reversal and recovery. The other seven cover press controls and preservation with the construction worker, delivery behind four saws, the mixer threshold, both upper mill routes, a geared floor mill and the fifteen real Clockmaker strokes at all four bearings. A legitimate salvage roll counts as a completed assembly attempt. The authored routes use Depots, funnels, chutes and hoppers. No moving conveyor-belt segment is coupled to the replaced shafts. The press production hook uses Create's belt-processing path over the Depot.
