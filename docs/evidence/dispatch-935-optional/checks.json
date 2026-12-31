@@ -1,0 +1,623 @@
+[
+  {
+    "label": "change difficulty",
+    "values": [
+      [
+        "coppermine difficulty set expert",
+        [
+          "Queued expert for this world. Recipes and shop stay on normal until the server restarts or you reopen the world. /reload keeps the current profile."
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "active mode",
+    "values": [
+      [
+        "coppermine difficulty",
+        [
+          "Industry • expert — Specialized production lines and restricted replacements",
+          "Use JEI and the Project Table for current recipes. Quest examples use Normal. Check /coppermine shop parts for live prices and production counts.",
+          "easy — Direct assemblies and replacement parts",
+          "normal — Working machines and an XP shop for proven parts",
+          "extreme — Factory-scale assemblies and volume-based shop access",
+          "/coppermine difficulty set <mode> • restart to apply, or cancel before restart."
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "expert parts",
+    "values": [
+      [
+        "item replace block 0 80 2 container.0 with coppermine:cobble_crucible",
+        [
+          "Replaced a slot at 0, 80, 2 with [Cobble Crucible]"
+        ]
+      ],
+      [
+        "item replace block 0 80 2 container.1 with coppermine:deepslate_crucible_core",
+        [
+          "Replaced a slot at 0, 80, 2 with [Deepslate Crucible Core]"
+        ]
+      ],
+      [
+        "item replace block 0 80 2 container.2 with coppermine:cobble_crucible",
+        [
+          "Replaced a slot at 0, 80, 2 with [Cobble Crucible]"
+        ]
+      ],
+      [
+        "item replace block 0 80 2 container.3 with create:gearbox",
+        [
+          "Replaced a slot at 0, 80, 2 with [Gearbox]"
+        ]
+      ],
+      [
+        "item replace block 0 80 2 container.4 with coppermine:paired_roll_crusher",
+        [
+          "Replaced a slot at 0, 80, 2 with [Paired Roll Crusher]"
+        ]
+      ],
+      [
+        "item replace block 0 80 2 container.5 with coppermine:quarry_refinery",
+        [
+          "Replaced a slot at 0, 80, 2 with [Quarry Refinery]"
+        ]
+      ],
+      [
+        "item replace block 0 80 2 container.6 with coppermine:pressure_frame",
+        [
+          "Replaced a slot at 0, 80, 2 with [Pressure Frame]"
+        ]
+      ],
+      [
+        "item replace block 0 80 2 container.7 with coppermine:tool_drive_bearing",
+        [
+          "Replaced a slot at 0, 80, 2 with [Geared Tool Bearing]"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "before lessons",
+    "values": {
+      "quarry/mill_trial": [
+        "Test failed"
+      ],
+      "quarry/roll_trial": [
+        "Test failed"
+      ],
+      "quarry/crusher_grit": [
+        "Test failed"
+      ],
+      "quarry/quarry_fines": [
+        "Test failed"
+      ],
+      "quarry/made_refinery_works": [
+        "Test failed"
+      ],
+      "quarry/made_advanced_refinery": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "label": "stage milling",
+    "values": [
+      [
+        "advancement grant @s only coppermine:quarry/mill_trial",
+        [
+          "Coppermine  Builder’s ledger opened. Crafting, Project Table work, building and machine milestones advance your rank. Check /coppermine build.",
+          "Granted the advancement coppermine:quarry/mill_trial to Dev",
+          "New Project Table plan · Milling Column"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "stage crushing",
+    "values": [
+      [
+        "advancement grant @s only coppermine:quarry/roll_trial",
+        [
+          "Granted the advancement coppermine:quarry/roll_trial to Dev",
+          "New Project Table plans · Paired Roll Crusher, Quarry Refinery, Twin-source Refinery Works"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "only lessons",
+    "values": {
+      "quarry/mill_trial": [
+        "Test passed, count: 1"
+      ],
+      "quarry/roll_trial": [
+        "Test passed, count: 1"
+      ],
+      "quarry/crusher_grit": [
+        "Test failed"
+      ],
+      "quarry/quarry_fines": [
+        "Test failed"
+      ],
+      "quarry/made_refinery_works": [
+        "Test failed"
+      ],
+      "quarry/made_advanced_refinery": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "label": "fabrication feedback",
+    "values": [
+      "Coppermine  Building rank 2/40 · Joiner. Base dividend chance: 1 in 13; standard dividends pay up to 8 XP. Your lifetime practice also funds skill talents and masteries."
+    ]
+  },
+  {
+    "label": "fabricated",
+    "values": {
+      "items": [],
+      "xp": 32,
+      "game": "survival"
+    }
+  },
+  {
+    "label": "after craft",
+    "values": {
+      "quarry/mill_trial": [
+        "Test passed, count: 1"
+      ],
+      "quarry/roll_trial": [
+        "Test passed, count: 1"
+      ],
+      "quarry/crusher_grit": [
+        "Test failed"
+      ],
+      "quarry/quarry_fines": [
+        "Test failed"
+      ],
+      "quarry/made_refinery_works": [
+        "Test passed, count: 1"
+      ],
+      "quarry/made_advanced_refinery": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "label": "grid",
+    "values": [
+      [
+        "data get block 0 80 2 Items",
+        [
+          "0, 80, 2 has the following block data: []"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "Expert shop",
+    "values": [
+      [
+        "coppermine shop buy refinery_works",
+        [
+          "Factory only on expert. Check JEI for production routes."
+        ]
+      ],
+      [
+        "coppermine shop buy advanced_refinery",
+        [
+          "Factory only on expert. Check JEI for production routes."
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "drawer",
+    "values": [
+      [
+        "data get block 0 80 2 TableDrawerGroups",
+        [
+          "0, 80, 2 has the following block data: [{Type: {count: 1, id: \"coppermine:refinery_works\"}, Slot: 9, Quantity: 1}]"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "readback",
+    "values": {
+      "items": [],
+      "xp": 32,
+      "game": "survival"
+    }
+  },
+  {
+    "label": "staged quest parents",
+    "values": [
+      [
+        "ftbquests change_progress @s complete 6C09A45D41FA7D81",
+        [
+          "Progress has been changed!"
+        ]
+      ],
+      [
+        "ftbquests change_progress @s complete 55E912DCCE879893",
+        [
+          "Progress has been changed!"
+        ]
+      ],
+      [
+        "ftbquests change_progress @s complete 006D9ECD24452ED8",
+        [
+          "Progress has been changed!"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "machines",
+    "values": [
+      [
+        "data get block 4 80 2 Speed",
+        [
+          "4, 80, 2 has the following block data: -64.0f"
+        ]
+      ],
+      [
+        "data get block 8 80 2 Speed",
+        [
+          "8, 80, 2 has the following block data: 128.0f"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "charges",
+    "values": {
+      "items": [
+        {
+          "empty": false,
+          "id": "minecraft:cobbled_deepslate",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "minecraft:cobblestone",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "xp": 32,
+      "game": "survival"
+    }
+  },
+  {
+    "label": "after staged parents",
+    "values": {
+      "quarry/mill_trial": [
+        "Test passed, count: 1"
+      ],
+      "quarry/roll_trial": [
+        "Test passed, count: 1"
+      ],
+      "quarry/crusher_grit": [
+        "Test failed"
+      ],
+      "quarry/quarry_fines": [
+        "Test failed"
+      ],
+      "quarry/made_refinery_works": [
+        "Test passed, count: 1"
+      ],
+      "quarry/made_advanced_refinery": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "label": "grit response",
+    "values": [
+      "Coppermine  Optional Works run · Stay within 8 blocks while the rolls turn cobbled deepslate into redstone grit.",
+      "Coppermine  Works run signed · Redstone grit from the Paired Roll Crusher."
+    ]
+  },
+  {
+    "label": "grit state",
+    "values": [
+      [
+        "data get block 4 80 2",
+        [
+          "4, 80, 2 has the following block data: {Speed: -64.0f, Network: {Capacity: 1048576.0f, Size: 2, AddedStress: 16.0f, Id: 1374389542992L, Stress: 1024.0f}, x: 4, y: 80, z: 2, RollStock: {Products: [{count: 1, id: \"coppermine:redstone_grit\"}, {count: 1, id: \"minecraft:gravel\"}]}, id: \"coppermine:paired_roll_crusher\", NeoForgeData: {VillageProduction: {crushing: 1L, Dimension: \"minecraft:overworld\", Stamp: PRODUCTION_STAMP, Position: 1099511636048L}}, Source: [I; 5, 80, 2]}"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "after grit",
+    "values": {
+      "quarry/crusher_grit": [
+        "Test passed, count: 1"
+      ],
+      "quarry/quarry_fines": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "label": "after roll",
+    "values": {
+      "items": [
+        {
+          "empty": false,
+          "id": "minecraft:cobblestone",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "xp": 32,
+      "game": "survival"
+    }
+  },
+  {
+    "label": "quarry response",
+    "values": [
+      "Coppermine  Optional Works run · Stay within 8 blocks. Run Full line without a mesh and leave room for iron, copper and zinc fines.",
+      "Coppermine  Works run signed · Iron, copper and zinc fines from the Quarry."
+    ]
+  },
+  {
+    "label": "quarry state",
+    "values": [
+      [
+        "data get block 8 80 2",
+        [
+          "8, 80, 2 has the following block data: {CopperlineRefiner: {Items: [{count: 1, Slot: 0b, id: \"coppermine:iron_fines\"}, {count: 1, Slot: 1b, id: \"coppermine:copper_fines\"}, {count: 1, Slot: 2b, id: \"coppermine:zinc_fines\"}, {count: 1, Slot: 3b, id: \"coppermine:clay_dust\"}, {count: 1, Slot: 4b, id: \"coppermine:coal_dust\"}], Overflow: \"EXCESS\"}, Speed: 128.0f, Network: {Capacity: 2097152.0f, Size: 2, AddedStress: 24.0f, Id: 1924145356880L, Stress: 3072.0f}, x: 8, y: 80, z: 2, id: \"coppermine:quarry_refinery\", NeoForgeData: {VillageProduction: {Dimension: \"minecraft:overworld\", Stamp: PRODUCTION_STAMP, Position: 2199023263824L, refining: 1L}}, Source: [I; 7, 80, 2]}"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "after quarry",
+    "values": {
+      "quarry/crusher_grit": [
+        "Test passed, count: 1"
+      ],
+      "quarry/quarry_fines": [
+        "Test passed, count: 1"
+      ]
+    }
+  },
+  {
+    "label": "after both",
+    "values": {
+      "items": [],
+      "xp": 32,
+      "game": "survival"
+    }
+  },
+  {
+    "label": "before reward clicks",
+    "values": {
+      "items": [],
+      "xp": 32,
+      "game": "survival"
+    }
+  },
+  {
+    "label": "grit-paid",
+    "values": {
+      "items": [],
+      "xp": 32,
+      "game": "survival"
+    }
+  },
+  {
+    "label": "after redstone",
+    "values": [
+      [
+        "data get entity @s \"neoforge:attachments\".\"curios:inventory\".Curios[].StacksHandler.Stacks.Items[].components.\"minecraft:custom_data\".Stock",
+        [
+          "Dev has the following entity data: [{Type: {count: 1, id: \"minecraft:torch\"}, Slot: 0, Quantity: 4}, {Type: {count: 1, id: \"minecraft:cobblestone\"}, Slot: 1, Quantity: 4}, {Type: {count: 1, id: \"minecraft:redstone\"}, Slot: 2, Quantity: 4}]"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "after redstone",
+    "values": {
+      "items": [],
+      "xp": 32,
+      "game": "survival"
+    }
+  },
+  {
+    "label": "after mesh",
+    "values": [
+      [
+        "data get entity @s \"neoforge:attachments\".\"curios:inventory\".Curios[].StacksHandler.Stacks.Items[].components.\"minecraft:custom_data\".Stock",
+        [
+          "Dev has the following entity data: [{Type: {count: 1, id: \"minecraft:torch\"}, Slot: 0, Quantity: 4}, {Type: {count: 1, id: \"minecraft:cobblestone\"}, Slot: 1, Quantity: 4}, {Type: {count: 1, id: \"minecraft:redstone\"}, Slot: 2, Quantity: 4}, {Type: {count: 1, id: \"coppermine:iron_mesh\"}, Slot: 3, Quantity: 1}]"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "after mesh",
+    "values": {
+      "items": [],
+      "xp": 32,
+      "game": "survival"
+    }
+  },
+  {
+    "label": "after repeat",
+    "values": [
+      [
+        "data get entity @s \"neoforge:attachments\".\"curios:inventory\".Curios[].StacksHandler.Stacks.Items[].components.\"minecraft:custom_data\".Stock",
+        [
+          "Dev has the following entity data: [{Type: {count: 1, id: \"minecraft:torch\"}, Slot: 0, Quantity: 4}, {Type: {count: 1, id: \"minecraft:cobblestone\"}, Slot: 1, Quantity: 4}, {Type: {count: 1, id: \"minecraft:redstone\"}, Slot: 2, Quantity: 4}, {Type: {count: 1, id: \"coppermine:iron_mesh\"}, Slot: 3, Quantity: 1}]"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "after repeat",
+    "values": {
+      "items": [],
+      "xp": 32,
+      "game": "survival"
+    }
+  },
+  {
+    "label": "switch",
+    "values": [
+      [
+        "coppermine difficulty set normal",
+        [
+          "Queued normal for this world. Recipes and shop stay on expert until the server restarts or you reopen the world. /reload keeps the current profile."
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "mode",
+    "values": [
+      [
+        "coppermine difficulty",
+        [
+          "Industry • normal — Working machines and an XP shop for proven parts",
+          "Use JEI and the Project Table for current recipes. Quest examples use Normal. Check /coppermine shop parts for live prices and production counts.",
+          "easy — Direct assemblies and replacement parts",
+          "expert — Specialized production lines and restricted replacements",
+          "extreme — Factory-scale assemblies and volume-based shop access",
+          "/coppermine difficulty set <mode> • restart to apply, or cancel before restart."
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "after relog",
+    "values": {
+      "quarry/mill_trial": [
+        "Test passed, count: 1"
+      ],
+      "quarry/roll_trial": [
+        "Test passed, count: 1"
+      ],
+      "quarry/crusher_grit": [
+        "Test passed, count: 1"
+      ],
+      "quarry/quarry_fines": [
+        "Test passed, count: 1"
+      ],
+      "quarry/made_refinery_works": [
+        "Test passed, count: 1"
+      ],
+      "quarry/made_advanced_refinery": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "label": "after mode change and repeat",
+    "values": [
+      [
+        "data get entity @s \"neoforge:attachments\".\"curios:inventory\".Curios[].StacksHandler.Stacks.Items[].components.\"minecraft:custom_data\".Stock",
+        [
+          "Dev has the following entity data: [{Type: {count: 1, id: \"minecraft:torch\"}, Slot: 0, Quantity: 4}, {Type: {count: 1, id: \"minecraft:cobblestone\"}, Slot: 1, Quantity: 4}, {Type: {count: 1, id: \"minecraft:redstone\"}, Slot: 2, Quantity: 4}, {Type: {count: 1, id: \"coppermine:iron_mesh\"}, Slot: 3, Quantity: 1}]"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "after mode change and repeat",
+    "values": {
+      "items": [],
+      "xp": 32,
+      "game": "survival"
+    }
+  },
+  {
+    "label": "before more shop probes",
+    "values": [
+      [
+        "coppermine shop buy advanced_refinery",
+        [
+          "Personally fabricate an Advanced Refinery."
+        ]
+      ],
+      [
+        "coppermine shop buy refinery_works",
+        [
+          "This parcel costs 384 XP. Your balance is 32 XP."
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "staged XP",
+    "values": [
+      [
+        "experience add @s 352 points",
+        [
+          "Gave 352 experience points to Dev"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "Normal purchase",
+    "values": [
+      [
+        "coppermine shop buy advanced_refinery",
+        [
+          "Personally fabricate an Advanced Refinery."
+        ]
+      ],
+      [
+        "coppermine shop buy refinery_works",
+        [
+          "Received 1 × Twin-source Refinery Works for 384 XP. You have 0 XP left."
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "normal delivery",
+    "values": [
+      [
+        "data get entity @s \"neoforge:attachments\".\"curios:inventory\".Curios[].StacksHandler.Stacks.Items[].components.\"minecraft:custom_data\".Stock",
+        [
+          "Dev has the following entity data: [{Type: {count: 1, id: \"minecraft:torch\"}, Slot: 0, Quantity: 4}, {Type: {count: 1, id: \"minecraft:cobblestone\"}, Slot: 1, Quantity: 4}, {Type: {count: 1, id: \"minecraft:redstone\"}, Slot: 2, Quantity: 4}, {Type: {count: 1, id: \"coppermine:iron_mesh\"}, Slot: 3, Quantity: 1}]"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "normal delivery",
+    "values": {
+      "items": [
+        {
+          "empty": false,
+          "id": "coppermine:refinery_works",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 0
+        }
+      ],
+      "xp": 0,
+      "game": "survival"
+    }
+  }
+]

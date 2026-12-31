@@ -1,0 +1,243 @@
+{
+  "normal": {
+    "cells": 6,
+    "ingredients": {
+      "pattern": [
+        "CDC",
+        "GRQ"
+      ],
+      "key": {
+        "C": {
+          "item": "coppermine:cobble_crucible"
+        },
+        "D": {
+          "item": "coppermine:deepslate_crucible_core"
+        },
+        "G": {
+          "item": "create:gearbox"
+        },
+        "R": {
+          "item": "coppermine:paired_roll_crusher"
+        },
+        "Q": {
+          "item": "coppermine:quarry_refinery"
+        }
+      },
+      "result": {
+        "id": "coppermine:refinery_works"
+      }
+    },
+    "lessons": [
+      "quarry_mill",
+      "quarry_rolls"
+    ],
+    "cardsChecked": 297,
+    "rewards": [
+      {
+        "id": "36FF527FA0736969",
+        "type": "item",
+        "item": {
+          "id": "minecraft:redstone",
+          "count": 1
+        },
+        "count": 4,
+        "team_reward": true
+      },
+      {
+        "id": "1150C9CF60D48B0C",
+        "type": "item",
+        "item": {
+          "id": "coppermine:iron_mesh",
+          "count": 1
+        },
+        "count": 1,
+        "team_reward": true
+      }
+    ]
+  },
+  "easy": {
+    "cells": 6,
+    "ingredients": {
+      "pattern": [
+        "CDC",
+        "GRQ"
+      ],
+      "key": {
+        "C": {
+          "item": "coppermine:cobble_crucible"
+        },
+        "D": {
+          "item": "coppermine:deepslate_crucible_core"
+        },
+        "G": {
+          "item": "create:gearbox"
+        },
+        "R": {
+          "item": "coppermine:paired_roll_crusher"
+        },
+        "Q": {
+          "item": "coppermine:quarry_refinery"
+        }
+      },
+      "result": {
+        "id": "coppermine:refinery_works"
+      }
+    },
+    "lessons": [
+      "quarry_mill",
+      "quarry_rolls"
+    ],
+    "cardsChecked": 297,
+    "rewards": [
+      {
+        "id": "36FF527FA0736969",
+        "type": "item",
+        "item": {
+          "id": "minecraft:redstone",
+          "count": 1
+        },
+        "count": 4,
+        "team_reward": true
+      },
+      {
+        "id": "1150C9CF60D48B0C",
+        "type": "item",
+        "item": {
+          "id": "coppermine:iron_mesh",
+          "count": 1
+        },
+        "count": 1,
+        "team_reward": true
+      }
+    ]
+  },
+  "expert": {
+    "cells": 8,
+    "ingredients": {
+      "pattern": [
+        "CDC",
+        "GRQ",
+        "FB "
+      ],
+      "key": {
+        "C": {
+          "item": "coppermine:cobble_crucible"
+        },
+        "D": {
+          "item": "coppermine:deepslate_crucible_core"
+        },
+        "G": {
+          "item": "create:gearbox"
+        },
+        "R": {
+          "item": "coppermine:paired_roll_crusher"
+        },
+        "Q": {
+          "item": "coppermine:quarry_refinery"
+        },
+        "F": {
+          "item": "coppermine:pressure_frame"
+        },
+        "B": {
+          "item": "coppermine:tool_drive_bearing"
+        }
+      },
+      "result": {
+        "id": "coppermine:refinery_works"
+      }
+    },
+    "lessons": [
+      "quarry_mill",
+      "quarry_rolls"
+    ],
+    "cardsChecked": 297,
+    "rewards": [
+      {
+        "id": "36FF527FA0736969",
+        "type": "item",
+        "item": {
+          "id": "minecraft:redstone",
+          "count": 1
+        },
+        "count": 4,
+        "team_reward": true
+      },
+      {
+        "id": "1150C9CF60D48B0C",
+        "type": "item",
+        "item": {
+          "id": "coppermine:iron_mesh",
+          "count": 1
+        },
+        "count": 1,
+        "team_reward": true
+      }
+    ]
+  },
+  "extreme": {
+    "cells": 9,
+    "ingredients": {
+      "pattern": [
+        "CDC",
+        "GRQ",
+        "FBT"
+      ],
+      "key": {
+        "C": {
+          "item": "coppermine:cobble_crucible"
+        },
+        "D": {
+          "item": "coppermine:deepslate_crucible_core"
+        },
+        "G": {
+          "item": "create:gearbox"
+        },
+        "R": {
+          "item": "coppermine:paired_roll_crusher"
+        },
+        "Q": {
+          "item": "coppermine:quarry_refinery"
+        },
+        "F": {
+          "item": "coppermine:frame_bank"
+        },
+        "B": {
+          "item": "coppermine:tool_drive_bearing"
+        },
+        "T": {
+          "item": "coppermine:regulator_bank"
+        }
+      },
+      "result": {
+        "id": "coppermine:refinery_works"
+      }
+    },
+    "lessons": [
+      "quarry_mill",
+      "quarry_rolls"
+    ],
+    "cardsChecked": 297,
+    "rewards": [
+      {
+        "id": "36FF527FA0736969",
+        "type": "item",
+        "item": {
+          "id": "minecraft:redstone",
+          "count": 1
+        },
+        "count": 4,
+        "team_reward": true
+      },
+      {
+        "id": "1150C9CF60D48B0C",
+        "type": "item",
+        "item": {
+          "id": "coppermine:iron_mesh",
+          "count": 1
+        },
+        "count": 1,
+        "team_reward": true
+      }
+    ]
+  }
+}
