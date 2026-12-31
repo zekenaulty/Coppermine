@@ -2033,7 +2033,7 @@
   "pistol.coppermine.rank": "Flintlock rank %s/%s",
   "pistol.coppermine.practice": "Practice %s/%s · earned by successful hostile hits",
   "pistol.coppermine.practice_mastered": "Practice %s · Flintlock mastery",
-  "pistol.coppermine.investments": "Investments %s/%s · fittings %s/%s",
+  "pistol.coppermine.investments": "Stat investments %s · fittings %s/%s",
   "pistol.coppermine.fitted": "Fitted: %s",
   "pistol.coppermine.repair": "%s restores %s wear in a crafting grid or at Equipment.",
   "pistol.coppermine.fitting.barrel": "Reinforced Barrel",

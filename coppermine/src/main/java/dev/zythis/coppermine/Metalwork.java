@@ -112,6 +112,10 @@ public final class Metalwork {
     }
     private static String key(Item item){return BuiltInRegistries.ITEM.getKey(item).toString();}
 
+    /** Armor and firearms credit each material on its own (#740, #899). Accessories keep one shared limit. */
+    public static boolean independent(ItemStack stack){
+        return stack.getItem() instanceof EquipmentContent.Armor||PistolProgression.is(stack);
+    }
     // Legacy armor and pistol bonuses keep their original value. Core-only payments never enter this ledger.
     public record Bonus(int legacy,int durability,int enchantability,float damage,double armor,double toughness){}
     static double weight(CompoundTag data,String id,int count){
@@ -123,8 +127,8 @@ public final class Metalwork {
         boolean pistol=PistolProgression.is(stack);
         var data=pistol?PistolProgression.data(stack):EquipmentProgress.data(stack);
         var gains=data.getCompound("MetalBonuses");
-        int legacy=pistol?PistolProgression.investments(stack):EquipmentProgress.originalUnits(data);
-        var credits=stack.getItem() instanceof EquipmentContent.Armor?ArmorInvestments.credits(data):null;
+        int legacy=pistol?PistolProgression.originalInvestments(data):EquipmentProgress.originalUnits(data);
+        var credits=independent(stack)?ArmorInvestments.credits(data):null;
         var keys=gains.getAllKeys();
         if(credits!=null&&!credits.isEmpty()){
             // Keep old arithmetic order. Add new materials in stable order, including across reloads.
@@ -175,23 +179,23 @@ public final class Metalwork {
         var m=OmniMaterial.of(material);
         if(m==null)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOT_MATERIAL,0);
         boolean pistol=PistolProgression.is(stack);
-        boolean armor=stack.getItem() instanceof EquipmentContent.Armor;
-        int units=pistol?PistolProgression.investments(stack):armor?0:EquipmentProgress.units(stack);
-        int cap=pistol?PistolProgression.MAX_INVESTMENTS:EquipmentProgress.MAX_INVESTMENTS;
+        boolean independent=independent(stack);
+        int units=independent?0:EquipmentProgress.units(stack);
+        int cap=EquipmentProgress.MAX_INVESTMENTS;
         int paid=paid(stack,item);
         boolean candidate=candidate(stack,item);
         int needed=candidate?m.core().get().units():0;
         int rank=candidate?requiredRank(stack,item):0;
         boolean coreProgress=candidate&&paid<needed;
-        if(armor&&paid==Integer.MAX_VALUE)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
-        if(!armor&&units>=cap&&!coreProgress)return ToolmakingMenu.Plan.says(ToolmakingMenu.AT_MAX,cap);
+        if(independent&&paid==Integer.MAX_VALUE)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
+        if(!independent&&units>=cap&&!coreProgress)return ToolmakingMenu.Plan.says(ToolmakingMenu.AT_MAX,cap);
         int cost=cost(paid);
         var out=stack.copyWithCount(1);
         var data=pistol?PistolProgression.data(out):EquipmentProgress.data(out);
         String ledger=pistol?"Metals":"Investments";
         var payments=data.getCompound(ledger);
         payments.putInt(key(item),paid+1);data.put(ledger,payments);
-        if(!armor&&units<cap){
+        if(!independent&&units<cap){
             var gains=data.getCompound("MetalBonuses");
             if(paid>0&&!gains.contains(key(item))){
                 var offsets=data.getCompound("MetalOffsets");
@@ -200,7 +204,7 @@ public final class Metalwork {
             }
             gains.putInt(key(item),gains.getInt(key(item))+1);
             data.put("MetalBonuses",gains);
-            data.putInt(pistol?"CopperInvestments":"Units",units+1);
+            data.putInt("Units",units+1);
         }
         if(pistol){
             PistolProgression.write(out,data);
@@ -211,7 +215,7 @@ public final class Metalwork {
             EquipmentProgress.promoteEarnedCore(out);
             EquipmentProgress.refreshDurability(out);
         }
-        if(armor){
+        if(independent){
             var credited=ArmorInvestments.credit(out,key(item),paid);
             if(!credited.isEmpty())out=credited;
             else if(!coreProgress)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
