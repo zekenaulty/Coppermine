@@ -184,8 +184,8 @@ public final class VillageBoardGameTests {
             helper.assertTrue(store.status() == VillageBoard.Status.ACTIVE && store.progress().startsWith("Floor corner " + floor.toShortString()),
                 "the active commission's progress was not shown: " + store.progress());
             var walk = listing.find("walk");
-            helper.assertTrue(walk.status() == VillageBoard.Status.BUSY && !walk.notes().isEmpty()
-                    && !VillageBoard.accept(player, village.board(), "walk"), "a second commission opened beside the active one");
+            helper.assertTrue(walk.status() == VillageBoard.Status.AVAILABLE && walk.notes().isEmpty()
+                    && !VillageBoard.accept(player, village.board(), "watch_store"), "wrong job blocked or duplicate store issued");
 
             VillageIndustryGameTests.place(helper, VillageSchematics.get("watch_store"), floor, Rotation.NONE);
             var project = ledger.getCompound(VillageIndustry.ACTIVE);

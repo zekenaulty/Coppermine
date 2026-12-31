@@ -128,7 +128,7 @@ public final class SchematicShelf {
         var ink = inventory.items.stream().filter(s -> s.is(Items.INK_SAC)).findFirst().orElse(ItemStack.EMPTY);
         if (paper.isEmpty() || ink.isEmpty()) return "Carry one paper and one ink sac in your inventory.";
         var issued = Copperline.child(ledger, Blueprints.ISSUED);
-        if (issued.size() + (ledger.contains(Blueprints.PERSONAL) ? 1 : 0) >= MAX_COPIES)
+        if (issued.size() + VillageProjects.all(ledger).filter(e -> e.slot().equals(Blueprints.PERSONAL)).count() >= MAX_COPIES)
             return "Finish a personal copy or void lost sheets.";
         int slot = inventory.getFreeSlot();
         if (slot < 0) return "Make one free inventory slot.";
@@ -145,7 +145,7 @@ public final class SchematicShelf {
         var result = new CompoundTag();
         var ledger = VillageCommissions.ledger(player);
         result.putBoolean("Full", ledger.getCompound(Blueprints.ISSUED).size()
-            + (ledger.contains(Blueprints.PERSONAL) ? 1 : 0) >= MAX_COPIES);
+            + VillageProjects.all(ledger).filter(e -> e.slot().equals(Blueprints.PERSONAL)).count() >= MAX_COPIES);
         var rows = new ListTag();
         for (String source : List.of(Blueprints.LEARNED, SURVEYS)) {
             for (var key : ledger.getCompound(source).getAllKeys().stream().sorted().toList()) {

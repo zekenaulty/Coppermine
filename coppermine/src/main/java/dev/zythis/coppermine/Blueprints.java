@@ -91,11 +91,10 @@ public final class Blueprints {
         return ItemStack.EMPTY;
     }
 
-    static boolean issue(ServerPlayer player, CompoundTag pending, String title) {
-        var previous = VillageCommissions.ledger(player).getCompound(VillageBoard.PENDING);
+    static boolean issue(ServerPlayer player, CompoundTag previous, CompoundTag pending, String title) {
         WorkshopLot.keepIdentity(previous, pending);
         if (!find(player, previous).isEmpty()) {
-            if (!previous.getUUID("Requester").equals(pending.getUUID("Requester"))) {
+            if (!previous.hasUUID("Requester") || !previous.getUUID("Requester").equals(pending.getUUID("Requester"))) {
                 pending.putUUID("Copy", previous.getUUID("Copy"));
                 return true;
             }
@@ -119,7 +118,7 @@ public final class Blueprints {
     }
 
     static boolean occupied(CompoundTag ledger) {
-        return ledger.contains(MillUpgrade.KEY) || PROJECTS.stream().anyMatch(ledger::contains);
+        return VillageProjects.all(ledger).anyMatch(e -> !e.pending());
     }
 
     static boolean access(ServerPlayer player, BlockPos pos) {
@@ -142,13 +141,8 @@ public final class Blueprints {
             Copperline.say(player, "Use your own blueprint on a nearby ground block in survival.");
             return false;
         }
-        if (occupied(data)) {
-            Copperline.say(player, "Finish or recover your current plan first.");
-            return false;
-        }
-        var pending = data.getCompound(VillageBoard.PENDING);
-        if (pending.hasUUID("Copy") && pending.getUUID("Copy").equals(id))
-            return VillageBoard.start(player, ground, facing, sheet) == 1;
+        var pending = VillageProjects.byCopy(data, id, true);
+        if (!pending.isEmpty()) return VillageBoard.start(player, ground, facing, sheet) == 1;
         var issued = data.getCompound(ISSUED);
         var ticket = issued.getCompound(id.toString());
         if (ticket.isEmpty()) {
@@ -162,7 +156,9 @@ public final class Blueprints {
         }
         var plan = ConstructionPlan.read(player.level(), ticket);
         if (plan == null) return false;
+        var occupied = new java.util.HashSet<Long>();
         for (var cell : plan.oriented(facing)) {
+            occupied.add(ground.offset(cell.offset()).asLong());
             if (!access(player, ground.offset(cell.offset()))) {
                 Copperline.say(player, "Load the entire site and check building access. You still have the blueprint.");
                 return false;
@@ -172,12 +168,17 @@ public final class Blueprints {
         if (lot != null) {
             var area = lot.accessible(player, false);
             if (area == null) return false;
+            occupied.addAll(area);
             if (VillageCommissions.Villages.in(player.serverLevel()).overlaps(area)) {
                 Copperline.say(player, "Keep the violet lot clear of completed commissions and workshops.");
                 return false;
             }
         }
-        var plot = Copperline.child(data, PERSONAL);
+        if (VillageProjects.overlaps(player, occupied)) {
+            Copperline.say(player, "Choose a plot clear of your other projects.");
+            return false;
+        }
+        var plot = VillageProjects.start(data, PERSONAL);
         plot.putLong("Ground", ground.asLong());
         plot.putString("Facing", facing.getName());
         plot.putString("Dimension", player.level().dimension().location().toString());
@@ -216,18 +217,28 @@ public final class Blueprints {
     private static void pickUp(PlayerInteractEvent.RightClickBlock event) {
         if (event.getHand() != InteractionHand.MAIN_HAND || !event.getEntity().isShiftKeyDown()
                 || !event.getItemStack().isEmpty() || !(event.getEntity() instanceof ServerPlayer player)) return;
-        var plot = active(VillageCommissions.ledger(player));
-        if (!plot.isEmpty() && !plot.getBoolean("Consumed") && sameWorld(player, plot) && ground(plot).distManhattan(event.getPos()) <= 2) {
-            recover(player);
-            event.setCancellationResult(InteractionResult.SUCCESS);
-            event.setCanceled(true);
-        }
+        var nearby = VillageProjects.all(VillageCommissions.ledger(player)).map(VillageProjects.Entry::data)
+            .filter(p -> p.contains(PAPER) && !p.getBoolean("Consumed") && sameWorld(player, p)
+                && ground(p).distManhattan(event.getPos()) <= 2).limit(2).toList();
+        if (nearby.isEmpty()) return;
+        if (nearby.size() == 1) recover(player, nearby.getFirst());
+        else VillageProjects.list(player);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+        event.setCanceled(true);
     }
 
     static int recover(ServerPlayer player) {
-        if (MillUpgrade.cancel(player)) return 1;
+        var choices = VillageProjects.all(VillageCommissions.ledger(player))
+            .limit(2).toList();
+        if (choices.size() > 1) VillageProjects.list(player);
+        return choices.size() == 1 && !choices.getFirst().pending() ? recover(player, choices.getFirst().data()) : 0;
+    }
+
+    static int recover(ServerPlayer player, CompoundTag plot) {
         var ledger = VillageCommissions.ledger(player);
-        var plot = active(ledger);
+        var entry = VillageProjects.all(ledger).filter(e -> e.data() == plot).findFirst().orElse(null);
+        if (entry == null) return 0;
+        if (entry.upgrade()) return MillUpgrade.cancel(player, plot) ? 1 : 0;
         if (plot.isEmpty() || !VillageCommissions.mayBuild(player)) return 0;
         refresh(player, plot);
         if (!plot.contains(PAPER)) return 0;
@@ -243,12 +254,12 @@ public final class Blueprints {
             CommissionSession.tell(player, "Make one free inventory slot to recover your plan.");
             return 0;
         }
-        if (plot == ledger.getCompound(PERSONAL)) {
+        VillageProjects.remove(ledger, plot);
+        if (entry.slot().equals(PERSONAL)) {
             Copperline.child(ledger, ISSUED).put(ticket.getUUID("Copy").toString(), ticket);
-            ledger.remove(PERSONAL);
         } else {
-            ledger.put(VillageBoard.PENDING, ticket);
-            ledger.remove(plot.contains("Origin") ? VillageIndustry.ACTIVE : VillageCommissions.PROJECT);
+            ticket.remove("ProjectId"); // Old set-aside links must not void a newly recovered sheet.
+            VillageProjects.select(ledger, VillageBoard.PENDING, ticket);
         }
         Copperline.say(player, "Recovered the blueprint. Work already built stays in place.");
         return 1;
@@ -311,7 +322,9 @@ public final class Blueprints {
             if (!level.getWorldBorder().isWithinBounds(pos) || !IntegrationContent.mightModify(player, pos, InteractionHand.MAIN_HAND)) return;
         }
         var ledger = VillageCommissions.ledger(player);
-        if (plot == ledger.getCompound(PERSONAL)) {
+        var entry = VillageProjects.all(ledger).filter(e -> e.data() == plot).findFirst().orElse(null);
+        if (entry == null) return;
+        if (entry.slot().equals(PERSONAL)) {
             String notice = "";
             var family = WorkshopLot.family(ticket);
             var lot = WorkshopLot.of(family, anchor, direction, WorkshopLot.floorMill(ticket));
@@ -330,7 +343,7 @@ public final class Blueprints {
                 String title = family == null ? VillageSchematics.get(key).title() : family.title;
                 notice = CompletedBuilding.complete(player, plot, VillageCommissions.settlementAt(level, anchor), key, title) + "\n";
             }
-            ledger.remove(PERSONAL);
+            VillageProjects.remove(ledger, plot);
             plot.remove(PAPER);
             Copperline.say(player, notice + "Personal build complete.");
         } else {
@@ -357,29 +370,29 @@ public final class Blueprints {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 5 != 0) return;
         var data = VillageCommissions.ledger(player);
         var plot = active(data);
-        if (!plot.isEmpty() && player.tickCount % 20 == 0) refresh(player, plot);
-        boolean anchored = plot.contains(PAPER);
+        if (player.tickCount % 20 == 0) {
+            if (!plot.isEmpty()) refresh(player, plot);
+            VillageProjects.refreshNext(player, data);
+        }
+        var held = copy(player.getMainHandItem(), player.getUUID());
+        if (held == null) held = copy(player.getOffhandItem(), player.getUUID());
         var ticket = new CompoundTag();
-        if (!anchored && data.contains(MillUpgrade.KEY)) {
+        if (held != null) {
+            ticket = VillageProjects.byCopy(data, held, true);
+            if (ticket.isEmpty()) ticket = data.getCompound(ISSUED).getCompound(held.toString());
+        }
+        boolean anchored = ticket.isEmpty() && (plot.contains(PAPER) || data.contains(MillUpgrade.KEY));
+        if (anchored && data.contains(MillUpgrade.KEY)) {
             plot = data.getCompound(MillUpgrade.KEY);
-            anchored = true;
             if (sameWorld(player, plot)) ticket = plot;
-        } else if (anchored) {
-            if (sameWorld(player, plot) && !plot.getBoolean("Built")) ticket = plot.getCompound(PAPER);
-        } else {
-            var id = copy(player.getMainHandItem(), player.getUUID());
-            if (id == null) id = copy(player.getOffhandItem(), player.getUUID());
-            if (id != null) {
-                var pending = data.getCompound(VillageBoard.PENDING);
-                ticket = pending.hasUUID("Copy") && id.equals(pending.getUUID("Copy")) ? pending
-                    : data.getCompound(ISSUED).getCompound(id.toString());
-            }
+        } else if (anchored && sameWorld(player, plot) && !plot.getBoolean("Built")) {
+            ticket = plot.getCompound(PAPER);
         }
         UUID id = ticket.hasUUID("Copy") ? ticket.getUUID("Copy") : null;
         if (id == null && !LAST.containsKey(player)) return;
         var next = new Sent(id, anchored, player.level().dimension().location().toString(),
             anchored ? ground(plot).asLong() : 0, anchored ? facing(plot) : Direction.SOUTH,
-            plot.getString("Layout").equals("legacy_v1"), ticket.getInt("Layer"));
+            anchored && plot.getString("Layout").equals("legacy_v1"), ticket.getInt("Layer"));
         if (next.equals(LAST.get(player))) return;
         var tag = new CompoundTag();
         if (id != null) {

@@ -440,10 +440,8 @@ final class VillageCommissions {
                     paid.remove(old);
                 }
             }
-            for (var field : java.util.List.of(PROJECT, "IndustrialProject")) {
-                var project = data.getCompound(field);
-                if (old.equals(project.getString("Village"))) project.putString("Village", id);
-            }
+            VillageProjects.all(data).filter(e -> e.commission() || e.pending()).map(VillageProjects.Entry::data)
+                .filter(p -> old.equals(p.getString("Village"))).forEach(p -> p.putString("Village", id));
         }
     }
 
@@ -472,10 +470,12 @@ final class VillageCommissions {
         if (town.contains("Island")) Copperline.say(player, "Island village at "
             + BlockPos.of(town.getLong("Island")).toShortString() + " · " + VillageIndustry.progress(town));
         Copperline.say(player, "Village commissions · Village reputation " + reputation + " · " + villager.getName().getString() + " trust " + trust);
+        if (VillageProjects.all(data).findAny().isPresent()) action(player, "[My projects]", "board projects");
         if (data.contains(PROJECT)) {
-            action(player, "[Plan and coordinates]", "plan");
-            action(player, CLAIM, "inspect");
-            action(player, "[Cancel commission]", "cancel");
+            var idArg = " " + new VillageProjects.Entry(PROJECT, data.getCompound(PROJECT)).id();
+            action(player, "[Plan and coordinates]", "plan" + idArg);
+            action(player, CLAIM, "inspect" + idArg);
+            action(player, "[Cancel commission]", "cancel" + idArg);
             return;
         }
         if (VillageIndustry.active(player)) {
@@ -483,7 +483,8 @@ final class VillageCommissions {
             return;
         }
         if (data.contains(VillageBoard.PENDING)) {
-            action(player, "[Set aside my blueprint]", "board cancel");
+            action(player, "[Set aside my blueprint]", "board cancel " + new VillageProjects.Entry(
+                VillageBoard.PENDING, data.getCompound(VillageBoard.PENDING)).id());
             return;
         }
         for (var plan : VillageBlueprint.values()) {
@@ -526,17 +527,13 @@ final class VillageCommissions {
     }
 
     static int accept(ServerPlayer player, VillageBlueprint plan) {
-        if (ledger(player).contains(VillageBoard.PENDING)) {
-            Copperline.say(player, "Use your accepted blueprint or set it aside at the board.");
-            return 0;
-        }
-        return acceptAt(player, plan, player.blockPosition(), player.getDirection());
+        return acceptAt(player, plan, player.blockPosition(), player.getDirection(), new CompoundTag());
     }
 
-    static int acceptAt(ServerPlayer player, VillageBlueprint plan, BlockPos anchor, Direction direction) {
+    static int acceptAt(ServerPlayer player, VillageBlueprint plan, BlockPos anchor, Direction direction, CompoundTag pending) {
         var data = ledger(player);
         var villager = contact(player, data, REACH);
-        if (!mayBuild(player) || villager == null || Blueprints.occupied(data)) {
+        if (!mayBuild(player) || villager == null) {
             Copperline.say(player, "Talk to an adult resident and choose a plot nearby or on the same village island.");
             return 0;
         }
@@ -548,20 +545,20 @@ final class VillageCommissions {
             Copperline.say(player, VillageBlueprint.WATER_WARNING);
             return 0;
         }
-        if (paid(data, id, plan)) return 0;
+        if (paid(data, id, plan) || !VillageProjects.job(data, id, plan.name(), false).isEmpty()
+                || pending.isEmpty() && !VillageProjects.job(data, id, plan.name(), true).isEmpty()) return 0;
         if (plan == VillageBlueprint.DEPOT && data.getCompound("Reputation").getInt(id) < 180) {
             Copperline.say(player, "The receiving depot calls for 180 village reputation.");
             return 0;
         }
         // New paperless canopies use the raised roof too. Existing tickets keep their issued geometry.
-        var pending = data.getCompound(VillageBoard.PENDING);
         boolean layout2 = pending.isEmpty() ? plan == VillageBlueprint.CANOPY : pending.getInt("LayoutVersion") == 2;
         var cells = plan.cells(anchor, direction, layout2);
         if (!validPlot(player, cells)) return 0;
         var covered = footprint(player, plan, anchor.below(), direction, cells);
         if (covered == null) return 0;
-        if (Villages.in(level).overlaps(covered)) {
-            Copperline.say(player, "Choose a fresh plot outside the other completed village works.");
+        if (Villages.in(level).overlaps(covered) || VillageProjects.overlaps(player, covered)) {
+            Copperline.say(player, "Choose a fresh plot clear of other projects and completed village works.");
             return 0;
         }
         long missing = cells.stream().filter(cell -> cell.symbol() != 'A' && !VillagePavilion.socket(cell.symbol()))
@@ -570,7 +567,7 @@ final class VillageCommissions {
             Copperline.say(player, "This plot already matches the plan. Select a plot that needs at least four new fittings or blocks.");
             return 0;
         }
-        var project = Copperline.child(data, PROJECT);
+        var project = VillageProjects.start(data, PROJECT);
         project.putString("Village", id);
         project.putString("Dimension", level.dimension().location().toString());
         project.putString("Plan", plan.name());
@@ -582,7 +579,7 @@ final class VillageCommissions {
             case "Harvest" -> HarvestSkill.rank(player);
             default -> BuilderSkill.rank(player);
         }, plan.marks));
-        return data.contains(VillageBoard.PENDING) ? 1 : describe(player);
+        return pending.isEmpty() ? describe(player) : 1;
     }
 
     /** Expansion space affects competing commissions only. It is never a list of blocks to clear or build. */
@@ -804,10 +801,10 @@ final class VillageCommissions {
         for (var plan : VillageBlueprint.values())
             village.then(Commands.literal(plan.name().toLowerCase(Locale.ROOT))
                 .executes(ctx -> accept(ctx.getSource().getPlayerOrException(), plan)));
-        village.then(Commands.literal("plan").executes(ctx -> describe(ctx.getSource().getPlayerOrException())));
-        village.then(Commands.literal("inspect").executes(ctx -> inspect(ctx.getSource().getPlayerOrException())));
-        village.then(Commands.literal("cancel").executes(ctx -> {
-            var p = ctx.getSource().getPlayerOrException();
+        village.then(VillageBoard.selected("plan", PROJECT, VillageCommissions::describe));
+        village.then(VillageBoard.selected("inspect", PROJECT, VillageCommissions::inspect));
+        village.then(VillageBoard.selected("cancel", PROJECT, p -> {
+            if (!ledger(p).contains(PROJECT)) return VillageProjects.list(p);
             ledger(p).remove(PROJECT);
             Copperline.say(p, "Commission canceled. You can choose another plot.");
             return 1;
