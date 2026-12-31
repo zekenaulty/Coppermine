@@ -1,0 +1,133 @@
+package dev.zythis.coppermine;
+
+import static dev.zythis.coppermine.VillageBlueprint.MILL_HOUSE;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.TreeMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerPlayer;
+
+/** A learned workshop's final drawing. No upgrade attempt, site or machine data. */
+record WorkshopPrint(VillageBlueprint family, int tier, String branch) {
+    // Keep the field and mill keys used by outstanding copies.
+    static final String KEY = "MillDrawing";
+    static final String MILL_DESIGN = "mill_house";
+    static final List<WorkshopPrint> OPTIONS = options();
+
+    private static List<WorkshopPrint> options() {
+        var options = new ArrayList<WorkshopPrint>();
+        for (var family : VillageBlueprint.values()) {
+            if (!family.workshop()) continue;
+            options.add(new WorkshopPrint(family, 2, "water"));
+            options.add(new WorkshopPrint(family, 3, "automatic"));
+            for (int tier = 4; tier <= 5; tier++) {
+                options.add(new WorkshopPrint(family, tier, WorkshopPlan.specialty(family)));
+                if (family == MILL_HOUSE) options.add(new WorkshopPrint(family, tier, "crusher"));
+            }
+        }
+        return List.copyOf(options);
+    }
+
+    String design() { return family.name().toLowerCase(Locale.ROOT); }
+
+    // '@' cannot occur in a survey resource location. Only accept complete server-defined keys.
+    String key() { return design() + "@" + tier + "_" + branch; }
+
+    static WorkshopPrint option(String key) {
+        if (!key.contains("@")) return null;
+        for (var option : OPTIONS) if (option.key().equals(key)) return option;
+        return null;
+    }
+
+    static WorkshopPrint read(CompoundTag ticket) {
+        if (!ticket.contains(KEY)) return null;
+        var option = option(ticket.getString(KEY));
+        if (option == null || !option.design().equals(ticket.getString("Design")) || ticket.contains("Job")
+                || ticket.contains("Palette") || ticket.contains(MillUpgrade.KEY)) return null;
+        // Only a saved personal mill can reproduce the older raised Millstone.
+        if (ticket.contains(MillDesign.KEY))
+            return option.family == MILL_HOUSE && WorkshopLot.knownLayout(MILL_HOUSE, ticket) ? option : null;
+        return ticket.getInt("LayoutVersion") == option.version() ? option : null;
+    }
+
+    private int version() { return family == MILL_HOUSE ? 2 : 1; }
+
+    // A completed registration survives retrofits. Use the local saved index, never the source chunks.
+    static Set<WorkshopPrint> earned(ServerPlayer player) {
+        var result = new HashSet<WorkshopPrint>();
+        var level = player.serverLevel();
+        var ids = VillageCommissions.Villages.in(level).buildingIds().iterator();
+        while (ids.hasNext() && result.size() < OPTIONS.size()) {
+            var site = CompletedBuilding.find(level, ids.next());
+            if (site == null || site.lot() == null || site.stage() < 2 || !site.owns(player)
+                    || !Blueprints.sameWorld(player, site.data()) || !MillUpgrade.matchesLot(site.data(), site.lot())
+                    || !site.data().contains("Drive", Tag.TAG_LONG)
+                    || site.data().getLong("Drive") != site.lot().drive(site.family()).asLong()) continue;
+            for (var option : OPTIONS)
+                if (option.family == site.family() && option.tier <= site.stage()
+                        && (option.tier <= 3 || option.branch.equals(site.branch())))
+                    result.add(option);
+        }
+        return result;
+    }
+
+    String lock(ServerPlayer player) { return lock(player, earned(player)); }
+
+    private String lock(ServerPlayer player, Set<WorkshopPrint> earned) {
+        if (!VillageCommissions.ledger(player).getCompound(Blueprints.LEARNED).getBoolean(design()))
+            return "Learn the " + family.title + " first.";
+        if (player.level().dimensionType().ultraWarm()) return VillageBlueprint.WATER_WARNING;
+        return earned.contains(this) ? "" : "Finish " + title() + " here first. Only your own builds in this dimension count.";
+    }
+
+    WorkshopPlan target() { return target(family == MILL_HOUSE); }
+    WorkshopPlan target(boolean floor) { return WorkshopPlan.of(family, tier, branch, floor); }
+
+    String title() {
+        String name = family == MILL_HOUSE ? "Mill" : family.title;
+        String tierName = name + " " + WorkshopGuidance.TIERS.get(tier);
+        return tier <= 3 && family != MILL_HOUSE ? tierName : tierName + " · " + target().plan().title();
+    }
+
+    CompoundTag drawing() {
+        var design = new CompoundTag();
+        design.putString("Design", design());
+        design.putInt("LayoutVersion", version());
+        design.putString(KEY, key());
+        return design;
+    }
+
+    // Use the upgrade book's full bill. It excludes clearance and flow, and quotes the illustrated
+    // parts before placement credit. The one crank a staged build gets back never enters this layout.
+    CompoundTag row(ServerPlayer player, Set<WorkshopPrint> earned) {
+        var row = new CompoundTag();
+        row.putString("Key", key());
+        row.putString("Title", title());
+        row.putBoolean("Learned", true);
+        row.putString("Lock", lock(player, earned));
+        var lot = WorkshopLot.of(family, BlockPos.ZERO, Direction.SOUTH, family == MILL_HOUSE);
+        row.putString("Height", "9×9 lot · " + lot.height() + " layers");
+        var counts = new TreeMap<String, Integer>();
+        var target = target();
+        for (var value : WaterMillPlan.survey(player.serverLevel(), lot, target.plan(), target, true)) {
+            String item = ((CompoundTag) value).getString("Item");
+            if (!item.isEmpty()) counts.merge(item, 1, Integer::sum);
+        }
+        var lines = new ListTag();
+        counts.forEach((name, count) -> lines.add(StringTag.valueOf(count + " × " + name)));
+        if (target.plan().cells().stream().anyMatch(c -> c.sample().is(FanModuleContent.WASHING_CHAMBER.get())))
+            lines.add(StringTag.valueOf("Plus one water bucket for the washer"));
+        row.put("Materials", lines);
+        row.putString("Hint", "Full bill as drawn. No crank needed. Fit machinery and water by hand. Power the workshop to finish.");
+        return row;
+    }
+}

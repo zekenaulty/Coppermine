@@ -60,12 +60,12 @@ record MillCapture(boolean markers, CompoundTag drawing, CompoundTag revisions, 
         var drawing = new CompoundTag();
         var shape = new CompoundTag();
         drawing.put(MillDesign.KEY, shape);
-        drawing.putString("Design", MillPrint.DESIGN);
+        drawing.putString("Design", WorkshopPrint.MILL_DESIGN);
         drawing.putInt("LayoutVersion", lot.version());
-        var base = ConstructionPlan.preset(MillPrint.DESIGN, false, false, lot.floorMill());
+        var base = ConstructionPlan.preset(WorkshopPrint.MILL_DESIGN, false, false, lot.floorMill());
         if (site.stage() > 1) {
-            var print = new MillPrint(site.stage(), site.branch());
-            drawing.putString(MillPrint.KEY, print.key());
+            var print = new WorkshopPrint(MILL_HOUSE, site.stage(), site.branch());
+            drawing.putString(WorkshopPrint.KEY, print.key());
             var target = print.target(lot.floorMill());
             String problem = WorkshopTrial.check(level, lot, target, false);
             if (!problem.isEmpty()) return fail(problem);

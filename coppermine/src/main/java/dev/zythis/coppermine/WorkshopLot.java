@@ -91,7 +91,7 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height, boolea
         return record(player, plan, project, village, null);
     }
 
-    String record(ServerPlayer player, VillageBlueprint plan, CompoundTag project, String village, MillPrint drawing) {
+    String record(ServerPlayer player, VillageBlueprint plan, CompoundTag project, String village, WorkshopPrint drawing) {
         var ticket = project.getCompound(Blueprints.PAPER);
         var id = ticket.hasUUID(ID) ? ticket.getUUID(ID) : UUID.randomUUID();
         var data = new CompoundTag();

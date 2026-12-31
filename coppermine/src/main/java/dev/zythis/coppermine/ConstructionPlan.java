@@ -153,8 +153,8 @@ public record ConstructionPlan(String title, List<Cell> cells) {
             return upgrade == null ? null : upgrade.plan();
         }
         if (design.contains(MillDesign.KEY)) return MillDesign.read(level, design);
-        if (design.contains(MillPrint.KEY)) {
-            var drawing = MillPrint.read(design);
+        if (design.contains(WorkshopPrint.KEY)) {
+            var drawing = WorkshopPrint.read(design);
             return drawing == null ? null : drawing.target().plan();
         }
         if (!design.contains("Palette")) return preset(design.getString("Design"),

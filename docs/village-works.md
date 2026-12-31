@@ -192,9 +192,15 @@ Check the receipt beside the item name. It shows how many went to your **Work Be
 
 Payment teaches the original design, with its material choices. Open **Blueprints** at a Schematic Table to inspect your private collection. Each personal copy costs one paper and one ink sac from your inventory. It uses the same guide and recovery, with no commission, reward or new unlock.
 
-**Build another Milling House at a finished tier.** Use the arrows in **Blueprints**. The original Milling House still starts with a crank. The **Mill II** through **Mill V** drawings use a floor Millstone. You can print tiers you’ve finished yourself in this dimension, including earlier tiers on that route. Water and automatic mills count for both routes. An Ore foundry unlocks the Ore mill too. The Crushing plant and Roll foundry require their own route.
+**Build another workshop at a finished tier.** In **Blueprints**, use the arrows after the learned Milling House, Sawmill, Pressing House, Mixing House, Wash House or Blast House. The original still starts at I with a crank. Each workshop unlocks its own drawings. Finish a Sawmill IV yourself in this dimension and you can print Sawmill II, III or IV, for example.
 
-Use **More** to read the whole bill before printing. It includes the shell, water drive and every later addition once. Skip the crank you’d recover at Tier II. Face into a fresh [9×9 lot with 16 layers](workshop-tiers.md#start-at-the-door) and use the sheet on its near corner. Build the projected layout once. Matching parts count. For help, use paper on an idle, powered Artisan attached to a stocked Project Table or Advanced Refinery. Fit machinery and water by hand. At Tier V, [fill the washer and set the chute filter](workshop-tiers.md#mill-towers). The new mill registers separately when its drive and equipment pass inspection. There’s no commission payout.
+Mill II and III count for both mill routes. An Ore foundry unlocks the Ore mill too. The Crushing plant and Roll foundry require their own route. The standard Mill II–V drawings use a floor Millstone.
+
+1. Use **More** to check the whole bill. It includes the shell, water drive and later additions once. Skip the crank you’d recover at II.
+2. Face into a fresh [9×9 lot](workshop-tiers.md#start-at-the-door) and use the sheet on its near corner. Allow 16 layers for a mill or nine for the other five, including the floor. Build the projected layout once. Matching parts count.
+3. For help with the shell, use paper on an idle, powered Artisan attached to a stocked Project Table or Advanced Refinery. Fit machines and water by hand. Fill each [washing chamber](workshop-tiers.md#wash-and-blast-towers) separately. For Mill V, [set the chute filter too](workshop-tiers.md#mill-towers).
+
+The new workshop registers separately when its drive and equipment pass inspection. There’s no commission payout.
 
 **Save your own Milling House.** Use the Omni-Tool in Smart mode beside the original Millstone and open **Save as Personal Design**. You can also use its plaque or a nearby board. Learn the design first and finish the working tier. Stay close enough to use the machine in Survival. A drawing belongs to you and keeps the tier, branch and raised or floor layout of this mill.
 
