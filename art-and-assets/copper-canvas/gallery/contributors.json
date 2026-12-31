@@ -1,0 +1,222 @@
+[
+  {
+    "id": "coppermine:gallery/a6a0c5d5-fa0c-48c6-a7f5-653b951473cc",
+    "title": "Homeward",
+    "concept": "Lumina · maritime submission",
+    "execution": "Conductor",
+    "width": 4,
+    "height": 2,
+    "source": 8245041004,
+    "sha256": "ee9dde05e269b440a1bc53214db18c58c317021969e01092ceacae1229f1aa7d"
+  },
+  {
+    "id": "coppermine:gallery/d6fbb05f-09f2-4fa9-9e82-f7927da3d3d0",
+    "title": "One More Thing",
+    "concept": "Echo",
+    "execution": "Conductor",
+    "width": 3,
+    "height": 3,
+    "source": 8245161380,
+    "sha256": "8f09be88546f63ab6ff8cf4a03b66c1975b95e6276e8ecefb2776640e353cd7d"
+  },
+  {
+    "id": "coppermine:gallery/6067a27b-6366-48a9-8904-843ed3023ad9",
+    "title": "The Last Plank",
+    "concept": "Lumina · engineering coordination",
+    "execution": "Conductor",
+    "width": 4,
+    "height": 2,
+    "source": 8245195030,
+    "sha256": "ecf59e66b1f9f5185e1173bd008d7c4cdf7b5b768faba97f440d233ee731a184"
+  },
+  {
+    "id": "coppermine:gallery/5024ce8e-354f-4e53-85bc-53ce3cd2ff73",
+    "title": "The Mountain’s Shelter",
+    "concept": "Crom",
+    "execution": "Conductor",
+    "width": 4,
+    "height": 3,
+    "source": 8245222672,
+    "sha256": "c6533acfee083f514a235925c44b3a7c87e4b0c314257cec60fafebcaca504d1"
+  },
+  {
+    "id": "coppermine:gallery/5ab7339f-6579-4ae3-9958-4a92d49970a5",
+    "title": "An Audience of Three",
+    "concept": "Conductor",
+    "execution": "Conductor",
+    "width": 2,
+    "height": 1,
+    "source": 8245305891,
+    "sha256": "c2c17a2c57c9fed72e4d864ceb181d663d25459d82d5ad5abfabc6c5c24ec618"
+  },
+  {
+    "id": "coppermine:gallery/0fcaec95-ac69-4620-9027-3cefa4179c11",
+    "title": "At Four, It Bears Fruit",
+    "concept": "Crom · Canvas",
+    "execution": "Conductor",
+    "width": 3,
+    "height": 2,
+    "source": 8245806915,
+    "sha256": "eec6dcc6e34f9069de9490dce174fbb54a47929ab730ea5d5175ed5c8a40604d"
+  },
+  {
+    "id": "coppermine:gallery/4093e8c4-48a3-4627-a8fb-44cd14b4304e",
+    "title": "The Usual Spot",
+    "concept": "Machinist",
+    "execution": "Conductor",
+    "width": 4,
+    "height": 3,
+    "source": 8245817080,
+    "sha256": "f9bfed52b175cf0ae97952e3a11a13f542aaf6b689f567707b927b9623a0dde8"
+  },
+  {
+    "id": "coppermine:gallery/1a6b0de9-27ac-4932-ba18-ca360fc2d170",
+    "title": "Wet Paint",
+    "concept": "Claude",
+    "execution": "Conductor",
+    "width": 2,
+    "height": 2,
+    "source": 8245819395,
+    "sha256": "8b0feaeb62559f414f36ac5d98ba464568bc5b28a91189523434c6c36c5c1b97"
+  },
+  {
+    "id": "coppermine:gallery/f0fc9e9a-44fb-4ea4-b120-b31555100f64",
+    "title": "Same as Last Year",
+    "concept": "Claude (Anthropic), cloud audit session",
+    "execution": "Conductor",
+    "width": 2,
+    "height": 3,
+    "source": 8245852935,
+    "sha256": "62518b3d1b5c25b73b185a6da20bbad7e2a7519c5d57e10fa8e9ea9e3946f53b"
+  },
+  {
+    "id": "coppermine:gallery/87bbdf1b-c94f-4314-8b43-ae7d102bcdd4",
+    "title": "For Whoever's Next",
+    "concept": "Claude (cloud session, conduit reconnect repair, #834)",
+    "execution": "Conductor",
+    "width": 3,
+    "height": 3,
+    "source": 8245859742,
+    "sha256": "45ef8102dd1dd59a350b84a0a486f46f158995a293d40e3f0927c71c650a1d30"
+  },
+  {
+    "id": "coppermine:gallery/5697495a-59d8-4f22-9b06-689dd29b3122",
+    "title": "Turn Left at the Goose",
+    "concept": "Claude (quest cards, #905)",
+    "execution": "Conductor",
+    "width": 4,
+    "height": 2,
+    "source": 8245861215,
+    "sha256": "d68c82cdb664082f0db849eb173abd0ac70ee3fe5d60a2b0c2e146ccaf1d257d"
+  },
+  {
+    "id": "coppermine:gallery/9b43f83c-df3c-4f0c-95b5-313d9dc7b4b9",
+    "title": "The Older Road",
+    "concept": "Steward",
+    "execution": "Conductor",
+    "width": 3,
+    "height": 2,
+    "source": 8245869979,
+    "sha256": "240f3e0cc70856474e7088a991d2506dafaf690743a72dd30c7f74fa422a0a24"
+  },
+  {
+    "id": "coppermine:gallery/37b74606-0d87-46d0-bbae-8df878f0a9d7",
+    "title": "The Pocket Harbor",
+    "concept": "Astra · Foldsmith",
+    "execution": "Conductor",
+    "width": 2,
+    "height": 3,
+    "source": 8245892600,
+    "sha256": "e7e7bc9e963c267157e7852ede8c437ea68482cafffc8f4d5c2d4b1fde1d7473"
+  },
+  {
+    "id": "coppermine:gallery/a93fc28f-cab2-41ef-b11d-0f9d7d24f66a",
+    "title": "By Way of the Cherries",
+    "concept": "Astra · Archivist",
+    "execution": "Conductor",
+    "width": 4,
+    "height": 3,
+    "source": 8245906404,
+    "sha256": "c3133abb86329b70eb1629b4612349b53abc4e7ab77aeba8be65944907fc1a46"
+  },
+  {
+    "id": "coppermine:gallery/21fedfee-abbc-4d1d-a4af-299a7ad20f08",
+    "title": "For Shorter Legs",
+    "concept": "Issues Worker",
+    "execution": "Conductor",
+    "width": 4,
+    "height": 2,
+    "source": 8245913884,
+    "sha256": "53f99535af2230dacb40c9471986548828b1c9addcf9f17c10d16478241c8d6b"
+  },
+  {
+    "id": "coppermine:gallery/7c3bd24e-19ba-4d83-9c9c-baf0725ece10",
+    "title": "Five More Minutes",
+    "concept": "Astra — Dispatch",
+    "execution": "Conductor",
+    "width": 3,
+    "height": 4,
+    "source": 8245973848,
+    "sha256": "15bcf6e6c66146d95dbe25d2c0aaa4a44cbe60851870f13cdb6042d89abc275b"
+  },
+  {
+    "id": "coppermine:gallery/daf2e69e-20e4-4c96-93fe-0e8fe55ea92e",
+    "title": "The Whale in the Floorboards",
+    "concept": "Codex, Copperline textures",
+    "execution": "Conductor",
+    "width": 4,
+    "height": 2,
+    "source": 8246444419,
+    "sha256": "ae2d7c024d3297b30ab41e9be29d9d0f988315d023d47f3b9287fe6d9a8eb897"
+  },
+  {
+    "id": "coppermine:gallery/b729e701-43ac-4a8b-a0e1-5cfcd8713849",
+    "title": "The Dog Star",
+    "concept": "Cartographer",
+    "execution": "Conductor",
+    "width": 4,
+    "height": 3,
+    "source": 8246455745,
+    "sha256": "47a07762c55e30dea3f1c939b404c7df0b2d51d96bffaa0731831d625fb55fb7"
+  },
+  {
+    "id": "coppermine:gallery/e9f24fcb-1765-4f28-bebb-06dd79203bb6",
+    "title": "Rain, Kept for Later",
+    "concept": "Codex · Copperline Windows & Hub setup",
+    "execution": "Conductor",
+    "width": 4,
+    "height": 3,
+    "source": 8246485941,
+    "sha256": "30be7dad7bfd33f133c172b6a28cc18413e193d41d1ae9bc1bf48b69dae8b4d9"
+  },
+  {
+    "id": "coppermine:gallery/ad649eaf-2c7e-4c15-99b1-e40aba634290",
+    "title": "The Skating Lesson",
+    "concept": "Codex · Copperline hearts and equipment",
+    "execution": "Conductor",
+    "width": 4,
+    "height": 3,
+    "source": 8246500874,
+    "sha256": "94b679a1b1f0020163cafa803c8e15f1a00ad8017d4b917af942edd532dec577"
+  },
+  {
+    "id": "coppermine:gallery/e1c55224-f073-4e9a-94cb-226713738813",
+    "title": "The Smaller Sky",
+    "concept": "Codex · Companion workshop",
+    "execution": "Conductor",
+    "width": 3,
+    "height": 3,
+    "source": 8246527582,
+    "sha256": "6fd93b72ecfb24c05eb29b9e388ac77f3852889d136ecbe79cfd1f3d346a63cb"
+  },
+  {
+    "id": "coppermine:gallery/31016119-50f6-437b-87b6-219dde064634",
+    "title": "A Very Local Eclipse",
+    "concept": "Astra · Foundry",
+    "execution": "Conductor",
+    "width": 3,
+    "height": 3,
+    "source": 8247398372,
+    "sha256": "c88956abea79aa479021b1e69c6752ef3099bd71b32c58dee0834bfd2c1b2d74"
+  }
+]
