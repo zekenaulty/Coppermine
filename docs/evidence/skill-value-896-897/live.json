@@ -1,0 +1,908 @@
+{
+ "build": "916379af26a72663e2d75df107cd1c05841b2e15",
+ "difficulty": [
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Industry \u2022 normal \u2014 Working machines and an XP shop for proven parts",
+  "Use JEI and the Project Table for current recipes. Quest examples use Normal. Check /coppermine shop parts for live prices and production counts.",
+  "Before Refinery Works, run cobbled deepslate through the rolls and cobble through an unmeshed Quarry on Full line. Crouch-use paper to observe an automated run.",
+  "easy \u2014 Direct assemblies and replacement parts",
+  "expert \u2014 Specialized production lines and restricted replacements",
+  "extreme \u2014 Factory-scale assemblies and volume-based shop access",
+  "/coppermine difficulty set <mode> \u2022 restart to apply, or cancel before restart."
+ ],
+ "stage": "60,000 Building and 60,000 Mining marks written to the disposable save; every rank bought in the skill screen",
+ "reach rank 0": {
+  "floor 4": {
+   "horizontal": 3.52,
+   "ray": 3.875,
+   "placed": true,
+   "used": 1
+  },
+  "floor 5": {
+   "horizontal": 4.52,
+   "ray": 4.802,
+   "placed": false,
+   "used": 0
+  },
+  "floor 6": {
+   "horizontal": 5.52,
+   "ray": 5.753,
+   "placed": false,
+   "used": 0
+  },
+  "farthest floor point aimed": null
+ },
+ "buy eye": [
+  "Builder's Eye, rank 2 of 5"
+ ],
+ "buy1": [
+  "Scaffolder, rank 1 of 3"
+ ],
+ "reach Scaffolder 1": {
+  "floor 4": {
+   "horizontal": 3.52,
+   "ray": 3.875,
+   "placed": true,
+   "used": 1
+  },
+  "floor 5": {
+   "horizontal": 4.52,
+   "ray": 4.802,
+   "placed": false,
+   "used": 0
+  },
+  "floor 6": {
+   "horizontal": 5.52,
+   "ray": 5.753,
+   "placed": false,
+   "used": 0
+  },
+  "farthest floor point aimed": null
+ },
+ "edge Scaffolder 1": 4.402,
+ "buy2": [
+  "Scaffolder, rank 2 of 3"
+ ],
+ "reach Scaffolder 2": {
+  "floor 4": {
+   "horizontal": 3.52,
+   "ray": 3.875,
+   "placed": true,
+   "used": 1
+  },
+  "floor 5": {
+   "horizontal": 4.52,
+   "ray": 4.802,
+   "placed": true,
+   "used": 1
+  },
+  "floor 6": {
+   "horizontal": 5.52,
+   "ray": 5.753,
+   "placed": false,
+   "used": 0
+  },
+  "farthest floor point aimed": 4.613
+ },
+ "buy3": [
+  "Scaffolder, rank 3 of 3"
+ ],
+ "reach Scaffolder 3": {
+  "floor 4": {
+   "horizontal": 3.52,
+   "ray": 3.875,
+   "placed": true,
+   "used": 1
+  },
+  "floor 5": {
+   "horizontal": 4.52,
+   "ray": 4.802,
+   "placed": true,
+   "used": 1
+  },
+  "floor 6": {
+   "horizontal": 5.52,
+   "ray": 5.753,
+   "placed": false,
+   "used": 0
+  },
+  "farthest floor point aimed": 4.824
+ },
+ "ceiling 7 at Scaffolder 3": {
+  "aimed": false,
+  "used": 0
+ },
+ "ceiling 6 at Scaffolder 3": {
+  "aimed": true,
+  "used": 1
+ },
+ "mastery1": [
+  "Scaffold Mastery, rank 1, repeatable"
+ ],
+ "edge mastery 1": 4.883,
+ "mastery8": [
+  "Scaffold Mastery, rank 8, repeatable"
+ ],
+ "edge mastery 8": 5.129,
+ "ceiling 7 at mastery 8": {
+  "aimed": true,
+  "used": 1
+ },
+ "edge wrench only": 4.191,
+ "edge pickaxe only": 4.191,
+ "edge pickaxe, block in off hand": 5.129,
+ "edge after quitting and rejoining": 5.129,
+ "iron pickaxe, Rhythm 0": {
+  "marks": 24,
+  "ticks": 362,
+  "ticks_per_cut": 15.08
+ },
+ "iron pickaxe, Rhythm 1": {
+  "marks": 24,
+  "ticks": 362,
+  "ticks_per_cut": 15.08
+ },
+ "iron pickaxe, Rhythm 2": {
+  "marks": 19,
+  "ticks": 283,
+  "ticks_per_cut": 14.89
+ },
+ "iron pickaxe, Rhythm 3": {
+  "marks": 20,
+  "ticks": 283,
+  "ticks_per_cut": 14.15
+ },
+ "iron pickaxe, Rhythm 4": {
+  "marks": 20,
+  "ticks": 281,
+  "ticks_per_cut": 14.05
+ },
+ "iron pickaxe, Rhythm 5": {
+  "marks": 21,
+  "ticks": 282,
+  "ticks_per_cut": 13.43
+ },
+ "netherite Efficiency V, Haste II, Rhythm 5": {
+  "marks": 282,
+  "ticks": 283,
+  "ticks_per_cut": 1.0
+ },
+ "netherite Efficiency V, Rhythm 5": {
+  "marks": 40,
+  "ticks": 281,
+  "ticks_per_cut": 7.03
+ },
+ "golem start": {
+  "time": 9019,
+  "mining": "{ledgers: {mining: {Dry: 4}}, mining: 4L}",
+  "cargo": "[{count: 5, Slot: 0, id: \"minecraft:cobblestone\"}]",
+  "tool": "[{count: 1, Slot: 0, components: {\"coppermine:omni_xp\": {mining: 6L}, \"minecraft:damage\": 6}, id: \"coppermine:omni_tool\"}]"
+ },
+ "golem 18000": {
+  "time": 27143,
+  "mining": "{toolmaking: 147L, ledgers: {mining: {Dry: 4, Found: 1b}}, mining: 891L, talents: {Ranks: {mining_rhythm: 5, building_reserve: 1, mining_prospector: 5, building_craft: 2, mining_rich_seams: 1}, Spent: {mining: 784L, building: 136L}}}",
+  "cargo": "[{count: 1, Slot: 0, id: \"coppermine:compressed_cobblestone_3\"}, {count: 4, Slot: 1, id: \"coppermine:compressed_sand_1\"}, {count: 9, Slot: 2, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 3, id: \"coppermine:compressed_andesite_2\"}, {count: 7, Slot: 4, id: \"coppermine:compressed_gravel_1\"}, {count: 6, Slot: 5, id: \"coppermine:compressed_cobblestone_1\"}, {count: 6, Slot: 6, id: \"minecraft:coal_block\"}, {count: 2, Slot: 7, id: \"coppermine:compressed_cobblestone_2\"}, {count: 6, Slot: 8, id: \"coppermine:compressed_flint_1\"}, {count: 5, Slot: 9, id: \"create:zinc_ingot\"}, {count: 3, Slot: 10, id: \"minecraft:iron_nugget\"}, {count: 3, Slot: 11, id: \"minecraft:coal\"}, {count: 1, Slot: 12, id: \"minecraft:iron_block\"}, {count: 2, Slot: 13, id: \"minecraft:gravel\"}, {count: 1, Slot: 14, id: \"create:raw_zinc_block\"}, {count: 6, Slot: 15, id: \"minecraft:sand\"}, {count: 15, Slot: 16, id: \"create:copper_nugget\"}, {count: 3, Slot: 17, id: \"create:raw_zinc\"}, {count: 6, Slot: 18, id: \"minecraft:raw_iron\"}, {count: 2, Slot: 20, id: \"minecraft:raw_copper_block\"}, {count: 3, Slot: 21, id: \"minecraft:raw_iron_block\"}, {count: 6, Slot: 22, id: \"minecraft:raw_copper\"}, {count: 5, Slot: 23, id: \"coppermine:compressed_andesite_1\"}, {count: 4, Slot: 24, id: \"minecraft:flint\"}, {count: 1, Slot: 26, id: \"minecraft:iron_ingot\"}]",
+  "tool": "[{count: 1, Slot: 0, components: {\"coppermine:omni_xp\": {mining: 1070L}, \"minecraft:tool\": {rules: [{blocks: \"#minecraft:incorrect_for_stone_tool\", correct_for_drops: 0b}, {blocks: \"#minecraft:mineable/pickaxe\", correct_for_drops: 1b, speed: 6.615f}, {blocks: \"#minecraft:mineable/axe\", correct_for_drops: 1b, speed: 4.725f}, {blocks: \"#minecraft:mineable/shovel\", correct_for_drops: 1b, speed: 4.725f}]}, \"minecraft:damage\": 48, \"minecraft:rarity\": \"uncommon\", \"minecraft:max_damage\": 198}, id: \"coppermine:omni_tool\"}]"
+ },
+ "golem 36000": {
+  "time": 45164,
+  "mining": "{toolmaking: 186L, ledgers: {mining: {Dry: 2, Found: 1b}}, mining: 1187L, talents: {Ranks: {mining_rhythm: 5, building_reserve: 1, mining_prospector: 5, building_craft: 2, mining_rich_seams: 3}, Spent: {mining: 1104L, building: 136L}}}",
+  "cargo": "[{count: 1, Slot: 0, id: \"coppermine:compressed_cobblestone_3\"}, {count: 5, Slot: 1, id: \"coppermine:compressed_sand_1\"}, {count: 2, Slot: 2, id: \"create:raw_zinc\"}, {count: 1, Slot: 3, id: \"coppermine:compressed_andesite_2\"}, {count: 1, Slot: 4, id: \"coppermine:compressed_gravel_2\"}, {count: 7, Slot: 5, id: \"minecraft:flint\"}, {count: 1, Slot: 6, id: \"coppermine:compressed_coal_block_1\"}, {count: 5, Slot: 7, id: \"coppermine:compressed_cobblestone_2\"}, {count: 1, Slot: 8, id: \"coppermine:compressed_flint_2\"}, {count: 5, Slot: 9, id: \"create:zinc_ingot\"}, {count: 8, Slot: 10, id: \"minecraft:sand\"}, {count: 2, Slot: 11, id: \"minecraft:coal\"}, {count: 1, Slot: 12, id: \"minecraft:iron_block\"}, {count: 1, Slot: 13, id: \"minecraft:coal_block\"}, {count: 2, Slot: 14, id: \"create:raw_zinc_block\"}, {count: 5, Slot: 15, id: \"coppermine:compressed_cobblestone_1\"}, {count: 47, Slot: 16, id: \"create:copper_nugget\"}, {count: 1, Slot: 17, id: \"minecraft:copper_ingot\"}, {count: 7, Slot: 18, id: \"minecraft:raw_iron\"}, {count: 1, Slot: 19, id: \"minecraft:iron_nugget\"}, {count: 4, Slot: 20, id: \"minecraft:raw_copper_block\"}, {count: 5, Slot: 21, id: \"minecraft:raw_iron_block\"}, {count: 8, Slot: 22, id: \"minecraft:cobblestone\"}, {count: 8, Slot: 23, id: \"coppermine:compressed_andesite_1\"}, {count: 2, Slot: 24, id: \"minecraft:andesite\"}, {count: 4, Slot: 25, id: \"minecraft:raw_copper\"}, {count: 8, Slot: 26, id: \"minecraft:iron_ingot\"}]",
+  "tool": "[{count: 1, Slot: 0, components: {\"coppermine:omni_xp\": {mining: 1264L}, \"minecraft:tool\": {rules: [{blocks: \"#minecraft:incorrect_for_stone_tool\", correct_for_drops: 0b}, {blocks: \"#minecraft:mineable/pickaxe\", correct_for_drops: 1b, speed: 6.615f}, {blocks: \"#minecraft:mineable/axe\", correct_for_drops: 1b, speed: 4.725f}, {blocks: \"#minecraft:mineable/shovel\", correct_for_drops: 1b, speed: 4.725f}]}, \"minecraft:damage\": 5, \"minecraft:rarity\": \"uncommon\", \"minecraft:max_damage\": 198}, id: \"coppermine:omni_tool\"}]"
+ },
+ "golem 54000": {
+  "time": 63203,
+  "mining": "{toolmaking: 186L, ledgers: {mining: {Dry: 2, Found: 1b}}, mining: 1187L, talents: {Ranks: {mining_rhythm: 5, building_reserve: 1, mining_prospector: 5, building_craft: 2, mining_rich_seams: 3}, Spent: {mining: 1104L, building: 136L}}}",
+  "cargo": "[{count: 1, Slot: 0, id: \"coppermine:compressed_cobblestone_3\"}, {count: 5, Slot: 1, id: \"coppermine:compressed_sand_1\"}, {count: 2, Slot: 2, id: \"create:raw_zinc\"}, {count: 1, Slot: 3, id: \"coppermine:compressed_andesite_2\"}, {count: 1, Slot: 4, id: \"coppermine:compressed_gravel_2\"}, {count: 7, Slot: 5, id: \"minecraft:flint\"}, {count: 1, Slot: 6, id: \"coppermine:compressed_coal_block_1\"}, {count: 5, Slot: 7, id: \"coppermine:compressed_cobblestone_2\"}, {count: 1, Slot: 8, id: \"coppermine:compressed_flint_2\"}, {count: 5, Slot: 9, id: \"create:zinc_ingot\"}, {count: 8, Slot: 10, id: \"minecraft:sand\"}, {count: 2, Slot: 11, id: \"minecraft:coal\"}, {count: 1, Slot: 12, id: \"minecraft:iron_block\"}, {count: 1, Slot: 13, id: \"minecraft:coal_block\"}, {count: 2, Slot: 14, id: \"create:raw_zinc_block\"}, {count: 5, Slot: 15, id: \"coppermine:compressed_cobblestone_1\"}, {count: 47, Slot: 16, id: \"create:copper_nugget\"}, {count: 1, Slot: 17, id: \"minecraft:copper_ingot\"}, {count: 7, Slot: 18, id: \"minecraft:raw_iron\"}, {count: 1, Slot: 19, id: \"minecraft:iron_nugget\"}, {count: 4, Slot: 20, id: \"minecraft:raw_copper_block\"}, {count: 5, Slot: 21, id: \"minecraft:raw_iron_block\"}, {count: 8, Slot: 22, id: \"minecraft:cobblestone\"}, {count: 8, Slot: 23, id: \"coppermine:compressed_andesite_1\"}, {count: 2, Slot: 24, id: \"minecraft:andesite\"}, {count: 4, Slot: 25, id: \"minecraft:raw_copper\"}, {count: 8, Slot: 26, id: \"minecraft:iron_ingot\"}]",
+  "tool": "[{count: 1, Slot: 0, components: {\"coppermine:omni_xp\": {mining: 1264L}, \"minecraft:tool\": {rules: [{blocks: \"#minecraft:incorrect_for_stone_tool\", correct_for_drops: 0b}, {blocks: \"#minecraft:mineable/pickaxe\", correct_for_drops: 1b, speed: 6.615f}, {blocks: \"#minecraft:mineable/axe\", correct_for_drops: 1b, speed: 4.725f}, {blocks: \"#minecraft:mineable/shovel\", correct_for_drops: 1b, speed: 4.725f}]}, \"minecraft:damage\": 5, \"minecraft:rarity\": \"uncommon\", \"minecraft:max_damage\": 198}, id: \"coppermine:omni_tool\"}]"
+ },
+ "nine-slot stall 1": {
+  "ticks": 2803,
+  "cuts": 90,
+  "cargo": [
+   [
+    1,
+    "coppermine:compressed_cobblestone_2"
+   ],
+   [
+    7,
+    "minecraft:gravel"
+   ],
+   [
+    7,
+    "minecraft:iron_nugget"
+   ],
+   [
+    1,
+    "coppermine:compressed_cobblestone_1"
+   ],
+   [
+    4,
+    "minecraft:sand"
+   ],
+   [
+    6,
+    "minecraft:coal"
+   ],
+   [
+    1,
+    "minecraft:iron_ingot"
+   ],
+   [
+    6,
+    "minecraft:andesite"
+   ],
+   [
+    4,
+    "create:zinc_nugget"
+   ]
+  ]
+ },
+ "nine-slot stall 2": {
+  "ticks": 3680,
+  "cuts": 134,
+  "cargo": [
+   [
+    1,
+    "coppermine:compressed_cobblestone_2"
+   ],
+   [
+    1,
+    "coppermine:compressed_andesite_1"
+   ],
+   [
+    1,
+    "coppermine:compressed_gravel_1"
+   ],
+   [
+    5,
+    "coppermine:compressed_cobblestone_1"
+   ],
+   [
+    6,
+    "minecraft:sand"
+   ],
+   [
+    8,
+    "minecraft:cobblestone"
+   ],
+   [
+    4,
+    "minecraft:iron_nugget"
+   ],
+   [
+    3,
+    "minecraft:andesite"
+   ]
+  ]
+ },
+ "nine-slot stall 3": {
+  "ticks": 2557,
+  "cuts": 90,
+  "cargo": [
+   [
+    1,
+    "coppermine:compressed_cobblestone_2"
+   ],
+   [
+    7,
+    "minecraft:gravel"
+   ],
+   [
+    4,
+    "minecraft:flint"
+   ],
+   [
+    4,
+    "minecraft:sand"
+   ],
+   [
+    6,
+    "minecraft:andesite"
+   ],
+   [
+    1,
+    "coppermine:compressed_cobblestone_1"
+   ],
+   [
+    4,
+    "minecraft:iron_nugget"
+   ],
+   [
+    4,
+    "create:copper_nugget"
+   ],
+   [
+    4,
+    "create:zinc_nugget"
+   ]
+  ]
+ },
+ "nine-slot stall 4": {
+  "ticks": 3766,
+  "cuts": 134,
+  "cargo": [
+   [
+    1,
+    "coppermine:compressed_cobblestone_2"
+   ],
+   [
+    7,
+    "minecraft:sand"
+   ],
+   [
+    1,
+    "coppermine:compressed_gravel_1"
+   ],
+   [
+    5,
+    "coppermine:compressed_cobblestone_1"
+   ],
+   [
+    4,
+    "minecraft:iron_nugget"
+   ],
+   [
+    1,
+    "coppermine:compressed_andesite_1"
+   ],
+   [
+    8,
+    "create:zinc_nugget"
+   ],
+   [
+    8,
+    "minecraft:cobblestone"
+   ],
+   [
+    6,
+    "minecraft:andesite"
+   ]
+  ]
+ },
+ "nine-slot stall, compression off 1": {
+  "ticks": 3699,
+  "cuts": 135,
+  "cargo": [
+   [
+    64,
+    "minecraft:cobblestone"
+   ],
+   [
+    6,
+    "minecraft:andesite"
+   ],
+   [
+    7,
+    "minecraft:sand"
+   ],
+   [
+    10,
+    "minecraft:gravel"
+   ],
+   [
+    3,
+    "minecraft:flint"
+   ],
+   [
+    14,
+    "create:zinc_nugget"
+   ],
+   [
+    64,
+    "minecraft:cobblestone"
+   ],
+   [
+    4,
+    "minecraft:iron_nugget"
+   ],
+   [
+    6,
+    "minecraft:cobblestone"
+   ]
+  ]
+ },
+ "nine-slot stall, compression off 2": {
+  "ticks": 3599,
+  "cuts": 130,
+  "cargo": [
+   [
+    64,
+    "minecraft:cobblestone"
+   ],
+   [
+    10,
+    "minecraft:gravel"
+   ],
+   [
+    7,
+    "minecraft:sand"
+   ],
+   [
+    4,
+    "create:zinc_nugget"
+   ],
+   [
+    64,
+    "minecraft:cobblestone"
+   ],
+   [
+    8,
+    "minecraft:iron_nugget"
+   ],
+   [
+    12,
+    "minecraft:andesite"
+   ],
+   [
+    3,
+    "minecraft:flint"
+   ],
+   [
+    4,
+    "minecraft:coal"
+   ]
+  ]
+ },
+ "nine-slot stall, compression off 3": {
+  "ticks": 4130,
+  "cuts": 159,
+  "cargo": [
+   [
+    64,
+    "minecraft:cobblestone"
+   ],
+   [
+    13,
+    "minecraft:gravel"
+   ],
+   [
+    9,
+    "minecraft:sand"
+   ],
+   [
+    18,
+    "create:zinc_nugget"
+   ],
+   [
+    9,
+    "minecraft:andesite"
+   ],
+   [
+    2,
+    "create:copper_nugget"
+   ],
+   [
+    64,
+    "minecraft:cobblestone"
+   ],
+   [
+    18,
+    "minecraft:flint"
+   ],
+   [
+    29,
+    "minecraft:cobblestone"
+   ]
+  ]
+ },
+ "VOID hour, player Mining 14, emptied every 10 min": {
+  "stamps": [
+   [
+    12149,
+    609,
+    20
+   ],
+   [
+    24049,
+    1356,
+    46
+   ],
+   [
+    36030,
+    2090,
+    68
+   ],
+   [
+    48009,
+    2485,
+    95
+   ],
+   [
+    60129,
+    2737,
+    122
+   ],
+   [
+    72029,
+    3070,
+    149
+   ]
+  ],
+  "items": {
+   "coppermine:compressed_cobblestone_2": 31,
+   "coppermine:compressed_andesite_1": 23,
+   "minecraft:andesite": 19,
+   "coppermine:compressed_gravel_1": 19,
+   "coppermine:compressed_sand_1": 12,
+   "minecraft:coal": 38,
+   "create:copper_nugget": 188,
+   "minecraft:cobblestone": 22,
+   "minecraft:flint": 17,
+   "minecraft:raw_copper": 27,
+   "coppermine:compressed_cobblestone_1": 15,
+   "minecraft:coal_block": 24,
+   "create:zinc_ingot": 27,
+   "minecraft:iron_ingot": 19,
+   "coppermine:compressed_flint_1": 24,
+   "minecraft:iron_nugget": 29,
+   "minecraft:gravel": 27,
+   "create:zinc_nugget": 30,
+   "minecraft:raw_iron": 29,
+   "create:raw_zinc": 38,
+   "minecraft:raw_iron_block": 11,
+   "minecraft:iron_block": 1,
+   "coppermine:compressed_andesite_2": 4,
+   "create:zinc_block": 2,
+   "minecraft:raw_copper_block": 15,
+   "create:raw_zinc_block": 5,
+   "minecraft:sand": 24,
+   "minecraft:copper_ingot": 11,
+   "coppermine:compressed_quartz_1": 2,
+   "minecraft:redstone_block": 6,
+   "minecraft:redstone": 17,
+   "minecraft:quartz": 9,
+   "minecraft:lapis_lazuli": 14,
+   "minecraft:lapis_block": 4
+  },
+  "skills": "{toolmaking: 359L, ledgers: {mining: {Dry: 1, Found: 1b}}, mining: 3070L, talents: {Ranks: {mining_prospecting_mastery: 3, mining_rhythm: 5, building_reserve: 1, mining_prospector: 5, building_craft: 4, mining_rich_seams: 3}, Spent: {mining: 2896L, building: 304L}}}",
+  "tool": "[{count: 1, Slot: 0, components: {\"coppermine:omni_xp\": {mining: 3425L}, \"minecraft:tool\": {rules: [{blocks: \"#minecraft:incorrect_for_stone_tool\", correct_for_drops: 0b}, {blocks: \"#minecraft:mineable/pickaxe\", correct_for_drops: 1b, speed: 7.371f}, {blocks: \"#minecraft:mineable/axe\", correct_for_drops: 1b, speed: 4.725f}, {blocks: \"#minecraft:mineable/shovel\", correct_for_drops: 1b, speed: 4.725f}]}, \"minecraft:damage\": 47, \"minecraft:rarity\": \"uncommon\", \"minecraft:max_damage\": 198}, id: \"coppermine:omni_tool\"}]"
+ },
+ "VOID hour, player Mining 3, emptied every 3 min 20 s": {
+  "stamps": [
+   [
+    4033,
+    206,
+    14
+   ],
+   [
+    8114,
+    394,
+    25
+   ],
+   [
+    12193,
+    600,
+    40
+   ],
+   [
+    16173,
+    854,
+    55
+   ],
+   [
+    20253,
+    1094,
+    71
+   ],
+   [
+    24153,
+    1343,
+    88
+   ],
+   [
+    28214,
+    1616,
+    104
+   ],
+   [
+    32315,
+    1867,
+    118
+   ],
+   [
+    36214,
+    2111,
+    133
+   ],
+   [
+    40193,
+    2394,
+    150
+   ],
+   [
+    44033,
+    2618,
+    165
+   ],
+   [
+    48053,
+    2888,
+    183
+   ],
+   [
+    52333,
+    3221,
+    201
+   ],
+   [
+    56093,
+    3482,
+    217
+   ],
+   [
+    60033,
+    3749,
+    234
+   ],
+   [
+    64013,
+    4035,
+    250
+   ],
+   [
+    68113,
+    4323,
+    267
+   ],
+   [
+    72053,
+    4596,
+    284
+   ]
+  ],
+  "items": {
+   "coppermine:compressed_cobblestone_2": 19,
+   "coppermine:compressed_andesite_1": 51,
+   "coppermine:compressed_gravel_1": 11,
+   "minecraft:sand": 109,
+   "minecraft:flint": 53,
+   "minecraft:coal_block": 22,
+   "create:copper_nugget": 598,
+   "create:zinc_nugget": 75,
+   "minecraft:iron_nugget": 125,
+   "minecraft:cobblestone": 64,
+   "minecraft:gravel": 72,
+   "create:zinc_ingot": 47,
+   "minecraft:andesite": 84,
+   "minecraft:copper_ingot": -22,
+   "coppermine:compressed_cobblestone_1": 64,
+   "minecraft:coal": 77,
+   "minecraft:iron_ingot": 29,
+   "coppermine:compressed_flint_1": 24,
+   "coppermine:compressed_sand_1": 1
+  },
+  "skills": "{toolmaking: 72L, ledgers: {mining: {Dry: 10, Found: 1b}}, mining: 4596L, talents: {Ranks: {mining_prospecting_mastery: 3, mining_rhythm: 5, mining_prospector: 5, building_craft: 2, mining_rich_seams: 3}, Spent: {mining: 2896L, building: 72L}}}",
+  "tool": "[{count: 1, Slot: 0, components: {\"coppermine:omni_xp\": {mining: 5213L}, \"minecraft:tool\": {rules: [{blocks: \"#minecraft:incorrect_for_stone_tool\", correct_for_drops: 0b}, {blocks: \"#minecraft:mineable/pickaxe\", correct_for_drops: 1b, speed: 7.371f}, {blocks: \"#minecraft:mineable/axe\", correct_for_drops: 1b, speed: 4.725f}, {blocks: \"#minecraft:mineable/shovel\", correct_for_drops: 1b, speed: 4.725f}]}, \"minecraft:damage\": 46, \"minecraft:rarity\": \"uncommon\", \"minecraft:max_damage\": 198}, id: \"coppermine:omni_tool\"}]"
+ },
+ "hour, frozen while emptied, player Mining 3": {
+  "stamps": [
+   [
+    4001,
+    152
+   ],
+   [
+    8002,
+    337
+   ],
+   [
+    12003,
+    539
+   ],
+   [
+    16004,
+    761
+   ],
+   [
+    20005,
+    995
+   ],
+   [
+    24006,
+    1245
+   ],
+   [
+    28007,
+    1495
+   ],
+   [
+    32006,
+    1750
+   ],
+   [
+    36008,
+    2017
+   ],
+   [
+    40005,
+    2284
+   ],
+   [
+    44007,
+    2551
+   ],
+   [
+    48012,
+    2818
+   ],
+   [
+    52008,
+    3094
+   ],
+   [
+    56013,
+    3380
+   ],
+   [
+    60015,
+    3666
+   ],
+   [
+    64004,
+    3952
+   ],
+   [
+    68011,
+    4238
+   ],
+   [
+    72016,
+    4524
+   ]
+  ],
+  "items": {
+   "coppermine:compressed_cobblestone_2": 48,
+   "coppermine:compressed_gravel_1": 33,
+   "coppermine:compressed_cobblestone_1": 59,
+   "coppermine:compressed_flint_1": 44,
+   "minecraft:sand": 103,
+   "coppermine:compressed_andesite_1": 94,
+   "minecraft:cobblestone": 105,
+   "minecraft:coal": 81,
+   "minecraft:gravel": 80,
+   "create:copper_nugget": 747,
+   "minecraft:coal_block": 53,
+   "minecraft:andesite": 72,
+   "minecraft:copper_ingot": -21,
+   "coppermine:compressed_sand_1": 17,
+   "minecraft:flint": 76,
+   "minecraft:iron_ingot": 75,
+   "create:zinc_nugget": 63,
+   "create:zinc_ingot": 71,
+   "minecraft:iron_nugget": 66,
+   "minecraft:copper_block": 5,
+   "create:zinc_block": 1,
+   "minecraft:iron_block": 2,
+   "coppermine:compressed_andesite_2": 1
+  },
+  "skills": "{toolmaking: 71L, ledgers: {mining: {Dry: 5, Found: 1b}}, mining: 4524L, talents: {Ranks: {mining_prospecting_mastery: 3, mining_rhythm: 5, mining_prospector: 5, building_craft: 1, mining_rich_seams: 3}, Spent: {mining: 2896L, building: 24L}}}",
+  "tool": "[{count: 1, Slot: 0, components: {\"coppermine:omni_xp\": {mining: 4912L}, \"minecraft:tool\": {rules: [{blocks: \"#minecraft:"
+ },
+ "hour, frozen while emptied, player Mining 14": {
+  "stamps": [
+   [
+    4001,
+    153
+   ],
+   [
+    8002,
+    338
+   ],
+   [
+    12003,
+    541
+   ],
+   [
+    16004,
+    763
+   ],
+   [
+    20005,
+    998
+   ],
+   [
+    24006,
+    1248
+   ],
+   [
+    28007,
+    1498
+   ],
+   [
+    32008,
+    1754
+   ],
+   [
+    36009,
+    2021
+   ],
+   [
+    40010,
+    2288
+   ],
+   [
+    44011,
+    2499
+   ],
+   [
+    48012,
+    2766
+   ],
+   [
+    52013,
+    2999
+   ],
+   [
+    56014,
+    3148
+   ],
+   [
+    60015,
+    3324
+   ],
+   [
+    64016,
+    3610
+   ],
+   [
+    68017,
+    3833
+   ],
+   [
+    72018,
+    4094
+   ]
+  ],
+  "items": {
+   "coppermine:compressed_cobblestone_2": 42,
+   "coppermine:compressed_gravel_1": 31,
+   "coppermine:compressed_sand_1": 19,
+   "minecraft:flint": 95,
+   "coppermine:compressed_cobblestone_1": 66,
+   "coppermine:compressed_andesite_1": 73,
+   "create:zinc_nugget": 56,
+   "minecraft:andesite": 77,
+   "create:copper_nugget": 744,
+   "minecraft:coal_block": 40,
+   "minecraft:iron_nugget": 88,
+   "minecraft:cobblestone": 98,
+   "minecraft:coal": 76,
+   "minecraft:gravel": 75,
+   "create:zinc_ingot": 63,
+   "minecraft:copper_ingot": -20,
+   "minecraft:sand": 77,
+   "minecraft:iron_ingot": 57,
+   "coppermine:compressed_flint_1": 34,
+   "minecraft:raw_copper_block": 27,
+   "create:raw_zinc": 55,
+   "minecraft:raw_iron": 64,
+   "minecraft:raw_iron_block": 9,
+   "minecraft:raw_copper": 45,
+   "create:raw_zinc_block": 14,
+   "minecraft:copper_block": 4,
+   "minecraft:quartz": 33,
+   "minecraft:redstone": 30,
+   "minecraft:lapis_lazuli": 36,
+   "minecraft:redstone_block": 12,
+   "minecraft:lapis_block": 11,
+   "coppermine:compressed_quartz_1": 7
+  },
+  "skills": "{toolmaking: 65L, ledgers: {mining: {Dry: 5, Found: 1b}}, mining: 4094L, talents: {Ranks: {mining_prospecting_mastery: 3, mining_rhythm: 5, mining_prospector: 5, building_craft: 1, mining_rich_seams: 3}, Spent: {mining: 2896L, building: 24L}}}",
+  "tool": "[{count: 1, Slot: 0, components: {\"coppermine:omni_xp\": {mining: 4470L}, \"minecraft:tool\": {rules: [{blocks: \"#minecraft:i"
+ },
+ "shop, Normal, 100 XP then buy copper_ingot 10": {
+  "before": [
+   1,
+   3120
+  ],
+  "after": [
+   11,
+   4,
+   0.0
+  ],
+  "chat": [
+   "Gamerule sendCommandFeedback is now set to: true",
+   "Received 10 \u00d7 Copper Ingot for 60 XP. You have 40 XP left."
+  ]
+ }
+}
