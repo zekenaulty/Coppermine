@@ -52,6 +52,10 @@ public final class ToolmakingClient {
         private Button coreWork, placed, equipped, previousTarget, nextTarget, reselectTarget, apply;
         private int shownSequence,renderedRevision;
         private boolean shownReady,shownShift;
+        // Reserve the two rows of corner shortcuts as well as the tooltip border.
+        private static final int FIREARM_HISTORY_MARGIN=44;
+        private Slot historySlot;
+        private int historyPage,historyPages;
 
         public Bench(ToolmakingMenu m,Inventory inv,Component title){
             super(m,inv,title);imageWidth=184;imageHeight=224;inventoryLabelY=130; // a gutter for the belt tab's scrollbar (#242)
@@ -384,10 +388,15 @@ public final class ToolmakingClient {
                 int room=Math.max(1,Math.max(slotX,width-slotX-16)-16);
                 int rows=0;
                 for(var line:lines)rows+=Math.max(1,font.split(line,room).size());
-                if((rows+2)*(font.lineHeight+1)+12>height){
+                boolean firearm=PistolProgression.is(shown);
+                if((rows+2)*(font.lineHeight+1)+(firearm?FIREARM_HISTORY_MARGIN:12)>height){
                     lines.clear();
                     lines.add(shown.getHoverName());
-                    EquipmentGuide.history(shown,lines);
+                    if(firearm){
+                        var starts=new ArrayList<Integer>();
+                        EquipmentGuide.history(shown,lines,starts::add);
+                        pageHistory(lines,starts,room);
+                    }else EquipmentGuide.history(shown,lines);
                 }
             }
             if(hoveredSlot!=null&&hoveredSlot.index==ToolmakingMenu.TARGET_VIEW){
@@ -404,7 +413,45 @@ public final class ToolmakingClient {
             return lines;
         }
 
+        // Only the Equipment history can own the wheel, and only while its pages are visible.
+        private void pageHistory(List<Component> lines,List<Integer> starts,int room){
+            if(starts.size()<2)return;
+            int available=(height-FIREARM_HISTORY_MARGIN)/(font.lineHeight+1)-(menu.equippedMode()?2:0);
+            int[] rows=new int[lines.size()+1];
+            for(int i=0;i<lines.size();i++)rows[i+1]=rows[i]+Math.max(1,font.split(lines.get(i),room).size());
+            if(rows[lines.size()]<=available)return;
+
+            int header=starts.getFirst();
+            int budget=available-rows[header]-1; // repeat the heading and reserve one row for the page prompt
+            var pages=new ArrayList<Integer>();
+            pages.add(header);
+            starts.add(lines.size());
+            for(int i=1;i<starts.size();i++){
+                int start=starts.get(i-1);
+                if(start>pages.getLast()&&rows[starts.get(i)]-rows[pages.getLast()]>budget)pages.add(start);
+            }
+            historyPages=pages.size();
+            historyPage=Math.min(historyPage,historyPages-1);
+            pages.add(lines.size());
+            lines.subList(pages.get(historyPage+1),lines.size()).clear();
+            lines.subList(header,pages.get(historyPage)).clear();
+            lines.add(text("history_page","Scroll • Metals %s/%s",historyPage+1,historyPages)
+                .copy().withStyle(net.minecraft.ChatFormatting.AQUA));
+        }
+
+        @Override public boolean mouseScrolled(double x,double y,double dx,double dy){
+            if(dy!=0&&hasControlDown()&&historyPages>1&&historySlot!=null&&historySlot==hoveredSlot
+                    &&isHovering(historySlot.x,historySlot.y,16,16,x,y)){
+                historyPage=Math.clamp(historyPage+(dy<0?1:-1),0,historyPages-1);
+                return true;
+            }
+            return super.mouseScrolled(x,y,dx,dy);
+        }
+
         @Override protected void renderTooltip(GuiGraphics g,int x,int y){
+            if(!hasControlDown()||historySlot!=hoveredSlot||renderedRevision!=menu.quoteRevision())historyPage=0;
+            historySlot=hoveredSlot;
+            historyPages=0;
             super.renderTooltip(g,x,y);
             if(hoveredSlot!=null&&!hoveredSlot.hasItem()&&hoveredSlot.index==ToolmakingMenu.RESULT)
                 g.renderTooltip(font,font.split(statusLine(),Math.min(210,width-28)),x,y);

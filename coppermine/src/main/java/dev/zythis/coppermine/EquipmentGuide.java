@@ -129,6 +129,11 @@ public final class EquipmentGuide {
     }
 
     public static void history(ItemStack gear,List<Component> lines){
+        history(gear,lines,i->{});
+    }
+
+    /** Mark each material so a short screen can keep its price and benefits together. */
+    public static void history(ItemStack gear,List<Component> lines,java.util.function.IntConsumer startMetal){
         boolean omni=OmniTool.is(gear),pistol=PistolProgression.is(gear);
         var history=Metalwork.history(gear);
         lines.add(Component.literal("Metalwork • "+name(OmniMaterial.of(Metalwork.core(gear)))+" core").withStyle(ChatFormatting.GOLD));
@@ -173,8 +178,11 @@ public final class EquipmentGuide {
                 if(candidate&&paid>=need)gate=armor?"":" • Core paid, needs rank "+Metalwork.requiredRank(gear,item);
             }else if(candidate&&paid>=need)price=omni?" • Reforge free":" • Core paid";
             else if(capped&&candidate)price+=" (core only)";
+            startMetal.accept(lines.size());
+            // Keep dark metal text legible on the tooltip background.
+            int tint=pistol&&(m.color()&0x808080)==0?0xaaaaaa:m.color();
             lines.add(Component.literal(name(m)+" "+progress+" paid"+gate+price)
-                .withStyle(style->style.withColor(m.color())));
+                .withStyle(style->style.withColor(tint)));
             double weight=omni?OmniTool.falloff(count):Metalwork.weight(data,item.toString(),count);
             if(independent)weight+=ArmorInvestments.weight(ArmorInvestments.credits(data),item.toString());
             if(weight>0){

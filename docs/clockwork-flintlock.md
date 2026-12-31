@@ -152,7 +152,8 @@ Open **Equipment** at a Project Table. Place the item on the left or choose
 **Equipped item**. Add a material on the right. Hover the result or **Apply**
 to compare the server preview with your item. Hold Shift to see the full
 batch and Shift-click to buy it. Blocks pay their loose-item value and return
-change. Hold Ctrl on the pistol to inspect paid units and bonuses.
+change. Hold Ctrl over the gun in Equipment to inspect paid units and bonuses.
+If the history spans several pages, keep Ctrl held and scroll over the gun.
 
 ### Metal investments
 
