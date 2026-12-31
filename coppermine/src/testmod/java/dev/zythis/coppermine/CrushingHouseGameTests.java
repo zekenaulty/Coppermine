@@ -91,9 +91,13 @@ public final class CrushingHouseGameTests {
                 for (String product : PRODUCTS)
                     h.assertTrue(barrel.countItem(item("coppermine:" + product)) == 1, lot.forward() + " missing " + product);
                 h.assertTrue(((Container) level.getBlockEntity(lot.local(2, 4, 2))).isEmpty()
-                    && ((ChuteBlockEntity) level.getBlockEntity(lot.local(2, 2, 2))).getItem().isEmpty(), "retained stock");
+                    && ((ChuteBlockEntity) level.getBlockEntity(lot.local(2, 2, 2))).getItem().isEmpty()
+                    && ((CrushingWheelControllerBlockEntity) level.getBlockEntity(lot.local(2, 3, 2))).inventory.isEmpty(),
+                    "waiting for the last product at " + lot.forward());
+                h.assertTrue(level.getEntitiesOfClass(ItemEntity.class, new AABB(lot.local(2, 1, 2)).inflate(4)).isEmpty(),
+                    "loose product at " + lot.forward());
             }
-        }).thenExecute(() -> LogUtils.getLogger().info("Crushing House all four bearings, 128/256 SU, gravel to four products in {} ticks", h.getTick() - start[0]))
+        }).thenExecute(() -> LogUtils.getLogger().info("Crushing House all four bearings, 128/256 SU, gravel to barrel incl. bonuses in {} ticks", h.getTick() - start[0]))
             .thenSucceed();
     }
 
