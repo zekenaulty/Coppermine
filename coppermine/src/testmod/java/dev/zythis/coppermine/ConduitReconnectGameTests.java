@@ -48,6 +48,9 @@ public final class ConduitReconnectGameTests {
     private static final Vec3 EAST_ARM = new Vec3(.9, .5, .766), SOUTH_EYE = new Vec3(.9, .7, 2.2);
     private static final Vec3 HUB = new Vec3(.45, .5, .766), HUB_EYE = new Vec3(.45, .7, 2.2);
 
+    // The end is seen past the near corner of a full block on the east side.
+    private static final Vec3 BLOCKED_CAP = new Vec3(.65, .5, .7), BLOCKED_CAP_EYE = new Vec3(.98, .8, 1.9);
+
     private static CopperlineConduitEntity place(GameTestHelper h, BlockPos local) {
         h.setBlock(local, SolarThermalContent.CONDUIT.get());
         return at(h, local);
@@ -253,7 +256,7 @@ public final class ConduitReconnectGameTests {
     }
 
     @GameTest(template = "test_room", batch = "conduit_reconnect")
-    public static void closedFaceWithoutAConduitKeepsTheCasingGesture(GameTestHelper h) {
+    public static void closedFaceWithNothingToConnectKeepsTheCasingGesture(GameTestHelper h) {
         place(h, A.west());
         var a = place(h, A);
         var pos = a.getBlockPos();
@@ -336,6 +339,109 @@ public final class ConduitReconnectGameTests {
                 h.assertTrue(drops.stream().mapToInt(e -> e.getItem().getCount()).sum() == 1, "the broken segment was not recoverable");
                 drops.forEach(ItemEntity::discard);
             }).thenSucceed();
+    }
+
+    private static void expectMachine(GameTestHelper h, CopperlineConduitEntity node, boolean open, boolean clear, String when) {
+        var state = h.getLevel().getBlockState(node.getBlockPos());
+        h.assertTrue(node.isSideClosed(Direction.EAST) != open && CopperlineConduitBlock.connected(state, Direction.EAST) == open
+                && node.transparent() == clear, when + ": closed=" + node.isSideClosed(Direction.EAST) + ", casing " + node.transparent());
+    }
+
+    private static void roundTrip(GameTestHelper h, ServerPlayer player, CopperlineConduitEntity node, String what) {
+        for (var kind : TOOLS) {
+            var tool = kind.get();
+            boolean clear = node.transparent();
+            shiftClick(h, player, tool, node.getBlockPos(), SOUTH_EYE, EAST_ARM, Direction.SOUTH);
+            expectMachine(h, node, false, clear, what + " disconnect");
+            shiftClick(h, player, tool, node.getBlockPos(), BLOCKED_CAP_EYE, BLOCKED_CAP, Direction.EAST);
+            expectMachine(h, node, true, clear, what + " reconnect");
+        }
+    }
+
+    @GameTest(template = "test_room", batch = "conduit_reconnect", timeoutTicks = 200)
+    public static void machineArmsReconnectAndResume(GameTestHelper h) {
+        var level = h.getLevel();
+        // Heat store, then a configured chest, on the same face. Both need no other arm.
+        var node = place(h, A);
+        var pos = node.getBlockPos();
+        var player = player(h, pos);
+        level.setBlockAndUpdate(pos.east(), SolarThermalContent.THERMAL_CELL.get().defaultBlockState());
+        settle(h);
+        roundTrip(h, player, node, "heat store");
+        h.setBlock(B, Blocks.CHEST);
+        h.setBlock(A.west(), Blocks.CHEST);
+        var from = (ChestBlockEntity) h.getBlockEntity(A.west());
+        var to = (ChestBlockEntity) h.getBlockEntity(B);
+        node.port(ConduitDomain.ITEM, Direction.EAST).insert = true;
+        node.port(ConduitDomain.ITEM, Direction.WEST).extract = true;
+        node.portsChanged();
+        level.setBlockAndUpdate(pos, SolarThermalContent.CONDUIT.get().computeArms(level, pos, node.getBlockState()));
+        settle(h);
+        roundTrip(h, player, node, "chest");
+        // A driven run ending in a native shaft.
+        var drive = place(h, A.north(2).below());
+        var at = drive.getBlockPos();
+        RollCrusherGameTests.motor(level, at.west(), Direction.EAST, 32);
+        level.setBlockAndUpdate(at.east(), AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        var shaft = (KineticBlockEntity) level.getBlockEntity(at.east());
+        drive.toggleShaft(Direction.WEST, true);
+        var omni = OmniToolGameTests.fresh();
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(shaft.getSpeed() == 32
+                && CopperlineConduitBlock.connected(drive.getBlockState(), Direction.EAST), "shaft arm never started"))
+            .thenExecute(() -> {
+                boolean clear = drive.transparent();
+                shiftClick(h, player, omni, at, SOUTH_EYE, EAST_ARM, Direction.SOUTH);
+                expectMachine(h, drive, false, clear, "shaft disconnect");
+                shiftClick(h, player, omni, pos, SOUTH_EYE, EAST_ARM, Direction.SOUTH);
+                from.setItem(0, new ItemStack(Items.APPLE, 4));
+            }).thenIdle(30).thenExecute(() -> {
+                h.assertTrue(shaft.getSpeed() == 0 && drive.getSpeed() == 32, "disconnected shaft kept turning");
+                h.assertTrue(from.countItem(Items.APPLE) == 4 && to.isEmpty(), "items entered a disconnected chest");
+                boolean clear = drive.transparent();
+                shiftClick(h, player, omni, at, BLOCKED_CAP_EYE, BLOCKED_CAP, Direction.EAST);
+                expectMachine(h, drive, true, clear, "shaft reconnect");
+                shiftClick(h, player, omni, pos, BLOCKED_CAP_EYE, BLOCKED_CAP, Direction.EAST);
+            }).thenWaitUntil(() -> h.assertTrue(shaft.getSpeed() == 32 && from.isEmpty() && to.countItem(Items.APPLE) == 4,
+                "machine arms did not resume")).thenSucceed();
+    }
+
+    @GameTest(template = "works_lot", batch = "conduit_reconnect_claim")
+    public static void machineReconnectNeedsAccessToTheMachine(GameTestHelper h) {
+        var level = h.getLevel();
+        var seed = h.absolutePos(new BlockPos(3, 3, 6));
+        var pos = seed.east(15 - (seed.getX() & 15));
+        level.setBlockAndUpdate(pos, SolarThermalContent.CONDUIT.get().defaultBlockState());
+        level.setBlockAndUpdate(pos.east(), SolarThermalContent.THERMAL_CELL.get().defaultBlockState());
+        var node = (CopperlineConduitEntity) level.getBlockEntity(pos);
+        settle(h);
+        var visitor = ConduitWorldGameTests.actor(h, pos);
+        var owner = ConduitWorldGameTests.actor(h, pos.east());
+        var manager = FTBChunksAPI.api().getManager();
+        var source = level.getServer().createCommandSourceStack().withLevel(level).withSuppressedOutput();
+        var cell = new ChunkDimPos(level, pos.east());
+        h.assertTrue(manager.getChunk(cell) == null
+                && manager.getOrCreateData(owner).claim(source, cell, false).isSuccess(), "claim fixture refused");
+        try {
+            for (var kind : TOOLS) {
+                boolean clear = node.transparent();
+                CopperlineConduitBlock.toggleFace(level, pos, Direction.EAST);
+                settle(h);
+                shiftClick(h, visitor, kind.get(), pos, BLOCKED_CAP_EYE, BLOCKED_CAP, Direction.EAST);
+                expectMachine(h, node, false, clear, "visitor");
+                shiftClick(h, owner, kind.get(), pos, BLOCKED_CAP_EYE, BLOCKED_CAP, Direction.EAST);
+                expectMachine(h, node, true, clear, "owner");
+            }
+        } finally {
+            manager.getChunk(cell).unclaim(source, true);
+        }
+        // A fitted nozzle faces open air, so its arm is the only thing there to reconnect.
+        level.removeBlock(pos.east(), false);
+        h.assertTrue(ConduitWorld.install(owner, node, Direction.EAST, true), "could not fit the nozzle");
+        level.setBlockAndUpdate(pos, SolarThermalContent.CONDUIT.get().computeArms(level, pos, level.getBlockState(pos)));
+        settle(h);
+        roundTrip(h, owner, node, "nozzle");
+        h.assertTrue(node.nozzle(Direction.EAST), "reconnecting lost the nozzle");
+        h.succeed();
     }
 
     @GameTest(template = "works_lot", batch = "conduit_reconnect_claim")

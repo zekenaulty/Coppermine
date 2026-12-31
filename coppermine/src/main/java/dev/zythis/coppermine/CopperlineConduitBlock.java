@@ -44,7 +44,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
  * Multi-domain Copperline Conduit block. Segments form one bus for heat, items, fluids, energy and redstone.
  * Use an Omni Tool on a face to open its ports. Shift-use the hub to switch network casing; a shifted
  * arm or a plain Create Wrench still opens or closes its face. Shift-use on a closed end that meets
- * another conduit reconnects the pair before the casing is considered.
+ * a conduit or connected machine reconnects it before the casing is considered.
  */
 public final class CopperlineConduitBlock extends BaseEntityBlock implements ConduitConnectable, IRotate {
     /**
@@ -204,56 +204,63 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         for (Direction dir : Direction.values()) {
             Link link = Link.NONE;
             if (self == null || !self.isSideClosed(dir)) {
-                BlockPos otherPos = pos.relative(dir);
                 // Retain the saved arm at an unloaded boundary until the adjoining chunk returns.
-                if (level instanceof Level real && !real.hasChunkAt(otherPos)) continue;
-                BlockState otherState = level.getBlockState(otherPos);
-                boolean conduit = otherState.getBlock() instanceof CopperlineConduitBlock;
-                boolean insert = false, extract = false, energy = false;
-                if (self != null && !conduit && level instanceof Level real) {
-                    if (self.fitted(dir)) {
-                        insert = self.nozzle(dir);
-                        extract = !insert;
-                    } else for (var item : self.routes(ConduitDomain.ITEM, dir)) if (item.active() && real.getCapability(Capabilities.ItemHandler.BLOCK, otherPos, item.target) != null) {
-                        insert |= item.insert;
-                        extract |= item.extract;
-                    }
-                    for (var fluid : self.routes(ConduitDomain.FLUID, dir)) if (fluid.active() && real.getCapability(Capabilities.FluidHandler.BLOCK, otherPos, fluid.target) != null) {
-                        insert |= fluid.insert;
-                        extract |= fluid.extract;
-                    }
-                    for (var port : self.routes(ConduitDomain.ENERGY, dir)) {
-                        if (real.getCapability(Capabilities.EnergyStorage.BLOCK, otherPos, port.target) == null) continue;
-                        energy = true;
-                        extract |= port.extract;
-                    }
-                    for (var redstone : self.routes(ConduitDomain.REDSTONE, dir)) if (redstone.active() && !otherState.isAir()) {
-                        insert |= redstone.insert;
-                        extract |= redstone.extract;
-                    }
-                }
-                if (extract) link = Link.EXTRACT;
-                else if (insert) link = Link.INSERT;
-                else if (!conduit && self != null && self.shaftOpen(dir) && level instanceof LevelReader world
-                        && otherState.getBlock() instanceof IRotate shaft
-                        && shaft.hasShaftTowards(world, otherPos, otherState, dir.getOpposite())) link = Link.ENDPOINT;
-                // Precision outlets push into this face directly, without exposing an item capability.
-                else if (otherState.getBlock() instanceof PrecisionExtractorBlock
-                        && otherState.getValue(PrecisionExtractorBlock.FACING) == dir.getOpposite()) link = Link.ENDPOINT;
-                else if (energy && !(otherState.getBlock() instanceof ConduitConnectable)) link = Link.ENDPOINT;
-                else if (otherState.getBlock() instanceof ConduitConnectable target) {
-                    for (ConduitDomain domain : ConduitDomain.values()) {
-                        if ((self != null ? self.supportsDomain(domain) : domain == ConduitDomain.HEAT)
-                                && target.canConnectConduit(level, otherPos, otherState, dir.getOpposite(), domain)) {
-                            link = conduit ? Link.CONDUIT : Link.ENDPOINT;
-                            break;
-                        }
-                    }
-                }
+                if (level instanceof Level real && !real.hasChunkAt(pos.relative(dir))) continue;
+                link = openLink(level, pos, self, dir);
             }
             next = next.setValue(ARM_BY_DIR.get(dir), link);
         }
         return next;
+    }
+
+    /** What an open face shows. The caller checks that the neighbour is loaded and whether the face is closed. */
+    private static Link openLink(BlockGetter level, BlockPos pos, CopperlineConduitEntity self, Direction dir) {
+        Link link = Link.NONE;
+        BlockPos otherPos = pos.relative(dir);
+        BlockState otherState = level.getBlockState(otherPos);
+        boolean conduit = otherState.getBlock() instanceof CopperlineConduitBlock;
+        boolean insert = false, extract = false, energy = false;
+        if (self != null && !conduit && level instanceof Level real) {
+            if (self.fitted(dir)) {
+                insert = self.nozzle(dir);
+                extract = !insert;
+            } else for (var item : self.routes(ConduitDomain.ITEM, dir)) if (item.active() && real.getCapability(Capabilities.ItemHandler.BLOCK, otherPos, item.target) != null) {
+                insert |= item.insert;
+                extract |= item.extract;
+            }
+            for (var fluid : self.routes(ConduitDomain.FLUID, dir)) if (fluid.active() && real.getCapability(Capabilities.FluidHandler.BLOCK, otherPos, fluid.target) != null) {
+                insert |= fluid.insert;
+                extract |= fluid.extract;
+            }
+            for (var port : self.routes(ConduitDomain.ENERGY, dir)) {
+                if (real.getCapability(Capabilities.EnergyStorage.BLOCK, otherPos, port.target) == null) continue;
+                energy = true;
+                extract |= port.extract;
+            }
+            for (var redstone : self.routes(ConduitDomain.REDSTONE, dir)) if (redstone.active() && !otherState.isAir()) {
+                insert |= redstone.insert;
+                extract |= redstone.extract;
+            }
+        }
+        if (extract) link = Link.EXTRACT;
+        else if (insert) link = Link.INSERT;
+        else if (!conduit && self != null && self.shaftCoupled(dir) && level instanceof LevelReader world
+                && otherState.getBlock() instanceof IRotate shaft
+                && shaft.hasShaftTowards(world, otherPos, otherState, dir.getOpposite())) link = Link.ENDPOINT;
+        // Precision outlets push into this face directly, without exposing an item capability.
+        else if (otherState.getBlock() instanceof PrecisionExtractorBlock
+                && otherState.getValue(PrecisionExtractorBlock.FACING) == dir.getOpposite()) link = Link.ENDPOINT;
+        else if (energy && !(otherState.getBlock() instanceof ConduitConnectable)) link = Link.ENDPOINT;
+        else if (otherState.getBlock() instanceof ConduitConnectable target) {
+            for (ConduitDomain domain : ConduitDomain.values()) {
+                if ((self != null ? self.supportsDomain(domain) : domain == ConduitDomain.HEAT)
+                        && target.canConnectConduit(level, otherPos, otherState, dir.getOpposite(), domain)) {
+                    link = conduit ? Link.CONDUIT : Link.ENDPOINT;
+                    break;
+                }
+            }
+        }
+        return link;
     }
 
     @Override
@@ -384,8 +391,9 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
 
     /**
      * Shift-use on a closed end reopens it. A closed arm retracts inside the hub's bounds, so the clicked surface,
-     * not the position, tells the end from the casing. Only a loaded conduit on the other side makes a pair, and
-     * either half may hold the closure. Returns null when the click means something else.
+     * not the position, tells the end from the casing. A conduit on the other side makes a pair, and either half may
+     * hold the closure. Anything else must be something this face would connect to. Returns null when the click
+     * means something else.
      */
     private static InteractionResult reconnect(ServerPlayer player, BlockPos pos, UseOnContext context) {
         var level = player.serverLevel();
@@ -396,10 +404,13 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         // A visible arm keeps its own gesture, even where its flank faces a closed neighbour. A cover shows no arms.
         if (be.facade() == null && !centralHub(state, pos, context.getClickLocation())) return null;
         var other = pos.relative(side);
-        if (!level.hasChunkAt(other) || !(level.getBlockState(other).getBlock() instanceof CopperlineConduitBlock)
-                || !(level.getBlockEntity(other) instanceof CopperlineConduitEntity neighbor)
-                || !be.isSideClosed(side) && !neighbor.isSideClosed(side.getOpposite())) return null;
-        // Reopening shares both networks, so it needs access to both ends.
+        if (!level.hasChunkAt(other)) return null;
+        boolean closed = be.isSideClosed(side);
+        if (level.getBlockState(other).getBlock() instanceof CopperlineConduitBlock) {
+            if (!closed && !(level.getBlockEntity(other) instanceof CopperlineConduitEntity neighbor
+                    && neighbor.isSideClosed(side.getOpposite()))) return null;
+        } else if (!closed || openLink(level, pos, be, side) == Link.NONE) return null;
+        // Reopening joins what lies on both sides, so it needs access to both.
         if (!player.isAlive() || !player.canInteractWithBlock(pos, 4) || !Copperline.canUse(player, pos, context.getHand())
                 || !Copperline.canUse(player, other, context.getHand())) return InteractionResult.FAIL;
         setFace(level, pos, be, block, side, false);
