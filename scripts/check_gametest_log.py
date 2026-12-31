@@ -46,7 +46,8 @@ import production_benchmark as benchmark
 # #883 covers six starter machines and a personal press upgrade.
 # #891 adds five early rotation, protection and drive checks.
 # #887 adds 33 workshop drive and four gearbox checks.
-MIN_REQUIRED = 2461
+# #810 adds three two-workshop casing and independent supply checks.
+MIN_REQUIRED = 2464
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
