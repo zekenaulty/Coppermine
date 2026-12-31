@@ -26,12 +26,31 @@
         "type": {"enum": ["item", "advancement", "checkmark"]},
         "value": {"$ref": "#/$defs/resource"},
         "count": {"type": "integer", "minimum": 1},
-        "title": {"$ref": "#/$defs/text"}
+        "title": {"description": "The card's Do line: a verb, what to use it on, and the quantity or result when it matters.", "$ref": "#/$defs/text"},
+        "needs": {
+          "description": "What one advancement task asks for when the server checks several separate things (#905). The open card marks each as done or still needed for the reading player. Every requirement group of the advancement needs exactly one entry.",
+          "type": "array", "minItems": 2, "items": {"$ref": "#/$defs/requirement"}
+        }
       },
       "allOf": [
+        {"if": {"properties": {"type": {"enum": ["item", "checkmark"]}}}, "then": {"not": {"required": ["needs"]}}},
         {"if": {"properties": {"type": {"enum": ["item", "advancement"]}}}, "then": {"required": ["value"]}},
         {"if": {"properties": {"type": {"const": "checkmark"}}}, "then": {"not": {"required": ["value"]}}},
         {"if": {"properties": {"type": {"enum": ["advancement", "checkmark"]}}}, "then": {"not": {"required": ["count"]}}}
+      ]
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title"],
+      "properties": {
+        "title": {"$ref": "#/$defs/text"},
+        "criteria": {"description": "Criteria of the task's own advancement, any one of which is enough.", "type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}},
+        "advancement": {"description": "Another advancement the game checks before it awards this task's.", "$ref": "#/$defs/resource"}
+      },
+      "allOf": [
+        {"if": {"required": ["criteria"]}, "then": {"not": {"required": ["advancement"]}}},
+        {"if": {"not": {"required": ["criteria"]}}, "then": {"required": ["advancement"]}}
       ]
     },
     "quest": {

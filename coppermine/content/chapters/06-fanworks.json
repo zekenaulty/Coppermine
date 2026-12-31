@@ -18,7 +18,7 @@
         {
           "type": "advancement",
           "value": "coppermine:fanworks/water_trial",
-          "title": "Use paper on a depot where a fan has washed metal fines"
+          "title": "Wash metal fines on a Depot with a fan, then crouch-use paper on the Depot"
         }
       ],
       "rewards": [
@@ -48,7 +48,7 @@
         {
           "type": "advancement",
           "value": "coppermine:fanworks/made_chamber",
-          "title": "Take a finished Hydraulic Washing Chamber from a Project Table"
+          "title": "Build 1 Hydraulic Washing Chamber at a Project Table"
         }
       ],
       "requires": [
@@ -77,7 +77,7 @@
         {
           "type": "advancement",
           "value": "coppermine:fanworks/lava_trial",
-          "title": "Use paper on a depot where a fan has blasted sand into glass"
+          "title": "Blast sand into glass on a Depot with a fan, then crouch-use paper on the Depot"
         }
       ],
       "rewards": [
@@ -106,7 +106,7 @@
         {
           "type": "advancement",
           "value": "coppermine:fanworks/made_exchanger",
-          "title": "Take a finished Thermal Exchanger from a Project Table"
+          "title": "Build 1 Thermal Exchanger at a Project Table"
         }
       ],
       "requires": [
