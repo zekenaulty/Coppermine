@@ -141,6 +141,21 @@ def advancement_exists(data, packs, fact, owner):
             raise Invalid(f"{owner}: missing advancement definition for {fact} ({member})")
     need(isinstance(definition, dict) and definition.get("criteria"),
          f"{owner}: advancement has no criteria: {fact}")
+    return definition
+
+
+def check_needs(data, packs, task, owner):
+    """A card may not hide several server checks behind one task title (#905): each requirement group gets its own line."""
+    fact, needs = task["value"], task.get("needs", [])
+    definition = advancement_exists(data, packs, fact, owner)
+    for other in [n["advancement"] for n in needs if "advancement" in n]:
+        need(other != fact, f"{owner}: {fact} cannot be its own requirement")
+        advancement_exists(data, packs, other, owner)
+    groups = definition.get("requirements") or [[name] for name in definition["criteria"]]
+    listed = [n["criteria"] for n in needs if "criteria" in n]
+    if len(groups) > 1 or listed:
+        need(sorted(map(sorted, listed)) == sorted(map(sorted, groups)),
+             f"{owner}: {fact} checks {len(groups)} separate things, so its task needs one entry for each of {groups}")
 
 
 SHOP_FACT = "coppermine:shop/open"
@@ -574,8 +589,13 @@ def glance(key, q, payouts, data, profile, earlier=frozenset()):
 
 
 def glance_index(chapters):
-    """Stable keys for the client panel. FTB supplies all profile-dependent text, counts and reward state."""
-    return dump({stable_id("quest/" + c["id"] + "." + q["id"]): q["glance"].get("lesson", "")
+    """Stable keys for the live panel: each card's lesson, and what a compound task still needs (#905). FTB supplies all
+    profile-dependent text, counts and reward state."""
+    def card(q):
+        needs = [{"title": n["title"], "advancement": n.get("advancement", t["value"]), "criteria": n.get("criteria", [])}
+                 for t in q["tasks"] for n in t.get("needs", [])]
+        return {k: v for k, v in (("lesson", q["glance"].get("lesson")), ("needs", needs)) if v}
+    return dump({stable_id("quest/" + c["id"] + "." + q["id"]): card(q)
                  for c in chapters for q in c["quests"] if q.get("glance")})
 
 
@@ -630,8 +650,9 @@ def compile_book(chapters, data=RES, schema=None, packs=(), shop=None, profile="
         for dep in q.get("requires", []):
             ancestors.update(get_facts(dep, path + (k,)))
         own = {t["value"] for t in q["tasks"] if t["type"] == "advancement"}
-        for fact in own:
-            advancement_exists(data, packs, fact, k)
+        for task in q["tasks"]:
+            if task["type"] == "advancement":
+                check_needs(data, packs, task, k)
         fact_cache[k] = ancestors | own
         missing = set(q.get("facts", [])) - fact_cache[k]
         need(not missing, f"{k}: callback has no advancement evidence for {sorted(missing)}")

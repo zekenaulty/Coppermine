@@ -13,7 +13,7 @@
       "x": -3, "y": 0,
       "optional": true,
       "glance": {"benefit": "An optional walk that ends with a compass that can read a far barrel."},
-      "tasks": [{"type": "checkmark", "title": "Unfold the two clues"}]
+      "tasks": [{"type": "checkmark", "title": "Read the two clues, then tick this card"}]
     },
     {
       "id": "green_fleck",
@@ -22,7 +22,7 @@
       "icon": "minecraft:spyglass", "x": 0, "y": -1.5,
       "requires": ["postmarks.envelope"], "optional": true,
       "glance": {"benefit": "This is one of the two rubbings the compass signal needs."},
-      "tasks": [{"type": "advancement", "value": "coppermine:postmark/copper", "title": "Take a rubbing of copper ore with a compass"}]
+      "tasks": [{"type": "advancement", "value": "coppermine:postmark/copper", "title": "Crouch-use a compass on copper ore"}]
     },
     {
       "id": "purple_seam",
@@ -31,7 +31,7 @@
       "icon": "minecraft:bell", "x": 0, "y": 1.5,
       "requires": ["postmarks.envelope"], "optional": true,
       "glance": {"benefit": "This is one of the two rubbings the compass signal needs."},
-      "tasks": [{"type": "advancement", "value": "coppermine:postmark/amethyst", "title": "Take a rubbing of amethyst with a compass"}]
+      "tasks": [{"type": "advancement", "value": "coppermine:postmark/amethyst", "title": "Crouch-use a compass on an amethyst block or cluster"}]
     },
     {
       "id": "return_address",
@@ -40,7 +40,10 @@
       "icon": "minecraft:compass", "x": 3, "y": 0, "optional": true,
       "requires": ["postmarks.green_fleck", "postmarks.purple_seam"],
       "glance": {"gains": ["The compass signal reading, once you have both rubbings."], "benefit": "A compass on your own station barrel shows how much room the other end has."},
-      "tasks": [{"type": "advancement", "value": "coppermine:postmark/signal", "title": "Finish both mineral rubbings"}],
+      "tasks": [{"type": "advancement", "value": "coppermine:postmark/signal", "title": "Take both rubbings: copper ore and amethyst", "needs": [
+        {"title": "Crouch-use a compass on copper ore", "advancement": "coppermine:postmark/copper"},
+        {"title": "Crouch-use a compass on an amethyst block or cluster", "advancement": "coppermine:postmark/amethyst"}
+      ]}],
       "facts": ["coppermine:postmark/copper", "coppermine:postmark/amethyst", "coppermine:postmark/signal"],
       "journal": "My compass read both halves of Ada’s postmark. At a signed station it can ask the paired barrel how much room it has. An unanswered call tells me no more."
     }

@@ -51,7 +51,8 @@ import production_benchmark as benchmark
 # #884 adds eight checks for building access, placement vetoes, replacement, migration and upgrade previews.
 # #784 adds four Crushing House drive, inspection, construction and storage checks.
 # #834 adds thirteen conduit reconnect checks.
-MIN_REQUIRED = 2495
+# #905 adds two quest requirement checks.
+MIN_REQUIRED = 2497
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

@@ -16,7 +16,7 @@
       "tasks": [
         {
           "type": "checkmark",
-          "title": "Compare the jobs a village specialist offers, then tick this card"
+          "title": "Crouch-use a village specialist to compare jobs, then tick this card"
         }
       ],
       "text": [
@@ -40,7 +40,7 @@
         {
           "type": "advancement",
           "value": "coppermine:village_industry/ore_mill",
-          "title": "Build a village’s milling column and run a batch"
+          "title": "Build the Line Fitter’s milling column, run a batch, then have it inspected"
         }
       ],
       "facts": [
@@ -68,7 +68,7 @@
         {
           "type": "advancement",
           "value": "coppermine:village_industry/ore_crusher",
-          "title": "Build a village’s mill and crusher and run a batch"
+          "title": "Build the Line Fitter’s mill and crusher, run a batch, then have it inspected"
         }
       ],
       "facts": [
@@ -96,7 +96,7 @@
         {
           "type": "advancement",
           "value": "coppermine:village_industry/wash_mill",
-          "title": "Build a village’s washing line and run it"
+          "title": "Build the Armorer’s washing line, run a batch, then have it inspected"
         }
       ],
       "facts": [
@@ -124,7 +124,7 @@
         {
           "type": "advancement",
           "value": "coppermine:village_industry/wash_crusher",
-          "title": "Wash and smelt metal from a village’s crushing plant"
+          "title": "Build the Armorer’s crushing plant, wash and smelt a batch, then have it inspected"
         }
       ],
       "facts": [
@@ -152,7 +152,7 @@
         {
           "type": "advancement",
           "value": "coppermine:village_industry/quarry_station",
-          "title": "Finish a roll batch in a village’s Quarry Refinery"
+          "title": "Build the Line Fitter’s Quarry Refinery, run a roll batch, then have it inspected"
         }
       ],
       "facts": [
@@ -180,7 +180,7 @@
         {
           "type": "advancement",
           "value": "coppermine:village_industry/refinery_crew",
-          "title": "Finish an Artisan’s job at a village’s Advanced Refinery"
+          "title": "Build the Toolsmith’s Advanced Refinery, finish an Artisan job, then have it inspected"
         }
       ],
       "facts": [
@@ -208,7 +208,7 @@
         {
           "type": "advancement",
           "value": "coppermine:village_industry/press_shed",
-          "title": "Deliver a batch from a village’s Press Golem"
+          "title": "Build the Armorer’s press shed, deliver a Press Golem batch, then have it inspected"
         }
       ],
       "facts": [
@@ -236,7 +236,7 @@
         {
           "type": "advancement",
           "value": "coppermine:village_industry/mixer_shed",
-          "title": "Finish a recipe with a village’s Mixer Golem"
+          "title": "Build the Toolsmith’s mixing shed, finish a Mixer Golem recipe, then have it inspected"
         }
       ],
       "facts": [
@@ -264,7 +264,7 @@
         {
           "type": "advancement",
           "value": "coppermine:village_industry/gardener_yard",
-          "title": "Bring in a harvest with a village’s Gardener"
+          "title": "Build the Farmer’s golem yard, bring in a harvest, then have it inspected"
         }
       ],
       "facts": [
@@ -292,7 +292,7 @@
         {
           "type": "advancement",
           "value": "coppermine:village_industry/dispatch_post",
-          "title": "Deliver eight shafts by golem from a village’s dispatch post"
+          "title": "Build the Cartographer’s dispatch post, deliver 8 Shafts by golem, then have it inspected"
         }
       ],
       "facts": [
@@ -320,7 +320,7 @@
         {
           "type": "advancement",
           "value": "coppermine:village_industry/freight_yard",
-          "title": "Deliver eight copper ingots by golem to a village’s yard"
+          "title": "Build the Cartographer’s yard, deliver 8 copper ingots by golem, then have it inspected"
         }
       ],
       "facts": [
@@ -348,7 +348,7 @@
         {
           "type": "advancement",
           "value": "coppermine:village_industry/watch_store",
-          "title": "Build a village’s storeroom from the mason’s plan"
+          "title": "Build the Mason’s storeroom, then have it inspected"
         }
       ],
       "facts": [
@@ -376,7 +376,7 @@
         {
           "type": "advancement",
           "value": "coppermine:village_industry/lumber_mill",
-          "title": "Build a village’s lumber mill and saw its first planks"
+          "title": "Build the Sawyer’s mill, saw planks, deliver 8 bone meal by golem, then have it inspected"
         }
       ],
       "facts": [
@@ -404,7 +404,7 @@
         {
           "type": "advancement",
           "value": "coppermine:village_industry/dressing_works",
-          "title": "Build a village’s ore works and wash its first batch"
+          "title": "Build the Ore Dresser’s works, mill and wash a batch, then have it inspected"
         }
       ],
       "facts": [

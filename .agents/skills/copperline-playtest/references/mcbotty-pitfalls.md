@@ -57,6 +57,11 @@ Check an entry against current source before relying on it. A bridge or mod upda
 - **A renamed stack can't be found by name.** The bridge reports items without their custom names. Track such a stack by its slot.
   - *Found in:* #517, for #482.
 
+- **A click after `tp ... facing X Y Z` misses the block.** `facing` measures the angle from the feet, so the crosshair passes above anything close. Give the yaw and pitch from eye height, or use `aim` in `wand_modes.py`.
+  - *Found in:* #905 (`quest_actions.py`), placing a Millstone two blocks away.
+- **An "old" client shows the new quest text.** Quest bundles are config files that `prepare` copies from this checkout, not part of the jar. For a before run, put the old revision's `coppermine/overrides/config/ftbquests` in the disposable client's `config` at the title screen, then open the world.
+  - *Found in:* #905.
+
 ## Builds
 
 - **`coppermine_client.py build HEAD` built an older commit.** Once, a short name resolved to a stale HEAD in the build tree. Pass the full 40-character SHA, and check the digest in the build output.

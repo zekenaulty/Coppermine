@@ -1,0 +1,48 @@
+{
+  "scale": 2,
+  "start": {
+    "create_credit": false,
+    "mill_credited": false,
+    "held_nine_together": false,
+    "held_dry_pile": false
+  },
+  "ownerless_mill": {
+    "create_credit": false,
+    "mill_credited": false,
+    "held_nine_together": false,
+    "held_dry_pile": false
+  },
+  "nine_fines": {
+    "create_credit": false,
+    "mill_credited": false,
+    "held_nine_together": true,
+    "held_dry_pile": false
+  },
+  "own_mill": {
+    "create_credit": true,
+    "mill_credited": true,
+    "held_nine_together": true,
+    "held_dry_pile": false
+  },
+  "mill_first": {
+    "create_credit": true,
+    "mill_credited": true,
+    "held_nine_together": false,
+    "held_dry_pile": false
+  },
+  "pile": {
+    "create_credit": true,
+    "mill_credited": true,
+    "held_nine_together": false,
+    "held_dry_pile": true
+  },
+  "expert_active": [
+    "Industry • expert — Specialized production lines and restricted replacements"
+  ],
+  "extreme_active": [
+    "Industry • extreme — Factory-scale assemblies and volume-based shop access"
+  ],
+  "easy_active": [
+    "Industry • easy — Direct assemblies and replacement parts"
+  ]
+}
