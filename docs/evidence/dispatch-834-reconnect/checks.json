@@ -1,0 +1,1203 @@
+{
+  "base": "c645185f5a5c13f3bd88f17f25fed3caefe2fb29",
+  "head": "e1d2c2b62a8fa2aaaa1ae2692bd12938d3612f45",
+  "source": "88b359ee2ceda6803abc8a08887d81675c32dc30",
+  "jar_sha256": {
+    "base": "e4589aeea20fefe84a3625456b23c449ae0a4ab2ce28c39b590cc821ad609ed0",
+    "0": "9e453b66aa9155b468ccb5d6b2e29c97ec06398f890058e4e6e76b918cf67f51",
+    "1": "9e453b66aa9155b468ccb5d6b2e29c97ec06398f890058e4e6e76b918cf67f51"
+  },
+  "samples": {
+    "prior": {
+      "x": 5,
+      "z": 11,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 8,
+        "x": 3.5,
+        "y": 80.0,
+        "z": 12.1,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "5, 82, 11 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: 5, Ports: {}, y: 82, z: 11, id: \"coppermine:copperline_conduit\"}",
+        "5, 82, 12 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: 5, Ports: {}, y: 82, z: 12, id: \"coppermine:copperline_conduit\"}",
+        "Test passed",
+        "Test passed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    },
+    "empty": {
+      "x": 5,
+      "z": 11,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 8,
+        "x": 3.5,
+        "y": 80.0,
+        "z": 12.4,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "5, 82, 11 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: 5, Ports: {}, y: 82, z: 11, id: \"coppermine:copperline_conduit\"}",
+        "5, 82, 12 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: 5, Ports: {}, y: 82, z: 12, id: \"coppermine:copperline_conduit\"}",
+        "Test passed",
+        "Test passed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    },
+    "old-closed": {
+      "x": 5,
+      "z": 11,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 0,
+        "x": 3.5,
+        "y": 80.0,
+        "z": 12.4,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "5, 82, 11 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, ClosedSides: 8, x: 5, Ports: {}, y: 82, z: 11, id: \"coppermine:copperline_conduit\"}",
+        "5, 82, 12 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, ClosedSides: 4, x: 5, Ports: {}, y: 82, z: 12, id: \"coppermine:copperline_conduit\"}",
+        "Test failed",
+        "Test failed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    },
+    "old-failed": {
+      "x": 5,
+      "z": 11,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 0,
+        "x": 3.5,
+        "y": 80.0,
+        "z": 12.4,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "5, 82, 11 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, Transparent: 1b, DisplayRevision: 1L, ClosedSides: 8, x: 5, Ports: {}, y: 82, z: 11, id: \"coppermine:copperline_conduit\"}",
+        "5, 82, 12 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, ClosedSides: 4, x: 5, Ports: {}, y: 82, z: 12, id: \"coppermine:copperline_conduit\"}",
+        "Test failed",
+        "Test failed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    },
+    "rejoined-old": {
+      "x": 5,
+      "z": 11,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 8,
+        "x": 3.5,
+        "y": 80.0,
+        "z": 12.5,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "5, 82, 11 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, Transparent: 1b, DisplayRevision: 1L, ClosedSides: 8, x: 5, Ports: {}, y: 82, z: 11, id: \"coppermine:copperline_conduit\"}",
+        "5, 82, 12 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, ClosedSides: 4, x: 5, Ports: {}, y: 82, z: 12, id: \"coppermine:copperline_conduit\"}",
+        "Test failed",
+        "Test failed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    },
+    "fixed": {
+      "x": 5,
+      "z": 11,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 0,
+        "x": 3.5,
+        "y": 80.0,
+        "z": 12.4,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "5, 82, 11 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, Transparent: 1b, DisplayRevision: 1L, x: 5, Ports: {}, y: 82, z: 11, id: \"coppermine:copperline_conduit\"}",
+        "5, 82, 12 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, Transparent: 1b, DisplayRevision: 1L, x: 5, Ports: {}, y: 82, z: 12, id: \"coppermine:copperline_conduit\"}",
+        "Test passed",
+        "Test passed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    },
+    "untouched": {
+      "x": 22,
+      "z": 11,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 8,
+        "x": 3.5,
+        "y": 80.0,
+        "z": 12.0,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "22, 82, 11 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: 22, Ports: {}, y: 82, z: 11, id: \"coppermine:copperline_conduit\"}",
+        "22, 82, 12 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: 22, Ports: {}, y: 82, z: 12, id: \"coppermine:copperline_conduit\"}",
+        "Test passed",
+        "Test passed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    },
+    "wrench-closed": {
+      "x": 22,
+      "z": 11,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 1,
+        "x": 20.5,
+        "y": 80.0,
+        "z": 12.4,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "22, 82, 11 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, ClosedSides: 8, x: 22, Ports: {}, y: 82, z: 11, id: \"coppermine:copperline_conduit\"}",
+        "22, 82, 12 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, ClosedSides: 4, x: 22, Ports: {}, y: 82, z: 12, id: \"coppermine:copperline_conduit\"}",
+        "Test failed",
+        "Test failed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    },
+    "wrench-rejoined": {
+      "x": 22,
+      "z": 11,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 1,
+        "x": 20.5,
+        "y": 80.0,
+        "z": 11.6,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "22, 82, 11 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: 22, Ports: {}, y: 82, z: 11, id: \"coppermine:copperline_conduit\"}",
+        "22, 82, 12 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: 22, Ports: {}, y: 82, z: 12, id: \"coppermine:copperline_conduit\"}",
+        "Test passed",
+        "Test passed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    },
+    "wrench-casing": {
+      "x": 22,
+      "z": 11,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 1,
+        "x": 20.5,
+        "y": 80.0,
+        "z": 12.4,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "22, 82, 11 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, Transparent: 1b, DisplayRevision: 2L, x: 22, Ports: {}, y: 82, z: 11, id: \"coppermine:copperline_conduit\"}",
+        "22, 82, 12 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, Transparent: 1b, DisplayRevision: 2L, x: 22, Ports: {}, y: 82, z: 12, id: \"coppermine:copperline_conduit\"}",
+        "Test passed",
+        "Test passed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    },
+    "hand-built": {
+      "x": -3,
+      "z": -6,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 8,
+        "x": -5.45,
+        "y": 81.0,
+        "z": -3.5,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "-3, 82, -6 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: -3, Ports: {}, y: 82, z: -6, id: \"coppermine:copperline_conduit\", AwaitingShaft: 1b}",
+        "-3, 82, -5 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: -3, Ports: {}, y: 82, z: -5, id: \"coppermine:copperline_conduit\", AwaitingShaft: 1b}",
+        "Test passed",
+        "Test passed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    },
+    "hand-closed": {
+      "x": -3,
+      "z": -6,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 0,
+        "x": -4.5,
+        "y": 81.0,
+        "z": -4.6,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "-3, 82, -6 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, ClosedSides: 8, x: -3, Ports: {}, y: 82, z: -6, id: \"coppermine:copperline_conduit\", AwaitingShaft: 1b}",
+        "-3, 82, -5 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, ClosedSides: 4, x: -3, Ports: {}, y: 82, z: -5, id: \"coppermine:copperline_conduit\", AwaitingShaft: 1b}",
+        "Test failed",
+        "Test failed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    },
+    "hand-restored": {
+      "x": -3,
+      "z": -6,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 0,
+        "x": -4.5,
+        "y": 81.0,
+        "z": -4.6,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "-3, 82, -6 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: -3, Ports: {}, y: 82, z: -6, id: \"coppermine:copperline_conduit\", AwaitingShaft: 1b}",
+        "-3, 82, -5 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: -3, Ports: {}, y: 82, z: -5, id: \"coppermine:copperline_conduit\", AwaitingShaft: 1b}",
+        "Test passed",
+        "Test passed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    },
+    "mill1-restart": {
+      "x": 5,
+      "z": 11,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 8,
+        "x": 3.5,
+        "y": 80.0,
+        "z": 12.0,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "5, 82, 11 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, Transparent: 1b, DisplayRevision: 1L, x: 5, Ports: {}, y: 82, z: 11, id: \"coppermine:copperline_conduit\"}",
+        "5, 82, 12 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, Transparent: 1b, DisplayRevision: 1L, x: 5, Ports: {}, y: 82, z: 12, id: \"coppermine:copperline_conduit\"}",
+        "Test passed",
+        "Test passed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    },
+    "mill2-restart": {
+      "x": 22,
+      "z": 11,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 8,
+        "x": 20.5,
+        "y": 80.0,
+        "z": 12.0,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "22, 82, 11 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, Transparent: 1b, DisplayRevision: 2L, x: 22, Ports: {}, y: 82, z: 11, id: \"coppermine:copperline_conduit\"}",
+        "22, 82, 12 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, Transparent: 1b, DisplayRevision: 2L, x: 22, Ports: {}, y: 82, z: 12, id: \"coppermine:copperline_conduit\"}",
+        "Test passed",
+        "Test passed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    },
+    "hand-restart": {
+      "x": -3,
+      "z": -6,
+      "player": {
+        "gamemode": "survival",
+        "selected_slot": 8,
+        "x": 20.5,
+        "y": 80.0,
+        "z": 12.0,
+        "on_ground": true
+      },
+      "inventory": [
+        {
+          "empty": false,
+          "id": "coppermine:omni_tool",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 180,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "create:wrench",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "-3, 82, -6 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: -3, Ports: {}, y: 82, z: -6, id: \"coppermine:copperline_conduit\", AwaitingShaft: 1b}",
+        "-3, 82, -5 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: -3, Ports: {}, y: 82, z: -5, id: \"coppermine:copperline_conduit\", AwaitingShaft: 1b}",
+        "Test passed",
+        "Test passed",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:omni_id\": [I; -1552483052, 777602748, -1582585744, -1904539186]}, id: \"coppermine:omni_tool\"}, {count: 1, Slot: 1b, id: \"create:wrench\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -68803015, 1056260310, -1947402188, 790123907]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed"
+      ]
+    }
+  },
+  "crouch_use": {
+    "empty": {
+      "hit": {
+        "distance": 8.650011777744764,
+        "location": {
+          "x": 5.234375,
+          "y": 82.3365154519419,
+          "z": 11.972623491571575
+        },
+        "type": "block",
+        "id": "coppermine:copperline_conduit",
+        "x": 5,
+        "y": 82,
+        "z": 11,
+        "face": "west"
+      },
+      "hand": 8,
+      "player": {
+        "x": 3.5,
+        "y": 80.0,
+        "z": 12.4,
+        "yaw": -103.84735,
+        "pitch": -30.84253,
+        "gamemode": "survival",
+        "on_ground": true
+      },
+      "after": {
+        "distance": 8.650011777744764,
+        "location": {
+          "x": 5.234375,
+          "y": 82.3365154519419,
+          "z": 11.972623491571575
+        },
+        "type": "block",
+        "id": "coppermine:copperline_conduit",
+        "x": 5,
+        "y": 82,
+        "z": 11,
+        "face": "west"
+      }
+    },
+    "old-arm": {
+      "hit": {
+        "distance": 8.650011777744764,
+        "location": {
+          "x": 5.234375,
+          "y": 82.3365154519419,
+          "z": 11.972623491571575
+        },
+        "type": "block",
+        "id": "coppermine:copperline_conduit",
+        "x": 5,
+        "y": 82,
+        "z": 11,
+        "face": "west"
+      },
+      "hand": 0,
+      "player": {
+        "x": 3.5,
+        "y": 80.0,
+        "z": 12.4,
+        "yaw": -103.84735,
+        "pitch": -30.84253,
+        "gamemode": "survival",
+        "on_ground": true
+      },
+      "after": {
+        "type": "miss"
+      }
+    },
+    "old-end": {
+      "hit": {
+        "distance": 12.61145984807893,
+        "location": {
+          "x": 5.742815947205553,
+          "y": 82.64928980747295,
+          "z": 11.650000005960464
+        },
+        "type": "block",
+        "id": "coppermine:copperline_conduit",
+        "x": 5,
+        "y": 82,
+        "z": 11,
+        "face": "south"
+      },
+      "hand": 0,
+      "player": {
+        "x": 3.5,
+        "y": 80.0,
+        "z": 12.4,
+        "yaw": -108.49509,
+        "pitch": -30.252266,
+        "gamemode": "survival",
+        "on_ground": true
+      },
+      "after": {
+        "distance": 12.61145984807893,
+        "location": {
+          "x": 5.742815947205553,
+          "y": 82.64928980747295,
+          "z": 11.650000005960464
+        },
+        "type": "block",
+        "id": "coppermine:copperline_conduit",
+        "x": 5,
+        "y": 82,
+        "z": 11,
+        "face": "south"
+      }
+    },
+    "fixed-end": {
+      "hit": {
+        "distance": 12.61145984807893,
+        "location": {
+          "x": 5.742815947205553,
+          "y": 82.64928980747295,
+          "z": 11.650000005960464
+        },
+        "type": "block",
+        "id": "coppermine:copperline_conduit",
+        "x": 5,
+        "y": 82,
+        "z": 11,
+        "face": "south"
+      },
+      "hand": 0,
+      "player": {
+        "x": 3.5,
+        "y": 80.0,
+        "z": 12.4,
+        "yaw": -108.49509,
+        "pitch": -30.252266,
+        "gamemode": "survival",
+        "on_ground": true
+      },
+      "after": {
+        "distance": 8.804167350305578,
+        "location": {
+          "x": 5.234375,
+          "y": 82.33660814192923,
+          "z": 11.820023189471685
+        },
+        "type": "block",
+        "id": "coppermine:copperline_conduit",
+        "x": 5,
+        "y": 82,
+        "z": 11,
+        "face": "west"
+      }
+    },
+    "wrench-arm": {
+      "hit": {
+        "distance": 8.650011777744764,
+        "location": {
+          "x": 22.234375,
+          "y": 82.3365154519419,
+          "z": 11.972623491571575
+        },
+        "type": "block",
+        "id": "coppermine:copperline_conduit",
+        "x": 22,
+        "y": 82,
+        "z": 11,
+        "face": "west"
+      },
+      "hand": 1,
+      "player": {
+        "x": 20.5,
+        "y": 80.0,
+        "z": 12.4,
+        "yaw": -103.84735,
+        "pitch": -30.84253,
+        "gamemode": "survival",
+        "on_ground": true
+      },
+      "after": {
+        "type": "miss"
+      }
+    },
+    "wrench-end": {
+      "hit": {
+        "distance": 12.606158288350269,
+        "location": {
+          "x": 22.742101000227436,
+          "y": 82.64889437352079,
+          "z": 12.349999994039536
+        },
+        "type": "block",
+        "id": "coppermine:copperline_conduit",
+        "x": 22,
+        "y": 82,
+        "z": 12,
+        "face": "north"
+      },
+      "hand": 1,
+      "player": {
+        "x": 20.5,
+        "y": 80.0,
+        "z": 11.6,
+        "yaw": -71.50491,
+        "pitch": -30.252266,
+        "gamemode": "survival",
+        "on_ground": true
+      },
+      "after": {
+        "distance": 8.804541850922323,
+        "location": {
+          "x": 22.234375,
+          "y": 82.3366423676491,
+          "z": 12.180161749863352
+        },
+        "type": "block",
+        "id": "coppermine:copperline_conduit",
+        "x": 22,
+        "y": 82,
+        "z": 12,
+        "face": "west"
+      }
+    },
+    "wrench-hub": {
+      "hit": {
+        "distance": 9.160463238054657,
+        "location": {
+          "x": 22.234375,
+          "y": 82.33658380060379,
+          "z": 11.567664286369014
+        },
+        "type": "block",
+        "id": "coppermine:copperline_conduit",
+        "x": 22,
+        "y": 82,
+        "z": 11,
+        "face": "west"
+      },
+      "hand": 1,
+      "player": {
+        "x": 20.5,
+        "y": 80.0,
+        "z": 12.4,
+        "yaw": -115.64101,
+        "pitch": -29.005594,
+        "gamemode": "survival",
+        "on_ground": true
+      },
+      "after": {
+        "distance": 9.160463238054657,
+        "location": {
+          "x": 22.234375,
+          "y": 82.33658380060379,
+          "z": 11.567664286369014
+        },
+        "type": "block",
+        "id": "coppermine:copperline_conduit",
+        "x": 22,
+        "y": 82,
+        "z": 11,
+        "face": "west"
+      }
+    },
+    "built-arm": {
+      "hit": {
+        "distance": 5.349572448774135,
+        "location": {
+          "x": -2.765625,
+          "y": 82.46930770245207,
+          "z": -5.027376512766148
+        },
+        "type": "block",
+        "id": "coppermine:copperline_conduit",
+        "x": -3,
+        "y": 82,
+        "z": -6,
+        "face": "west"
+      },
+      "hand": 0,
+      "player": {
+        "x": -4.5,
+        "y": 81.0,
+        "z": -4.6,
+        "yaw": -103.84735,
+        "pitch": -6.371127,
+        "gamemode": "survival",
+        "on_ground": true
+      },
+      "after": {
+        "type": "miss"
+      }
+    },
+    "built-end": {
+      "hit": {
+        "distance": 7.9272145323282555,
+        "location": {
+          "x": -2.2571842469482597,
+          "y": 82.52790446007985,
+          "z": -5.3499999940395355
+        },
+        "type": "block",
+        "id": "coppermine:copperline_conduit",
+        "x": -3,
+        "y": 82,
+        "z": -6,
+        "face": "south"
+      },
+      "hand": 0,
+      "player": {
+        "x": -4.5,
+        "y": 81.0,
+        "z": -4.6,
+        "yaw": -108.49509,
+        "pitch": -6.2240987,
+        "gamemode": "survival",
+        "on_ground": true
+      },
+      "after": {
+        "distance": 5.503678294206044,
+        "location": {
+          "x": -2.765625,
+          "y": 82.46943815609669,
+          "z": -5.179976860735163
+        },
+        "type": "block",
+        "id": "coppermine:copperline_conduit",
+        "x": -3,
+        "y": 82,
+        "z": -6,
+        "face": "west"
+      }
+    }
+  },
+  "center_rays": {
+    "old-gap": {
+      "distance": 8.687056608315245,
+      "location": {
+        "x": 5.234375,
+        "y": 82.38306524620923,
+        "z": 12.5
+      },
+      "type": "block",
+      "id": "coppermine:copperline_conduit",
+      "x": 5,
+      "y": 82,
+      "z": 12,
+      "face": "west"
+    },
+    "old-persist": {
+      "distance": 8.687056608315245,
+      "location": {
+        "x": 5.234375,
+        "y": 82.38306524620923,
+        "z": 12.5
+      },
+      "type": "block",
+      "id": "coppermine:copperline_conduit",
+      "x": 5,
+      "y": 82,
+      "z": 12,
+      "face": "west"
+    },
+    "saved-gap": {
+      "type": "miss"
+    },
+    "fixed-line": {
+      "distance": 8.687056608315245,
+      "location": {
+        "x": 5.234375,
+        "y": 82.38306524620923,
+        "z": 12.0
+      },
+      "type": "block",
+      "id": "coppermine:copperline_conduit",
+      "x": 5,
+      "y": 82,
+      "z": 12,
+      "face": "west"
+    },
+    "wrench-gap": {
+      "type": "miss"
+    },
+    "after-restart": {
+      "distance": 8.687056608315245,
+      "location": {
+        "x": 5.234375,
+        "y": 82.38306524620923,
+        "z": 12.0
+      },
+      "type": "block",
+      "id": "coppermine:copperline_conduit",
+      "x": 5,
+      "y": 82,
+      "z": 12,
+      "face": "west"
+    },
+    "mill2-after": {
+      "distance": 8.687056608315245,
+      "location": {
+        "x": 22.234375,
+        "y": 82.38306524620923,
+        "z": 12.0
+      },
+      "type": "block",
+      "id": "coppermine:copperline_conduit",
+      "x": 22,
+      "y": 82,
+      "z": 12,
+      "face": "west"
+    }
+  },
+  "walks": {
+    "intact": {
+      "client": {
+        "x": -3.065625011920929,
+        "y": 81.0,
+        "z": -5.0,
+        "gamemode": "survival",
+        "on_ground": true
+      },
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Dev has the following entity data: [-3.065625011920929d, 81.0d, -5.0d]"
+      ]
+    },
+    "through": {
+      "client": {
+        "x": -0.5389968219218376,
+        "y": 81.0,
+        "z": -5.0,
+        "gamemode": "survival",
+        "on_ground": true
+      },
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Dev has the following entity data: [-0.5389968219218376d, 81.0d, -5.0d]"
+      ]
+    },
+    "blocked": {
+      "client": {
+        "x": -3.065625011920929,
+        "y": 81.0,
+        "z": -5.0,
+        "gamemode": "survival",
+        "on_ground": true
+      },
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Dev has the following entity data: [-3.065625011920929d, 81.0d, -5.0d]"
+      ]
+    },
+    "blocked-restart": {
+      "client": {
+        "x": -3.065625011920929,
+        "y": 81.0,
+        "z": -5.0,
+        "gamemode": "survival",
+        "on_ground": true
+      },
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Dev has the following entity data: [-3.065625011920929d, 81.0d, -5.0d]"
+      ]
+    }
+  },
+  "images": {
+    "old-gap": {
+      "sha256": "2164e793f3473047a88d8ee0ebdd1d1d714a67f1221930a53e31a395c6ea57e4",
+      "tick": 2371,
+      "screen": null
+    },
+    "old-end-after": {
+      "sha256": "ef63fb2bda4e39cbfc1ce523ab1954246238c92600429f89adaf2e5774e234f0",
+      "tick": 2475,
+      "screen": null
+    },
+    "fixed-end-before": {
+      "sha256": "84a79332dd2cb4ca6b472323a043bdb07f27c6508d1455e63edb6a58472c4b31",
+      "tick": 3433,
+      "screen": null
+    },
+    "fixed-end-after": {
+      "sha256": "2dc679c5db590cb10deaaa147ff29be1e4a0805837ab2f1002aa6c33e8780098",
+      "tick": 3470,
+      "screen": null
+    },
+    "wrench-arm-after": {
+      "sha256": "b27758961070db2ee3f22caa57a94b3ac84ec67394a600258550b6a3119f2e6f",
+      "tick": 4145,
+      "screen": null
+    },
+    "wrench-end-after": {
+      "sha256": "ff162160cf17ed70e17d9767035628e83f09f6a4f08241cd297b01c362e30d6f",
+      "tick": 4570,
+      "screen": null
+    },
+    "wrench-hub-after": {
+      "sha256": "64177e0189866167c9423ff2a1bb5d287720df1c06476439153b57e21daf6e5c",
+      "tick": 4958,
+      "screen": null
+    },
+    "built-arm-after": {
+      "sha256": "5cd6f8c1170dfa990f81298c39f2eafc0720ca11f48e1f76cf7ace42bd370673",
+      "tick": 8185,
+      "screen": null
+    },
+    "built-end-after": {
+      "sha256": "0e8071af2a855e3504b9f4356b841aba8bc7fb373dafeb720ae6d2890fd02a31",
+      "tick": 8490,
+      "screen": null
+    },
+    "plain-omni": {
+      "sha256": "a407f9ad93c9747664773d0c78f53c7a88a9b6b0b1bc728d452a712a590e90ea",
+      "tick": 8754,
+      "screen": "dev.zythis.coppermine.client.ConduitScreen"
+    },
+    "after-restart": {
+      "sha256": "bec7a012d497d5b4fc023be0884cd1700bfaedc7e1c8d0cb8d18d54c633b5bc1",
+      "tick": 9303,
+      "screen": null
+    }
+  },
+  "local_gametests": {
+    "4": {
+      "passed": 13,
+      "batches": {
+        "conduit_reconnect:0": "11",
+        "conduit_reconnect_claim:0": "2"
+      },
+      "drive": "#834 live drive conflict broke path index 2, dropped [1 coppermine:copperline_conduit]"
+    },
+    "5": {
+      "passed": 203,
+      "batches": {
+        "conduit_space:0": "6",
+        "conduit_outlet:0": "6",
+        "conduit_signal:0": "11",
+        "conduit_gift:0": "3",
+        "tiered_matrix_io:0": "1",
+        "conduit_traffic_budget:0": "1",
+        "solar_foundry_day:0": "1",
+        "cobbleforge:0": "1",
+        "conduit_traffic_bent:0": "1",
+        "conduit_observation:0": "4",
+        "conduit_hardware_claim:0": "1",
+        "conduit_reconnect_claim:0": "2",
+        "workshop_upgrades:0": "2",
+        "conduit_hardware:0": "6",
+        "conduit_pool:0": "3",
+        "defaultBatch:0": "50",
+        "defaultBatch:1": "9",
+        "conduit_world:0": "11",
+        "conduit_reconnect:0": "11",
+        "electric_kiln_demand:0": "2",
+        "benchmark:0": "3",
+        "conduit_discovery:0": "13",
+        "conduit_schedule:0": "8",
+        "wrench_claims:0": "1",
+        "conduit_claims:0": "1",
+        "station_upgrade_survey:0": "1",
+        "early_wrench:0": "5",
+        "conduit_hardware_edit:0": "17",
+        "conduit_schedule_sparse:0": "8",
+        "conduit_traffic_partial:0": "1",
+        "station_upgrade_batch:0": "1",
+        "conduit_stage:0": "11",
+        "conduit_observation_bounds:0": "1"
+      },
+      "drive": "#834 live drive conflict broke path index 2, dropped [1 coppermine:copperline_conduit]"
+    }
+  }
+}
