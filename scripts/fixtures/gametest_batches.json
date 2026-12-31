@@ -176,6 +176,7 @@
   "wilds_search_shutdown:0": 1,
   "wilds_search_stale_unload:0": 1,
   "workshop_basin:0": 2,
+  "workshop_directory:0": 4,
   "workshop_drives:0": 33,
   "workshop_shafts:0": 7,
   "workshop_storage:0": 6,

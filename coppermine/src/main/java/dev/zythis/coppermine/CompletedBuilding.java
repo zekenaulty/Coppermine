@@ -110,9 +110,8 @@ record CompletedBuilding(UUID id, CompoundTag data, VillageBlueprint family, Wor
     boolean owns(ServerPlayer player) { return player.getUUID().equals(data.getUUID("Builder")); }
     boolean listed(ServerPlayer player, String village) {
         if (!village().isEmpty()) return village().equals(village);
-        // The builder can select an upgraded personal mill without moving a board to the old machine.
-        return owns(player) && (ground.closerThan(player.blockPosition(), 48)
-            || family == VillageBlueprint.MILL_HOUSE && lot != null && stage() >= 2);
+        // Only registered tiered workshops have a lot here. Board actions still check machine access.
+        return owns(player) && (lot != null || ground.closerThan(player.blockPosition(), 48));
     }
     BlockPos machine() { return lot == null ? ground : WorkshopPlan.anchor(lot, family); }
     int stage() { return data.getInt("Stage"); }
