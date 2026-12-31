@@ -19,6 +19,45 @@ MAX_ASSET = 2 ** 31
 NOTICE_FILES = {"licenses/FONTS.md", "licenses/NotoSerif-LICENSE.txt", "licenses/ZillaSlab-OFL.txt"}
 
 
+# Keep this in the trusted control checkout. The publisher runs with python -I,
+# and a recipe is free to point at a pipeline older than these approvals.
+APPROVAL_FILE = Path(__file__).with_name("canvas_approved.json")
+APPROVAL_SHA256 = "fa6a2e2fa9b224b9529940a5e9646584622db3b93218a6202a27acde0fe4bff0"
+
+
+def approvals(spec):
+    """Only existing historical test definitions predate the cumulative floor."""
+    if spec["channel"] == "test" and spec["version"] in {
+            "0028", "0029", "0030", "0031", "0032", "0033", "0034"}:
+        return None
+    raw = APPROVAL_FILE.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != APPROVAL_SHA256:
+        raise ValueError("Changed Canvas inclusion ledger. Review supersessions and withdrawals before repinning.")
+    return json.loads(raw)
+
+
+def check_approved_members(spec, size, entries):
+    ledger = approvals(spec)
+    if ledger is None:
+        return None
+    included, inherited = [], []
+    for name, tiers in ledger["members"].items():
+        if str(size) not in tiers:
+            raise ValueError(f"No approved inclusion policy for {name} at {size}x")
+        expected = tiers[str(size)]
+        if name + ".mcmeta" in entries:
+            raise ValueError(f"Unexpected static metadata for {name} at {size}x")
+        if expected is None:
+            if name in entries:
+                raise ValueError(f"Expected provider inheritance for {name} at {size}x")
+            inherited.append(name)
+        elif entries.get(name) != expected:
+            raise ValueError(f"Missing or changed approved member {name} at {size}x")
+        else:
+            included.append(name)
+    return dict(ledger=APPROVAL_SHA256, included=included, inherited=inherited)
+
+
 def digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -96,6 +135,7 @@ def prepare(manifest, assets, tag, commit, staging):
         if row["filename"] != name or row["sha256"] != hashes[name] or row["bytes"] != paths[name].stat().st_size:
             raise ValueError("Edition identity, digest or size mismatch")
         check_zip(paths[name], row["entries"], size=row["size"])
+        check_approved_members(spec, row["size"], row["entries"])
 
     paths["manifest.json"] = staging / "manifest.json"
     paths["manifest.json"].write_bytes(manifest_bytes)

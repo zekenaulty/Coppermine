@@ -18,7 +18,7 @@ import time
 import zipfile
 import zlib
 
-from canvas_publish import vanilla_font
+from canvas_publish import approvals, check_approved_members, vanilla_font
 
 # Mojang 1.21.1 client object and independent hash of the verified download.
 CLIENT_URL = "https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar"
@@ -63,6 +63,14 @@ def check_inventory(art, recipe):
     identity = "".join(f"{row['path']}\t{row['sha256']}\n" for row in rows)
     require(hashlib.sha256(identity.encode()).hexdigest() == manifest["snapshot_id"] == recipe["snapshot_id"],
             "Snapshot ID does not match the inventory and recipe")
+    ledger = approvals(recipe)
+    if ledger is not None:
+        pins = {row["path"]: row["sha256"] for row in rows}
+        for name, expected in ledger["sources"].items():
+            path = art / name
+            require(pins.get(name) == expected and path.is_file() and not path.is_symlink()
+                    and digest(path) == expected, f"Missing or stale approved artwork in snapshot: {name}")
+        print(f"Verified {len(ledger['sources'])} approved source files", flush=True)
 
 
 def prepare(recipe, pipeline, art, home):
@@ -201,6 +209,7 @@ def edition(run, recipe, size, output, work):
     require("GUI atlas: every sprite fits" in log.splitlines(), "Missing or failed GUI atlas check")
     fallbacks = vanilla_fallbacks(folder)
     entries = package(folder, path, size=size)
+    inclusion = check_approved_members(recipe, size, entries)
     if vanilla_font(entries, size):
         fallbacks.append("assets/minecraft/font/include/default.json")
     audit = work / "audit.json"
@@ -208,6 +217,10 @@ def edition(run, recipe, size, output, work):
     report = read(audit)
     require(report["skips"]["total"] == sum(n.endswith(".png") for n in entries), "Incomplete PNG audit")
     summary = {k: report[k] for k in ("targets", "kits", "masters")}
+    if inclusion is not None:
+        summary["approved"] = inclusion
+        print(f"{size}x approved: {len(inclusion['included'])} included, "
+              f"{len(inclusion['inherited'])} inherited", flush=True)
     summary.update(vanilla_fallbacks=fallbacks, png_count=report["skips"]["total"], gui_atlas="ok")
     return dict(size=size, filename=path.name, bytes=path.stat().st_size, sha256=digest(path),
                 entries=entries, audit=summary)

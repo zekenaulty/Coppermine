@@ -67,13 +67,37 @@ contains the gallery checker. From that pipeline checkout repeat the check with
 `python3 scripts/canvas_gallery.py PACK.zip 64`, substituting the requested edition size.
 Missing, duplicate, stale or unexpected files in the gallery fail verification.
 
-## Check inherited icons
+## Carry approved work into the next release
 
-Snapshot 6 inherits regeneration and the red and blue map banners from the game at
-every size. The reader also accepts a complete set of three reviewed plates. When
-present, use the exact banner cells at 16×, 32× and 64× and the regeneration cells
-at 32× and 64×. At 16× the effect stays inherited. At 128× all three stay inherited.
+A valid inventory can still predate accepted art. [Test 0034](../releases/copper-canvas/test/0034.json)
+combined the gallery with snapshot 6. The [comparison against the reviewed icons](https://github.com/zekenaulty/Coppermine/issues/915#issuecomment-8253082997)
+identified eleven approvals outside that inventory. [Test 0035](../releases/copper-canvas/test/0035.json)
+pairs the gallery pipeline with snapshot 7.
+
+| Artwork | 16× | 32× and 64× |
+|---|---|---|
+| 22 contributor paintings | Include | Include |
+| Blue, cyan, green, lime, orange, purple, red and yellow map banners | Include | Include |
+| Create belt connector with an open bend | Include | Include |
+| Poison and regeneration | Inherit | Include |
+
+0035 has no 128× edition. All eleven recovered sprites must inherit at 128×.
 Never stretch or crop a smaller cell to supply an unreviewed edition.
+
+For new releases the control checkout checks the [approval ledger](../scripts/canvas_approved.json)
+against the inventory and the files themselves before downloading build inputs. The builder
+records included and inherited paths and the ledger digest in each edition's `audit.approved`.
+The isolated publisher verifies the packed member hashes against the ledger again, including
+in dry runs. Tests 0028 through 0034 retain their historical contracts.
+
+Before requesting a tag, compare **every decompressed member** of each staged ZIP with the
+previous public edition. The ledger covers the 33 families above. Check the remaining art,
+models and animation metadata too. Explain each addition, removal and replacement and link
+its approval. For a new approval, retain prior rows, pin both source files for artwork in the
+asset branch, and record each final member hash or `null` for inheritance at each size.
+Review supersessions or withdrawals explicitly. Update the ledger digest in
+`scripts/canvas_publish.py` and the coverage tests in the same review.
+Replay historical releases from their original definition commits.
 
 Use a fresh output folder. Inheritance requires the PNG and its metadata to be absent.
 A selective ZIP includes the entire folder, so an old icon or sidecar can invalidate
