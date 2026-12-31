@@ -163,8 +163,16 @@ I read each case as if the new text had applied. This is a paper check with hind
 | #174 | A new wire is only "nice to have" | Partial. The rule doesn't ask whether something already exists. AGENTS.md does |
 | #834 | One question about machines, asked before the PR | Pass. Already done well |
 | #895 | Needs someone to recall a rule from ten days earlier | **Weak** |
-| #434 and #883 | The reviewer question says to answer from the screen | **Weak.** Someone who knows the code can still miss it |
+| #434 and #883 | The reviewer question says to answer from the screen | **Weak.** Someone who knows the code can still miss it. See the fresh case below |
 | #399 | "Pass every test and still leave it unfinished?" | Possible, not certain |
+
+### A fresh case: locked recipes in JEI
+
+After this report was written, Zeke found that the Compact Water Mill recipe says only "Prove a working geared water-wheel line." Lumina drafted an issue covering every gated recipe. It wasn't part of the audit, so it is a fairer test. I checked it against source at `2aff8ad0`.
+
+- **Preventing it: fail.** "Name the rest" would not have caught this. All 60 plans treat their requirements the same way, so no case was left out. The words were the problem. The reviewer line said to answer "from the screen", which someone who knows the code could wave through. It now asks whether a player who doesn't know the code could tell what to do next. That is a better question, but it still isn't a substitute for a fresh player.
+- **Fixing it: pass, with a warning.** Naming the cases turned one report into the full set. But the draft's list came from text keys, and two of its fifteen entries gate nothing. `IntegrationPlan.java` says of Crusher grit and Quarry fines, "Optional Works runs. No plan requires them." Lists should come from behavior.
+- **What naming the rest adds here.** The same messages appear in the Project Table tooltip and in golem fabrication. Ada's Supply Shelf has separate unlock text in JEI.
 
 **The main risk** is ritual: "Named, not built: none" on every PR. The text says to stay silent when there is nothing to name. If empty lines appear anyway, remove the PR line first.
 
@@ -191,7 +199,7 @@ Recorded only. I changed no issue and assigned nothing.
 
 1. **Placement: settled.** The shared principle goes in AGENTS.md and the procedure in the issue skill, as proposed here.
 2. **Lumina's instructions: settled.** Zeke is adding the two sentences directly.
-3. **Who answers "undecided"? Open.** I suggest Lumina by default, and Zeke only when it changes gameplay. Otherwise naming cases creates questions nobody owns.
+3. **Who answers "undecided"? Settled.** Lumina resolves omissions within established product intent and brings consequential gameplay decisions to Zeke.
 4. **Merging: open.** The proposal stays inactive until the owner approves it.
 
 If you accept it, look again after about ten sliced assignments. Count how many named the rest, how many gaps you still found by playing, and whether anyone built something merely named.

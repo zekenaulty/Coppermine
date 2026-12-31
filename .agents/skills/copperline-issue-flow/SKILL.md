@@ -61,7 +61,7 @@ Before merging, confirm all of these:
   - `mergeable` is `MERGEABLE`;
   - `closingIssuesReferences` is empty.
 - CI passed on that exact head, and its log has the required-tests line.
-- Review the final diff against acceptance criteria and the owner's decision behind them, including changes since any earlier automated review. Ask whether this could pass every test and still leave that decision unfinished. For player-facing work, answer from the screen and not from the code. Every finding has a reply and is resolved.
+- Review the final diff against acceptance criteria and the owner's decision behind them, including changes since any earlier automated review. Ask whether this could pass every test and still leave that decision unfinished. For player-facing work, read only what the game shows. If a player who doesn't know the code couldn't tell what to do next, it isn't finished. Every finding has a reply and is resolved.
 - Main hasn't moved since that CI run. If it has, merge main into the branch, push, then repeat CI and review on the resulting head.
 - No new owner comment on the issue changes the scope.
 
