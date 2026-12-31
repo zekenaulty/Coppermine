@@ -73,6 +73,8 @@ Personal use covers the first step and half of the second. Settlement demand can
 
 **Decided by Zeke: test one road project first.** I had suggested starting with resident trades; those now come later, if the road shows people want a customer. If they do, on the 10-sheet price: at eight sheets, buying from Ada (8 XP each) and selling for an emerald (64 XP) breaks even, and at six it pays. Ten loses 16 XP, so there is no loop **[Estimate, Normal]**. The other profiles need the same check, and so do any XP orbs the trade gives.
 
+**Kept for later: residents buying from the player.** Zeke wants this possibility remembered, without harming villager trading, though he has never found that trading rewarding. Today Coppermine adds trades only to its own professions and leaves the ordinary ones alone **[Code]**. A later version should keep that boundary. It should also feel different from the trading screen: a resident asks for something they visibly use, and goods can arrive from a drawer instead of click by click **[Judgment]**.
+
 **Smallest playtest:** give a player who already owns a parts line one road project needing 1,500 finished items. Do they redirect the line, build another, or ignore it? If they ignore it, larger demand won't help.
 
 The road belongs with #871, which already plans a dirt path built through the blueprint and builder flow, with a hauler that benefits from it. This test adds one question: does a finished-goods bill give surplus a purpose? A dirt path can't answer that, so the test road needs manufactured materials. It stays optional: #871 says a settlement works before any road exists, and nothing may be gated behind a bridge.
@@ -159,7 +161,7 @@ FTB publishes each pack's files, so I counted instead of relying on reviews. The
 
 - **StoneBlock 3 matches Zeke's memory.** One [player's write-up](https://orian34.github.io/travelogues/posts/stoneblock3/) missed rewards "relevant to the quests" and found that random ones "really made progress awkward".
 - **Sky Odyssey explains the circular feeling.** One quest can buy a finished endgame armor piece for 2,500 coins, so early choices don't matter. Then the middle is nearly empty until items costing 150,000 or more. Selling fluids pays 20,000 to 150,000 a time, so the loop is: sell, save, buy a trophy.
-- **StoneBlock 4 looks better on paper.** Money is limited and shops open in stages. Zeke was still disappointed, so I'd like to know why before borrowing from it. It also has shop-only items, which Coppermine should avoid.
+- **StoneBlock 4 lost Zeke before its shop appeared.** He found the linear story dull and quit when he had to brush blocks by hand. A crude brush is in the pack's Getting Started quests **[Pack data]**. The lesson isn't about currency: **a required chore at the start can end the game for a player, however good the later systems are.** I found no brushing in Coppermine's code, docs or data. Its shop-only items are also worth avoiding.
 
 ### What each shop solves
 
@@ -243,7 +245,7 @@ Don't extend this to other parts yet. Shafts and casings are made by hand anyway
 2. **Decided:** Ada sells sheets only after your own or your team's press has made one.
 3. **Decided:** the first settlement test is one road project.
 4. **Decided:** named destinations wait for #913.
-5. What disappointed you in StoneBlock 4? Its shop numbers look healthy.
+5. **Answered:** StoneBlock 4 lost Zeke to a linear story and early brushing, before he saw the shop.
 
 ## 11. Handoff for Lumina
 
