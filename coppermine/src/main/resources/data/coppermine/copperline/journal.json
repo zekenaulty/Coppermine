@@ -409,6 +409,22 @@
     "text": "The crucible and the fire are one block now. The shaft drills the stone and melts it, and the lava comes out of a pipe."
   },
   {
+    "id": "quarryworks.crusher_grit",
+    "requires": [
+      "coppermine:quarry/crusher_grit"
+    ],
+    "title": "Red in the deepslate",
+    "text": "The rolls turned one dark stone into gravel and a pinch of red. Four pinches make a dust."
+  },
+  {
+    "id": "quarryworks.quarry_fines",
+    "requires": [
+      "coppermine:quarry/quarry_fines"
+    ],
+    "title": "Three metals from one stone",
+    "text": "One plain cobble went in. Iron, copper and zinc came out in the same tray."
+  },
+  {
     "id": "toolmaking.first_turn",
     "requires": [
       "coppermine:tools/first_turn"

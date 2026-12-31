@@ -119,8 +119,6 @@ public enum IndustrialProfile {
                     + (journal.pending() == null ? "" : "\nAfter restart • " + journal.pending())), false);
             source.sendSuccess(() -> Component.literal("Use JEI and the Project Table for current recipes. Quest examples use Normal."
                     + " Check /coppermine shop parts for live prices and production counts."), false);
-            if (live != EASY) source.sendSuccess(() -> Component.literal("Before Refinery Works, run cobbled deepslate through the rolls"
-                    + " and cobble through an unmeshed Quarry on Full line. Crouch-use paper to observe an automated run."), false);
             for (var p : values()) if (p != live)
                 source.sendSuccess(() -> Component.literal(p.id() + " — " + p.description), false);
             if (source.hasPermission(2))

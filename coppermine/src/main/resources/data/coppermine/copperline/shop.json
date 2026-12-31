@@ -840,7 +840,7 @@
       "unlock": [
         "fact:quarry/made_advanced_refinery"
       ],
-      "requirement": "Personally fabricate an Advanced Refinery and complete the Works production trials (except Easy or recognized older factories)"
+      "requirement": "Personally fabricate an Advanced Refinery"
     },
     {
       "shelf": "machines",
@@ -852,7 +852,7 @@
       "unlock": [
         "fact:quarry/made_refinery_works"
       ],
-      "requirement": "Personally fabricate Refinery Works and complete the Works production trials (except Easy or recognized older factories)"
+      "requirement": "Personally fabricate Refinery Works"
     },
     {
       "id": "solar_panel",
