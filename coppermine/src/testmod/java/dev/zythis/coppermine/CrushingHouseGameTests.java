@@ -52,6 +52,10 @@ public final class CrushingHouseGameTests {
             var g = guide.get(i);
             h.assertTrue(lot.bounds().isInside(c.pos()) && lot.ground().offset(g.offset()).equals(c.pos())
                 && g.symbol() == c.symbol() && g.sample().equals(c.sample(false)), "guide drift " + c);
+            // Both paths share the public works legend. Check the intended fitting independently.
+            if ("AFPRTU".indexOf(c.symbol()) < 0)
+                h.assertTrue(g.sample().equals(CrushingHouse.sample(c.symbol()).rotate(c.rotation()))
+                    && g.label(false).equals(CrushingHouse.material(c.symbol())), "shared symbol changed fitting " + c);
             if (!g.clearance() && !CrushingHouse.automatic(c.symbol()) && c.symbol() != 'U')
                 level.setBlockAndUpdate(c.pos(), g.sample());
         }

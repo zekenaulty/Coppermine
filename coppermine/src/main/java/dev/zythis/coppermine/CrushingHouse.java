@@ -17,23 +17,26 @@ public final class CrushingHouse {
     // Leave the roof open above the hopper for a future feed. Nothing is built in the rest of the lot.
     static final List<List<String>> DRAWING = List.of(
         List.of("FFFFF", "FFFFF", "FFFFF", "FFFFF", "FFFFF", "FFFFF"),
-        List.of("PAAAP", "AAAAA", "PP9PP", "AAAAA", "AATTA", "PAAAP"),
-        List.of("PAAAP", "AAAAA", "AP8PA", "AATTA", "AT6UT", "PATTP"),
-        List.of("PAAAP", "AAAAA", "A171A", "A323A", "AAA4A", "PAAAP"),
-        List.of("PAAAP", "AAAAA", "AA5AA", "AAAAA", "AAAAA", "PAAAP"),
+        List.of("PAAAP", "AAAAA", "PP$PP", "AAAAA", "AATTA", "PAAAP"),
+        List.of("PAAAP", "AAAAA", "AP!PA", "AATTA", "AT~UT", "PATTP"),
+        List.of("PAAAP", "AAAAA", "A@:@A", "A+-+A", "AAA%A", "PAAAP"),
+        List.of("PAAAP", "AAAAA", "AA^AA", "AAAAA", "AAAAA", "PAAAP"),
         List.of("RRRRR", "RRRRR", "RRARR", "RRRRR", "RRRRR", "RRRRR"));
 
-    static final char WATER_WHEEL = '4', OUTFLOW = '6', GAP = '7', CHUTE = '8', OUTPUT = '9';
+    // Public works share one legend. Keep the pavilion's numbered sockets separate.
+    private static final char WHEEL = '@', SHAFT = '-', GEARBOX = '+', WATER_WHEEL = '%', HOPPER = '^';
+    private static final char OUTFLOW = '~', CHUTE = '!', OUTPUT = '$';
+    static final char GAP = ':';
 
     public static boolean automatic(char symbol) { return symbol == OUTFLOW || symbol == GAP; }
 
     static String material(char symbol) {
         return switch (symbol) {
-            case '1' -> "Crushing Wheel · axle front to back";
-            case '2' -> "Shaft · join the two gearboxes sideways";
-            case '3' -> "Gearbox · four horizontal ports";
+            case WHEEL -> "Crushing Wheel · axle front to back";
+            case SHAFT -> "Shaft · join the two gearboxes sideways";
+            case GEARBOX -> "Gearbox · four horizontal ports";
             case WATER_WHEEL -> "Water Wheel · behind the right gearbox";
-            case '5' -> "Hopper · point straight down";
+            case HOPPER -> "Hopper · point straight down";
             case CHUTE -> "Create Chute · straight down to barrel";
             case OUTPUT -> "barrel · ordinary or upgraded Coppermine barrel";
             case OUTFLOW -> "flow from the source · leave empty";
@@ -44,11 +47,11 @@ public final class CrushingHouse {
 
     static BlockState sample(char symbol) {
         return switch (symbol) {
-            case '1' -> AllBlocks.CRUSHING_WHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z);
-            case '2' -> AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.X);
-            case '3' -> AllBlocks.GEARBOX.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y);
+            case WHEEL -> AllBlocks.CRUSHING_WHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z);
+            case SHAFT -> AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.X);
+            case GEARBOX -> AllBlocks.GEARBOX.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y);
             case WATER_WHEEL -> AllBlocks.WATER_WHEEL.getDefaultState().setValue(BlockStateProperties.FACING, Direction.SOUTH);
-            case '5' -> Blocks.HOPPER.defaultBlockState();
+            case HOPPER -> Blocks.HOPPER.defaultBlockState();
             case CHUTE -> AllBlocks.CHUTE.getDefaultState().setValue(ChuteBlock.FACING, Direction.DOWN);
             case OUTPUT -> Blocks.BARREL.defaultBlockState();
             case OUTFLOW -> Blocks.WATER.defaultBlockState().setValue(BlockStateProperties.LEVEL, 1);
@@ -64,13 +67,13 @@ public final class CrushingHouse {
         if (symbol == OUTPUT) return state.is(Blocks.BARREL) || state.getBlock() instanceof TieredBarrelBlock;
         if (!state.is(expected.getBlock())) return false;
         return switch (symbol) {
-            case '1', '2', '3' -> state.getFluidState().isEmpty()
+            case WHEEL, SHAFT, GEARBOX -> state.getFluidState().isEmpty()
                 && state.getValue(BlockStateProperties.AXIS) == expected.getValue(BlockStateProperties.AXIS);
             case WATER_WHEEL -> state.getFluidState().isEmpty()
                 && state.getValue(BlockStateProperties.FACING).getAxis() == expected.getValue(BlockStateProperties.FACING).getAxis();
             case CHUTE -> state.getFluidState().isEmpty() && state.getValue(ChuteBlock.FACING) == Direction.DOWN;
             // Include enabled on the hopper. The gap is Create's own live direction check.
-            case '5', OUTFLOW, GAP -> state.equals(expected);
+            case HOPPER, OUTFLOW, GAP -> state.equals(expected);
             default -> false;
         };
     }
