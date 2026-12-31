@@ -102,7 +102,8 @@ public final class MillUpgradeScreen extends Screen {
 
     public static void open(CompoundTag data) {
         if (data.hasUUID("Session")) {
-            Minecraft.getInstance().setScreen(new BuildingScreen(data));
+            Minecraft.getInstance().setScreen(data.contains("Drawing")
+                ? new MillDesignScreen(data) : new BuildingScreen(data));
             return;
         }
         var screen = new MillUpgradeScreen(data, null);

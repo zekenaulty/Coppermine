@@ -106,7 +106,9 @@ public final class BlueprintGuide {
                 }
                 // Inspection historically accepts paving below a missing crop. Show the usable
                 // soil instead, including on old sheets, and leave a tilled bed alone.
-                if (cell.symbol() == 'O' ? GardenStep.prepared(mc.level, pos) : cell.matches(mc.level, pos)) continue;
+                if (cell.symbol() == 'O' ? GardenStep.prepared(mc.level, pos)
+                        : upgrade && current.getString("Design").equalsIgnoreCase("mill_house")
+                        ? cell.fitsMill(mc.level, pos) : cell.matches(mc.level, pos)) continue;
                 var state = mc.level.getBlockState(pos);
                 boolean growing = cell.symbol() == 'C' && GardenStep.at(mc.level, pos.below()) == GardenStep.WAIT;
                 boolean swap = upgrade && current.getInt("Target") <= 2

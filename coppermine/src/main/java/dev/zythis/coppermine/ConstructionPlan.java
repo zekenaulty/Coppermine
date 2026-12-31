@@ -18,7 +18,13 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 /** Shared, relative construction rules. No player, plot, contract or progress lives in a design. */
 public record ConstructionPlan(String title, List<Cell> cells) {
     public record Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties, String instruction,
-                       List<Block> alternatives, WorkshopDrive.Part drive, boolean architectural) {
+                       List<Block> alternatives, WorkshopDrive.Part drive, boolean architectural,
+                       BlockState cover) {
+        Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties, String instruction,
+             List<Block> alternatives, WorkshopDrive.Part drive, boolean architectural) {
+            this(offset, symbol, sample, properties, instruction, alternatives, drive, architectural, null);
+        }
+
         public Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties, String instruction,
                     List<Block> alternatives, WorkshopDrive.Part drive) {
             this(offset, symbol, sample, properties, instruction, alternatives, drive, false);
@@ -37,7 +43,7 @@ public record ConstructionPlan(String title, List<Cell> cells) {
             this(offset, symbol, sample, properties, "");
         }
 
-        private Cell rotate(Rotation rotation) {
+        Cell rotate(Rotation rotation) {
             var state = sample.rotate(rotation);
             // Directional ports without a Block.rotate override still need the authored direction.
             if (!instruction.isEmpty()) {
@@ -52,12 +58,15 @@ public record ConstructionPlan(String title, List<Cell> cells) {
                             Direction.AxisDirection.POSITIVE)).getAxis());
             }
             return new Cell(offset.rotate(rotation), symbol, state, properties, instruction, alternatives,
-                drive == null ? null : drive.rotate(rotation), architectural);
+                drive == null ? null : drive.rotate(rotation), architectural, cover == null ? null : cover.rotate(rotation));
         }
 
         public boolean clearance() { return symbol == 'A' || sample.isAir(); }
 
         public boolean matches(Level level, BlockPos pos) {
+            if (cover != null) return level.getBlockState(pos).is(sample.getBlock())
+                && level.getBlockEntity(pos) instanceof CopperlineConduitEntity
+                && ConduitFacade.at(level, pos) == (cover.isAir() ? null : cover);
             if (drive != null && drive.fits(level, pos, this)) return true;
             if (architectural && symbol == 0) {
                 var material = VillageBlueprint.materialAt(level, pos, true);
@@ -80,6 +89,10 @@ public record ConstructionPlan(String title, List<Cell> cells) {
             if (Character.isLowerCase(symbol)) return WaterMillPlan.matches(level, pos, symbol, sample);
             if (symbol != 0) return VillageBlueprint.matches(level, pos, symbol, sample, architectural);
             return VillageSchematics.matches(level.getBlockState(pos), sample, properties);
+        }
+
+        public boolean fitsMill(Level level, BlockPos pos) {
+            return MillCapture.fits(level, pos, this);
         }
 
         public String guide(Level level, BlockPos pos) {
@@ -133,6 +146,7 @@ public record ConstructionPlan(String title, List<Cell> cells) {
             var upgrade = WorkshopPlan.read(design);
             return upgrade == null ? null : upgrade.plan();
         }
+        if (design.contains(MillDesign.KEY)) return MillDesign.read(level, design);
         if (design.contains(MillPrint.KEY)) {
             var drawing = MillPrint.read(design);
             return drawing == null ? null : drawing.target().plan();

@@ -34,6 +34,8 @@ final class VillageProjects {
         }
 
         String title() {
+            if (data.getCompound(Blueprints.PAPER).contains(MillDesign.KEY))
+                return data.getCompound(Blueprints.PAPER).getString("Title");
             var drawing = MillPrint.read(data.getCompound(Blueprints.PAPER));
             if (drawing != null) return drawing.title();
             String key = pending() ? data.getString("Job") : upgrade() ? data.getString("Design")

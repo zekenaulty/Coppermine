@@ -149,6 +149,10 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                 || !Blueprints.access(player, station, true)) return "Construction · check station access";
         if (level.captureBlockSnapshots) return "Construction · waiting for placement";
         var ticket = plot.getCompound(Blueprints.PAPER);
+        if (ticket.contains(MillDesign.KEY)) {
+            String lock = MillDesign.lock(player, ticket);
+            if (!lock.isEmpty()) return "Construction · " + lock;
+        }
         var cells = Blueprints.cells(player, plot);
         if (cells.isEmpty()) return "Construction · check the plan at the site";
         var missing = new ArrayList<ConstructionPlan.Cell>();
@@ -267,7 +271,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
     }
 
     // No machinery, multi-block items, block entities, drainage, replacement or automatic excavation.
-    private static boolean safe(Item item) {
+    static boolean safe(Item item) {
         if (!(item instanceof BlockItem bi) || bi.getClass() != BlockItem.class
                 || !BuiltInRegistries.ITEM.getKey(item).getNamespace().equals("minecraft")) return false;
         var type = bi.getBlock().getClass();

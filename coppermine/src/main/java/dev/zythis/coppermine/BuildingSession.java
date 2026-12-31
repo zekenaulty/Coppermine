@@ -21,7 +21,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /** Only the server selects the building, its layout and the authority of the entrance used. */
 public final class BuildingSession {
-    public enum Action { BOARD, PAGE, SELECT, DIRECTORY, RENAME, PLAQUE, PREVIEW, START, MANAGE, PROJECTS, FOCUS }
+    public enum Action { BOARD, PAGE, SELECT, DIRECTORY, RENAME, PLAQUE, PREVIEW, START, MANAGE, PROJECTS, FOCUS, DESIGN, SAVE_DESIGN }
     enum Kind { MACHINE, BOARD, PLAQUE }
     record Door(Kind kind, BlockPos pos, String dimension, String village) {
         boolean valid(ServerPlayer player, CompletedBuilding site) {
@@ -40,7 +40,7 @@ public final class BuildingSession {
     }
 
     private record Session(Door door, long expires, UUID token, List<UUID> choices, int page, UUID building,
-                           int stage, String name, UUID guide, boolean projects, int layout) {}
+                           int stage, String name, UUID guide, boolean projects, int layout, MillCapture capture) {}
     private static final Map<ServerPlayer, Session> SESSIONS = new WeakHashMap<>();
     private static final int PAGE_SIZE = 5;
     public static final int NAME_LIMIT = 24;
@@ -98,11 +98,16 @@ public final class BuildingSession {
 
     private static CompoundTag send(ServerPlayer player, Door door, int page, List<UUID> choices,
                                     CompletedBuilding site, CompoundTag data) {
+        return send(player, door, page, choices, site, data, null);
+    }
+
+    private static CompoundTag send(ServerPlayer player, Door door, int page, List<UUID> choices,
+                                    CompletedBuilding site, CompoundTag data, MillCapture capture) {
         MillUpgrade.dismiss(player);
         var token = UUID.randomUUID();
         SESSIONS.put(player, new Session(door, player.level().getGameTime() + 6000, token, choices, page,
             site == null ? null : site.id(), site == null ? 0 : site.stage(), site == null ? "" : site.name(), guide(player, site), data.getBoolean("Projects"),
-            site == null ? 0 : site.data().getInt("LayoutVersion")));
+            site == null ? 0 : site.data().getInt("LayoutVersion"), capture));
         data.putUUID("Session", token);
         data.putBoolean("Board", door.kind == Kind.BOARD);
         if (player.connection != null && player.connection.getConnection().channel() != null)
@@ -198,6 +203,7 @@ public final class BuildingSession {
         data.putString("EditIssue", editIssue(player, site));
         data.putString("Issue", upgradeIssue(player, site));
         data.putString("Note", note);
+        data.putBoolean("Mill", site.family() == VillageBlueprint.MILL_HOUSE && site.lot() != null && site.owns(player));
         var level = player.serverLevel();
         if (site.data().contains(BuildingPlaque.KEY, Tag.TAG_LONG)) {
             var at = BlockPos.of(site.data().getLong(BuildingPlaque.KEY));
@@ -297,6 +303,22 @@ public final class BuildingSession {
         if (session.stage != site.stage() || session.layout != site.data().getInt("LayoutVersion")
                 || !session.name.equals(site.name()) || !Objects.equals(session.guide, guide(player, site)))
             return overview(player, door, site, session.page, "Site changed. Check it and try again.");
+        if (request.action == Action.DESIGN || request.action == Action.SAVE_DESIGN) {
+            if (site.family() != VillageBlueprint.MILL_HOUSE || site.lot() == null || !site.owns(player)) return empty;
+            boolean save = request.action == Action.SAVE_DESIGN;
+            if (save && session.capture == null) return empty;
+            boolean markers = save ? session.capture.markers() : request.index == 1;
+            var current = MillCapture.inspect(player, site, markers);
+            if (!current.issue().isEmpty()) return overview(player, door, site, session.page, current.issue());
+            if (save) {
+                String result = current.equals(session.capture) ? MillDesign.save(player, request.text, current.drawing())
+                    : "Mill or shelf changed. Preview again before saving.";
+                return overview(player, door, site, session.page, result);
+            }
+            var preview = current.preview(player);
+            preview.putString("Draft", request.text);
+            return send(player, door, session.page, List.of(), site, preview, current);
+        }
         if (request.action == Action.RENAME || request.action == Action.PLAQUE) {
             String issue = editIssue(player, site);
             if (!issue.isEmpty() || !Blueprints.access(player, site.machine())) return empty;

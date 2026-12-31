@@ -94,6 +94,8 @@ final class BuildingScreen extends Screen {
             return;
         }
         boolean editable = data.getString("EditIssue").isEmpty();
+        if (data.getBoolean("Mill"))
+            button("Save as Personal Design", 87, 206, 156, () -> send(Action.DESIGN, 0, "")).active = editable;
         if (!upgrades) {
             button("Rename", 10, 179, 67, () -> { field = null; editing = true; rebuildWidgets(); }).active = editable;
             boolean installed = data.getBoolean("Mounted");
