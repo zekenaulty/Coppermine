@@ -1,0 +1,30 @@
+{
+  "99390000-0000-4000-9000-000000000939": {
+    "Branch": "water",
+    "Builder": [
+      -693021981,
+      -329568153,
+      -1315744715,
+      972037864
+    ],
+    "BuildingId": [
+      -1724317696,
+      16384,
+      -1879048192,
+      2361
+    ],
+    "Commissioned": 0,
+    "Dimension": "minecraft:overworld",
+    "Drive": 7696581537733,
+    "Entrance": 8246337343428,
+    "Facing": "south",
+    "Family": "WASH_HOUSE",
+    "Ground": 8796093157316,
+    "IndustrialOrigin": 7146825715652,
+    "LayoutVersion": 1,
+    "Max": 9345849003980,
+    "Min": 7146825715652,
+    "Stage": 2,
+    "Village": ""
+  }
+}
