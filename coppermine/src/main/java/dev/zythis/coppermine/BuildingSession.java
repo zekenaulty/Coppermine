@@ -40,7 +40,7 @@ public final class BuildingSession {
     }
 
     private record Session(Door door, long expires, UUID token, List<UUID> choices, int page, UUID building,
-                           int stage, String name, UUID guide, boolean projects) {}
+                           int stage, String name, UUID guide, boolean projects, int layout) {}
     private static final Map<ServerPlayer, Session> SESSIONS = new WeakHashMap<>();
     private static final int PAGE_SIZE = 5;
     public static final int NAME_LIMIT = 24;
@@ -76,7 +76,16 @@ public final class BuildingSession {
         var level = player.serverLevel();
         var door = new Door(kind, pos.immutable(), level.dimension().location().toString(), "");
         var site = CompletedBuilding.find(level, id);
-        if (site != null && door.valid(player, site)) overview(player, door, site, 0, "");
+        if (site != null && door.valid(player, site)) selected(player, door, site, 0);
+    }
+
+    private static CompoundTag selected(ServerPlayer player, Door door, CompletedBuilding site, int page) {
+        String issue = door.kind == Kind.MACHINE ? "" : MillRecovery.reconcile(player, site);
+        if (site.lot() != null && site.lot().version() != site.data().getInt("LayoutVersion")) {
+            site = CompletedBuilding.find(player.serverLevel(), site.id());
+            issue = "Millstone and drive updated at " + site.machine().toShortString() + ".";
+        }
+        return overview(player, door, site, page, issue);
     }
 
     static void dismiss(ServerPlayer player) { SESSIONS.remove(player); }
@@ -92,7 +101,8 @@ public final class BuildingSession {
         MillUpgrade.dismiss(player);
         var token = UUID.randomUUID();
         SESSIONS.put(player, new Session(door, player.level().getGameTime() + 6000, token, choices, page,
-            site == null ? null : site.id(), site == null ? 0 : site.stage(), site == null ? "" : site.name(), guide(player, site), data.getBoolean("Projects")));
+            site == null ? null : site.id(), site == null ? 0 : site.stage(), site == null ? "" : site.name(), guide(player, site), data.getBoolean("Projects"),
+            site == null ? 0 : site.data().getInt("LayoutVersion")));
         data.putUUID("Session", token);
         data.putBoolean("Board", door.kind == Kind.BOARD);
         if (player.connection != null && player.connection.getConnection().channel() != null)
@@ -275,7 +285,7 @@ public final class BuildingSession {
             }
             if (request.action != Action.SELECT) return empty;
             var site = CompletedBuilding.find(level, session.choices.get(request.index));
-            return site != null && site.listed(player, door.village) ? overview(player, door, site, session.page, "") : empty;
+            return site != null && site.listed(player, door.village) ? selected(player, door, site, session.page) : empty;
         }
         var site = CompletedBuilding.find(level, session.building);
         if (site == null || !door.valid(player, site)) return empty;
@@ -284,7 +294,8 @@ public final class BuildingSession {
                 && WorkshopPlan.valid(site.family(), request.index, request.text))
             return preview(player, session.token, site, request.index, request.text);
         SESSIONS.remove(player);
-        if (session.stage != site.stage() || !session.name.equals(site.name()) || !Objects.equals(session.guide, guide(player, site)))
+        if (session.stage != site.stage() || session.layout != site.data().getInt("LayoutVersion")
+                || !session.name.equals(site.name()) || !Objects.equals(session.guide, guide(player, site)))
             return overview(player, door, site, session.page, "Site changed. Check it and try again.");
         if (request.action == Action.RENAME || request.action == Action.PLAQUE) {
             String issue = editIssue(player, site);

@@ -28,7 +28,7 @@ public final class ConvertedMillGameTests {
     private static final VillageBlueprint MILL = VillageBlueprint.MILL_HOUSE;
 
     // Pre-#836 personal starter, from 1886bfb2ee93. No modern registration or player save.
-    private static CompoundTag legacy(ServerPlayer p, WorkshopLot lot, UUID id) {
+    static CompoundTag legacy(ServerPlayer p, WorkshopLot lot, UUID id) {
         var record = new CompoundTag();
         record.putUUID("BuildingId", id);
         record.putUUID("Builder", p.getUUID());
