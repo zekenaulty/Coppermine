@@ -1,0 +1,731 @@
+{
+  "base": "c31e1d85cdb44b89bcb93ffc765a8704a59df745",
+  "head": "ee6cd6acad2a51d1bd4e6893fe2819663304caaf",
+  "jar_sha256": "ae8d5b4dccaadc01a0638be9ab8e459f1853f5c7ba55e5c8d62176ce835b5fa6",
+  "snapshots": {
+    "initial": {
+      "player": {
+        "x": 1.5,
+        "y": 80.0,
+        "z": -1.9,
+        "gamemode": "survival",
+        "selected_slot": 0
+      },
+      "client": [
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 383,
+          "max_damage": 384,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "minecraft:stone_bricks",
+          "count": 8,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        },
+        {
+          "empty": false,
+          "id": "create:copper_nugget",
+          "count": 4,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 2
+        },
+        {
+          "empty": false,
+          "id": "minecraft:copper_ingot",
+          "count": 2,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 3
+        },
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 384,
+          "max_damage": 384,
+          "slot": 4
+        },
+        {
+          "empty": false,
+          "id": "minecraft:copper_ingot",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 5
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:wand_work\": 498, \"minecraft:damage\": 383, \"coppermine:wand_mode\": \"line\", \"coppermine:wand_block\": {id: \"minecraft:stone_bricks\"}}, id: \"coppermine:builders_wand\"}, {count: 8, Slot: 1b, id: \"minecraft:stone_bricks\"}, {count: 4, Slot: 2b, id: \"create:copper_nugget\"}, {count: 2, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 4b, components: {\"coppermine:wand_work\": 2017, \"minecraft:damage\": 384, \"coppermine:wand_mode\": \"column\", \"coppermine:wand_block\": {id: \"minecraft:oak_planks\"}}, id: \"coppermine:builders_wand\"}, {count: 1, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, Stock: [{Type: {count: 1, id: \"minecraft:stone_bricks\"}, Slot: 0, Quantity: 5}]}}, id: \"coppermine:work_belt\"}]",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed"
+      ]
+    },
+    "spent": {
+      "player": {
+        "x": 1.5,
+        "y": 80.0,
+        "z": -1.9,
+        "gamemode": "survival",
+        "selected_slot": 0
+      },
+      "client": [
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 384,
+          "max_damage": 384,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "minecraft:stone_bricks",
+          "count": 8,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        },
+        {
+          "empty": false,
+          "id": "create:copper_nugget",
+          "count": 4,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 2
+        },
+        {
+          "empty": false,
+          "id": "minecraft:copper_ingot",
+          "count": 2,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 3
+        },
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 384,
+          "max_damage": 384,
+          "slot": 4
+        },
+        {
+          "empty": false,
+          "id": "minecraft:copper_ingot",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 5
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:wand_work\": 501, \"minecraft:damage\": 384, \"coppermine:wand_mode\": \"line\", \"coppermine:wand_block\": {id: \"minecraft:stone_bricks\"}}, id: \"coppermine:builders_wand\"}, {count: 8, Slot: 1b, id: \"minecraft:stone_bricks\"}, {count: 4, Slot: 2b, id: \"create:copper_nugget\"}, {count: 2, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 4b, components: {\"coppermine:wand_work\": 2017, \"minecraft:damage\": 384, \"coppermine:wand_mode\": \"column\", \"coppermine:wand_block\": {id: \"minecraft:oak_planks\"}}, id: \"coppermine:builders_wand\"}, {count: 1, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, Stock: [{Type: {count: 1, id: \"minecraft:stone_bricks\"}, Slot: 0, Quantity: 2}]}}, id: \"coppermine:work_belt\"}]",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed"
+      ]
+    },
+    "refused": {
+      "player": {
+        "x": 4.5,
+        "y": 80.0,
+        "z": -1.9,
+        "gamemode": "survival",
+        "selected_slot": 0
+      },
+      "client": [
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 384,
+          "max_damage": 384,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "minecraft:stone_bricks",
+          "count": 8,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        },
+        {
+          "empty": false,
+          "id": "create:copper_nugget",
+          "count": 4,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 2
+        },
+        {
+          "empty": false,
+          "id": "minecraft:copper_ingot",
+          "count": 2,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 3
+        },
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 384,
+          "max_damage": 384,
+          "slot": 4
+        },
+        {
+          "empty": false,
+          "id": "minecraft:copper_ingot",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 5
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:wand_work\": 501, \"minecraft:damage\": 384, \"coppermine:wand_mode\": \"line\", \"coppermine:wand_block\": {id: \"minecraft:stone_bricks\"}}, id: \"coppermine:builders_wand\"}, {count: 8, Slot: 1b, id: \"minecraft:stone_bricks\"}, {count: 4, Slot: 2b, id: \"create:copper_nugget\"}, {count: 2, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 4b, components: {\"coppermine:wand_work\": 2017, \"minecraft:damage\": 384, \"coppermine:wand_mode\": \"column\", \"coppermine:wand_block\": {id: \"minecraft:oak_planks\"}}, id: \"coppermine:builders_wand\"}, {count: 1, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, Stock: [{Type: {count: 1, id: \"minecraft:stone_bricks\"}, Slot: 0, Quantity: 2}]}}, id: \"coppermine:work_belt\"}]",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed"
+      ]
+    },
+    "partial": {
+      "player": {
+        "x": -1.5,
+        "y": 80.0,
+        "z": -1.8,
+        "gamemode": "survival",
+        "selected_slot": 8
+      },
+      "client": [
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 299,
+          "max_damage": 384,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "minecraft:stone_bricks",
+          "count": 8,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        },
+        {
+          "empty": false,
+          "id": "minecraft:copper_ingot",
+          "count": 2,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 3
+        },
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 384,
+          "max_damage": 384,
+          "slot": 4
+        },
+        {
+          "empty": false,
+          "id": "minecraft:copper_ingot",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 5
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:wand_work\": 501, \"minecraft:damage\": 299, \"coppermine:wand_mode\": \"line\", \"coppermine:wand_block\": {id: \"minecraft:stone_bricks\"}}, id: \"coppermine:builders_wand\"}, {count: 8, Slot: 1b, id: \"minecraft:stone_bricks\"}, {count: 2, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 4b, components: {\"coppermine:wand_work\": 2017, \"minecraft:damage\": 384, \"coppermine:wand_mode\": \"column\", \"coppermine:wand_block\": {id: \"minecraft:oak_planks\"}}, id: \"coppermine:builders_wand\"}, {count: 1, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, Stock: [{Type: {count: 1, id: \"minecraft:stone_bricks\"}, Slot: 0, Quantity: 2}]}}, id: \"coppermine:work_belt\"}]",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed"
+      ]
+    },
+    "anvil": {
+      "player": {
+        "x": -3.5,
+        "y": 80.0,
+        "z": -1.8,
+        "gamemode": "survival",
+        "selected_slot": 8
+      },
+      "client": [
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 299,
+          "max_damage": 384,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "minecraft:stone_bricks",
+          "count": 8,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        },
+        {
+          "empty": false,
+          "id": "minecraft:copper_ingot",
+          "count": 2,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 3
+        },
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 288,
+          "max_damage": 384,
+          "slot": 4
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:wand_work\": 501, \"minecraft:damage\": 299, \"coppermine:wand_mode\": \"line\", \"coppermine:wand_block\": {id: \"minecraft:stone_bricks\"}}, id: \"coppermine:builders_wand\"}, {count: 8, Slot: 1b, id: \"minecraft:stone_bricks\"}, {count: 2, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 4b, components: {\"coppermine:wand_work\": 2017, \"minecraft:damage\": 288, \"coppermine:wand_mode\": \"column\", \"coppermine:wand_block\": {id: \"minecraft:oak_planks\"}, \"minecraft:repair_cost\": 1}, id: \"coppermine:builders_wand\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, Stock: [{Type: {count: 1, id: \"minecraft:stone_bricks\"}, Slot: 0, Quantity: 2}]}}, id: \"coppermine:work_belt\"}]",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed"
+      ]
+    },
+    "reloaded": {
+      "player": {
+        "x": -3.5,
+        "y": 80.0,
+        "z": -1.8,
+        "gamemode": "survival",
+        "selected_slot": 8
+      },
+      "client": [
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 299,
+          "max_damage": 384,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "minecraft:stone_bricks",
+          "count": 8,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        },
+        {
+          "empty": false,
+          "id": "minecraft:copper_ingot",
+          "count": 2,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 3
+        },
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 288,
+          "max_damage": 384,
+          "slot": 4
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:wand_work\": 501, \"minecraft:damage\": 299, \"coppermine:wand_mode\": \"line\", \"coppermine:wand_block\": {id: \"minecraft:stone_bricks\"}}, id: \"coppermine:builders_wand\"}, {count: 8, Slot: 1b, id: \"minecraft:stone_bricks\"}, {count: 2, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 4b, components: {\"coppermine:wand_work\": 2017, \"minecraft:damage\": 288, \"coppermine:wand_mode\": \"column\", \"coppermine:wand_block\": {id: \"minecraft:oak_planks\"}, \"minecraft:repair_cost\": 1}, id: \"coppermine:builders_wand\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, Stock: [{Type: {count: 1, id: \"minecraft:stone_bricks\"}, Slot: 0, Quantity: 2}]}}, id: \"coppermine:work_belt\"}]",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed"
+      ]
+    },
+    "mended": {
+      "player": {
+        "x": -1.5,
+        "y": 80.0,
+        "z": -1.8,
+        "gamemode": "survival",
+        "selected_slot": 8
+      },
+      "client": [
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 384,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "minecraft:stone_bricks",
+          "count": 8,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        },
+        {
+          "empty": false,
+          "id": "create:copper_nugget",
+          "count": 3,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 2
+        },
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 288,
+          "max_damage": 384,
+          "slot": 4
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:wand_work\": 501, \"coppermine:wand_mode\": \"line\", \"coppermine:wand_block\": {id: \"minecraft:stone_bricks\"}}, id: \"coppermine:builders_wand\"}, {count: 8, Slot: 1b, id: \"minecraft:stone_bricks\"}, {count: 3, Slot: 2b, id: \"create:copper_nugget\"}, {count: 1, Slot: 4b, components: {\"coppermine:wand_work\": 2017, \"minecraft:damage\": 288, \"coppermine:wand_mode\": \"column\", \"coppermine:wand_block\": {id: \"minecraft:oak_planks\"}, \"minecraft:repair_cost\": 1}, id: \"coppermine:builders_wand\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, Stock: [{Type: {count: 1, id: \"minecraft:stone_bricks\"}, Slot: 0, Quantity: 2}]}}, id: \"coppermine:work_belt\"}]",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed",
+        "Test failed"
+      ]
+    },
+    "built": {
+      "player": {
+        "x": 4.5,
+        "y": 80.0,
+        "z": -1.9,
+        "gamemode": "survival",
+        "selected_slot": 0
+      },
+      "client": [
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 1,
+          "max_damage": 384,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "minecraft:stone_bricks",
+          "count": 5,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        },
+        {
+          "empty": false,
+          "id": "create:copper_nugget",
+          "count": 3,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 2
+        },
+        {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 288,
+          "max_damage": 384,
+          "slot": 4
+        }
+      ],
+      "server": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:wand_work\": 506, \"minecraft:damage\": 1, \"coppermine:wand_mode\": \"line\", \"coppermine:wand_block\": {id: \"minecraft:stone_bricks\"}}, id: \"coppermine:builders_wand\"}, {count: 5, Slot: 1b, id: \"minecraft:stone_bricks\"}, {count: 3, Slot: 2b, id: \"create:copper_nugget\"}, {count: 1, Slot: 4b, components: {\"coppermine:wand_work\": 2017, \"minecraft:damage\": 288, \"coppermine:wand_mode\": \"column\", \"coppermine:wand_block\": {id: \"minecraft:oak_planks\"}, \"minecraft:repair_cost\": 1}, id: \"coppermine:builders_wand\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, Stock: []}}, id: \"coppermine:work_belt\"}]",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test failed"
+      ]
+    }
+  },
+  "separate_hud_check": {
+    "player": {
+      "x": 10.5,
+      "y": 80.0,
+      "z": -1.9,
+      "gamemode": "survival",
+      "selected_slot": 6
+    },
+    "client": [
+      {
+        "empty": false,
+        "id": "coppermine:builders_wand",
+        "count": 1,
+        "damage": 1,
+        "max_damage": 384,
+        "slot": 0
+      },
+      {
+        "empty": false,
+        "id": "minecraft:stone_bricks",
+        "count": 4,
+        "damage": 0,
+        "max_damage": 0,
+        "slot": 1
+      },
+      {
+        "empty": false,
+        "id": "create:copper_nugget",
+        "count": 3,
+        "damage": 0,
+        "max_damage": 0,
+        "slot": 2
+      },
+      {
+        "empty": false,
+        "id": "coppermine:builders_wand",
+        "count": 1,
+        "damage": 288,
+        "max_damage": 384,
+        "slot": 4
+      },
+      {
+        "empty": false,
+        "id": "coppermine:builders_wand",
+        "count": 1,
+        "damage": 384,
+        "max_damage": 384,
+        "slot": 6
+      }
+    ],
+    "server": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "Dev has the following entity data: [{count: 1, Slot: 0b, components: {\"coppermine:wand_work\": 506, \"minecraft:damage\": 1, \"coppermine:wand_mode\": \"line\", \"coppermine:wand_block\": {id: \"minecraft:stone_bricks\"}}, id: \"coppermine:builders_wand\"}, {count: 4, Slot: 1b, id: \"minecraft:stone_bricks\"}, {count: 3, Slot: 2b, id: \"create:copper_nugget\"}, {count: 1, Slot: 4b, components: {\"coppermine:wand_work\": 2017, \"minecraft:damage\": 288, \"coppermine:wand_mode\": \"column\", \"coppermine:wand_block\": {id: \"minecraft:oak_planks\"}, \"minecraft:repair_cost\": 1}, id: \"coppermine:builders_wand\"}, {count: 1, Slot: 6b, components: {\"coppermine:wand_work\": 500, \"minecraft:damage\": 384, \"coppermine:wand_mode\": \"single\", \"coppermine:wand_block\": {id: \"minecraft:stone_bricks\"}}, id: \"coppermine:builders_wand\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, Stock: []}}, id: \"coppermine:work_belt\"}]",
+      "Test passed",
+      "Test passed",
+      "Test passed",
+      "Test passed",
+      "Test passed",
+      "Test passed",
+      "Test passed",
+      "Test passed",
+      "Test failed"
+    ]
+  },
+  "menuSlots": {
+    "partial": [
+      {
+        "menu_index": 0,
+        "item": {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 384,
+          "max_damage": 384
+        }
+      },
+      {
+        "menu_index": 1,
+        "item": {
+          "empty": false,
+          "id": "create:copper_nugget",
+          "count": 4,
+          "damage": 0,
+          "max_damage": 0
+        }
+      },
+      {
+        "menu_index": 2,
+        "item": {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 299,
+          "max_damage": 384
+        }
+      }
+    ],
+    "anvil-quote": [
+      {
+        "menu_index": 0,
+        "item": {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 384,
+          "max_damage": 384
+        }
+      },
+      {
+        "menu_index": 1,
+        "item": {
+          "empty": false,
+          "id": "minecraft:copper_ingot",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0
+        }
+      },
+      {
+        "menu_index": 2,
+        "item": {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 288,
+          "max_damage": 384
+        }
+      }
+    ],
+    "full-quote": [
+      {
+        "menu_index": 0,
+        "item": {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 299,
+          "max_damage": 384
+        }
+      },
+      {
+        "menu_index": 1,
+        "item": {
+          "empty": false,
+          "id": "minecraft:copper_ingot",
+          "count": 2,
+          "damage": 0,
+          "max_damage": 0
+        }
+      },
+      {
+        "menu_index": 2,
+        "item": {
+          "empty": false,
+          "id": "coppermine:builders_wand",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 384
+        }
+      }
+    ]
+  },
+  "frames": {
+    "before.png": {
+      "tick": 6649,
+      "sha256": "a0079574fd6d94e730c60cb1bcd96a8fb6ac866b6853d4098520ed9590e9de54"
+    },
+    "last-use.png": {
+      "tick": 6737,
+      "sha256": "48c7030e65834b54b33b9556125f883a37dc665e4c10583a18eaebaa4eac5ec5"
+    },
+    "refused.png": {
+      "tick": 6853,
+      "sha256": "e27b572142dac315f45cedb6f65df052ee86c701497f8b486d72e711f8710a32"
+    },
+    "final-tooltip.png": {
+      "tick": 7061,
+      "sha256": "54d71c07ad92163badeb198a53f0def1cc4758072dad88719601dc0b4f05688f"
+    },
+    "partial.png": {
+      "tick": 7110,
+      "sha256": "12211702b16644e9d503b5133559a199e051cfee12c424def2a28f93da35fb3b"
+    },
+    "anvil-quote.png": {
+      "tick": 7355,
+      "sha256": "2be06cf782b9604e3465dad74490481fc32e2b6b854e78bed6aaa50e069e9588"
+    },
+    "wand-ready.png": {
+      "tick": 7883,
+      "sha256": "0a7b08f71d2d1f210ee2cd3ec4af67beeda8228bfed6df110d0285a2caf5f562"
+    },
+    "full-quote.png": {
+      "tick": 7930,
+      "sha256": "36b38cdf7968f126ac35875d35bad8be37ca600eb5a8a5ca601cec86d4a8d891"
+    },
+    "mended-tooltip.png": {
+      "tick": 8184,
+      "sha256": "4bced1618d6a92113d27c984e87192d6af89f335e7dbead78550189068dba81d"
+    },
+    "retry.png": {
+      "tick": 8272,
+      "sha256": "be874bef530af6ff5e680449a473b4a196e62b19cab65b4f8e6c097eabdbe113"
+    },
+    "built.png": {
+      "tick": 8301,
+      "sha256": "235c08961b80b9c0a9d8eb6122e1f4ac9889b483b88cd51ac29ff8eaff55ee02"
+    },
+    "clean-before.png": {
+      "tick": 8630,
+      "sha256": "774828d56ddae50d42372d9d170f21961f0587c4e5458ab845898088a48399a0"
+    },
+    "clean-last.png": {
+      "tick": 8658,
+      "sha256": "fc60113d87a5b0d0bb14b330839da241bb812aa1be067619523668dcc9a3cf09"
+    },
+    "clean-refusal.png": {
+      "tick": 8685,
+      "sha256": "4c54bc4431d9d1f9818e5582315b458b5439d5122a719a283ac9cd74d730e229"
+    }
+  }
+}
