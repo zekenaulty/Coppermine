@@ -18,7 +18,12 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 /** Shared, relative construction rules. No player, plot, contract or progress lives in a design. */
 public record ConstructionPlan(String title, List<Cell> cells) {
     public record Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties, String instruction,
-                       List<Block> alternatives, WorkshopDrive.Part drive) {
+                       List<Block> alternatives, WorkshopDrive.Part drive, boolean architectural) {
+        public Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties, String instruction,
+                    List<Block> alternatives, WorkshopDrive.Part drive) {
+            this(offset, symbol, sample, properties, instruction, alternatives, drive, false);
+        }
+
         Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties, String instruction,
              List<Block> alternatives) {
             this(offset, symbol, sample, properties, instruction, alternatives, null);
@@ -47,13 +52,17 @@ public record ConstructionPlan(String title, List<Cell> cells) {
                             Direction.AxisDirection.POSITIVE)).getAxis());
             }
             return new Cell(offset.rotate(rotation), symbol, state, properties, instruction, alternatives,
-                drive == null ? null : drive.rotate(rotation));
+                drive == null ? null : drive.rotate(rotation), architectural);
         }
 
         public boolean clearance() { return symbol == 'A' || sample.isAir(); }
 
         public boolean matches(Level level, BlockPos pos) {
             if (drive != null && drive.fits(level, pos, this)) return true;
+            if (architectural && symbol == 0) {
+                var material = VillageBlueprint.materialAt(level, pos, true);
+                return alternatives.contains(material.getBlock()) || VillageSchematics.matches(material, sample, properties);
+            }
             if (!alternatives.isEmpty()) {
                 if (sample.is(Blocks.BARREL) || sample.is(Blocks.CHEST))
                     return WorkshopStorage.fits(level, pos, sample, properties);
@@ -69,7 +78,7 @@ public record ConstructionPlan(String title, List<Cell> cells) {
                 }
             }
             if (Character.isLowerCase(symbol)) return WaterMillPlan.matches(level, pos, symbol, sample);
-            if (symbol != 0) return VillageBlueprint.matches(level, pos, symbol, sample);
+            if (symbol != 0) return VillageBlueprint.matches(level, pos, symbol, sample, architectural);
             return VillageSchematics.matches(level.getBlockState(pos), sample, properties);
         }
 
@@ -110,7 +119,7 @@ public record ConstructionPlan(String title, List<Cell> cells) {
         if (works != null) {
             // Public works' historic Anchor is the player's feet, one block above ground.
             return new ConstructionPlan(works.title, works.cells(BlockPos.ZERO.above(), Direction.SOUTH, layout2).stream()
-                .map(c -> new Cell(c.pos(), c.symbol(), c.sample(hot), Set.of())).toList());
+                .map(c -> new Cell(c.pos(), c.symbol(), c.sample(hot), Set.of(), "", List.of(), null, c.architectural())).toList());
         }
         var plan = legacy ? VillageSchematics.legacy(key) : VillageSchematics.get(key);
         if (plan == null) return null;
