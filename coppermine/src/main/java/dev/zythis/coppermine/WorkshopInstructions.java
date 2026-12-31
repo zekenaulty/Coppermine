@@ -35,7 +35,7 @@ final class WorkshopInstructions {
         if (family == VillageBlueprint.MILL_HOUSE && plan.stage() == 4)
             add(out, crusher ? "Crushing plant gives iron, copper, zinc and Clay Dust. Budget a crusher and one more drive socket."
                 : "Ore mill gives iron and flint with three passes and two drive sockets. Choose Crushing plant for copper and zinc.");
-        add(out, "Choose Guide all or Guide layer. Build by hand, facing in from the door.");
+        add(out, "Use Start upgrade, then Active guide for all layers or one. Build by hand, facing in from the door.");
         add(out, "Keep a working drive. Finish checks the build and power. Recipes below are optional examples.");
         drive(out, family);
         if (plan.stage() >= 3) {

@@ -48,8 +48,9 @@ import production_benchmark as benchmark
 # #887 adds 33 workshop drive and four gearbox checks.
 # #810 adds three two-workshop casing and independent supply checks.
 # #890 covers five Pavilion plan checks and one Artisan build.
+# #884 adds seven checks for building access, replacement, migration and upgrade previews.
 # #907 exercises six upgraded storage paths and two heated Basin paths.
-MIN_REQUIRED = 2478
+MIN_REQUIRED = 2486
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

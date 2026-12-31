@@ -30,6 +30,8 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
     @Override protected void init() {
         super.init();
         notices.init(leftPos, topPos, this::addRenderableWidget);
+        addRenderableWidget(StationUi.button(Component.literal("Buildings"), button -> BuildingScreen.directory(menu.containerId))
+            .bounds(leftPos + 245, topPos + 31, 63, 14).build());
     }
 
     @Override protected void containerTick() { notices.sync(); }

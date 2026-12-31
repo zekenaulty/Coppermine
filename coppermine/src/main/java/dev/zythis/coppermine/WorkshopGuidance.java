@@ -66,7 +66,8 @@ public final class WorkshopGuidance {
             ? benefit(family, stage, branch) + "\n" : "";
         return title(family, stage, branch) + " · Tier " + TIERS.get(stage) + " complete\n" + crank
             + next(family, stage, branch) + "\nShift + right-click the original " + machine(family)
-            + " with your Omni-Tool for " + (stage == 5 ? "upkeep." : "upgrades.");
+            + " with your Omni-Tool for " + (stage == 5 ? "upkeep." : "upgrades.")
+            + "\n" + CompletedBuilding.entrance();
     }
 
     /** Read only the registered anchor. The server checks the entire lot when opening or acting. */
@@ -81,6 +82,7 @@ public final class WorkshopGuidance {
         String branch = record.getString("Branch");
         if (!WorkshopPlan.valid(family, stage, branch)) return List.of("Unknown workshop tier");
         String name = title(family, stage, branch) + " · Tier " + TIERS.get(stage);
+        if (!record.getString("DisplayName").isBlank()) name = record.getString("DisplayName") + " · " + name;
         if (!record.hasUUID("Builder") || !record.getUUID("Builder").equals(player.getUUID()))
             return List.of(name, "Only the builder can upgrade this workshop.");
         if (!VillageCommissions.mayBuild(player)) return List.of(name, "Use the workshop in Survival.");

@@ -282,7 +282,8 @@ public class Copperline {
             // A mill inspection still reads both lessons, including for a visitor who cannot upgrade.
             if (MillUpgrade.tool(s) && l.getBlockEntity(at) instanceof com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity mill)
                 readMillstone(p, at, mill);
-            MillUpgrade.open(p, at);
+            if (MillUpgrade.tool(s)) BuildingSession.machine(p, at);
+            else MillUpgrade.open(p, at);
             return;
         }
         if(s.is(IntegrationContent.TRANSIT_NODE.get())){StationEndpoint.fitTransit(p,at,s);return;}

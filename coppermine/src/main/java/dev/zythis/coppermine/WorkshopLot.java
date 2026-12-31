@@ -107,6 +107,7 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height, boolea
         data.putLong("Min", BlockPos.asLong(box.minX(), box.minY(), box.minZ()));
         data.putLong("Max", BlockPos.asLong(box.maxX(), box.maxY(), box.maxZ()));
         VillageCommissions.Villages.in(player.serverLevel()).establish(id, data);
+        BuildingPlaque.install(player, CompletedBuilding.find(player.serverLevel(), id));
         Copperline.say(player, "Workshop established. Its 9×9 expansion lot is reserved against other workshops and commissions.");
         return WorkshopGuidance.completion(plan, data);
     }

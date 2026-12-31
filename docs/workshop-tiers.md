@@ -1,6 +1,6 @@
 # Growing a village workshop
 
-Keep the first machine and build around it. Every workshop starts with a hand crank, gains a water wheel, then learns to take materials from one barrel and deliver goods to another. The last two tiers use the space beside or behind that line. Your original machine remains the place to open the building guide.
+Keep the first machine and build around it. Every workshop starts with a hand crank, gains a water wheel, then learns to take materials from one barrel and deliver goods to another. The last two tiers use the space beside or behind that line. Open the same building from its entrance plaque, its original machine or the Village Noticeboard.
 
 | Workshop | I · Original machine | II · Water power | III · Automatic output | IV · New work | V · Finished workshop |
 | --- | --- | --- | --- | --- | --- |
@@ -30,14 +30,18 @@ Throughout this guide, stand in the street looking into the building. Read coord
 
 ## Take one tier at a time
 
-**Shift + right-click the original machine with your Omni-Tool in Smart mode.** Point at the machine to see its workshop, tier and next benefit. Your upgrade guide stays with that workshop. On a Millstone the same click also reads the water and gravel lessons. Check chat after closing the guide.
+**Right-click the entrance plaque with an empty hand** to see the building’s name, type, location and current work. The arrow on the plaque shows the next upgrade. Running means the installed drive works. Check the actual output to see what it has produced. If power stops or something obstructs the machine, read **Overview** for the next check.
 
-A plain book in your main hand still works with Shift + right-click. You keep it. A written guide cannot open upgrades. Use Wrench mode or hold Ctrl for deliberate wrench work. Shift with the wrench can dismantle a machine.
+**Shift + right-click the original machine with your Omni-Tool in Smart mode** for the same Overview. On a Millstone the click also reads the water and gravel lessons. A plain book still opens the plan directly. You keep it. A written guide cannot open upgrades. Use Wrench mode or hold Ctrl for deliberate wrench work. Shift with the wrench can dismantle a machine.
 
-1. **Open upgrades** on the machine in the table. Check the building ID. At a Tier III mill, use the alternative plan button to compare **Ore mill** and **Crushing plant** before starting a guide. Tier V follows your chosen branch.
-2. Use the arrows to change height. **How to** shows instructions. **Supplies** shows the bill. **This layer** narrows the count. Select **Guide all** or **Guide layer** to reserve the upgrade and project the work. Either choice requires the complete building.
+At a **Village Noticeboard**, choose **Buildings**. Find the name, tier and coordinates, then **View**. A distant or sleeping machine can show **Unknown**. You can still read the full bill. Visit the machine to check installed parts and make changes. A nearby board also lists your own personal sites outside a settlement.
+
+The original builder can **Rename** a site in Survival. A blank name restores its type. The eight characters at the top identify the same site through every tier. Breaking the plaque leaves the site, name and work intact. For a replacement or an older registered building, open Overview from the original machine or a board beside the building and choose **Fit plaque · free**. Leave air outside a front corner post or a solid step at the front corner. A sign or other block there stays in place.
+
+1. Choose **Upgrades**. Select a tier to see its benefit and unlock condition. Compare **Ore mill** and **Crushing plant** at Tier IV and both Tier V branches. **Plan and bill** shows the footprint and cost. Change height with the arrows. **How to** shows instructions. **This layer** narrows the bill. **Back** leaves your work untouched.
+2. Stand within reach of the original machine. Use **Start upgrade** on the next tier to take the project slot and project all layers. This is where you choose the mill’s branch. Its fifth tier follows that choice. Reopen **Active guide** to switch between **Guide all** and **Guide layer**.
 3. Build by hand. Keep matching parts and open spaces marked `=`. Add the missing `+` parts. Recover the `/` crank with a wrench. A stone pick also worked on the mill crank. Check any `!` obstruction and its contents before moving it. The guide never clears a block for you.
-4. Reopen upgrades on the original machine. Correct the marked parts and check the live drive. When **Ready** appears, choose **Finish**. The server checks again before advancing the tier. You can leave stock in place and finish without running a recipe.
+4. Reopen **Active guide** at the building. Correct the marked parts and check the live drive. When **Ready** appears, choose **Finish**. The server checks again before advancing the tier. You can leave stock in place and finish without running a recipe.
 5. The building keeps its lot and identity. The upgrade pays no additional commission. The examples below show how to use the workshop when you want its products.
 
 **Back** closes the screen and keeps your guide. **Cancel** discards the guide and leaves the building, stock and lot in place. An older save in **Testing** can go straight to **Finish** once the installation is ready.
@@ -83,9 +87,9 @@ Keep the hub, original machine, cogs and connections in the drawing. **How to** 
 * **Keep the speed and reverse the fan.** If the fan pulls after fitting a 2× box, replace the corner at `(5,2,2)` with an Inverted Gearshift Gearbox without a signal. Or power a regular Gearshift Gearbox there. A signal restores ordinary rotation on the Inverted version. A 4× box with the original flow already works with the original corner. Check the air before feeding the Depot.
 * **Rotation.** A 2×, 8× or 32× box reverses the line. Check the hub sign in the guide. Fans must blow through the water or grate to the Depot, and saws must send cuts to the rear. To reverse a standard wheel, swap the source and flow in the same two cells. Reverse the axial current for a basic mill or use the direction control on a sealed mill. No extra gear is needed.
 
-**Floor mill on Sky Island, estimated from the raised run.** Spend one of the seven spare shafts and one plank on the starter’s rear cog. The other six shafts cover the [water upgrade](village-works.md#build-from-the-doorway-toward-the-back). Allow twelve planks for its gears and wheel and a stripped log plus one Andesite Alloy for the casing. Budget zero spare shafts unless you craft another eight. Keep the original Millstone and cog. Open upgrades on the Millstone, select **Guide all** and recover just the crank. Reopen the guide and choose **Finish** when it shows **Ready**. To make flour, walk up and drop wheat through the top. Collect it empty-handed. [Shelter and drive trial](evidence/mill-access-784/README.md).
+**Floor mill on Sky Island, estimated from the raised run.** Spend one of the seven spare shafts and one plank on the starter’s rear cog. The other six shafts cover the [water upgrade](village-works.md#build-from-the-doorway-toward-the-back). Allow twelve planks for its gears and wheel and a stripped log plus one Andesite Alloy for the casing. Budget zero spare shafts unless you craft another eight. Keep the original Millstone and cog. Open upgrades on the Millstone, select **Start upgrade** and recover just the crank. Reopen the guide and choose **Finish** when it shows **Ready**. To make flour, walk up and drop wheat through the top. Collect it empty-handed. [Shelter and drive trial](evidence/mill-access-784/README.md).
 
-**Raised mill, water first on Sky Island.** The [paid hand mill](evidence/784-mill-commission/inventory.tsv) left seven shafts. You need eight. Empty the Millstone and select **Guide all** before removing the crank. Keep the Millstone in place.
+**Raised mill, water first on Sky Island.** The [paid hand mill](evidence/784-mill-commission/inventory.tsv) left seven shafts. You need eight. Empty the Millstone and select **Start upgrade** before removing the crank. Keep the Millstone in place.
 
 * Fire the loose iron fines with one plank. Use the new iron nugget and the saved one with two andesite for one Andesite Alloy. Use four zinc nuggets and four andesite for two more. Stack two pieces of alloy to make eight shafts. Apply the third to a stripped log for the casing.
 * Turn four more logs into 16 planks. Use six shafts and six planks for six small cogs. Put four cogs in the corners around the casing for the Vertical Gearbox. Install one cog under the Millstone and one under the gearbox, both axles upright. Surround the seventh shaft with eight planks for the wheel. The eighth joins the gearbox to the wheel.
@@ -173,7 +177,7 @@ Open the output funnel with an empty hand. Drag **only the finished item** from 
 | Wash | 1 Iron Fines | Washed Iron Grain | 2 grains |
 | Blast | 1 sand | Glass | 1 glass |
 
-**Sign off the mill.** With the gable complete and the drive turning, open upgrades and select **Finish**. You can keep the flour in the barrel. In [three separate deliveries](evidence/784-island-shipment/README.md#test-finish-and-ship-again), on the older build the player collected one flour before the gable, one in Test and one after Finish. The 11 earlier flour stayed in storage. A seed remained in the mill after the last batch. Clear byproducts by hand and check the line before leaving it unattended.
+**Sign off the mill.** With the gable complete and the drive turning, open **Active guide** and select **Finish**. You can keep the flour in the barrel. In [three separate deliveries](evidence/784-island-shipment/README.md#test-finish-and-ship-again), on the older build the player collected one flour before the gable, one in Test and one after Finish. The 11 earlier flour stayed in storage. A seed remained in the mill after the last batch. Clear byproducts by hand and check the line before leaving it unattended.
 
 For boards from a fresh log, collect it after stripping, change the filter and feed it through again. Leave the collection barrel free to receive the full batch.
 

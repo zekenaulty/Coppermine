@@ -144,21 +144,26 @@ public final class WaterMillPlan {
     }
 
     static ListTag survey(ServerLevel level, WorkshopLot lot, ConstructionPlan plan, VillageBlueprint swap) {
+        return survey(level, lot, plan, swap, false);
+    }
+
+    /** Remote plans have a gross bill. Do not touch a chunk to estimate installed credit. */
+    static ListTag survey(ServerLevel level, WorkshopLot lot, ConstructionPlan plan, VillageBlueprint swap, boolean fullBill) {
         var report = new ListTag();
         var oriented = plan.oriented(lot.forward());
         for (int i = 0; i < oriented.size(); i++) {
             var cell = oriented.get(i);
             var offset = plan.cells().get(i).offset();
             var pos = lot.ground().offset(cell.offset());
-            var state = level.getBlockState(pos);
+            var state = fullBill ? Blocks.AIR.defaultBlockState() : level.getBlockState(pos);
             var row = new CompoundTag();
             row.putInt("X", -offset.getX());
             row.putInt("Y", offset.getY());
             row.putInt("Z", offset.getZ());
-            row.putString("State", cell.matches(level, pos) ? "keep" : state.isAir() ? "add"
+            row.putString("State", (fullBill ? cell.clearance() : cell.matches(level, pos)) ? "keep" : state.isAir() ? "add"
                 : swap != null && starterCrank(lot, pos, state, swap.name()) ? "swap" : "blocked");
-            row.putString("Need", cell.guide(level, pos));
-            row.putString("Have", state.getBlock().getDescriptionId());
+            row.putString("Need", fullBill ? cell.label(false) : cell.guide(level, pos));
+            if (!fullBill) row.putString("Have", state.getBlock().getDescriptionId());
             if (cell.drive() != null && ("keep".equals(row.getString("State")) || cell.drive().replacement(cell, state))) {
                 // A fitted drive or a gearbox in need of rotation costs no replacement parts.
                 report.add(row);
