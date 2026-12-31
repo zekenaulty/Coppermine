@@ -686,8 +686,9 @@ final class VillageCommissions {
         plots.putLongArray(player.getUUID() + "/" + plan.name(), cells.stream().mapToLong(cell -> cell.pos().asLong()).toArray());
         var lot = WorkshopLot.of(plan, Blueprints.ground(project), Blueprints.facing(project),
             WorkshopLot.floorMill(project.getCompound(Blueprints.PAPER)));
-        String heading = (lot == null ? CompletedBuilding.complete(player, project, id, plan.name(), plan.title)
-            : lot.record(player, plan, project, id)) + "\n";
+        String heading = lot == null
+            ? CompletedBuilding.complete(player, project, id, plan.name(), plan.title) + "\n" + plan.title + " accepted · "
+            : lot.record(player, plan, project, id) + "\n";
         registry.setDirty();
         Blueprints.learn(player, plan.name(), plan.title);
         data.remove(PROJECT);
