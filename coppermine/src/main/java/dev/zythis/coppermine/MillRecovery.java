@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,7 +21,7 @@ final class MillRecovery {
     void index(String key, CompoundTag record) {
         if (!MILL.name().equals(record.getString("Family")) || !record.hasUUID("BuildingId")
                 || !key.equals(record.getUUID("BuildingId").toString()) || !record.contains("Ground", Tag.TAG_LONG)) return;
-        var facing = net.minecraft.core.Direction.byName(record.getString("Facing"));
+        var facing = Direction.byName(record.getString("Facing"));
         if (facing == null || !facing.getAxis().isHorizontal()) return;
         var ground = BlockPos.of(record.getLong("Ground"));
         for (boolean floor : new boolean[] {false, true}) {
@@ -38,7 +39,9 @@ final class MillRecovery {
         var id = VillageCommissions.Villages.in(level).mills.anchors.get(pos.asLong());
         if (id == null) return true;
         var site = CompletedBuilding.find(level, id);
-        if (site == null || site.machine().equals(pos)) return true;
+        if (site == null || site.machine().equals(pos) || site.lot() == null) return true;
+        var other = WorkshopLot.of(MILL, site.ground(), site.facing(), !site.lot().floorMill());
+        if (!WorkshopPlan.anchor(other, MILL).equals(pos)) return true;
         String issue = reconcile(player, site);
         if (issue.isEmpty()) return true;
         Copperline.say(player, issue);

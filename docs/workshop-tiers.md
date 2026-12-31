@@ -36,6 +36,10 @@ Throughout this guide, stand in the street looking into the building. Read coord
 
 At a **Village Noticeboard**, choose **Buildings**. Find the name, tier and coordinates, then **View**. A distant or sleeping machine can show **Unknown**. You can still read the full bill. Visit the machine to check installed parts and make changes. A nearby board also lists your own personal sites outside a settlement.
 
+**Corrected an upgraded Milling House?** In Survival, use your working Millstone. The server recognizes the raised and floor layouts on the same lot from Tier II onward. It checks the whole current tier, branch, drive and building permissions before remembering the new Millstone and drive together. The blocks, stock, settings, guide and credit stay put. No new bill or sample run.
+
+If you cannot reach the Millstone, use the entrance plaque or **Noticeboard → Buildings → View**. Your upgraded personal mills appear even at a distant board in the same dimension. Use the settlement’s board for a commissioned mill. Keep the lot loaded. A missing part, stopped drive, second Millstone in the other position or conflicting claim leaves the old record intact. Correct the reported problem and open the site again. Starting the next upgrade still requires a visit to the working machine.
+
 The original builder can **Rename** a site in Survival. A blank name restores its type. The eight characters at the top identify the same site through every tier. Breaking the plaque leaves the site, name and work intact. For a replacement or an older registered building, open Overview from the original machine or a board beside the building and choose **Fit plaque · free**. Leave air outside a front corner post or a solid step at the front corner. A sign or other block there stays in place.
 
 1. Choose **Upgrades**. Select a tier to see its benefit and unlock condition. Compare **Ore mill** and **Crushing plant** at Tier IV and both Tier V branches. **Plan and bill** shows the footprint and cost. Change height with the arrows. **How to** shows instructions. **This layer** narrows the bill. **Back** leaves your work untouched.

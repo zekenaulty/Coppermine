@@ -192,9 +192,9 @@ public final class MillUpgrade {
         };
         WorkshopPlan target = WorkshopPlan.of(family, Math.min(current + 1, 5), path, lot.floorMill());
         if (!ticket.isEmpty()) {
-            target = WorkshopPlan.read(ticket);
             if (!matchesGuide(lot, family, record, ticket))
                 return reject(player, "Return to the selected workshop or use /coppermine village board recover.");
+            target = WorkshopPlan.read(ticket);
         }
         var area = lot.accessible(player, false);
         if (area == null) return null;
