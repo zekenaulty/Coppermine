@@ -1,0 +1,59 @@
+{
+  "4a263f4a-2bc7-4d33-b126-5ca3cf1c2bfb": {
+    "Branch": "water",
+    "Builder": [
+      -19304878,
+      329137944,
+      -1459330190,
+      -2018294215
+    ],
+    "BuildingId": [
+      1244020554,
+      734481715,
+      -1322885981,
+      -820237317
+    ],
+    "Commissioned": 0,
+    "Dimension": "minecraft:overworld",
+    "Drive": 11819750145990,
+    "Entrance": 11544872226756,
+    "Facing": "south",
+    "Family": "MILL_HOUSE",
+    "Ground": 12094628040644,
+    "IndustrialOrigin": 10445360598980,
+    "LayoutVersion": 2,
+    "Max": 12644383887315,
+    "Min": 10445360598980,
+    "Plaque": 12094628036550,
+    "Stage": 2,
+    "Village": "9fb909b2-c473-4578-8c2d-66e3473c4621"
+  },
+  "98730000-0000-4000-9000-000000000873": {
+    "Branch": "water",
+    "Builder": [
+      -19304878,
+      329137944,
+      -1459330190,
+      -2018294215
+    ],
+    "BuildingId": [
+      -1737293824,
+      16384,
+      -1879048192,
+      2163
+    ],
+    "Commissioned": 0,
+    "Dimension": "minecraft:overworld",
+    "Drive": 8521215262662,
+    "Entrance": 8246337343428,
+    "Facing": "south",
+    "Family": "MILL_HOUSE",
+    "Ground": 8796093157316,
+    "IndustrialOrigin": 7146825715652,
+    "LayoutVersion": 2,
+    "Max": 9345849003987,
+    "Min": 7146825715652,
+    "Stage": 2,
+    "Village": ""
+  }
+}

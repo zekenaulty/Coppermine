@@ -1,0 +1,30 @@
+{
+  "98730000-0000-4000-9000-000000000873": {
+    "Branch": "water",
+    "Builder": [
+      -19304878,
+      329137944,
+      -1459330190,
+      -2018294215
+    ],
+    "BuildingId": [
+      -1737293824,
+      16384,
+      -1879048192,
+      2163
+    ],
+    "Commissioned": 0,
+    "Dimension": "minecraft:overworld",
+    "Drive": 8521215262662,
+    "Entrance": 8246337343428,
+    "Facing": "south",
+    "Family": "MILL_HOUSE",
+    "Ground": 8796093157316,
+    "IndustrialOrigin": 7146825715652,
+    "LayoutVersion": 2,
+    "Max": 9345849003987,
+    "Min": 7146825715652,
+    "Stage": 2,
+    "Village": ""
+  }
+}

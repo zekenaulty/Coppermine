@@ -1,0 +1,27 @@
+{
+  "31": {
+    "Speed": "31, -59, 34 has the following block data: -32.0f\n",
+    "InputInventory.Items": "31, -59, 34 has the following block data: []\n",
+    "OutputInventory.Items": "31, -59, 34 has the following block data: []\n",
+    "NeoForgeData.VillageProduction": "Found no elements matching NeoForgeData.VillageProduction\n",
+    "hub": "31, -58, 37 has the following block data: 16\n",
+    "cover": "30, -60, 33 has the following block data: {Name: \"minecraft:oak_planks\"}\n",
+    "copper": "Test passed\n",
+    "side": "Test passed\n"
+  },
+  "43": {
+    "Speed": "43, -59, 34 has the following block data: -16.0f\n",
+    "InputInventory.Items": "43, -59, 34 has the following block data: []\n",
+    "OutputInventory.Items": "43, -59, 34 has the following block data: []\n",
+    "NeoForgeData.VillageProduction": "Found no elements matching NeoForgeData.VillageProduction\n",
+    "hub": "43, -58, 37 has the following block data: 8\n",
+    "cover": "42, -60, 33 has the following block data: {Name: \"minecraft:oak_planks\"}\n",
+    "copper": "Test passed\n",
+    "side": "Test passed\n"
+  },
+  "shelf": "DeepPrint has the following entity data: \"Willow \u00b7 r3\"\n",
+  "active": "Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.VillageCommissions.PersonalPlot\n",
+  "ink_sac": "Found 2 matching item(s) on player DeepPrint\n",
+  "paper": "Found 2 matching item(s) on player DeepPrint\n",
+  "oak_planks": "No items were found on player DeepPrint\n"
+}
