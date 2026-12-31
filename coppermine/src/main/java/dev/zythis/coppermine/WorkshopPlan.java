@@ -121,7 +121,7 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
 
     private static WorkshopPlan build(Key key) {
         var family = key.family;
-        var b = new Builder(family);
+        var b = new Builder();
         boolean mill = family == VillageBlueprint.MILL_HOUSE;
         var start = mill ? WaterMillPlan.target(key.floorMill) : ConstructionPlan.preset(family.name(), false, false);
         for (var c : start.cells()) b.cells.put(c.offset(), c);
@@ -149,12 +149,6 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
     static final class Builder {
         private final Map<BlockPos, ConstructionPlan.Cell> cells = new LinkedHashMap<>();
         private final List<Proof> proofs = new ArrayList<>();
-        private final boolean covers;
-
-        Builder(VillageBlueprint family) {
-            covers = family.allowsWorkshopCovers();
-        }
-
         private BlockPos offset(int r, int y, int d) {
             if (r < -2 || r > 6 || y < 0 || y > 15 || d < 0 || d > 8)
                 throw new IllegalArgumentException("Outside workshop " + r + "/" + y + "/" + d);
@@ -184,7 +178,7 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
         void trim(int r, int y, int d, BlockState state, String label, List<Block> alternatives,
                   String... properties) {
             // Lamps must emit light. A facade supplies only shape and appearance.
-            put(r, y, d, state, label, alternatives, covers && !state.is(Blocks.SHROOMLIGHT), properties);
+            put(r, y, d, state, label, alternatives, !state.is(Blocks.SHROOMLIGHT), properties);
         }
 
         private void put(int r, int y, int d, BlockState state, String label, List<Block> alternatives,
