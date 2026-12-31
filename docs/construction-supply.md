@@ -35,7 +35,7 @@ The kiln in this arrangement is shared equipment. Use a dedicated kiln and keep 
 
 ## How payment and cancellation work
 
-[ConstructionJob](../coppermine/src/main/java/dev/zythis/coppermine/ConstructionJob.java) reads the same oriented cells and completion predicate as the blueprint guide. The current paper Copy and a random assignment ID authorize this worker at this station. A lot's BuildingId can outlive both. Replacing the paper or recovering and anchoring the **same sheet** invalidates the old job. Packing a golem does not pack its authority.
+[ConstructionJob](../coppermine/src/main/java/dev/zythis/coppermine/ConstructionJob.java) reads the same oriented cells and completion predicate as the blueprint guide. The current paper Copy and a random assignment ID authorize this worker at this station. A lot's BuildingId can outlive both. Replacing the paper or recovering and anchoring the **same sheet** invalidates the old job. Packing a golem does not pack its authority. Switching the visible guide leaves a builder assigned to its own project. Use **Buildings → Projects** at a Noticeboard to focus the intended plan before assigning a worker.
 
 [ConstructionMaterials](../coppermine/src/main/java/dev/zythis/coppermine/ConstructionMaterials.java) reprices the next unmet masonry cell after searching for usable finished stock. It checks paid worker leases and station orders before quoting one payable recipe. Workers take turns on the server thread. A successful withdrawal, real kiln contents or the Artisan's paid output are visible to the next worker immediately. After a restart the worker rechecks the world and paid output. When somebody helps, any excess stays in the drawer or the kiln. The station does not reserve the whole plan.
 

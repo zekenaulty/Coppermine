@@ -155,7 +155,7 @@ public final class BuildingPlaqueGameTests {
         var progress = data.copy();
         var before = ledger.copy();
         var browse = inspect(p, second, Kind.PLAQUE);
-        h.assertTrue(!browse.getString("Issue").isEmpty(), "another job was available");
+        h.assertTrue(browse.getString("Issue").isEmpty() && !browse.getBoolean("Active"), "other mill inherited the first guide");
         var tiers = browse.getList("Tiers", Tag.TAG_COMPOUND);
         h.assertTrue(tiers.size() == 7, "missing branch");
         for (int i = 0; i < tiers.size(); i++) {
@@ -164,10 +164,21 @@ public final class BuildingPlaqueGameTests {
             h.assertTrue(preview.getBoolean("ReadOnly") && !preview.contains("Token")
                 && !preview.getList("Cells", Tag.TAG_COMPOUND).isEmpty(), "missing or actionable preview " + i);
         }
+        h.assertTrue(ledger.equals(before) && data.equals(progress), "preview changed guide or trial");
         act(p, browse, Action.START, 2, "water");
+        var other = ledger.getCompound(MillUpgrade.KEY).copy();
+        h.assertTrue(second.id().equals(CompletedBuilding.idOf(other)) && !other.getUUID("Copy").equals(attempt),
+            "the second mill did not get its own attempt");
         var back = inspect(p, first, Kind.MACHINE);
-        h.assertTrue(back.getBoolean("Active") && MillTrial.armed(mill, first.lot(), attempt)
-            && ledger.equals(before) && data.equals(progress), "preview changed guide or trial");
+        h.assertTrue(back.getBoolean("Active") && act(p, back, Action.MANAGE, 0, "").getBoolean("Active")
+            && ledger.getCompound(MillUpgrade.KEY).equals(before.getCompound(MillUpgrade.KEY))
+            && VillageProjects.upgrade(ledger, second.id()).equals(other)
+            && MillTrial.armed(mill, first.lot(), attempt) && data.equals(progress), "resume changed guide or trial");
+        var cancel = act(p, inspect(p, second, Kind.PLAQUE), Action.MANAGE, 0, "");
+        h.assertTrue(MillUpgrade.choose(p, new MillUpgrade.Choice(cancel.getUUID("Token"), 20))
+            && VillageProjects.upgrade(ledger, second.id()).isEmpty()
+            && VillageProjects.upgrade(ledger, first.id()).equals(ticket) && data.equals(progress),
+            "cancel touched the other mill");
         h.succeed();
     }
 
@@ -197,8 +208,12 @@ public final class BuildingPlaqueGameTests {
                 && before.equals(sites.save(new CompoundTag(), level.registryAccess()))
                 && p.getInventory().countItem(Items.COPPER_INGOT) == 5
                 && VillageBoard.accept(p, v.board(), "walk"), "preview occupied a slot or touched stock or lots");
+            var ledger = VillageCommissions.ledger(p);
+            var pending = ledger.getCompound(VillageBoard.PENDING).copy();
             act(p, view, Action.START, 2, "water");
-            h.assertTrue(!VillageCommissions.ledger(p).contains(MillUpgrade.KEY), "overwrote accepted job");
+            h.assertTrue(!VillageProjects.upgrade(ledger, here.id()).isEmpty()
+                && pending.equals(VillageProjects.job(ledger, village, "walk", true))
+                && !Blueprints.find(p, pending).isEmpty(), "upgrade blocked or overwrote accepted job");
             h.succeed();
         });
     }

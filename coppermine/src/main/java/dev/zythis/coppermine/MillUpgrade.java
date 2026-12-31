@@ -133,7 +133,7 @@ public final class MillUpgrade {
         if (door != null && !door.valid(player, CompletedBuilding.find(level, id)))
             return reject(player, "Open the building again from the original entrance.");
         var ledger = VillageCommissions.ledger(player);
-        var ticket = ledger.getCompound(KEY);
+        var ticket = VillageProjects.upgrade(ledger, id);
         String path = switch (current) {
             case 1 -> "water";
             case 2 -> "automatic";
@@ -141,10 +141,7 @@ public final class MillUpgrade {
             default -> branch;
         };
         WorkshopPlan target = WorkshopPlan.of(family, Math.min(current + 1, 5), path, lot.floorMill());
-        if (ticket.isEmpty()) {
-            if (Blueprints.occupied(ledger) || ledger.contains(VillageBoard.PENDING))
-                return reject(player, "Finish or set aside the other blueprint first.");
-        } else {
+        if (!ticket.isEmpty()) {
             target = WorkshopPlan.read(ticket);
             if (!ticket.hasUUID("BuildingId") || !id.equals(ticket.getUUID("BuildingId")) || !ticket.hasUUID("Copy")
                     || !dimension(player).equals(ticket.getString("Dimension")) || !lot.ground().equals(Blueprints.ground(ticket))
@@ -219,6 +216,7 @@ public final class MillUpgrade {
             data.put("Bench", bench);
         }
         boolean active = site.attempt != null;
+        if (active) VillageProjects.select(VillageCommissions.ledger(player), KEY, site.ticket);
         data.putBoolean("Active", active);
         String status;
         if (complete) {
@@ -266,7 +264,7 @@ public final class MillUpgrade {
         if (offer.stage == 5) return false;
         if (choice.action == ALTERNATE)
             return site.alternate() && !visit(player, offer.stone, site.other(), offer.door, false).isEmpty();
-        if (choice.action == CANCEL) return site.attempt != null && cancel(player);
+        if (choice.action == CANCEL) return site.attempt != null && cancel(player, site.ticket);
         if (choice.action == FINISH) {
             if (site.attempt == null) return false;
             String problem = WorkshopTrial.check(level, site.lot, target, false);
@@ -279,7 +277,7 @@ public final class MillUpgrade {
             VillageCommissions.Villages.in(level).setDirty();
             if (target.originalMill()) MillTrial.disarm(site.mill(), site.attempt);
             else WorkshopTrial.clear(level, site.lot, target, site.ticket);
-            ledger.remove(KEY);
+            VillageProjects.remove(ledger, site.ticket);
             BuildingPlaque.update(level, CompletedBuilding.find(level, site.id));
             Copperline.say(player, WorkshopGuidance.completion(target.family(), site.record));
             return true;
@@ -288,7 +286,7 @@ public final class MillUpgrade {
         if (choice.action >= site.lot.height()) return false;
         // The new building screen can only begin via Start. Layer selection resumes an existing guide.
         if (offer.door != null && site.attempt == null && choice.action != -1) return false;
-        var plan = Copperline.child(ledger, KEY);
+        var plan = site.attempt == null ? VillageProjects.start(ledger, KEY) : site.ticket;
         if (site.attempt == null) {
             plan.putUUID("BuildingId", site.id);
             plan.putUUID("Copy", UUID.randomUUID());
@@ -301,6 +299,7 @@ public final class MillUpgrade {
             plan.putInt("Target", target.stage());
             plan.putString("Branch", target.branch());
         }
+        VillageProjects.select(ledger, KEY, plan);
         plan.putInt("Layer", choice.action);
         Copperline.say(player, target.plan().title() + " · Open Active guide on the plaque or Shift + right-click the original "
             + WorkshopGuidance.machine(target.family()) + " with your Omni-Tool.");
@@ -310,8 +309,12 @@ public final class MillUpgrade {
     /** Missing blocks, denied access and other dimensions must never strand the owner's other projects. */
     static boolean cancel(ServerPlayer player) {
         var ledger = VillageCommissions.ledger(player);
-        if (!ledger.contains(KEY)) return false;
-        var plan = ledger.getCompound(KEY);
+        return cancel(player, ledger.getCompound(KEY));
+    }
+
+    static boolean cancel(ServerPlayer player, CompoundTag plan) {
+        var ledger = VillageCommissions.ledger(player);
+        if (VillageProjects.all(ledger).noneMatch(e -> e.upgrade() && e.data() == plan)) return false;
         var facing = Direction.byName(plan.getString("Facing"));
         var target = WorkshopPlan.read(plan);
         if (target != null && plan.hasUUID("Copy") && facing != null && facing.getAxis().isHorizontal()
@@ -325,7 +328,7 @@ public final class MillUpgrade {
                 WorkshopTrial.clear(player.serverLevel(), lot, target, plan);
         }
         OFFERS.remove(player);
-        ledger.remove(KEY);
+        VillageProjects.remove(ledger, plan);
         Copperline.say(player, "Workshop guide canceled. Your lot, blocks and goods stay put. Shift + right-click the original machine with your Omni-Tool to reopen.");
         return true;
     }

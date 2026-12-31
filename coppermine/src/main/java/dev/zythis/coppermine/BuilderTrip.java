@@ -132,7 +132,7 @@ final class BuilderTrip {
         var job = dock.buildOrder();
         var player = job == null ? null : body.level().getPlayerByUUID(job.owner());
         if (outbound && (!(player instanceof ServerPlayer owner) || !job.mobile()
-                || !job.current(Blueprints.active(VillageCommissions.ledger(owner)))
+                || !job.current(job.plot(owner))
                 || dock.isPausedByRedstone() || dock.workRpm() == 0 || dock.isOverStressed()
                 || target == null || load.isEmpty())) {
             drive.returnHome("Construction paused · returning with supplies");
