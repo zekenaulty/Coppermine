@@ -121,6 +121,34 @@ def death():
         rows.append([f'{points:,}', level, min(100, 7*level), f'{1-min(100, 7*level)/points:.0%}'])
     base.table('Unspent XP lost on death under vanilla rules', ['XP held','Level','Most that can be picked up again','Lost for good'], rows)
 
+def demand():
+    line = 600  # ASSUMPTION: one modest line, 10 finished items a minute, running while the player is elsewhere
+    sinks = [('One settlement delivery today', 8), ('One Miller trade, until it restocks (16 x 24 cobble)', 384),
+             ('Advanced Refinery, raw units', 213), ('A small job house, blocks', 562), ('A large job house, blocks', 1090),
+             ('Dressing works template, blocks', 6144), ('Three-wide road, 500 blocks long', 1500)]
+    base.table('How long one 600-an-hour line needs to fill each kind of demand', ['Demand','Items','Line time'],
+               [[n, f'{q:,}', f'{q/line*60:.0f} min' if q < line else f'{q/line:.1f} h'] for n, q in sinks])
+    rows = []
+    for people in (4, 12, 30):
+        for each in (2, 4): rows.append([people, each, people*each*3, f'{people*each*3/line:.0%}'])
+    base.table('What residents would absorb if each used a few finished goods a Minecraft day (three days an hour)',
+               ['Residents','Goods each a day','Goods an hour','Share of one line'], rows)
+    rows = [[n, f'{line*n:,}', f'{line*n/60/rate(1):.0%}', f'{line*n/60/rate(6):.0%}'] for n in (.25, 1, 8)]
+    base.table('If residents paid XP for finished goods: income from one unattended line',
+               ['XP an item','XP an hour','Against forging at Mining 1','Against forging at Mining 6'], rows)
+    em = shop['emerald']['cost'] if 'emerald' in shop else None
+    sheet = shop['copper_sheet']['cost']
+    base.table('Buying copper sheets from Ada and selling them to a resident for one emerald (Normal)',
+               ['Sheets asked','Cost at Ada','Emerald at Ada','Loop pays?'], [[n, n*sheet, em, 'yes' if n*sheet < em else 'no'] for n in (6, 8, 10, 12)])
+
+def trips():
+    rows = []
+    for dist in (500, 1500, 4000):
+        mins = dist/5.6/60
+        rows.append([f'{dist:,}', f'{mins:.1f}', *(f'{mins*rate(r):.0f}' for r in (1, 4, 6))])
+    base.table('What a saved walk is worth: sprint minutes and the forge XP earned in that time',
+               ['Blocks','Minutes sprinting','XP at Mining 1','XP at Mining 4','XP at Mining 6'], rows)
+
 if __name__ == '__main__':
     base.check()
-    for f in (breath, phases, styles, casing, machine, allowance, attention, loop, travel, death): f()
+    for f in (breath, phases, styles, casing, machine, allowance, attention, loop, travel, death, demand, trips): f()

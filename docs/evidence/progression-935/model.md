@@ -104,3 +104,51 @@
 | 1,536 | 31 | 100 | 93% |
 | 4,000 | 44 | 100 | 98% |
 | 9,216 | 61 | 100 | 99% |
+
+### How long one 600-an-hour line needs to fill each kind of demand
+
+| Demand | Items | Line time |
+|---|---|---|
+| One settlement delivery today | 8 | 1 min |
+| One Miller trade, until it restocks (16 x 24 cobble) | 384 | 38 min |
+| Advanced Refinery, raw units | 213 | 21 min |
+| A small job house, blocks | 562 | 56 min |
+| A large job house, blocks | 1,090 | 1.8 h |
+| Dressing works template, blocks | 6,144 | 10.2 h |
+| Three-wide road, 500 blocks long | 1,500 | 2.5 h |
+
+### What residents would absorb if each used a few finished goods a Minecraft day (three days an hour)
+
+| Residents | Goods each a day | Goods an hour | Share of one line |
+|---|---|---|---|
+| 4 | 2 | 24 | 4% |
+| 4 | 4 | 48 | 8% |
+| 12 | 2 | 72 | 12% |
+| 12 | 4 | 144 | 24% |
+| 30 | 2 | 180 | 30% |
+| 30 | 4 | 360 | 60% |
+
+### If residents paid XP for finished goods: income from one unattended line
+
+| XP an item | XP an hour | Against forging at Mining 1 | Against forging at Mining 6 |
+|---|---|---|---|
+| 0.25 | 150.0 | 3% | 0% |
+| 1 | 600 | 13% | 2% |
+| 8 | 4,800 | 101% | 14% |
+
+### Buying copper sheets from Ada and selling them to a resident for one emerald (Normal)
+
+| Sheets asked | Cost at Ada | Emerald at Ada | Loop pays? |
+|---|---|---|---|
+| 6 | 48 | 64 | yes |
+| 8 | 64 | 64 | no |
+| 10 | 80 | 64 | no |
+| 12 | 96 | 64 | no |
+
+### What a saved walk is worth: sprint minutes and the forge XP earned in that time
+
+| Blocks | Minutes sprinting | XP at Mining 1 | XP at Mining 4 | XP at Mining 6 |
+|---|---|---|---|---|
+| 500 | 1.5 | 118 | 321 | 850 |
+| 1,500 | 4.5 | 354 | 963 | 2551 |
+| 4,000 | 11.9 | 944 | 2568 | 6802 |

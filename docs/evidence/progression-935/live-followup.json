@@ -1,0 +1,104 @@
+{
+ "Normal, Building 14: furnaces crafted at a crafting table": {
+  "items": {
+   "andesite_alloy": 36,
+   "andesite": 24,
+   "stick": 60,
+   "shaft": 50,
+   "torch": 90,
+   "large_cogwheel": 35,
+   "furnace": 256,
+   "cogwheel": 5
+  },
+  "rounds": 4,
+  "known": {
+   "create/copper_sheet": false,
+   "create/iron_sheet": false
+  },
+  "buy": "Obtain your first Copper Sheet."
+ },
+ "Easy, Building from 0: furnaces until the first free sheet": {
+  "furnaces": 96,
+  "sheet": {
+   "copper_sheet": 4
+  },
+  "gifts": {
+   "torch": 4,
+   "shaft": 4,
+   "andesite": 3,
+   "furnace": 96,
+   "large_cogwheel": 6,
+   "cogwheel": 6,
+   "copper_sheet": 4,
+   "andesite_alloy": 2
+  },
+  "build": "Coppermine  Building 3/40 \u00b7 Mason \u00b7 288 marks \u00b7 96 to Tinker (base 1 in 12 dividend, 1 in ",
+  "known": {
+   "create/copper_sheet": true,
+   "create/iron_sheet": false
+  },
+  "buy": {
+   "copper_sheet": "Received 1 \u00d7 Copper Sheet for 7 XP. You have 6184 XP left.",
+   "iron_sheet": "Obtain your first Iron Sheet."
+  }
+ },
+ "One sheet, every route to the unlock": {
+  "given by command, no shop visit": true,
+  "revoked while still held": false,
+  "dropped, not yet picked up": [
+   true,
+   false
+  ],
+  "picked up again": [
+   true,
+   true
+  ],
+  "revoked, then rejoined holding it": true,
+  "only in a chest": false,
+  "shop visit with it only in a chest": "Obtain your first Copper Sheet.",
+  "taken from the chest": [
+   true,
+   true
+  ],
+  "shop visit after taking it": "Received 1 \u00d7 Copper Sheet for 7 XP. You have 6177 XP left.",
+  "after shop visit": true
+ },
+ "Create diving helmet and full backtank underwater": {
+  "tank_before": [
+   "897"
+  ],
+  "tank_after": [
+   "873"
+  ],
+  "game_seconds": 23.3,
+  "own_air": [
+   300,
+   300
+  ]
+ },
+ "Does Create record a first pressing by itself": {
+  "press placed by hand": {
+   "advancement": true,
+   "sheet": true,
+   "facing": "south",
+   "inv": {}
+  },
+  "same press placed by command, as in a generated house": {
+   "advancement": false,
+   "sheet": true,
+   "facing": "south",
+   "inv": {}
+  }
+ },
+ "Death record after respawn, no cheats needed to store it": {
+  "record": "s has the following entity data: {pos: [I; 40, -48, 60], dimension: \"minecraft:overworld\"}",
+  "respawned_at": [
+   0.5,
+   64.0,
+   0.5
+  ],
+  "xp": "QA_Skills has 0 experience levels"
+ },
+ "Death record before that death": " entity data: {pos: [I; 20, 160, 0], dimension: \"minecraft:overworld\"}",
+ "_note": "Disposable world, one player, commands used to set up. 'dropped, not yet picked up' already read true, so picking a sheet up from the ground was not isolated; taking it from a chest and rejoining were."
+}

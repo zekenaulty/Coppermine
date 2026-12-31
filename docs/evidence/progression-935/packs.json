@@ -1,0 +1,41 @@
+{
+ "method": "Quest, reward table and shop files listed in FTB public release manifests, counted by script. Latest listed release of each pack, which may differ from the one Zeke played.",
+ "FTB Sky Adventures 1.5.1": {
+  "manifest": "https://api.feed-the-beast.com/v1/modpacks/public/modpack/33/100183",
+  "reward_store_offers": 31,
+  "repeatable_sell_quests": 14,
+  "store_range_dollars": [
+   5,
+   20000
+  ]
+ },
+ "FTB Sky Odyssey 1.5.2": {
+  "manifest": "https://api.feed-the-beast.com/v1/modpacks/public/modpack/8/100103",
+  "quests_with_rewards": 345,
+  "random_reward_entries": 315,
+  "shop_offers": 311,
+  "offers_up_to_3750": 255,
+  "offers_3751_to_50000": 35,
+  "offers_above_50000": 21,
+  "most_common_quest_payout": "2500-5000 (115 quests; table order read as zero-based)",
+  "all_reward_entries": 345,
+  "note": "Its random entries are mostly random amounts of coins, not random items."
+ },
+ "FTB StoneBlock 3 1.11.7": {
+  "manifest": "https://api.feed-the-beast.com/v1/modpacks/public/modpack/100/100638",
+  "quests_with_rewards": 324,
+  "random_reward_entries": 315,
+  "all_reward_entries": 334
+ },
+ "FTB StoneBlock 4 1.27.0": {
+  "manifest": "https://api.feed-the-beast.com/v1/modpacks/public/modpack/130/100694",
+  "quests_with_rewards": 929,
+  "currency_entries": 794,
+  "median_payout": 5.0,
+  "echo_shop_offers": 381,
+  "one_of_each_offer": 23820,
+  "all_quest_payouts": 127469,
+  "creative_chapter_payouts": 110850,
+  "payouts_without_creative_chapter": 16619
+ }
+}
