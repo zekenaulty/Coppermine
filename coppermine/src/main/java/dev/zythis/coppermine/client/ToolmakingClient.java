@@ -232,8 +232,10 @@ public final class ToolmakingClient {
 
         @Override protected void renderLabels(GuiGraphics g,int mx,int my){
             StationUi.line(g,font,title,titleLabelX,titleLabelY,imageWidth-16,StationUi.INK);
-            if(!menu.equippedMode())StationUi.line(g,font,text("source.placed_hint","Place gear in the left slot."),8,42,160,StationUi.MUTED);
-            else if(!reselectTarget.visible){
+            if(!menu.equippedMode()){
+                var gear=menu.workpiece();
+                StationUi.line(g,font,BuildersWand.is(gear)?gear.getHoverName():text("source.placed_hint","Place gear in the left slot."),8,42,160,StationUi.MUTED);
+            }else if(!reselectTarget.visible){
                 StationUi.line(g,font,menu.selectedTarget().label(),30,39,116,StationUi.MUTED);
                 var gear=menu.workpiece();
                 StationUi.line(g,font,gear.isEmpty()?text("target.empty","Empty"):gear.getHoverName(),30,49,116,StationUi.INK);
@@ -273,6 +275,8 @@ public final class ToolmakingClient {
             if(menu.status()==ToolmakingMenu.TARGET_CHANGED)return text("target.changed","Equipped item changed. Select it again.");
             if(menu.equippedMode()&&menu.status()==ToolmakingMenu.CHARGE)
                 return text("charge.placed_only","Place this item in the bench to wind it.");
+            if(menu.status()==ToolmakingMenu.EMPTY&&BuildersWand.is(menu.workpiece()))
+                return text("wand_material","Add copper ingots or nuggets");
             if(menu.equippedMode()&&(menu.status()==ToolmakingMenu.EMPTY||menu.status()==ToolmakingMenu.NOT_TOOL))
                 return menu.workpiece().isEmpty()?text("target.choose","Choose equipped gear.")
                         :text("add_material","Add a material or fitting.");

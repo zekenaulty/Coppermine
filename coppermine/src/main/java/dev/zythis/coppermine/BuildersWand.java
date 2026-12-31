@@ -20,7 +20,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
@@ -31,10 +31,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.entity.Entity;
 
 /**
  * The Builder's Wand (#222) places a chosen block straight from the equipped Work Belt's storage, so building does not
@@ -49,7 +49,7 @@ import net.minecraft.world.entity.Entity;
  *     top face, down from a bottom face, and from a side face up unless the builder looks steeply down. Both start against
  *     the clicked face. <b>Surface</b> extends the clicked face across neighbours of the same block.</li>
  * <li>Each wand has a {@link Grade} grown from the blocks it has placed: longer Lines and Columns and wider Surfaces. The
- *     grade belongs to that wand, not to the player's Building practice, and survives repairs with copper on an anvil.</li>
+ *     grade belongs to that wand, not to the player's Building practice, and survives copper repairs in Equipment or on an anvil.</li>
  * <li>Blocks come from the equipped belt first, never below its fitted station's supply reserves, then from the
  *     inventory. Creative players pay nothing. Each block goes through its item's own placement, so stairs, logs and
  *     slabs face as they would by hand, and is paid only once it is in place: nothing is lost when a spot is blocked.</li>
@@ -106,6 +106,10 @@ public final class BuildersWand extends Item {
     public BuildersWand(Properties properties) { super(properties.stacksTo(1).durability(DURABILITY)); }
 
     public static boolean is(ItemStack stack) { return stack.getItem() instanceof BuildersWand; }
+    /** Keep the last usable point on existing wands. Only a full damage bar prevents building. */
+    public static boolean exhausted(ItemStack wand) {
+        return wand.isDamageableItem() && wand.getDamageValue() >= wand.getMaxDamage();
+    }
     /** The chosen block's item, or empty. */
     public static ItemStack selected(ItemStack wand) {
         var s = wand.get(BuildersWandContent.SELECTION.get());
@@ -175,6 +179,10 @@ public final class BuildersWand extends Item {
             if (!level.isClientSide) choose(player, wand, pick);
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
+        if (exhausted(wand)) {
+            if (!level.isClientSide) player.displayClientMessage(wornMessage(), true);
+            return InteractionResult.FAIL;
+        }
         if (selected(wand).isEmpty()) {
             if (!level.isClientSide) player.displayClientMessage(Component.translatable("item.coppermine.builders_wand.none"), true);
             return InteractionResult.FAIL;
@@ -225,7 +233,7 @@ public final class BuildersWand extends Item {
     /** The plan for a builder facing {@code facing} (horizontal) and looking steeply down or not. */
     public static List<BlockPos> plan(Level level, ItemStack wand, BlockPos clicked, Direction face, Direction facing, boolean lookingDown) {
         var out = new ArrayList<BlockPos>();
-        if (selected(wand).isEmpty()) return out;
+        if (exhausted(wand) || selected(wand).isEmpty()) return out;
         var mode = mode(wand);
         switch (mode) {
             case SINGLE -> { if (free(level, clicked.relative(face))) out.add(clicked.relative(face)); }
@@ -335,9 +343,15 @@ public final class BuildersWand extends Item {
         }
         if (placed > 0 && !player.getAbilities().instabuild) {
             grow(player, wand, placed);
-            wand.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+            // Keep vanilla Unbreaking and durability criteria, but never shrink the stack that owns the work.
+            if (wand.isDamageableItem() && EnchantmentHelper.processDurabilityChange(level, wand, 1) > 0) {
+                int damage = wand.getDamageValue() + 1;
+                net.minecraft.advancements.CriteriaTriggers.ITEM_DURABILITY_CHANGED.trigger(player, wand, damage);
+                wand.setDamageValue(damage);
+                if (exhausted(wand)) player.displayClientMessage(wornMessage(), true);
+            }
         }
-        if (short_ || placed == 0 && Supply.find(player, item) == null)
+        if (!exhausted(wand) && (short_ || placed == 0 && Supply.find(player, item) == null))
             player.displayClientMessage(Component.translatable("item.coppermine.builders_wand.out", item.getHoverName())
                 .withStyle(ChatFormatting.GOLD), true);
         else if (first != null) {
@@ -423,8 +437,14 @@ public final class BuildersWand extends Item {
         return n;
     }
 
+    public static Component wornMessage() {
+        return Component.translatable("item.coppermine.builders_wand.worn").withStyle(ChatFormatting.RED);
+    }
+
     @Override public void appendHoverText(ItemStack wand, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         var item = selected(wand);
+        if (exhausted(wand)) lines.add(wornMessage());
+        lines.add(Component.translatable("item.coppermine.builders_wand.repair").withStyle(ChatFormatting.AQUA));
         lines.add(Component.translatable("item.coppermine.builders_wand.mode", modeName(wand, mode(wand))).withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable("item.coppermine.builders_wand.mode_help." + mode(wand).getSerializedName()).withStyle(ChatFormatting.DARK_GRAY));
         var grade = grade(wand);
@@ -438,7 +458,7 @@ public final class BuildersWand extends Item {
         else {
             lines.add(Component.translatable("item.coppermine.builders_wand.block", item.getHoverName()).withStyle(ChatFormatting.GOLD));
             var player = net.neoforged.fml.loading.FMLEnvironment.dist.isClient() ? ClientAccess.player() : null;
-            if (player != null) lines.add(Component.translatable("item.coppermine.builders_wand.available",
+            if (player != null && !exhausted(wand)) lines.add(Component.translatable("item.coppermine.builders_wand.available",
                 String.format(Locale.ROOT, "%,d", available(player, item))).withStyle(ChatFormatting.GRAY));
         }
         lines.add(Component.translatable("item.coppermine.builders_wand.hint").withStyle(ChatFormatting.DARK_GRAY));
