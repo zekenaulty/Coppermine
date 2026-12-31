@@ -31,3 +31,11 @@ PYTHONPATH=scripts python3 -m unittest scripts/check_gametest_log_test.py
 ```
 
 81 required GameTests and five validator tests passed. Three new tests cover the six starter anchors, explicit wrench and ordinary use, visitors, lost eligibility on hand change, the mill lesson, book shortcut, receipt and route guidance, and a personal press through real water production. The existing paid press check also requires the upgrade directions and XP together. Other families, visitor denial and loose-machine controls were covered in GameTests. The in-client demonstrations here used presses.
+
+## Refreshed on #889
+
+Final directed check on [`901864a417810be4a703de32267548ebd59a0966`](https://github.com/zekenaulty/Coppermine/commit/901864a417810be4a703de32267548ebd59a0966), tree `0a0379581d2e7a34359ef48f44a63b4af58901a9` on `77720e8afb6e5706e3548330b419ecd866b74dba`. Local packaged SHA-256 `ab1c63eeeb6305fcee1690c13a1a40bca484f7801f873302c85eaba935f502c7`. Same client and dedicated setup, fresh flat world, no plain book. Added `construction_golem,construction_workshops,construction_blueprints` to the filter above. All 105 required GameTests and the five validator tests passed.
+
+1. [Refreshed first claim](refresh-claim.png) shows the instructions and the last reward line together.
+2. [Earlier directed frame](guide.png) shows the occlusion reported independently. [Refreshed targeting with Guide all active](refresh-guide.png) shows all six Jade lines and both guide lines together, crosshair on the original press. The guide begins at screen pixel 196, below Jade at approximately 136. The check used 1280×800 and GUI scale 2. Customized Jade placements and fonts remain untested.
+3. After Test, the server held one copper ingot and then one copper sheet on the Depot. [Finish recorded Tier II](refresh-tier.png). This is the pre-#887 behavior. The earlier independent observation was not repeated.
