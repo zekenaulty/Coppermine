@@ -8,7 +8,7 @@
   "identity": "Create's small cogwheel, built in game from a square wooden hub, a square wooden wheel plate and four crossing wooden bars whose ends stick out as the teeth. Its texture is an atlas of those flat surfaces, not a picture of a cog.",
   "art_direction": {
     "composition": "Each numbered region of the atlas is one flat wooden surface, painted edge to edge as that surface seen straight on.",
-    "palette": "Warm honey-brown wood throughout, with darker seams and end grain and slightly brighter worn edges on the teeth.",
+    "palette": "Warm honey-brown wood throughout, with darker seams and end grain and isolated flecks of wear within the wood.",
     "details": "Long surfaces carry straight grain along their length; end surfaces (the hub's top and the tooth tips) show end grain with growth rings; joints between boards are thin dark lines.",
     "character": "Sturdy, hand-cut and well used, like a mill gear shaped with a chisel."
   },
@@ -25,7 +25,7 @@
   "faces": {
     "create:block/cogwheel": {
       "part": "Atlas of the hub, wheel plate and tooth bars",
-      "direction": "Region 1 is the wheel plate's broad face: three or four honey oak boards side by side with straight grain and thin dark joints. Region 3 is the hub's end: end grain with growth rings around a small dark square axle hole. Regions 2 and 4 are the long faces of the tooth bars and regions 5 and 6 the edges of the plate and hub: straight grain running along each strip's length. Region 8 is the tooth tips: end grain, worn smooth at the corners. Region 7 is a narrow strip of the same wood.",
+      "direction": "Region 1 is the wheel plate's broad face: three or four honey oak boards side by side with straight grain and thin dark joints. Region 3 is the hub's end: end grain with growth rings around a small dark square axle hole. Regions 2 and 4 are the long faces of the tooth bars and regions 5 and 6 the edges of the plate and hub: straight grain running along each strip's length. Region 8 is the tooth tips: end grain, worn smooth at the corners. Region 7 is a narrow strip of the same wood. Carry untrimmed oak all the way to each cut edge. The bar wraps from broad face to sides to end grain. Match their wood values at the join. The same strip turns a quarter turn on the perpendicular bar. Keep wear local and never draw a rim, bevel line or shadow frame around a rectangle or the tooth tips.",
       "regions": true
     },
     "create:block/cogwheel_axis": {
