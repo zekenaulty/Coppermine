@@ -1,0 +1,14 @@
+{
+  "resource": "minecraft:map/decorations/lime_banner",
+  "kind": "reviewed_icon",
+  "recipe": "9a4b390e96ae206291a80105e1091911a169a85bf96955209eb6fab08b1812e5",
+  "material": "bbef78e326819be7b24ec69d9346b7f3f3c4cb5f65e1c0a34b82fdb6375bcd33",
+  "cell": 1,
+  "source": "cf21e7daec58d90b035ad4a7cbfcfcfb3333450a8e63baaacab6b2c465aaeb1f",
+  "sizes": {
+    "16": "514e7501917d89f2088b8504ccdff4cc5cfdb8b34b7a0d6f81bbe930d125595a",
+    "32": "77afd413af8f1c43bd1cbdec7409ed082f785ea7bb96e27d6e2067de4a243724",
+    "64": "4dbfb353f64f9ca59e4006c4a0f9ed6bb232f200ffa28674e951b82a5910c85a"
+  },
+  "plate": "7310c588fa0cceb64a68f0ab3abcf412d9ddf122103847a37446a40f92d9fcdc"
+}

@@ -7,6 +7,11 @@
 - Snapshot 6 adds 97 reviewed native repair sheets assembled from existing Copper & Canvas paintings,
   original transparent artwork made with OpenAI image generation and hand-fitted layers. Each sheet
   preserves the 16×, 32× and 64× cells separately. Provider hashes identify layout and animation inputs.
+- Snapshot 7 adds eight map banner colors, the regeneration heart and the poison icon from an original
+  OpenAI image study guided by Coppermine's descriptions, with hand-set palettes and cutouts guided by
+  Minecraft sprite outlines. The banners retain 16×, 32× and 64× cells. Effects retain 32× and 64× cells.
+  The replacement belt connector uses an original transparent OpenAI painting with an open bend reviewed
+  at 16×, 32× and 64×. All eleven inherit their game or mod sprites at 128×.
 - The guides and raw model output are kept outside this branch.
 - No other resource pack's art was used as input.
 - Minecraft is a trademark of Mojang Synergies AB. Create is by the Create team. This branch holds none of their

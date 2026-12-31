@@ -1,0 +1,12 @@
+{
+  "resource": "minecraft:mob_effect/regeneration",
+  "kind": "reviewed_icon",
+  "recipe": "ed087f29bc7d35b2ace33ffa1e1d4024c7106059db5d3427b2f1900fe9f2f296",
+  "material": "74b1502ee39a1389bc3f49cac47e5f4f06e6b610ffdb38d276d4c16c96a756e7",
+  "cell": 0,
+  "source": "09bd2e8e8669322ab4a2b57ddf17a9a4518d074da6c0033d5e7b2a6c25ee2d30",
+  "sizes": {
+    "32": "9fb726fdca2ef906c9cc7250ba148eab396081e73f94adcdfec2a2622146e4fd",
+    "64": "ffbc7a5856a9b3db41c79dfd72c2aea31d549679e99c84b316d85a648cc10b30"
+  }
+}

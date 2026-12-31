@@ -1,0 +1,15 @@
+{
+  "resource": "minecraft:map/decorations/green_banner",
+  "kind": "reviewed_icon",
+  "recipe": "1c6fb25066b5bdd302fc538231470333ffa94cc034764d04fe450820b5c6bdfb",
+  "style": "copper-canvas",
+  "cell": 0,
+  "source": "6248b54f54cbb296adc0497c6d2bbe7f79af22cb6b33d54e2843d99d2a2fa2ee",
+  "material": "bbef78e326819be7b24ec69d9346b7f3f3c4cb5f65e1c0a34b82fdb6375bcd33",
+  "sizes": {
+    "16": "ee84b486bffbe70af6cba945f12c8e82aa1ba5f5f35ed2f3bc34ce5bede26a52",
+    "32": "075b411687981363e546f759b8fe0464c4a1e6a138b4c06589aed6410124a220",
+    "64": "af90fd944be9b63373fcc1f5ceaaad404b42d8fba56d3e62aa17ca662bc61396"
+  },
+  "plate": "2de3edf9885ac233a3426778d76a6756c263e78c09a48657db8de446395630eb"
+}

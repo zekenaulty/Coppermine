@@ -1,0 +1,15 @@
+{
+  "resource": "minecraft:map/decorations/purple_banner",
+  "kind": "reviewed_icon",
+  "recipe": "1c6fb25066b5bdd302fc538231470333ffa94cc034764d04fe450820b5c6bdfb",
+  "style": "copper-canvas",
+  "cell": 4,
+  "source": "c592ada531d4efa3c1667364dd86fa694d95b7e932765d368b076721c65a0d25",
+  "material": "bbef78e326819be7b24ec69d9346b7f3f3c4cb5f65e1c0a34b82fdb6375bcd33",
+  "sizes": {
+    "16": "f40f968e1b1f735d3028df8329f6f26269a8028c052bdf8ab0298b4bc0f3fd7e",
+    "32": "11e878d39bc37bf9cdb2322a2c0492ddc74fb8bed59a192b3f2b650bfa8643f9",
+    "64": "dafaf1b10f1c32fbd9335c39fc2be98b3335fad5769fa2448a9a1b8b15f4bf79"
+  },
+  "plate": "9f3cc888855a06426d4c69c207d710a0660bb6add4ca64f7d90c74b40e85dac4"
+}

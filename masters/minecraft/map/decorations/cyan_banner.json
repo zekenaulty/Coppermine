@@ -1,0 +1,14 @@
+{
+  "resource": "minecraft:map/decorations/cyan_banner",
+  "kind": "reviewed_icon",
+  "recipe": "9a4b390e96ae206291a80105e1091911a169a85bf96955209eb6fab08b1812e5",
+  "material": "bbef78e326819be7b24ec69d9346b7f3f3c4cb5f65e1c0a34b82fdb6375bcd33",
+  "cell": 5,
+  "source": "0db7cc638857ec7439feb38402c7efeb926425fc9737d2fa913189aa5e513d42",
+  "sizes": {
+    "16": "a981cfe5fdfba7bbcecd897c3fe93dc675aef2b633ca04e808225406746806e6",
+    "32": "ae3dbd861330e94f5bd01caf6604e53ca6a94d78f63fd9d0e0278931a9a51a1d",
+    "64": "f0865fc24183ab3bc7e3560c2228ee1e1e129d942a43374b7d44d9ded1036e83"
+  },
+  "plate": "9743e3f180abeeb9ba2fdfa9634d9eddbe2f729f378d5f3ff5c684741e6edf41"
+}
