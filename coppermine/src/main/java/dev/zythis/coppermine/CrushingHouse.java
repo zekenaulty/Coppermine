@@ -4,7 +4,9 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.crusher.CrushingWheelControllerBlock;
 import com.simibubi.create.content.logistics.chute.ChuteBlock;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -31,6 +33,26 @@ public final class CrushingHouse {
     static final char GAP = ':';
 
     public static boolean automatic(char symbol) { return symbol == OUTFLOW || symbol == GAP; }
+
+    // The Chute and temporary support both focus the automatic gap, one block below the hopper.
+    public static String automaticGuide(char symbol, Level level, BlockPos pos, Direction forward) {
+        if (symbol != GAP) return material(symbol);
+        var gap = level.getBlockState(pos);
+        if ((!gap.isAir() && !gap.is(Blocks.DIRT)) || !matches(CHUTE, level.getBlockState(pos.below()), sample(CHUTE)))
+            return material(GAP);
+        var left = pos.relative(forward.getCounterClockWise());
+        var right = pos.relative(forward.getClockWise());
+        if (!level.hasChunkAt(left) || !level.hasChunkAt(right)
+                || AllBlocks.CRUSHING_WHEEL.has(level.getBlockState(left)) || AllBlocks.CRUSHING_WHEEL.has(level.getBlockState(right)))
+            return material(GAP);
+        var feed = level.getBlockState(pos.above());
+        if (feed.isAir()) return gap.isAir()
+            ? "Crouch · dirt on Chute, hopper on dirt, remove dirt"
+            : "Crouch-place hopper on dirt, then remove dirt";
+        if (gap.is(Blocks.DIRT) && matches(HOPPER, feed, sample(HOPPER)))
+            return "Remove dirt under the hopper before fitting wheels";
+        return material(GAP);
+    }
 
     static String material(char symbol) {
         return switch (symbol) {
