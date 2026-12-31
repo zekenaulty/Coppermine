@@ -55,14 +55,38 @@
 | advanced_refinery | 896 | 68 andesite, 58 iron_ingot, 44 oak_log, 14 copper_ingot, 12 cobblestone | 548 | 4.2 | 1.6 | 0.6 |
 | industrial_compact_water_mill | 2824 | 276 oak_log, 172 andesite, 20 iron_ingot, 5 water_bucket | 160 | 13.1 | 4.9 | 2.0 |
 
-### Option C on casings: ordinary price for the first 64 plus one for each you made, 2x beyond
+### A withdrawn restriction on casings: ordinary price for the first 64 plus one for each you made, 2x beyond
 
-| Case | XP today | XP under option C |
+| Case | XP today | XP under the restriction |
 |---|---|---|
 | Zeke: 14 made by hand, wants 50 | 450 | 450 |
 | Early builder, wants 128 | 1152 | 1548 |
 | Bulk buyer without a line, wants 1,000 | 9000 | 16848 |
 | Same buyer with a line that made 1,000 | 9000 | 9000 |
+
+### Hours a line must run before 45 minutes of building it beats 45 minutes of mining for casings
+
+| Line speed | Mining 1 | Mining 4 | Mining 6 | Mining 8 | Mining 10 |
+|---|---|---|---|---|---|
+| 2 a minute | 3.3 | 9.0 | 23.8 | 39.8 | 59.6 |
+| 10 a minute | 0.7 | 1.8 | 4.8 | 8.0 | 11.9 |
+| 30 a minute | 0.2 | 0.6 | 1.6 | 2.7 | 4.0 |
+
+### Five hours of play, Normal: casings gained
+
+| Rank | Mines all five hours | Builds a 10-a-minute line, then does something else | Builds the line, then mines |
+|---|---|---|---|
+| Mining 4 | 7,190 | 2,550, with 4.25 hours free for anything | 8,662 |
+| Mining 6 | 19,045 | 2,550, with 4.25 hours free for anything | 18,738 |
+| Mining 10 | 47,647 | 2,550, with 4.25 hours free for anything | 43,050 |
+
+### The self-funding loop: XP from sifting bought cobblestone
+
+| Player | XP a rinse | After paying 6 XP for cobblestone | Net XP a minute | Forge XP a minute |
+|---|---|---|---|---|
+| Mining 8, Prospector 5 | 6.54 | +0.54 | 16 | 956 |
+| Mining 10, no talents | 6.70 | +0.70 | 21 | 1429 |
+| Mining 10, Prospector 5 | 8.94 | +2.94 | 88 | 1429 |
 
 ### What one free trip home carries, against one conduit at its fastest setting (8 items a second)
 

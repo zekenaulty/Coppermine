@@ -84,11 +84,29 @@ def machine():
     base.table('A replacement machine, Normal', ['Offer','XP','Largest raw materials','Metal in it at Ada\'s ingot prices','Minutes at Mining 4','Mining 6','Mining 10'], rows)
 
 def allowance():
-    """Option C: ordinary price while lifetime purchases stay within free + produced; beyond that, `over` times the price."""
+    """A restriction considered and withdrawn: ordinary price while lifetime purchases stay within free + produced; beyond that, `over` times the price."""
     rows = []; free, over = 64, 2
     for name, want, made in (('Zeke: 14 made by hand, wants 50', 50, 14), ('Early builder, wants 128', 128, 20), ('Bulk buyer without a line, wants 1,000', 1000, 64), ('Same buyer with a line that made 1,000', 1000, 1000)):
         cheap = min(want, free+made); rows.append([name, want*9, int((cheap+(want-cheap)*over)*9)])
-    base.table(f'Option C on casings: ordinary price for the first {free} plus one for each you made, {over}x beyond', ['Case','XP today','XP under option C'], rows)
+    base.table(f'A withdrawn restriction on casings: ordinary price for the first {free} plus one for each you made, {over}x beyond', ['Case','XP today','XP under the restriction'], rows)
+
+def attention():
+    """A casing line against forge work, both in minutes of the player's attention. ASSUMPTION: 45 minutes to build and stock a line."""
+    rows = [[f'{line} a minute', *(f'{45*(x/9)/(line*60):.1f}' for x in XP)] for line in (2, 10, 30)]
+    base.table('Hours a line must run before 45 minutes of building it beats 45 minutes of mining for casings', ['Line speed',*(f'Mining {r}' for r in R)], rows)
+    rows = []
+    for i in (1, 2, 4):
+        per = XP[i]/9*60
+        rows.append([f'Mining {R[i]}', f'{5*per:,.0f}', f'{4.25*600:,.0f}, with 4.25 hours free for anything', f'{4.25*600+4.25*per:,.0f}'])
+    base.table('Five hours of play, Normal: casings gained', ['Rank','Mines all five hours','Builds a 10-a-minute line, then does something else','Builds the line, then mines'], rows)
+
+def loop():
+    """Buying cobblestone (16 for 24 XP) to hand-sift it: 4 cobblestone a rinse, one rinse every 40 ticks."""
+    rows = []
+    for name, rank, bonus in (('Mining 8, Prospector 5', 8, .10), ('Mining 10, no talents', 10, 0), ('Mining 10, Prospector 5', 10, .10)):
+        gross = base.finds(rank, bonus, 0)*(5+2*rank)+4/3; net = gross-6
+        rows.append([name, f'{gross:.2f}', f'{net:+.2f}', f'{net*30:.0f}', f'{rate(rank):.0f}'])
+    base.table('The self-funding loop: XP from sifting bought cobblestone', ['Player','XP a rinse','After paying 6 XP for cobblestone','Net XP a minute','Forge XP a minute'], rows)
 
 def travel():
     page = 27*4*64; inv = 36*64; rows = []
@@ -105,4 +123,4 @@ def death():
 
 if __name__ == '__main__':
     base.check()
-    for f in (breath, phases, styles, casing, machine, allowance, travel, death): f()
+    for f in (breath, phases, styles, casing, machine, allowance, attention, loop, travel, death): f()
