@@ -95,7 +95,13 @@ public record ConstructionPlan(String title, List<Cell> cells) {
             return MillCapture.fits(level, pos, this);
         }
 
+        public boolean needsCover(Level level, BlockPos pos) {
+            return cover != null && level.hasChunkAt(pos) && level.getBlockState(pos).is(sample.getBlock());
+        }
+
         public String guide(Level level, BlockPos pos) {
+            if (needsCover(level, pos)) return cover.isAir() ? "Remove the cover with the Cover Tool"
+                : "Fit " + cover.getBlock().getName().getString() + " with the Cover Tool";
             if (symbol == 'Z' && com.simibubi.create.AllBlocks.DEPOT.has(level.getBlockState(pos.above())))
                 return VillageBlueprint.material('F', false);
             return drive == null ? label(level.dimensionType().ultraWarm()) : drive.hint(level, pos, this);

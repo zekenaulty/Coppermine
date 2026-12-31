@@ -38,7 +38,7 @@ final class MillDesign {
     }
 
     static String lock(ServerPlayer player, CompoundTag design) {
-        if (!MillPrint.DESIGN.equals(design.getString("Design"))
+        if (!design.contains(KEY) || !MillPrint.DESIGN.equals(design.getString("Design"))
                 || !VillageCommissions.ledger(player).getCompound(Blueprints.LEARNED).getBoolean(MillPrint.DESIGN))
             return "Learn the Milling House first.";
         if (!design.contains(MillPrint.KEY)) return "";
@@ -168,6 +168,11 @@ final class MillDesign {
             if (cover != null) label += cover.isAir() ? " · uncovered" : " + " + item(cover) + " cover";
             cells.add(new ConstructionPlan.Cell(at, (char) 0, state, properties(state), label, List.of(), null, false, cover));
         }
+        var tier = MillPrint.read(design);
+        boolean floor = WorkshopLot.floorMill(design);
+        var required = tier == null ? ConstructionPlan.preset(MillPrint.DESIGN, false, false, floor)
+            : tier.target(floor).plan();
+        for (var cell : required.cells()) if (!seen.contains(cell.offset())) return null;
         return new ConstructionPlan(design.getString("Title"), List.copyOf(cells));
     }
 }

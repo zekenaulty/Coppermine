@@ -170,6 +170,8 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                 missing.add(cell);
                 continue;
             }
+            if (cell.needsCover(level, pos))
+                return "Construction · " + cell.guide(level, pos) + " at " + pos.toShortString();
             if (cell.clearance() || !level.isEmptyBlock(pos) || level.getBlockEntity(pos) != null) {
                 if (GardenStep.isBed(cell.symbol()))
                     return "Construction · " + GardenStep.instruction(level, pos, cell.symbol());

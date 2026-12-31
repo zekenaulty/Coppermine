@@ -34,12 +34,16 @@ public final class PersonalMillGameTests {
         final CompoundTag ledger;
 
         Mill(GameTestHelper h, int tier) {
+            this(h, tier, true, Direction.SOUTH);
+        }
+
+        Mill(GameTestHelper h, int tier, boolean floor, Direction direction) {
             this.h = h;
             level = h.getLevel();
             owner = VillageBoardGameTests.viewer(level, "Designer");
             owner.setGameMode(GameType.SURVIVAL);
             ledger = VillageCommissions.ledger(owner);
-            source = WorkshopLot.of(MILL_HOUSE, h.absolutePos(new BlockPos(9, 1, 8)), Direction.SOUTH, true);
+            source = WorkshopLot.of(MILL_HOUSE, h.absolutePos(new BlockPos(9, 1, 8)), direction, floor);
             copy = WorkshopLot.of(MILL_HOUSE, source.ground().east(9), Direction.SOUTH, true);
             table = source.ground().north(2).above();
             level.setBlockAndUpdate(table, SurveyContent.TABLE.get().defaultBlockState());
@@ -49,11 +53,11 @@ public final class PersonalMillGameTests {
             owner.getInventory().selected = 8;
             owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ToolmakingContent.OMNI_TOOL.get()));
             owner.setPos(Vec3.atBottomCenterOf(source.local(1, 1, 0)));
-            var drawing = tier == 1 ? null : new MillPrint(tier, tier == 2 ? "water" : "automatic");
+            var drawing = tier == 1 ? null : new MillPrint(tier, tier == 2 ? "water" : tier == 3 ? "automatic" : "ore");
             if (drawing == null) {
                 for (var cell : ConstructionPlan.preset("mill_house", false, false, true).cells())
                     if (!cell.clearance()) level.setBlockAndUpdate(source.ground().offset(cell.offset()), cell.sample());
-            } else WorkshopMillTowerGameTests.extend(h, source, drawing.target());
+            } else WorkshopMillTowerGameTests.extend(h, source, drawing.target(floor));
             source.record(owner, MILL_HOUSE, new CompoundTag(), "", drawing);
             var record = VillageCommissions.Villages.in(level).millAt(WorkshopPlan.anchor(source, MILL_HOUSE));
             site = CompletedBuilding.find(level, record.getUUID("BuildingId"));
@@ -204,9 +208,60 @@ public final class PersonalMillGameTests {
         m.level.setBlockAndUpdate(pos, SolarThermalContent.CONDUIT.get().defaultBlockState());
         var conduit = (CopperlineConduitEntity) m.level.getBlockEntity(pos);
         h.assertFalse(utility.matches(m.level, pos), "bare utility counted as covered");
+        h.assertTrue(job.advance(m.owner, worker, drawer).contains("Cover Tool"), "told Builder to remove the pipe");
         conduit.setFacade(Blocks.OAK_PLANKS.defaultBlockState());
         h.assertTrue(utility.matches(m.level, pos), "cover fitting");
         h.succeed();
+    }
+
+    @GameTest(template = "works_lot", batch = "personal_mills", timeoutTicks = 500)
+    public static void personalMillRotatesLegacyDriveWithNoLiveControls(GameTestHelper h) {
+        var m = new Mill(h, 2, false, Direction.EAST);
+        var at = m.source.local(1, 2, 4);
+        var shift = AllBlocks.GEARSHIFT.getDefaultState()
+            .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS, Direction.Axis.X);
+        m.level.setBlockAndUpdate(at, shift);
+        h.startSequence().thenWaitUntil(() -> {
+            String problem = WorkshopTrial.check(m.level, m.source, new MillPrint(2, "water").target(false), false);
+            h.assertTrue(problem.isEmpty(), problem);
+        }).thenExecute(() -> {
+            var key = m.save(m.preview(false));
+            var drawing = MillDesign.find(m.ledger, key);
+            h.assertTrue(drawing.getInt("LayoutVersion") == 1, "raised stone lost");
+            var plan = ConstructionPlan.read(m.level, drawing);
+            for (var direction : Direction.Plane.HORIZONTAL) {
+                var c = plan.oriented(direction).stream().filter(cell -> AllBlocks.GEARSHIFT.has(cell.sample()))
+                    .findFirst().orElseThrow();
+                h.assertTrue(c.offset().equals(BlockPos.ZERO.above(2).relative(direction, 4).relative(direction.getClockWise()))
+                    && c.sample().getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS)
+                    == direction.getAxis() && !c.properties().contains("powered"), "wrong shaft " + direction);
+            }
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "works_lot", batch = "personal_mills", timeoutTicks = 500)
+    public static void personalMillRechecksEarnedRouteAndOmitsStoredStock(GameTestHelper h) {
+        var m = new Mill(h, 4);
+        var bin = (net.minecraft.world.level.block.entity.BarrelBlockEntity) m.level.getBlockEntity(m.source.local(3, 1, 2));
+        bin.setItem(7, new ItemStack(Items.DIAMOND, 11));
+        var tier = new MillPrint(4, "ore").target();
+        h.startSequence().thenWaitUntil(() -> {
+            String problem = WorkshopTrial.check(m.level, m.source, tier, false);
+            h.assertTrue(problem.isEmpty(), problem);
+        }).thenExecute(() -> {
+            var key = m.save(m.preview(false));
+            var paper = m.print(key);
+            var saved = MillDesign.find(m.ledger, key);
+            h.assertTrue(!saved.toString().contains("diamond") && bin.countItem(Items.DIAMOND) == 11
+                && !saved.contains("BuildingId") && !saved.contains("Builder"), "copied or spent stock or identity");
+            m.site.data().putString("Branch", "crusher");
+            h.assertTrue(SchematicShelf.print(m.owner, m.table, key).contains("Finish")
+                && m.owner.getInventory().countItem(Items.INK_SAC) == 3, "spent on wrong route");
+            m.level.setBlockAndUpdate(m.copy.ground(), Blocks.STONE_BRICKS.defaultBlockState());
+            m.owner.setPos(Vec3.atBottomCenterOf(m.copy.local(1, 1, 0)));
+            h.assertFalse(Blueprints.place(m.owner, paper, m.copy.ground(), Direction.SOUTH)
+                || paper.isEmpty() || Blueprints.occupied(m.ledger), "placed locked paper");
+        }).thenSucceed();
     }
 
     @GameTest(template = "works_lot", batch = "personal_mills", timeoutTicks = 500)

@@ -15,6 +15,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FallingBlock;
@@ -41,7 +42,7 @@ record MillCapture(boolean markers, CompoundTag drawing, CompoundTag revisions, 
 
     private static boolean decoration(BlockState s) {
         return !s.hasBlockEntity() && !(s.getBlock() instanceof FallingBlock) && !s.isSignalSource()
-            && s.getBlock().asItem() instanceof BlockItem && s.getDestroySpeed(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO) >= 0;
+            && s.getBlock().asItem() instanceof BlockItem && s.getDestroySpeed(EmptyBlockGetter.INSTANCE, BlockPos.ZERO) >= 0;
     }
 
     static MillCapture inspect(ServerPlayer player, CompletedBuilding site, boolean markers) {
@@ -54,6 +55,8 @@ record MillCapture(boolean markers, CompoundTag drawing, CompoundTag revisions, 
                 || lot.accessible(player, false) == null)
             return fail("Visit your own completed mill. Check access and load the entire lot.");
         var drawing = new CompoundTag();
+        var shape = new CompoundTag();
+        drawing.put(MillDesign.KEY, shape);
         drawing.putString("Design", MillPrint.DESIGN);
         drawing.putInt("LayoutVersion", lot.version());
         var base = ConstructionPlan.preset(MillPrint.DESIGN, false, false, lot.floorMill());
@@ -113,10 +116,8 @@ record MillCapture(boolean markers, CompoundTag drawing, CompoundTag revisions, 
             cells.add(cover);
             if (palette.size() > 256) return fail("Use at most 256 different block states.");
         }
-        var shape = new CompoundTag();
         shape.put("Palette", palette);
         shape.putIntArray("Cells", cells);
-        drawing.put(MillDesign.KEY, shape);
         return new MillCapture(markers, drawing, MillDesign.revisions(player), "");
     }
 
