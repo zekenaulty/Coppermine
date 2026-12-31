@@ -44,11 +44,11 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         return snapshot != null && PLACEMENT.get() == snapshot;
     }
 
-    private static boolean vetoed(ServerPlayer player, BlockSnapshot snapshot) {
+    static boolean vetoed(ServerPlayer player, BlockSnapshot snapshot, Direction face) {
         var outer = PLACEMENT.get();
         PLACEMENT.set(snapshot);
         try {
-            return EventHooks.onBlockPlace(player, snapshot, Direction.UP);
+            return EventHooks.onBlockPlace(player, snapshot, face);
         } finally {
             if (outer == null) PLACEMENT.remove();
             else PLACEMENT.set(outer);
@@ -155,6 +155,13 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                 return "Construction · load and check access at " + pos.toShortString();
             covered.add(pos.asLong());
             if (cell.matches(level, pos)) continue;
+            // Create represents the wheel gap as air even once its controller exists.
+            // Let the Artisan finish the shell while the owner fits and powers the pair.
+            if (cell.symbol() == CrushingHouse.GAP && (level.getBlockState(pos).is(Blocks.AIR)
+                    || level.getBlockState(pos).is(cell.sample().getBlock()))) {
+                missing.add(cell);
+                continue;
+            }
             if (cell.clearance() || !level.isEmptyBlock(pos) || level.getBlockEntity(pos) != null) {
                 if (GardenStep.isBed(cell.symbol()))
                     return "Construction · " + GardenStep.instruction(level, pos, cell.symbol());
@@ -299,7 +306,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         boolean keep = false;
         try {
             if (!((BlockItem)paid.getItem()).place(context).consumesAction()) return false;
-            if (vetoed(player, snapshot) || !cell.matches(level, pos)) return false;
+            if (vetoed(player, snapshot, Direction.UP) || !cell.matches(level, pos)) return false;
             if (trip != null) trip.spent(pos);
             keep = true;
             level.sendParticles(ParticleTypes.WAX_ON, pos.getX() + .5, pos.getY() + 1, pos.getZ() + .5, 8, .3, .1, .3, .03);

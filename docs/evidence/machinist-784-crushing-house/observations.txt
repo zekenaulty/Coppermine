@@ -1,0 +1,169 @@
+Selected integrated-server and client readings, fixture 4255ec77
+Game ticks. Settlement identifier, menu object handles and inventory list omitted.
+
+take1 at (3.5, -60.0, 5.5) mode SURVIVAL health 20.0 tick 1174
+take1 offer Job[id=wheel_house, title=Crushing House, type=Public works, tier=1, requester=Any resident, contact=Villager['Farmer'/1, l='ServerLevel[Machinist784Water]', x=5.50, y=-60.00, z=5.50], objective=Bring two Crushing Wheels from The shed with two wheels. Build 5×6 on a fresh 9×9 lot. Fill under the Water Wheel. Feed gravel above. The Chute fills a barrel of any tier below., parcel=4 minecraft:cobblestone, rewards=[4 × Cobblestone, +576 XP, +384 Mining marks, +75 village reputation, +30 trust with the inspector], status=AVAILABLE, notes=[], progress=, placement=]
+take1 take true
+take1 hand 1 coppermine:construction_blueprint
+take1 project  built false learned {} paid {}
+click1 Hit MutableBlockPos{x=3, y=-61, z=6}
+click1 click SUCCESS
+state2 at (3.5, -60.0, 5.5) mode SURVIVAL health 20.0 tick 3724
+state2 project WHEEL_HOUSE built false learned {} paid {}
+state3 at (3.5, -60.0, 6.141818731127461) mode SURVIVAL health 20.0 tick 4298
+state3 project  built false learned {} paid {}
+clickplan Hit MutableBlockPos{x=3, y=-61, z=7}
+clickplan click SUCCESS
+state4 at (3.5, -60.0, 6.141818731127461) mode SURVIVAL health 20.0 tick 4456
+state4 project WHEEL_HOUSE built false learned {} paid {}
+fit1 at (5.5, -60.0, 4.0) mode SURVIVAL health 20.0 tick 4868
+fit1 cells 180
+fit1 project WHEEL_HOUSE built false learned {} paid {}
+front2 at (5.5, -60.0, 4.0) mode SURVIVAL health 20.0 tick 4968
+front2 project WHEEL_HOUSE built true learned {} paid {}
+front2 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+front2 slots 27 stone 0 chute 0 minecraft:air loose 0 feed empty true
+click2 Hit MutableBlockPos{x=1, y=-57, z=9}
+click2 click SUCCESS
+load1 at (1.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 5496
+load1 menu net.minecraft.world.inventory.HopperMenu
+load1 shift gravel 1 minecraft:gravel
+load1 project WHEEL_HOUSE built true learned {} paid {}
+load1 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+load1 slots 27 stone 0 chute 0 minecraft:air loose 0 feed empty false
+result1 at (1.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 5641
+result1 project WHEEL_HOUSE built true learned {} paid {}
+result1 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+result1 slots 27 stone 0 chute 0 minecraft:air loose 0 feed empty true
+result1 barrel slot 1 1 coppermine:iron_fines
+result1 barrel slot 2 1 coppermine:copper_fines
+result1 barrel slot 3 1 coppermine:zinc_fines
+result1 barrel slot 4 1 coppermine:clay_dust
+result1 barrel slot 5 1 minecraft:flint
+result1 barrel slot 6 1 coppermine:coal_dust
+click3 Hit MutableBlockPos{x=1, y=-60, z=9}
+click3 click SUCCESS
+collect1 at (1.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 5841
+collect1 picked up 1 coppermine:iron_fines
+collect1 picked up 1 coppermine:copper_fines
+collect1 picked up 1 coppermine:zinc_fines
+collect1 picked up 1 coppermine:clay_dust
+collect1 picked up 1 minecraft:flint
+collect1 picked up 1 coppermine:coal_dust
+collect1 project WHEEL_HOUSE built true learned {} paid {}
+collect1 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+collect1 slots 27 stone 0 chute 0 minecraft:air loose 0 feed empty true
+fill1 at (1.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 5907
+fill1 project WHEEL_HOUSE built true learned {} paid {}
+fill1 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+fill1 slots 27 stone 1728 chute 0 minecraft:air loose 0 feed empty true
+kit1 at (1.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 5938
+kit1 hand 1 coppermine:copper_storage_upgrade
+kit1 project WHEEL_HOUSE built true learned {} paid {}
+kit1 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+kit1 slots 27 stone 1728 chute 0 minecraft:air loose 0 feed empty true
+click4 Hit MutableBlockPos{x=1, y=-60, z=9}
+click4 click SUCCESS
+status5 at (1.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 6045
+status5 hand 0 minecraft:air
+status5 project WHEEL_HOUSE built true learned {} paid {}
+status5 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+status5 slots 45 stone 1728 chute 0 minecraft:air loose 0 feed empty true
+feed1 at (1.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 6077
+feed1 project WHEEL_HOUSE built true learned {} paid {}
+feed1 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+feed1 slots 45 stone 1728 chute 0 minecraft:air loose 0 feed empty false
+state6 at (1.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 6184
+state6 project WHEEL_HOUSE built true learned {} paid {}
+state6 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+state6 slots 45 stone 1728 chute 0 minecraft:air loose 0 feed empty true
+state6 barrel slot 28 1 coppermine:iron_fines
+state6 barrel slot 29 1 coppermine:copper_fines
+state6 barrel slot 30 1 coppermine:zinc_fines
+state6 barrel slot 31 1 coppermine:clay_dust
+withdraw1 at (1.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 6332
+withdraw1 project WHEEL_HOUSE built true learned {} paid {}
+withdraw1 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+withdraw1 moved 1 coppermine:iron_fines
+withdraw1 moved 1 coppermine:copper_fines
+withdraw1 moved 1 coppermine:zinc_fines
+withdraw1 moved 1 coppermine:clay_dust
+withdraw1 slots 45 stone 1728 chute 0 minecraft:air loose 0 feed empty true
+fill2 at (1.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 6370
+fill2 project WHEEL_HOUSE built true learned {} paid {}
+fill2 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+fill2 slots 45 stone 2880 chute 0 minecraft:air loose 0 feed empty true
+feed2 at (1.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 6407
+feed2 project WHEEL_HOUSE built true learned {} paid {}
+feed2 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+feed2 slots 45 stone 2880 chute 0 minecraft:air loose 0 feed empty false
+status7 at (1.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 6595
+status7 project WHEEL_HOUSE built true learned {} paid {}
+status7 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+status7 slots 45 stone 2880 chute 1 coppermine:iron_fines loose 0 feed empty true
+status7 controller 1 coppermine:copper_fines
+status7 controller 1 coppermine:zinc_fines
+status7 controller 1 coppermine:clay_dust
+status7 controller 1 coppermine:coal_dust
+inspect1 at (3.5, -60.0, 5.5) mode SURVIVAL health 20.0 tick 6660
+inspect1 inspection 1
+inspect1 project  built false learned {wheel_house:1b} paid {[settlement]:{WHEEL_HOUSE:1b}}
+inspect1 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+inspect1 slots 45 stone 2880 chute 1 coppermine:iron_fines loose 0 feed empty true
+inspect1 controller 1 coppermine:copper_fines
+inspect1 controller 1 coppermine:zinc_fines
+inspect1 controller 1 coppermine:clay_dust
+inspect1 controller 1 coppermine:coal_dust
+checkpoint at (1.5, -60.0, 3.0) mode SURVIVAL health 20.0 tick 6971
+checkpoint project  built false learned {wheel_house:1b} paid {[settlement]:{WHEEL_HOUSE:1b}}
+checkpoint drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+checkpoint slots 45 stone 2880 chute 1 coppermine:iron_fines loose 0 feed empty true
+checkpoint controller 1 coppermine:copper_fines
+checkpoint controller 1 coppermine:zinc_fines
+checkpoint controller 1 coppermine:clay_dust
+checkpoint controller 1 coppermine:coal_dust
+save2 begin, screen null
+All dimensions are saved
+start3 begin, screen net.minecraft.client.gui.screens.TitleScreen
+restored2 at (1.5, -60.0, 3.0) mode SURVIVAL health 20.0 tick 7231
+restored2 project  built false learned {wheel_house:1b} paid {[settlement]:{WHEEL_HOUSE:1b}}
+restored2 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+restored2 slots 45 stone 2880 chute 1 coppermine:iron_fines loose 0 feed empty true
+restored2 controller 1 coppermine:copper_fines
+restored2 controller 1 coppermine:zinc_fines
+restored2 controller 1 coppermine:clay_dust
+restored2 controller 1 coppermine:coal_dust
+drain1 at (1.5, -60.0, 3.0) mode SURVIVAL health 20.0 tick 7316
+drain1 project  built false learned {wheel_house:1b} paid {[settlement]:{WHEEL_HOUSE:1b}}
+drain1 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+drain1 drained 64 minecraft:stone
+drain1 drained 64 minecraft:stone
+drain1 drained 64 minecraft:stone
+drain1 drained 64 minecraft:stone
+drain1 drained 64 minecraft:stone
+drain1 drained 64 minecraft:stone
+drain1 drained 64 minecraft:stone
+drain1 slots 45 stone 2432 chute 1 coppermine:iron_fines loose 0 feed empty true
+drain1 controller 1 coppermine:copper_fines
+drain1 controller 1 coppermine:zinc_fines
+drain1 controller 1 coppermine:clay_dust
+drain1 controller 1 coppermine:coal_dust
+status8 at (1.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 7401
+status8 project  built false learned {wheel_house:1b} paid {[settlement]:{WHEEL_HOUSE:1b}}
+status8 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+status8 slots 45 stone 2432 chute 0 minecraft:air loose 0 feed empty true
+status8 barrel slot 39 1 coppermine:iron_fines
+status8 barrel slot 40 1 coppermine:copper_fines
+status8 barrel slot 41 1 coppermine:zinc_fines
+status8 barrel slot 42 1 coppermine:clay_dust
+status8 barrel slot 43 1 coppermine:coal_dust
+heldcheck at (1.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 7685
+heldcheck project  built false learned {wheel_house:1b} paid {[settlement]:{WHEEL_HOUSE:1b}}
+heldcheck drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+heldcheck slots 45 stone 2432 chute 0 minecraft:air loose 0 feed empty true
+heldcheck barrel slot 39 1 coppermine:iron_fines
+heldcheck barrel slot 40 1 coppermine:copper_fines
+heldcheck barrel slot 41 1 coppermine:zinc_fines
+heldcheck barrel slot 42 1 coppermine:clay_dust
+heldcheck barrel slot 43 1 coppermine:coal_dust
+All dimensions are saved

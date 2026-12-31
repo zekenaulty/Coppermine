@@ -1,0 +1,41 @@
+HOUSE_QA site2 site BlockPos{x=8, y=-61, z=7}
+HOUSE_QA take2 take true
+HOUSE_QA take2 hand 1 coppermine:construction_blueprint
+HOUSE_QA clickplan Hit MutableBlockPos{x=8, y=-61, z=7}
+HOUSE_QA clickplan click SUCCESS
+HOUSE_QA fit1 cells 180
+HOUSE_QA inspect3 inspection 1
+HOUSE_QA inspect3 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+HOUSE_QA clickplaque Hit MutableBlockPos{x=8, y=-59, z=6}
+HOUSE_QA clickplaque click SUCCESS
+HOUSE_QA clickinput Hit MutableBlockPos{x=6, y=-57, z=9}
+HOUSE_QA clickinput click SUCCESS
+HOUSE_QA load1 at (6.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 1159
+HOUSE_QA load1 shift gravel 1 minecraft:gravel
+HOUSE_QA markbefore at (8.5, -60.0, 4.5) mode SURVIVAL health 20.0 tick 1253
+HOUSE_QA markbefore building f78993be-5339-4709-94f4-10fa25391803 plaque BlockPos{x=8, y=-59, z=6} mounted, reserved, Crushing House Status[label=Complete, detail=Open this site from Buildings on the Noticeboard., variant=] Put gravel in the upper hopper. Collect fines and dust from the barrel below.
+HOUSE_QA markbefore drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+HOUSE_QA markbefore slots 27 stone 0 chute 0 minecraft:air loose 0 feed empty true
+HOUSE_QA markbefore barrel slot 1 1 coppermine:iron_fines
+HOUSE_QA markbefore barrel slot 2 1 coppermine:copper_fines
+HOUSE_QA markbefore barrel slot 3 1 coppermine:zinc_fines
+HOUSE_QA markbefore barrel slot 4 1 coppermine:clay_dust
+HOUSE_QA markafter at (8.5, -60.0, 4.5) mode SURVIVAL health 20.0 tick 1468
+HOUSE_QA markafter building f78993be-5339-4709-94f4-10fa25391803 plaque BlockPos{x=8, y=-59, z=6} mounted, reserved, Crushing House Status[label=Complete, detail=Open this site from Buildings on the Noticeboard., variant=] Put gravel in the upper hopper. Collect fines and dust from the barrel below.
+HOUSE_QA markafter drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+HOUSE_QA markafter slots 27 stone 0 chute 0 minecraft:air loose 0 feed empty true
+HOUSE_QA markafter barrel slot 1 1 coppermine:iron_fines
+HOUSE_QA markafter barrel slot 2 1 coppermine:copper_fines
+HOUSE_QA markafter barrel slot 3 1 coppermine:zinc_fines
+HOUSE_QA markafter barrel slot 4 1 coppermine:clay_dust
+HOUSE_QA clickafter Hit MutableBlockPos{x=8, y=-59, z=6}
+HOUSE_QA clickafter click SUCCESS
+HOUSE_QA clickbarrel Hit MutableBlockPos{x=6, y=-60, z=9}
+HOUSE_QA clickbarrel click SUCCESS
+HOUSE_QA collect2 at (6.5, -60.0, 6.5) mode SURVIVAL health 20.0 tick 1726
+HOUSE_QA collect2 picked up 1 coppermine:iron_fines
+HOUSE_QA collect2 picked up 1 coppermine:copper_fines
+HOUSE_QA collect2 picked up 1 coppermine:zinc_fines
+HOUSE_QA collect2 picked up 1 coppermine:clay_dust
+HOUSE_QA collect2 drive 8.0 controller Block{create:crushing_wheel_controller}[facing=down,valid=true] missing []
+HOUSE_QA collect2 slots 27 stone 0 chute 0 minecraft:air loose 0 feed empty true

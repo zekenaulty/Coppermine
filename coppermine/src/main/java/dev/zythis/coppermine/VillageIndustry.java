@@ -401,7 +401,9 @@ final class VillageIndustry {
         Copperline.child(site, "Plots").putLongArray(project.getUUID("Id").toString(), space.stream().mapToLong(Long::longValue).toArray());
         registry.setDirty();
         Copperline.record(player, entry.fact());
-        CommissionSession.tell(player, plan.title() + " accepted · " + VillageCommissions.paidParcel(parcel, receipt.orElseThrow())
+        String completed = CompletedBuilding.complete(player, project, village, entry.key(), plan.title());
+        CommissionSession.tell(player, completed + "\n" + plan.title() + " accepted · "
+            + VillageCommissions.paidParcel(parcel, receipt.orElseThrow())
             + " · +" + entry.xp + " XP · +" + project.getInt("Marks")
             + " " + entry.skill + " marks · +" + civic + " village XP and reputation · +" + job + " job XP and trust.");
         Blueprints.learn(player, entry.key(), entry.plan().title());

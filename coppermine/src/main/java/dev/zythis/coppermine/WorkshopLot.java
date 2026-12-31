@@ -19,6 +19,7 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height, boolea
     }
 
     static WorkshopLot of(VillageBlueprint plan, BlockPos ground, Direction forward, boolean floorMill) {
+        if (plan == VillageBlueprint.WHEEL_HOUSE) return new WorkshopLot(ground, forward, 12, false);
         return plan == null || !plan.workshop() ? null : new WorkshopLot(ground, forward, plan == VillageBlueprint.MILL_HOUSE ? 16 : 9,
             plan == VillageBlueprint.MILL_HOUSE && floorMill);
     }
@@ -55,15 +56,16 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height, boolea
     /** The authored industrial templates run to the player's left and have a central street connector. */
     BlockPos industrialOrigin() { return local(ENTRY + WIDTH / 2, 0, 0); }
 
-    // The hand crank marks the removable drive coupling on each starter.
+    // The standalone crusher starts on water. The upgradeable families start on cranks.
     BlockPos drive(VillageBlueprint plan) {
+        if (plan == VillageBlueprint.WHEEL_HOUSE) return local(3, 3, 4);
         return plan.cells(ground.above(), forward, floorMill).stream().filter(c -> "KXY".indexOf(c.symbol()) >= 0)
             .findFirst().orElseThrow().pos();
     }
 
     static void identify(CompoundTag ticket) {
         var plan = family(ticket);
-        if (plan != null && plan.workshop() && !ticket.hasUUID(ID)) ticket.putUUID(ID, UUID.randomUUID());
+        if (plan != null && plan.reservesLot() && !ticket.hasUUID(ID)) ticket.putUUID(ID, UUID.randomUUID());
     }
 
     static void keepIdentity(CompoundTag previous, CompoundTag pending) {
@@ -95,7 +97,7 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height, boolea
         data.putString("Village", village);
         data.putBoolean("Commissioned", project.contains("Village"));
         data.putString("Family", plan.name());
-        data.putString("Branch", "manual");
+        data.putString("Branch", plan == VillageBlueprint.WHEEL_HOUSE ? "water" : "manual");
         data.putInt("Stage", 1);
         data.putInt("LayoutVersion", version());
         data.putLong("Ground", ground.asLong());
@@ -107,7 +109,10 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height, boolea
         data.putLong("Min", BlockPos.asLong(box.minX(), box.minY(), box.minZ()));
         data.putLong("Max", BlockPos.asLong(box.maxX(), box.maxY(), box.maxZ()));
         VillageCommissions.Villages.in(player.serverLevel()).establish(id, data);
+        BuildingPlaque.install(player, CompletedBuilding.find(player.serverLevel(), id));
         Copperline.say(player, "Workshop established. Its 9×9 expansion lot is reserved against other workshops and commissions.");
+        if (plan == VillageBlueprint.WHEEL_HOUSE)
+            return plan.title + " · Tier I complete. " + CrushingHouse.FEED + "\n" + CompletedBuilding.entrance();
         return WorkshopGuidance.completion(plan, data);
     }
 

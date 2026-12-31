@@ -108,6 +108,15 @@ final class VillageCommissions {
     static final class Villages extends SavedData {
         private final CompoundTag villages;
         private final CompoundTag workshops = new CompoundTag();
+        final CompoundTag structures = new CompoundTag();
+
+        java.util.stream.Stream<UUID> buildingIds() {
+            return java.util.stream.Stream.concat(workshops.getAllKeys().stream(), structures.getAllKeys().stream())
+                .<UUID>mapMulti((key, out) -> {
+                    try { out.accept(UUID.fromString(key)); }
+                    catch (IllegalArgumentException invalid) { /* Ignore an unreadable entry. */ }
+                });
+        }
         final WorkshopSpecialists specialists = new WorkshopSpecialists();
         private final java.util.Map<Long, String> byStart = new java.util.HashMap<>();
         private final Set<String> unlinked = new java.util.HashSet<>();
@@ -126,6 +135,9 @@ final class VillageCommissions {
         static Villages load(CompoundTag saved, HolderLookup.Provider lookup) {
             var registry = new Villages(saved.getCompound("Villages"));
             registry.workshops.merge(saved.getCompound("Workshops"));
+            if (saved.contains("Structures")) registry.structures.merge(saved.getCompound("Structures"));
+            else for (var id : registry.villages.getAllKeys())
+                CompletedBuilding.recover(registry.structures, id, registry.site(id).getCompound("Plots"));
             for (String key : registry.workshops.getAllKeys())
                 registry.specialists.index(key, registry.workshops.getCompound(key));
             return registry;
@@ -138,6 +150,7 @@ final class VillageCommissions {
         @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider lookup) {
             tag.put("Villages", villages.copy());
             tag.put("Workshops", workshops.copy());
+            tag.put("Structures", structures.copy());
             return tag;
         }
 
@@ -195,6 +208,10 @@ final class VillageCommissions {
                 var plots = other.getCompound("Plots");
                 for (var key : plots.getAllKeys())
                     Copperline.child(town, "Plots").putLongArray(old.get(i) + "/" + key, plots.getLongArray(key));
+                for (var key : structures.getAllKeys()) {
+                    var site = structures.getCompound(key);
+                    if (site.getString("Village").equals(old.get(i))) site.putString("Village", id);
+                }
                 for (var key : workshops.getAllKeys()) {
                     var lot = workshops.getCompound(key);
                     if (lot.getString("Village").equals(old.get(i))) lot.putString("Village", id);
@@ -677,11 +694,15 @@ final class VillageCommissions {
         plots.putLongArray(player.getUUID() + "/" + plan.name(), cells.stream().mapToLong(cell -> cell.pos().asLong()).toArray());
         var lot = WorkshopLot.of(plan, Blueprints.ground(project), Blueprints.facing(project),
             WorkshopLot.floorMill(project.getCompound(Blueprints.PAPER)));
-        String heading = lot == null ? plan.title + " accepted · " : lot.record(player, plan, project, id) + "\n";
+        String heading = lot == null
+            ? CompletedBuilding.complete(player, project, id, plan.name(), plan.title) + "\n" + plan.title + " accepted · "
+            : lot.record(player, plan, project, id) + "\n";
         registry.setDirty();
         Blueprints.learn(player, plan.name(), plan.title);
         data.remove(PROJECT);
-        Copperline.record(player, "village/" + plan.name().toLowerCase(Locale.ROOT));
+        // The pair is already earned. This new lot has no quest or advancement of its own.
+        if (plan != VillageBlueprint.WHEEL_HOUSE)
+            Copperline.record(player, "village/" + plan.name().toLowerCase(Locale.ROOT));
         boards(player, villager, id);
         guidance.ifPresent(player::sendSystemMessage);
         if (plan == VillageBlueprint.GARDEN)
