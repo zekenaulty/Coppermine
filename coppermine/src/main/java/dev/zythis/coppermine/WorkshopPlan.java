@@ -171,14 +171,21 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
                 options.add(ShiftTransmissionContent.OMNI.get());
                 options.add(ShiftTransmissionContent.OMNI_SHIFT.get());
                 for (var mill : WaterMillContent.MILLS) if (!state.is(mill.get())) options.add(mill.get());
-                trim(r, y, d, state, label + " or shared axle", options, properties);
-            } else trim(r, y, d, state, label, WorkshopStorage.options(state), properties);
+                put(r, y, d, state, label + " or shared axle", options, false, properties);
+            } else put(r, y, d, state, label, WorkshopStorage.options(state), false, properties);
         }
 
         void trim(int r, int y, int d, BlockState state, String label, List<Block> alternatives,
                   String... properties) {
+            // Lamps must emit light. A facade supplies only shape and appearance.
+            put(r, y, d, state, label, alternatives, !state.is(Blocks.SHROOMLIGHT), properties);
+        }
+
+        private void put(int r, int y, int d, BlockState state, String label, List<Block> alternatives,
+                         boolean architectural, String... properties) {
             var at = offset(r, y, d);
-            cells.put(at, new ConstructionPlan.Cell(at, (char) 0, state, Set.of(properties), label, List.copyOf(alternatives)));
+            cells.put(at, new ConstructionPlan.Cell(at, (char) 0, state, Set.of(properties), label,
+                List.copyOf(alternatives), null, architectural));
         }
 
         void proof(int r, int y, int d, String activity) { proofs.add(new Proof(r, y, d, activity)); }
