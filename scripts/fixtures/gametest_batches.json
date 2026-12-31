@@ -164,6 +164,7 @@
   "workshop_tiers:0": 50,
   "workshop_tiers:1": 2,
   "workshop_upgrades:0": 3,
+  "early_wrench:0": 5,
   "world_starts:0": 19,
   "crew_accounting:0": 6,
   "expedition_preview:0": 3,

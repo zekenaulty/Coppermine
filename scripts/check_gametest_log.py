@@ -44,7 +44,8 @@ import production_benchmark as benchmark
 # #810 adds five plank delivery and competition checks.
 # #784 adds three garden checks and one rotated workshop sample check.
 # #883 covers six starter machines and a personal press upgrade.
-MIN_REQUIRED = 2452
+# #891 adds five early rotation, protection and drive checks.
+MIN_REQUIRED = 2457
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

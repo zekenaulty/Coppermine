@@ -71,9 +71,11 @@ public final class WrenchPermission {
         if (!(player.pick(player.blockInteractionRange(), 1, false) instanceof BlockHitResult hit)
                 || hit.getType() != HitResult.Type.BLOCK || !hit.getBlockPos().equals(pos)
                 || hit.getDirection() != ask.face) return null;
-        var block = level.getBlockState(pos).getBlock();
+        var state = level.getBlockState(pos);
+        var block = state.getBlock();
         if (block instanceof CopperlineConduitBlock
                 || block instanceof IWrenchable && !OmniTool.has(tool, OmniTool.Function.ENGINEERING)
+                    && !OmniWrench.earlyRotation(state, level, pos)
                 || !FTBChunksAPI.api().isManagerLoaded()) return null;
 
         // An Omni-Tool is not a BlockItem. FTB's right-click event only checks block interaction here.

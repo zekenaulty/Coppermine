@@ -111,7 +111,7 @@ public final class OmniWrenchCreateGameTests {
 
     /**
      * A pump and a Compound Gearbox rotate their own way and a shaft takes brackets off first, so they keep Create's wrench
-     * wherever the face is clicked. For the first two the preview foresees the result exactly; the shaft's is Create's own.
+     * wherever the face is clicked. For the first two the preview foresees the result exactly; a bare shaft can also be foreseen.
      */
     @GameTest(template = "test_room", timeoutTicks = 40)
     public static void machinesWithTheirOwnWrenchKeepItAndThePreviewForeseesIt(GameTestHelper h) {
@@ -132,8 +132,8 @@ public final class OmniWrenchCreateGameTests {
                 }
         }
         var shaft = AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y);
-        h.assertTrue(!OmniWrench.regional(shaft) && OmniWrench.nativeResult(shaft, h.getLevel(), at, Direction.NORTH) == null,
-            "a shaft's bracket-aware wrench can't be foreseen and should be left to Create");
+        h.assertTrue(!OmniWrench.regional(shaft) && OmniWrench.nativeResult(put(h, shaft), h.getLevel(), at, Direction.NORTH) != null,
+            "a bare shaft should preview its own native turn");
         for (var region : new Region[]{Region.CENTER, Region.LOWER_LEFT}) {
             var from = put(h, shaft);
             var native_ = ((IWrenchable) shaft.getBlock()).getRotatedBlockState(from, Direction.NORTH);

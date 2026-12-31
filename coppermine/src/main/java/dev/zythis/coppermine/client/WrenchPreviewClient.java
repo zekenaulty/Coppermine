@@ -2,7 +2,7 @@ package dev.zythis.coppermine.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import dev.zythis.coppermine.CompoundGearboxBlock;
 import dev.zythis.coppermine.CopperlineConduitBlock;
 import dev.zythis.coppermine.OmniTool;
 import dev.zythis.coppermine.OmniWrench;
@@ -18,8 +18,8 @@ import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -31,6 +31,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -39,7 +40,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /**
  * The wrench's aim preview (#400). While a turn is armed (explicit Wrench mode, or Ctrl held in any mode), the face under
  * the crosshair shows its 3x3 grid, the region you're on, curved arrows for the turn and a translucent ghost of the
- * result. All of it comes from {@link WrenchTurn#plan}, the same plan the server carries out, read without touching the world.
+ * result. The unfitted tool applies the same {@link OmniWrench#preview} plan on the server.
  * A Create machine that keeps Create's own wrench shows the whole face and the result Create's turn will give. Crouching
  * steps through directions or takes a machine apart instead, so it shows nothing.
  */
@@ -68,21 +69,10 @@ public final class WrenchPreviewClient {
         var state = mc.level.getBlockState(pos);
         if (state.getBlock() instanceof CopperlineConduitBlock) return null;
         var face = hit.getDirection();
-        if (state.getBlock() instanceof IWrenchable) {
-            // Without Engineering a Create machine doesn't turn at all; the click only says so.
-            if (!OmniTool.has(tool, OmniTool.Function.ENGINEERING)) return null;
-            if (!OmniWrench.regional(state)) {
-                var result = OmniWrench.nativeResult(state, mc.level, pos, face);
-                if (result == null) return null;
-                return new Aim(pos, WrenchTurn.Basis.of(face, player.getDirection()), null,
-                    result == state ? WrenchTurn.Outcome.UNCHANGED : WrenchTurn.Outcome.TURNED, result);
-            }
-        }
-        var plan = WrenchTurn.plan(state, mc.level, pos, face, hit.getLocation(), player.getDirection());
-        if (plan.outcome() == WrenchTurn.Outcome.NOT_DIRECTIONAL) return null;
-        // The server settles the turned block against its neighbours (a stair's corner, say) before placing it; so does the ghost.
-        var result = plan.outcome() == WrenchTurn.Outcome.TURNED ? Block.updateFromNeighbourShapes(plan.result(), mc.level, pos) : state;
-        return new Aim(pos, plan.basis(), plan, plan.outcome(), result);
+        var turn = OmniWrench.preview(state, mc.level, pos, face, hit.getLocation(), player.getDirection(),
+            !OmniTool.has(tool, OmniTool.Function.ENGINEERING));
+        return turn == null ? null : new Aim(pos, WrenchTurn.Basis.of(face, player.getDirection()),
+            turn.region(), turn.outcome(), turn.result());
     }
 
     private static final WrenchPreviewState PERMISSION = new WrenchPreviewState();
@@ -116,6 +106,25 @@ public final class WrenchPreviewClient {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     static void use(PlayerInteractEvent.RightClickBlock event) {
         if (event.getLevel().isClientSide) PERMISSION.clear();
+    }
+
+    /** Label the preview's ends, never the current connections or an unconfirmed turn. */
+    @SubscribeEvent static void ends(RenderGuiEvent.Post event) {
+        var mc = Minecraft.getInstance();
+        if (mc.level == null || !(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK
+                || !(mc.level.getBlockState(hit.getBlockPos()).getBlock() instanceof CompoundGearboxBlock gearbox)) return;
+        var aim = visibleAim(mc);
+        if (aim == null || aim.outcome() != WrenchTurn.Outcome.TURNED
+                || PERMISSION.observe(target(mc, aim), Util.getMillis()) != WrenchPreviewState.Access.ALLOWED) return;
+        var high = gearbox.highSpeedFace(aim.result());
+        var label = Component.translatable("hud.coppermine.omni_tool.gearbox", high.getAxis().name(),
+            Component.translatable("gui.coppermine.machine_sides.direction." + high.getOpposite().getName()),
+            Component.translatable("gui.coppermine.machine_sides.direction." + high.getName()));
+        var gui = event.getGuiGraphics();
+        int x = gui.guiWidth() / 2, y = gui.guiHeight() / 2 + 24;
+        int halfWidth = mc.font.width(label) / 2 + 4;
+        gui.fill(x - halfWidth, y - 3, x + halfWidth, y + mc.font.lineHeight + 2, 0xCE101014);
+        gui.drawCenteredString(mc.font, label, x, y, 0xFF000000 | TURNS);
     }
 
     @SubscribeEvent static void render(RenderLevelStageEvent event) {
