@@ -94,7 +94,8 @@ public final class BuildersWandClient {
         var mode = BuildersWand.modeName(wand, BuildersWand.mode(wand));
         Component text;
         int color = 0xffd8c59d;
-        if (block.isEmpty()) { text = Component.translatable("hud.coppermine.builders_wand.none", mode); color = 0xffb9c5c4; }
+        if (BuildersWand.exhausted(wand)) text = BuildersWand.wornMessage();
+        else if (block.isEmpty()) { text = Component.translatable("hud.coppermine.builders_wand.none", mode); color = 0xffb9c5c4; }
         else {
             long n = ready(block);
             if (n == Long.MAX_VALUE) text = Component.translatable("hud.coppermine.builders_wand.creative", block.getHoverName(), mode);

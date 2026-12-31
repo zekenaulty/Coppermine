@@ -640,6 +640,145 @@ public final class BuildersWandGameTests {
         h.succeed();
     }
 
+    @GameTest(template = "test_room", batch = "wand_repair")
+    public static void lastWandUseCrossesGradeAndRefusesFurtherWork(GameTestHelper h) {
+        var p = builder(h);
+        var wand = p.getMainHandItem();
+        var planks = new ItemStack(Items.OAK_PLANKS);
+        BuildersWand.select(wand, planks);
+        wand.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.LINE);
+        wand.set(BuildersWandContent.WORK.get(), 498);
+        wand.setDamageValue(wand.getMaxDamage() - 1);
+        var belt = belt(h, p, planks.copyWithCount(5));
+        p.getInventory().add(planks.copyWithCount(4));
+        var post = new BlockPos(0, 2, 0);
+        h.setBlock(post, Blocks.STONE);
+        row(h, post.east(), Direction.EAST, 3);
+        h.assertTrue(useOn(p, h, post, Direction.EAST).consumesAction()
+            && count(h, Blocks.OAK_PLANKS, post.east(), post.east(3)) == 3, "last use did not place three planks");
+        h.assertTrue(BuildersWand.is(p.getMainHandItem()) && p.getMainHandItem().getCount() == 1,
+            "after three placements the last use left " + p.getMainHandItem() + " in the builder's hand");
+        h.assertTrue(BuildersWand.work(wand) == 501 && BuildersWand.grade(wand) == BuildersWand.Grade.II
+            && wand.getDamageValue() == wand.getMaxDamage(), "last use lost work or left charge");
+        var saved = wand.copy();
+        for (int i = 0; i < 2; ++i) {
+            h.assertTrue(!useOn(p, h, post, Direction.UP).consumesAction() && h.getBlockState(post.above()).isAir(),
+                "spent wand built another line");
+            h.assertTrue(ItemStack.matches(saved, p.getMainHandItem()) && inBelt(p, belt, planks) == 2
+                && p.getInventory().countItem(Items.OAK_PLANKS) == 4, "spent wand changed supplies or progress");
+        }
+        h.succeed();
+    }
+
+    private static ItemStack spentWand() {
+        var wand = new ItemStack(BuildersWandContent.WAND.get());
+        var bricks = new ItemStack(Items.STONE_BRICKS);
+        bricks.set(DataComponents.CUSTOM_NAME, Component.literal("South wall"));
+        BuildersWand.select(wand, bricks);
+        wand.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.LINE);
+        wand.set(BuildersWandContent.WORK.get(), 501);
+        wand.setDamageValue(wand.getMaxDamage());
+        return wand;
+    }
+
+    private static ItemStack reloadWand(GameTestHelper h, ItemStack wand) {
+        var nbt = h.getLevel().registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+        var loaded = ItemStack.CODEC.parse(nbt, ItemStack.CODEC.encodeStart(nbt, wand).getOrThrow()).getOrThrow();
+        h.assertTrue(ItemStack.matches(loaded, wand), "wand components changed across reload");
+        return loaded;
+    }
+
+    @GameTest(template = "test_room", batch = "wand_repair")
+    public static void plainTableMendsAWandAndReturnsChangeOnce(GameTestHelper h) {
+        var bench = new ProjectTableGameTests.Bench(h);
+        var p = bench.p;
+        p.setGameMode(GameType.SURVIVAL);
+        p.getInventory().clearContent();
+        var menu = new ToolmakingMenu(7, p.getInventory(), bench.table);
+        p.containerMenu = menu;
+        menu.broadcastChanges();
+        var gear = menu.getSlot(ToolmakingMenu.TOOL);
+        var supply = menu.getSlot(ToolmakingMenu.MATERIAL);
+        var wand = reloadWand(h, spentWand());
+        var nugget = com.simibubi.create.AllItems.COPPER_NUGGET.get();
+        var four = new ItemStack(nugget, 4);
+        h.assertTrue(gear.mayPlace(wand), "exhausted wand refused");
+        gear.set(wand);
+        h.assertTrue(supply.mayPlace(four), "copper nuggets refused");
+        supply.set(four);
+        var expected = wand.copy();
+        expected.setDamageValue(299); // 4 × 192/9, rounded down once for the whole payment
+        h.assertTrue(menu.status() == ToolmakingMenu.REPAIR && menu.cost(false) == 4 && menu.changeNuggets(false) == 0
+            && ItemStack.matches(menu.preview(), expected), "incorrect partial quote");
+        menu.clicked(ToolmakingMenu.RESULT, 0, ClickType.PICKUP, p);
+        h.assertTrue(gear.getItem().isEmpty() && supply.getItem().isEmpty() && ItemStack.matches(menu.getCarried(), expected),
+            "partial repair differed from preview");
+        gear.set(reloadWand(h, menu.getCarried()));
+        menu.setCarried(ItemStack.EMPTY);
+        supply.set(new ItemStack(Items.COPPER_INGOT, 3));
+        expected.setDamageValue(0);
+        h.assertTrue(menu.cost(false) == 2 && menu.changeNuggets(false) == 3 && ItemStack.matches(menu.preview(), expected)
+            && ItemStack.matches(menu.preview(true), expected), "two ingots should pay 15 nuggets with three back");
+        for (int i = 0; i < p.getInventory().items.size(); i++) p.getInventory().items.set(i, new ItemStack(Items.DIRT, 64));
+        menu.clicked(ToolmakingMenu.RESULT, 0, ClickType.PICKUP, p);
+        h.assertTrue(menu.getCarried().isEmpty() && supply.getItem().getCount() == 3 && gear.getItem().getDamageValue() == 299,
+            "stale click spent the workpiece or copper without room for change");
+        p.getInventory().clearContent();
+        p.tickCount = 0;
+        menu.broadcastChanges();
+        menu.clicked(ToolmakingMenu.RESULT, 0, ClickType.PICKUP, p);
+        h.assertTrue(ItemStack.matches(reloadWand(h, menu.getCarried()), expected) && p.getInventory().countItem(nugget) == 3
+            && supply.getItem().getCount() == 1 && !gear.hasItem(), "incorrect full repair or change");
+        menu.setCarried(ItemStack.EMPTY);
+        menu.clicked(ToolmakingMenu.RESULT, 0, ClickType.PICKUP, p);
+        h.assertTrue(menu.getCarried().isEmpty() && supply.getItem().getCount() == 1 && p.getInventory().countItem(nugget) == 3,
+            "repeat collection duplicated a wand or its change");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "wand_repair")
+    public static void wandAcceptsOnlyCopperAndPricesBlocksToTheNugget(GameTestHelper h) {
+        var wand = spentWand();
+        var ingot = new ItemStack(Items.COPPER_INGOT);
+        var partial = ToolmakingMenu.planAtTable(wand, ingot, null, false, false);
+        h.assertTrue(partial.result().getDamageValue() == 192 && partial.materialUse() == 1 && !partial.givesChange()
+            && BuildersWand.exhausted(wand), "copper bench rate or input mutated");
+        wand.setDamageValue(1);
+        var block = ToolmakingMenu.planAtTable(wand, new ItemStack(Items.COPPER_BLOCK), null, false, false);
+        h.assertTrue(block.materialUse() == 1 && block.change() == 8 && block.nuggets() == 8
+            && !block.result().isEmpty() && !block.result().isDamaged(), "one damage should cost one nugget");
+        for (var wrong : java.util.List.of(Items.IRON_INGOT, Items.CUT_COPPER, Items.RAW_COPPER))
+            h.assertTrue(ToolmakingMenu.planAtTable(wand, new ItemStack(wrong), null, false, true).result().isEmpty(),
+                "ineligible payment " + wrong);
+        h.assertTrue(ToolmakingMenu.planAtTable(block.result(), ingot, null, false, false).result().isEmpty(),
+            "undamaged wand accepted an investment");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "wand_repair")
+    public static void anvilRestoresAnExhaustedWandAndItBuildsAgain(GameTestHelper h) {
+        var p = builder(h);
+        var wand = reloadWand(h, spentWand());
+        p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        var anvil = new net.minecraft.world.inventory.AnvilMenu(1, p.getInventory(),
+            net.minecraft.world.inventory.ContainerLevelAccess.create(h.getLevel(), h.absolutePos(new BlockPos(1, 1, 1))));
+        anvil.getSlot(0).set(wand);
+        anvil.getSlot(1).set(new ItemStack(Items.COPPER_INGOT));
+        anvil.createResult();
+        var repaired = reloadWand(h, anvil.getSlot(2).getItem());
+        h.assertTrue(repaired.getDamageValue() == 288 && BuildersWand.work(repaired) == 501
+            && BuildersWand.grade(repaired) == BuildersWand.Grade.II && BuildersWand.mode(repaired) == BuildersWand.Mode.LINE
+            && ItemStack.matches(BuildersWand.selected(repaired), BuildersWand.selected(wand)), "anvil changed the wand");
+        p.setItemInHand(InteractionHand.MAIN_HAND, repaired);
+        p.getInventory().add(BuildersWand.selected(wand));
+        var post = new BlockPos(0, 2, 0);
+        h.setBlock(post, Blocks.STONE);
+        row(h, post.east(), Direction.EAST, 1);
+        h.assertTrue(useOn(p, h, post, Direction.EAST).consumesAction() && h.getBlockState(post.east()).is(Blocks.STONE_BRICKS)
+            && BuildersWand.work(repaired) == 502 && repaired.getDamageValue() == 289, "repaired wand could not build");
+        h.succeed();
+    }
+
     @GameTest(template = "test_room", timeoutTicks = 20)
     public static void aWandKeepsItsGradeThroughSavesSyncsAndRepairs(GameTestHelper h) {
         var worn = new ItemStack(BuildersWandContent.WAND.get());

@@ -234,6 +234,10 @@ public final class EquipmentGuide {
             }
         }
         boolean omni=OmniTool.is(before),pistol=PistolProgression.is(before);
+        if(BuildersWand.is(before) && repair){
+            delta(lines,"Repair",before.getMaxDamage()-before.getDamageValue(),after.getMaxDamage()-after.getDamageValue());
+            return lines;
+        }
         if(!omni&&!pistol&&!EquipmentProgress.is(before))return lines;
         var payment=Metalwork.payment(input);
         if(payment!=null&&!repair){
