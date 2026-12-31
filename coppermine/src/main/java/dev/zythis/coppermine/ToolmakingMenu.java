@@ -15,6 +15,7 @@ import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ShearsItem;
 
 /**
@@ -312,7 +313,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         return selection.source()==EquippedWorkpiece.Source.STATION?stationMirror():selection.item();
     }
     private boolean advanced(){return table!=null&&table.hasModule(StationModule.TOOLMAKING);}
-    private static boolean equipment(ItemStack stack){return OmniTool.is(stack)||EquipmentProgress.is(stack)||FlintlockPistol.is(stack)
+    private static boolean equipment(ItemStack stack){return BuildersWand.is(stack)||OmniTool.is(stack)||EquipmentProgress.is(stack)||FlintlockPistol.is(stack)
         ||stack.is(BeltContent.BELT.get())||stack.is(CompanionContent.COMPANION.get())
         ||RefineryUpgrade.isRefinery(stack)||stack.getItem() instanceof EquipmentContent.BatteryItem;}
     public boolean canChooseCoreWork(){
@@ -329,7 +330,8 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         return BeltWorkshop.fitting(stack);
     }
     private static boolean acceptsMaterial(ItemStack tool,ItemStack stack){
-        return Metalwork.payment(stack)!=null || OmniTreatment.of(stack)!=null || stack.is(net.minecraft.world.item.Items.COPPER_INGOT)
+        return BuildersWand.is(tool)&&stack.is(com.simibubi.create.AllItems.COPPER_NUGGET.get())
+            || Metalwork.payment(stack)!=null || OmniTreatment.of(stack)!=null || stack.is(net.minecraft.world.item.Items.COPPER_INGOT)
             || stack.getItem() instanceof EquipmentContent.Fitting
             || stack.getItem() instanceof HoeItem || stack.getItem() instanceof ShearsItem
             || stack.is(com.simibubi.create.AllItems.WRENCH.get())||beltFitting(stack)
@@ -384,6 +386,8 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
             &&RefineryFluidPool.itemHasToolmaking(tool,who.registryAccess());
         if(!advanced&&!targetHasToolmaking&&requiresModule(tool,material,investCore))return Plan.says(NEEDS_MODULE,0);
         if(com.simibubi.create.AllBlocks.FLUID_TANK.isIn(material))return quoteFluidTank(tool,material,who,bulk);
+        // Only the manual bench services wands. They have no core investment or batch upgrade.
+        if(BuildersWand.is(tool))return repairWand(tool,material);
         if(!develops(tool))return single(tool,material,who,investCore);
         var payment=Metalwork.payment(material);
         long value=payment==null?1:payment.value();
@@ -428,10 +432,30 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         if(nugget==null||!OmniTool.is(tool)||OmniTool.repairValue(tool,new ItemStack(nugget))!=1)return null;
         var fine=single(tool,new ItemStack(nugget,(int)Math.min(Math.multiplyExact(units,9L),QUOTE_UNITS)),who,investCore);
         if(fine.status()!=REPAIR||fine.materialUse()<=0)return null;
-        long perItem=Math.multiplyExact(payment.value(),9L);
-        int count=(int)Math.ceilDiv((long)fine.materialUse(),perItem);
-        long back=Math.subtractExact(Math.multiplyExact(perItem,(long)count),fine.materialUse());
-        return new Plan(fine.result(),count,REPAIR,count,back/9,(int)(back%9));
+        return pricedRepair(fine.result(),fine.materialUse(),Math.multiplyExact(payment.value(),9L));
+    }
+    private static Plan repairWand(ItemStack wand,ItemStack material){
+        if(material.isEmpty())return Plan.NONE;
+        long perItem=1;
+        if(!material.is(com.simibubi.create.AllItems.COPPER_NUGGET.get())){
+            var payment=Metalwork.payment(material);
+            if(payment==null||payment.item()!=Items.COPPER_INGOT)return Plan.says(NOT_MATERIAL,0);
+            perItem=Math.multiplyExact(payment.value(),9L);
+        }
+        if(!wand.isDamaged())return Plan.says(NOTHING_TO_MEND,0);
+        int perIngot=OmniMaintenance.copperBenchRepairPer(wand);
+        long needed=Math.ceilDiv(9L*wand.getDamageValue(),perIngot);
+        long spent=Math.min(needed,Math.multiplyExact(perItem,(long)material.getCount()));
+        long restored=spent*perIngot/9;
+        if(restored==0)return Plan.says(NEEDS_MORE,Math.ceilDiv(9,perIngot));
+        var result=wand.copyWithCount(1);
+        result.setDamageValue((int)Math.max(0,wand.getDamageValue()-restored));
+        return pricedRepair(result,spent,perItem);
+    }
+    private static Plan pricedRepair(ItemStack result,long spent,long perItem){
+        int count=Math.toIntExact(Math.ceilDiv(spent,perItem));
+        long back=Math.subtractExact(Math.multiplyExact(perItem,(long)count),spent);
+        return new Plan(result,count,REPAIR,count,back/9,(int)(back%9));
     }
     private static Plan quoteFluidTank(ItemStack tool,ItemStack material,ServerPlayer who,boolean bulk){
         if(tool.isEmpty())return Plan.says(NOT_TOOL,0);
