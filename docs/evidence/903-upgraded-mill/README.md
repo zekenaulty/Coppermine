@@ -64,3 +64,19 @@ run("data get block 31 -59 34 Speed", "clear DeepMill create:millstone 0", "save
 esc()
 stop()
 ```
+
+### Four independent event controls
+
+For the [review follow-up](https://github.com/zekenaulty/Coppermine/issues/773#issuecomment-8261508116) I used a temporary [GameTest probe](MillGestureProbe.java) against unchanged gameplay head `636f5e074f7cc015bad4c7c9e35143066c828e62`. To repeat in an isolated checkout, copy the probe into `coppermine/src/testmod/java/dev/zythis/coppermine/` for this local run only. Use a fresh disposable GameTest world and the repository’s locked test dependencies.
+
+```sh
+bash ./gradlew --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -PcopperTests --console=plain compileJava runGameTestServer -PgameTests=mill_gesture,workshop_upgrades
+```
+
+All seven required tests passed, four probes and three existing controls. Each probe starts with a separate unregistered floor anchor and a working geared mill. The Survival player uses an Engineering-fitted Omni-Tool via `gameMode.useItemOn` while crouching.
+
+- Smart mode recovered the original site, read the gravel lesson and kept the same Millstone instance.
+- Explicit Wrench mode and Ctrl each passed through the uncanceled event and performed the intended pickup in their disposable rooms. Both retained the old registration.
+- With a fitted companion selected, the unsupported assignment kept the selection and the stone. The registration remained unchanged.
+
+The probe is excluded from the shipping PR and its test counts.
