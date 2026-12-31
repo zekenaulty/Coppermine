@@ -205,13 +205,18 @@ I found no mod called just "Kingdoms". Zeke says it's probably **Tale of Kingdom
 
 5. **A working press counts by itself.** The kiln and survey are no longer needed first. Opening the freight line checks for them separately, so that step is unchanged.
 
+6. **Death location, for later.** Lumina recommends saving the last death location before Recovery is bought, separately from ordinary Return. A failed recovery keeps the destination.
+7. **The road, for later.** About 1,500 items stays an experimental target. Costs should come from what is physically built.
+
+Lumina finished the design review. The first group, covering kiln, press and sheets, is implemented on this branch for review.
+
 ## 11. Handoff for Lumina
 
 - **From Zeke:** StoneBlock 4 failed on chores and rails, not economy. Villagers, hunger and happiness are never requirements. A settlement can have no residents. Don't copy MineColonies' loop.
 - **Correction:** earlier notes grouped StoneBlock 4 with reward problems. Please separate them.
 - **Order:** Zeke put #875's first step before the road test. I'd fit the kiln rule first, since it's small, and #873 with #903 between them.
 - **Hold:** #913 until it has several routes, and #917 until its bonuses are clearly optional.
-- **Nothing here is approved for implementation.**
+- **Only the kiln, press and sheet group is approved for implementation.** Travel, workshop registration, the road and skill changes wait.
 
 ## 12. Evidence
 
