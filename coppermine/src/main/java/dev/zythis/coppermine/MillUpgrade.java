@@ -28,7 +28,7 @@ public final class MillUpgrade {
     static final String KEY = "MillUpgrade";
     public static final int FIT_PAIR = 24;
     private static final int CANCEL = 20, FINISH = 21, ALTERNATE = 22;
-    private record Offer(UUID token, UUID building, UUID attempt, BlockPos stone, String dimension, long expires, WorkshopPlan target, int stage) {}
+    private record Offer(UUID token, UUID building, UUID attempt, BlockPos stone, String dimension, long expires, WorkshopPlan target, int stage, BuildingSession.Door door) {}
     private static final Map<ServerPlayer, Offer> OFFERS = new WeakHashMap<>();
     private record Site(WorkshopLot lot, CompoundTag record, BlockEntity machine, UUID id, UUID attempt,
                         WorkshopPlan target, CompoundTag ticket) {
@@ -56,6 +56,7 @@ public final class MillUpgrade {
     }
 
     static void register(PayloadRegistrar registrar) {
+        BuildingSession.register(registrar);
         registrar.playToClient(Review.TYPE, Review.CODEC, (message, context) -> context.enqueueWork(
                 () -> dev.zythis.coppermine.client.MillUpgradeScreen.open(message.data())))
             .playToServer(Choice.TYPE, Choice.CODEC, (message, context) -> context.enqueueWork(
@@ -98,10 +99,10 @@ public final class MillUpgrade {
         return record;
     }
 
-    private static Site resolve(ServerPlayer player, BlockPos stone, String selected) {
+    private static Site resolve(ServerPlayer player, BlockPos stone, String selected, BuildingSession.Door door) {
         var level = player.serverLevel();
         var held = player.getMainHandItem();
-        if (!VillageCommissions.mayBuild(player) || !(held.is(Items.BOOK) || tool(held))
+        if (!VillageCommissions.mayBuild(player) || door == null && !(held.is(Items.BOOK) || tool(held))
                 || !player.canInteractWithBlock(stone, 1) || !level.hasChunkAt(stone)
                 || !Copperline.canUse(player, stone, InteractionHand.MAIN_HAND) || !machine(level.getBlockState(stone))
                 || level.getBlockEntity(stone) == null)
@@ -127,6 +128,8 @@ public final class MillUpgrade {
                 || record.getLong("Max") != BlockPos.asLong(box.maxX(), box.maxY(), box.maxZ()))
             return reject(player, "The workshop no longer matches its registered lot.");
         var id = record.getUUID("BuildingId");
+        if (door != null && !door.valid(player, CompletedBuilding.find(level, id)))
+            return reject(player, "Open the building again from the original entrance.");
         var ledger = VillageCommissions.ledger(player);
         var ticket = ledger.getCompound(KEY);
         String path = switch (current) {
@@ -157,18 +160,27 @@ public final class MillUpgrade {
     static CompoundTag open(ServerPlayer player, BlockPos stone) { return open(player, stone, ""); }
 
     static CompoundTag open(ServerPlayer player, BlockPos stone, String branch) {
+        return visit(player, stone, branch, null, false);
+    }
+
+    static CompoundTag visit(ServerPlayer player, BlockPos stone, String branch, BuildingSession.Door door, boolean start) {
         OFFERS.remove(player);
-        var site = resolve(player, stone, branch);
+        var site = resolve(player, stone, branch, door);
         if (site == null) return new CompoundTag();
         var level = player.serverLevel();
         var data = new CompoundTag();
         var target = site.target;
         var offer = new Offer(UUID.randomUUID(), site.id, site.attempt, stone.immutable(), dimension(player),
-            level.getGameTime() + 6000, target, site.record.getInt("Stage"));
+            level.getGameTime() + 6000, target, site.record.getInt("Stage"), door);
         boolean complete = offer.stage == 5;
         if (complete) data.putBoolean("ReadOnly", true);
         else data.putUUID("Token", offer.token);
         OFFERS.put(player, offer);
+        if (start) {
+            if (site.attempt != null || !target.branch().equals(branch) || !choose(player, new Choice(offer.token, -1)))
+                return new CompoundTag();
+            return data;
+        }
         if (offer.stage >= 3) {
             data.putUUID("Fitting", offer.token);
             data.putString("Parts", WorkshopFitting.BILL);
@@ -227,7 +239,7 @@ public final class MillUpgrade {
         var offer = OFFERS.remove(player);
         if (offer == null || !offer.token.equals(choice.token) || choice.action < -1 || choice.action > FIT_PAIR
                 || !offer.dimension.equals(dimension(player)) || player.serverLevel().getGameTime() > offer.expires) return false;
-        var site = resolve(player, offer.stone, offer.target.branch());
+        var site = resolve(player, offer.stone, offer.target.branch(), offer.door);
         if (site == null || site.record.getInt("Stage") != offer.stage || !site.id.equals(offer.building) || !Objects.equals(site.attempt, offer.attempt)
                 || site.target != offer.target) return false;
         var ledger = VillageCommissions.ledger(player);
@@ -248,7 +260,7 @@ public final class MillUpgrade {
         }
         if (offer.stage == 5) return false;
         if (choice.action == ALTERNATE)
-            return site.alternate() && !open(player, offer.stone, site.other()).isEmpty();
+            return site.alternate() && !visit(player, offer.stone, site.other(), offer.door, false).isEmpty();
         if (choice.action == CANCEL) return site.attempt != null && cancel(player);
         if (choice.action == FINISH) {
             if (site.attempt == null) return false;
@@ -263,6 +275,7 @@ public final class MillUpgrade {
             if (target.originalMill()) MillTrial.disarm(site.mill(), site.attempt);
             else WorkshopTrial.clear(level, site.lot, target, site.ticket);
             ledger.remove(KEY);
+            BuildingPlaque.update(level, CompletedBuilding.find(level, site.id));
             Copperline.say(player, WorkshopGuidance.completion(target.family(), site.record));
             return true;
         }
