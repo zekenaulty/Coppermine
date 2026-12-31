@@ -1688,6 +1688,7 @@
   "config.jade.plugin_coppermine.fuel_reserve": "Furnace compressed fuel reserve",
   "config.jade.plugin_coppermine.gate_guide": "Coppermine gate guide",
   "config.jade.plugin_coppermine.machine_readout": "Coppermine machine readout (without goggles)",
+  "config.jade.plugin_coppermine.workshop": "Workshop upgrades",
   "config.jade.plugin_coppermine.matrix_hint": "Fitted storage count hint",
   "item.coppermine.workshop_manual": "Millwright's Field Manual",
   "guide.coppermine.gate.sky_gate": "Sky Island - your team's floating home",

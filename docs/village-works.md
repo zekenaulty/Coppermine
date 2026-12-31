@@ -38,7 +38,7 @@ Start with any resident. All six tier I workshop jobs are optional. Milling, pre
 | Mixing | Leave one block between the Basin and Mechanical Mixer. Fit a small Cogwheel beside the mixer, vertical axle, and a Hand Crank underneath the cog. | Put one sand, one gravel and one clay ball in the Basin. Turn the crank to make two dirt. |
 | Sawmill | Lay a Mechanical Saw blade up with the shaft running across the entrance. Put the Hand Crank on its right and a Depot behind the saw. | Drop an oak log onto the blade, stand clear and hold use on the crank. Feed the stripped log back for planks. |
 
-**Building help.** When an Artisan builds a starter, choose the press surface yourself. Use a Depot for sheets or a Basin for compaction. Fit a heater under the mixer first if you want one. Otherwise the Artisan can fill that square with a normal floor block. A matching machine and its contents stay in place. A [mobile builder](construction-supply.md) needs a route to the site. A blocked trip brings the floor material back to the drawer. You can still install the heater yourself. Use the book to guide upgrades by hand. See [the construction checks](evidence/784-construction/README.md).
+**Building help.** When an Artisan builds a starter, choose the press surface yourself. Use a Depot for sheets or a Basin for compaction. Fit a heater under the mixer first if you want one. Otherwise the Artisan can fill that square with a normal floor block. A matching machine and its contents stay in place. A [mobile builder](construction-supply.md) needs a route to the site. A blocked trip brings the floor material back to the drawer. You can still install the heater yourself. Shift + right-click the original machine with your Omni-Tool to guide upgrades by hand. See [the construction checks](evidence/784-construction/README.md).
 
 **Which mill do I have?** New job sheets and new prints use the floor design. Spend one shaft and one plank for the extra Cogwheel. The top of the Millstone stays clear. Walk right up to the rim, even if your feet rise slightly. Use Drop (Q by default). A throw from a step away can hit the front and come back to you. Check the wheat went in before turning the crank.
 
@@ -67,11 +67,11 @@ Each completed workshop has its own ID, retained through sheet recovery. The dim
 
 ### Upgrade one mill to water power
 
-The written island guide cannot open the plan. Craft a plain book with three paper from sugar cane and one leather. See the [Sky Island wheel bill and floor feeding instructions](workshop-tiers.md#ii--replace-the-crank).
+Your Omni-Tool opens the upgrade guide in Smart mode. A plain book also works. The written island guide does not. See the [Sky Island wheel bill and floor feeding instructions](workshop-tiers.md#ii--replace-the-crank).
 
-**Crouch-use a plain book on the millstone** of your inspected milling house or completed personal copy. The eight characters at the top identify this mill. The book stays in your hand. You need Survival building access to the whole existing lot, in a world where water stays. Finish or set aside any other active blueprint first.
+At your inspected milling house or completed personal copy, **Shift + right-click the original Millstone with your Omni-Tool**. The eight characters at the top identify this mill. The same click reads the mill lessons. Check chat after closing the guide. You need Survival building access to the whole existing lot, in a world where water stays. Finish or set aside any other active blueprint first.
 
-The plan looks down from above, entrance at the bottom. Use the arrows for floor through roof. Hover a square for its position and the part it needs. **This layer** narrows the bill. **Guide layer** projects only that level in the world. **Guide all** shows every remaining change. Either guide starts the trial. Back closes the book without canceling.
+The plan looks down from above, entrance at the bottom. Use the arrows for floor through roof. Hover a square for its position and the part it needs. **This layer** narrows the bill. **Guide layer** projects only that level in the world. **Guide all** shows every remaining change. Either guide starts the trial. Back closes the guide without canceling.
 
 | Mark | What to do |
 | --- | --- |
@@ -110,9 +110,9 @@ With Create’s standard recipes, the floor mill upgrade uses **six shafts, twel
 
 Start a **fresh wheat batch** after selecting a guide. Use the single local wheel for the trial. Extra generators, unloaded power sources and an overloaded line cannot qualify. Stockpiled flour and wheat already turning when you started the guide do not count. If you replace the wheel, run another batch. You can collect finished flour immediately.
 
-Crouch-use the book again. When **Proven** appears, choose **Finish** while the drive is still running. Only this mill advances to stage II. The building ID, lot, entrance, drive position and commission history stay attached. No new job reward is paid. The Millwright's Ledger still has its own requirements for compact mills.
+Shift + right-click the Millstone with your Omni-Tool again. When **Proven** appears, choose **Finish** while the drive is still running. Only this mill advances to stage II. The building ID, lot, entrance, drive position and commission history stay attached. No new job reward is paid. The Millwright's Ledger still has its own requirements for compact mills.
 
-You can save mid-build. Reopen the book to see what remains. **Cancel** leaves every block and item in place and discards the trial. If you cannot reach the millstone, use `/coppermine village board recover`. Restart with the book and a fresh wheat batch. A canceled guide never releases the workshop's lot.
+You can save mid-build. Reopen the guide to see what remains. **Cancel** leaves every block and item in place and discards the trial. If you cannot reach the millstone, use `/coppermine village board recover`. Restart with your Omni-Tool and a fresh wheat batch. A canceled guide never releases the workshop's lot.
 
 ## The village noticeboard
 

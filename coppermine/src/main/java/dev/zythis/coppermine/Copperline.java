@@ -248,7 +248,9 @@ public class Copperline {
         var block=l.getBlockState(at);
         // The Omni-Tool is also a wrench: it inspects only a station or kiln proper, so other barrels and furnaces still turn.
         boolean omni=OmniTool.usable(s);
+        // Only a registered workshop changes the Omni-Tool's normal Create action.
         return (s.is(Items.BOOK) && MillUpgrade.machine(block))
+            || (omni && MillUpgrade.machine(block) && l instanceof ServerLevel server && !MillUpgrade.registered(server, at).isEmpty())
             || (s.is(IntegrationContent.TRANSIT_NODE.get())&&StationEndpoint.isBlock(block))
             || (inspector(s) && (HydraulicCommission.target(block)
             || block.is(Blocks.FURNACE) && (!omni || l instanceof ServerLevel sl && kilnShape(sl,at) || l.isClientSide && l.getBlockState(at.below()).is(Blocks.HOPPER))
@@ -275,7 +277,11 @@ public class Copperline {
         ServerLevel l=p.serverLevel();
         if (!l.hasChunkAt(at) || !canUse(p,at,hand)) {say(p,"You cannot work on that block here.");return;}
         ItemStack s=p.getItemInHand(hand);
-        if (s.is(Items.BOOK) && MillUpgrade.machine(l.getBlockState(at))) {
+        if (MillUpgrade.machine(l.getBlockState(at)) && (s.is(Items.BOOK)
+                || MillUpgrade.tool(s) && !MillUpgrade.registered(l, at).isEmpty())) {
+            // A mill inspection still reads both lessons, including for a visitor who cannot upgrade.
+            if (MillUpgrade.tool(s) && l.getBlockEntity(at) instanceof com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity mill)
+                readMillstone(p, at, mill);
             MillUpgrade.open(p, at);
             return;
         }

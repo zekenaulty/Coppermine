@@ -85,7 +85,7 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height, boolea
     }
 
     /** Commit only at paid inspection or successful personal completion. No rewards or plot credit here. */
-    void record(ServerPlayer player, VillageBlueprint plan, CompoundTag project, String village) {
+    String record(ServerPlayer player, VillageBlueprint plan, CompoundTag project, String village) {
         var ticket = project.getCompound(Blueprints.PAPER);
         var id = ticket.hasUUID(ID) ? ticket.getUUID(ID) : UUID.randomUUID();
         var data = new CompoundTag();
@@ -107,9 +107,8 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height, boolea
         data.putLong("Min", BlockPos.asLong(box.minX(), box.minY(), box.minZ()));
         data.putLong("Max", BlockPos.asLong(box.maxX(), box.maxY(), box.maxZ()));
         VillageCommissions.Villages.in(player.serverLevel()).establish(id, data);
-        Copperline.say(player, "Crouch-use a book on the " + MillUpgrade.machineName(plan)
-            + " for the water drive and later upgrades.");
         Copperline.say(player, "Workshop established. Its 9×9 expansion lot is reserved against other workshops and commissions.");
+        return WorkshopGuidance.completion(plan, data);
     }
 
     static boolean intersects(CompoundTag data, Set<Long> positions) {

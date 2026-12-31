@@ -5,6 +5,8 @@ import com.simibubi.create.content.equipment.goggles.GogglesItem;
 import dev.zythis.coppermine.GardenPotBlock;
 import dev.zythis.coppermine.GardenPotEntity;
 import dev.zythis.coppermine.TieredStorageEntity;
+import dev.zythis.coppermine.WorkshopGuidance;
+import net.minecraft.server.level.ServerPlayer;
 import java.util.ArrayList;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
@@ -39,6 +41,11 @@ import snownee.jade.api.config.IPluginConfig;
 public final class CopperlineJade implements IWailaPlugin {
     @Override public void register(IWailaCommonRegistration r){
         r.registerBlockDataProvider(FuelReserve.INSTANCE,AbstractFurnaceBlockEntity.class);
+        r.registerBlockDataProvider(Workshop.INSTANCE,com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity.class);
+        r.registerBlockDataProvider(Workshop.INSTANCE,com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity.class);
+        r.registerBlockDataProvider(Workshop.INSTANCE,com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity.class);
+        r.registerBlockDataProvider(Workshop.INSTANCE,com.simibubi.create.content.kinetics.saw.SawBlockEntity.class);
+        r.registerBlockDataProvider(Workshop.INSTANCE,com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity.class);
     }
     @Override public void registerClient(IWailaClientRegistration r){
         r.registerBlockComponent(Pot.INSTANCE,GardenPotBlock.class);
@@ -46,6 +53,26 @@ public final class CopperlineJade implements IWailaPlugin {
         r.registerBlockComponent(Gates.INSTANCE,Block.class);
         r.registerBlockComponent(FuelReserve.INSTANCE,AbstractFurnaceBlock.class);
         r.registerBlockComponent(MatrixHint.INSTANCE,Block.class);
+        r.registerBlockComponent(Workshop.INSTANCE,Block.class);
+    }
+
+    enum Workshop implements IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
+        INSTANCE;
+        @Override public ResourceLocation getUid() { return ResourceLocation.fromNamespaceAndPath("coppermine", "workshop"); }
+        @Override public void appendServerData(CompoundTag data, BlockAccessor at) {
+            if (!(at.getPlayer() instanceof ServerPlayer player) || player.level() != at.getLevel()) return;
+            var lines = WorkshopGuidance.targeting(player, at.getPosition());
+            if (lines.isEmpty()) return;
+            data.putLong("WorkshopAnchor", at.getPosition().asLong());
+            data.putString("WorkshopHint", String.join("\n", lines));
+        }
+        @Override public void appendTooltip(ITooltip tip, BlockAccessor at, IPluginConfig config) {
+            var data = at.getServerData();
+            if (!data.contains("WorkshopHint") || data.getLong("WorkshopAnchor") != at.getPosition().asLong()) return;
+            var lines = data.getString("WorkshopHint").split("\n");
+            for (int i = 0; i < lines.length; i++)
+                tip.add(Component.literal(lines[i]).withStyle(i == 0 ? ChatFormatting.GOLD : ChatFormatting.AQUA));
+        }
     }
 
     /** Jade sees one ordinary stack per occupied cell. Do not present that preview as a stock count. */

@@ -15,9 +15,11 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
@@ -72,24 +74,16 @@ public final class MillUpgrade {
             || AllBlocks.MECHANICAL_MIXER.has(state) || AllBlocks.MECHANICAL_SAW.has(state) || AllBlocks.ENCASED_FAN.has(state);
     }
 
-    static String machineName(VillageBlueprint family) {
-        return switch (family) {
-            case MILL_HOUSE -> "millstone";
-            case PRESS_HOUSE -> "press";
-            case MIX_HOUSE -> "mixer";
-            case SAWMILL -> "saw";
-            case WASH_HOUSE, BLAST_HOUSE -> "fan";
-            default -> throw new IllegalArgumentException("Not a workshop");
+    static boolean tool(ItemStack stack) {
+        if (!OmniTool.usable(stack)) return false;
+        return switch (OmniTool.mode(stack)) {
+            case WRENCH, SURVEY_CORD, SURVEY_COMPASS -> false;
+            default -> true;
         };
     }
 
-    private static Site resolve(ServerPlayer player, BlockPos stone, String selected) {
-        var level = player.serverLevel();
-        if (!VillageCommissions.mayBuild(player) || !player.getMainHandItem().is(Items.BOOK)
-                || !player.canInteractWithBlock(stone, 1) || !level.hasChunkAt(stone)
-                || !Copperline.canUse(player, stone, InteractionHand.MAIN_HAND) || !machine(level.getBlockState(stone))
-                || level.getBlockEntity(stone) == null)
-            return reject(player, "Use a plain book beside your original machine in Survival.");
+    static CompoundTag registered(ServerLevel level, BlockPos stone) {
+        if (!level.hasChunkAt(stone) || !machine(level.getBlockState(stone))) return new CompoundTag();
         var registry = VillageCommissions.Villages.in(level);
         var state = level.getBlockState(stone);
         var family = AllBlocks.MILLSTONE.has(state) ? VillageBlueprint.MILL_HOUSE
@@ -101,9 +95,23 @@ public final class MillUpgrade {
             family = VillageBlueprint.BLAST_HOUSE;
             record = registry.workshopAt(stone, family);
         }
+        return record;
+    }
+
+    private static Site resolve(ServerPlayer player, BlockPos stone, String selected) {
+        var level = player.serverLevel();
+        var held = player.getMainHandItem();
+        if (!VillageCommissions.mayBuild(player) || !(held.is(Items.BOOK) || tool(held))
+                || !player.canInteractWithBlock(stone, 1) || !level.hasChunkAt(stone)
+                || !Copperline.canUse(player, stone, InteractionHand.MAIN_HAND) || !machine(level.getBlockState(stone))
+                || level.getBlockEntity(stone) == null)
+            return reject(player, "In Survival, stand beside your original machine with a working Omni-Tool in Smart mode or a plain book.");
+        var registry = VillageCommissions.Villages.in(level);
+        var record = registered(level, stone);
         if (record.isEmpty()) return reject(player, "Use the original machine of a finished job or personal workshop.");
         if (!record.hasUUID("Builder") || !record.getUUID("Builder").equals(player.getUUID()))
             return reject(player, "Only the builder can upgrade this workshop.");
+        var family = VillageBlueprint.valueOf(record.getString("Family"));
         int current = record.getInt("Stage");
         String branch = record.getString("Branch");
         var facing = Direction.byName(record.getString("Facing"));
@@ -208,7 +216,7 @@ public final class MillUpgrade {
                 : !active ? "Start a guide to count a new batch of wheat."
                 : !WaterMillPlan.ready(level, site.lot) ? "Build by hand. Check the marked spaces."
                 : !MillTrial.powered(site.mill(), site.lot) ? "Check flow, load and wheel-only power."
-                : "Mill fresh wheat, then use the book again.";
+                : "Mill fresh wheat, then reopen upgrades on the Millstone.";
         } else {
             boolean armed = active && site.ticket.hasUUID(WorkshopTrial.KEY);
             String problem = active ? WorkshopTrial.check(level, site.lot, target, !armed) : "";
@@ -221,6 +229,8 @@ public final class MillUpgrade {
                 status = "Production verified. Choose Finish to advance this workshop.";
             }
         }
+        if (!active && !complete)
+            status = WorkshopGuidance.benefit(target.family(), target.stage(), target.branch()) + " " + status;
         data.putString("Status", status);
         if (player.connection != null && player.connection.getConnection().channel() != null)
             PacketDistributor.sendToPlayer(player, new Review(data));
@@ -259,7 +269,7 @@ public final class MillUpgrade {
             String issue = WorkshopTrial.check(level, site.lot, target, true);
             if (!issue.isEmpty()) { Copperline.say(player, issue); return false; }
             WorkshopTrial.arm(level, site.lot, target, site.ticket);
-            Copperline.say(player, "Test started. Run a fresh batch, then check the book.");
+            Copperline.say(player, "Test started. Run a fresh batch, then reopen upgrades on the original machine.");
             return true;
         }
         if (choice.action == FINISH) {
@@ -268,7 +278,7 @@ public final class MillUpgrade {
                 : WorkshopTrial.check(level, site.lot, target, false).isEmpty()
                     && WorkshopTrial.remaining(level, site.lot, target, site.ticket).isEmpty();
             if (!complete) {
-                Copperline.say(player, "Check the installation and fresh production in the book.");
+                Copperline.say(player, "Check the installation and fresh production in the upgrade guide.");
                 return false;
             }
             site.record.putString("Branch", target.branch());
@@ -277,7 +287,7 @@ public final class MillUpgrade {
             if (target.originalMill()) MillTrial.disarm(site.mill(), site.attempt);
             else WorkshopTrial.clear(level, site.lot, target, site.ticket);
             ledger.remove(KEY);
-            Copperline.say(player, target.plan().title() + " · Tier " + target.stage() + " complete. The original lot stays in service.");
+            Copperline.say(player, WorkshopGuidance.completion(target.family(), site.record));
             return true;
         }
         if (choice.action >= site.lot.height()) return false;
@@ -296,7 +306,8 @@ public final class MillUpgrade {
             if (target.originalMill()) MillTrial.arm(site.mill(), site.lot, plan.getUUID("Copy"));
         }
         plan.putInt("Layer", choice.action);
-        Copperline.say(player, target.plan().title() + " · Use the book again to check progress or change layers.");
+        Copperline.say(player, target.plan().title() + " · Shift + right-click the original "
+            + WorkshopGuidance.machine(target.family()) + " with your Omni-Tool to check progress or change layers.");
         return true;
     }
 
@@ -319,7 +330,7 @@ public final class MillUpgrade {
         }
         OFFERS.remove(player);
         ledger.remove(KEY);
-        Copperline.say(player, "Workshop guide canceled. Your lot, blocks and goods stay put. Reopen with a book.");
+        Copperline.say(player, "Workshop guide canceled. Your lot, blocks and goods stay put. Shift + right-click the original machine with your Omni-Tool to reopen.");
         return true;
     }
 }
