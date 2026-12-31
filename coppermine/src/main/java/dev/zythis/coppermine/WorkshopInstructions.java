@@ -143,6 +143,8 @@ final class WorkshopInstructions {
     }
 
     private static void water(ListTag out, VillageBlueprint family, boolean floorMill) {
+        if (family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE)
+            add(out, "Before the retrofit, crouch and hold Use on the Hand Crank to blow toward the Depot.");
         add(out, "Use a pick or crouch-use a Create wrench to take off just the Hand Crank.");
         String flow = switch (family) {
             case MILL_HOUSE -> {

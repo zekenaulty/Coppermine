@@ -4,7 +4,6 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.simibubi.create.content.kinetics.deployer.DeployerBlockEntity;
 import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
-import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -71,32 +70,39 @@ final class WorkshopClockmaker {
 
     /** Installation check only. The lever can pause the hand while the shared axle keeps turning. */
     static boolean ready(ServerLevel level, WorkshopLot lot) {
-        for (var cell : plan().oriented(lot.forward())) {
+        return issue(level, lot).isEmpty();
+    }
+
+    static String issue(ServerLevel level, WorkshopLot lot) {
+        var cells = plan().oriented(lot.forward());
+        for (var cell : cells) {
             var pos = lot.ground().offset(cell.offset());
-            if (!level.hasChunkAt(pos) || !cell.matches(level, pos)) return false;
+            if (!level.hasChunkAt(pos)) return "Load the bench at " + pos.toShortString() + ".";
+            if (!cell.matches(level, pos)) return pos.toShortString() + " · " + cell.guide(level, pos);
         }
-        if (!WorkshopDrive.issue(level, lot, VillageBlueprint.PRESS_HOUSE).isEmpty()) return false;
-        var wheelAt = lot.local(5, 2, 2);
+        var drive = WorkshopDrive.issue(level, lot, VillageBlueprint.PRESS_HOUSE);
+        if (!drive.isEmpty()) return drive;
         var pressAt = WorkshopPlan.anchor(lot, VillageBlueprint.PRESS_HOUSE);
-        if (!level.hasChunkAt(wheelAt) || !level.hasChunkAt(pressAt)
-                || !(level.getBlockEntity(wheelAt) instanceof KineticBlockEntity wheel)
-                || !WorkshopDrive.generator(wheel)
-                || !(level.getBlockEntity(pressAt) instanceof MechanicalPressBlockEntity press)
-                || !HydraulicCommission.running(press)
-                || !(level.getBlockEntity(lot.local(4, 3, 6)) instanceof DeployerBlockEntity hand)
-                || !HydraulicCommission.running(hand) || !HydraulicCommission.sourcesVisible(hand)) return false;
-        var net = hand.getOrCreateNetwork();
-        return net.sources.size() == 1 && net.sources.containsKey(wheel) && net.members.containsKey(press)
-            && net.members.containsKey(hand) && net.getActualCapacityOf(wheel) > 0;
+        var handAt = lot.local(4, 3, 6);
+        if (!(level.getBlockEntity(pressAt) instanceof MechanicalPressBlockEntity press)
+                || !(level.getBlockEntity(handAt) instanceof DeployerBlockEntity hand)
+                || !HydraulicCommission.running(hand) || hand.getOrCreateNetwork() != press.getOrCreateNetwork()
+                || !press.getOrCreateNetwork().members.containsKey(hand))
+            return "Connect the hand at " + handAt.toShortString() + " to the press hub.";
+        for (var cell : cells) if (cell.drive() != null && AllBlocks.SHAFT.has(cell.sample())) {
+            var problem = WorkshopDrive.shaftIssue(level, lot.ground().offset(cell.offset()), cell, hand);
+            if (!problem.isEmpty()) return problem;
+        }
+        return "";
     }
 
     static List<String> steps() {
         return List.of(
-            "Keep the press and hub. Stand behind the wheel on the right side of the lot.",
+            "Keep the press and hub. Stand behind the hub on the right side of the lot.",
             "Build the upright and cap. Hang a Deployer facing down. Its axle runs across the doorway.",
             "Put a Depot two below the hand. Keep one air gap. Set the lever on its post and switch it ON to pause.",
             "Fit the small cog right of the hand. The large cog sits one lower and one toward the street.",
-            "Fit a horizontal Gearbox right of the large cog. Run two Shafts toward the street.",
+            "Fit a horizontal Gearbox right of the large cog. Run two Shafts toward the street. Point any Compound HIGH toward the rear.",
             "Connect last with a horizontal Gearbox on the hub's outer face. Check the hand turns. Stock speed is 16 RPM.",
             "Stop the supply barrel. Empty the Basin and swap it for the original Depot if needed. Keep the exit filtered to Copper Sheet.",
             "Press a gold ingot into a Golden Sheet. Put just that sheet on the bench Depot.",

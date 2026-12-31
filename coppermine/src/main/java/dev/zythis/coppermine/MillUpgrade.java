@@ -196,9 +196,9 @@ public final class MillUpgrade {
             var steps = new net.minecraft.nbt.ListTag();
             for (var step : WorkshopClockmaker.steps()) steps.add(net.minecraft.nbt.StringTag.valueOf(step));
             bench.put("Steps", steps);
-            bench.putString("Status", WorkshopClockmaker.ready(level, site.lot)
-                ? "Bench powered. See How to for the five assembly rounds."
-                : "Optional side bench. Follow this plan by hand. Your tier and current guide stay put.");
+            String issue = WorkshopClockmaker.issue(level, site.lot);
+            bench.putString("Status", issue.isEmpty()
+                ? "Bench powered. See How to for the five assembly rounds." : "Optional bench · " + issue);
             data.put("Bench", bench);
         }
         boolean active = site.attempt != null;

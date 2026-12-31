@@ -152,9 +152,8 @@ final class WorkshopDrive {
         for (var cell : line.oriented(lot)) {
             if (cell.drive() == null || !AllBlocks.SHAFT.has(cell.sample())) continue;
             var pos = lot.ground().offset(cell.offset());
-            if (!level.hasChunkAt(pos) || !(level.getBlockEntity(pos) instanceof KineticBlockEntity part)
-                    || !net.members.containsKey(part) || !pos.relative(cell.drive().high().getOpposite()).equals(part.source))
-                return "Reconnect " + pos.toShortString() + " · " + cell.guide(level, pos);
+            String problem = shaftIssue(level, pos, cell, machine);
+            if (!problem.isEmpty()) return problem;
         }
         if (!machine.isSpeedRequirementFulfilled())
             return family == VillageBlueprint.MIX_HOUSE ? "Too slow. Gear the Mixer up to at least 32 RPM."
@@ -170,6 +169,16 @@ final class WorkshopDrive {
                     || fan.getAirFlowDirection() != toward) return reverse(source, "Blow " + toward.getName());
             if (!WorkshopFanDrive.safe(level, lot, family)) return "Check the guarded air path through to the Depot.";
         }
+        return "";
+    }
+
+    // The side bench and kiln interlock also inspect the line outside a full guide survey.
+    static String shaftIssue(ServerLevel level, BlockPos pos, ConstructionPlan.Cell cell, KineticBlockEntity machine) {
+        if (!level.hasChunkAt(pos)) return "Load the shaft at " + pos.toShortString() + ".";
+        if (!cell.matches(level, pos) || !(level.getBlockEntity(pos) instanceof KineticBlockEntity part)
+                || !machine.getOrCreateNetwork().members.containsKey(part)
+                || !pos.relative(cell.drive().high().getOpposite()).equals(part.source))
+            return "Reconnect " + pos.toShortString() + " · " + cell.guide(level, pos);
         return "";
     }
 

@@ -3,6 +3,7 @@ package dev.zythis.coppermine;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.deployer.DeployerBlockEntity;
+import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import java.util.HashSet;
 import java.util.List;
@@ -163,7 +164,26 @@ public final class WorkshopClockmakerGameTests {
                     }
                 });
         }
-        sequence.thenExecute(() -> shops.forEach(Bench::running)).thenSucceed();
+        sequence.thenExecute(() -> shops.forEach(Bench::running));
+        if (geared) {
+            // A backwards box is still a running reduction gear. Do not bless a mismatched press via the bench.
+            var b = shops.getFirst();
+            var shaft = b.lot.local(4, 2, 2);
+            var level = h.getLevel();
+            var press = (MechanicalPressBlockEntity) level.getBlockEntity(WorkshopPlan.anchor(b.lot, PRESS));
+            sequence.thenExecute(() -> level.removeBlock(shaft, false))
+                .thenWaitUntil(() -> h.assertTrue(press.getSpeed() == 0, "shaft removal"))
+                .thenExecute(() -> level.setBlockAndUpdate(shaft, CompoundGearboxContent.TIERS.getFirst().get()
+                    .defaultBlockState().setValue(BlockStateProperties.FACING, Direction.WEST)))
+                .thenWaitUntil(() -> h.assertTrue(Math.abs(press.getSpeed()) == 8 && Math.abs(b.hand.getSpeed()) == 64,
+                    "press and hand must both be turning"))
+                .thenExecute(() -> {
+                    String problem = WorkshopClockmaker.issue(level, b.lot);
+                    h.assertTrue(problem.contains("HIGH east") && problem.contains(shaft.toShortString()),
+                        "bench accepted a backwards press gear " + problem);
+                });
+        }
+        sequence.thenSucceed();
     }
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 700)
