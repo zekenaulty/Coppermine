@@ -1,5 +1,6 @@
 """Synthetic oak, model and CLI controls. No private master or provider needed."""
 from hashlib import sha256
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -117,6 +118,44 @@ class CogPack(unittest.TestCase):
                         self.pack(n, self.other)
                     self.assertFalse(self.archive.exists())
                     target.unlink()
+
+    def check_sidecar(self, size):
+        self.cog.parent.mkdir(parents=True)
+        meta = self.cog.with_suffix(".png.mcmeta")
+        meta.write_bytes(b'{"animation":{"frametime":2}}')
+        with self.assertRaisesRegex(ValueError, "Stale small cog metadata"):
+            self.pack(size, cog.NAME)
+        self.assertFalse(self.archive.exists())
+        meta.unlink()
+        self.assertEqual(self.pack(size, cog.NAME), 0)
+        with ZipFile(self.archive) as archive:
+            self.assertNotIn(cc.Sources.entry(cog.NAME) + ".mcmeta", archive.namelist())
+
+    def test_new_painting_rejects_stale_animation(self):
+        self.check_sidecar(16)
+
+    def test_unqualified_128_rejects_stale_animation(self):
+        self.pin()
+        self.check_sidecar(128)
+
+    def test_other_style_rejects_stale_animation(self):
+        self.pin()
+        record = self.path.with_suffix(".json")
+        data = json.loads(record.read_text())
+        data["style"] = "other"
+        record.write_text(json.dumps(data))
+        self.check_sidecar(32)
+
+    def test_ordinary_still_keeps_current_provider_metadata(self):
+        key = cc.Sources.entry(cog.NAME) + ".mcmeta"
+        current = b'{"texture":{"blur":true}}'
+        with ZipFile(self.root / "fixture.jar", "a") as jar:
+            jar.writestr(key, current)
+        self.cog.parent.mkdir(parents=True)
+        self.cog.with_suffix(".png.mcmeta").write_bytes(b'{"animation":{}}')
+        self.assertEqual(self.pack(16, cog.NAME), 0)
+        with ZipFile(self.archive) as archive:
+            self.assertEqual(archive.read(key), current)
 
     def test_role_provider_model_and_record(self):
         self.pin()

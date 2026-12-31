@@ -53,6 +53,7 @@ From `scripts`, run `python -m art.cog_faces MODEL.json BEFORE.png AFTER.png` fo
 To distinguish painted trim from filtering, replace the surroundings of a single island with its own replicated boundary in a scratch copy, then repeat the same reduction and sharpening. Here the bright stroke survived, but the green cast weakened. The [comparison](https://github.com/zekenaulty/Coppermine/issues/893#issuecomment-8240131262) led to a local wood extension and separate reduction of four islands. The packer applies it only to the pinned guided painting at 16×, 32× and 64×. A new painting needs its own visual check. The ordinary 128× output remains unqualified. Confirm stopped and turning views in game.
 
 **Open:**
+- **UV rotation:** `Sources.regions` can describe turns, but the guided region legend still uses the default that omits them. Show rotations for other assets too. The small cog brief covers its own perpendicular bar only.
 - **Unnamed elements:** these appear as "part". Their meaning has to come from the description.
 - **A machinery default:** if the cogs come out right, regions may become the default for guided machinery faces. The pole (17 regions) and the press side would benefit.
 

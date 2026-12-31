@@ -3433,8 +3433,15 @@ def pack(args):
                                 None if getattr(args, "zip", None) else args.only)
     if getattr(args, "zip", None):
         cog = out / Sources.entry(small_cog.NAME)
-        if small_cog.NAME not in fresh_stills and (cog.exists() or cog.with_suffix(".png.mcmeta").exists()):
+        sidecar = cog.with_suffix(".png.mcmeta")
+        if small_cog.NAME not in fresh_stills and (cog.exists() or sidecar.exists()):
             raise ValueError("Stale small cog in ZIP folder. Rebuild it or use a fresh folder.")
+        # A fresh PNG says nothing about a sidecar left by a previous build.
+        # Ordinary stills may carry the provider's exact non-animation metadata.
+        if small_cog.NAME in fresh_stills:
+            actual = sidecar.read_bytes() if sidecar.exists() else None
+            if actual != sources.read(small_cog.NAME, ".mcmeta"):
+                raise ValueError("Stale small cog metadata in ZIP folder")
         # The four static consumers cannot carry metadata. A leftover sheet has
         # no proof of edition or style, even when no reviewed repair applies.
         # Fresh ordinary 128px and alternate-style stills keep their own bytes.
