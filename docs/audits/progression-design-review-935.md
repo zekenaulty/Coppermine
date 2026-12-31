@@ -11,11 +11,11 @@ Research and recommendations only. Nothing in the game changed.
 
 1. **The strongest travel powers are free, and weak ones cost XP.** Going home from anywhere and random teleport cost nothing from the first minute. Gather, Familiar, Trail and Wayback cost 3,072 XP, a third of General, and equipment or the map already does most of their work.
 2. **`/back` doesn't exist.** It is the best new purchase available: you already want it, it is typed once per expedition, and Wayback's buyers can be given it.
-3. **Leave the shop alone.** I tested Zeke's question, "what harm would a restriction prevent?", and found none worth a rule. A player who mines all day and spends it all at Ada's skips no required discovery and can't make XP run by itself. Section 6 withdraws the restriction I had drafted.
+3. **Leave the shop alone.** I tested Zeke's question, "what harm would a restriction prevent?", and found none worth a rule on Easy or Normal. A player who mines all day and spends it all at Ada's skips no required discovery. Expert has one open question about raw materials. Section 6 withdraws the restriction I had drafted.
 4. **General runs out quickly because XP income grows about 18-fold while its prices stay fixed.** More perks would only postpone that. XP needs one use that stays interesting, and my candidate is choosing enchantments you have already earned.
 5. **The wand's lesson is visible steps, not "use it more".** It has three sizes and you see each one. Nineteen masteries in the skill trees do the opposite: endless ranks, each smaller than the last, and most too small to notice.
 
-**A correction to my own report.** In #896 I called General "the best-designed tree" and rated Gather, Trail and Wayback Good. I had checked that they visibly work, not whether anyone would choose to use them. By that test they fail. In #897 I also called the shop's copper rate a problem. It is a high rate, and that alone isn't harm.
+**A correction to my own report.** In #896 I called General "the best-designed tree" and rated Gather, Trail and Wayback Good. I had checked that they visibly work, not whether anyone would choose to use them. By that test they fail. In #879 and #897 I also treated the shop's high rate as a problem in itself. That alone isn't harm.
 
 ## 2. What should you keep if you lose everything?
 
@@ -160,7 +160,7 @@ Forge income alone, with a quarter of play at the forge and equipment that keeps
 | 10 hours | 121,000 | Automation running. XP is no longer scarce |
 | 20 hours | 325,000 | Mature settlement |
 
-**This is a high estimate.** The one matching live reading was 236 XP a minute at Mining 5 on Expert; the model gives about 390. At that lower pace, allow nearly double the times. At a tenth of play rather than a quarter, two hours earn 2,200. Contracts, harvests and building are left out and would add XP.
+**How far to trust this.** The rate model holds up against the one live reading I have: 236 XP a minute at Mining 5 with an iron pickaxe and no talents (#879 audit, revision `2b731895`), where the same formula gives 224. The table assumes better tools and talents, about 390 at that rank. A player still on an iron pickaxe should expect nearly double the times. At a tenth of play rather than a quarter, two hours earn 2,200. Contracts, harvests and building are left out and would add XP.
 
 Earning is manual. Workers' mining gives you no XP, and overflow recycling pays at most 12 a minute **[Code]**.
 
@@ -195,10 +195,13 @@ Take a player who mines at the Cobbleforge all day and spends everything at Ada'
 |---|---|---|
 | Skipping a required discovery | Coppermine's own machines unlock only after you've made that machine **[Code]**. A few basic Create parts, such as the Drill and Saw, unlock from an earlier step or skill rank. Casings need Building 3 and one you've held. Expert and Extreme also demand personal production, and don't sell most machines | **No** |
 | A loop that funds itself | One exists: buy cobblestone, sift it by hand, earn back more than it cost. It nets at most 88 XP a minute at Mining 10; the forge pays 1,429 **[Estimate]** | **Exists, harmless.** It pays a sixteenth of ordinary mining |
-| XP without playing | Workers' mining pays you nothing. Overflow recycling pays at most 12 a minute **[Code]** | **No**, with one gap: I didn't test how long someone can simply hold the mine button at a forge |
+| XP without playing | Workers' mining pays you nothing. Overflow recycling pays at most 12 a minute **[Code]**. But holding one button at a forge earned 2,444 XP in 15 minutes **[Live, #879, with an unbreakable test pickaxe]** | **Partly open.** It needs a player present, but perhaps not a player watching. A normal tool wears out; how soon that ends it is untested |
+| Undercutting Expert's own goals | Expert holds back personal diamond finds until Mining 15, yet Ada sells unlimited diamonds and raw metals after the first one, for 72 XP a diamond **[Live, #879]** | **The one real conflict.** See below |
 | Goods with no use | Ada doesn't buy anything back. The stockpile becomes machines, gear, buildings or gifts | **No** |
 | Spoiling it for others on a server | A rank 6 miner could supply about 3,800 casings an hour. That helps a settlement. It might disappoint someone whose pride is the casing line | **Possible, unobserved.** For players to settle, not a price rule |
 | Friends skipping discovery | On Easy and Normal, being handed an item counts as obtaining it, so it unlocks Ada's offer | Ordinary cooperation. Expert and Extreme still require their own production |
+
+**The Expert question.** In #879 I suggested that Expert ask for some personal production before selling raw metals and diamonds, as it already does for casings. By your test I no longer recommend it by default. The player has already made the discovery; what they skip is running the line again. It matters only if Expert is meant to promise "your factory supplies your metal". If it is, that is a rule for Expert alone and should be stated to players. Easy and Normal need nothing.
 
 **And where would we send them?** If they never wanted machines, a higher price doesn't lead to a factory. It leads to the same forge for longer. That adds repetition, which is what the shop exists to remove.
 
@@ -276,7 +279,7 @@ mcMMO readies its mining ability with a right-click and a hit, not a command, ac
 | Idea | Test | Drop it if |
 |---|---|---|
 | Return | One evening of normal expeditions with Return in a test build | You use it on fewer than half your trips home, or mainly to haul |
-| Holding the mine button | Hold it at a forge for 15 minutes without looking | Not a feature test: if it runs untended, unattended XP needs its own look |
+| Mining without watching | Hold the button at a forge with an ordinary Omni-Tool and see when wear or hunger stops it | Not a feature test: if it runs for an hour untended, treat unattended XP as its own fault and leave prices alone |
 | Growing breath | One Ocean start, first two hours | You buy Water Breathing before the second step |
 | Retiring Gather and Trail | Turn them off for three sessions, note each time you miss them | You miss either twice |
 | The shop needs no restriction | Play as a dedicated miner for one evening, spending everything. Note what you did with the goods and when you stopped enjoying it | You find a loop, a skipped discovery, or a server-mate whose work lost its point |
@@ -300,6 +303,7 @@ mcMMO readies its mining ability with a right-click and a hit, not a command, ac
 
 - **State:** research complete. Branch `claude/kind-cori-chj5pp`, no PR. No gameplay file changed.
 - **Read first:** sections 1, 5 and 6. Then settle the decisions on #935 with Zeke.
+- **Open conflict:** Expert's raw materials at Ada's (section 6). It needs Zeke's intent, not a calculation.
 - **Challenge me on:** retiring Gather (his frustration may be with the command, not the ability), keeping unlimited breathing as a personal power, and my finding that the shop needs no restriction. The strongest counterargument would be an observed player whose enjoyment it damaged.
 - **If approved, smallest first:** short `/home`; Return with Wayback's migration; retire the command perks with refunds; growing breath; prices at the Project Table. Each stands alone.
 - **Don't start from this:** any shop restriction, home relocation, freight or enchanting. Each still needs a decision or an audit.
