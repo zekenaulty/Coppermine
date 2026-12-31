@@ -25,6 +25,21 @@ def art(colour):
     return cell
 
 
+class BeltEditionTest(unittest.TestCase):
+    def test_only_pinned_study_inherits_128(self):
+        row = dict(painted_item=dict(original=sprites.OPEN_BEND, pixels=sprites.OPEN_PIXELS))
+        pin = sprites.digest(json.dumps(row["painted_item"], sort_keys=True).encode())
+        with patch.object(sprites, "OPEN_RECEIPT", pin):
+            for size in sprites.SIZES:
+                self.assertEqual(sprites.inherit_belt(sprites.BELT, row, size), size == 128)
+            self.assertFalse(sprites.inherit_belt(sprites.OAK_DOOR, row, 128))
+            self.assertFalse(sprites.inherit_belt(sprites.BELT, {}, 128))
+            for key in ("original", "pixels"):
+                stale = dict(painted_item=row["painted_item"] | {key: "stale"})
+                with self.assertRaisesRegex(ValueError, "Stale"):
+                    sprites.inherit_belt(sprites.BELT, stale, 128)
+
+
 class SpriteTest(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()

@@ -28,7 +28,7 @@ import static net.minecraft.core.Direction.*;
 public final class ArtisanSupplyLineGameTests {
     private static final ResourceLocation CASING = ResourceLocation.parse("create:item_application/andesite_casing_from_log");
 
-    /** Stage a real automatic sawmill, one conduit, a powered Artisan and exactly one alloy. */
+    /** Stage a real automatic sawmill, one conduit, a powered Artisan and the staged input for the chosen cut. */
     private static final class Mill {
         final GameTestHelper h;
         final ServerLevel level;
@@ -43,12 +43,14 @@ public final class ArtisanSupplyLineGameTests {
         final ItemStack log = new ItemStack(Items.OAK_LOG);
         final ItemStack casing = AllBlocks.ANDESITE_CASING.asStack();
 
-        Mill(GameTestHelper h) {
+        Mill(GameTestHelper h) { this(h, false); }
+
+        Mill(GameTestHelper h, boolean planks) {
             this.h = h;
             level = h.getLevel();
             var lot = WorkshopLot.of(VillageBlueprint.SAWMILL, h.absolutePos(new BlockPos(11,1,7)), SOUTH);
             line = WorkshopStreetGameTests.install(h, lot, VillageBlueprint.SAWMILL,
-                    VillageBlueprint.DEPOT.reward.get(), Items.STRIPPED_OAK_LOG);
+                    VillageBlueprint.DEPOT.reward.get(), planks ? Items.OAK_PLANKS : Items.STRIPPED_OAK_LOG);
             saw = (SawBlockEntity)level.getBlockEntity(lot.local(1,1,2));
             depot = (DepotBlockEntity)level.getBlockEntity(lot.local(1,1,3));
             var pipe = line.goods().getBlockPos().south();
@@ -64,11 +66,11 @@ public final class ArtisanSupplyLineGameTests {
             table = (ProjectTableEntity)level.getBlockEntity(target);
             angus = ArtisanGolemGameTests.artisan(h, table, WEST);
             angus.tool.setStackInSlot(0, new ItemStack(Items.IRON_AXE));
-            put(table, AllItems.ANDESITE_ALLOY.asStack());
+            if (!planks) put(table, AllItems.ANDESITE_ALLOY.asStack());
             player = VillageBoardGameTests.viewer(level, "Builder");
             player.setPos(Vec3.atCenterOf(angus.getBlockPos()));
             line.in().policy.redstone = ExtractionPolicy.Redstone.WITH_SIGNAL;
-            line.supply().setItem(0, log.copy());
+            line.supply().setItem(0, planks ? stripped.copy() : log.copy());
         }
 
         void put(ProjectTableEntity store, ItemStack item) {
@@ -277,6 +279,213 @@ public final class ArtisanSupplyLineGameTests {
             h.assertTrue(worker.batches()==1 && worker.fetched()==0 && worker.fittedTool().getDamageValue()==1
                     && separate.countItem(Items.STRIPPED_OAK_LOG)==1 && separate.countItem(Items.OAK_LOG)==0
                     && m.line.supply().countItem(Items.OAK_LOG)==1,worker.status());
+        }).thenSucceed();
+    }
+
+    private static final class Planks {
+        final Mill m;
+        final ItemStack board = new ItemStack(Items.OAK_PLANKS);
+        final ItemStack chest = new ItemStack(Items.CHEST);
+        final ItemStack slabs = new ItemStack(Items.OAK_SLAB);
+        final ArtisanGolemEntity other;
+
+        int reserved;
+
+        Planks(GameTestHelper h, boolean twoChests) {
+            m = new Mill(h, true);
+            var pos = m.table.getBlockPos();
+            h.assertTrue(m.level.isEmptyBlock(pos.west()) && m.level.isEmptyBlock(pos.west(2)), "second worker space");
+            other = ArtisanGolemGameTests.artisan(h, m.table, EAST);
+            order(m.angus, chest, "chest");
+            if (twoChests) order(other, chest, "chest");
+            else order(other, slabs, "oak_slab");
+        }
+
+        void protectStack() {
+            reserved = board.getMaxStackSize();
+            m.put(m.table, board.copyWithCount(reserved));
+            m.h.assertTrue(m.table.setReserveStacks(board, 1), "protected stack");
+        }
+
+        void order(ArtisanGolemEntity worker, ItemStack item, String recipe) {
+            worker.commission(m.player);
+            worker.select(item, ResourceLocation.withDefaultNamespace(recipe));
+            worker.configureProduction(ProductionSettings.NEW_ORDER);
+        }
+
+        void check(int free, int chests, int slabCount) {
+            m.h.assertTrue(m.table.physicalSupply(board) == reserved + free && m.table.availableSupply(board) == free
+                    && m.table.protectedUnits(board) == reserved && m.table.countItem(Items.CHEST) == chests
+                    && m.table.countItem(Items.OAK_SLAB) == slabCount && m.angus.batches()+other.batches() == chests+slabCount/6
+                    && m.angus.subCrafts() == 0 && other.subCrafts() == 0 && m.angus.fetched() == 0 && other.fetched() == 0
+                    && m.angus.pendingUnits(chest) == 0 && other.pendingUnits(slabs) == 0 && other.pendingUnits(chest) == 0
+                    && m.angus.buffer().isEmpty() && other.buffer().isEmpty() && m.wear() == 0, trace());
+            LogUtils.getLogger().info("Plank {}", trace());
+        }
+
+        void settled(int free, int chests, int slabCount, int spareLogs) {
+            check(free, chests, slabCount);
+            m.h.assertTrue(m.angus.remainingCrafts() == 0 && other.remainingCrafts() == 0 && m.raw() == spareLogs
+                    && m.logs() == 0 && m.line.supply().isEmpty() && m.line.goods().isEmpty()
+                    && m.depot.getHeldItem().isEmpty() && m.saw.inventory.isEmpty()
+                    && m.line.in().buffered() == 0 && m.line.out().buffered() == 0
+                    && m.level.getEntitiesOfClass(ItemEntity.class,
+                        new AABB(m.table.getBlockPos()).minmax(new AABB(m.line.supply().getBlockPos())).inflate(2)).isEmpty(), trace());
+        }
+
+        String trace() {
+            return "tick="+m.h.getTick()+" feed="+m.line.supply().countItem(Items.STRIPPED_OAK_LOG)
+                +" depot="+m.depot.getHeldItem()+" barrel="+m.line.goods().countItem(Items.OAK_PLANKS)
+                +" drawer/free="+m.table.physicalSupply(board)+"/"+m.table.availableSupply(board)
+                +" raw="+m.raw()+" chest/slabs="+m.table.countItem(Items.CHEST)+"/"+m.table.countItem(Items.OAK_SLAB)
+                +" prepared="+m.angus.subCrafts()+"/"+other.subCrafts()+" fetched="+m.angus.fetched()+"/"+other.fetched()
+                +" pending="+m.angus.pendingUnits(chest)+"/"+(other.pendingUnits(slabs)+other.pendingUnits(chest))
+                +" "+m.angus.status()+" | "+other.status();
+        }
+    }
+
+    @GameTest(template="works_lot", batch="plank_supply", timeoutTicks=520)
+    public static void theSawmillFeedsBothOrdersWithoutIntervention(GameTestHelper h) {
+        var p = new Planks(h, false);
+        p.m.line.supply().setItem(0, p.m.stripped.copyWithCount(2));
+        p.m.feed();
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(p.m.table.countItem(Items.CHEST)==1
+                    && p.m.table.countItem(Items.OAK_SLAB)==6, p.trace()))
+            .thenExecuteAfter(100, () -> p.settled(1, 1, 6, 0)).thenSucceed();
+    }
+
+    @GameTest(template="works_lot", batch="plank_supply", timeoutTicks=800)
+    public static void aChestAndSlabsShareOnlyDeliveredPlanks(GameTestHelper h) {
+        var p = new Planks(h, false);
+        p.protectStack();
+        var m = p.m;
+        var from = m.route.port(ITEM, NORTH);
+        h.startSequence().thenExecuteAfter(55, () -> {
+            p.check(0, 0, 0);
+            h.assertTrue(m.angus.status().contains("Need 8 Oak Planks") && p.other.status().contains("Need 3 Oak Planks")
+                    && m.angus.status().contains("Feed funnel paused") && m.line.supply().countItem(Items.STRIPPED_OAK_LOG)==1, p.trace());
+            m.line.out().policy.redstone = ExtractionPolicy.Redstone.WITH_SIGNAL;
+            m.feed();
+        }).thenWaitUntil(() -> h.assertTrue(m.depot.getHeldItem().is(Items.OAK_PLANKS)
+                && m.depot.getHeldItem().getCount()==6, p.trace()))
+          .thenExecuteAfter(25, () -> {
+              p.check(0, 0, 0);
+              h.assertTrue(m.angus.status().contains("Output funnel paused") && m.line.supply().isEmpty(), p.trace());
+              // The barrel retains two. Only four can reach the table, three of which pay for six slabs.
+              from.extractFilter.items[0] = p.board.copyWithCount(2);
+              from.extractFilter.limit = true;
+              m.route.portsChanged();
+              m.line.out().policy.redstone = ExtractionPolicy.Redstone.ALWAYS;
+          }).thenExecuteAfter(145, () -> {
+              p.check(1, 0, 6);
+              h.assertTrue(m.line.goods().countItem(Items.OAK_PLANKS)==2 && m.angus.status().contains("Need 7 Oak Planks")
+                      && m.angus.status().contains("Barrel keeps 2"), p.trace());
+              m.line.in().policy.redstone = ExtractionPolicy.Redstone.WITH_SIGNAL;
+              from.extractFilter.limit = false;
+              m.route.portsChanged();
+          }).thenExecuteAfter(50, () -> {
+              p.check(3, 0, 6);
+              h.assertTrue(m.line.goods().isEmpty() && m.angus.status().contains("Need 5 Oak Planks"), p.trace());
+              m.put(m.table, m.log.copyWithCount(2)); // enough to bypass the line on the previous implementation
+              m.line.supply().setItem(0, m.stripped.copy());
+          }).thenExecuteAfter(100, () -> {
+              p.check(3, 0, 6);
+              var menu = m.menu();
+              h.assertTrue(m.raw()==2 && m.line.supply().countItem(Items.STRIPPED_OAK_LOG)==1
+                      && m.angus.status().contains("Feed funnel paused") && !menu.canMakeHere()
+                      && !menu.clickMenuButton(m.player, ArtisanGolemMenu.MAKE_HERE), p.trace());
+              m.feed();
+          }).thenWaitUntil(() -> h.assertTrue(m.table.countItem(Items.CHEST)==1, p.trace()))
+          .thenExecuteAfter(115, () -> p.settled(1, 1, 6, 2)).thenSucceed();
+    }
+
+    @GameTest(template="works_lot", batch="plank_supply", timeoutTicks=800)
+    public static void twoChestOrdersCannotSpendTheSameCut(GameTestHelper h) {
+        var p = new Planks(h, true);
+        p.protectStack();
+        var m = p.m;
+        m.put(m.table, m.log.copyWithCount(2));
+        m.line.supply().setItem(0, m.stripped.copyWithCount(2));
+        m.feed();
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(m.table.countItem(Items.CHEST)==1, p.trace()))
+            .thenExecuteAfter(120, () -> {
+                // No priority assumption. Only one order can pay from the twelve planks.
+                p.check(4, 1, 0);
+                var waiting = m.angus.remainingCrafts()==1 ? m.angus : p.other;
+                h.assertTrue(m.line.supply().isEmpty() && m.line.goods().isEmpty() && m.raw()==2
+                        && m.angus.remainingCrafts()+p.other.remainingCrafts()==1
+                        && waiting.status().contains("Need 4 Oak Planks"), p.trace());
+                m.line.supply().setItem(0, m.stripped.copy());
+            }).thenWaitUntil(() -> h.assertTrue(m.table.countItem(Items.CHEST)==2, p.trace()))
+            .thenExecuteAfter(90, () -> p.settled(2, 2, 0, 2)).thenSucceed();
+    }
+
+    @GameTest(template="works_lot", batch="plank_supply", timeoutTicks=640)
+    public static void aStationCountsOneAdmittedPlankAndWaitsForTheRest(GameTestHelper h) {
+        var m = new Mill(h, true);
+        var orders = m.table.coordinator();
+        h.assertTrue(m.table.installModule(new ItemStack(CoordinatorContent.MODULE.get())), "Coordinator");
+        h.assertTrue(orders.add(m.level, new ItemStack(Items.CRAFTING_TABLE),
+                ResourceLocation.withDefaultNamespace("crafting_table"), true, 1, 0)>0, "Crafting Table order");
+        m.put(m.table, m.log);
+        var filter = m.route.port(ITEM, SOUTH).insertFilter;
+        filter.items[0] = new ItemStack(Items.OAK_PLANKS);
+        filter.limit = true;
+        m.route.portsChanged();
+        h.startSequence().thenExecuteAfter(80, () -> {
+            var row = orders.orders(m.table).getFirst();
+            h.assertTrue(row.status().contains("Need 4 Oak Planks") && row.status().contains("Feed funnel paused")
+                    && row.pending()==0 && m.raw()==1 && m.angus.batches()==0, row+" "+m.trace());
+            m.feed();
+        }).thenExecuteAfter(230, () -> {
+            var row = orders.orders(m.table).getFirst();
+            h.assertTrue(row.status().contains("Need 3 Oak Planks") && row.status().contains("table filter")
+                    && row.pending()==0 && m.raw()==1 && m.angus.batches()==0
+                    && m.table.countItem(Items.OAK_PLANKS)==1 && m.line.goods().countItem(Items.OAK_PLANKS)==5
+                    && m.table.countItem(Items.CRAFTING_TABLE)==0 && !m.menu().canMakeHere(), row+" "+m.trace());
+            filter.limit = false;
+            m.route.portsChanged();
+        }).thenExecuteAfter(165, () -> {
+            h.assertTrue(m.table.countItem(Items.CRAFTING_TABLE)==1 && m.table.countItem(Items.OAK_PLANKS)==2
+                    && m.raw()==1 && m.angus.batches()==1 && m.angus.subCrafts()==0 && m.angus.fetched()==0
+                    && m.line.supply().isEmpty() && m.line.goods().isEmpty() && m.angus.buffer().isEmpty()
+                    && orders.orders(m.table).getFirst().pending()==0, m.trace());
+        }).thenSucceed();
+    }
+
+    @GameTest(template="works_lot", batch="plank_supply", timeoutTicks=620)
+    public static void aPlankFilterNeitherPromisesACutNorAuthorizesAnOverride(GameTestHelper h) {
+        var m = new Mill(h, true);
+        m.put(m.table, m.log.copyWithCount(2));
+        m.angus.commission(m.player);
+        m.angus.select(new ItemStack(Items.CHEST), null);
+        m.angus.configureProduction(ProductionSettings.NEW_ORDER);
+        m.line.in().policy.ghosts[0] = m.log.copy(); // raw oak is a different cut
+        h.startSequence().thenExecuteAfter(60, () -> {
+            h.assertTrue(m.angus.status().contains("Check saw recipe or feed") && m.raw()==2
+                    && !m.menu().canMakeHere() && m.angus.subCrafts()==0, m.trace());
+            m.line.in().policy.ghosts[0] = m.stripped.copy();
+            m.level.setBlockAndUpdate(m.route.getBlockPos().west(), Blocks.BARREL.defaultBlockState());
+            m.route.port(ITEM, WEST).insert = true;
+            m.route.portsChanged();
+        }).thenExecuteAfter(55, () -> {
+            h.assertTrue(m.angus.status().contains("shared route") && !m.menu().canMakeHere()
+                    && m.raw()==2 && m.angus.subCrafts()==0 && m.angus.fetched()==0, m.trace());
+            // The saw now serves a different product. Independent preparation is eligible again.
+            m.route.port(ITEM, WEST).insert = false;
+            m.route.portsChanged();
+            m.line.out().policy.ghosts[0] = m.stripped.copy();
+        }).thenExecuteAfter(155, () -> {
+            h.assertTrue(m.angus.batches()==1 && m.angus.subCrafts()==2 && m.raw()==0
+                    && m.table.countItem(Items.CHEST)==1 && m.angus.buffer().isEmpty(), m.trace());
+            // An explicit plank recipe is still a job in its own right, even on a plank line.
+            m.line.out().policy.ghosts[0] = new ItemStack(Items.OAK_PLANKS);
+            m.put(m.table, m.log);
+            m.angus.select(new ItemStack(Items.OAK_PLANKS), ResourceLocation.withDefaultNamespace("oak_planks"));
+            m.angus.configureProduction(ProductionSettings.NEW_ORDER);
+        }).thenExecuteAfter(125, () -> {
+            h.assertTrue(m.raw()==0 && m.table.countItem(Items.OAK_PLANKS)==4 && m.table.countItem(Items.CHEST)==1
+                    && m.angus.fetched()==0 && m.line.supply().countItem(Items.STRIPPED_OAK_LOG)==1, m.trace());
         }).thenSucceed();
     }
 }

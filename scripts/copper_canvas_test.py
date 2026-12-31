@@ -3527,6 +3527,47 @@ class ApprovedPackTest(unittest.TestCase):
             self.assertEqual(z.read(name), self.editions[size])
             self.assertEqual((out / name).read_bytes(), z.read(name))
 
+    def test_fresh_unrepaired_model_can_ship_without_copper_pins(self):
+        name = "minecraft:entity/witch"
+        path = self.library.master_path(name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.sources.images[name] = Image.new("RGBA", (64, 128), "blue")
+        self.sources.images[name].save(path)
+        for size, style in ((16, "alternate"), (128, "copper-canvas")):
+            path.with_suffix(".json").write_text(json.dumps(dict(resource=name, kind="guided", style=style)))
+            args = argparse.Namespace(only=[name], out=self.root / f"fresh-{size}", size=size, no_font=True,
+                                      name="test", no_variants=True, zip=self.root / f"fresh-{size}.zip")
+            ordinary = Image.new("RGBA", (4 * size, 4 * size), "blue")
+            with mock.patch.object(copper_canvas, "MOD_CACHE", self.root), \
+                    mock.patch.object(canvas, "Library", return_value=self.library), \
+                    mock.patch.object(copper_canvas, "Sources", wraps=copper_canvas.Sources, return_value=self.sources), \
+                    mock.patch.object(copper_canvas, "still_edition", return_value=ordinary), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(copper_canvas.pack(args), 0)
+            with copper_canvas.zipfile.ZipFile(args.zip) as archive:
+                actual = Image.open(io.BytesIO(archive.read(copper_canvas.Sources.entry(name))))
+                self.assertEqual(actual.convert("RGBA").tobytes(), ordinary.tobytes())
+
+    def test_selective_zip_rejects_unselected_model_at_every_size(self):
+        for size, key in zip((16, 32, 64, 128), ("strider/strider", "strider/strider_cold",
+                                                "strider/strider_saddle", "witch")):
+            with self.subTest(size=size, key=key):
+                path = self.root / f"out-{size}" / copper_canvas.Sources.entry("minecraft:entity/" + key)
+                path.parent.mkdir(parents=True)
+                old = 16 if size == 64 else 64
+                Image.new("RGBA", (4 * old, 8 * old), "green").save(path)
+                with self.assertRaisesRegex(ValueError, "Stale static model"):
+                    self.pack(self.core, size)
+                self.assertFalse((self.root / f"out-{size}.zip").exists())
+
+    def test_selective_zip_rejects_orphaned_model_metadata(self):
+        path = self.root / "out-128" / copper_canvas.Sources.entry("minecraft:entity/witch")
+        path.parent.mkdir(parents=True)
+        path.with_suffix(".png.mcmeta").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "Unexpected static model metadata"):
+            self.pack(self.core, 128)
+        self.assertFalse((self.root / "out-128.zip").exists())
+
     def test_selective_zip_rejects_unselected_inherited_icon_from_previous_build(self):
         path = self.root / "out-16" / copper_canvas.Sources.entry("minecraft:mob_effect/regeneration")
         path.parent.mkdir(parents=True)
