@@ -133,6 +133,10 @@ public record ConstructionPlan(String title, List<Cell> cells) {
             var upgrade = WorkshopPlan.read(design);
             return upgrade == null ? null : upgrade.plan();
         }
+        if (design.contains(MillPrint.KEY)) {
+            var drawing = MillPrint.read(design);
+            return drawing == null ? null : drawing.target().plan();
+        }
         if (!design.contains("Palette")) return preset(design.getString("Design"),
             level.dimensionType().ultraWarm(), design.getBoolean("Legacy"), design.getInt("LayoutVersion") == 2);
         var states = design.getList("Palette", 10);

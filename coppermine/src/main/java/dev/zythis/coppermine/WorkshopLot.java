@@ -88,6 +88,10 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height, boolea
 
     /** Commit only at paid inspection or successful personal completion. No rewards or plot credit here. */
     String record(ServerPlayer player, VillageBlueprint plan, CompoundTag project, String village) {
+        return record(player, plan, project, village, null);
+    }
+
+    String record(ServerPlayer player, VillageBlueprint plan, CompoundTag project, String village, MillPrint drawing) {
         var ticket = project.getCompound(Blueprints.PAPER);
         var id = ticket.hasUUID(ID) ? ticket.getUUID(ID) : UUID.randomUUID();
         var data = new CompoundTag();
@@ -97,8 +101,8 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height, boolea
         data.putString("Village", village);
         data.putBoolean("Commissioned", project.contains("Village"));
         data.putString("Family", plan.name());
-        data.putString("Branch", plan == VillageBlueprint.WHEEL_HOUSE ? "water" : "manual");
-        data.putInt("Stage", 1);
+        data.putString("Branch", drawing != null ? drawing.branch() : plan == VillageBlueprint.WHEEL_HOUSE ? "water" : "manual");
+        data.putInt("Stage", drawing != null ? drawing.tier() : 1);
         data.putInt("LayoutVersion", version());
         data.putLong("Ground", ground.asLong());
         data.putString("Facing", forward.getName());

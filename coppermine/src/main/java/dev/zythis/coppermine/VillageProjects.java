@@ -34,6 +34,8 @@ final class VillageProjects {
         }
 
         String title() {
+            var drawing = MillPrint.read(data.getCompound(Blueprints.PAPER));
+            if (drawing != null) return drawing.title();
             String key = pending() ? data.getString("Job") : upgrade() ? data.getString("Design")
                 : commission() ? data.getString("Plan") : data.getCompound(Blueprints.PAPER).getString("Design");
             var family = ConstructionPlan.works(key);

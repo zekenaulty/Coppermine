@@ -8,7 +8,7 @@ import net.minecraft.world.InteractionHand;
 
 /** The same earned tier and next step at handover and on the original machine. */
 public final class WorkshopGuidance {
-    private static final List<String> TIERS = List.of("", "I", "II", "III", "IV", "V");
+    static final List<String> TIERS = List.of("", "I", "II", "III", "IV", "V");
 
     private WorkshopGuidance() {}
 
