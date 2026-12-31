@@ -1,0 +1,162 @@
+{
+  "base": "a03074efc13bc2a9df76d5fe8b48bf155cce1759",
+  "head": "7befac580f55c8b9125c9261c6ae5af59d55b51f",
+  "baseJar": "4d8747ad42b581c9ab04346ac04f752e848ecbdd121c83cc881a97990f093c1f",
+  "candidateJar": "02159f709e97f37284dba44484bad80bb92a963e80096a4581bb0992018de6de",
+  "blockChecks": {
+    "controller-check": {
+      "checks": [
+        "4 83 6 hopper[facing=down]",
+        "4 82 6 create:crushing_wheel_controller"
+      ],
+      "results": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Test passed",
+        "Test passed"
+      ],
+      "inventory": [
+        {
+          "empty": false,
+          "id": "minecraft:dirt",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 0
+        }
+      ]
+    },
+    "reset": {
+      "checks": [
+        "4 82 6 air",
+        "4 83 6 air",
+        "4 81 6 create:chute[facing=down]"
+      ],
+      "results": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Test passed",
+        "Test passed",
+        "Test passed"
+      ],
+      "inventory": [
+        {
+          "empty": false,
+          "id": "minecraft:dirt",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 0
+        },
+        {
+          "empty": false,
+          "id": "minecraft:hopper",
+          "count": 1,
+          "damage": 0,
+          "max_damage": 0,
+          "slot": 1
+        }
+      ]
+    },
+    "supported": {
+      "checks": [
+        "4 83 6 hopper[facing=down]",
+        "4 82 6 dirt",
+        "4 81 6 create:chute[facing=down]"
+      ],
+      "results": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Test passed",
+        "Test passed",
+        "Test passed"
+      ],
+      "inventory": []
+    },
+    "cleared": {
+      "checks": [
+        "4 82 6 air",
+        "4 83 6 hopper[facing=down]",
+        "4 81 6 create:chute[facing=down]",
+        "4 80 6 barrel"
+      ],
+      "results": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test passed"
+      ],
+      "inventory": []
+    },
+    "fitted": {
+      "checks": [
+        "4 82 6 create:crushing_wheel_controller",
+        "4 83 6 air",
+        "3 82 6 create:crushing_wheel",
+        "5 82 6 create:crushing_wheel"
+      ],
+      "results": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test passed"
+      ],
+      "inventory": []
+    },
+    "fitted-after": {
+      "checks": [
+        "4 83 6 hopper[facing=down]",
+        "4 82 6 create:crushing_wheel_controller",
+        "4 81 6 create:chute[facing=down]",
+        "3 82 6 create:crushing_wheel",
+        "5 82 6 create:crushing_wheel"
+      ],
+      "results": [
+        "Gamerule sendCommandFeedback is now set to: true",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test passed",
+        "Test passed"
+      ],
+      "inventory": []
+    }
+  },
+  "views": {
+    "baseline.png": {
+      "tick": 1029,
+      "sha256": "e068fc048926fe3fa3ea0e81dbdf59bb57ec949e27d30c64ca86ce2e36c3bdcc"
+    },
+    "chute.png": {
+      "tick": 2527,
+      "sha256": "c53f46f5c54254cd330424278a5d87f42eb8c0e61143d1acc210eeb845bba560"
+    },
+    "hopper-step.png": {
+      "tick": 2681,
+      "sha256": "07dcc6c8e4ea8f1bf437a3f9086e67fa9a5fc95846979859915d440b73af9c78"
+    },
+    "remove.png": {
+      "tick": 2738,
+      "sha256": "784f9b0cde93d2197e278c50d4d40d25161f7ddd551b2270d3cb88571fdc2214"
+    },
+    "after.png": {
+      "tick": 3097,
+      "sha256": "7cb4047fc8c03663702521f6490be2fceae331be0e957b776ca5fd153d4ffa91"
+    },
+    "one.png": {
+      "tick": 3130,
+      "sha256": "1bc9af4e6356b88144544626909d380d3f50d1a9088442deee22ddcd309575d4"
+    },
+    "two.png": {
+      "tick": 3161,
+      "sha256": "8cc57194a8ba493524e4b0d73e01a03cc0c636a37f18e87e3306d3205eb97d26"
+    },
+    "fitted-top.png": {
+      "tick": 3501,
+      "sha256": "d3b4a68f075d605119384682a420114ac05d0f5abd937f826840c5e9d7d23fde"
+    },
+    "fitted-after.png": {
+      "tick": 3541,
+      "sha256": "1f5103b0a73ffdbbeb2437861eb89389654d713fd90dff37312723fd6159378d"
+    }
+  }
+}
