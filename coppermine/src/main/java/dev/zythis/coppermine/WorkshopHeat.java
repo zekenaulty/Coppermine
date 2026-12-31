@@ -2,6 +2,7 @@ package dev.zythis.coppermine;
 
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
+import com.simibubi.create.content.processing.recipe.HeatCondition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -9,6 +10,13 @@ import net.minecraft.world.level.block.Blocks;
 /** Shared heat semantics for a station and the workers using its basin. */
 public final class WorkshopHeat {
     private WorkshopHeat(){}
+    static String requirement(HeatCondition condition) {
+        return switch (condition) {
+            case HEATED -> "Kindled heat";
+            case SUPERHEATED -> "Seething heat";
+            case NONE -> "no heat";
+        };
+    }
     public static HeatLevel below(Level level,BlockPos station){return at(level,station.below());}
     public static HeatLevel kilnBelow(Level level,BlockPos station){
         var pos=station.below();var heat=at(level,pos);

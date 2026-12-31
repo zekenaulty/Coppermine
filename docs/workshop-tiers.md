@@ -6,7 +6,7 @@ Keep the first machine and build around it. Every workshop starts with a hand cr
 | --- | --- | --- | --- | --- | --- |
 | Mill, ore route | Millstone | Rear wheel | Wheat Flour | Ore mill with three milling passes | Ore foundry with washing and smelting |
 | Mill, crusher route | Millstone | Rear wheel | Wheat Flour | Crushing plant with gravel and paired rolls | Roll foundry with mixed metal recovery |
-| Pressing house | Mechanical Press | Side wheel | Copper Sheet or Cobbled Deepslate | Press shop with Press Golem | Clockworks with Mechanical Assembly Golem |
+| Pressing house | Mechanical Press | Side wheel | Copper Sheet, Cobbled Deepslate or Netherrack | Press shop with Press Golem | Clockworks with Mechanical Assembly Golem |
 | Mixing house | Mechanical Mixer | Geared rear wheel | Dirt or Brass Ingots | Mixing shop with Mixer Golem | Whisk works with Press Golem |
 | Sawmill | Mechanical Saw | Side wheel | Stripped Oak Log or Oak Planks | Timber yard with Gardener and Tree Pot | Forestry hall with Artisan Golem |
 | Wash house | Encased Fan | Rear wheel | Washed Iron Grain | Wash tower with Hydraulic Washing Chamber | Assay works with kiln below |
@@ -109,7 +109,9 @@ The other five starter drives run at 8 RPM. Check that a cut log travels to the 
 
 **Press.** Keep one air gap below the press. Empty the Depot before swapping it for a Basin. Make one deepslate batch at a time. Extra stone can turn into bricks. Stonecut the result into tiles or bricks for the roof. Once you finish Tier II, open **Clockmaker** for an [optional side bench](workshop-clockmaker.md) that can make a Precision Mechanism before you own an assembly golem.
 
-**Mixer.** The floor block below the Basin can take a Solar Heat Receiver, Solar Hearth or fueled Blaze Burner. Supply Kindled heat for brass. Keep open fire away from the shop. You can feed either batch by hand at Tier II.
+**Heating a Basin in either house.** From Tier I through V, keep an ordinary floor for a Depot, cold deepslate or dirt. For brass or the Coal Dust route to Netherrack, replace just the block directly under the Basin with a Solar Heat Receiver, Solar Hearth or Blaze Burner with a captured blaze. Leave two blocks of headroom below to feed the burner. Keep open fire away. A cold heater can stay through upgrades and Finish.
+
+Brass and the Coal Dust recipe need **Kindled** heat. Reopen **How to** to check heat at the front Basin. If the ingredients sit there, feed the blaze or check the solar supply and its redstone cutoff. You can feed the Basin by hand at Tier II. The separate Netherrack recipe with four cobblestone, one redstone dust and 250 mB of lava makes four without a heater.
 
 ## III · Ship a batch
 
@@ -163,6 +165,7 @@ Open the output funnel with an empty hand. Drag **only the finished item** from 
 | Mill | 1 wheat | Wheat Flour | 1–3 flour. Collect any seeds separately. |
 | Press over Depot | 1 copper ingot | Copper Sheet | 1 sheet |
 | Press over unheated Basin | 2 stone and 1 gravel | Cobbled Deepslate | 1 block |
+| Press over Basin with Kindled heat | 2 cobblestone, 1 redstone dust and 1 Coal Dust | Netherrack | 2 blocks |
 | Mixer | 1 sand, 1 gravel, 1 clay ball | Dirt | 2 dirt |
 | Mixer with Kindled heat | 1 copper ingot and 1 zinc ingot | Brass Ingot | 2 ingots |
 | Saw, first pass | 1 oak log | Stripped Oak Log | 1 stripped log |
@@ -289,6 +292,8 @@ Both grow down the same vertical line at **right 1, depth 6**. The wash house bu
 The [Clockworks trials](evidence/press-clockworks-784/README.md) show what happens if the first mechanism turns into salvage. Keep the original bench and try another kit. A working Tier V crew can complete more attempts in the same time. Each kit still has the same chance of returning a mechanism.
 
 Build a Project Table at `(0,1,6)`. Face the first worker toward it from `(0,1,7)` with its drive at `(0,1,8)`. At V, put the second worker at `(-1,1,6)` facing right into the same table. Its drive goes at `(-2,1,6)`. Supply the table's drawer, leave output space and choose an order for each worker. Drag a target from JEI onto the worker and use the arrows to pick the recipe.
+
+**Rear heat is separate.** For a heated recipe, put a second heater under the Project Table or the golem doing the job. If the worker says **Restore Kindled heat**, the ingredients are already paid. Restore heat there and let that batch finish.
 
 | Workshop | IV · Try this job | V · Repeat it and add this job |
 | --- | --- | --- |

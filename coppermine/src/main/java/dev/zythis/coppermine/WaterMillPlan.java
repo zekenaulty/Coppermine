@@ -184,7 +184,10 @@ public final class WaterMillPlan {
                         }
                     }
                 }
-            } else row.putString("Item", cost(cell, state));
+            } else if (cell.symbol() != 'Z' || !"keep".equals(row.getString("State"))) {
+                row.putString("Item", cell.symbol() == 'Z' && com.simibubi.create.AllBlocks.DEPOT.has(level.getBlockState(pos.above()))
+                    ? "Floor block" : cost(cell, state));
+            }
             report.add(row);
         }
         return report;

@@ -74,6 +74,8 @@ public record ConstructionPlan(String title, List<Cell> cells) {
         }
 
         public String guide(Level level, BlockPos pos) {
+            if (symbol == 'Z' && com.simibubi.create.AllBlocks.DEPOT.has(level.getBlockState(pos.above())))
+                return VillageBlueprint.material('F', false);
             return drive == null ? label(level.dimensionType().ultraWarm()) : drive.hint(level, pos, this);
         }
 

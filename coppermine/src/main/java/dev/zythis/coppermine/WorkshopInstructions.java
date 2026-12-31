@@ -1,11 +1,32 @@
 package dev.zythis.coppermine;
 
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.processing.basin.BasinBlockEntity;
+import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 
 /** The guide shows where the blocks go. These steps cover placement order, settings and the first batch. */
 final class WorkshopInstructions {
     private WorkshopInstructions() {}
+
+    /** A snapshot for the named example, independent of construction and any active recipe. */
+    static String basinHeat(ServerLevel level, WorkshopLot lot, VillageBlueprint family) {
+        boolean press = family == VillageBlueprint.PRESS_HOUSE;
+        if (!press && family != VillageBlueprint.MIX_HOUSE) return "";
+        var basin = lot.local(1, 1, 2);
+        if (!level.isLoaded(basin) || !AllBlocks.BASIN.has(level.getBlockState(basin))) return "";
+        var id = press ? Copperline.id("compacting/netherrack") : ResourceLocation.parse("create:mixing/brass_ingot");
+        var example = level.getRecipeManager().byKey(id).orElse(null);
+        if (example == null || !(example.value() instanceof StandardProcessingRecipe<?> recipe)) return "";
+        var heat = BasinBlockEntity.getHeatLevelOf(level.getBlockState(basin.below()));
+        String product = press ? "Netherrack with Coal Dust" : "Brass";
+        return "Front Basin · " + product + (recipe.getRequiredHeat().testBlazeBurner(heat)
+            ? " has enough heat." : " needs " + WorkshopHeat.requirement(recipe.getRequiredHeat())
+                + ". Fuel a captured blaze or supply solar heat below the Basin.");
+    }
 
     static ListTag steps(WorkshopPlan plan) {
         var out = new ListTag();
@@ -195,8 +216,10 @@ final class WorkshopInstructions {
     private static boolean processChoices(ListTag out, VillageBlueprint family) {
         if (family == VillageBlueprint.PRESS_HOUSE) {
             add(out, "Fit a Depot or Basin two blocks below the Press. Leave one air gap.");
-            add(out, "A Depot turns 1 Copper Ingot into a Copper Sheet.");
-            add(out, "A Basin makes Cobbled Deepslate from 2 Stone and 1 Gravel. Extra stone can make bricks.");
+            add(out, "A Depot on an ordinary floor turns 1 Copper Ingot into a Copper Sheet.");
+            add(out, "A cold Basin makes Cobbled Deepslate from 2 Stone and 1 Gravel. Extra stone can make bricks.");
+            add(out, "For 2 Netherrack, use 2 Cobblestone, 1 Redstone Dust and 1 Coal Dust. Supply Kindled heat under the Basin.");
+            add(out, "Replace only the floor below the Basin with a Solar Heat Receiver, Solar Hearth or captured Blaze Burner. Leave access below for fuel.");
             return true;
         }
         if (family == VillageBlueprint.MIX_HOUSE) {
