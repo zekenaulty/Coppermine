@@ -45,7 +45,7 @@ public final class CrushingHouseGameTests {
     private static final List<String> PRODUCTS = List.of("iron_fines", "copper_fines", "zinc_fines", "clay_dust");
 
     // Stage the fittings only. Neighbour updates, water, power, controller, processing and pickup are live.
-    private static void build(GameTestHelper h, WorkshopLot lot) {
+    static void build(GameTestHelper h, WorkshopLot lot) {
         var level = h.getLevel();
         var cells = WHEEL_HOUSE.cells(lot.ground().above(), lot.forward());
         var guide = ConstructionPlan.preset("wheel_house", false, false).oriented(lot.forward());
