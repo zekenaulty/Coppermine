@@ -66,3 +66,21 @@ At `6fa9f89644844c37ac2970e4932b37bfd3c3f9cf` the crusher's nine special charact
 Running the command above with `-PgameTests=crushing_starter,projectionsusetheoriginal` passed all five tests. The four orientations delivered within 43 ticks in that run. The guide check now compares the shared lookup with the crusher's own block and label for every fitting.
 
 A separate, disposable Java source overlay included Dispatch's #890 at `7b01dd29b0f3346a50a8893ee73b68069d536b35` and Deep's #884 at `1f137473705ab6a77be0d7edd429b234d5414234`. It retained both board entries and used a trial adapter for the single Tier I water record. The adapter exposed the same saved ID in the generic building view, left the lot in the workshop registry and skipped legacy structure recovery for that family. The local assertion checked plaque binding, one matching directory row, no upgrade list and persistence of the record and claim through registry serialization. The combined selection `crushing_starter,pavilion,noticeboardshowsonlyitsownsites,paidpublicplotrecovers` passed 12/12. The last of four batches arrived within 49 ticks. This was a compatibility experiment. Recheck against the actual integrated sources and repeat the client reload after adapting the plaque lookup.
+
+## Survival fitting reach • separate server check
+
+At `a0ef34a41bf8462741f3bb76ca0759cff8bf5808` a private GameTest checked the [assembly order](../../crushing-house.md) on four lots. The probe staged the floor, posts, guards, trough, temporary steps, player positions and supplies. It fitted the roof after assembly. It removed the temporary supports directly. It did not test walking, crafting or recovering the steps. This probe is outside the registered test count.
+
+Use the same right, up, depth coordinates as above. Crouch to fit the parts. Trace from the player's eye to the support within Survival reach, using the first block face hit. Use the item normally and check that one item was consumed. Keep head and body facing the target. In an early run only the simulated body turned, which gave the wrong axle on east and west lots.
+
+| Stand on | Action |
+| --- | --- |
+| Front edge of (2,0,0) | Fit the barrel on (2,0,2), then a Chute on top |
+| One step, then two at (2,0,0) | Put dirt on the Chute, hopper on dirt, then clear dirt and steps |
+| Rear trough wall (3,2,5) | Fit the right Gearbox on (3,2,3) |
+| One step at (0,0,3) | Attach the Shaft to the left face of the right Gearbox and the other box to its free end |
+| One step at (1,0,0), then (3,0,0) | Put one Crushing Wheel on the front of each box |
+| Inner edge of (3,2,5), then centre of that block | Pour on (3,1,4), then attach a Water Wheel to the rear gearbox face |
+| Front centre (2,0,0), standing normally | Open the hopper from below, then open the barrel from the same spot |
+
+The crouched floor-level ray from the left hit the trough instead of the gearbox. The single step cleared it. All four bearings spent the nine fittings and one temporary dirt block per lot and returned an empty bucket. After the guide matched and the wheel reached 8 RPM, the test opened the hopper, staged one gravel inside, waited 110 ticks and opened the barrel. Each barrel contained one of each guaranteed product. Each player had 20 health. The 110 ticks were a sampling delay. The earlier timed test measures delivery.
