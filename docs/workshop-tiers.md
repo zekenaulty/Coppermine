@@ -203,6 +203,16 @@ To make the two Brass Ingots on site, put the Mixing House directly behind the P
 
 Both Brass Ingots travel to the press. The first sheet waits in the drawer with the other ingredients. The second completes one Order Ledger.
 
+### Send washed iron straight to the Blast House
+
+Face both houses the same way. Start the Wash House **nine blocks behind** the Blast House starting corner. Finish both at **Tier III**. Keep both water drives and the [sealed grate, slab and stop](#keep-the-blast-house-safe-at-every-tier). The front fan cooks **one loose Washed Iron Grain into one Iron Nugget** without kiln fuel.
+
+1. Clear out the sand and glass. Open the blast outlet funnel empty-handed. Replace Glass with **Iron Nugget** alone from JEI. Keep **Washed Iron Grain** on the wash outlet and both inlets unfiltered.
+2. From the right aisle, lay **four Coppermine Conduits** between the wash collection barrel and the blast supply barrel. From the blast corner use right 1, height 1, depths 5–8.
+3. With the Omni-Tool, open [**Items**](conduits.md#opening-a-face) at the wash end and select the barrel. Switch to **Extract filter**. Set **Allow** to **Washed Iron Grain** alone, leave **Stock** off, then enable **From block**. At the other end select the blast supply barrel and enable **To block**. Keep both on White.
+
+Collect nuggets at the blast entrance. Other grains stay in the wash barrel. Switch **To block** off to hold the next batch there and back on to resume. The blast supply barrel still opens from the right for hand feeding. Before adding the [Tier IV kiln](#wash-and-blast-towers), clear the conduit at depth 6 for its metal barrel.
+
 ### Fit the next pair
 
 Start with whichever job you want. A sawmill can supply a press, and a mill can supply a wash house. Keep the original line on water power with both funnels enabled. Open upgrades on the finished workshop’s original machine. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.
