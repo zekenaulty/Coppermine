@@ -121,7 +121,11 @@ enum VillageBlueprint {
 
     static final String WATER_WARNING = "Build where water can stay in the trough.";
 
-    record Cell(BlockPos pos, char symbol, Rotation rotation) {
+    boolean allowsWorkshopCovers() {
+        return this == PRESS_HOUSE || this == MIX_HOUSE;
+    }
+
+    record Cell(BlockPos pos, char symbol, Rotation rotation, boolean architectural) {
         BlockState sample(boolean hot) { return VillageBlueprint.sample(symbol, hot).rotate(rotation); }
     }
 
@@ -147,7 +151,8 @@ enum VillageBlueprint {
                 for (int x = 0; x < row.length(); x++) {
                     char symbol = row.charAt(x);
                     if (symbol != '.') cells.add(new Cell(anchor.relative(forward, z)
-                        .relative(forward.getClockWise(), x).above(y - 1), symbol, VillageSchematics.rotation(forward)));
+                        .relative(forward.getClockWise(), x).above(y - 1), symbol, VillageSchematics.rotation(forward),
+                        allowsWorkshopCovers() && (symbol == 'F' || symbol == 'R')));
                 }
             }
         }
@@ -230,11 +235,23 @@ enum VillageBlueprint {
     }
 
     static boolean matches(Level level, Cell cell) {
-        return matches(level, cell.pos, cell.symbol, cell.sample(level.dimensionType().ultraWarm()));
+        return matches(level, cell.pos, cell.symbol, cell.sample(level.dimensionType().ultraWarm()), cell.architectural);
+    }
+
+    // Only the drawing can opt a surface in. Never project the cover onto a heater, drive or clearance.
+    static BlockState materialAt(Level level, BlockPos pos, boolean architectural) {
+        var actual = level.getBlockState(pos);
+        if (!architectural || !actual.is(SolarThermalContent.CONDUIT.get())) return actual;
+        var cover = ConduitFacade.at(level, pos);
+        return cover != null && ConduitFacade.allowed(cover, level, pos) ? cover : actual;
     }
 
     static boolean matches(Level level, BlockPos pos, char symbol, BlockState expected) {
-        var state = level.getBlockState(pos);
+        return matches(level, pos, symbol, expected, false);
+    }
+
+    static boolean matches(Level level, BlockPos pos, char symbol, BlockState expected, boolean architectural) {
+        var state = materialAt(level, pos, architectural);
         boolean hot = level.dimensionType().ultraWarm();
         return switch (symbol) {
             case 'A' -> passage(level, pos, state);

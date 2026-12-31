@@ -159,6 +159,57 @@ public final class ConstructionWorkshopGameTests {
           });
     }
 
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 500)
+    public static void coveredWorkshopFloorSurvivesRegistrationAndFinish(GameTestHelper h) {
+        var s = new Shop(h, MIX_HOUSE);
+        var at = s.lot.local(0, 0, 2);
+        var plan = WorkshopPlan.of(MIX_HOUSE, 2, "water");
+        s.level.setBlockAndUpdate(at, SolarThermalContent.CONDUIT.get().defaultBlockState());
+        var pipe = (CopperlineConduitEntity) s.level.getBlockEntity(at);
+        pipe.setSideClosed(Direction.NORTH, true);
+        pipe.port(ConduitDomain.ITEM, Direction.UP).insertChannel = 5;
+        pipe.portsChanged();
+        s.level.setBlockAndUpdate(s.floor, SolarThermalContent.SOLAR_RECEIVER.get().defaultBlockState());
+        var heater = s.level.getBlockEntity(s.floor);
+        pipe.setFacade(Blocks.STONE_BRICKS.defaultBlockState());
+        put(s.drawer, "minecraft:stone_bricks", 1);
+        s.click();
+        h.startSequence().thenIdle(35).thenExecute(() -> {
+            h.assertTrue(s.record().getInt("Stage") == 1 && s.count(STONE_BRICKS) == 1,
+                "builder did not keep the covered floor · " + s.worker.status());
+            s.player.setPos(Vec3.atBottomCenterOf(s.lot.local(1, 1, 0)));
+            h.assertTrue(MillUpgrade.choose(s.player, action(s, 1)), "cannot start mixer upgrade");
+            addDrive(s, s.lot, MIX_HOUSE);
+        }).thenWaitUntil(() -> {
+            var issue = WorkshopTrial.check(s.level, s.lot, plan, false);
+            h.assertTrue(issue.isEmpty(), "waiting for water drive · " + issue);
+        }).thenExecute(() -> {
+            var view = MillUpgrade.open(s.player, s.machine);
+            var rows = view.getList("Cells", 10);
+            var floor = rows.stream().map(CompoundTag.class::cast)
+                .filter(c -> c.getInt("X") == 0 && c.getInt("Y") == 0 && c.getInt("Z") == 2)
+                .findFirst().orElseThrow();
+            h.assertTrue("keep".equals(floor.getString("State")) && view.getBoolean("Ready"), "lost floor credit " + floor);
+            var finish = action(s, 21);
+            pipe.setFacade(null);
+            h.assertFalse(MillUpgrade.choose(s.player, finish), "stale Finish accepted bare conduit");
+            h.assertTrue(s.record().getInt("Stage") == 1 && plan.issue(s.level, s.lot).contains(at.toShortString()),
+                "lost claim or did not locate uncovered pipe");
+            pipe.setFacade(Blocks.STONE_BRICKS.defaultBlockState());
+            h.assertTrue(MillUpgrade.choose(s.player, action(s, 21)) && s.record().getInt("Stage") == 2,
+                "repaired floor did not qualify");
+            var site = CompletedBuilding.find(s.level, s.id);
+            pipe.setFacade(Blocks.DIRT.defaultBlockState());
+            h.assertTrue(site.status(s.level, true).detail().contains(at.toShortString()), "wrong cover went unnoticed");
+            pipe.setFacade(Blocks.OAK_PLANKS.defaultBlockState());
+            h.assertTrue("Running".equals(site.status(s.level, true).label()) && s.record().getInt("Stage") == 2
+                && s.level.getBlockEntity(at) == pipe && s.level.getBlockEntity(s.floor) == heater
+                && pipe.isSideClosed(Direction.NORTH) && pipe.port(ConduitDomain.ITEM, Direction.UP).insertChannel == 5
+                && s.count(STONE_BRICKS) == 1, "revalidation altered the site, pipe or spares");
+            s.finish();
+        });
+    }
+
     @GameTest(template = "works_lot", batch = BATCH)
     public static void coldMixerUsesAnOrdinaryPlankUnderTheBasin(GameTestHelper h) {
         var s = new Shop(h, MIX_HOUSE);
