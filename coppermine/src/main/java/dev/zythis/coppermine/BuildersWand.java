@@ -179,10 +179,7 @@ public final class BuildersWand extends Item {
             if (!level.isClientSide) choose(player, wand, pick);
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (exhausted(wand)) {
-            if (!level.isClientSide) player.displayClientMessage(wornMessage(), true);
-            return InteractionResult.FAIL;
-        }
+        if (exhausted(wand)) return InteractionResult.FAIL; // The held-wand HUD already shows the repair hint.
         if (selected(wand).isEmpty()) {
             if (!level.isClientSide) player.displayClientMessage(Component.translatable("item.coppermine.builders_wand.none"), true);
             return InteractionResult.FAIL;
@@ -348,7 +345,6 @@ public final class BuildersWand extends Item {
                 int damage = wand.getDamageValue() + 1;
                 net.minecraft.advancements.CriteriaTriggers.ITEM_DURABILITY_CHANGED.trigger(player, wand, damage);
                 wand.setDamageValue(damage);
-                if (exhausted(wand)) player.displayClientMessage(wornMessage(), true);
             }
         }
         if (!exhausted(wand) && (short_ || placed == 0 && Supply.find(player, item) == null))
