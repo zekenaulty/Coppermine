@@ -146,6 +146,47 @@ public final class ConstructionGolemGameTests {
         s.finish(h);
     }
 
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void pavilionArtisanPaysForTheShellAndLeavesFixturesAlone(GameTestHelper h) {
+        var level = h.getLevel();
+        var player = VillageBoardGameTests.viewer(level, "Timber");
+        var at = h.absolutePos(new BlockPos(8, 3, 6));
+        player.setPos(at.getX() + .5, at.getY() + 1, at.getZ() - .5);
+        var s = station(h, player, at);
+        Blueprints.learn(player, "canopy", VillageBlueprint.CANOPY.title);
+        var bill = SchematicShelf.catalog(player).getList("Rows", 10).getCompound(0).getList("Materials", 8).toString();
+        h.assertTrue(bill.contains("25 × floor") && bill.contains("12 × fence") && bill.contains("4 × hanging lantern")
+            && bill.contains("20 × timber") && bill.contains("21 × lower wooden") && bill.contains("optional"), bill);
+        player.getInventory().add(new ItemStack(PAPER));
+        player.getInventory().add(new ItemStack(INK_SAC));
+        SchematicShelf.print(player, s.table.getBlockPos(), "canopy");
+        var sheet = player.getInventory().items.stream().filter(i -> i.is(VillageBoardContent.BLUEPRINT.get())).findFirst().orElseThrow();
+        level.setBlockAndUpdate(at, Blocks.COBBLESTONE.defaultBlockState());
+        h.assertTrue(Blueprints.place(player, sheet, at, Direction.EAST), "personal copy refused");
+        var bell = at.east(3).south(2).above();
+        level.setBlockAndUpdate(bell.below(), Blocks.COBBLESTONE.defaultBlockState());
+        level.setBlockAndUpdate(bell, Blocks.BELL.defaultBlockState());
+        level.setBlockAndUpdate(bell.above(), VillageBoardContent.BOARD.get().defaultBlockState()
+            .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, Direction.WEST));
+        level.setBlockAndUpdate(bell.north(), SurveyContent.TABLE.get().defaultBlockState());
+        var original = level.getBlockEntity(bell.north());
+        put(s.table, "minecraft:cobblestone", 24);
+        put(s.table, "minecraft:oak_fence", 13);
+        put(s.table, "minecraft:oak_planks", 21);
+        put(s.table, "minecraft:spruce_slab", 22);
+        put(s.table, "minecraft:lantern", 5);
+        var job = ConstructionJob.assign(player, s.worker, s.table);
+        String result = "";
+        for (int i = 0; i < 80 && !s.plot().isEmpty(); i++) result = job.advance(player, s.worker, s.table);
+        h.assertTrue(s.plot().isEmpty() && player.totalExperience == 0 && BuilderSkill.marks(player) == 0
+            && !Copperline.data(player).getCompound("Building").contains("Reserves"), "unfinished or paid " + result);
+        for (var item : java.util.List.of(COBBLESTONE, OAK_FENCE, OAK_PLANKS, SPRUCE_SLAB, LANTERN))
+            h.assertTrue(s.count(item) == 1, "wrong bill for " + item + " left " + s.count(item));
+        h.assertTrue(level.getBlockEntity(bell.north()) == original && VillagePavilion.check(level, at, Direction.EAST).furnished(),
+            "Artisan damaged a working fixture");
+        s.finish(h);
+    }
+
     // Anchored survey with a buried course, a paving block and a clearance check.
     private static Site road(GameTestHelper h) {
         var p = VillageBoardGameTests.viewer(h.getLevel(), "RoadBuilder");
