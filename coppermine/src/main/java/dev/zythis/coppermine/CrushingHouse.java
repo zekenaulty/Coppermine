@@ -1,0 +1,77 @@
+package dev.zythis.coppermine;
+
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.kinetics.crusher.CrushingWheelControllerBlock;
+import com.simibubi.create.content.logistics.chute.ChuteBlock;
+import java.util.List;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+/** A new public work, independent of the mill upgrade tree and the generated village crusher. */
+public final class CrushingHouse {
+    private CrushingHouse() {}
+
+    // Looking into the site. The barrel and upper hopper open onto the same two-deep aisle.
+    // Leave the roof open above the hopper for a future feed. Nothing is built in the rest of the lot.
+    static final List<List<String>> DRAWING = List.of(
+        List.of("FFFFF", "FFFFF", "FFFFF", "FFFFF", "FFFFF", "FFFFF"),
+        List.of("PAAAP", "AAAAA", "PP9PP", "AAAAA", "AATTA", "PAAAP"),
+        List.of("PAAAP", "AAAAA", "AP8PA", "AATTA", "AT6UT", "PATTP"),
+        List.of("PAAAP", "AAAAA", "A171A", "A323A", "AAA4A", "PAAAP"),
+        List.of("PAAAP", "AAAAA", "AA5AA", "AAAAA", "AAAAA", "PAAAP"),
+        List.of("RRRRR", "RRRRR", "RRARR", "RRRRR", "RRRRR", "RRRRR"));
+
+    static final char WATER_WHEEL = '4', OUTFLOW = '6', GAP = '7', CHUTE = '8', OUTPUT = '9';
+
+    public static boolean automatic(char symbol) { return symbol == OUTFLOW || symbol == GAP; }
+
+    static String material(char symbol) {
+        return switch (symbol) {
+            case '1' -> "Crushing Wheel · axle front to back";
+            case '2' -> "Shaft · join the two gearboxes sideways";
+            case '3' -> "Gearbox · four horizontal ports";
+            case WATER_WHEEL -> "Water Wheel · behind the right gearbox";
+            case '5' -> "Hopper · point straight down";
+            case CHUTE -> "Create Chute · straight down to barrel";
+            case OUTPUT -> "barrel · ordinary or upgraded Coppermine barrel";
+            case OUTFLOW -> "flow from the source · leave empty";
+            case GAP -> "automatic gap · leave empty for downward pull";
+            default -> throw new IllegalArgumentException("Unknown plan symbol " + symbol);
+        };
+    }
+
+    static BlockState sample(char symbol) {
+        return switch (symbol) {
+            case '1' -> AllBlocks.CRUSHING_WHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z);
+            case '2' -> AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.X);
+            case '3' -> AllBlocks.GEARBOX.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y);
+            case WATER_WHEEL -> AllBlocks.WATER_WHEEL.getDefaultState().setValue(BlockStateProperties.FACING, Direction.SOUTH);
+            case '5' -> Blocks.HOPPER.defaultBlockState();
+            case CHUTE -> AllBlocks.CHUTE.getDefaultState().setValue(ChuteBlock.FACING, Direction.DOWN);
+            case OUTPUT -> Blocks.BARREL.defaultBlockState();
+            case OUTFLOW -> Blocks.WATER.defaultBlockState().setValue(BlockStateProperties.LEVEL, 1);
+            case GAP -> AllBlocks.CRUSHING_WHEEL_CONTROLLER.getDefaultState()
+                .setValue(CrushingWheelControllerBlock.FACING, Direction.DOWN)
+                .setValue(CrushingWheelControllerBlock.VALID, true);
+            default -> throw new IllegalArgumentException("Unknown plan symbol " + symbol);
+        };
+    }
+
+    static boolean matches(char symbol, BlockState state, BlockState expected) {
+        // Barrels open from any side, including under a chute. No other commission changes its fittings.
+        if (symbol == OUTPUT) return state.is(Blocks.BARREL) || state.getBlock() instanceof TieredBarrelBlock;
+        if (!state.is(expected.getBlock())) return false;
+        return switch (symbol) {
+            case '1', '2', '3' -> state.getFluidState().isEmpty()
+                && state.getValue(BlockStateProperties.AXIS) == expected.getValue(BlockStateProperties.AXIS);
+            case WATER_WHEEL -> state.getFluidState().isEmpty()
+                && state.getValue(BlockStateProperties.FACING).getAxis() == expected.getValue(BlockStateProperties.FACING).getAxis();
+            case CHUTE -> state.getFluidState().isEmpty() && state.getValue(ChuteBlock.FACING) == Direction.DOWN;
+            // Include enabled on the hopper. The gap is Create's own live direction check.
+            case '5', OUTFLOW, GAP -> state.equals(expected);
+            default -> false;
+        };
+    }
+}
