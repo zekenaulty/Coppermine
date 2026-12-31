@@ -238,7 +238,7 @@ public final class BuildingSession {
         tag.putString("Mill", site.id().toString().substring(0, 8));
         tag.putString("Title", cells.title());
         tag.putString("Status", fullBill ? "Full plan cost. Visit to compare installed parts." : "Preview only. The bill credits installed parts.");
-        tag.put("Cells", WaterMillPlan.survey(level, lot, cells, stage == 2 ? site.family() : null, fullBill));
+        tag.put("Cells", WaterMillPlan.survey(level, lot, cells, plan, fullBill));
         var steps = plan == null ? new ListTag() : WorkshopInstructions.steps(plan);
         steps.add(0, StringTag.valueOf(WorkshopGuidance.benefit(site.family(), stage, branch)));
         tag.put("Steps", steps);

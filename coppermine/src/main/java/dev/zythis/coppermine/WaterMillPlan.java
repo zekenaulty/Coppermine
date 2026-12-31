@@ -140,15 +140,17 @@ public final class WaterMillPlan {
     }
 
     static ListTag survey(ServerLevel level, WorkshopLot lot, WorkshopPlan upgrade) {
-        return survey(level, lot, upgrade.plan(), upgrade.stage() == 2 ? upgrade.family() : null);
+        return survey(level, lot, upgrade.plan(), upgrade, false);
     }
 
-    static ListTag survey(ServerLevel level, WorkshopLot lot, ConstructionPlan plan, VillageBlueprint swap) {
-        return survey(level, lot, plan, swap, false);
+    static ListTag survey(ServerLevel level, WorkshopLot lot, ConstructionPlan plan, WorkshopPlan upgrade) {
+        return survey(level, lot, plan, upgrade, false);
     }
 
     /** Remote plans have a gross bill. Do not touch a chunk to estimate installed credit. */
-    static ListTag survey(ServerLevel level, WorkshopLot lot, ConstructionPlan plan, VillageBlueprint swap, boolean fullBill) {
+    static ListTag survey(ServerLevel level, WorkshopLot lot, ConstructionPlan plan, WorkshopPlan upgrade, boolean fullBill) {
+        var swap = upgrade != null && upgrade.stage() == 2 ? upgrade.family() : null;
+        boolean kiln = upgrade != null && upgrade.family() == VillageBlueprint.BLAST_HOUSE && upgrade.stage() == 4;
         var report = new ListTag();
         var oriented = plan.oriented(lot.forward());
         for (int i = 0; i < oriented.size(); i++) {
@@ -162,7 +164,13 @@ public final class WaterMillPlan {
             row.putInt("Z", offset.getZ());
             row.putString("State", (fullBill ? cell.clearance() : cell.matches(level, pos)) ? "keep" : state.isAir() ? "add"
                 : swap != null && starterCrank(lot, pos, state, swap.name()) ? "swap" : "blocked");
-            row.putString("Need", fullBill ? cell.label(false) : cell.guide(level, pos));
+            String need = fullBill ? cell.label(false) : cell.guide(level, pos);
+            // The survey identifies the obstruction, not what the conduit carries.
+            if (kiln && cell.sample().is(Blocks.BARREL) && offset.equals(new BlockPos(-1, 1, 6))
+                    && state.is(SolarThermalContent.CONDUIT.get()))
+                need += "\nStraight wash feed? Switch To block off at depth 5. Let the front finish. Keep both ends in place."
+                    + " Reuse this section with 2 extra conduits at right 0, depths 7 to 5.";
+            row.putString("Need", need);
             if (!fullBill) row.putString("Have", state.getBlock().getDescriptionId());
             if (cell.drive() != null && ("keep".equals(row.getString("State")) || cell.drive().replacement(cell, state))) {
                 // A fitted drive or a gearbox in need of rotation costs no replacement parts.
