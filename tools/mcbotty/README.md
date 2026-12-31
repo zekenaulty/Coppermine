@@ -72,6 +72,7 @@ Read the selected file's opening instructions for arguments and initial state. T
 
 | Scenario | Setup and measured result |
 |---|---|
+| [scenarios/legacy_903.py](scenarios/legacy_903.py) · #903 | Seed the stopped, fresh deep903 disposable server. Use [scenarios/converted_903.py](scenarios/converted_903.py) for the [directed replay](../../docs/evidence/903-directed-mill/). A synthetic raised workshop kept its saved position after conversion and restart. |
 | [scenarios/fold_gallery.py](scenarios/fold_gallery.py) · #478 | Use a running disposable superflat server and client with a new evidence directory. Check entry, invitations, protection and return. Pass a second client with `--bravo` for the pair exercise. Follow the script for the two restart phases. |
 | [scenarios/fold_gallery_stock.py](scenarios/fold_gallery_stock.py) · #478 | Same setup with `--digest BUILD`. Compare the gallery views against stock, including gravel and the solo hopper or pair case. Use `--phase walk` for the lit exits. The gravel fixture can leave Ada enabled for this QA player. |
 | [scenarios/foldroom_hall.py](scenarios/foldroom_hall.py) · #396 | Use the [hall396 disposable pair](../../docs/evidence/foldstone-hall-396/) at the recorded Hall revision. Seat the plate, draw one order and walk the enclosed aisles. |
