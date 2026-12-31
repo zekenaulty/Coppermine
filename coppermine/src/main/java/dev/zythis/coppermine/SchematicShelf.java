@@ -119,7 +119,12 @@ public final class SchematicShelf {
         if (!VillageCommissions.mayBuild(player) || !Blueprints.access(player, table))
             return "Print in survival at an accessible table.";
         var ledger = VillageCommissions.ledger(player);
-        var design = design(ledger, key);
+        var drawing = MillPrint.option(key);
+        if (drawing != null) {
+            String lock = drawing.lock(player);
+            if (!lock.isEmpty()) return lock;
+        }
+        var design = drawing == null ? design(ledger, key) : drawing.drawing();
         if (design.isEmpty()) return "You haven't learned or surveyed this design.";
         var plan = ConstructionPlan.read(player.level(), design);
         if (plan == null) return "Some blocks in this design are unavailable.";
@@ -133,7 +138,7 @@ public final class SchematicShelf {
         int slot = inventory.getFreeSlot();
         if (slot < 0) return "Make one free inventory slot.";
         var ticket = design.copy();
-        var copy = Blueprints.print(player, ticket, plan.title(), false);
+        var copy = Blueprints.print(player, ticket, drawing == null ? plan.title() : drawing.title(), false);
         paper.shrink(1);
         ink.shrink(1);
         inventory.setItem(slot, copy);
@@ -173,6 +178,10 @@ public final class SchematicShelf {
                 }
                 row.put("Materials", lines);
                 rows.add(row);
+                if (source.equals(Blueprints.LEARNED) && key.equals(MillPrint.DESIGN)) {
+                    var earned = MillPrint.earned(player);
+                    for (var drawing : MillPrint.OPTIONS) rows.add(drawing.row(player, earned));
+                }
             }
         }
         result.put("Rows", rows);

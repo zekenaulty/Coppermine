@@ -149,6 +149,15 @@ public final class Blueprints {
             Copperline.say(player, "This copy has expired. Check your noticeboard or Schematic Table.");
             return false;
         }
+        if (ticket.contains(MillPrint.KEY)) {
+            var drawing = MillPrint.read(ticket);
+            if (drawing == null) return false;
+            String lock = drawing.lock(player);
+            if (!lock.isEmpty()) {
+                Copperline.say(player, lock);
+                return false;
+            }
+        }
         var family = WorkshopLot.family(ticket);
         if (family != null && family.needsCoolerWorld(player.level())) {
             Copperline.say(player, VillageBlueprint.WATER_WARNING);
@@ -313,6 +322,7 @@ public final class Blueprints {
             if (!level.hasChunkAt(pos)) return;
             if (!cell.matches(level, pos)) {
                 plot.remove("Built");
+                plot.remove("MillIssue");
                 return;
             }
         }
@@ -337,7 +347,20 @@ public final class Blueprints {
                     plot.putBoolean("Conflict", true);
                     return;
                 }
-                Copperline.say(player, lot.record(player, family, plot, VillageCommissions.settlementAt(level, anchor)));
+                var drawing = MillPrint.read(ticket);
+                if (ticket.contains(MillPrint.KEY)) {
+                    if (drawing == null) return;
+                    String issue = WorkshopTrial.check(level, lot, drawing.target(), false);
+                    if (issue.isEmpty()) issue = drawing.lock(player);
+                    if (!issue.isEmpty()) {
+                        if (!issue.equals(plot.getString("MillIssue"))) {
+                            Copperline.say(player, drawing.title() + " · " + issue);
+                            plot.putString("MillIssue", issue);
+                        }
+                        return;
+                    }
+                }
+                Copperline.say(player, lot.record(player, family, plot, VillageCommissions.settlementAt(level, anchor), drawing));
             } else if (family != null || !ticket.contains("Palette") && VillageSchematics.get(ticket.getString("Design")) != null) {
                 String key = family == null ? ticket.getString("Design") : family.name();
                 String title = family == null ? VillageSchematics.get(key).title() : family.title;

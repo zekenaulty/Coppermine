@@ -94,9 +94,10 @@ public final class SchematicScreen extends Screen {
     // Rebuild labels and enabled states together on resize. Navigation cannot re-enable a pending purchase.
     private void updateActions() {
         record.active = !pending && !voiding && table.state.box().isPresent() && !table.state.name().isBlank();
-        print.active = !pending && (full || !rows.isEmpty());
+        boolean locked = !full && !rows.isEmpty() && !row().getString("Lock").isEmpty();
+        print.active = !pending && (full || !rows.isEmpty() && !locked);
         record.setMessage(Component.literal(confirm ? "Save / replace?" : "Save survey"));
-        print.setMessage(Component.literal(voiding ? "Confirm void" : full ? "Void lost" : "Print copy"));
+        print.setMessage(Component.literal(voiding ? "Confirm void" : full ? "Void lost" : locked ? "Locked" : "Print copy"));
         StationUi.select(record, confirm);
         StationUi.select(print, voiding);
         if (record.active) record.setTooltip(Tooltip.create(Component.literal("Save this survey privately.\n" + table.state.name())));
@@ -112,7 +113,10 @@ public final class SchematicScreen extends Screen {
         if (voiding) return "Invalidate every unplaced personal sheet outside your inventory, including those in chests?";
         if (confirm) return "Save the linked survey? Only this name will be updated.\n" + table.state.name();
         if (full) return "16 sheets outstanding. Finish one or void lost copies.";
-        return message.isEmpty() ? "Your designs stay private. Copies earn no job rewards." : message;
+        if (!rows.isEmpty() && !row().getString("Lock").isEmpty()) return row().getString("Lock");
+        if (!message.isEmpty()) return message;
+        if (!rows.isEmpty() && row().contains("Hint")) return row().getString("Hint");
+        return "Your designs stay private. Copies earn no job rewards.";
     }
 
     @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float tick) {
@@ -132,7 +136,8 @@ public final class SchematicScreen extends Screen {
                 + "Or frame a build with Survey Markers. Link the table, name the frame and save. "
                 + "Then come back here to save the survey."), x + 18, y + 65, 276, 7, StationUi.INK);
         } else {
-            String label = (selection + 1) + "/" + rows.size() + (row().getBoolean("Learned") ? "  Learned" : "  Survey");
+            String label = (selection + 1) + "/" + rows.size() + (!row().getString("Lock").isEmpty() ? "  Locked"
+                : row().getBoolean("Learned") ? "  Learned" : "  Survey");
             g.drawString(font, label, x + 13, y + 55, StationUi.INK, false);
             StationUi.line(g, font, Component.literal(row().getString("Height")), x + 96, y + 55, 153, StationUi.MUTED);
             StationUi.paper(g, x + 10, y + LIST - 4, 292, ROWS * STEP + 7);
