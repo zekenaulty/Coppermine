@@ -117,7 +117,7 @@ public final class BlueprintGuide {
         if (upgrade && work.isEmpty()) {
             hint = unloaded ? "Move closer to check the rest of the workshop"
                 : current.getInt("Layer") >= 0 ? "Layer clear · Change layers with Omni-Tool at machine"
-                : "Ready · Shift + right-click machine with Omni-Tool";
+                : "Built · Shift + right-click machine with Omni-Tool to check power";
             return true;
         }
         if (work.isEmpty() && anchored()) return false;
@@ -134,9 +134,9 @@ public final class BlueprintGuide {
             }
         }
         hint = focus == null ? legend
-            : "Y " + focus.pos.getY() + "   " + (focus.blocked ? "Check obstruction · Review with Omni-Tool"
+            : "Y " + focus.pos.getY() + "   " + (focus.blocked ? "Check " + focus.cell.guide(mc.level, focus.pos)
                 : focus.cell.clearance() ? "Clear passage"
-                : (focus.replace ? "Replace with " : "Add ") + focus.cell.label(mc.level.dimensionType().ultraWarm()));
+                : (focus.replace ? "Replace with " : "Add ") + focus.cell.guide(mc.level, focus.pos));
         if (focus != null && focus.pos.getY() >= corner.getY()) {
             int below = work.stream().filter(w -> w.pos.getX() == focus.pos.getX() && w.pos.getZ() == focus.pos.getZ())
                 .mapToInt(w -> w.pos.getY()).min().orElse(corner.getY());

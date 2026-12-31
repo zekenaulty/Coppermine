@@ -4,6 +4,7 @@ import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 import com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlockEntity;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import java.util.ArrayList;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -34,6 +35,140 @@ public final class WorkshopFanDriveGameTests {
     }
 
     private static void run(GameTestHelper h, VillageBlueprint family) {
+        run(h, family, null, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void washWheelWithCompound(GameTestHelper h) {
+        run(h, VillageBlueprint.WASH_HOUSE, null, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void washCompactDirect(GameTestHelper h) {
+        run(h, VillageBlueprint.WASH_HOUSE, WaterMillTier.COMPACT, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void washCompactWithCompound(GameTestHelper h) {
+        run(h, VillageBlueprint.WASH_HOUSE, WaterMillTier.COMPACT, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void washHeavyDirect(GameTestHelper h) {
+        run(h, VillageBlueprint.WASH_HOUSE, WaterMillTier.HEAVY, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void washHeavyWithCompound(GameTestHelper h) {
+        run(h, VillageBlueprint.WASH_HOUSE, WaterMillTier.HEAVY, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void washAdvancedCompactDirect(GameTestHelper h) {
+        run(h, VillageBlueprint.WASH_HOUSE, WaterMillTier.ADVANCED_COMPACT, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void washAdvancedCompactWithCompound(GameTestHelper h) {
+        run(h, VillageBlueprint.WASH_HOUSE, WaterMillTier.ADVANCED_COMPACT, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void washAdvancedHeavyDirect(GameTestHelper h) {
+        run(h, VillageBlueprint.WASH_HOUSE, WaterMillTier.ADVANCED_HEAVY, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void washAdvancedHeavyWithCompound(GameTestHelper h) {
+        run(h, VillageBlueprint.WASH_HOUSE, WaterMillTier.ADVANCED_HEAVY, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void washIndustrialCompactDirect(GameTestHelper h) {
+        run(h, VillageBlueprint.WASH_HOUSE, WaterMillTier.INDUSTRIAL_COMPACT, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void washIndustrialCompactWithCompound(GameTestHelper h) {
+        run(h, VillageBlueprint.WASH_HOUSE, WaterMillTier.INDUSTRIAL_COMPACT, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void washIndustrialHeavyDirect(GameTestHelper h) {
+        run(h, VillageBlueprint.WASH_HOUSE, WaterMillTier.INDUSTRIAL_HEAVY, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void washIndustrialHeavyWithCompound(GameTestHelper h) {
+        run(h, VillageBlueprint.WASH_HOUSE, WaterMillTier.INDUSTRIAL_HEAVY, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void blastWheelWithCompound(GameTestHelper h) {
+        run(h, VillageBlueprint.BLAST_HOUSE, null, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void blastCompactDirect(GameTestHelper h) {
+        run(h, VillageBlueprint.BLAST_HOUSE, WaterMillTier.COMPACT, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void blastCompactWithCompound(GameTestHelper h) {
+        run(h, VillageBlueprint.BLAST_HOUSE, WaterMillTier.COMPACT, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void blastHeavyDirect(GameTestHelper h) {
+        run(h, VillageBlueprint.BLAST_HOUSE, WaterMillTier.HEAVY, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void blastHeavyWithCompound(GameTestHelper h) {
+        run(h, VillageBlueprint.BLAST_HOUSE, WaterMillTier.HEAVY, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void blastAdvancedCompactDirect(GameTestHelper h) {
+        run(h, VillageBlueprint.BLAST_HOUSE, WaterMillTier.ADVANCED_COMPACT, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void blastAdvancedCompactWithCompound(GameTestHelper h) {
+        run(h, VillageBlueprint.BLAST_HOUSE, WaterMillTier.ADVANCED_COMPACT, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void blastAdvancedHeavyDirect(GameTestHelper h) {
+        run(h, VillageBlueprint.BLAST_HOUSE, WaterMillTier.ADVANCED_HEAVY, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void blastAdvancedHeavyWithCompound(GameTestHelper h) {
+        run(h, VillageBlueprint.BLAST_HOUSE, WaterMillTier.ADVANCED_HEAVY, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void blastIndustrialCompactDirect(GameTestHelper h) {
+        run(h, VillageBlueprint.BLAST_HOUSE, WaterMillTier.INDUSTRIAL_COMPACT, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void blastIndustrialCompactWithCompound(GameTestHelper h) {
+        run(h, VillageBlueprint.BLAST_HOUSE, WaterMillTier.INDUSTRIAL_COMPACT, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void blastIndustrialHeavyDirect(GameTestHelper h) {
+        run(h, VillageBlueprint.BLAST_HOUSE, WaterMillTier.INDUSTRIAL_HEAVY, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 900)
+    public static void blastIndustrialHeavyWithCompound(GameTestHelper h) {
+        run(h, VillageBlueprint.BLAST_HOUSE, WaterMillTier.INDUSTRIAL_HEAVY, true);
+    }
+
+    private static void run(GameTestHelper h, VillageBlueprint family, WaterMillTier tier, boolean gear) {
         var level = h.getLevel();
         boolean hot = family == VillageBlueprint.BLAST_HOUSE;
         String stage = hot ? "blasting" : "sluicing";
@@ -64,25 +199,60 @@ public final class WorkshopFanDriveGameTests {
                 level.setBlockAndUpdate(lot.local(2, 5, 2), Blocks.OAK_PLANKS.defaultBlockState());
                 checkTimber(h, lot);
             }
-            level.setBlockAndUpdate(lot.local(5, 1, 5), Blocks.WATER.defaultBlockState());
+            var hub = lot.local(5, 2, 5);
+            if (gear) level.setBlockAndUpdate(lot.local(5, 2, 4), CompoundGearboxContent.TIERS.getFirst().get()
+                .defaultBlockState().setValue(BlockStateProperties.FACING, facing.getOpposite()));
+            if (tier == null) {
+                // An odd number of gear stages reverses the shaft. Reverse the existing trough.
+                level.setBlockAndUpdate(lot.local(gear ? 4 : 5, 1, 5), Blocks.WATER.defaultBlockState());
+            } else {
+                level.setBlockAndUpdate(hub, WaterMillContent.MILLS.get(tier.ordinal()).get().defaultBlockState()
+                    .setValue(BlockStateProperties.HORIZONTAL_AXIS, facing.getAxis()));
+                var mill = (CompactWaterMillEntity) level.getBlockEntity(hub);
+                h.assertTrue(mill.setSelectedRpm(16), "cannot select speed");
+                if (tier.sealed) mill.setReversed((facing.getAxisDirection().getStep() < 0) != gear);
+                else {
+                    int depth = gear ? 6 : 4;
+                    for (var wall : java.util.List.of(lot.local(5, 0, depth), lot.local(6, 1, depth),
+                            lot.local(5, 1, gear ? 7 : 3), lot.local(4, 1, 5))) {
+                        h.assertTrue(lot.bounds().isInside(wall) && level.isEmptyBlock(wall), "bank conflict " + wall);
+                        level.setBlockAndUpdate(wall, Blocks.COBBLESTONE.defaultBlockState());
+                    }
+                    level.setBlockAndUpdate(lot.local(5, 1, depth), Blocks.WATER.defaultBlockState());
+                }
+            }
             houses.add(new House(lot, fan, depot));
         }
 
         var first = houses.getFirst();
         var wheel = first.lot.local(5, 2, 5);
         var original = level.getBlockState(wheel);
+        int rpm = (tier == null ? 8 : 16) * (gear ? 2 : 1);
         h.startSequence()
             .thenWaitUntil(() -> {
                 for (var house : houses) {
                     var toward = house.lot.forward().getCounterClockWise();
                     h.assertTrue(plan.ready(level, house.lot) && WorkshopFanDrive.safe(level, house.lot, family)
-                        && house.fan.getSpeed() == 8 * toward.getAxisDirection().getStep(),
-                        "wrong current for " + house.lot.forward() + " at " + house.fan.getSpeed() + " RPM");
+                        && house.fan.getSpeed() == rpm * toward.getAxisDirection().getStep()
+                        && WorkshopDrive.issue(level, house.lot, family).isEmpty(),
+                        "wrong current for " + house.lot.forward() + " at " + house.fan.getSpeed() + " RPM "
+                            + plan.issue(level, house.lot) + " " + WorkshopDrive.issue(level, house.lot, family));
+                    var hub = house.lot.local(5, 2, 5);
+                    var source = (com.simibubi.create.content.kinetics.base.KineticBlockEntity) level.getBlockEntity(hub);
+                    String guide = WorkshopDrive.direction(level, house.lot, plan);
+                    h.assertTrue(guide.contains(source.getSpeed() > 0 ? "positive" : "negative")
+                        && guide.contains("Blow " + toward.getName()), guide + " vs " + source.getSpeed());
+                    if (hot) h.assertFalse(BlastHouse.hold(level, house.lot), "powered kiln interlock");
                     var network = house.fan.getOrCreateNetwork();
-                    h.assertTrue(level.getBlockEntity(house.lot.local(5, 2, 5)) instanceof WaterWheelBlockEntity motor
+                    if (tier != null) {
+                        var motor = (CompactWaterMillEntity) level.getBlockEntity(house.lot.local(5, 2, 5));
+                        h.assertTrue(motor.driving() && network.sources.size() == 1 && network.sources.containsKey(motor)
+                            && network.getActualCapacityOf(motor) == motor.availableBudget() && motor.selectedRpm() == 16
+                            && house.fan.calculateStressApplied() * rpm == 2 * rpm, "wrong compact source or fan load");
+                    } else h.assertTrue(level.getBlockEntity(house.lot.local(5, 2, 5)) instanceof WaterWheelBlockEntity motor
                         && HydraulicCommission.waterDriven(motor) && network.sources.size() == 1
                         && network.sources.containsKey(motor) && network.getActualCapacityOf(motor) == 256
-                        && house.fan.calculateStressApplied() * 8 == 16, "expected a local wheel and 16 SU of fan load");
+                        && house.fan.calculateStressApplied() * rpm == 2 * rpm, "wrong wheel or fan load");
                 }
             })
             .thenWaitUntil(() -> {
@@ -101,17 +271,30 @@ public final class WorkshopFanDriveGameTests {
                     var old = level.getBlockState(guard);
                     level.removeBlock(guard, false);
                     h.assertFalse(WorkshopFanDrive.safe(level, house.lot, family), "missing hood or dam accepted");
+                    if (hot) h.assertTrue(BlastHouse.hold(level, house.lot), "missing hood did not stop heat");
                     level.setBlockAndUpdate(guard, old);
                 }
-                level.removeBlock(wheel, false);
+                if (tier != null) {
+                    // Toggle the source without removing a configured part or changing the guard.
+                    if (tier.sealed) reverse(h, wheel);
+                    else level.setBlockAndUpdate(first.lot.local(5, 1, gear ? 6 : 4), Blocks.AIR.defaultBlockState());
+                } else level.removeBlock(wheel, false);
             })
             .thenWaitUntil(() -> {
-                h.assertTrue(first.fan.getSpeed() == 0 && !WorkshopFanDrive.safe(level, first.lot, family),
+                if (tier != null && tier.sealed) {
+                    String error = WorkshopTrial.check(level, first.lot, plan, false);
+                    h.assertTrue(!WorkshopFanDrive.safe(level, first.lot, family) && error.contains("Reverse")
+                        && error.contains(wheel.toShortString()), "reversed drive accepted " + error);
+                } else h.assertTrue(first.fan.getSpeed() == 0 && !WorkshopFanDrive.safe(level, first.lot, family),
                     "stopped drive still signs");
                 for (int i = 1; i < houses.size(); i++)
                     h.assertTrue(WorkshopFanDrive.safe(level, houses.get(i).lot, family), "neighbor lost its drive");
             })
-            .thenExecute(() -> level.setBlockAndUpdate(wheel, original))
+            .thenExecute(() -> {
+                if (tier == null) level.setBlockAndUpdate(wheel, original);
+                else if (tier.sealed) reverse(h, wheel);
+                else level.setBlockAndUpdate(first.lot.local(5, 1, gear ? 6 : 4), Blocks.WATER.defaultBlockState());
+            })
             .thenWaitUntil(() -> h.assertTrue(WorkshopFanDrive.safe(level, first.lot, family), "drive failed to restart"))
             .thenExecute(() -> {
                 if (hot) checkTimber(h, first.lot);
@@ -119,6 +302,11 @@ public final class WorkshopFanDriveGameTests {
                     "restart reused a receipt or lost the output");
             })
             .thenSucceed();
+    }
+
+    private static void reverse(GameTestHelper h, BlockPos wheel) {
+        var mill = (CompactWaterMillEntity) h.getLevel().getBlockEntity(wheel);
+        mill.setReversed(!mill.reversed());
     }
 
     private static void checkTimber(GameTestHelper h, WorkshopLot lot) {

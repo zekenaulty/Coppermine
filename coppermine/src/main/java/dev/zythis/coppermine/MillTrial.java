@@ -4,7 +4,6 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
-import com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlockEntity;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -70,7 +69,7 @@ public final class MillTrial {
     }
 
     /** Follow only the installed cog train, vertical gearbox and shaft to the one working, loaded generator. */
-    private static WaterWheelBlockEntity drive(MillstoneBlockEntity mill, WorkshopLot lot) {
+    private static KineticBlockEntity drive(MillstoneBlockEntity mill, WorkshopLot lot) {
         if (!installed(mill, lot) || !HydraulicCommission.running(mill) || !HydraulicCommission.sourcesVisible(mill))
             return null;
         var level = mill.getLevel();
@@ -88,13 +87,11 @@ public final class MillTrial {
                 || !HydraulicCommission.running(next) || !net.members.containsKey(next)) return null;
             part = next;
         }
-        if (!(part instanceof WaterWheelBlockEntity wheel) || !AllBlocks.WATER_WHEEL.has(wheel.getBlockState())
-            || wheel.hasSource() || !net.sources.containsKey(wheel) || net.getActualCapacityOf(wheel) <= 0
-            || !HydraulicCommission.waterDriven(wheel)) return null;
-        return wheel;
+        return WorkshopDrive.generator(part) && net.sources.containsKey(part) && net.getActualCapacityOf(part) > 0
+            ? part : null;
     }
 
-    private static boolean sameWheel(CompoundTag tag, String key, WaterWheelBlockEntity wheel) {
+    private static boolean sameWheel(CompoundTag tag, String key, KineticBlockEntity wheel) {
         return wheel != null && tag.hasUUID(key) && wheel.getPersistentData().hasUUID(WHEEL)
             && tag.getUUID(key).equals(wheel.getPersistentData().getUUID(WHEEL));
     }

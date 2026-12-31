@@ -160,6 +160,7 @@
   "wilds_search_readiness:0": 1,
   "wilds_search_shutdown:0": 1,
   "wilds_search_stale_unload:0": 1,
+  "workshop_drives:0": 33,
   "workshop_tiers:0": 50,
   "workshop_tiers:1": 2,
   "workshop_upgrades:0": 3,

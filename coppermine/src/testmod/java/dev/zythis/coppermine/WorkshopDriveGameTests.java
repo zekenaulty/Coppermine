@@ -13,6 +13,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -134,17 +135,76 @@ public final class WorkshopDriveGameTests {
             }).thenSucceed();
     }
 
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 800)
+    public static void gearedMixerChecksTheActualMeshAndHeatFreeBatch(GameTestHelper h) {
+        var family = VillageBlueprint.MIX_HOUSE;
+        var shop = build(h, family, 10, 8, Direction.SOUTH);
+        var hub = shop.lot.local(4, 2, 7);
+        h.getLevel().setBlockAndUpdate(hub, WaterMillContent.ADVANCED_HEAVY.get().defaultBlockState()
+            .setValue(BlockStateProperties.HORIZONTAL_AXIS, Direction.Axis.Z));
+        var mill = (CompactWaterMillEntity) h.getLevel().getBlockEntity(hub);
+        h.assertTrue(mill.setSelectedRpm(4), "cannot set low gear");
+        var basin = (BasinBlockEntity) h.getLevel().getBlockEntity(shop.lot.local(1, 1, 2));
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(Math.abs(shop.machine.getSpeed()) == 16
+            && WorkshopDrive.issue(h.getLevel(), shop.lot, family).contains("32 RPM"), "underspeed accepted"))
+            .thenExecute(() -> {
+                mill.setSelectedRpm(8);
+                h.getLevel().setBlockAndUpdate(shop.lot.local(4, 2, 6), CompoundGearboxContent.TIERS.getFirst().get()
+                    .defaultBlockState().setValue(BlockStateProperties.FACING, Direction.NORTH));
+            }).thenWaitUntil(() -> h.assertTrue(Math.abs(shop.machine.getSpeed()) == 64, "mixer stopped"))
+            .thenExecute(() -> {
+                shop.start(h, family);
+                for (var item : List.of(Items.SAND, Items.GRAVEL, Items.CLAY_BALL))
+                    h.assertTrue(ItemHandlerHelper.insertItemStacked(basin.getInputInventory(), new ItemStack(item), false)
+                        .isEmpty(), "basin rejected " + item);
+            }).thenWaitUntil(() -> {
+                shop.verify(h, family);
+                h.assertTrue(OreAssayMachineGameTests.count(basin.getOutputInventory(), Items.DIRT) == 2, "missing dirt");
+            }).thenSucceed();
+    }
+
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 800)
     public static void sawDeliversTheCutToTheRearInAllRotations(GameTestHelper h) {
+        saws(h, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 800)
+    public static void gearedSawsStillDeliverAtTheRear(GameTestHelper h) {
+        saws(h, true);
+    }
+
+    private static void saws(GameTestHelper h, boolean geared) {
         var family = VillageBlueprint.SAWMILL;
         var shops = fourShops(h, family);
-        h.startSequence().thenWaitUntil(() -> running(h, shops, family, 8, 32))
+        if (geared) for (var shop : shops) {
+            var lot = shop.lot();
+            var high = lot.forward().getCounterClockWise();
+            var hub = lot.local(5, 2, 2);
+            h.getLevel().setBlockAndUpdate(hub, WaterMillContent.ADVANCED_HEAVY.get().defaultBlockState()
+                .setValue(BlockStateProperties.HORIZONTAL_AXIS, high.getAxis()));
+            var mill = (CompactWaterMillEntity) h.getLevel().getBlockEntity(hub);
+            h.assertTrue(mill.setSelectedRpm(16), "cannot set saw speed");
+            mill.setReversed(high.getAxisDirection().getStep() > 0);
+            h.getLevel().setBlockAndUpdate(lot.local(2, 1, 2), CompoundGearboxContent.TIERS.getFirst().get()
+                .defaultBlockState().setValue(BlockStateProperties.FACING, high));
+        }
+        h.startSequence().thenWaitUntil(() -> {
+            if (!geared) running(h, shops, family, 8, 32);
+            else for (var shop : shops) {
+                String issue = WorkshopDrive.issue(h.getLevel(), shop.lot, family);
+                h.assertTrue(issue.isEmpty() && Math.abs(shop.machine.getSpeed()) == 32, shop.lot.forward() + " " + issue);
+            }
+        })
             .thenExecute(() -> {
                 for (var shop : shops) {
                     shop.start(h, family);
                     var saw = (SawBlockEntity) shop.machine();
                     h.assertTrue(saw.getItemMovementVec().dot(Vec3.atLowerCornerOf(shop.lot().forward().getNormal())) > 0,
                         "saw ejects toward the entrance facing " + shop.lot().forward());
+                    var hub = (KineticBlockEntity) h.getLevel().getBlockEntity(shop.lot.local(5, 2, 2));
+                    String guide = WorkshopDrive.direction(h.getLevel(), shop.lot, WorkshopPlan.of(family, 2, "water"));
+                    h.assertTrue(guide.contains(hub.getSpeed() > 0 ? "positive" : "negative")
+                        && guide.contains("Cut " + shop.lot.forward().getName()), guide);
                     var input = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, saw.getBlockPos(), Direction.UP);
                     h.assertTrue(input != null && input.insertItem(0, new ItemStack(Items.OAK_LOG), false).isEmpty(),
                         "saw rejected the oak log");

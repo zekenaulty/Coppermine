@@ -158,8 +158,9 @@ public final class WorkshopUpgradeAccessGameTests {
             String problem = WorkshopTrial.check(level, lot, drive, true);
             h.assertTrue(problem.isEmpty(), problem);
         }).thenExecute(() -> {
-            h.assertTrue(choose(p, at, 23) && !choose(p, at, 21), "premature finish");
+            h.assertTrue(!choose(p, at, 23) && MillUpgrade.open(p, at).getBoolean("Ready"), "retired Test or missing Finish");
             var active = ledger.getCompound(MillUpgrade.KEY);
+            WorkshopTrial.arm(level, lot, drive, active); // Simulate an interrupted guide from an older save.
             var trial = active.getUUID(WorkshopTrial.KEY);
             ledger.put(MillUpgrade.KEY, active.copy());
             h.assertTrue(choose(p, at, 1) && ledger.getCompound(MillUpgrade.KEY).getUUID(WorkshopTrial.KEY).equals(trial),
@@ -167,6 +168,8 @@ public final class WorkshopUpgradeAccessGameTests {
             depot.setHeldItem(new ItemStack(Items.COPPER_INGOT));
         }).thenWaitUntil(() -> h.assertTrue(depot.getHeldItem().is(CopperlineGameTests.sheet()), "waiting for fresh sheet"))
         .thenExecute(() -> {
+            h.assertTrue(WorkshopTrial.remaining(level, lot, drive, ledger.getCompound(MillUpgrade.KEY)).isEmpty(),
+                "interrupted press lost its delivery");
             h.assertTrue(choose(p, at, 21) && !ledger.contains(MillUpgrade.KEY) && MillUpgrade.registered(level, at).getInt("Stage") == 2
                 && level.getBlockEntity(at) == machine && !p.getInventory().contains(new ItemStack(Items.BOOK))
                 && chat.stream().anyMatch(s -> s.contains("Tier III") && s.contains("barrels")), "no book-free Tier II receipt");

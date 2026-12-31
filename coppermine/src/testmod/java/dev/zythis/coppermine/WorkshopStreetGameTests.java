@@ -143,10 +143,13 @@ public final class WorkshopStreetGameTests {
             h.assertFalse(MillUpgrade.choose(player, new MillUpgrade.Choice(view.getUUID("Token"), MillUpgrade.FIT_PAIR)),
                 "unproven shop fitted a pair");
             h.assertTrue(MillUpgrade.choose(player, offer(player, at, -1)), "could not open guide");
-            h.assertTrue(MillUpgrade.choose(player, offer(player, at, 23)), "could not arm saw");
+            h.assertTrue(MillUpgrade.open(player, at).getBoolean("Ready"), "working saw not recognized");
+            WorkshopTrial.arm(level, lot, saw.plan, VillageCommissions.ledger(player).getCompound(MillUpgrade.KEY));
             saw.supply.setItem(0, new ItemStack(Items.OAK_LOG));
         }).thenWaitUntil(() -> h.assertTrue(saw.goods.countItem(Items.STRIPPED_OAK_LOG) == 1, "waiting for first log"))
         .thenExecute(() -> {
+            h.assertTrue(WorkshopTrial.remaining(level, lot, saw.plan,
+                VillageCommissions.ledger(player).getCompound(MillUpgrade.KEY)).isEmpty(), "missing saw delivery");
             h.assertTrue(MillUpgrade.choose(player, offer(player, at, 21)), "saw failed to commission");
             var paused = offer(player, at, MillUpgrade.FIT_PAIR);
             saw.in.policy.redstone = ExtractionPolicy.Redstone.WITH_SIGNAL;

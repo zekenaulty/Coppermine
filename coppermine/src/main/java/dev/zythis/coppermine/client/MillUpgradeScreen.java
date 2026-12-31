@@ -143,17 +143,13 @@ public final class MillUpgradeScreen extends Screen {
             return;
         }
         boolean active = data.getBoolean("Active");
-        boolean trial = !data.getBoolean("OriginalMill");
-        primary("Guide all", 8, 211, trial ? 54 : 61, "Project all layers. Build by hand.", () -> choose(-1));
-        button("Guide layer", trial ? 65 : 72, 211, trial ? 68 : 75, "Project just this layer.", () -> choose(layer));
-        button("Cancel", trial ? 136 : 150, 211, trial ? 46 : 52, "Discard the trial. All physical work stays in place.",
+        primary("Guide all", 8, 211, 61, "Project all layers. Build by hand.", () -> choose(-1));
+        button("Guide layer", 72, 211, 75, "Project just this layer.", () -> choose(layer));
+        button("Cancel", 150, 211, 52, "Discard the guide. All physical work stays in place.",
             () -> choose(20)).active = active;
-        if (trial) button("Test", 185, 211, 36, data.getBoolean("Armed")
-            ? "Restart this test with fresh inputs. Earlier trial credit will be lost."
-            : "Complete the guide, then start a production test.", () -> choose(23)).active = data.getBoolean("CanTest");
-        primary("Finish", trial ? 224 : 205, 211, trial ? 43 : 49, "Check the live workshop and record this tier.",
-            () -> choose(21)).active = active && data.getBoolean("Proven");
-        button("Back", trial ? 270 : 257, 211, trial ? 34 : 47, "Close without changing your guide.", this::onClose);
+        primary("Finish", 205, 211, 49, "Check the live workshop and record this tier.",
+            () -> choose(21)).active = active && data.getBoolean("Ready");
+        button("Back", 257, 211, 47, "Close without changing your guide.", this::onClose);
         show(layer);
     }
 
@@ -282,7 +278,7 @@ public final class MillUpgradeScreen extends Screen {
         StationUi.line(g, font, getTitle(), x + 51, y + 10, 129, StationUi.PANEL_TEXT);
         StationUi.line(g, font, Component.literal(data.getString("Mill")), x + 185, y + 10, 54, StationUi.PANEL_TEXT);
         String mode = parent != null ? "Side bench" : data.getBoolean("ReadOnly") ? data.getBoolean("Working") ? "Working" : "Paused"
-            : data.getBoolean("Proven") ? "Proven" : data.getBoolean("Armed") ? "Testing"
+            : data.getBoolean("Ready") ? "Ready"
             : data.getBoolean("Active") ? "Building" : "Preview";
         g.drawString(font, mode, x + 301 - font.width(mode), y + 10, StationUi.PANEL_TEXT, false);
         for (int i = 0; i < Math.min(status.size(), 2); i++)

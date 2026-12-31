@@ -27,7 +27,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public final class MillUpgrade {
     static final String KEY = "MillUpgrade";
     public static final int FIT_PAIR = 24;
-    private static final int CANCEL = 20, FINISH = 21, ALTERNATE = 22, TEST = 23;
+    private static final int CANCEL = 20, FINISH = 21, ALTERNATE = 22;
     private record Offer(UUID token, UUID building, UUID attempt, BlockPos stone, String dimension, long expires, WorkshopPlan target, int stage) {}
     private static final Map<ServerPlayer, Offer> OFFERS = new WeakHashMap<>();
     private record Site(WorkshopLot lot, CompoundTag record, BlockEntity machine, UUID id, UUID attempt,
@@ -179,7 +179,9 @@ public final class MillUpgrade {
         data.putInt("Stage", target.stage());
         data.putBoolean("OriginalMill", target.originalMill());
         if (site.alternate()) data.putString("Alternative", WorkshopPlan.name(target.family(), 4, site.other()));
-        data.put("Steps", complete ? WorkshopInstructions.maintenance(target) : WorkshopInstructions.steps(target));
+        var instructions = complete ? WorkshopInstructions.maintenance(target) : WorkshopInstructions.steps(target);
+        instructions.add(1, net.minecraft.nbt.StringTag.valueOf(WorkshopDrive.direction(level, site.lot, target)));
+        data.put("Steps", instructions);
         data.putInt("GroundY", site.lot.ground().getY());
         data.put("Cells", WaterMillPlan.survey(level, site.lot, target));
         if (target.family() == VillageBlueprint.PRESS_HOUSE && site.record.getInt("Stage") >= 2) {
@@ -207,30 +209,14 @@ public final class MillUpgrade {
             status = problem.isEmpty() ? "Specialist active. Open How to for output, power and upkeep."
                 : "Specialist paused. " + problem;
             data.putBoolean("Working", problem.isEmpty());
-        } else if (target.originalMill()) {
-            boolean proven = active && MillTrial.proven(site.mill(), site.lot, site.attempt);
-            data.putBoolean("Proven", proven);
-            data.putBoolean("Armed", active);
-            status = proven ? "Fresh flour witnessed. Finish to record tier II."
-                : active && !MillTrial.armed(site.mill(), site.lot, site.attempt) ? "Mill changed. Cancel and start a fresh trial."
-                : !active ? "Start a guide to count a new batch of wheat."
-                : !WaterMillPlan.ready(level, site.lot) ? "Build by hand. Check the marked spaces."
-                : !MillTrial.powered(site.mill(), site.lot) ? "Check flow, load and wheel-only power."
-                : "Mill fresh wheat, then reopen upgrades on the Millstone.";
+        } else if (active) {
+            String problem = WorkshopTrial.check(level, site.lot, target, false);
+            data.putBoolean("Ready", problem.isEmpty());
+            status = problem.isEmpty() ? "Ready. Choose Finish to record this tier. No sample batch needed." : problem;
         } else {
-            boolean armed = active && site.ticket.hasUUID(WorkshopTrial.KEY);
-            String problem = active ? WorkshopTrial.check(level, site.lot, target, !armed) : "";
-            data.putBoolean("Armed", armed);
-            data.putBoolean("CanTest", active && problem.isEmpty() && (!armed || WorkshopTrial.check(level, site.lot, target, true).isEmpty()));
-            status = !active ? "Choose a guide. Build by hand, then return to test."
-                : !problem.isEmpty() ? problem : WorkshopTrial.remaining(level, site.lot, target, site.ticket);
-            if (status.isEmpty()) {
-                data.putBoolean("Proven", true);
-                status = "Production verified. Choose Finish to advance this workshop.";
-            }
+            status = WorkshopGuidance.benefit(target.family(), target.stage(), target.branch())
+                + " Choose a guide, build by hand, then Finish.";
         }
-        if (!active && !complete)
-            status = WorkshopGuidance.benefit(target.family(), target.stage(), target.branch()) + " " + status;
         data.putString("Status", status);
         if (player.connection != null && player.connection.getConnection().channel() != null)
             PacketDistributor.sendToPlayer(player, new Review(data));
@@ -264,21 +250,11 @@ public final class MillUpgrade {
         if (choice.action == ALTERNATE)
             return site.alternate() && !open(player, offer.stone, site.other()).isEmpty();
         if (choice.action == CANCEL) return site.attempt != null && cancel(player);
-        if (choice.action == TEST) {
-            if (site.attempt == null || target.originalMill()) return false;
-            String issue = WorkshopTrial.check(level, site.lot, target, true);
-            if (!issue.isEmpty()) { Copperline.say(player, issue); return false; }
-            WorkshopTrial.arm(level, site.lot, target, site.ticket);
-            Copperline.say(player, "Test started. Run a fresh batch, then reopen upgrades on the original machine.");
-            return true;
-        }
         if (choice.action == FINISH) {
             if (site.attempt == null) return false;
-            boolean complete = target.originalMill() ? MillTrial.proven(site.mill(), site.lot, site.attempt)
-                : WorkshopTrial.check(level, site.lot, target, false).isEmpty()
-                    && WorkshopTrial.remaining(level, site.lot, target, site.ticket).isEmpty();
-            if (!complete) {
-                Copperline.say(player, "Check the installation and fresh production in the upgrade guide.");
+            String problem = WorkshopTrial.check(level, site.lot, target, false);
+            if (!problem.isEmpty()) {
+                Copperline.say(player, problem);
                 return false;
             }
             site.record.putString("Branch", target.branch());
@@ -290,6 +266,7 @@ public final class MillUpgrade {
             Copperline.say(player, WorkshopGuidance.completion(target.family(), site.record));
             return true;
         }
+        // Also rejects obsolete action 23 (Test). The tallest lot has 16 layers.
         if (choice.action >= site.lot.height()) return false;
         var plan = Copperline.child(ledger, KEY);
         if (site.attempt == null) {
@@ -303,7 +280,6 @@ public final class MillUpgrade {
             plan.putString("Design", target.family().name());
             plan.putInt("Target", target.stage());
             plan.putString("Branch", target.branch());
-            if (target.originalMill()) MillTrial.arm(site.mill(), site.lot, plan.getUUID("Copy"));
         }
         plan.putInt("Layer", choice.action);
         Copperline.say(player, target.plan().title() + " · Shift + right-click the original "

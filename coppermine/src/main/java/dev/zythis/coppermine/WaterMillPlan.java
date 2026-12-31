@@ -54,7 +54,7 @@ public final class WaterMillPlan {
             if (x != 1) put(cells, x, 2, 5, 'A', Blocks.AIR.defaultBlockState());
             put(cells, x, 3, 5, 'A', Blocks.AIR.defaultBlockState());
         }
-        return new ConstructionPlan("Water mill", List.copyOf(cells.values()));
+        return new ConstructionPlan("Water mill", WorkshopDrive.fit(List.copyOf(cells.values()), false));
     }
 
     private static void put(LinkedHashMap<BlockPos, ConstructionPlan.Cell> cells, int x, int y, int z, char symbol, BlockState state) {
@@ -157,8 +157,13 @@ public final class WaterMillPlan {
             row.putInt("Z", offset.getZ());
             row.putString("State", cell.matches(level, pos) ? "keep" : state.isAir() ? "add"
                 : swap != null && starterCrank(lot, pos, state, swap.name()) ? "swap" : "blocked");
-            row.putString("Need", cell.label(false));
+            row.putString("Need", cell.guide(level, pos));
             row.putString("Have", state.getBlock().getDescriptionId());
+            if (cell.drive() != null && ("keep".equals(row.getString("State")) || cell.drive().replacement(cell, state))) {
+                // A fitted drive or a gearbox in need of rotation costs no replacement parts.
+                report.add(row);
+                continue;
+            }
             if (cell.symbol() == 0) {
                 // A sideways shared drive still blocks the trial, but the builder already owns the part.
                 if (!cell.sample().isAir() && !state.is(cell.sample().getBlock())

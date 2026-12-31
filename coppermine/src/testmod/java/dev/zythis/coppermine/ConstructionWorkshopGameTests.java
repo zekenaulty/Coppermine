@@ -371,17 +371,23 @@ public final class ConstructionWorkshopGameTests {
                 h.assertTrue(wait.isEmpty(), "waiting for drive · " + wait);
             }
         }).thenExecute(() -> {
-            h.assertTrue(MillUpgrade.choose(s.player, action(s, 23)), "could not arm the water test");
-            h.assertFalse(MillUpgrade.choose(s.player, action(s, 21)), "finished without a fresh sample");
+            h.assertTrue(MillUpgrade.open(s.player, s.machine).getBoolean("Ready"), "cannot finish empty press");
+            var drive = WorkshopPlan.of(PRESS_HOUSE, 2, "water");
+            var ticket = s.ledger().getCompound(MillUpgrade.KEY);
+            WorkshopTrial.arm(s.level, s.lot, drive, ticket);
+            h.assertFalse(WorkshopTrial.remaining(s.level, s.lot, drive, ticket).isEmpty(), "receipt without a fresh sample");
             charged[0] = s.level.getGameTime();
             second.setHeldItem(new ItemStack(COPPER_INGOT));
         }).thenWaitUntil(() -> h.assertTrue(second.getHeldItem().is(CopperlineGameTests.sheet()),
                 "waiting for neighbor copper sheet")).thenExecute(() -> {
-            h.assertFalse(MillUpgrade.choose(s.player, action(s, 21)), "neighbor paid for the selected press");
+            h.assertFalse(WorkshopTrial.remaining(s.level, s.lot, WorkshopPlan.of(PRESS_HOUSE, 2, "water"),
+                s.ledger().getCompound(MillUpgrade.KEY)).isEmpty(), "neighbor paid for the selected press");
             charged[1] = s.level.getGameTime();
             depot.setHeldItem(new ItemStack(COPPER_INGOT));
         }).thenWaitUntil(() -> h.assertTrue(depot.getHeldItem().is(CopperlineGameTests.sheet()),
                 "waiting for first copper sheet")).thenExecute(() -> {
+            h.assertTrue(WorkshopTrial.remaining(s.level, s.lot, WorkshopPlan.of(PRESS_HOUSE, 2, "water"),
+                s.ledger().getCompound(MillUpgrade.KEY)).isEmpty(), "missing selected press receipt");
             h.assertTrue(MillUpgrade.choose(s.player, action(s, 21)) && s.record().getInt("Stage") == 2
                     && !s.ledger().contains(MillUpgrade.KEY) && registry.workshop(otherId).equals(original),
                     "wrong workshop advanced");
@@ -422,12 +428,13 @@ public final class ConstructionWorkshopGameTests {
             var wait = WorkshopTrial.check(s.level, s.lot, drive, true);
             h.assertTrue(wait.isEmpty(), "mixer drive · " + wait);
         }).thenExecute(() -> {
-            h.assertTrue(MillUpgrade.choose(s.player, action(s, 23)), "cannot start cold trial");
+            WorkshopTrial.arm(s.level, s.lot, drive, s.ledger().getCompound(MillUpgrade.KEY));
             for (var item : List.of(COPPER_INGOT, AllItems.ZINC_INGOT.get()))
                 h.assertTrue(ItemHandlerHelper.insertItemStacked(basin.getInputInventory(), new ItemStack(item), false)
                         .isEmpty(), "cannot charge the original Basin");
         }).thenIdle(100).thenExecute(() -> {
-            h.assertTrue(basin.getOutputInventory().isEmpty() && !MillUpgrade.choose(s.player, action(s, 21)),
+            h.assertTrue(basin.getOutputInventory().isEmpty() && !WorkshopTrial.remaining(s.level, s.lot, drive,
+                    s.ledger().getCompound(MillUpgrade.KEY)).isEmpty(),
                     "cold charge credited");
             h.assertTrue(MillUpgrade.choose(s.player, action(s, 20)) && !s.ledger().contains(MillUpgrade.KEY)
                     && OreAssayMachineGameTests.count(basin.getInputInventory(), COPPER_INGOT) == 1
@@ -442,11 +449,116 @@ public final class ConstructionWorkshopGameTests {
                     && s.level.getBlockEntity(s.floor) == heater && Math.abs(mixer.getSpeed()) == 32
                     && basin.getInputInventory().isEmpty() && s.count(COBBLESTONE) == 1
                     && s.worker.batches() == 0, "machine, inventory or power changed");
-            h.assertTrue(MillUpgrade.choose(s.player, action(s, 1)) && !MillUpgrade.choose(s.player, action(s, 21))
+            h.assertTrue(MillUpgrade.choose(s.player, action(s, 1)) && MillUpgrade.open(s.player, s.machine).getBoolean("Ready")
+                    && !s.ledger().getCompound(MillUpgrade.KEY).hasUUID(WorkshopTrial.KEY)
                     && s.record().getInt("Stage") == 1 && MillUpgrade.cancel(s.player),
                     "canceled trial advanced a fresh attempt");
             com.mojang.logging.LogUtils.getLogger().info("Workshop mixer at 32 RPM, ticks from fuel to two brass: {}",
                     s.level.getGameTime() - lit[0]);
+            s.finish();
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 700)
+    public static void pressFinishesAnOldGuideWithoutARecipeAndKeepsTheRetrofit(GameTestHelper h) {
+        var s = new Shop(h, PRESS_HOUSE);
+        var at = s.lot.local(4, 2, 2);
+        var hub = s.lot.local(5, 2, 2);
+        var plan = WorkshopPlan.of(PRESS_HOUSE, 2, "water");
+        var depot = (DepotBlockEntity) s.level.getBlockEntity(s.surface);
+        var press = (KineticBlockEntity) s.level.getBlockEntity(s.machine);
+        var gear = CompoundGearboxContent.TIERS.getFirst().get().defaultBlockState();
+        var high = BlockStateProperties.FACING;
+        var shaft = AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.X);
+        var motor = new CompactWaterMillEntity[1];
+        var pieces = List.of(at, hub, hub.below(), hub.below().north(), hub.below().west());
+        Blueprints.refresh(s.player, s.ledger().getCompound(Blueprints.PERSONAL));
+        s.player.setPos(Vec3.atBottomCenterOf(s.lot.local(1, 1, 0)));
+        h.assertTrue(MillUpgrade.choose(s.player, action(s, -1)), "starter guide");
+        addDrive(s, s.lot, PRESS_HOUSE);
+        h.startSequence().thenWaitUntil(() -> {
+            var view = MillUpgrade.open(s.player, s.machine);
+            h.assertTrue(view.getBoolean("Ready") && press.getSpeed() == -8, view.getString("Status"));
+        }).thenExecute(() -> {
+            var old = s.ledger().getCompound(MillUpgrade.KEY);
+            WorkshopTrial.arm(s.level, s.lot, plan, old);
+            s.ledger().put(MillUpgrade.KEY, old.copy());
+            var stale = action(s, 21);
+            s.level.setBlockAndUpdate(at, gear.setValue(high, Direction.WEST));
+            String problem = WorkshopTrial.check(s.level, s.lot, plan, false);
+            h.assertTrue(problem.contains(at.toShortString()) && problem.contains("HIGH east"), problem);
+            h.assertFalse(MillUpgrade.choose(s.player, stale), "stale Finish ignored alignment");
+            s.level.setBlockAndUpdate(at, gear.setValue(high, Direction.EAST));
+        }).thenWaitUntil(() -> h.assertTrue(press.getSpeed() == 16 && WorkshopTrial.check(s.level, s.lot, plan, false).isEmpty(),
+            "2x on stock wheel")).thenExecute(() -> {
+            s.level.setBlockAndUpdate(at, CompoundGearboxContent.TIERS.get(2).get().defaultBlockState()
+                .setValue(high, Direction.EAST));
+        }).thenWaitUntil(() -> h.assertTrue(press.isOverStressed() && MillUpgrade.open(s.player, s.machine)
+            .getString("Status").contains("Overloaded"), "8x stock drive did not stop"))
+        .thenExecute(() -> {
+            h.assertFalse(MillUpgrade.choose(s.player, action(s, 21)), "overload qualified");
+            s.level.setBlockAndUpdate(at, shaft);
+            var water = hub.below();
+            s.level.setBlockAndUpdate(hub, Blocks.AIR.defaultBlockState());
+            s.level.setBlockAndUpdate(water, Blocks.AIR.defaultBlockState());
+            s.level.setBlockAndUpdate(water.north(), Blocks.COBBLESTONE.defaultBlockState());
+            s.level.setBlockAndUpdate(water.west().south(), Blocks.COBBLESTONE.defaultBlockState());
+            s.level.setBlockAndUpdate(water.west(), Blocks.COBBLESTONE_STAIRS.defaultBlockState()
+                .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST));
+            var inlet = water.west();
+            h.assertTrue(s.level.getBlockState(inlet).getBlock() instanceof net.minecraft.world.level.block.LiquidBlockContainer stair
+                && stair.placeLiquid(s.level, inlet, s.level.getBlockState(inlet),
+                    net.minecraft.world.level.material.Fluids.WATER.defaultFluidState()), "cannot fill stair");
+            s.level.setBlockAndUpdate(hub, WaterMillContent.STANDARD.get().defaultBlockState()
+                .setValue(BlockStateProperties.HORIZONTAL_AXIS, Direction.Axis.X));
+            motor[0] = (CompactWaterMillEntity) s.level.getBlockEntity(hub);
+            h.assertTrue(motor[0].setSelectedRpm(32), "32 RPM selection");
+        }).thenWaitUntil(() -> {
+            var view = MillUpgrade.open(s.player, s.machine);
+            h.assertTrue(view.getBoolean("Ready") && press.getSpeed() == -32 && motor[0].networkBudget() == 1024
+                && motor[0].networkDemand() == 256, "compact alone " + view.getString("Status") + " " + press.getSpeed());
+        }).thenExecute(() -> {
+            s.level.setBlockAndUpdate(at, gear.setValue(high, Direction.EAST));
+            depot.setHeldItem(new ItemStack(FLINT, 3));
+            put(s.drawer, "create:shaft", 2);
+            put(s.drawer, "create:water_wheel", 1);
+            s.click();
+            s.player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BOOK));
+        }).thenIdle(30).thenExecute(() -> {
+            h.assertTrue(press.getSpeed() == 64 && motor[0].networkDemand() == 512 && !s.worker.hasPersonalOrder()
+                && s.count(AllBlocks.SHAFT.asItem()) == 2 && s.count(AllBlocks.WATER_WHEEL.asItem()) == 1, "golem or drive changed");
+            h.assertTrue(s.level.isEmptyBlock(hub.below().west(2)), "water escaped the lot");
+            var view = MillUpgrade.open(s.player, s.machine);
+            h.assertTrue(view.getBoolean("Ready") && !view.contains("CanTest")
+                && !view.get("Steps").toString().contains("Choose Test"), view.getString("Status"));
+            h.assertTrue(MillUpgrade.choose(s.player, action(s, 21)) && s.record().getInt("Stage") == 2,
+                "old guide required a receipt");
+            var next = WorkshopPlan.of(PRESS_HOUSE, 3, "automatic");
+            h.assertTrue(MillUpgrade.choose(s.player, action(s, -1)), "automatic guide");
+            for (var cell : next.oriented(s.lot)) {
+                var pos = s.lot.ground().offset(cell.offset());
+                if (cell.matches(s.level, pos)) continue;
+                h.assertTrue(s.level.isEmptyBlock(pos) && !pieces.contains(pos), "unexpected rebuild " + pos);
+                s.level.setBlockAndUpdate(pos, cell.sample());
+            }
+            h.assertTrue(MillUpgrade.choose(s.player, action(s, 21)) && s.record().getInt("Stage") == 3,
+                "Tier III needed a sample or prescribed filter");
+            for (var target : List.of(next, WorkshopPlan.of(PRESS_HOUSE, 4, "forge"), WorkshopPlan.of(PRESS_HOUSE, 5, "forge"))) {
+                var survey = WaterMillPlan.survey(s.level, s.lot, target);
+                int kept = 0;
+                for (int i = 0; i < survey.size(); i++) {
+                    var cell = survey.getCompound(i);
+                    if (!pieces.contains(s.lot.local(cell.getInt("X"), cell.getInt("Y"), cell.getInt("Z")))) continue;
+                    h.assertTrue("keep".equals(cell.getString("State")) && !cell.contains("Item")
+                        && !cell.contains("ItemKey"), "billed twice " + cell);
+                    kept++;
+                }
+                h.assertTrue(kept == pieces.size(), "drive omitted");
+            }
+            h.assertTrue(depot.getHeldItem().is(FLINT) && depot.getHeldItem().getCount() == 3
+                && s.level.getBlockEntity(s.surface) == depot && s.level.getBlockEntity(s.machine) == press
+                && s.level.getBlockEntity(hub) == motor[0] && motor[0].selectedRpm() == 32
+                && !press.getPersistentData().hasUUID("WorkshopTestId"), "inventory, machine or settings changed");
             s.finish();
         });
     }
