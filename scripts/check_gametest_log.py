@@ -56,7 +56,8 @@ import production_benchmark as benchmark
 # #895 adds four checks for the last wand use, copper service and retained progress.
 # #902 checks five independent workshop, blueprint and commission paths.
 # #903 checks four legacy Millstone feedback and privacy paths.
-MIN_REQUIRED = 2518
+# #810 sends only Iron Fines from a mixed Crushing House barrel to the Wash House.
+MIN_REQUIRED = 2519
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
