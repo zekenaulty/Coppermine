@@ -85,7 +85,12 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
     }
 
     public boolean shaftOpen(Direction dir) {
-        return (shaftMask & (1 << dir.ordinal())) != 0 && !isSideClosed(dir);
+        return shaftCoupled(dir) && !isSideClosed(dir);
+    }
+
+    /** The fitting is kept while its face is closed. */
+    boolean shaftCoupled(Direction dir) {
+        return (shaftMask & (1 << dir.ordinal())) != 0;
     }
 
     void awaitShaft() {
@@ -591,12 +596,6 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
                 ConduitVisualization.changed(sl, worldPosition);
             }
         }
-    }
-
-    public boolean toggleSideClosed(Direction side) {
-        boolean next = !isSideClosed(side);
-        setSideClosed(side, next);
-        return next;
     }
 
     void applyNetworkSummary(SolarThermalNetwork.Summary summary) {
