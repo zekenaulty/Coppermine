@@ -43,9 +43,13 @@ An Ender Cog joins shafts at a 1:1 ratio. Connect a powered shaft to one cog and
 
 Use an **Omni Tool** on a conduit, in any mode. The port screen opens on the face under the crosshair. Aim at an arm to pick that side. Aiming at the core picks the face you are looking at.
 
-**Crouch-use an arm** with the Omni Tool to close that face. The arm disappears and the face stops carrying everything, including heat. If two conduits meet there, both ends close together. To reopen the connection, use the Omni Tool normally, select the closed face, and click **Open**. You can also use a Create Wrench without crouching on the corresponding side of the hub.
+**Crouch-use an arm** with the Omni Tool or Create Wrench to close that face. The arm retracts and the face stops carrying everything, including heat. Between two conduits both ends close together.
 
-**Crouch-use the central hub** with the Omni Tool or Create Wrench to switch the connected network between copper and clear casing. Aiming at an arm keeps the face-control gesture. You can also change the casing with the **Copper / Clear** control at the top of the port screen.
+**Gap in an older run?** If you can still target both ends, keep the same tool, aim at the flat end facing the gap and crouch-use it once. Either end works. This also reopens a closed face toward a compatible machine, shaft or fitting. You need access to both blocks. Check that any live drives agree on speed and direction first. Create can break a block if you join opposing drives.
+
+Only the targeted connection reopens. The click leaves your casing choice alone. If you changed casing on one half while the run was split, the joined network uses the most recent choice. For a face with nothing to connect to, use the Omni Tool normally, select the closed face and click **Open**, or use a Create Wrench on that side of the hub without crouching.
+
+**Crouch-use the central hub** with the Omni Tool or Create Wrench to switch the connected network between copper and clear casing. Aiming at an arm keeps the face-control gesture, and a closed end that has something to connect to reconnects first. You can also change the casing with the **Copper / Clear** control at the top of the port screen.
 
 An empty hand does nothing to a conduit. Engineer's Goggles show each face's ports and the heat network's reading. Opening the screen also reads the heat network.
 
