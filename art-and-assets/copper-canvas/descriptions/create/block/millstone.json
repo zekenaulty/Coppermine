@@ -9,9 +9,9 @@
   ],
   "identity": "A Create millstone block: a compact square stone machine with a dark central opening on the wooden-faced side, a pale stone bearing face, and separate inner, outer, gear, and bottom regions arranged as the model maps them.",
   "art_direction": {
-    "composition": "Build it as a heavy square stone assembly with crisp chamfered edges, a recessed center, and distinct mapped subparts that read as layered machinery rather than a single stone block. Keep the silhouette flat and symmetrical, with the wooden-framed opening and the pale stone top face clearly separated from the surrounding body.",
+    "composition": "Build it as a heavy square stone assembly with crisp casing chamfers and flat, singly edged tooth faces, a recessed center, and distinct mapped subparts that read as layered machinery rather than a single stone block. Keep the silhouette flat and symmetrical, with the wooden-framed opening and the pale stone top face clearly separated from the surrounding body.",
     "palette": "Cool grey stone with muted blue-grey shadows, pale alloy accents, and a restrained brown timber frame around the opening. Use a slightly warmer, worn tone in the wood and keep the overall value range moderate so the cutout reads immediately.",
-    "details": "The top-left atlas region is the inner and outer gear casing and top cap: a square pale alloy-stone frame with a smaller nested center, plus the separate top face as a simple stone cap. The brown square region is the wooden-framed opening, while the long grey strip, the lower broad plate, the small connector band, and the bottom edge each stay as their own mechanical stone parts with clean joints and dark recesses.",
+    "details": "Only the top-left atlas region is the inner and outer gear casing and top cap: a square pale alloy-stone frame with a smaller nested center, plus the separate top face as a simple stone cap. The brown square region is the wooden-framed opening, while the long grey strip, the lower broad plate, the small connector band, and the bottom edge each stay as their own mechanical stone parts with clean joints and dark recesses.",
     "character": "Sturdy, utilitarian, and hand-finished, like a workshop stone wheel built for grinding grain rather than decoration. It should feel dense and slightly worn at contact edges, with the opening reading as a functional hollow rather than a void of depth.",
     "shading": "Group the shadows into a few bold contact shapes under lips and inside recesses, while leaving broad planes quiet and even.",
     "surface": "Use subtle mineral speckling and faint edge wear on stone, with a smoother, more controlled finish on the timber frame."
@@ -30,7 +30,7 @@
   "faces": {
     "create:block/millstone": {
       "part": "inner and outer gear casing with top cap",
-      "direction": "A pale square stone-and-alloy frame surrounds a smaller centered inner square, with the upper-left region reading as the top cap and casing face and the rest as wrapped side casing around the same block."
+      "direction": "The nested center belongs only on the upper-left casing. On the eight gear teeth keep the pale grey, flecked terminal stone and the separate adjoining bands. At UV [9,10,10.5,13] draw one flat rectangular end face. Fit a fine lit upper lip and quiet shaded sides and foot to the actual outside edges. Keep a single uninterrupted mineral surface between them. No inset panel, diagonal perspective, white stripe below the lip or second rim. Check the broad [0,8.5,9,10] and side [0,10,9,13] faces against both ends in all rotations. Match the weight of the base trim and keep the wood hopper and black opening intact."
     }
   },
   "shared": [
