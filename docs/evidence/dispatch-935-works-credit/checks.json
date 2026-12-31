@@ -1,0 +1,1013 @@
+[
+  {
+    "sample": 0,
+    "label": "before",
+    "values": {
+      "works/pressing": [
+        "Test failed"
+      ],
+      "resonance/pressed": [
+        "Test failed"
+      ],
+      "field/kiln": [
+        "Test failed"
+      ],
+      "field/survey": [
+        "Test failed"
+      ],
+      "field/age_two": [
+        "Test failed"
+      ],
+      "resonance/tuned": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "sample": 1,
+    "label": "before worker",
+    "values": [
+      [
+        "data get block 0 80 1 ProcessState",
+        [
+          "0, 80, 1 has the following block data: \"Choose an output from JEI\""
+        ]
+      ],
+      [
+        "data get block 0 80 1 Batches",
+        [
+          "0, 80, 1 has the following block data: 0L"
+        ]
+      ],
+      [
+        "data get block 0 80 1 Speed",
+        [
+          "0, 80, 1 has the following block data: 16.0f"
+        ]
+      ],
+      [
+        "data get block 1 80 1 TableDrawerGroups",
+        [
+          "Found no elements matching TableDrawerGroups"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 2,
+    "label": "held sheet without pressing",
+    "values": [
+      [
+        "coppermine shop buy copper_sheet",
+        [
+          "Press one item in your or a teammate's press, or order it from a golem."
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 3,
+    "label": "order waiting",
+    "values": [
+      [
+        "data get block 0 80 1 ProcessRecipe",
+        [
+          "0, 80, 1 has the following block data: \"create:pressing/sugar_cane\""
+        ]
+      ],
+      [
+        "data get block 0 80 1 ProcessState",
+        [
+          "0, 80, 1 has the following block data: \"Supply 1 × Sugar Cane to workshop stock\""
+        ]
+      ],
+      [
+        "data get block 0 80 1 OrderIssuer",
+        [
+          "0, 80, 1 has the following block data: QA_ACTOR"
+        ]
+      ],
+      [
+        "data get block 0 80 1 Batches",
+        [
+          "0, 80, 1 has the following block data: 0L"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 4,
+    "label": "selection only",
+    "values": {
+      "works/pressing": [
+        "Test failed"
+      ],
+      "resonance/pressed": [
+        "Test failed"
+      ],
+      "field/kiln": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "sample": 5,
+    "label": "order chat",
+    "values": [
+      "Replaced a slot at 1, 80, 1 with [Sugar Cane]",
+      "Coppermine  Pressing learned. Ada stocks each kind of sheet once you have held one."
+    ]
+  },
+  {
+    "sample": 6,
+    "label": "finished order",
+    "values": [
+      [
+        "data get block 0 80 1 Batches",
+        [
+          "0, 80, 1 has the following block data: 1L"
+        ]
+      ],
+      [
+        "data get block 1 80 1 TableDrawerGroups",
+        [
+          "New on Ada’s shelf: Copper Sheet · quest book",
+          "1, 80, 1 has the following block data: [{Type: {count: 1, id: \"minecraft:paper\"}, Slot: 0, Quantity: 1}]"
+        ]
+      ],
+      [
+        "data get block 0 80 1 ProcessState",
+        [
+          "0, 80, 1 has the following block data: \"Craft complete · 1 requested\""
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 7,
+    "label": "after golem",
+    "values": {
+      "works/pressing": [
+        "Test passed, count: 1"
+      ],
+      "resonance/pressed": [
+        "Test failed"
+      ],
+      "field/kiln": [
+        "Test failed"
+      ],
+      "field/survey": [
+        "Test failed"
+      ],
+      "field/age_two": [
+        "Test failed"
+      ],
+      "resonance/tuned": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "sample": 8,
+    "label": "after golem",
+    "values": {
+      "items": [
+        {
+          "slot": 0,
+          "id": "create:copper_sheet",
+          "count": 1
+        },
+        {
+          "slot": 1,
+          "id": "minecraft:paper",
+          "count": 1
+        }
+      ],
+      "xp": 0,
+      "game": "survival"
+    }
+  },
+  {
+    "sample": 9,
+    "label": "staged XP",
+    "values": [
+      [
+        "experience add @s 16 points",
+        [
+          "Gave 16 experience points to Dev"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 10,
+    "label": "before purchase",
+    "values": {
+      "items": [
+        {
+          "slot": 0,
+          "id": "create:copper_sheet",
+          "count": 1
+        },
+        {
+          "slot": 1,
+          "id": "minecraft:paper",
+          "count": 1
+        }
+      ],
+      "xp": 16,
+      "game": "survival"
+    }
+  },
+  {
+    "sample": 11,
+    "label": "after pressing unheld vs held",
+    "values": [
+      [
+        "coppermine shop buy iron_sheet",
+        [
+          "Hold one of these sheets first. You already know pressing."
+        ]
+      ],
+      [
+        "coppermine shop buy copper_sheet",
+        [
+          "Received 1 × Copper Sheet for 8 XP. You have 8 XP left."
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 12,
+    "label": "after purchase",
+    "values": {
+      "items": [
+        {
+          "slot": 0,
+          "id": "create:copper_sheet",
+          "count": 2
+        },
+        {
+          "slot": 1,
+          "id": "minecraft:paper",
+          "count": 1
+        }
+      ],
+      "xp": 8,
+      "game": "survival"
+    }
+  },
+  {
+    "sample": 16,
+    "label": "press before stock",
+    "values": [
+      [
+        "data get block 5 82 2 NeoForgeData",
+        [
+          "5, 82, 2 has the following block data: {CopperlineOperator: QA_ACTOR}"
+        ]
+      ],
+      [
+        "data get block 5 82 2 Speed",
+        [
+          "5, 82, 2 has the following block data: 16.0f"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 17,
+    "label": "filtered empty",
+    "values": [
+      [
+        "data get block 6 80 2 Policy",
+        [
+          "6, 80, 2 has the following block data: {Redstone: 0, StockLimit: 0, Ghosts: [{Slot: 0, Stack: {count: 1, id: \"create:iron_sheet\"}}], Mode: 0, Amount: 1, RatioIndex: 0, Wait: 1b, Cursor: 0}"
+        ]
+      ],
+      [
+        "data get block 7 80 2 Items",
+        [
+          "7, 80, 2 has the following block data: []"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 18,
+    "label": "pre-press",
+    "values": {
+      "works/pressing": [
+        "Test passed, count: 1"
+      ],
+      "resonance/pressed": [
+        "Test failed"
+      ],
+      "field/kiln": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "sample": 20,
+    "label": "press after",
+    "values": [
+      [
+        "data get block 5 82 2 NeoForgeData",
+        [
+          "5, 82, 2 has the following block data: {CopperlineOperator: QA_ACTOR}"
+        ]
+      ],
+      [
+        "data get block 5 80 2",
+        [
+          "5, 80, 2 has the following block data: {x: 5, y: 80, z: 2, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}"
+        ]
+      ],
+      [
+        "data get block 6 80 2 Buffer",
+        [
+          "6, 80, 2 has the following block data: []"
+        ]
+      ],
+      [
+        "data get block 7 80 2 Items",
+        [
+          "7, 80, 2 has the following block data: []"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 21,
+    "label": "post-press",
+    "values": {
+      "works/pressing": [
+        "Test passed, count: 1"
+      ],
+      "resonance/pressed": [
+        "Test failed"
+      ],
+      "field/kiln": [
+        "Test failed"
+      ],
+      "field/survey": [
+        "Test failed"
+      ],
+      "field/age_two": [
+        "Test failed"
+      ],
+      "resonance/tuned": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "sample": 22,
+    "label": "post-press",
+    "values": {
+      "items": [
+        {
+          "slot": 0,
+          "id": "create:copper_sheet",
+          "count": 2
+        },
+        {
+          "slot": 1,
+          "id": "minecraft:paper",
+          "count": 1
+        },
+        {
+          "slot": 3,
+          "id": "minecraft:iron_ingot",
+          "count": 1
+        },
+        {
+          "slot": 4,
+          "id": "minecraft:copper_ingot",
+          "count": 1
+        }
+      ],
+      "xp": 12,
+      "game": "survival"
+    }
+  },
+  {
+    "sample": 24,
+    "label": "press result",
+    "values": [
+      "Coppermine  Your press works. Freight still needs a self-emptying kiln and two signed stations.",
+      "Dev has made the advancement [Bonk!]"
+    ]
+  },
+  {
+    "sample": 25,
+    "label": "press done",
+    "values": [
+      [
+        "data get block 5 82 2 NeoForgeData",
+        [
+          "5, 82, 2 has the following block data: {CopperlineOperator: QA_ACTOR, CopperlineRan: 1b, VillageProduction: {pressing: 1L, Dimension: \"minecraft:overworld\", Stamp: PRODUCTION_STAMP, Position: 1374389542994L}}",
+          "New on Ada’s shelf: Basin, Depot · quest book"
+        ]
+      ],
+      [
+        "data get block 5 80 2",
+        [
+          "5, 80, 2 has the following block data: {x: 5, y: 80, z: 2, id: \"create:depot\", OutputBuffer: {Size: 8, Items: []}}"
+        ]
+      ],
+      [
+        "data get block 6 80 2 Buffer",
+        [
+          "6, 80, 2 has the following block data: []"
+        ]
+      ],
+      [
+        "data get block 7 80 2 Items",
+        [
+          "7, 80, 2 has the following block data: [{count: 1, Slot: 0b, id: \"create:iron_sheet\"}]"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 26,
+    "label": "press done",
+    "values": {
+      "works/pressing": [
+        "Test passed, count: 1"
+      ],
+      "resonance/pressed": [
+        "Test passed, count: 1"
+      ],
+      "field/kiln": [
+        "Test failed"
+      ],
+      "field/survey": [
+        "Test failed"
+      ],
+      "field/age_two": [
+        "Test failed"
+      ],
+      "resonance/tuned": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "sample": 27,
+    "label": "press paid",
+    "values": {
+      "items": [
+        {
+          "slot": 0,
+          "id": "create:copper_sheet",
+          "count": 2
+        },
+        {
+          "slot": 1,
+          "id": "minecraft:paper",
+          "count": 1
+        },
+        {
+          "slot": 4,
+          "id": "minecraft:copper_ingot",
+          "count": 1
+        }
+      ],
+      "xp": 22,
+      "game": "survival"
+    }
+  },
+  {
+    "sample": 28,
+    "label": "barreled not held",
+    "values": [
+      [
+        "coppermine shop buy iron_sheet",
+        [
+          "Hold one of these sheets first. You already know pressing."
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 29,
+    "label": "smoker placed",
+    "values": [
+      [
+        "data get block 9 82 5 NeoForgeData",
+        [
+          "9, 82, 5 has the following block data: {CopperlineOperator: QA_ACTOR}"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 30,
+    "label": "smoked before click",
+    "values": [
+      [
+        "data get block 9 82 5 Items",
+        [
+          "9, 82, 5 has the following block data: [{count: 1, Slot: 2b, id: \"minecraft:baked_potato\"}]"
+        ]
+      ],
+      [
+        "data get block 9 82 5 NeoForgeData",
+        [
+          "9, 82, 5 has the following block data: {CopperlineOperator: QA_ACTOR, CopperlineFired: \"minecraft:baked_potato\"}"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 31,
+    "label": "hand take",
+    "values": {
+      "items": [
+        {
+          "slot": 0,
+          "id": "create:copper_sheet",
+          "count": 2
+        },
+        {
+          "slot": 1,
+          "id": "minecraft:paper",
+          "count": 1
+        },
+        {
+          "slot": 4,
+          "id": "minecraft:copper_ingot",
+          "count": 1
+        },
+        {
+          "slot": 9,
+          "id": "minecraft:baked_potato",
+          "count": 1
+        }
+      ],
+      "xp": 22,
+      "game": "survival"
+    }
+  },
+  {
+    "sample": 32,
+    "label": "hand take",
+    "values": [
+      [
+        "data get block 9 82 5 Items",
+        [
+          "9, 82, 5 has the following block data: []"
+        ]
+      ],
+      [
+        "data get block 9 82 5 NeoForgeData",
+        [
+          "9, 82, 5 has the following block data: {CopperlineOperator: QA_ACTOR, CopperlineFired: \"minecraft:baked_potato\"}"
+        ]
+      ],
+      [
+        "data get block 9 80 5 Items",
+        [
+          "9, 80, 5 has the following block data: []"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 33,
+    "label": "hand take",
+    "values": {
+      "field/kiln": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "sample": 34,
+    "label": "smoker emptied",
+    "values": [
+      [
+        "data get block 9 82 5 Items",
+        [
+          "9, 82, 5 has the following block data: [{count: 1, Slot: 1b, id: \"minecraft:charcoal\"}]"
+        ]
+      ],
+      [
+        "data get block 9 82 5 NeoForgeData",
+        [
+          "9, 82, 5 has the following block data: {CopperlineOperator: QA_ACTOR, CopperlineRan: 1b}"
+        ]
+      ],
+      [
+        "data get block 9 81 5",
+        [
+          "9, 81, 5 has the following block data: {Item: {}, Pull: 0.0f, BottomAirFlowDistance: 0.0f, x: 9, y: 81, z: 5, id: \"create:chute\", Push: 0.0f, ItemPosition: 0.20000003f}"
+        ]
+      ],
+      [
+        "data get block 9 80 5 Items",
+        [
+          "9, 80, 5 has the following block data: [{count: 1, Slot: 0b, id: \"minecraft:baked_potato\"}]"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 35,
+    "label": "chute",
+    "values": {
+      "works/pressing": [
+        "Test passed, count: 1"
+      ],
+      "resonance/pressed": [
+        "Test passed, count: 1"
+      ],
+      "field/kiln": [
+        "Test passed, count: 1"
+      ],
+      "field/survey": [
+        "Test failed"
+      ],
+      "field/age_two": [
+        "Test failed"
+      ],
+      "resonance/tuned": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "sample": 36,
+    "label": "after chute",
+    "values": {
+      "items": [
+        {
+          "slot": 0,
+          "id": "create:copper_sheet",
+          "count": 2
+        },
+        {
+          "slot": 1,
+          "id": "minecraft:paper",
+          "count": 1
+        },
+        {
+          "slot": 4,
+          "id": "minecraft:copper_ingot",
+          "count": 1
+        },
+        {
+          "slot": 9,
+          "id": "minecraft:baked_potato",
+          "count": 1
+        }
+      ],
+      "xp": 32,
+      "game": "survival"
+    }
+  },
+  {
+    "sample": 37,
+    "label": "omni 4",
+    "values": {
+      "tool": 7,
+      "block": "smoker",
+      "hit": {
+        "distance": 5.366665347082909,
+        "location": {
+          "x": 4.82,
+          "y": 81.32539252566283,
+          "z": 8.0
+        },
+        "type": "block",
+        "id": "minecraft:smoker",
+        "x": 4,
+        "y": 81,
+        "z": 8,
+        "face": "north"
+      },
+      "chat": [],
+      "menu": ""
+    }
+  },
+  {
+    "sample": 38,
+    "label": "rotation 4",
+    "values": [
+      [
+        "execute if block 4 81 8 smoker[facing=north]",
+        [
+          "Test failed"
+        ]
+      ],
+      [
+        "execute if block 4 81 8 smoker[facing=east]",
+        [
+          "Test failed"
+        ]
+      ],
+      [
+        "execute if block 4 81 8 smoker[facing=west]",
+        [
+          "Test failed"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 39,
+    "label": "omni 6",
+    "values": {
+      "tool": 7,
+      "block": "furnace",
+      "hit": {
+        "distance": 5.366665347082909,
+        "location": {
+          "x": 6.82,
+          "y": 81.32539252566283,
+          "z": 8.0
+        },
+        "type": "block",
+        "id": "minecraft:furnace",
+        "x": 6,
+        "y": 81,
+        "z": 8,
+        "face": "north"
+      },
+      "chat": [],
+      "menu": ""
+    }
+  },
+  {
+    "sample": 40,
+    "label": "rotation 6",
+    "values": [
+      [
+        "execute if block 6 81 8 furnace[facing=north]",
+        [
+          "Test failed"
+        ]
+      ],
+      [
+        "execute if block 6 81 8 furnace[facing=east]",
+        [
+          "Test failed"
+        ]
+      ],
+      [
+        "execute if block 6 81 8 furnace[facing=west]",
+        [
+          "Test failed"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 41,
+    "label": "omni 8",
+    "values": {
+      "tool": 7,
+      "block": "furnace",
+      "hit": {
+        "distance": 5.366665347082909,
+        "location": {
+          "x": 8.665399993658067,
+          "y": 82.32539252566283,
+          "z": 8.0
+        },
+        "type": "block",
+        "id": "minecraft:furnace",
+        "x": 8,
+        "y": 82,
+        "z": 8,
+        "face": "north"
+      },
+      "chat": [
+        "Coppermine  Your folio already records a working kiln."
+      ],
+      "menu": ""
+    }
+  },
+  {
+    "sample": 42,
+    "label": "rotation 8",
+    "values": [
+      [
+        "execute if block 8 82 8 furnace[facing=north]",
+        [
+          "Test passed"
+        ]
+      ],
+      [
+        "execute if block 8 82 8 furnace[facing=east]",
+        [
+          "Test failed"
+        ]
+      ],
+      [
+        "execute if block 8 82 8 furnace[facing=west]",
+        [
+          "Test failed"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 43,
+    "label": "copper smoker",
+    "values": {
+      "tool": 5,
+      "block": "smoker",
+      "hit": {
+        "distance": 5.366665347082909,
+        "location": {
+          "x": 4.82,
+          "y": 81.32539252566283,
+          "z": 8.0
+        },
+        "type": "block",
+        "id": "minecraft:smoker",
+        "x": 4,
+        "y": 81,
+        "z": 8,
+        "face": "north"
+      },
+      "chat": [
+        "Coppermine  Your folio already records a working kiln."
+      ],
+      "menu": ""
+    }
+  },
+  {
+    "sample": 44,
+    "label": "south facing control",
+    "values": [
+      [
+        "execute if block 4 81 8 smoker[facing=south]",
+        [
+          "Test passed"
+        ]
+      ],
+      [
+        "execute if block 6 81 8 furnace[facing=south]",
+        [
+          "Test passed"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 45,
+    "label": "actor",
+    "values": [
+      [
+        "data get entity @s UUID",
+        [
+          "Dev has the following entity data: QA_ACTOR"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 46,
+    "label": "controls inventory",
+    "values": {
+      "items": [
+        {
+          "slot": 0,
+          "id": "create:copper_sheet",
+          "count": 2
+        },
+        {
+          "slot": 1,
+          "id": "minecraft:paper",
+          "count": 1
+        },
+        {
+          "slot": 4,
+          "id": "minecraft:copper_ingot",
+          "count": 1
+        },
+        {
+          "slot": 6,
+          "id": "coppermine:omni_tool",
+          "count": 1
+        },
+        {
+          "slot": 9,
+          "id": "minecraft:baked_potato",
+          "count": 1
+        }
+      ],
+      "xp": 32,
+      "game": "survival"
+    }
+  },
+  {
+    "sample": 47,
+    "label": "collected iron",
+    "values": {
+      "items": [
+        {
+          "slot": 0,
+          "id": "create:copper_sheet",
+          "count": 2
+        },
+        {
+          "slot": 1,
+          "id": "minecraft:paper",
+          "count": 1
+        },
+        {
+          "slot": 4,
+          "id": "minecraft:copper_ingot",
+          "count": 1
+        },
+        {
+          "slot": 6,
+          "id": "coppermine:omni_tool",
+          "count": 1
+        },
+        {
+          "slot": 9,
+          "id": "minecraft:baked_potato",
+          "count": 1
+        },
+        {
+          "slot": 10,
+          "id": "create:iron_sheet",
+          "count": 1
+        }
+      ],
+      "xp": 32,
+      "game": "survival"
+    }
+  },
+  {
+    "sample": 48,
+    "label": "collected barrel",
+    "values": [
+      [
+        "data get block 7 80 2 Items",
+        [
+          "7, 80, 2 has the following block data: []"
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 49,
+    "label": "purchase collected kind",
+    "values": [
+      [
+        "coppermine shop buy iron_sheet",
+        [
+          "Received 1 × Iron Sheet for 10 XP. You have 22 XP left."
+        ]
+      ]
+    ]
+  },
+  {
+    "sample": 50,
+    "label": "final purchase",
+    "values": {
+      "items": [
+        {
+          "slot": 0,
+          "id": "create:copper_sheet",
+          "count": 2
+        },
+        {
+          "slot": 1,
+          "id": "minecraft:paper",
+          "count": 1
+        },
+        {
+          "slot": 4,
+          "id": "minecraft:copper_ingot",
+          "count": 1
+        },
+        {
+          "slot": 6,
+          "id": "coppermine:omni_tool",
+          "count": 1
+        },
+        {
+          "slot": 9,
+          "id": "minecraft:baked_potato",
+          "count": 1
+        },
+        {
+          "slot": 10,
+          "id": "create:iron_sheet",
+          "count": 2
+        }
+      ],
+      "xp": 22,
+      "game": "survival"
+    }
+  }
+]
