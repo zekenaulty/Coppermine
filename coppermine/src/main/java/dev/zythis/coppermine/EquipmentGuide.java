@@ -121,11 +121,19 @@ public final class EquipmentGuide {
         });
         return pending;
     }
+    private static int statInvestments(ItemStack gear){
+        return PistolProgression.is(gear)?PistolProgression.investments(gear):EquipmentProgress.units(gear);
+    }
     private static Component pendingLine(int tier,Item item){
         return Component.literal("Rank "+(tier*2)+" core • "+name(OmniMaterial.of(item))+" paid").withStyle(ChatFormatting.GOLD);
     }
 
     public static void history(ItemStack gear,List<Component> lines){
+        history(gear,lines,i->{});
+    }
+
+    /** Mark each material so a short screen can keep its price and benefits together. */
+    public static void history(ItemStack gear,List<Component> lines,java.util.function.IntConsumer startMetal){
         boolean omni=OmniTool.is(gear),pistol=PistolProgression.is(gear);
         var history=Metalwork.history(gear);
         lines.add(Component.literal("Metalwork • "+name(OmniMaterial.of(Metalwork.core(gear)))+" core").withStyle(ChatFormatting.GOLD));
@@ -149,8 +157,8 @@ public final class EquipmentGuide {
         if(history.isEmpty())lines.add(Component.literal("Add a material at Project Table → Equipment.").withStyle(ChatFormatting.GRAY));
         boolean armor=gear.getItem() instanceof EquipmentContent.Armor;
         if(armor)pending(gear).forEach((tier,item)->lines.add(pendingLine(tier,item)));
-        boolean capped=pistol?PistolProgression.investments(gear)>=PistolProgression.MAX_INVESTMENTS
-            :!omni&&!armor&&EquipmentProgress.units(gear)>=EquipmentProgress.MAX_INVESTMENTS;
+        boolean independent=Metalwork.independent(gear);
+        boolean capped=!omni&&!independent&&EquipmentProgress.units(gear)>=EquipmentProgress.MAX_INVESTMENTS;
         var data=omni?null:pistol?PistolProgression.data(gear):EquipmentProgress.data(gear);
         for(var item:history.keySet().stream().sorted(java.util.Comparator.comparing(Item::toString)).toList()){
             var m=OmniMaterial.of(item);if(m==null)continue;
@@ -161,18 +169,22 @@ public final class EquipmentGuide {
             String progress=paid<need?paid+"/"+need:Integer.toString(paid);
             String gate=candidate?" • "+(omni?"Mining ":"Rank ")+Metalwork.requiredRank(gear,item):"";
             String price=capped&&paid>=need?" • Stat limit":" • Next cost "+Metalwork.cost(paid);
-            if(armor){
+            if(independent){
                 // Inspect a copy with the same post-cap admission check as the bench. No charge or identity on read.
                 var step=Metalwork.invest(gear,new ItemStack(item,Metalwork.cost(paid)));
                 if(step.result().isEmpty())price=" • No stat or core gain";
-                else if(EquipmentProgress.units(step.result())==EquipmentProgress.units(gear))price+=" (core only)";
-                if(candidate&&paid>=need)gate="";
+                else if(statInvestments(step.result())==statInvestments(gear))price+=" (core only)";
+                // Armor lists its paid cores above. A firearm names the rank its paid core waits for here.
+                if(candidate&&paid>=need)gate=armor?"":" • Core paid, needs rank "+Metalwork.requiredRank(gear,item);
             }else if(candidate&&paid>=need)price=omni?" • Reforge free":" • Core paid";
             else if(capped&&candidate)price+=" (core only)";
+            startMetal.accept(lines.size());
+            // Keep dark metal text legible on the tooltip background.
+            int tint=pistol&&(m.color()&0x808080)==0?0xaaaaaa:m.color();
             lines.add(Component.literal(name(m)+" "+progress+" paid"+gate+price)
-                .withStyle(style->style.withColor(m.color())));
+                .withStyle(style->style.withColor(tint)));
             double weight=omni?OmniTool.falloff(count):Metalwork.weight(data,item.toString(),count);
-            if(armor)weight+=ArmorInvestments.weight(ArmorInvestments.credits(data),item.toString());
+            if(independent)weight+=ArmorInvestments.weight(ArmorInvestments.credits(data),item.toString());
             if(weight>0){
                 String added=omni||pistol||gear.getItem() instanceof EquipmentContent.Armor?gains(m,weight,omni,pistol)
                     :"+"+num(2*m.durability()*weight)+" durability";
@@ -253,7 +265,9 @@ public final class EquipmentGuide {
                 pending(after).forEach((tier,winner)->{
                     if(winner!=previous.get(tier))lines.add(pendingLine(tier,winner));
                 });
-                int paidOnly=next-paid-(EquipmentProgress.units(after)-EquipmentProgress.units(before));
+            }
+            if(Metalwork.independent(before)){
+                int paidOnly=next-paid-(statInvestments(after)-statInvestments(before));
                 if(paidOnly>0)lines.add(Component.literal(paidOnly+" core only • No stat credit").withStyle(ChatFormatting.GOLD));
                 if(next-paid==ToolmakingMenu.ARMOR_BATCH)lines.add(Component.literal("Batch limit • Check the next quote"));
             }
@@ -283,8 +297,13 @@ public final class EquipmentGuide {
             lines.add(Component.literal("Treatments "+OmniTool.upgrades(after).treated()+"/"+OmniTool.capacity(after)));
         }else if(pistol){
             delta(lines,"Damage",PistolProgression.damage(before),PistolProgression.damage(after));
+            // The projectile's own hit limit, unchanged by investment. Fewer pellets, as at range, still gain.
+            if(PistolProgression.damage(after)>PistolProgression.damage(before)&&PistolProgression.shotgun(after)
+                &&PistolProgression.damage(after)*ClockworkShotgun.PELLETS*ClockworkShotgun.PELLET_SHARE>FlintlockShot.MAX_DAMAGE)
+                lines.add(Component.literal("Close range • "+ClockworkShotgun.PELLETS+" pellets reach the "+num(FlintlockShot.MAX_DAMAGE)+" damage limit")
+                    .withStyle(ChatFormatting.YELLOW));
             delta(lines,"Reload ticks",PistolProgression.reloadTicks(before),PistolProgression.reloadTicks(after));
-            lines.add(Component.literal("Investments "+PistolProgression.investments(after)+"/16 • Fittings "+PistolProgression.usedSlots(after)
+            lines.add(Component.literal("Stat investments "+PistolProgression.investments(after)+" • Fittings "+PistolProgression.usedSlots(after)
                 +"/"+PistolProgression.capacity(after)+" • Treatments "+PistolProgression.treated(after)+"/"+PistolProgression.treatmentCapacity(after)));
         }else{
             if(before.getItem() instanceof EquipmentContent.Armor){

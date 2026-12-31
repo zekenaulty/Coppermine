@@ -10,7 +10,7 @@ Open **Equipment** at any Project Table or Advanced Refinery. Basic core repair,
 
 ### Investing in armor
 
-Each material has its own price and diminishing returns on each piece. You can invest in iron, switch to copper and keep both sets of gains. Hold **Ctrl** over the piece for the payment history, pending cores and next prices. The bench uses the same Omni-Tool material data map. Accessories still have 32 ordinary stat investments and the Clockwork Flintlock has 16.
+Each material has its own price and diminishing returns on each piece. You can invest in iron, switch to copper and keep both sets of gains. Hold **Ctrl** over the piece for the payment history, pending cores and next prices. The bench uses the same Omni-Tool material data map. Accessories still have 32 ordinary stat investments. The [Clockwork Flintlock and Clockwork Shotgun](clockwork-flintlock.md#metal-investments) develop each material independently, like armor.
 
 With default settings the first four steps of a material cost **1, 2, 2, 3** loose items. A repeat contributes 80% of the previous step's potential. Each attempt checks for a real increase to maximum durability, enchantability, armor or toughness after caps and rounding. A payment can also advance a higher core. If neither is possible, the bench refuses that step for free. Another metal can still help. Training or a change in other bonuses can change which steps help.
 

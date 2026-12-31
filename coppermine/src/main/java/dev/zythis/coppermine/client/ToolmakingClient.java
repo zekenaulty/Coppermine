@@ -52,6 +52,10 @@ public final class ToolmakingClient {
         private Button coreWork, placed, equipped, previousTarget, nextTarget, reselectTarget, apply;
         private int shownSequence,renderedRevision;
         private boolean shownReady,shownShift;
+        // Reserve the two rows of corner shortcuts as well as the tooltip border.
+        private static final int FIREARM_HISTORY_MARGIN=44;
+        private Slot historySlot;
+        private int historyPage,historyPages;
 
         public Bench(ToolmakingMenu m,Inventory inv,Component title){
             super(m,inv,title);imageWidth=184;imageHeight=224;inventoryLabelY=130; // a gutter for the belt tab's scrollbar (#242)
@@ -246,7 +250,7 @@ public final class ToolmakingClient {
             var line=hasShiftDown()&&!menu.preview(true).isEmpty()&&menu.status()!=ToolmakingMenu.REPAIR
                 ?Component.literal("Batch • Uses "+menu.cost(true)+(menu.change(true)>0?" • Returns "+menu.change(true):"")):statusLine();
             if(menu.quoteReady()&&menu.status()==ToolmakingMenu.CHANGE_NEEDS_ROOM)line=text("status.43.short","Make room for change");
-            boolean noGain=noArmorGain();
+            boolean noGain=noMetalGain();
             if(noGain)line=text("armor.no_gain_short","No gain • Check other metals");
             StationUi.line(g,font,line,8,60,imageWidth-16,menu.preview().isEmpty()?StationUi.MUTED:0xff315f40);
             if(!menu.equippedMode()&&!noGain){
@@ -257,9 +261,9 @@ public final class ToolmakingClient {
             }
         }
 
-        private boolean noArmorGain(){
+        private boolean noMetalGain(){
             return menu.quoteReady()&&menu.status()==ToolmakingMenu.NOTHING_TO_DO
-                &&menu.workpiece().getItem() instanceof EquipmentContent.Armor
+                &&Metalwork.independent(menu.workpiece())
                 &&Metalwork.payment(menu.getSlot(ToolmakingMenu.MATERIAL).getItem())!=null;
         }
 
@@ -269,7 +273,7 @@ public final class ToolmakingClient {
                 return text("status.43.short","Make room for change");
             if(menu.status()==ToolmakingMenu.CHANGE_NEEDS_ROOM&&menu.detail()==1)
                 return text("status.43.one","Make room for 1 stack of change");
-            if(noArmorGain())return text("armor.no_gain","No stat or core gain from this metal. Check other materials.");
+            if(noMetalGain())return text("armor.no_gain","No stat or core gain from this metal. Check other materials.");
             if(menu.status()==ToolmakingMenu.NEEDS_ROOM&&EquipmentProgress.is(menu.workpiece()))
                 return Component.literal("No free fitting slots");
             if(menu.status()==ToolmakingMenu.TARGET_CHANGED)return text("target.changed","Equipped item changed. Select it again.");
@@ -333,10 +337,11 @@ public final class ToolmakingClient {
             if(lines.isEmpty()||payment==null&&OmniTreatment.of(material)==null)lines.addFirst(statusLine());
             lines.add(menu.cost(bulk)==0?text("cost.none","Uses no materials.")
                 :Component.literal("Costs "+menu.cost(bulk)+" × ").append(material.getHoverName()));
-            boolean armor=output.getItem() instanceof EquipmentContent.Armor&&payment!=null&&menu.status()!=ToolmakingMenu.REPAIR;
-            if(armor){
+            boolean investing=Metalwork.independent(output)&&payment!=null&&menu.status()!=ToolmakingMenu.REPAIR;
+            if(investing){
                 if(payment.value()>1)lines.add(Component.literal("Net "+(payment.value()*menu.cost(bulk)-back)+" × ").append(payment.item().getDescription()));
-                lines.add(EquipmentGuide.effectiveArmor(minecraft.player,menu.selectedTarget(),menu.workpiece(),output));
+                if(output.getItem() instanceof EquipmentContent.Armor)
+                    lines.add(EquipmentGuide.effectiveArmor(minecraft.player,menu.selectedTarget(),menu.workpiece(),output));
             }
             var nugget=payment==null?null:Metalwork.nugget(payment.item());
             if(back>0||bits>0&&nugget!=null){
@@ -355,7 +360,7 @@ public final class ToolmakingClient {
                 }
             }
             if(menu.cost(true)!=menu.cost(false)||menu.change(true)!=menu.change(false))
-                lines.add(Component.literal(armor?(bulk?"Shift • Quoted batch":"Shift • Preview batch")
+                lines.add(Component.literal(investing?(bulk?"Shift • Quoted batch":"Shift • Preview batch")
                     :bulk?"Shift • All affordable upgrades":"Shift-click • Apply all affordable upgrades")
                     .withStyle(net.minecraft.ChatFormatting.AQUA));
             return lines;
@@ -374,19 +379,24 @@ public final class ToolmakingClient {
             if(result&&unavailable(hasShiftDown()))return List.of(statusLine());
             var shown=result?menu.preview(hasShiftDown()):stack;
             var lines=new ArrayList<>(super.getTooltipFromContainerItem(shown));
-            boolean armor=shown.getItem() instanceof EquipmentContent.Armor;
+            boolean ledger=Metalwork.independent(shown);
             // If the combined card would clip, keep the ledger on Ctrl. Plain hover still
             // shows the workpiece details or the current result quote.
-            if(armor&&hasControlDown()&&hoveredSlot!=null
+            if(ledger&&hasControlDown()&&hoveredSlot!=null
                     &&(result||hoveredSlot.index==ToolmakingMenu.TOOL||hoveredSlot.index==ToolmakingMenu.TARGET_VIEW)){
                 int slotX=leftPos+hoveredSlot.x;
                 int room=Math.max(1,Math.max(slotX,width-slotX-16)-16);
                 int rows=0;
                 for(var line:lines)rows+=Math.max(1,font.split(line,room).size());
-                if((rows+2)*(font.lineHeight+1)+12>height){
+                boolean firearm=PistolProgression.is(shown);
+                if((rows+2)*(font.lineHeight+1)+(firearm?FIREARM_HISTORY_MARGIN:12)>height){
                     lines.clear();
                     lines.add(shown.getHoverName());
-                    EquipmentGuide.history(shown,lines);
+                    if(firearm){
+                        var starts=new ArrayList<Integer>();
+                        EquipmentGuide.history(shown,lines,starts::add);
+                        pageHistory(lines,starts,room);
+                    }else EquipmentGuide.history(shown,lines);
                 }
             }
             if(hoveredSlot!=null&&hoveredSlot.index==ToolmakingMenu.TARGET_VIEW){
@@ -396,14 +406,52 @@ public final class ToolmakingClient {
                     lines.clear();
                     lines.add(menu.preview(hasShiftDown()).getHoverName());
                     lines.addAll(quoteLines());
-                    lines.add(Component.literal(armor?"Ctrl • Metal history":"Ctrl • Full item details").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+                    lines.add(Component.literal(ledger?"Ctrl • Metal history":"Ctrl • Full item details").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
                 }
                 if(menu.equippedMode())lines.add(Component.literal("Preview • Use Apply to confirm."));
             }
             return lines;
         }
 
+        // Only the Equipment history can own the wheel, and only while its pages are visible.
+        private void pageHistory(List<Component> lines,List<Integer> starts,int room){
+            if(starts.size()<2)return;
+            int available=(height-FIREARM_HISTORY_MARGIN)/(font.lineHeight+1)-(menu.equippedMode()?2:0);
+            int[] rows=new int[lines.size()+1];
+            for(int i=0;i<lines.size();i++)rows[i+1]=rows[i]+Math.max(1,font.split(lines.get(i),room).size());
+            if(rows[lines.size()]<=available)return;
+
+            int header=starts.getFirst();
+            int budget=available-rows[header]-1; // repeat the heading and reserve one row for the page prompt
+            var pages=new ArrayList<Integer>();
+            pages.add(header);
+            starts.add(lines.size());
+            for(int i=1;i<starts.size();i++){
+                int start=starts.get(i-1);
+                if(start>pages.getLast()&&rows[starts.get(i)]-rows[pages.getLast()]>budget)pages.add(start);
+            }
+            historyPages=pages.size();
+            historyPage=Math.min(historyPage,historyPages-1);
+            pages.add(lines.size());
+            lines.subList(pages.get(historyPage+1),lines.size()).clear();
+            lines.subList(header,pages.get(historyPage)).clear();
+            lines.add(text("history_page","Scroll • Metals %s/%s",historyPage+1,historyPages)
+                .copy().withStyle(net.minecraft.ChatFormatting.AQUA));
+        }
+
+        @Override public boolean mouseScrolled(double x,double y,double dx,double dy){
+            if(dy!=0&&hasControlDown()&&historyPages>1&&historySlot!=null&&historySlot==hoveredSlot
+                    &&isHovering(historySlot.x,historySlot.y,16,16,x,y)){
+                historyPage=Math.clamp(historyPage+(dy<0?1:-1),0,historyPages-1);
+                return true;
+            }
+            return super.mouseScrolled(x,y,dx,dy);
+        }
+
         @Override protected void renderTooltip(GuiGraphics g,int x,int y){
+            if(!hasControlDown()||historySlot!=hoveredSlot||renderedRevision!=menu.quoteRevision())historyPage=0;
+            historySlot=hoveredSlot;
+            historyPages=0;
             super.renderTooltip(g,x,y);
             if(hoveredSlot!=null&&!hoveredSlot.hasItem()&&hoveredSlot.index==ToolmakingMenu.RESULT)
                 g.renderTooltip(font,font.split(statusLine(),Math.min(210,width-28)),x,y);

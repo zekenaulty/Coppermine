@@ -109,7 +109,7 @@ public final class ArmorBenefitGameTests {
         var offer=new ItemStack(Items.COPPER_BLOCK,64);
         var pistol=ToolmakingMenu.quote(new ItemStack(FlintlockContent.PISTOL.get()),offer,null,true,true,true).result();
         var tool=ToolmakingMenu.quote(OmniToolGameTests.fresh(),offer,null,true,true,true).result();
-        h.assertTrue(PistolProgression.investments(pistol)==16&&Metalwork.paid(pistol,Items.COPPER_INGOT)==16
+        h.assertTrue(PistolProgression.investments(pistol)>16&&Metalwork.paid(pistol,Items.COPPER_INGOT)==PistolProgression.investments(pistol)
             &&OmniTool.upgrades(tool).units(Items.COPPER_INGOT)>32&&EquipmentProgress.data(tool).isEmpty()
             &&EquipmentProgress.data(pistol).isEmpty(),"armor accounting leaked into tools or pistols");
         h.succeed();
