@@ -1,0 +1,86 @@
+{
+ "build": "916379af26a72663e2d75df107cd1c05841b2e15 (skill, shop, forge and travel sources identical on main b5b096f)",
+ "setup": "Disposable single-player Superflat world, Normal, Survival, one connected client. Items, XP and blocks were set up with commands.",
+ "commands": {
+  "/home, /back, /sethome base, /rtp, /spawn, /tpa x": "Unknown or incomplete command",
+  "/coppermine home": "prints usage",
+  "/coppermine home wilds": "refused: no personal home yet"
+ },
+ "void": "The first two breath attempts are void: the player died from a fall or the void before the dive began. The first ladder attempt is void: no footing.",
+ "results": {
+  "breath rank 0": {
+   "first_reading": 291,
+   "game_seconds_from_first_reading": 14.6,
+   "end_air": -1,
+   "health": 20.0
+  },
+  "breath rank 3": {
+   "first_reading": 294,
+   "game_seconds_from_first_reading": 25.75,
+   "end_air": 0,
+   "health": 20.0
+  },
+  "ladder, no perk": {
+   "blocks_per_second": 2.33,
+   "blocks": 12.58
+  },
+  "ladder, Ladder Grip": {
+   "blocks_per_second": 2.94,
+   "blocks": 13.97
+  },
+  "Gather: iron pickaxe, no belt": {
+   "left": [
+    "2"
+   ],
+   "inv": {
+    "iron_pickaxe": 1,
+    "zinc_nugget": 10
+   },
+   "reply": "No recent personal harvest fits. Check reach, inventory room and filters.",
+   "after": [
+    [
+     "2"
+    ],
+    {
+     "iron_pickaxe": 1,
+     "zinc_nugget": 10
+    }
+   ],
+   "offhand": []
+  },
+  "Omni-Tool with belt, no command": {
+   "left": [],
+   "inv": {
+    "omni_tool": 1
+   },
+   "offhand": [
+    "id: \"minecraft:cobblestone\"",
+    "id: \"coppermine:work_belt\""
+   ]
+  },
+  "Gather with belt magnet on": {
+   "left": [
+    "2"
+   ],
+   "inv": {
+    "iron_pickaxe": 1
+   },
+   "reply": "Switch off belt magnet pickup before using Gather.",
+   "after": [
+    [
+     "2"
+    ],
+    {
+     "iron_pickaxe": 1
+    }
+   ],
+   "offhand": [
+    "id: \"coppermine:work_belt\""
+   ]
+  },
+  "rtp in a loaded test world": {
+   "blocks": 922,
+   "game_seconds": 1.2
+  }
+ }
+}
