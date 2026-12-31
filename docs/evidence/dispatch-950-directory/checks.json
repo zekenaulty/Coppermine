@@ -1,0 +1,455 @@
+{
+  "readbacks": [
+    {
+      "label": "loaded-before",
+      "values": [
+        [
+          "execute if loaded 2 80 -1",
+          [
+            "Test passed"
+          ]
+        ],
+        [
+          "execute unless loaded 1024 82 6",
+          [
+            "Test passed"
+          ]
+        ]
+      ]
+    },
+    {
+      "label": "loaded-after",
+      "values": [
+        [
+          "execute if loaded 2 80 -1",
+          [
+            "Test passed"
+          ]
+        ],
+        [
+          "execute unless loaded 1024 82 6",
+          [
+            "Test passed"
+          ]
+        ]
+      ]
+    },
+    {
+      "label": "loaded-reopen",
+      "values": [
+        [
+          "execute if loaded 2 80 -1",
+          [
+            "Test passed"
+          ]
+        ],
+        [
+          "execute unless loaded 1024 82 6",
+          [
+            "Test passed"
+          ]
+        ]
+      ]
+    }
+  ],
+  "views": [
+    {
+      "view": "first-overview",
+      "title": "West Forge",
+      "buttons": [
+        [
+          "Close",
+          true
+        ],
+        [
+          "Buildings",
+          true
+        ],
+        [
+          "Overview",
+          true
+        ],
+        [
+          "Upgrades",
+          true
+        ],
+        [
+          "Rename",
+          false
+        ],
+        [
+          "Fit plaque · free",
+          false
+        ]
+      ]
+    },
+    {
+      "view": "first-upgrades",
+      "title": "West Forge",
+      "buttons": [
+        [
+          "Close",
+          true
+        ],
+        [
+          "Buildings",
+          true
+        ],
+        [
+          "Overview",
+          true
+        ],
+        [
+          "Upgrades",
+          true
+        ],
+        [
+          "1",
+          true
+        ],
+        [
+          "2",
+          true
+        ],
+        [
+          "3",
+          true
+        ],
+        [
+          "4",
+          true
+        ],
+        [
+          "5",
+          true
+        ],
+        [
+          "Plan and bill",
+          true
+        ],
+        [
+          "Start upgrade",
+          false
+        ]
+      ]
+    },
+    {
+      "view": "page-two",
+      "title": "Buildings",
+      "buttons": [
+        [
+          "Close",
+          true
+        ],
+        [
+          "View",
+          true
+        ],
+        [
+          "Projects",
+          true
+        ],
+        [
+          "Prev",
+          true
+        ],
+        [
+          "Next",
+          false
+        ]
+      ]
+    },
+    {
+      "view": "sixth-overview",
+      "title": "West Forge",
+      "buttons": [
+        [
+          "Close",
+          true
+        ],
+        [
+          "Buildings",
+          true
+        ],
+        [
+          "Overview",
+          true
+        ],
+        [
+          "Upgrades",
+          true
+        ],
+        [
+          "Rename",
+          false
+        ],
+        [
+          "Fit plaque · free",
+          false
+        ]
+      ]
+    },
+    {
+      "view": "sixth-upgrades",
+      "title": "West Forge",
+      "buttons": [
+        [
+          "Close",
+          true
+        ],
+        [
+          "Buildings",
+          true
+        ],
+        [
+          "Overview",
+          true
+        ],
+        [
+          "Upgrades",
+          true
+        ],
+        [
+          "1",
+          true
+        ],
+        [
+          "2",
+          true
+        ],
+        [
+          "3",
+          true
+        ],
+        [
+          "4",
+          true
+        ],
+        [
+          "5",
+          true
+        ],
+        [
+          "Plan and bill",
+          true
+        ],
+        [
+          "Start upgrade",
+          false
+        ]
+      ]
+    },
+    {
+      "view": "water-bill",
+      "title": "Water pressing house",
+      "buttons": [
+        [
+          "<",
+          false
+        ],
+        [
+          ">",
+          true
+        ],
+        [
+          "This layer",
+          true
+        ],
+        [
+          "How to",
+          true
+        ],
+        [
+          "Prev",
+          false
+        ],
+        [
+          "Next",
+          true
+        ],
+        [
+          "Back",
+          true
+        ]
+      ]
+    },
+    {
+      "view": "reload-one",
+      "title": "Buildings",
+      "buttons": [
+        [
+          "Close",
+          true
+        ],
+        [
+          "View",
+          true
+        ],
+        [
+          "View",
+          true
+        ],
+        [
+          "View",
+          true
+        ],
+        [
+          "View",
+          true
+        ],
+        [
+          "View",
+          true
+        ],
+        [
+          "Projects",
+          true
+        ],
+        [
+          "Prev",
+          false
+        ],
+        [
+          "Next",
+          true
+        ]
+      ]
+    },
+    {
+      "view": "reload-first",
+      "title": "West Forge",
+      "buttons": [
+        [
+          "Close",
+          true
+        ],
+        [
+          "Buildings",
+          true
+        ],
+        [
+          "Overview",
+          true
+        ],
+        [
+          "Upgrades",
+          true
+        ],
+        [
+          "Rename",
+          false
+        ],
+        [
+          "Fit plaque · free",
+          false
+        ]
+      ]
+    },
+    {
+      "view": "reload-two",
+      "title": "Buildings",
+      "buttons": [
+        [
+          "Close",
+          true
+        ],
+        [
+          "View",
+          true
+        ],
+        [
+          "Projects",
+          true
+        ],
+        [
+          "Prev",
+          true
+        ],
+        [
+          "Next",
+          false
+        ]
+      ]
+    },
+    {
+      "view": "reload-sixth-overview",
+      "title": "West Forge",
+      "buttons": [
+        [
+          "Close",
+          true
+        ],
+        [
+          "Buildings",
+          true
+        ],
+        [
+          "Overview",
+          true
+        ],
+        [
+          "Upgrades",
+          true
+        ],
+        [
+          "Rename",
+          false
+        ],
+        [
+          "Fit plaque · free",
+          false
+        ]
+      ]
+    },
+    {
+      "view": "reload-sixth-upgrades",
+      "title": "West Forge",
+      "buttons": [
+        [
+          "Close",
+          true
+        ],
+        [
+          "Buildings",
+          true
+        ],
+        [
+          "Overview",
+          true
+        ],
+        [
+          "Upgrades",
+          true
+        ],
+        [
+          "1",
+          true
+        ],
+        [
+          "2",
+          true
+        ],
+        [
+          "3",
+          true
+        ],
+        [
+          "4",
+          true
+        ],
+        [
+          "5",
+          true
+        ],
+        [
+          "Plan and bill",
+          true
+        ],
+        [
+          "Start upgrade",
+          false
+        ]
+      ]
+    }
+  ]
+}
