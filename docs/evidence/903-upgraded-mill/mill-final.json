@@ -1,0 +1,30 @@
+{
+  "99030000-0000-4000-9000-000000000903": {
+    "Branch": "automatic",
+    "Builder": [
+      1977728602,
+      1836072286,
+      -1430787042,
+      -785734824
+    ],
+    "BuildingId": [
+      -1727856640,
+      16384,
+      -1879048192,
+      2307
+    ],
+    "Commissioned": 0,
+    "Dimension": "minecraft:overworld",
+    "Drive": 8521215258565,
+    "Entrance": 8246337343428,
+    "Facing": "south",
+    "Family": "MILL_HOUSE",
+    "Ground": 8796093157316,
+    "IndustrialOrigin": 7146825715652,
+    "LayoutVersion": 1,
+    "Max": 9345849003987,
+    "Min": 7146825715652,
+    "Stage": 3,
+    "Village": ""
+  }
+}
