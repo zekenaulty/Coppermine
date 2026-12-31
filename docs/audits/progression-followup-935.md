@@ -9,7 +9,7 @@ Labels: **[Live]** seen in a disposable client. **[Code]** read in the source. *
 1. **Abundance isn't the problem.** One modest production line outgrows one player's needs, and that is the reward for building it. What's missing is anyone else who wants the output. Residents buy raw materials, never finished parts, and a settlement delivery is eight items **[Code]**.
 2. **The free-sheet path is real, but only on Easy.** 96 furnaces gave four copper sheets and unlocked them at Ada. On Normal, 256 furnaces gave none, because an existing filter blocks it **[Live]**.
 3. **One small rule would close it without tracking where items came from.** Ada sells sheets once you have held one *and* a press you placed has made one. Create already records the second part **[Live]**.
-4. **Use two travel records:** `/back` for the trip and `/back death` for recovery. Recovery should be free, including the unlock.
+4. **Use two travel records:** `/back` for the trip and `/back death` for recovery. Recovery is a one-time purchase (Zeke's decision), then free to use.
 5. **Long Breath stays finite.** A full backtank is good for about 15 minutes, so diving gear remains the real upgrade.
 
 ## 2. Personal abundance and settlement demand
@@ -98,7 +98,8 @@ I agree with Lumina that the records must be independent. Minecraft already save
 ### Recovery, `/back death`
 
 - **Use:** once per death, free, works at zero XP.
-- **Unlock: I'd make it free for everyone.** Lumina proposes a permanent unlock. A price prevents little harm, since dying already costs XP: at 1,536 XP you can pick up at most 100. New players also die before they can afford it. If you want a purchase, 256 XP is my upper limit.
+- **Unlock: a one-time purchase. Zeke decided this** after the first version of this report, which argued for free. The price is still open. I suggest 256 XP, about three minutes of forging at Mining 1 **[Estimate]**.
+- **Save the death location before the purchase too.** A player who dies first can then earn the XP, buy recovery and still use it for that death. Minecraft already keeps the location.
 - **It replaces the walk, not the danger.** You arrive with what you respawned with, and dropped items keep their normal timer.
 - **Unsafe spots:** search nearby for solid ground with headroom and no lava. After a void or deep lava death, offer the nearest safe place, or refuse and keep the record.
 
@@ -219,7 +220,7 @@ Don't extend this to other parts yet. Shafts and casings are made by hand anyway
 | Sheets need one pressing | Skipping the first press forever | Builds a press | Do it |
 | One `/back` per trip home | A free second home | Goes home again | Do it |
 | One recovery per death | Little; it keeps the record simple | Walks | Do it |
-| Fee on recovery | None found | Gets stuck when broke | Don't |
+| Fee each time you recover | None found | Gets stuck when broke | Don't |
 | Travel cooldown | Commuting | Waits | Don't |
 | Rising price for destinations | Private freight network | Chooses one place, uses roads | Later, with #913 |
 | Shop purchase limits | None shown | Repeats crafts by hand | Don't |
@@ -236,7 +237,7 @@ Don't extend this to other parts yet. Shafts and casings are made by hand anyway
 
 ## 10. Decisions for Zeke
 
-1. Is free recovery after death right, or should it be a purchase?
+1. **Decided: recovery is a paid unlock.** Is 256 XP the right price?
 2. Should sheets need one pressing from your own or your team's press?
 3. Should the first settlement test be residents buying finished goods, or one road project?
 4. Can named destinations wait for #913?
@@ -244,9 +245,9 @@ Don't extend this to other parts yet. Shafts and casings are made by hand anyway
 
 ## 11. Handoff for Lumina
 
-- **Settled by Zeke:** Gather retires; breathing stays finite; return and recovery both wanted; home travel stays free; short aliases approved once details are final; no blanket Expert rule; no shop limits.
+- **Settled by Zeke:** Gather retires; breathing stays finite; return and recovery both wanted, with recovery a paid unlock; home travel stays free; short aliases approved once details are final; no blanket Expert rule; no shop limits.
 - **I agree with you on:** separate records, 1,024 XP for Return, no fee on recovery, retiring Familiar.
-- **I differ on:** charging to unlock recovery.
+- **Recovery unlock:** Zeke chose a paid unlock, as you proposed. Only its price is open.
 - **Order I'd use:** pressing rule, then Return and Recovery, then Long Breath with refunds, then Table prices, then one settlement test.
 - **Nothing here is approved for implementation.**
 
