@@ -142,13 +142,15 @@ final class WorkshopInstructions {
 
     private static void drive(ListTag out, VillageBlueprint family) {
         add(out, "Start with the wheel and shafts shown. For more speed, swap a Shaft for a Compound Gearbox. Aim LOW at the hub.");
+        add(out, "A Gearshift or Gearbox can replace a Shaft. Connect both ends. A straight Gearbox reverses rotation before any shift.");
         add(out, "For more power, fit a Compact Water Mill at the hub. Start at 8 RPM before connecting. Check stress and keep each shaft within 256 RPM.");
         add(out, "A sealed mill needs no flow. For a basic mill, dam the old outlet. Run water along the shaft under the mill.");
         add(out, "Close the floor and sides around the new source before opening an end bank. At a lot edge, use a waterlogged stair with its back out.");
         if (family == VillageBlueprint.MILL_HOUSE || family == VillageBlueprint.MIX_HOUSE)
             add(out, "A Vertical Gearshift Gearbox works at the same turn. Connect the rear shaft and the upright axle.");
         if (family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE) {
-            add(out, "Fan pulling? Keep the speed. Replace the corner Gearbox with an Inverted Gearshift Gearbox, no signal.");
+            add(out, "Fan pulling? Keep the speed. At a Shaft, use an unpowered Inverted Gearshift or a powered Inverted Gearshift Gearbox.");
+            add(out, "At the corner, use an Inverted Gearshift Gearbox without a signal instead.");
             add(out, "A signal reverses a Gearshift Gearbox and restores normal rotation on an Inverted one. Recheck the air.");
         }
         if (family == VillageBlueprint.SAWMILL || family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE)

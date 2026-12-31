@@ -65,8 +65,9 @@ import production_benchmark as benchmark
 # #784 checks the conditional wash feed tip at the Tier IV metal barrel.
 # #903 checks six in-place mill recovery, access and continuity paths.
 # #944 checks architectural covers, workshop registration and solar heat paths.
+# #939 checks straight workshop drives, fan direction, billing and upgrades.
 # #935 adds thirteen kiln, press and sheet credit checks.
-MIN_REQUIRED = 2556
+MIN_REQUIRED = 2563
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
