@@ -15,7 +15,7 @@ The following was a directed south-facing Wash House in a fresh flat loopback wo
 
 ## Replay
 
-Run `python3 verify.py` here to compare five decoded workshop records. For a new replay use the candidate checkout with this folder copied separately, the repository’s disposable McBotty procedure, unused names and ports, an accepted EULA and a locally staged JAR. From the repository root set `fixture` to the absolute path of this folder.
+Run `python3 verify.py` here to compare six decoded workshop records. For a new replay use the candidate checkout with this folder copied separately, the repository’s disposable McBotty procedure, unused names and ports, an accepted EULA and a locally staged JAR. From the repository root set `fixture` to the absolute path of this folder.
 
 ```sh
 export PYTHONPATH="$PWD/tools/mcbotty:$fixture"
@@ -115,3 +115,9 @@ run("save-all flush", "stop")
 ```
 
 Inspect flushed records with `python3 -c 'print(__import__("world_files").read("runs/qa-server-deepshaft/world/data/coppermine_village_commissions.dat")["data"]["Workshops"])'`. See the separate game tests for all four directions, material credit at tiers II–V, overload and the Artisan boundary. The product counts above exclude the deliberate placement of 13 emeralds as unrelated stock.
+
+## Recheck on the exact PR head
+
+A fifth process [reopened the same site](shaft939-945-boot.png) with [#946](https://github.com/zekenaulty/Coppermine/pull/946) head `b4ea59f3e3f3f5edd85d48137b339f4652f86925` on #945 `1364e38bd24e8e2f3489d64eaf20686885abc8c8`. The local 0.41.0 JAR SHA-256 was `35f17cf22018146765715aad409296d1f33bf1ec2fc3d1f5e202906e0a374df3`. All 161 focused GameTests and five log checks passed after refresh.
+
+Repeat the last signal cycle in the replay with this build. With the [signal off](shaft939-945-control.png) the fan ran at −32 RPM and the plaque pointed to the correct box. With [power restored](shaft939-945-restored.png), the fan ran at +32 RPM and the Tier III Wash House reported running. The sealed hub stayed at 16 RPM, the Compound pointed north on HIGH and the inverted gearbox kept X closed. One more Iron Fines brought the total to five sluicing operations, ten Washed Iron Grain in slot 0 and 13 emeralds in slot 44. Feed and Depot empty, filter amount 7. A flushed save retained the identical Tier III registration.
