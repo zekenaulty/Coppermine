@@ -204,7 +204,7 @@ Each furnace run was done once and gifts are random, so 96 is an example, not an
 | Shared workshop | Unclear who earned it | Counts for the placer; I'd let the whole team share it |
 | Existing saves | Old sheets have no mark | Anyone already unlocked stays unlocked |
 
-**Recommendation: ask for one pressing,** for sheets only. It isn't a workshop test, because the first sheet from your own press counts by itself. Create calls it "Bonk!". Pressing any sheet would cover every sheet you have held.
+**Decided by Zeke: ask for one pressing,** for sheets only. It isn't a workshop test, because the first sheet from your own press counts by itself. Create calls it "Bonk!". Pressing any sheet would cover every sheet you have held.
 
 - **Harm prevented:** a cobblestone gift or quest reward permanently replacing the first machine that matters.
 - **What the player does instead:** uses the free sheet, builds a press, makes one sheet, then buys as many as they like.
@@ -238,14 +238,14 @@ Don't extend this to other parts yet. Shafts and casings are made by hand anyway
 ## 10. Decisions for Zeke
 
 1. **Decided:** recovery is a paid unlock at 256 XP.
-2. Should sheets need one pressing from your own or your team's press?
+2. **Decided:** Ada sells sheets only after your own or your team's press has made one.
 3. Should the first settlement test be residents buying finished goods, or one road project?
 4. Can named destinations wait for #913?
 5. What disappointed you in StoneBlock 4? Its shop numbers look healthy.
 
 ## 11. Handoff for Lumina
 
-- **Settled by Zeke:** Gather retires; breathing stays finite; return and recovery both wanted, with recovery a paid unlock at 256 XP; home travel stays free; short aliases approved once details are final; no blanket Expert rule; no shop limits.
+- **Settled by Zeke:** Gather retires; breathing stays finite; return and recovery both wanted, with recovery a paid unlock at 256 XP; sheets at Ada need one pressing; home travel stays free; short aliases approved once details are final; no blanket Expert rule; no shop limits.
 - **I agree with you on:** separate records, 1,024 XP for Return, no fee on recovery, retiring Familiar.
 - **Recovery unlock:** Zeke chose a paid unlock, as you proposed, at 256 XP.
 - **Order I'd use:** pressing rule, then Return and Recovery, then Long Breath with refunds, then Table prices, then one settlement test.
