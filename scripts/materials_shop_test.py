@@ -108,8 +108,6 @@ class MaterialsShelf(unittest.TestCase):
                 if key in {"casing", "conduit", "solar_panel", "solar_receiver", "crushing_wheels"}:
                     expected["unlock"] = [c + "+obtained:" + expected["item"] for c in old["unlock"]]
                     expected["requirement"] = old["requirement"].split(" · ")[0] + " and obtain this item"
-                if key in {"refinery_works", "advanced_refinery"}:
-                    expected["requirement"] += " and complete the Works production trials (except Easy or recognized older factories)"
                 if key.endswith("_sheet"):
                     expected["unlock"] = discovery(expected)
                     expected["requirement"] += ", and press any item in your or your team's press or by golem order"

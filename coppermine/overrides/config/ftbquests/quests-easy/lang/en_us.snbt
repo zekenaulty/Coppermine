@@ -1099,6 +1099,21 @@
     "Pass 3 runs the full mill. Only in this mode can you click an inventory sample to select a different bottom product. Other products go to an extracting rear funnel. Choose Clear in Pass 3 for mixed output. Your sample stays in your pocket."
   ],
   "task.01BDA39FA61D1654.title": "Build 1 Milling Column at a Project Table",
+  "quest.18607C4C982382D2.title": "Three metals from one stone",
+  "quest.18607C4C982382D2.quest_subtitle": "Run the whole Quarry on a single cobble",
+  "quest.18607C4C982382D2.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Run 1 Cobblestone through a Quarry Refinery on Full line with no mesh and stay within 8 blocks.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Rewards (once per team): \", \"color\": \"gold\", \"bold\": true}, {\"text\": \"Iron Mesh.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"One cobblestone can carry iron, copper and zinc.\"}]}",
+    "",
+    "",
+    "“Count the trays before you call it gravel,” says a note pinned inside the crate.",
+    "On a running Quarry Refinery, choose Full line, take out any mesh and leave room in the output. Hand-feed one cobblestone. Iron, copper and zinc fines all arrive from that one charge.",
+    "Is the line automated? Crouch-use paper on the machine before the next batch and stay within eight blocks. You keep the paper.",
+    "This run is optional. No recipe waits for it. The Iron Mesh reward lets you compare what the same line catches with one fitted."
+  ],
+  "reward.1150C9CF60D48B0C.title": "A mesh for the next run",
+  "task.38FE2F8BE9E8DE6D.title": "Run 1 Cobblestone through a Quarry Refinery on Full line with no mesh and stay within 8 blocks",
   "quest.117A40B5081AAB4F.title": "Weave your first mesh",
   "quest.117A40B5081AAB4F.quest_desc": [
     "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Craft 1 Fiber Mesh.\"}]}",
@@ -1240,6 +1255,21 @@
     "Sand has a separate crushing route: one clay ball is guaranteed, with a 15% chance of Gold Fines. For an earlier washing branch, fan-wash sand for its existing clay chance plus a 10% Gold Fines chance, or gravel for its existing flint and iron-nugget chances plus a 25% Tin Fines chance. Each branch consumes its feed."
   ],
   "task.61F1698EA91F0457.title": "Build 1 Paired Roll Crusher at a Project Table",
+  "quest.24853CFC5D370408.title": "Red in the deepslate",
+  "quest.24853CFC5D370408.quest_subtitle": "Try the rolls on a harder stone",
+  "quest.24853CFC5D370408.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Crush 1 Cobbled Deepslate in a running Paired Roll Crusher and stay within 8 blocks.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Rewards (once per team): \", \"color\": \"gold\", \"bold\": true}, {\"text\": \"4 × Redstone.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Redstone Grit makes redstone for circuits and freight.\"}]}",
+    "",
+    "",
+    "Ada keeps a chip of deepslate on the sill. “Heavier than it looks,” she wrote, “and redder inside.”",
+    "Set a Paired Roll Crusher turning and hand it one cobbled deepslate. You get gravel and at least one Redstone Grit. Four grit craft into one redstone.",
+    "Is the line automated? Crouch-use paper on the machine before the next batch and stay within eight blocks. You keep the paper.",
+    "This run is optional. No recipe waits for it."
+  ],
+  "reward.36FF527FA0736969.title": "What sixteen grit would buy",
+  "task.696A14AF15CF9E1F.title": "Crush 1 Cobbled Deepslate in a running Paired Roll Crusher and stay within 8 blocks",
   "quest.25019665CA1C9047.title": "Two springs, one works",
   "quest.25019665CA1C9047.quest_subtitle": "Fabricate the Twin-source Refinery Works",
   "quest.25019665CA1C9047.quest_desc": [
@@ -1248,7 +1278,7 @@
     "",
     "",
     "At a Project Table, fabricate the Twin-source Refinery Works from two empty Cobble Crucibles, a Deepslate Crucible Core, a Gearbox, a Paired Roll Crusher and a Quarry Refinery on Easy and Normal. Expert adds a Pressure Frame and a Geared Tool Bearing; Extreme uses a Reinforced Frame Bank, a Geared Tool Bearing and a Thermal Regulator Bank. Check JEI for the active mode's exact grid.",
-    "Easy needs the milling and crushing lessons. Normal, Expert and Extreme also require witnessing two live Works runs within 8 blocks: crushing cobbled deepslate into Redstone Grit at a Paired Roll Crusher, and running cobblestone on Full line without a mesh until iron, copper and zinc fines reach a Quarry Refinery's output tray (crouch-use paper on an automated machine to opt into its next charge).",
+    "You need the milling and crushing lessons, on every difficulty. Empty the Paired Roll Crusher and Quarry Refinery before you fit them. Curious what they make first? “Red in the deepslate” and “Three metals from one stone” are optional runs with a small reward.",
     "It is the heart of the Advanced Refinery: combine it with a Project Table, an Integrated Kiln, a Thermal Exchanger and a Hydraulic Washing Chamber in the next plan."
   ],
   "task.5543CF36A97F752F.title": "Build 1 Twin-source Refinery Works at a Project Table",
@@ -1261,7 +1291,7 @@
     "",
     "",
     "Need more conduits? Hover a One-Piece Bedplate and press U in JEI for the optional Refinery Hall. Draw 32 saves two Copper Sheets over four crafts. Choose Repeat for more batches. Stop lets the paid batch finish.",
-    "Fabricate Twin-source Refinery Works in the Project Table, then combine it with a Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. The milling, crushing, kiln, water-fan and lava-fan lessons open the constituent drawings, and Normal, Expert and Extreme also require the two live Works trials on the Refinery Works plan. Easy and Normal need no brass or lapis. Expert and Extreme add industrial parts and a brass Geared Tool Bearing (check JEI for the active mode's exact plans). A packed table or kiln carries its items into the new drawer. Empty the other parts before combining them.",
+    "Fabricate Twin-source Refinery Works in the Project Table, then combine it with a Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. The milling, crushing, kiln, water-fan and lava-fan lessons open the constituent drawings. Easy and Normal need no brass or lapis. Expert and Extreme add industrial parts and a brass Geared Tool Bearing (check JEI for the active mode's exact plans). A packed table or kiln carries its items into the new drawer. Empty the other parts before combining them.",
     "Add one bucket each of water and lava. Both stay in the refinery. Connect a shaft at the back to leave both sides free for the Hall. Open Refine to fit up to seven meshes. Hover the labels to find Fiber, Copper, Brass, Iron, Gold, Diamond and Netherite. Gravel crush, the default cobblestone route, highlights the highest-tier fitted mesh with a matching recipe. You keep the base metals and earlier tiers’ products even with older meshes still fitted. Gravel wash, Sand crush and Sand wash run without meshes. Washing turns each packed metal-fines pile into two washed piles, then the fan kiln produces ingots. Redstone grit, luminous grit, quartz chips and lapis concentrate consolidate automatically in the shared drawer.",
     "Ordinary use opens the Project Table grid and counted drawer. Choose Refine for machine controls or crouch-use the block to open Refine directly. Crouch-use a Barrel Drawer to expand the same storage. Higher RPM accelerates this advanced fan stage. Four golems can share this workbench. A redstone signal pauses the refinery. Mining it packs inventories, meshes, fluids, pinned recipes and pending output. Claim an extra packed drawer here for the new production line.",
     "Open More… then Item sides. Set a connected face to Products to export finished drawer stock, completed smelting and crafting results, and completed byproducts waiting behind a full drawer. Refine keeps mineral intermediates for finishing while it is enabled. Store allows access to raw drawer stock. Output supplies the pinned crafting result. Zinc washing can also yield Gunpowder alongside the metal. The chance is 1 in 18 per loose fine or 50% per nine-fines pile.",
@@ -3166,7 +3196,7 @@
     "Normal · 896 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Personally fabricate an Advanced Refinery and complete the Works production trials (except Easy or recognized older factories).",
+    "Personally fabricate an Advanced Refinery.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop machines\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.7527654BD5168B11.title": "1 × Refinery Works",
@@ -3177,7 +3207,7 @@
     "Normal · 384 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Personally fabricate Refinery Works and complete the Works production trials (except Easy or recognized older factories).",
+    "Personally fabricate Refinery Works.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop machines\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.75A2E45B3C9E31AB.title": "3 × Solar Thermal Panel",

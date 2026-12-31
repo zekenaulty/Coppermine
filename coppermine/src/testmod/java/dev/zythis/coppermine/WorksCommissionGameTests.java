@@ -52,7 +52,7 @@ public final class WorksCommissionGameTests {
     }
 
     @GameTest(template="test_room", timeoutTicks=400)
-    public static void stockAndPublicLessonsNeedTwoRealRunsBeforeWorks(GameTestHelper h) {
+    public static void worksNeedOnlyTheOldLessonsWhileBothRunsStayOptional(GameTestHelper h) {
         var level = h.getLevel();
         var crusher = RollCrusherGameTests.kit(h,h.absolutePos(new BlockPos(3,3,2)),Direction.NORTH);
         crusher.inward(64);
@@ -65,7 +65,6 @@ public final class WorksCommissionGameTests {
         var refused = IntegratedKilnGameTests.actor(h,crusher.left());
         int both = CRUSHER_GRIT.bit | QUARRY_FINES.bit;
         Copperline.record(maker,RefinerCommission.MILL);
-        Copperline.record(maker,RefinerCommission.ROLLS);
         Copperline.record(maker,Copperline.SURVEY); // set the sign bit of the lower packet
         var before = earned(maker);
         for (int i=0;i<plan.getIngredients().size();i++) {
@@ -78,11 +77,13 @@ public final class WorksCommissionGameTests {
         }
         var preview = new ProjectTableMenu(1,maker.getInventory(),table);
         var client = mirror(preview,maker);
-        h.assertTrue(client.missingMastery()==both && client.mastery()==before,"signed slot sync lost a missing trial");
-        h.assertTrue(preview.missingMastery()==both && preview.getSlot(0).getItem().isEmpty()
-                && !WorksCommission.qualified(maker), "a complete stockpile bypassed the Works trials");
+        h.assertTrue(client.missingMastery()==ROLLS.bit && client.mastery()==before,"signed slot sync lost the missing crushing lesson");
+        h.assertTrue(preview.getSlot(0).getItem().isEmpty() && ProjectCrafting.plan(maker,table)==null,
+                "a complete stockpile bypassed the crushing lesson");
         h.assertTrue(!GolemFabrication.run(level,plan,before,List.of(table),false,false).blocker().isEmpty(),
                 "an untrained worker spent the stock");
+        Copperline.record(maker,RefinerCommission.ROLLS);
+        h.assertTrue((earned(maker)&both)==0 && plan.missing(earned(maker))==0,"Works still asks for an optional run");
         h.startSequence().thenWaitUntil(()->h.assertTrue(crusher.a().drive().equals("inward")
                         && line.isRunning(),"waiting for native drives"))
             .thenExecute(()->{
@@ -99,8 +100,7 @@ public final class WorksCommissionGameTests {
             })
             .thenWaitUntil(()->h.assertTrue(!crusher.out().extractItem(0,64,true).isEmpty(),"waiting for real grit"))
             .thenExecute(()->{
-                h.assertTrue(plan.missing(earned(maker))==QUARRY_FINES.bit,"crusher credited an unrelated trial");
-                h.assertTrue(ProjectCrafting.plan(maker,table)==null,"one trial sufficed for Works");
+                h.assertTrue((earned(maker)&both)==CRUSHER_GRIT.bit && Copperline.has(maker,CRUSHER_GRIT.advancement),"crusher run missed its quest or signed the other");
                 RollCrusherGameTests.drainCertain(crusher.out());
                 h.assertTrue(!crusher.a().kit().has(FanModuleContent.CARGO.get()),"witness metadata prevents compaction");
                 maker.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.COBBLESTONE));
@@ -109,14 +109,14 @@ public final class WorksCommissionGameTests {
             })
             .thenWaitUntil(()->h.assertTrue(QUARRY_FINES.in(earned(maker)),"waiting for all three fines"))
             .thenExecute(()->{
-                h.assertTrue(WorksCommission.qualified(guest) && guest.getMainHandItem().is(Items.PAPER),
+                h.assertTrue((earned(guest)&both)==both && guest.getMainHandItem().is(Items.PAPER),
                         "an authorized co-worker missed the witnessed run or spent their paper");
                 h.assertTrue((earned(departed)&both)==0 && (earned(refused)&both)==0,
                         "an absent or newly forbidden witness got credit");
                 preview.broadcastChanges();
                 h.assertTrue(client.mastery()==earned(maker) && client.missingMastery()==0,"client lost high knowledge bits");
-                h.assertTrue(WorksCommission.qualified(maker) && ProjectCrafting.plan(maker,table)!=null,
-                        "both completed trials did not unlock the stocked drawing");
+                h.assertTrue(ProjectCrafting.plan(maker,table)!=null,
+                        "the original lessons did not unlock the stocked drawing");
                 h.assertTrue(GolemFabrication.run(level,plan,earned(maker),List.of(table),false,false)
                         .product().is(AdvancedWorksContent.WORKS.get()),"worker lost parts or ignored new knowledge");
                 var outlet = line.itemPort(Direction.DOWN);
@@ -170,22 +170,26 @@ public final class WorksCommissionGameTests {
             }).thenSucceed();
     }
 
-    @GameTest(template="test_room")
-    public static void aLegacyAdvancedReceiptSurvivesButNewEasyReceiptsCannotSignTrials(GameTestHelper h) {
-        var pos = h.absolutePos(new BlockPos(3,3,3));
-        var legacy = IntegratedKilnGameTests.actor(h,pos);
-        Copperline.record(legacy,"quarry/made_advanced_refinery");
-        var data = Copperline.data(legacy);
-        data.remove("FabricationKnowledge");
-        data.remove("WorksBeforeCommissioning");
-        h.assertTrue(WorksCommission.qualified(legacy) && !MILL.in(earned(legacy)) && !ROLLS.in(earned(legacy)),
-                "previous Advanced makers lost trial credit or gained unrelated lessons");
-        var current = IntegratedKilnGameTests.actor(h,pos);
-        earned(current); // First login snapshots a player without any pre-profile receipts.
-        Copperline.record(current,"quarry/made_refinery_works");
-        Copperline.record(current,"quarry/made_advanced_refinery");
-        h.assertTrue(!WorksCommission.qualified(current) && !CRUSHER_GRIT.in(earned(current))
-                && !QUARRY_FINES.in(earned(current)),"a subsequent Easy receipt signed the trials after changing modes");
-        h.succeed();
+    @GameTest(template="test_room", timeoutTicks=400)
+    public static void anOlderMakerCanStillFinishTheRunsAndBuyAReplacement(GameTestHelper h) {
+        var crusher = RollCrusherGameTests.kit(h,h.absolutePos(new BlockPos(3,3,3)),Direction.NORTH);
+        crusher.inward(64);
+        var legacy = crusher.p();
+        // The previous version gave older makers both lesson bits without either advancement.
+        Copperline.data(legacy).putInt("FabricationKnowledge",CRUSHER_GRIT.bit|QUARRY_FINES.bit);
+        Copperline.data(legacy).putBoolean("WorksBeforeCommissioning",true);
+        var blocked = IntegratedKilnGameTests.actor(h,crusher.left());
+        for (var player : List.of(legacy,blocked)) Copperline.record(player,"quarry/made_refinery_works");
+        var works = MiningShop.STOCK.stream().filter(o->o.id().equals("refinery_works")).findFirst().orElseThrow();
+        h.assertTrue((earned(blocked)&(CRUSHER_GRIT.bit|QUARRY_FINES.bit))==0
+                && works.denial(blocked,IndustrialProfile.NORMAL)==null,"the shop still wants the optional runs");
+        h.assertTrue(CRUSHER_GRIT.in(earned(legacy)) && !Copperline.has(legacy,CRUSHER_GRIT.advancement),"unexpected legacy state");
+        h.startSequence().thenWaitUntil(()->h.assertTrue(crusher.a().drive().equals("inward"),"waiting for the drive"))
+            .thenExecute(()->{
+                legacy.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.COBBLED_DEEPSLATE));
+                FanWorksGameTests.click(legacy,crusher.left(),Direction.NORTH,false);
+            })
+            .thenWaitUntil(()->h.assertTrue(Copperline.has(legacy,CRUSHER_GRIT.advancement),"an older maker could not finish the optional quest"))
+            .thenSucceed();
     }
 }

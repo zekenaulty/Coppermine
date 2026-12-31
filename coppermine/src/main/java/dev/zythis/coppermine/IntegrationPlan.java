@@ -33,6 +33,7 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
         /** The first Gardener Golem taught golemwork: the Mixer, Press and Artisan Golem plans. */
         GOLEMWORK("golemwork","quarry/made_gardener_golem",2048),
         SURVEY("survey",Copperline.SURVEY,0x8000),
+        /** Optional Works runs. No plan requires them. Keep the bits, which older saves already hold. */
         CRUSHER_GRIT("crusher_grit","quarry/crusher_grit",1<<16),
         QUARRY_FINES("quarry_fines","quarry/quarry_fines",1<<17),
         /** A two-stage cog train read on a gauge (#268): the Compound Gearbox plans. */
@@ -43,15 +44,12 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
         public Component description(){return Component.translatable("integration.coppermine.mastery."+key);}
         public static int earned(ServerPlayer player){
             var data=Copperline.data(player);int before=data.getInt("FabricationKnowledge"),mask=before;
-            mask |= WorksCommission.previousMaker(player);
             for(var m:values())if(Copperline.has(player,m.advancement))mask|=m.bit;
             // Upgrade existing saves from real fabrication receipts, without repeating their demonstrations.
             for(var holder:player.serverLevel().getRecipeManager().getAllRecipesFor(IntegrationContent.PLANS.get())){
                 var plan=(IntegrationPlan)holder.value();var receipt=player.server.getAdvancements().get(plan.receipt());
                 if(receipt!=null&&player.getAdvancements().getOrStartProgress(receipt).isDone())
-                    for(var requirement:plan.requires())
-                        // Changing a world's recipes must not turn an Easy receipt into a machine trial.
-                        if(requirement!=CRUSHER_GRIT&&requirement!=QUARRY_FINES)mask|=requirement.bit;
+                    for(var requirement:plan.requires())mask|=requirement.bit;
             }
             if(mask!=before){
                 data.putInt("FabricationKnowledge",mask);

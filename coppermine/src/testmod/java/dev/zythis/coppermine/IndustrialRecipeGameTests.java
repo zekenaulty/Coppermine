@@ -105,8 +105,7 @@ public final class IndustrialRecipeGameTests {
                     if (parsed instanceof IntegrationPlan plan) {
                         var original = (IntegrationPlan) base;
                         h.assertTrue(original.receipt().equals(plan.receipt()), mode + " changed the receipt for " + id);
-                        if (!(mode.equals("easy") && id.equals(Copperline.id("integration/refinery_works"))))
-                            h.assertTrue(plan.requires().equals(original.requires()), mode + " changed lessons for " + id);
+                        h.assertTrue(plan.requires().equals(original.requires()), mode + " changed lessons for " + id);
                     }
                     changes.put(id, (CraftingRecipe) parsed);
                 }

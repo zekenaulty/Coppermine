@@ -55,9 +55,6 @@ public final class MiningShop {
             var terms = prices.get(profile);
             if (!terms.sold()) return "Factory only on " + profile.id() + ". Check JEI for production routes.";
             boolean eligible = unlock.isEmpty() || unlock.stream().anyMatch(all -> all.stream().allMatch(c -> holds(p,c,profile)));
-            if (eligible && profile != IndustrialProfile.EASY && (id.equals("refinery_works") || id.equals("advanced_refinery"))
-                    && !WorksCommission.qualified(p))
-                return "Run cobbled deepslate in a Paired Roll Crusher and a full-line cobble batch in an unmeshed Quarry.";
             if (terms.units() > 0) {
                 int made = ProductionMastery.count(p,itemId,profile);
                 if (made < terms.units()) return (eligible ? "" : requirement + ". ") + "Made on " + profile.id()

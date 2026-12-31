@@ -28,9 +28,7 @@
   },
   "requires": [
     "quarry_mill",
-    "quarry_rolls",
-    "crusher_grit",
-    "quarry_fines"
+    "quarry_rolls"
   ],
   "receipt": "coppermine:quarry/made_refinery_works"
 }
