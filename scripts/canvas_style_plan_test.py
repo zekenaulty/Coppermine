@@ -146,3 +146,10 @@ class StylePlanTest(unittest.TestCase):
         plan["jobs"][1]["reference"] = False
         self.plan.write_text(json.dumps(plan))
         self.reject("Missing style reference")
+
+    def test_alternate_style_cannot_import_unplanned_reviewed_poison(self):
+        name = "minecraft:mob_effect/poison"
+        path = self.library.master_path(name).with_suffix(".json")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(cc.approved_icons.record(name)))
+        self.reject("Unclassified")

@@ -1,0 +1,56 @@
+{
+  "16": {
+    "witch": {
+      "before": "0628c493086aae3f6aab0c2064d83f021da12ea29fe7eed642029193a3bec299",
+      "after": "160499b72e83ed9412d906dbff24fc57b2d24f8aa779760ea24a2569db1a4088"
+    },
+    "strider/strider": {
+      "before": "dc8e87fe700ca04fb11b00e12b0d4ea34bd0fbaaff13f722db65b7f3084c574d",
+      "after": "1b34be607fbf43f702c01971cd37053f6397dbb19810b385257589717cdde5e3"
+    },
+    "strider/strider_cold": {
+      "before": "c507e5e146ad3bbb654159293f1e6b5cc32d17ed9719b0b74f98c7067cadd847",
+      "after": "abdc0d46d6b67853c77407375d897c2db8b03229a80e7072aa3385f598ccc686"
+    },
+    "strider/strider_saddle": {
+      "before": "331df7bf35510f3d0590657b5fe2243ac4e1e9123c306177ce16899215a8e5a2",
+      "after": "828244e8462b4a217f45f923873cea512156ac889dc952cd90e24212b10d6daf"
+    }
+  },
+  "32": {
+    "witch": {
+      "before": "82a4a0fa05e74677128449e06ee2b21be0e0c5d83bf324ed745a00992e055f8a",
+      "after": "1aa6deeeb4b196f2cc9cb85f5aaf0c86a098f268b40cc6b6d487cac5122ac332"
+    },
+    "strider/strider": {
+      "before": "b71ec4d7ae8af99244654147ecf156582d5fc23e4d17210e48f35fab40991086",
+      "after": "3689d75ab65f69bb409dff01550a0088815ba6f2e7cf6cf8186dd1aae9897950"
+    },
+    "strider/strider_cold": {
+      "before": "b14f13130b088d9478eba98d51ad800c835182edec4ef3d682bc50b8e60234a2",
+      "after": "f78cfec2b8e026093b58d5a3115ce27d3aa9c90c9a0b4d3f48fc4ff47f5f7c5c"
+    },
+    "strider/strider_saddle": {
+      "before": "b2a4c1666011bd77f2b80940a509e8201c678ad6bbc7a7dca9ea67d89f3ad9cb",
+      "after": "130c3729ed7bfbd63ee891fee858292c39c9a089f69ee12d511ceb0b4cb00ba5"
+    }
+  },
+  "64": {
+    "witch": {
+      "before": "ffbebd0043d0a1e0796523133b2c870583e37c3e41f7da6dd73fdb32ed17b920",
+      "after": "3c3d52e5408a0f3778659408b7e34e51361625f65be96723670f985383e8d09e"
+    },
+    "strider/strider": {
+      "before": "13b91d9217d2dd67ed5e196ff1b5236c62539486d159ffc0b9439b7b92864916",
+      "after": "3bff13d802a7188e782e2ae2e6c62bbb626fa5571bae12d803af7eaad687f723"
+    },
+    "strider/strider_cold": {
+      "before": "ddad823d96f086a3bb3065aae6cbfb836d01343374e86538e8f49897133aadc8",
+      "after": "4f797963e9bdf50736e3003321598eaaa1062ee1530fee6b8031769ef6b04dac"
+    },
+    "strider/strider_saddle": {
+      "before": "f383470712db2172d7b014a68d884c8fdaf4c3f8ac9deadb0f16a460319c07b0",
+      "after": "481518e813a1ab04f4f37758dc7abd024acb98a04855e22a5b4f6a4b59c079a1"
+    }
+  }
+}

@@ -23,6 +23,10 @@ The commission system uses meeting bells in existing vanilla villages and the ex
 
 Mining, Harvest and Building now run to rank 40. The first ten ranks retain their bonuses. Each further rank adds one percentage point to that trade's commission marks. Omni-Tool functions and golem disciplines have 20 levels. Beyond level 10, each level adds one quarter of the earlier speed increase. Golem work speed also follows the server's configured maximum. Existing worlds with an explicit 40% maximum retain that setting.
 
+## Village growing beds
+
+Pave **three blocks at each short end** of the 5×3 plot. Use planks, cobblestone or stone bricks. Put a water source in the centre. Leave the other eight squares as dirt, till them with a hoe and plant crops such as wheat or carrots. If you paved a bed, replace that block with dirt first. Leave all eight crops ripe for inspection. In an ultrawarm world use soul sand in the centre and under each of the eight Nether wart plants.
+
 ## The first three workshops
 
 Start with any resident. All six tier I workshop jobs are optional. Milling, pressing, mixing and sawing use a 4×4 shelter. Bring 16 floor blocks, 12 fence or wall posts for the four corners, 16 roof blocks and the equipment below. Leave the front open. The normal resident inspection covers the structure and drive alignment. Try the first batch to learn the machine. There is no ongoing production requirement.

@@ -642,10 +642,12 @@ final class VillageCommissions {
             CommissionSession.tell(player, "Another commission already claimed these blocks. Cancel and choose a fresh plot.");
             return 0;
         }
-        var problems = cells.stream().filter(cell -> !VillageBlueprint.matches(level, cell)).limit(5).toList();
+        var problems = cells.stream().filter(cell -> !VillageBlueprint.matches(level, cell))
+            .map(cell -> GardenStep.isBed(cell.symbol()) ? GardenStep.instruction(level, cell.pos(), cell.symbol())
+                : cell.pos().toShortString() + " needs " + VillageBlueprint.material(cell.symbol(), level.dimensionType().ultraWarm()))
+            .distinct().limit(5).toList();
         if (!problems.isEmpty()) {
-            for (var cell : problems)
-                CommissionSession.tell(player, cell.pos().toShortString() + " needs " + VillageBlueprint.material(cell.symbol(), level.dimensionType().ultraWarm()) + ".");
+            for (var problem : problems) CommissionSession.tell(player, problem + ".");
             return 0;
         }
         // The player file owns the complete reward bundle, including vanilla XP and equipped belt/inventory.

@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from PIL import Image
 
-from art import approved_repairs as repairs
+from art import approved_repairs as repairs, canvas
 
 
 class RepairTest(unittest.TestCase):
@@ -16,7 +16,7 @@ class RepairTest(unittest.TestCase):
         scratch = TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
         self.root = Path(scratch.name)
-        self.library = SimpleNamespace(root=self.root)
+        self.library = canvas.Library(self.root)
         self.out = self.root / "out"
         self.out.mkdir()
         self.name = "test:item/fixture"
