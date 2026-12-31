@@ -74,7 +74,7 @@ final class WorkshopMillTower {
         }
         for (int r = 5; r <= 6; r++) {
             for (int y = 1; y <= 14; y++) {
-                if (y % 4 == 0) b.part(r, y, 6, Blocks.POLISHED_ANDESITE.defaultBlockState(), "Service landing");
+                if (y % 4 == 0) WorkshopArchitecture.place(b, r, y, 6, Blocks.POLISHED_ANDESITE, "Service landing");
                 else b.symbol(r, y, 6, 'A', Blocks.AIR.defaultBlockState());
             }
         }

@@ -64,8 +64,9 @@ import production_benchmark as benchmark
 # #810 checks the Blast House iron reserve through two alloy batches and a hand withdrawal.
 # #784 checks the conditional wash feed tip at the Tier IV metal barrel.
 # #903 checks six in-place mill recovery, access and continuity paths.
+# #944 checks architectural covers, workshop registration and solar heat paths.
 # #939 checks straight workshop drives, fan direction, billing and upgrades.
-MIN_REQUIRED = 2544
+MIN_REQUIRED = 2550
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

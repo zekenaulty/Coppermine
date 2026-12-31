@@ -63,7 +63,7 @@ public final class WaterMillPlan {
     }
 
     static boolean matches(Level level, BlockPos pos, char symbol, BlockState expected) {
-        var state = level.getBlockState(pos);
+        var state = VillageBlueprint.materialAt(level, pos, symbol == 'b');
         if (!state.getFluidState().isEmpty() && symbol != 'f') return false;
         return switch (symbol) {
             case 's', 'v' -> state.is(expected.getBlock())
