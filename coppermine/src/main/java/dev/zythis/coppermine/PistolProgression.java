@@ -26,6 +26,7 @@ import net.minecraft.world.item.component.CustomData;
  */
 public final class PistolProgression {
     private static final String KEY="FlintlockProgress";
+    /** MAX_INVESTMENTS bounds only the frozen {@code CopperInvestments} record from before #899. It limits no new investment. */
     public static final int MAX_RANK=10,MAX_INVESTMENTS=16,REPAIR_PER_COPPER=128;
     public static final int BASE_DURABILITY=512,BASE_RELOAD=50,MIN_RELOAD=10,RELOAD_PER_TIER=5;
     /** A shotgun's reload, against the pistol's: break, seat the shell, close. */
@@ -161,7 +162,13 @@ public final class PistolProgression {
     }
 
     // ---------------- investments, fittings and treatments ----------------
-    public static int investments(ItemStack stack){return is(stack)?Math.clamp(data(stack).getInt("CopperInvestments"),0,MAX_INVESTMENTS):0;}
+    static int originalInvestments(CompoundTag data){return Math.clamp(data.getInt("CopperInvestments"),0,MAX_INVESTMENTS);}
+    /** Every investment that improved this gun's stats: the original record plus the per-material credits. */
+    public static int investments(ItemStack stack){
+        if(!is(stack))return 0;
+        var data=data(stack);
+        return originalInvestments(data)+ArmorInvestments.total(data);
+    }
     public static int investmentCost(ItemStack stack){return Metalwork.cost(metal(stack,coreItem(stack)));}
     /** One fitting slot to start, one more every three ranks and one for each core tier. */
     public static int capacity(ItemStack stack){return 1+rank(stack)/3+tier(stack);}
@@ -347,7 +354,7 @@ public final class PistolProgression {
             lines.add(Component.translatable("pistol.coppermine.core_progress",title(material==null?key:material.material()),
                 Math.min(metals.getInt(key),core.units()),core.units(),coreRank(item)).withStyle(ChatFormatting.GRAY));
         }
-        lines.add(Component.translatable("pistol.coppermine.investments",investments(pistol),MAX_INVESTMENTS,
+        lines.add(Component.translatable("pistol.coppermine.investments",investments(pistol),
                 usedSlots(pistol),capacity(pistol)).withStyle(ChatFormatting.GRAY));
         if(treated(pistol)>0||tier(pistol)>0){
             var line=Component.translatable("pistol.coppermine.treatments",treated(pistol),treatmentCapacity(pistol));
