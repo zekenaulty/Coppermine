@@ -23,6 +23,8 @@ The source of truth is `coppermine/content/chapters/*.json`. Everything under `c
   - Prose may only claim what a task witnesses. An `advancement` task proves a world event.
   - An `item` task proves the team holds something. Item tasks never consume, and a GameTest checks that.
   - A `checkmark` proves only that the player clicked it.
+- **The Do line must work alone.** Task titles become the card's first line. Write an action, its input and the quantity, checked against the real advancement or Java, per [Do lines](../../../docs/authoring.md#do-lines). Ada's voice belongs in `text`.
+- **Show every separate requirement.** One FTB task can hide several server checks. List each in the task's `needs`, so the card can say which one this player still owes. Don't split the task: that changes saved IDs and progress.
 - **Journal facts must be earned.** A journal entry's `facts` must be advancements on the card or its prerequisite chain.
 - **Rewards come from the catalog.** Chapter JSON can't carry commands, arbitrary items, currency or advancement grants.
 - **New items need recipe advancements.** A new craftable item usually needs its recipe advancement under `coppermine/src/main/resources/data/coppermine/advancement/recipes/`, unlocked by the step before it.

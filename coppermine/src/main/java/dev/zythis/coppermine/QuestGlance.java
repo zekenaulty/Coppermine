@@ -145,7 +145,7 @@ public final class QuestGlance {
             line.append((tasks.size() - remaining.size()) + "/" + tasks.size() + " tasks");
         if (!remaining.isEmpty()) {
             var next = remaining.getFirst();
-            if (tasks.size() > 1) line.append(" · Next ").append(next.getTitle()).append(" ");
+            if (tasks.size() > 1) line.append(" · Next: ").append(next.getTitle()).append(" ");
             line.append(team.getProgress(next) + "/" + next.getMaxProgress());
         }
         return line;
