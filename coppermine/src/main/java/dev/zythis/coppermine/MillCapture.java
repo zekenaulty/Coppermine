@@ -20,7 +20,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /** A quote is local to one building session. Re-read the loaded site on save. */
@@ -99,6 +102,13 @@ record MillCapture(boolean markers, CompoundTag drawing, CompoundTag revisions, 
             if (cell == null && !utility && !decoration(state)
                     || cell != null && cell.clearance() && !state.isAir() && !decoration(state))
                 return fail("Exclude " + state.getBlock().getName().getString() + " at " + pos.toShortString() + " with markers.");
+            var half = state.getOptionalValue(BlockStateProperties.DOUBLE_BLOCK_HALF);
+            if (half.isPresent()) {
+                var partner = half.get() == DoubleBlockHalf.UPPER ? pos.below() : pos.above();
+                if (!box.isInside(partner) || !level.getBlockState(partner).is(state.getBlock())
+                        || level.getBlockState(partner).getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == half.get())
+                    return fail("Include both halves of " + state.getBlock().getName().getString() + " at " + pos.toShortString());
+            }
             int cover = -1;
             if (utility) {
                 if (!(level.getBlockEntity(pos) instanceof CopperlineConduitEntity)) return fail("Check conduit " + pos.toShortString());
@@ -155,6 +165,8 @@ record MillCapture(boolean markers, CompoundTag drawing, CompoundTag revisions, 
         for (int i = 0; i < plan.cells().size(); i++) {
             var cell = plan.cells().get(i);
             if (!cell.clearance() && (!ConstructionJob.safe(cell.sample().getBlock().asItem())
+                    || cell.sample().getOptionalValue(BlockStateProperties.SLAB_TYPE).orElse(SlabType.BOTTOM) != SlabType.BOTTOM
+                    || cell.sample().getOptionalValue(BlockStateProperties.HANGING).orElse(false)
                     || !cell.sample().getFluidState().isEmpty())) manual.add(i);
         }
         tag.putIntArray("Manual", manual);

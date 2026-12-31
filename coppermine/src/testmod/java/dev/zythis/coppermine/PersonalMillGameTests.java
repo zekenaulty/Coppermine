@@ -16,6 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -164,6 +166,12 @@ public final class PersonalMillGameTests {
         var m = new Mill(h, 1);
         var ornament = m.source.local(4, 2, 2);
         m.level.setBlockAndUpdate(ornament, Blocks.RED_TERRACOTTA.defaultBlockState());
+        var door = m.source.local(4, 1, 1);
+        m.level.setBlockAndUpdate(door.below(), Blocks.STONE.defaultBlockState());
+        var oak = Blocks.OAK_DOOR.defaultBlockState();
+        m.level.setBlock(door, oak, 2);
+        m.level.setBlockAndUpdate(door.above(), oak.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER));
+        m.level.setBlockAndUpdate(ornament.above(), Blocks.CANDLE.defaultBlockState().setValue(BlockStateProperties.CANDLES, 3));
         var auto = m.preview(false);
         h.assertFalse(auto.getList("Bill", 8).toString().contains("Red Terracotta"), "unframed ornament");
         var box = BoundingBox.fromCorners(m.source.ground(), m.source.local(4, 5, 3));
@@ -171,6 +179,11 @@ public final class PersonalMillGameTests {
         var framed = m.preview(true);
         h.assertTrue(framed.contains("Drawing") && framed.getList("Bill", 8).toString().contains("Red Terracotta"),
             "missing ornament " + framed.getString("Note"));
+        String bill = framed.getList("Bill", 8).toString();
+        h.assertTrue(bill.contains("1 × Oak Door") && bill.contains("3 × Candle"), "decoration bill " + bill);
+        var replay = ConstructionPlan.read(m.level, framed.getCompound("Drawing"));
+        h.assertTrue(replay.cells().stream().filter(c -> c.sample().is(Blocks.CANDLE)).anyMatch(c ->
+            c.sample().getValue(BlockStateProperties.CANDLES) == 3 && c.properties().contains("candles")), "lost candles");
         var corner = new BlockPos(box.minX() - 1, box.minY() + 1, box.minZ() - 1);
         SurveyContent.apply(m.level, corner, "border", 1, 2, false);
         h.assertTrue(!m.preview(true).contains("Drawing") && MillDesign.revisions(m.owner).isEmpty(), "cropped required roof");

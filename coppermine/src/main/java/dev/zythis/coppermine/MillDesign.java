@@ -19,6 +19,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.SlabType;
 
 /** Player ledger only. The shelf points at the latest revision. Each paid paper pins its own drawing. */
@@ -27,13 +29,15 @@ final class MillDesign {
     private static final String SHELF = "PersonalMills";
     static final String PREFIX = "mill@";
     private static final Set<String> GEOMETRY = Set.of("facing", "axis", "horizontal_axis", "half",
-        "hanging", "waterlogged", "rotation", "face", "attachment");
+        "hanging", "waterlogged", "rotation", "face", "attachment", "hinge");
+    private static final List<IntegerProperty> STACKS = List.of(BlockStateProperties.CANDLES,
+        BlockStateProperties.PICKLES, BlockStateProperties.LAYERS, BlockStateProperties.EGGS, BlockStateProperties.FLOWER_AMOUNT);
 
     private MillDesign() {}
 
     static Set<String> properties(BlockState state) {
         return state.getProperties().stream()
-            .filter(p -> GEOMETRY.contains(p.getName()) || p == BlockStateProperties.SLAB_TYPE)
+            .filter(p -> GEOMETRY.contains(p.getName()) || p == BlockStateProperties.SLAB_TYPE || STACKS.contains(p))
             .map(p -> p.getName()).collect(Collectors.toUnmodifiableSet());
     }
 
@@ -116,11 +120,8 @@ final class MillDesign {
             var state = cell.sample();
             if (cell.clearance()) continue;
             if (state.getFluidState().isSource()) counts.merge("Water bucket", 1, Integer::sum);
-            if (!state.is(Blocks.WATER)) {
-                int count = state.hasProperty(BlockStateProperties.SLAB_TYPE)
-                    && state.getValue(BlockStateProperties.SLAB_TYPE) == SlabType.DOUBLE ? 2 : 1;
-                counts.merge(item(state), count, Integer::sum);
-            }
+            if (!state.is(Blocks.WATER) && state.getOptionalValue(BlockStateProperties.DOUBLE_BLOCK_HALF)
+                    .orElse(null) != DoubleBlockHalf.UPPER) counts.merge(item(state), units(state), Integer::sum);
             if (cell.cover() != null && !cell.cover().isAir()) counts.merge(item(cell.cover()), 1, Integer::sum);
         }
         var tier = MillPrint.read(design);
@@ -128,6 +129,13 @@ final class MillDesign {
         var lines = new ListTag();
         counts.forEach((name, count) -> lines.add(StringTag.valueOf(count + " × " + name)));
         return lines;
+    }
+
+    // Count placed items, independent of transient settings such as a candle's flame.
+    private static int units(BlockState state) {
+        if (state.getOptionalValue(BlockStateProperties.SLAB_TYPE).orElse(null) == SlabType.DOUBLE) return 2;
+        for (var count : STACKS) if (state.hasProperty(count)) return state.getValue(count);
+        return 1;
     }
 
     private static String item(BlockState state) {
