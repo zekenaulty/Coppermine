@@ -15,6 +15,12 @@ def committed(path):
     return path.read_bytes().replace(b"\r\n", b"\n")
 
 
+def discovery(offer):
+    """Sheets also need one pressing by the player or team. A sheet already on sale to a player stays on sale (#935)."""
+    held = "obtained:" + offer["item"]
+    return [held + "+fact:works/pressing", "fact:shop/offer/" + offer["id"]] if offer["id"].endswith("_sheet") else [held]
+
+
 class MaterialsShelf(unittest.TestCase):
     def setUp(self):
         self.shop = quests.load(quests.RES / "coppermine/copperline/shop.json")
@@ -47,7 +53,7 @@ class MaterialsShelf(unittest.TestCase):
                     self.assertNotIn(path, generated)
                     self.assertNotIn(f"coppermine/advancement/shop/offer/{offer['id']}.json", generated)
                     continue
-                self.assertEqual(offer["unlock"], ["obtained:" + offer["item"]])
+                self.assertEqual(offer["unlock"], discovery(offer))
                 fact = json.loads(generated[path])
                 self.assertEqual(fact, {"criteria": {"witnessed": {
                     "trigger": "minecraft:inventory_changed",
@@ -104,6 +110,9 @@ class MaterialsShelf(unittest.TestCase):
                     expected["requirement"] = old["requirement"].split(" · ")[0] + " and obtain this item"
                 if key in {"refinery_works", "advanced_refinery"}:
                     expected["requirement"] += " and complete the Works production trials (except Easy or recognized older factories)"
+                if key.endswith("_sheet"):
+                    expected["unlock"] = discovery(expected)
+                    expected["requirement"] += ", and press any item in your or your team's press or by golem order"
                 expected["cost"] = {"conduit": 56, "fluid_pipe": 44, "chute": 56}.get(key, expected["cost"])
                 self.assertEqual({k: v for k, v in current[key].items() if k != "shelf"},
                                  {k: v for k, v in expected.items() if k != "shelf"})
@@ -227,7 +236,7 @@ class MaterialsShelf(unittest.TestCase):
         for offer in self.shop["offers"]:
             if not (offer["id"].startswith(("advanced_", "industrial_")) and offer["id"].endswith("water_mill")):
                 continue
-            self.assertEqual(offer["unlock"], ["obtained:" + offer["item"]])
+            self.assertEqual(offer["unlock"], discovery(offer))
             path = "coppermine/advancement/" + quests.discovery_fact(offer["item"]).split(":", 1)[1] + ".json"
             native = json.loads(generated[path])
             self.assertEqual(native["criteria"]["witnessed"]["conditions"]["items"], [{"items": [offer["item"]]}])

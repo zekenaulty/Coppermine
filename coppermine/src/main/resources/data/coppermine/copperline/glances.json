@@ -33,7 +33,7 @@
   "2B7622FE2C028996": {
     "needs": [
       {
-        "title": "Finish the kiln trial with 4 stone in the chest",
+        "title": "Run a kiln that empties itself",
         "advancement": "coppermine:field/kiln",
         "criteria": []
       },

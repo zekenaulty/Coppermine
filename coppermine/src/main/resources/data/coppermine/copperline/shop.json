@@ -1002,9 +1002,10 @@
       "count": 1,
       "cost": 8,
       "unlock": [
-        "obtained:create:copper_sheet"
+        "obtained:create:copper_sheet+fact:works/pressing",
+        "fact:shop/offer/copper_sheet"
       ],
-      "requirement": "Obtain your first Copper Sheet"
+      "requirement": "Obtain your first Copper Sheet, and press any item in your or your team's press or by golem order"
     },
     {
       "id": "iron_ingot",
@@ -1026,9 +1027,10 @@
       "count": 1,
       "cost": 10,
       "unlock": [
-        "obtained:create:iron_sheet"
+        "obtained:create:iron_sheet+fact:works/pressing",
+        "fact:shop/offer/iron_sheet"
       ],
-      "requirement": "Obtain your first Iron Sheet"
+      "requirement": "Obtain your first Iron Sheet, and press any item in your or your team's press or by golem order"
     },
     {
       "id": "zinc_ingot",
@@ -1050,9 +1052,10 @@
       "count": 1,
       "cost": 8,
       "unlock": [
-        "obtained:coppermine:zinc_sheet"
+        "obtained:coppermine:zinc_sheet+fact:works/pressing",
+        "fact:shop/offer/zinc_sheet"
       ],
-      "requirement": "Obtain your first Zinc Sheet"
+      "requirement": "Obtain your first Zinc Sheet, and press any item in your or your team's press or by golem order"
     },
     {
       "id": "tin_ingot",
@@ -1074,9 +1077,10 @@
       "count": 1,
       "cost": 10,
       "unlock": [
-        "obtained:coppermine:tin_sheet"
+        "obtained:coppermine:tin_sheet+fact:works/pressing",
+        "fact:shop/offer/tin_sheet"
       ],
-      "requirement": "Obtain your first Tin Sheet"
+      "requirement": "Obtain your first Tin Sheet, and press any item in your or your team's press or by golem order"
     },
     {
       "id": "bronze_ingot",
@@ -1098,9 +1102,10 @@
       "count": 1,
       "cost": 10,
       "unlock": [
-        "obtained:coppermine:bronze_sheet"
+        "obtained:coppermine:bronze_sheet+fact:works/pressing",
+        "fact:shop/offer/bronze_sheet"
       ],
-      "requirement": "Obtain your first Bronze Sheet"
+      "requirement": "Obtain your first Bronze Sheet, and press any item in your or your team's press or by golem order"
     },
     {
       "id": "brass_ingot",
@@ -1122,9 +1127,10 @@
       "count": 1,
       "cost": 10,
       "unlock": [
-        "obtained:create:brass_sheet"
+        "obtained:create:brass_sheet+fact:works/pressing",
+        "fact:shop/offer/brass_sheet"
       ],
-      "requirement": "Obtain your first Brass Sheet"
+      "requirement": "Obtain your first Brass Sheet, and press any item in your or your team's press or by golem order"
     },
     {
       "id": "gold_ingot",
@@ -1146,9 +1152,10 @@
       "count": 1,
       "cost": 30,
       "unlock": [
-        "obtained:create:golden_sheet"
+        "obtained:create:golden_sheet+fact:works/pressing",
+        "fact:shop/offer/gold_sheet"
       ],
-      "requirement": "Obtain your first Golden Sheet"
+      "requirement": "Obtain your first Golden Sheet, and press any item in your or your team's press or by golem order"
     },
     {
       "id": "rose_gold_ingot",
@@ -1170,9 +1177,10 @@
       "count": 1,
       "cost": 28,
       "unlock": [
-        "obtained:coppermine:rose_gold_sheet"
+        "obtained:coppermine:rose_gold_sheet+fact:works/pressing",
+        "fact:shop/offer/rose_gold_sheet"
       ],
-      "requirement": "Obtain your first Rose Gold Sheet"
+      "requirement": "Obtain your first Rose Gold Sheet, and press any item in your or your team's press or by golem order"
     },
     {
       "id": "steel_ingot",
@@ -1194,9 +1202,10 @@
       "count": 1,
       "cost": 30,
       "unlock": [
-        "obtained:coppermine:steel_sheet"
+        "obtained:coppermine:steel_sheet+fact:works/pressing",
+        "fact:shop/offer/steel_sheet"
       ],
-      "requirement": "Obtain your first Steel Sheet"
+      "requirement": "Obtain your first Steel Sheet, and press any item in your or your team's press or by golem order"
     },
     {
       "id": "netherite_ingot",
@@ -1218,9 +1227,10 @@
       "count": 1,
       "cost": 150,
       "unlock": [
-        "obtained:coppermine:netherite_sheet"
+        "obtained:coppermine:netherite_sheet+fact:works/pressing",
+        "fact:shop/offer/netherite_sheet"
       ],
-      "requirement": "Obtain your first Netherite Sheet"
+      "requirement": "Obtain your first Netherite Sheet, and press any item in your or your team's press or by golem order"
     },
     {
       "id": "diamond",

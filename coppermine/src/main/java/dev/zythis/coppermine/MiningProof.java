@@ -145,6 +145,7 @@ public final class MiningProof {
     }
 
     public static void fired(AbstractFurnaceBlockEntity furnace, ResourceLocation recipe, ItemStack output) {
+        WorksCredit.smelted(furnace, output);
         if (!(furnace.getLevel() instanceof ServerLevel) || !WATCHING.containsKey(furnace)) return;
         var proof = firing(recipe, output);
         if (proof != null) finish(furnace, proof);

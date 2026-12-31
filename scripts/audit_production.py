@@ -143,9 +143,9 @@ def workshop(ref, profile):
         Route("press", ("drive", "create:mechanical_press"), "working Create press"),
         Route("inspector", ("minecraft:copper_ingot",), "Copperline.inspector"),
         Route("inspector", ("usable:omni_tool",), "Copperline.inspector"),
-        Route("armed", ("site", "minecraft:furnace", "minecraft:hopper", "minecraft:chest",
-                        "inspector", "minecraft:cobblestone"), "Copperline.armKiln"),
-        Route("proof:coppermine:field/kiln", ("armed", "minecraft:coal"), "Copperline.tickKiln"),
+        Route("armed", ("site", "minecraft:furnace", "minecraft:hopper", "minecraft:cobblestone"),
+              "WorksCredit.placed"),
+        Route("proof:coppermine:field/kiln", ("armed", "minecraft:coal"), "WorksCredit.removed"),
     ]
     def recipe(name):
         path = DATA + "coppermine/recipe/" + name + ".json"

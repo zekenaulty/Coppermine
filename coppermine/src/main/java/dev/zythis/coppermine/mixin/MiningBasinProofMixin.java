@@ -25,6 +25,7 @@ abstract class MiningBasinProofMixin {
         BasinWatch.apply(basin, recipe, result.getReturnValueZ());
         if (result.getReturnValueZ()) {
             MiningProof.pressed(basin, recipe);
+            dev.zythis.coppermine.WorksCredit.compacted(basin);
             dev.zythis.coppermine.WorksProduction.mixed(basin, recipe);
         }
     }

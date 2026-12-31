@@ -70,6 +70,7 @@ final class WorkshopTower {
             var product = kiln.getItem(slot);
             if (product.isEmpty() || !kiln.canTakeItemThroughFace(slot, product, Direction.DOWN)) continue;
             if (WorkshopSpecialists.metal(product) && move(kiln, slot, hopper)) {
+                WorksCredit.delivered(level, kiln);
                 if (drop(level, pos) != hopper || WorkshopStorage.bin(level, pos.below()) != barrel || !WorkshopSpecialists.active(kiln)) return;
                 break;
             }
