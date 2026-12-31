@@ -7,6 +7,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
@@ -81,7 +82,7 @@ record WorkshopSupply(BlockPos source, WorkshopPlanner.Producer recipe, int miss
                         if (!rule.extract) continue;
                         var match = WorkshopSupplier.match(level, adjacent, missing, rule.extractFilter);
                         if (match == null) continue;
-                        if (match.recipe() == null) return hold(match.reason());
+                        if (match.product().isEmpty()) return hold(match.reason());
                         if (found != null || source != null) return hold("Check shared supply lines");
                         source = end;
                         supplier = match;
@@ -95,9 +96,12 @@ record WorkshopSupply(BlockPos source, WorkshopPlanner.Producer recipe, int miss
 
     private static WorkshopSupply check(ServerLevel level, BlockPos dest, End source, WorkshopSupplier supplier,
                                         List<End> sinks, List<Ingredient> missing) {
-        var product = supplier.recipe().outputs().getFirst();
+        // A conduit can deliver a cut one item at a time. Probe one unit and use only
+        // the live, unreserved shortage for the order, even when another worker just paid.
+        var product = supplier.product();
         int count = (int)missing.stream().filter(i -> i.test(product)).count();
-        String need = "Need " + count + " " + product.getHoverName().getString() + (count == 1 ? "" : "s") + " · ";
+        String plural = count == 1 || product.is(ItemTags.PLANKS) ? "" : "s";
+        String need = "Need " + count + " " + product.getHoverName().getString() + plural + " · ";
         // Another network can drain the same source without sharing any conduit nodes.
         for (Direction side : Direction.values()) {
             var pos = source.at.relative(side);
@@ -107,8 +111,10 @@ record WorkshopSupply(BlockPos source, WorkshopPlanner.Producer recipe, int miss
                 return hold(need + "Check shared " + supplier.store());
         }
         var from = source.port;
-        if (!from.extractFilter.test(product) || from.extractFilter.level(product) > 0
-                || supplier.exposesInput() && java.util.Arrays.stream(supplier.recipe().inputs().getFirst().getItems())
+        int kept = from.extractFilter.level(product);
+        if (kept > 0 && product.is(ItemTags.PLANKS)) return hold(need + "Barrel keeps " + kept);
+        if (!from.extractFilter.test(product) || kept > 0
+                || supplier.exposesInput() && java.util.Arrays.stream(supplier.alternative().inputs().getFirst().getItems())
                         .anyMatch(from.extractFilter::test))
             return hold(need + "Check " + supplier.store() + " extract filter");
         if (level.getCapability(Capabilities.ItemHandler.BLOCK, source.at, from.target) == null)
@@ -134,6 +140,6 @@ record WorkshopSupply(BlockPos source, WorkshopPlanner.Producer recipe, int miss
                 || from.control != ConduitPort.Control.ALWAYS && from.signalChannel < 0
                 && ConduitRedstone.signalAreaLoaded(level, source.node.getBlockPos()) && !source.node.allows(level, from);
         String why = off ? supplier.store() + " extraction off" : supplier.reason();
-        return new WorkshopSupply(source.at, supplier.recipe(), count, need + why);
+        return new WorkshopSupply(source.at, supplier.alternative(), count, need + why);
     }
 }
