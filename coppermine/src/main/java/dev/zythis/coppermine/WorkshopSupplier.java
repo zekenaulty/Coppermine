@@ -13,7 +13,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
@@ -35,7 +34,7 @@ record WorkshopSupplier(ItemStack product, WorkshopPlanner.Producer alternative,
         if (!level.hasChunkAt(pos)) return true;
         var block = level.getBlockEntity(pos);
         boolean depot = block instanceof DepotBlockEntity;
-        if (!depot && !(block instanceof BarrelBlockEntity)) return false;
+        if (!depot && !WorkshopStorage.barrel(block)) return false;
         boolean press = depot && level.getBlockEntity(pos.above(2)) instanceof MechanicalPressBlockEntity;
         boolean outlet = false, extracted = false;
         for (Direction side : Direction.values()) {
@@ -75,12 +74,12 @@ record WorkshopSupplier(ItemStack product, WorkshopPlanner.Producer alternative,
         if (store instanceof DepotBlockEntity depot
                 && level.getBlockEntity(depot.getBlockPos().above(2)) instanceof MechanicalPressBlockEntity press)
             return press(level, press, depot, missing, filter);
-        if (!(store instanceof BarrelBlockEntity barrel)) return null;
+        if (!WorkshopStorage.barrel(store)) return null;
         if (!relevant(level, missing, true)) return null;
         WorkshopSupplier found = null;
         int outlets = 0;
         for (Direction side : Direction.Plane.HORIZONTAL) {
-            var outlet = barrel.getBlockPos().relative(side);
+            var outlet = store.getBlockPos().relative(side);
             if (!level.hasChunkAt(outlet)) return uncertain("Supply line partly unloaded");
             if (!(level.getBlockEntity(outlet) instanceof PrecisionExtractorEntity exit)
                     || exit.output() != side.getOpposite()) continue;
@@ -185,7 +184,7 @@ record WorkshopSupplier(ItemStack product, WorkshopPlanner.Producer alternative,
         var supply = inlet.relative(flow.getOpposite());
         if (!level.hasChunkAt(inlet) || !level.hasChunkAt(supply)) return uncertain("Supply line partly unloaded");
         if (!(level.getBlockEntity(inlet) instanceof PrecisionExtractorEntity feed) || feed.output() != flow
-                || !(level.getBlockEntity(supply) instanceof BarrelBlockEntity)) return uncertain("Check saw feed");
+                || !WorkshopStorage.barrel(level.getBlockEntity(supply))) return uncertain("Check saw feed");
         var movement = saw.getItemMovementVec().dot(Vec3.atLowerCornerOf(flow.getNormal()));
         if (saw.getBlockState().getValue(BlockStateProperties.FACING) != Direction.UP
                 || movement == 0 || saw.getSpeed() != 0 && movement < 0) return uncertain("Check saw direction");

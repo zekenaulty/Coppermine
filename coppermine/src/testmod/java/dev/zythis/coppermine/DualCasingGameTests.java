@@ -16,13 +16,16 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -132,6 +135,23 @@ public final class DualCasingGameTests {
             return conduit;
         }
 
+        // A storage kit replaces the block entity. Never read the detached barrel.
+        Container current(BarrelBlockEntity original) {
+            return (Container) level.getBlockEntity(original.getBlockPos());
+        }
+
+        void upgradePorts() {
+            for (var line : new WorkshopStreetGameTests.Line[]{wood, metal}) {
+                for (var barrel : new BarrelBlockEntity[]{line.supply(), line.goods()}) {
+                    var pos = barrel.getBlockPos();
+                    var facing = barrel.getBlockState().getValue(BarrelBlock.FACING);
+                    h.assertTrue(StorageUpgrade.upgrade(level, pos, StorageTier.COPPER) == StorageUpgrade.Result.UPGRADED
+                        && current(barrel).getContainerSize() == 45
+                        && level.getBlockState(pos).getValue(TieredBarrelBlock.FACING) == facing, "storage swap " + pos);
+                }
+            }
+        }
+
         void coldBatch() {
             var in = basin.getInputInventory();
             int copper = 0, zinc = 0;
@@ -141,7 +161,7 @@ public final class DualCasingGameTests {
                 if (stack.is(AllItems.ZINC_INGOT.get())) zinc += stack.getCount();
             }
             h.assertTrue(WorkshopHeat.at(level, burner) == HeatLevel.SMOULDERING
-                && copper == 1 && zinc == 1 && metal.supply().isEmpty() && metal.in().buffered() == 0, trace());
+                && copper == 1 && zinc == 1 && current(metal.supply()).isEmpty() && metal.in().buffered() == 0, trace());
         }
 
         void ready() {
@@ -208,13 +228,13 @@ public final class DualCasingGameTests {
         void paid(int done) {
             h.assertTrue(worker.pendingUnits(casing) == 1 && worker.lastBatch() == 1 && worker.batches() == done
                 && table.countItem(casing.getItem()) == done && table.availableSupply(log) == 0
-                && table.availableSupply(brass) + metal.goods().countItem(brass.getItem()) == 1 - done, trace());
+                && table.availableSupply(brass) + current(metal.goods()).countItem(brass.getItem()) == 1 - done, trace());
             LogUtils.getLogger().info("Dual casing paid {}", trace());
         }
 
         String trace() {
             return "tick=" + h.getTick() + " rpm=" + saw.getSpeed() + "/" + mixer.getSpeed() + "/" + worker.getSpeed()
-                + " outlets=" + wood.goods().countItem(log.getItem()) + "/" + metal.goods().countItem(brass.getItem())
+                + " outlets=" + current(wood.goods()).countItem(log.getItem()) + "/" + current(metal.goods()).countItem(brass.getItem())
                 + " drawer=" + table.physicalSupply(log) + "/" + table.physicalSupply(brass)
                 + " available=" + table.availableSupply(log) + "/" + table.availableSupply(brass)
                 + " casings=" + table.countItem(casing.getItem()) + " pending=" + worker.pendingUnits(casing)
@@ -235,7 +255,7 @@ public final class DualCasingGameTests {
         void settled(int made) {
             check(0, 2 - made, made);
             for (var line : new WorkshopStreetGameTests.Line[]{wood, metal})
-                h.assertTrue(line.supply().isEmpty() && line.goods().isEmpty() && line.in().buffered() == 0
+                h.assertTrue(current(line.supply()).isEmpty() && current(line.goods()).isEmpty() && line.in().buffered() == 0
                     && line.out().buffered() == 0, trace());
             var area = new AABB(wood.supply().getBlockPos()).minmax(new AABB(metal.supply().getBlockPos())).inflate(4);
             // Only casings, the leftover ingot (if any), and deliberately staged spares remain.
@@ -259,7 +279,7 @@ public final class DualCasingGameTests {
               h.assertTrue(y.worker.status().contains("Brass Ingot"), y.trace());
               y.extraction(ConduitPort.Control.NEVER);
               y.kindle();
-          }).thenWaitUntil(() -> h.assertTrue(y.metal.goods().countItem(y.brass.getItem()) == 2, y.trace()))
+          }).thenWaitUntil(() -> h.assertTrue(y.current(y.metal.goods()).countItem(y.brass.getItem()) == 2, y.trace()))
           .thenExecuteAfter(40, () -> {
               y.check(1, 0, 0); // finished brass outside the drawer cannot pay
               y.extraction(ConduitPort.Control.WITHOUT_SIGNAL);
@@ -276,14 +296,26 @@ public final class DualCasingGameTests {
 
     @GameTest(template = "works_lot", batch = "dual_casing", timeoutTicks = 1100)
     public static void mixedBrassWaitsForPausedSawWithoutTouchingReserves(GameTestHelper h) {
+        pausedSaw(h, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_storage", timeoutTicks = 1100)
+    public static void workingLinesKeepTheirInputsAndDeliverAfterStorageKits(GameTestHelper h) {
+        pausedSaw(h, true);
+    }
+
+    private static void pausedSaw(GameTestHelper h, boolean upgrade) {
         var y = new Yard(h);
         h.startSequence().thenWaitUntil(y::ready).thenExecute(() -> {
             y.start(true);
+            if (upgrade) y.upgradePorts();
+            h.assertTrue(WorkshopSupplier.protectedInput(y.level, y.wood.supply().getBlockPos()), "saw input unprotected");
+            y.ready();
             y.kindle();
         }).thenWaitUntil(() -> h.assertTrue(y.table.availableSupply(y.brass) == 2, y.trace()))
           .thenExecuteAfter(60, () -> {
               y.check(0, 2, 0);
-              h.assertTrue(y.worker.status().contains("Feed funnel paused") && y.wood.supply().countItem(Items.OAK_LOG) == 1,
+              h.assertTrue(y.worker.status().contains("Feed funnel paused") && y.current(y.wood.supply()).countItem(Items.OAK_LOG) == 1,
                   y.trace());
               y.wood.in().policy.redstone = ExtractionPolicy.Redstone.ALWAYS;
           }).thenWaitUntil(() -> y.paid(0))

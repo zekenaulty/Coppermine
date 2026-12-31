@@ -95,9 +95,9 @@ public final class WaterMillPlan {
         if ("Gvsw".indexOf(cell.symbol()) >= 0 && actual.is(cell.sample().getBlock())) return "";
         return switch (cell.symbol()) {
             case 'A', 'f' -> "";
-            case 'F' -> "Floor block";
+            // The minimum bill is always a floor. The local guide explains optional Basin heat.
+            case 'F', 'Z' -> "Floor block";
             case 'Q' -> "Depot or Basin";
-            case 'Z' -> "Floor or sealed heater";
             case 'P' -> "Post";
             case 'R' -> "Roof block";
             case 'G' -> "Cogwheel";
@@ -180,7 +180,8 @@ public final class WaterMillPlan {
                         for (var block : cell.alternatives())
                             options.add(net.minecraft.nbt.StringTag.valueOf(block.getDescriptionId()));
                         row.put("Alternatives", options);
-                        if (!(cell.sample().getBlock() instanceof CompactWaterMillBlock)) {
+                        if (!(cell.sample().getBlock() instanceof CompactWaterMillBlock)
+                                && !cell.sample().is(Blocks.BARREL) && !cell.sample().is(Blocks.CHEST)) {
                             // Grilles list iron bars first, roof slopes list a local solid block last.
                             var local = cell.sample().is(Blocks.WAXED_COPPER_GRATE)
                                 ? cell.alternatives().getFirst() : cell.alternatives().getLast();
@@ -188,7 +189,9 @@ public final class WaterMillPlan {
                         }
                     }
                 }
-            } else row.putString("Item", cost(cell, state));
+            } else if (cell.symbol() != 'Z' || !"keep".equals(row.getString("State"))) {
+                row.putString("Item", cost(cell, state));
+            }
             report.add(row);
         }
         return report;

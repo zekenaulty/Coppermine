@@ -10,6 +10,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -54,6 +55,8 @@ public record ConstructionPlan(String title, List<Cell> cells) {
         public boolean matches(Level level, BlockPos pos) {
             if (drive != null && drive.fits(level, pos, this)) return true;
             if (!alternatives.isEmpty()) {
+                if (sample.is(Blocks.BARREL) || sample.is(Blocks.CHEST))
+                    return WorkshopStorage.fits(level, pos, sample, properties);
                 var actual = level.getBlockState(pos);
                 if (alternatives.contains(actual.getBlock())) {
                     if (!(sample.getBlock() instanceof CompactWaterMillBlock)) return true;
@@ -71,10 +74,14 @@ public record ConstructionPlan(String title, List<Cell> cells) {
         }
 
         public String guide(Level level, BlockPos pos) {
+            if (symbol == 'Z' && com.simibubi.create.AllBlocks.DEPOT.has(level.getBlockState(pos.above())))
+                return VillageBlueprint.material('F', false);
             return drive == null ? label(level.dimensionType().ultraWarm()) : drive.hint(level, pos, this);
         }
 
         public String label(boolean hot) {
+            if (!alternatives.isEmpty() && (sample.is(Blocks.BARREL) || sample.is(Blocks.CHEST)))
+                return (instruction.isEmpty() ? sample.getBlock().getName().getString() : instruction) + " (ordinary or upgraded)";
             if (!instruction.isEmpty()) return instruction;
             if (Character.isLowerCase(symbol)) return WaterMillPlan.material(symbol);
             return symbol == 0 ? clearance() ? "Clear space" : sample.getBlock().getName().getString()
@@ -108,7 +115,8 @@ public record ConstructionPlan(String title, List<Cell> cells) {
         var plan = legacy ? VillageSchematics.legacy(key) : VillageSchematics.get(key);
         if (plan == null) return null;
         return new ConstructionPlan(plan.title(), plan.cells().stream()
-            .map(c -> new Cell(c.offset(), (char) 0, c.state(), c.properties().keySet())).toList());
+            .map(c -> new Cell(c.offset(), (char) 0, c.state(), c.properties().keySet(), "",
+                c.workshopStorage() ? WorkshopStorage.options(c.state()) : List.of())).toList());
     }
 
     public static ConstructionPlan read(Level level, CompoundTag design) {

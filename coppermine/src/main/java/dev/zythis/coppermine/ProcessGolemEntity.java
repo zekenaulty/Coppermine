@@ -40,7 +40,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
     @Override protected boolean dispatchPaid(){return committed;}
     @Override protected boolean hasPersonalOrder(){return !target.isEmpty();}
     @Override String dispatchProcessBlocker(com.simibubi.create.content.processing.recipe.ProcessingRecipe<?,?> r,GolemWorkstation ws){
-        if(!r.getRequiredHeat().testBlazeBurner(heatLevel(ws)))return "Needs "+r.getRequiredHeat().getSerializedName()+" heat";
+        if(!r.getRequiredHeat().testBlazeBurner(heatLevel(ws)))return "Needs "+WorkshopHeat.requirement(r.getRequiredHeat());
         int total=0;
         for(var f:r.getFluidIngredients()){
             total+=f.amount();
@@ -109,7 +109,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         float rpm=Math.abs(workRpm());if(rpm==0||isOverStressed()){idle(isOverStressed()?"Dock overstressed · reduce load or add power":"Connect a working shaft");return;}
         if(mixer()&&rpm<32){idle("Mixer needs at least 32 RPM");return;}
         if(committed){
-            if(!heat.testBlazeBurner(heatLevel(ws))){idle("Restore "+heat.getSerializedName()+" heat below workshop or golem");return;}
+            if(!heat.testBlazeBurner(heatLevel(ws))){idle("Restore "+WorkshopHeat.requirement(heat)+" below workshop or golem");return;}
             practicing(committedDiscipline);
             remaining=Math.max(0,remaining-workSpeed(rpm,committedDiscipline));setChanged();setActiveBlockState(true);
             if(remaining>0){state="Working";return;}
@@ -127,7 +127,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         List<Ingredient> ingredients=r!=null?r.getIngredients():WorkshopPlanner.inputsOf(holder);
         int fluidCost=0;
         if(r!=null){
-            if(!r.getRequiredHeat().testBlazeBurner(heatLevel(ws))){idle("Needs "+r.getRequiredHeat().getSerializedName()+" heat below workshop or golem");return;}
+            if(!r.getRequiredHeat().testBlazeBurner(heatLevel(ws))){idle("Needs "+WorkshopHeat.requirement(r.getRequiredHeat())+" below workshop or golem");return;}
             // This compact basin has one 2,000 mB fluid compartment. Recipes needing different fluids at once wait.
             // A Spring or tank in reach tops it up, twice a second at most.
             if(level.getGameTime()%10==0)for(var ingredient:r.getFluidIngredients()){

@@ -25,6 +25,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
@@ -270,9 +273,10 @@ public final class ConstructionWorkshopGameTests {
             var at = WorkshopLot.of(MIX_HOUSE, ground, facing).local(1, 0, 2);
             for (int tier = 1; tier <= 5; tier++) {
                 var press = socket(PRESS_HOUSE, tier, facing, 'Q');
+                var seat = socket(PRESS_HOUSE, tier, facing, 'Z');
                 var heat = socket(MIX_HOUSE, tier, facing, 'Z');
                 var floor = socket(MIX_HOUSE, tier, facing, 'F');
-                h.assertTrue(ground.offset(heat.offset()).equals(at) && ground.offset(press.offset()).equals(at.above()),
+                h.assertTrue(heat.offset().equals(seat.offset()) && ground.offset(heat.offset()).equals(at) && ground.offset(press.offset()).equals(at.above()),
                         "socket moved at " + facing + " tier " + tier);
                 for (var block : List.of(AllBlocks.DEPOT.get(), AllBlocks.BASIN.get(), Blocks.BARREL)) {
                     level.setBlock(at.above(), block.defaultBlockState(), 2);
@@ -281,17 +285,23 @@ public final class ConstructionWorkshopGameTests {
                 level.removeBlock(at.above(), false);
                 for (var block : floors) {
                     level.setBlock(at, block.defaultBlockState(), 2);
-                    h.assertTrue(heat.matches(level, at) && floor.matches(level, at), "lost floor " + block);
+                    h.assertTrue(seat.matches(level, at) && heat.matches(level, at) && floor.matches(level, at), "lost floor " + block);
                 }
                 for (var state : heaters) {
                     level.setBlock(at, state, 2);
-                    h.assertTrue(heat.matches(level, at) && !floor.matches(level, at), "heater eligibility " + state);
+                    h.assertTrue(seat.matches(level, at) && heat.matches(level, at) && !floor.matches(level, at),
+                        "heater eligibility " + state);
+                    level.setBlock(at.above(), AllBlocks.DEPOT.getDefaultState(), 2);
+                    h.assertFalse(seat.matches(level, at), "heater under a Depot");
+                    level.setBlock(at.above(), AllBlocks.BASIN.getDefaultState(), 2);
+                    h.assertTrue(seat.matches(level, at) && heat.matches(level, at), "heater under a Basin");
                 }
                 for (var state : List.of(Blocks.MAGMA_BLOCK.defaultBlockState(), Blocks.CAMPFIRE.defaultBlockState(),
                         burner.setValue(BlazeBurnerBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.NONE))) {
                     level.setBlock(at, state, 2);
-                    h.assertFalse(heat.matches(level, at), "invalid heat accepted " + state);
+                    h.assertFalse(seat.matches(level, at) || heat.matches(level, at), "invalid heat accepted " + state);
                 }
+                level.removeBlock(at.above(), false);
                 level.removeBlock(at, false);
             }
         }
@@ -433,7 +443,8 @@ public final class ConstructionWorkshopGameTests {
                 h.assertTrue(ItemHandlerHelper.insertItemStacked(basin.getInputInventory(), new ItemStack(item), false)
                         .isEmpty(), "cannot charge the original Basin");
         }).thenIdle(100).thenExecute(() -> {
-            h.assertTrue(basin.getOutputInventory().isEmpty() && !WorkshopTrial.remaining(s.level, s.lot, drive,
+            h.assertTrue(MillUpgrade.open(s.player, s.machine).getList("Steps", 8).toString().contains("Brass needs Kindled")
+                    && basin.getOutputInventory().isEmpty() && !WorkshopTrial.remaining(s.level, s.lot, drive,
                     s.ledger().getCompound(MillUpgrade.KEY)).isEmpty(),
                     "cold charge credited");
             h.assertTrue(MillUpgrade.choose(s.player, action(s, 20)) && !s.ledger().contains(MillUpgrade.KEY)
@@ -445,7 +456,8 @@ public final class ConstructionWorkshopGameTests {
                     false, false, false);
         }).thenWaitUntil(() -> h.assertTrue(OreAssayMachineGameTests.count(basin.getOutputInventory(),
                 AllItems.BRASS_INGOT.get()) == 2, "waiting for brass after cancel")).thenExecute(() -> {
-            h.assertTrue(s.level.getBlockEntity(s.machine) == mixer && s.level.getBlockEntity(s.surface) == basin
+            h.assertTrue(MillUpgrade.open(s.player, s.machine).getList("Steps", 8).toString().contains("Brass has enough heat")
+                    && s.level.getBlockEntity(s.machine) == mixer && s.level.getBlockEntity(s.surface) == basin
                     && s.level.getBlockEntity(s.floor) == heater && Math.abs(mixer.getSpeed()) == 32
                     && basin.getInputInventory().isEmpty() && s.count(COBBLESTONE) == 1
                     && s.worker.batches() == 0, "machine, inventory or power changed");
@@ -615,5 +627,106 @@ public final class ConstructionWorkshopGameTests {
                     && s.count(AllBlocks.GEARBOX.asItem()) == 1, "upgrade lost the working turn or paid twice");
                 s.finish();
             });
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_storage", timeoutTicks = 500)
+    public static void paidPressGuideKeepsPlayerStorageAndDoesNotRequestAnotherBarrel(GameTestHelper h) {
+        var s = new Shop(h, PRESS_HOUSE);
+        Blueprints.refresh(s.player, s.ledger().getCompound(Blueprints.PERSONAL));
+        var pos = s.lot.local(1, 1, 0);
+        s.player.setPos(Vec3.atBottomCenterOf(pos.north()));
+        h.assertTrue(MillUpgrade.choose(s.player, action(s, -1)), "starter guide");
+        addDrive(s, s.lot, PRESS_HOUSE);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(MillUpgrade.open(s.player, s.machine).getBoolean("Ready"), "water"))
+          .thenExecute(() -> {
+              h.assertTrue(MillUpgrade.choose(s.player, action(s, 21)) && s.record().getInt("Stage") == 2,
+                  "water stage");
+              h.assertTrue(MillUpgrade.choose(s.player, action(s, -1)), "automatic guide");
+              var plan = WorkshopPlan.of(PRESS_HOUSE, 3, "automatic");
+              var back = s.lot.local(1, 1, 4);
+              s.level.setBlockAndUpdate(back, TieredStorageContent.barrel(StorageTier.IRON).defaultBlockState());
+              for (var cell : plan.oriented(s.lot)) {
+                  var at = s.lot.ground().offset(cell.offset());
+                  if (cell.matches(s.level, at)) continue;
+                  h.assertTrue(s.level.isEmptyBlock(at), "replacing installed stock at " + at);
+                  s.level.setBlockAndUpdate(at, cell.sample());
+              }
+              var old = (BarrelBlockEntity) s.level.getBlockEntity(pos);
+              old.setItem(26, new ItemStack(FLINT, 11));
+              s.player.setGameMode(GameType.SURVIVAL);
+              var kit = new ItemStack(TieredStorageContent.kit(StorageTier.COPPER));
+              s.player.setItemInHand(InteractionHand.MAIN_HAND, kit);
+              var hit = new BlockHitResult(Vec3.atCenterOf(pos.north()).add(0, 0, .5),
+                  Direction.NORTH, pos, false);
+              h.assertTrue(s.player.gameMode.useItemOn(s.player, s.level, kit, InteractionHand.MAIN_HAND, hit).consumesAction()
+                  && kit.isEmpty(), "storage kit not paid");
+              put(s.drawer, "minecraft:barrel", 2);
+              s.click();
+          }).thenExecuteAfter(32, () -> {
+              var kept = (TieredStorageEntity) s.level.getBlockEntity(pos);
+              WorkshopStorageGameTests.reload(kept);
+              h.assertTrue(!s.worker.hasPersonalOrder() && s.count(BARREL) == 2
+                  && kept.countItem(FLINT) == 11 && kept.tier() == StorageTier.COPPER, "builder or reload changed storage");
+              h.assertTrue(MillUpgrade.choose(s.player, action(s, 21)) && s.record().getInt("Stage") == 3
+                  && s.level.getBlockEntity(pos) == kept && kept.countItem(FLINT) == 11
+                  && s.level.getBlockState(s.lot.local(1, 1, 4)).is(TieredStorageContent.barrel(StorageTier.IRON)),
+                  "finish replaced a port or required a demonstration");
+              s.finish();
+          });
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_basin", timeoutTicks = 1100)
+    public static void aColdBurnerSurvivesFinishAndOnlyTheHotPressRecipeWaits(GameTestHelper h) {
+        var s = new Shop(h, PRESS_HOUSE);
+        h.assertTrue(WorkshopInstructions.basinHeat(s.level, s.lot, PRESS_HOUSE).isEmpty(), "heat cue on Depot");
+        s.level.setBlockAndUpdate(s.surface, AllBlocks.BASIN.getDefaultState());
+        s.level.setBlockAndUpdate(s.floor, AllBlocks.BLAZE_BURNER.getDefaultState()
+            .setValue(BlazeBurnerBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.SMOULDERING));
+        var heater = s.level.getBlockEntity(s.floor);
+        var basin = (BasinBlockEntity) s.level.getBlockEntity(s.surface);
+        var input = basin.getInputInventory();
+        var output = basin.getOutputInventory();
+        var coal = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Copperline.id("coal_dust"));
+        s.level.removeBlock(s.lot.local(3, 0, 1), false);
+        put(s.drawer, "minecraft:cobblestone", 2);
+        s.click();
+        h.startSequence().thenIdle(35).thenExecute(() -> {
+            h.assertTrue(s.record().getInt("Stage") == 1 && s.count(COBBLESTONE) == 1
+                && heater != null && s.level.getBlockEntity(s.floor) == heater, "starter lost the cold burner");
+            s.player.setPos(Vec3.atBottomCenterOf(s.lot.local(1, 1, 0)));
+            h.assertTrue(MillUpgrade.choose(s.player, action(s, -1)), "no guide");
+            addDrive(s, s.lot, PRESS_HOUSE);
+        }).thenWaitUntil(() -> h.assertTrue(MillUpgrade.open(s.player, s.machine).getBoolean("Ready"), "water"))
+          .thenExecute(() -> {
+              var guide = MillUpgrade.open(s.player, s.machine);
+              var rows = guide.getList("Cells", 10);
+              h.assertTrue(rows.stream().anyMatch(tag -> tag instanceof CompoundTag row && row.getInt("X") == 1
+                  && row.getInt("Y") == 0 && row.getInt("Z") == 2 && row.getString("State").equals("keep")
+                  && !row.contains("Item")), "heater billed");
+              h.assertTrue(guide.getList("Steps", 8).toString().contains("Coal Dust needs Kindled")
+                  && MillUpgrade.choose(s.player, action(s, 21)) && s.record().getInt("Stage") == 2,
+                  "cold Finish or missing cue");
+              for (var item : List.of(STONE, STONE, GRAVEL))
+                  h.assertTrue(ItemHandlerHelper.insertItemStacked(input, new ItemStack(item), false).isEmpty(), "stone");
+          }).thenWaitUntil(() -> h.assertTrue(OreAssayMachineGameTests.count(output, COBBLED_DEEPSLATE) == 1,
+              "waiting for cold deepslate")).thenExecute(() -> {
+              h.assertTrue(input.isEmpty() && output.extractItem(0, 64, false).is(COBBLED_DEEPSLATE), "cold payment");
+              for (var item : List.of(COBBLESTONE, COBBLESTONE, REDSTONE, coal))
+                  h.assertTrue(ItemHandlerHelper.insertItemStacked(input, new ItemStack(item), false).isEmpty(), "charge");
+          }).thenIdle(180).thenExecute(() -> {
+              h.assertTrue(output.isEmpty() && OreAssayMachineGameTests.count(input, COBBLESTONE) == 2
+                  && OreAssayMachineGameTests.count(input, REDSTONE) == 1 && OreAssayMachineGameTests.count(input, coal) == 1,
+                  "unheated charge changed");
+              BlazeBurnerBlock.tryInsert(s.level.getBlockState(s.floor), s.level, s.floor, new ItemStack(CHARCOAL),
+                  false, false, false);
+          }).thenWaitUntil(() -> h.assertTrue(OreAssayMachineGameTests.count(output, NETHERRACK) == 2, "hot press"))
+          .thenIdle(100).thenExecute(() -> {
+              h.assertTrue(s.level.getBlockEntity(s.floor) == heater && s.level.getBlockEntity(s.surface) == basin
+                  && s.count(COBBLESTONE) == 1 && input.isEmpty() && OreAssayMachineGameTests.count(output, NETHERRACK) == 2
+                  && MillUpgrade.open(s.player, s.machine).getList("Steps", 8).toString().contains("Coal Dust has enough heat"),
+                  "heater, stock or cue changed");
+              com.mojang.logging.LogUtils.getLogger().info("SHOP907 cold Finish, 1 deepslate, cold charge held 180 ticks, 2 Netherrack with charcoal");
+              s.finish();
+          });
     }
 }

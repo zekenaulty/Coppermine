@@ -172,7 +172,7 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
                 options.add(ShiftTransmissionContent.OMNI_SHIFT.get());
                 for (var mill : WaterMillContent.MILLS) if (!state.is(mill.get())) options.add(mill.get());
                 trim(r, y, d, state, label + " or shared axle", options, properties);
-            } else trim(r, y, d, state, label, List.of(), properties);
+            } else trim(r, y, d, state, label, WorkshopStorage.options(state), properties);
         }
 
         void trim(int r, int y, int d, BlockState state, String label, List<Block> alternatives,

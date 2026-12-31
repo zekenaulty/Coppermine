@@ -27,7 +27,7 @@ enum VillageBlueprint {
     MILL_HOUSE("Milling house", "Mining", 448, 320, 75, 30,
         () -> new ItemStack(Items.WHEAT, 4), workshop("FFFF", "AKAA", "AMAA", "AAAA")),
     PRESS_HOUSE("Pressing house", "Building", 512, 384, 75, 30,
-        () -> new ItemStack(Items.COPPER_INGOT, 2), workshop("FFFF", "AQAA", "AAAA", "AHXA")),
+        () -> new ItemStack(Items.COPPER_INGOT, 2), workshop("FZFF", "AQAA", "AAAA", "AHXA")),
     MIX_HOUSE("Mixing house", "Building", 640, 448, 75, 30,
         () -> new ItemStack(Items.CLAY_BALL, 4), workshop("FZFF", "AVAA", "AAKA", "AIGA")),
     SAWMILL("Sawmill", "Building", 512, 384, 75, 30,
@@ -172,10 +172,10 @@ enum VillageBlueprint {
             case 'O' -> hot ? "soul sand bed" : "farmland · till dirt with a hoe";
             case 'W' -> hot ? "soul sand in the centre" : "water source in the centre";
             case 'C' -> hot ? "mature Nether wart above soul sand" : "ripe crop above farmland";
-            case 'B' -> "barrel";
+            case 'B' -> "barrel (ordinary or upgraded)";
             case 'D' -> "Create Depot";
             case 'Q' -> "Depot for sheets or Basin for compacting";
-            case 'Z' -> "Floor, Solar Heat Receiver, Solar Hearth or fueled Blaze Burner";
+            case 'Z' -> "Floor or, under a Basin, Solar Heat Receiver, Solar Hearth or captured Blaze Burner";
             case 'K' -> "hand crank under the shaft";
             case 'Y' -> "hand crank on top of the rear cog";
             case 'M' -> "millstone";
@@ -245,8 +245,10 @@ enum VillageBlueprint {
                 && state.getFluidState().isEmpty()
                 && state.getValue(BlockStateProperties.SLAB_TYPE) == net.minecraft.world.level.block.state.properties.SlabType.BOTTOM;
             case 'Q' -> AllBlocks.DEPOT.has(state) || AllBlocks.BASIN.has(state);
-            // Beds retain the historical floor check. The crop above still requires its own soil.
-            case 'F', 'Z', 'O' -> (symbol == 'Z' && basinHeater(state)) || gardenSoil(level, pos, state) || ((state.is(BlockTags.PLANKS)
+            // A builder can fit the heater before placing the Basin. A Depot needs its ordinary floor.
+            case 'F', 'Z', 'O' -> (symbol == 'Z' && basinHeater(state)
+                && (level.isEmptyBlock(pos.above()) || AllBlocks.BASIN.has(level.getBlockState(pos.above()))))
+                || gardenSoil(level, pos, state) || ((state.is(BlockTags.PLANKS)
                 || state.is(Blocks.COBBLESTONE) || state.is(Blocks.STONE_BRICKS) || state.is(Blocks.SMOOTH_STONE)
                 || state.is(Blocks.POLISHED_BLACKSTONE_BRICKS) || state.is(Blocks.END_STONE_BRICKS)
                 || state.is(Blocks.CUT_SANDSTONE) || state.is(Blocks.TERRACOTTA))
@@ -260,7 +262,7 @@ enum VillageBlueprint {
                 && level.getBlockState(pos.below()).is(Blocks.SOUL_SAND)
                 : state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state)
                 && level.getBlockState(pos.below()).is(Blocks.FARMLAND);
-            case 'B' -> state.is(Blocks.BARREL);
+            case 'B' -> WorkshopStorage.barrel(state);
             case 'D', 'M', 'V', 'I' -> state.is(expected.getBlock());
             case 'U' -> !hot && state.is(Blocks.WATER) && state.getFluidState().isSource();
             case 'T', 'J', 'E' -> state.equals(expected);
@@ -277,8 +279,7 @@ enum VillageBlueprint {
         };
     }
 
-    // Only the socket under the mixer may take a heater. A captured blaze stays installed
-    // between meals. Create still requires actual Kindled heat when it commits a brass batch.
+    // Installed equipment only. Each processor checks recipe heat separately.
     static boolean basinHeater(BlockState state) {
         return state.getBlock() instanceof SolarHeatReceiverBlock || state.getBlock() instanceof SolarHearthBlock
             || AllBlocks.BLAZE_BURNER.has(state) && state.getValue(BlazeBurnerBlock.HEAT_LEVEL)

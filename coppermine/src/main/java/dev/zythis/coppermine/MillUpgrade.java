@@ -196,6 +196,8 @@ public final class MillUpgrade {
         if (site.alternate()) data.putString("Alternative", WorkshopPlan.name(target.family(), 4, site.other()));
         var instructions = complete ? WorkshopInstructions.maintenance(target) : WorkshopInstructions.steps(target);
         instructions.add(1, net.minecraft.nbt.StringTag.valueOf(WorkshopDrive.direction(level, site.lot, target)));
+        String heat = WorkshopInstructions.basinHeat(level, site.lot, target.family());
+        if (!heat.isEmpty()) instructions.add(2, net.minecraft.nbt.StringTag.valueOf(heat));
         data.put("Steps", instructions);
         data.putInt("GroundY", site.lot.ground().getY());
         data.put("Cells", WaterMillPlan.survey(level, site.lot, target));

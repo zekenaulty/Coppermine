@@ -357,4 +357,43 @@ public final class AssayRecoveryGameTests {
                 run.copperAtPlant, run.shopDone, run.heat, shop.washer.tank().getFluidAmount());
         }).thenSucceed();
     }
+
+    @GameTest(template = "works_lot", batch = "workshop_storage", timeoutTicks = 500)
+    public static void fittedAssayBinsUseRealSlotsAndRespectTheHopperLock(GameTestHelper h) {
+        var shop = WorkshopBenchmarkGameTests.shop(h, WASH, "assay");
+        var level = h.getLevel();
+        var tails = catchBin(h, shop.lot.local(1, 5, 7));
+        var metal = catchBin(h, shop.lot.local(2, 5, 6));
+        var top = shop.lot.local(1, 7, 6);
+        var switchPos = top.below().relative(shop.lot.forward());
+        var fines = stock("iron_fines_pile");
+        shop.loadFuel();
+        var feed = WorkshopStorageGameTests.upgrade(h, top);
+        var bin = WorkshopStorageGameTests.upgrade(h, tails.getBlockPos());
+        var output = WorkshopStorageGameTests.upgrade(h, shop.output.getBlockPos());
+        WorkshopStorageGameTests.upgrade(h, metal.getBlockPos());
+        level.setBlockAndUpdate(switchPos, Blocks.REDSTONE_BLOCK.defaultBlockState());
+        feed.setItem(43, new ItemStack(fines, 3));
+        bin.setItem(0, new ItemStack(Items.CLAY_BALL, 64));
+        for (var barrel : List.of(feed, bin, output)) {
+            h.assertTrue(barrel.fit(new ItemStack(ProjectTableContent.MATRICES.get(0).get())) == 1
+                && barrel.getContainerSize() == 0, "no counted port");
+        }
+        h.startSequence().thenWaitUntil(shop::ready).thenExecuteAfter(24, () -> {
+            h.assertTrue(feed.quantity(43) == 3, "ignored hopper lock");
+            var roll = new ArrayDeque<>(List.of(new ItemStack(Items.CLAY_BALL, 3)));
+            var pos = bin.getBlockPos();
+            level.setBlockAndUpdate(pos, bin.getBlockState().setValue(BarrelBlock.FACING, Direction.NORTH));
+            h.assertFalse(AssayRecovery.collect(shop.washer, shop.lot, roll), "used sideways catch");
+            level.setBlockAndUpdate(pos, bin.getBlockState().setValue(BarrelBlock.FACING, Direction.UP));
+            h.assertTrue(AssayRecovery.collect(shop.washer, shop.lot, roll) && roll.isEmpty() && bin.quantity(0) == 67,
+                "counted catch lost its overflow");
+            level.removeBlock(switchPos, false);
+        }).thenWaitUntil(() -> h.assertTrue(output.display(0).is(Items.IRON_INGOT) && output.quantity(0) == 9, "tower output"))
+          .thenExecuteAfter(30, () -> {
+              shop.ready();
+              h.assertTrue(feed.quantity(43) == 0 && output.quantity(0) == 9 && bin.quantity(0) == 67
+                  && shop.collection.isEmpty(), "duplicate or stranded output");
+          }).thenSucceed();
+    }
 }
