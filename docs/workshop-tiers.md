@@ -115,7 +115,7 @@ The other five starter drives run at 8 RPM. Check that a cut log travels to the 
 
 **Heating a Basin in either house.** From Tier I through V, keep an ordinary floor for a Depot, cold deepslate or dirt. For brass or the Coal Dust route to Netherrack, replace just the block directly under the Basin with a Solar Heat Receiver, Solar Hearth or Blaze Burner with a captured blaze. Leave two blocks of headroom below to feed the burner. Keep open fire away. A cold heater can stay through upgrades and Finish.
 
-Brass and the Coal Dust recipe need **Kindled** heat. Reopen **How to** to check heat at the front Basin. If the ingredients sit there, feed the blaze or check the solar supply and its redstone cutoff. You can feed the Basin by hand at Tier II. The separate Netherrack recipe with four cobblestone, one redstone dust and 250 mB of lava makes four without a heater.
+Brass and the Coal Dust recipe need **Kindled** heat. At the building, open **Upgrades** → **Active guide** (or **Workshop** from Tier II) → **How to** to check the front Basin. Reopen it after changing the heat. If the ingredients sit there, feed the blaze or check the solar supply and its redstone cutoff. You can feed the Basin by hand at Tier II. The separate Netherrack recipe with four cobblestone, one redstone dust and 250 mB of lava makes four without a heater.
 
 ## III · Ship a batch
 

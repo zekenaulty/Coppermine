@@ -79,6 +79,26 @@ public final class WorkshopStorageGameTests {
         var level = h.getLevel();
         var pos = h.absolutePos(new BlockPos(3, 2, 3));
         var lot = WorkshopLot.of(VillageBlueprint.SAWMILL, pos, Direction.SOUTH);
+        // The Noticeboard can quote a full plan without visiting or inspecting the site.
+        for (var family : List.of(VillageBlueprint.PRESS_HOUSE, VillageBlueprint.MIX_HOUSE)) {
+            var remote = WorkshopLot.of(family, pos.east(4096), Direction.SOUTH);
+            var seat = remote.local(1, 0, 2);
+            var line = WorkshopPlan.of(family, 3, "automatic");
+            h.assertFalse(level.hasChunkAt(seat), "need an unloaded plan");
+            var rows = WaterMillPlan.survey(level, remote, line.plan(), null, true);
+            int ports = 0, floors = 0;
+            for (int i = 0; i < rows.size(); i++) {
+                var row = rows.getCompound(i);
+                h.assertFalse(row.contains("Have"), "remote inspection");
+                if (row.getString("ItemKey").equals(Blocks.BARREL.getDescriptionId()) && !row.contains("LocalKey"))
+                    ports++;
+                if (row.getInt("X") == 1 && row.getInt("Y") == 0 && row.getInt("Z") == 2
+                        && row.getString("Item").equals("Floor block") && row.getString("Need").contains("Basin"))
+                    floors++;
+            }
+            h.assertTrue(ports == 2 && floors == 1 && WorkshopInstructions.basinHeat(level, remote, family).isEmpty()
+                && !level.hasChunkAt(seat), "remote quote changed the price or touched the site");
+        }
         var sample = Blocks.CHEST.defaultBlockState();
         var chest = new ConstructionPlan.Cell(BlockPos.ZERO, (char) 0, sample, Set.of("facing"), "Chest",
             WorkshopStorage.options(sample));
