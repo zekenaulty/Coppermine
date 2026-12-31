@@ -5,7 +5,7 @@ Run `/coppermine difficulty` to see the active mode and any pending change. Ever
 | Mode | What to build | What Ada can sell after unlocks | Solar Heat Receiver in the Project Table |
 |---|---|---|---|
 | Easy | A short discovery route with direct assemblies | 102 offers, including replacement parts after discovery | [Copper ingot and stone](evidence/industrial-profiles/easy.png) |
-| Normal | Working rolls and a full Quarry line before Works | 102 offers with equipment and skill milestones | [Pressed copper and smooth stone](evidence/industrial-profiles/normal.png) |
+| Normal | Milling and crushing lessons before Refinery Works | 102 offers with equipment and skill milestones | [Pressed copper and smooth stone](evidence/industrial-profiles/normal.png) |
 | Expert | A saw, a press over a basin and a shared parts line | 48 offers, with personal production checks on selected spares | [Pressure Frame and Thermal Regulator](evidence/industrial-profiles/expert.png) |
 | Extreme | Parallel lines feeding banks of components | 34 offers, with sustained production required for selected spares | [Frame Bank and Thermal Regulator](evidence/industrial-profiles/extreme.png) |
 
