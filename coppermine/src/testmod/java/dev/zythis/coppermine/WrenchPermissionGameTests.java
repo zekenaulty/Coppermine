@@ -166,6 +166,24 @@ public final class WrenchPermissionGameTests {
             data.getTeam().setProperty(FTBChunksProperties.BLOCK_INTERACT_MODE, PrivacyMode.PUBLIC);
             visitor.gameMode.useItemOn(visitor, level, visitor.getMainHandItem(), HAND, hit);
             h.assertTrue(level.getBlockState(pos) != state, "the same permitted hit did not turn the furnace");
+
+            // An early tool gets the same claim decision on Create turns. Use still goes through the actual event.
+            var box = CompoundGearboxContent.TIERS.getFirst().get();
+            var from = box.defaultBlockState();
+            level.setBlockAndUpdate(pos, from);
+            var next = OmniWrench.nativeResult(from, level, pos, Direction.NORTH);
+            var turn = Target.capture(visitor, pos, aim.basis(), null, next);
+            data.getTeam().setProperty(FTBChunksProperties.BLOCK_INTERACT_MODE, PrivacyMode.PRIVATE);
+            var blocked = WrenchPermission.answer(visitor, preview.poll(turn, 500), 10);
+            h.assertTrue(blocked != null && !blocked.allowed(), "early gearbox preview missed private claim");
+            visitor.gameMode.useItemOn(visitor, level, visitor.getMainHandItem(), HAND, hit);
+            h.assertTrue(level.getBlockState(pos) == from && ItemStack.matches(tool, visitor.getMainHandItem()),
+                "private claim allowed the early turn");
+            var mine = Target.capture(owner, pos, aim.basis(), null, next);
+            var ok = WrenchPermission.answer(owner, new WrenchPreviewState().poll(mine, 0), 10);
+            owner.gameMode.useItemOn(owner, level, owner.getMainHandItem(), HAND, hit);
+            h.assertTrue(ok != null && ok.allowed() && level.getBlockState(pos) == next && next != from,
+                "owner preview did not match the end swap");
         } finally {
             manager.getChunk(chunk).unclaim(source, true);
         }

@@ -47,7 +47,11 @@ No brass or Precision Mechanism is required. Create's Rotation Speed Controller 
 
 The two shaft connections are on opposite faces. **LOW** is the larger gray bearing marked **L**; **HIGH** is the smaller cyan bearing marked **H**. Drive LOW to multiply speed, or drive HIGH to reduce it. A five-stage case driven at 256 RPM on HIGH provides 8 RPM on LOW. Either side can connect directly to another gearbox, shaft, wheel or machine.
 
-The block can face in any of the six directions. Use a Create Wrench on an end to swap LOW and HIGH, or on a side to turn its Shafts to another axis. Crouch-wrench to pick it up. Engineer's Goggles show the ratio and the actual speed at both ends.
+**Turn it in place.** Stand upright with a working [Omni-Tool](metallurgy-and-tooling.md#the-omni-tool) in **Wrench** mode or hold **Ctrl**. The green **After turn** line shows the next axis and both ends. Right-click a side to change the axis or an end to swap LOW and HIGH. If both ends are covered, click the same side twice to swap them. The drive stops briefly between clicks.
+
+For a Pressing House speed boost, face **LOW** toward the wheel and **HIGH** toward the lower cog. On a 2× case with an 8 RPM wheel, the press should run at 16 RPM. If it runs at 4 RPM, swap the ends. Engineer's Goggles show the actual speeds.
+
+A Create Wrench can also turn the case. To pick it up intact with the Omni-Tool, fit **Engineering** first and crouch-use in Wrench mode.
 
 The gearbox adds **zero stress impact** and creates no capacity of its own. Faster machines still consume their usual stress at their new RPM. Four ordinary waterwheels still provide 1,024 SU through the five-stage case; four large waterwheels still provide 2,048 SU through the six-stage case at the pack defaults. Create handles overstress, incompatible drive directions, and attempts to exceed the server's configured maximum RPM.
 

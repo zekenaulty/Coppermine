@@ -79,13 +79,14 @@ public final class OmniWrenchGameTests {
     }
 
     @GameTest(template="test_room",timeoutTicks=20)
-    public static void createMachinesTurnOnlyOnceEngineeringIsWorkedIn(GameTestHelper h){
+    public static void bareShaftTurnsWithOrWithoutEngineering(GameTestHelper h){
         var l=h.getLevel();var p=OmniToolGameTests.smith(h);p.setItemInHand(InteractionHand.MAIN_HAND,wrench());
         var shaft=h.absolutePos(new BlockPos(2,2,2));
         var block=BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("create","shaft"));
         l.setBlockAndUpdate(shaft,block.defaultBlockState().setValue(BlockStateProperties.AXIS,Direction.Axis.Y));
         turn(p,shaft,false);
-        h.assertTrue(l.getBlockState(shaft).getValue(BlockStateProperties.AXIS)==Direction.Axis.Y,"a shaft turned without engineering");
+        h.assertTrue(l.getBlockState(shaft).getValue(BlockStateProperties.AXIS)==Direction.Axis.X,"a bare shaft should turn before engineering");
+        l.setBlockAndUpdate(shaft,block.defaultBlockState().setValue(BlockStateProperties.AXIS,Direction.Axis.Y));
         var engineer=OmniTool.add(wrench(),OmniTool.Function.ENGINEERING);
         p.setItemInHand(InteractionHand.MAIN_HAND,engineer);
         turn(p,shaft,false);
