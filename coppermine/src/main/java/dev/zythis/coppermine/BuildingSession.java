@@ -256,7 +256,7 @@ public final class BuildingSession {
             if (request.action == Action.PLAQUE) {
                 var installed = BuildingPlaque.install(player, site);
                 return overview(player, door, site, session.page, installed ? "Plaque fitted at the entrance."
-                    : "Leave space in front of an entrance post or a solid step.");
+                    : "Check building permission and space at the entrance.");
             }
             String name = request.text.strip();
             if (name.length() > NAME_LIMIT || name.codePoints().anyMatch(c -> c == 167 || Character.isISOControl(c)

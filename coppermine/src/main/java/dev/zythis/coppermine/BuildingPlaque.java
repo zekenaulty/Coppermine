@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.common.util.BlockSnapshot;
 
 /** Free site fixture. A broken or copied face confers no building rights or materials. */
 public final class BuildingPlaque extends HorizontalDirectionalBlock implements EntityBlock {
@@ -86,6 +87,7 @@ public final class BuildingPlaque extends HorizontalDirectionalBlock implements 
     static boolean install(ServerPlayer player, CompletedBuilding building) {
         if (building == null || !building.owns(player) || !VillageCommissions.mayBuild(player)) return false;
         var level = player.serverLevel();
+        if (level.captureBlockSnapshots) return false;
         if (building.data().contains(KEY, Tag.TAG_LONG)) {
             var old = BlockPos.of(building.data().getLong(KEY));
             if (!level.hasChunkAt(old)) return false;
@@ -109,12 +111,24 @@ public final class BuildingPlaque extends HorizontalDirectionalBlock implements 
             if (!wall && (height != 1 || !level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP))) continue;
             if (!Blueprints.access(player, at) || !level.isEmptyBlock(at)) continue;
             var plaque = VillageBoardContent.PLAQUE.get().defaultBlockState().setValue(FACING, front).setValue(STANDING, !wall);
-            if (!level.setBlockAndUpdate(at, plaque) || !(level.getBlockEntity(at) instanceof Face face)) continue;
-            building.data().putLong(KEY, at.asLong());
-            sites.setDirty();
-            face.id = building.id();
-            face.refresh(level);
-            return true;
+            var snapshot = BlockSnapshot.create(level.dimension(), level, at);
+            boolean accepted = false;
+            try {
+                if (!level.setBlockAndUpdate(at, plaque)) return false;
+                // Completion and replacement both need the owner's native event. A veto ends this attempt.
+                if (ConstructionJob.vetoed(player, snapshot, wall ? front : Direction.UP)
+                        || level.getBlockState(at) != plaque || !(level.getBlockEntity(at) instanceof Face face)) return false;
+                building.data().putLong(KEY, at.asLong());
+                face.id = building.id();
+                face.setChanged();
+                sites.setDirty();
+                accepted = true;
+                face.refresh(level);
+                return true;
+            } finally {
+                if (!accepted && level.getBlockState(at).is(plaque.getBlock()))
+                    snapshot.restore(snapshot.getFlags() | Block.UPDATE_CLIENTS);
+            }
         }
         return false;
     }

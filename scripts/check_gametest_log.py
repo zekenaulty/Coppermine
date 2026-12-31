@@ -49,7 +49,7 @@ import production_benchmark as benchmark
 # #810 adds three two-workshop casing and independent supply checks.
 # #890 covers five Pavilion plan checks and one Artisan build.
 # #884 adds seven checks for building access, replacement, migration and upgrade previews.
-MIN_REQUIRED = 2477
+MIN_REQUIRED = 2478
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

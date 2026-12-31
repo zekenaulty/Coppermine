@@ -4,7 +4,9 @@ import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
 import dev.zythis.coppermine.BuildingSession.Action;
 import dev.zythis.coppermine.BuildingSession.Door;
 import dev.zythis.coppermine.BuildingSession.Kind;
+import java.util.ArrayList;
 import java.util.UUID;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -19,6 +21,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -64,6 +69,39 @@ public final class BuildingPlaqueGameTests {
 
     private static CompoundTag act(ServerPlayer p, CompoundTag view, Action action, int index, String text) {
         return BuildingSession.act(p, new BuildingSession.Request(action, view.getUUID("Session"), index, text));
+    }
+
+    @GameTest(template = "works_lot", batch = "building_plaques")
+    public static void nativeVetoLeavesTheSiteIntactWithoutFittingOrBindingAPlaque(GameTestHelper h) {
+        var level = h.getLevel();
+        var p = owner(h);
+        var denied = new ArrayList<BlockPos>();
+        Consumer<BlockEvent.EntityPlaceEvent> veto = e -> {
+            if (e.getEntity() == p && e.getPlacedBlock().is(VillageBoardContent.PLAQUE.get())) {
+                h.assertTrue(ConstructionJob.automatic(e.getBlockSnapshot()), "free plaque counted as manual work");
+                denied.add(e.getPos().immutable());
+                e.setCanceled(true);
+            }
+        };
+        CompletedBuilding site;
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, veto);
+        try {
+            site = mill(h, p, false, "A");
+            h.assertTrue(denied.size() == 1 && !site.data().contains(BuildingPlaque.KEY),
+                "automatic plaque ignored the owner placement veto");
+            var before = site.data().copy();
+            var refused = act(p, inspect(p, site, Kind.MACHINE), Action.PLAQUE, 0, "");
+            h.assertTrue(denied.size() == 2 && !refused.getBoolean("Mounted") && before.equals(site.data()),
+                "replacement ignored the owner placement veto or edited the site");
+            for (var at : denied)
+                h.assertTrue(level.isEmptyBlock(at) && level.getBlockEntity(at) == null, "veto left a plaque at " + at);
+        } finally {
+            NeoForge.EVENT_BUS.unregister(veto);
+        }
+        var allowed = act(p, inspect(p, site, Kind.MACHINE), Action.PLAQUE, 0, "");
+        h.assertTrue(allowed.getBoolean("Mounted") && BuildingPlaque.bound(level, denied.getFirst(), site),
+            "free replacement could not fit after permission returned");
+        h.succeed();
     }
 
     @GameTest(template = "works_lot", batch = "building_plaques")
