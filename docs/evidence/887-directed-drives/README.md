@@ -43,3 +43,22 @@ All 137 required tests passed :)
 ```
 
 The 33 added cases are in `workshop_drives:0`. The 26 fan cases each run four cardinal houses, alongside two existing stock cases. They check actual current and treatment, goods, guard removal, interruption or reversal and recovery. The other seven cover press controls and preservation with the construction worker, delivery behind four saws, the mixer threshold, both upper mill routes, a geared floor mill and the fifteen real Clockmaker strokes at all four bearings. A legitimate salvage roll counts as a completed assembly attempt. The authored routes use Depots, funnels, chutes and hoppers. No moving conveyor-belt segment is coupled to the replaced shafts. The press production hook uses Create's belt-processing path over the Depot.
+
+## Check both Clockmaker branches
+
+Follow-up on [aff37dd](https://github.com/zekenaulty/Coppermine/commit/aff37dd5a16d1487b0645cc218d0eba74fb08704). The local release jar had SHA-256 `40de4937defc214dcddb1df2f4a7b42fdf581970e4bc3a4fe06389aa7ec7edad`. The added negative assertion failed on e7a8d17 after the last real assembly stroke. A backward gearbox on the press branch still transmitted power and the optional bench said it was ready.
+
+Reconnect in the same disposable Tier V Survival world. Keep the original 32 RPM Compact Water Mill and stage the optional side bench. Use the unmodified Omni-Tool on the press, then open Clockmaker. Disconnect before each command-staged swap. Read the network load, press and hand speed at rest after reconnection. The barrel at (31, −59, 32) held the same one sheet throughout.
+
+| 2× press box at (28, −58, 34) | Hand branch at (26, −58, 36) | Press / hand RPM | SU of 1,024 | Client |
+|---|---|---:|---:|---|
+| HIGH east | Shaft | +64 / +64 | 768 | [Powered](bench887-a.png) |
+| HIGH west | Shaft | +16 / +64 | 384 | [Reconnect HIGH east on the press](bench887-backwards.png) |
+| HIGH east | 2× HIGH north | +64 / −32 | 640 | [Reconnect HIGH south on the bench](bench887-north.png) |
+| HIGH east | 2× HIGH south | +64 / −128 | 1,024 | [Powered at capacity](bench887-south.png) |
+
+Restore the shaft to get +64 / +64 at 768 SU. This directed check measures the live guide and load. The four-bearing GameTest checks production separately. It now rejects the backward press box. The updated run passed all 149 required tests across 12 batches using the filter below. The five log-checker unit tests passed too.
+
+```text
+construction_workshops,mill_routes,mill_upgrade,starter_workshops,workshop_tiers,workshop_upgrades,workshop_drives,press_clockworks,sawmill_stock,blast_firing,blast_firing_safety
+```
