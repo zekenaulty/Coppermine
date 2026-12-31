@@ -52,6 +52,12 @@ From `scripts`, run `python -m art.cog_faces MODEL.json BEFORE.png AFTER.png` fo
 
 To distinguish painted trim from filtering, replace the surroundings of a single island with its own replicated boundary in a scratch copy, then repeat the same reduction and sharpening. Here the bright stroke survived, but the green cast weakened. The [comparison](https://github.com/zekenaulty/Coppermine/issues/893#issuecomment-8240131262) led to a local wood extension and separate reduction of four islands. The packer applies it only to the pinned guided painting at 16×, 32× and 64×. A new painting needs its own visual check. The ordinary 128× output remains unqualified. Confirm stopped and turning views in game.
 
+**Millstone [#900](https://github.com/zekenaulty/Coppermine/issues/900#issuecomment-8242172121) — keep the physical rim**
+
+The millstone needs the same visual weight as its base and hopper. The master painted a second cap inside each tooth. The stripe survived isolated reduction. Carrying smooth stone around the ends reduced the mean difference across joins, but lost the edging the owner wanted. Judge the location of the line and the material in context. The small cog's continuous wood is a separate decision.
+
+Inspect Create 6.0.10 `block/millstone/inner` and `block/millstone/item` by element index. Two bars share the name Gear7. Each model uses the same end [9,10,10.5,13] eight times. Check its four edges against [0,8.5,9,10] and [0,10,9,13] in physical order, including the 90° and 180° broad turns. Check that `block/millstone/block` misses the end. In the packed 16×, 32× and 64× sheets the cap is 3×6, 6×12 and 12×24 texels. One lit row meets the dark top return directly. A stripe displaced into the face is a defect. Keep both adjacent strips and every alpha value unchanged. Compare stopped and moving views in game, especially the bright lip. A different painting or the ordinary 128× edition needs separate assessment.
+
 **Open:**
 - **UV rotation:** `Sources.regions` can describe turns, but the guided region legend still uses the default that omits them. Show rotations for other assets too. The small cog brief covers its own perpendicular bar only.
 - **Unnamed elements:** these appear as "part". Their meaning has to come from the description.
