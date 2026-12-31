@@ -4,7 +4,7 @@ Verified jars of the Coppermine mod, published automatically after the GameTests
 
 ## Download
 
-- **Latest:** [coppermine.jar](https://github.com/zekenaulty/Coppermine/raw/builds/latest/coppermine.jar) ([SHA-256](https://github.com/zekenaulty/Coppermine/raw/builds/latest/coppermine.jar.sha256), [build.json](https://github.com/zekenaulty/Coppermine/raw/builds/latest/build.json)): version 0.41.0, [fa2669c18c33](https://github.com/zekenaulty/Coppermine/commit/fa2669c18c33bd0dceffff7b3a25e1e2857229a9). The same jar at an address that never changes: [coppermine-0.41.0.jar](https://github.com/zekenaulty/Coppermine/raw/builds/versions/0.41.0/fa2669c18c33/coppermine-0.41.0.jar) ([SHA-256](https://github.com/zekenaulty/Coppermine/raw/builds/versions/0.41.0/fa2669c18c33/coppermine-0.41.0.jar.sha256)).
+- **Latest:** [coppermine.jar](https://github.com/zekenaulty/Coppermine/raw/builds/latest/coppermine.jar) ([SHA-256](https://github.com/zekenaulty/Coppermine/raw/builds/latest/coppermine.jar.sha256), [build.json](https://github.com/zekenaulty/Coppermine/raw/builds/latest/build.json)): version 0.41.0, [77720e8afb6e](https://github.com/zekenaulty/Coppermine/commit/77720e8afb6e5706e3548330b419ecd866b74dba). The same jar at an address that never changes: [coppermine-0.41.0.jar](https://github.com/zekenaulty/Coppermine/raw/builds/versions/0.41.0/77720e8afb6e/coppermine-0.41.0.jar) ([SHA-256](https://github.com/zekenaulty/Coppermine/raw/builds/versions/0.41.0/77720e8afb6e/coppermine-0.41.0.jar.sha256)).
 - **Every build** stays at `versions/<version>/<commit>/`, listed below. A newer build never replaces an older one there; only `latest/` moves.
 
 Check a download before you use it: `sha256sum -c coppermine.jar.sha256` (Linux or macOS), or `Get-FileHash coppermine.jar -Algorithm SHA256` in PowerShell and compare it with the `.sha256` file.
@@ -35,12 +35,13 @@ Each of those mods brings its own requirements. The modpack lists every mod it i
 
 ## Storage
 
-Each build adds about 12 MB to this branch, and git keeps every version in history for good. A full `git clone` fetches this branch too. Clone only the source with `git clone --single-branch --branch main https://github.com/zekenaulty/Coppermine.git`.
+Each build adds about 13 MB to this branch, and git keeps every version in history for good. A full `git clone` fetches this branch too. Clone only the source with `git clone --single-branch --branch main https://github.com/zekenaulty/Coppermine.git`.
 
 ## All builds
 
 | Version | Commit | Committed | SHA-256 | Size |
 | --- | --- | --- | --- | --- |
+| [0.41.0](https://github.com/zekenaulty/Coppermine/raw/builds/versions/0.41.0/77720e8afb6e/coppermine-0.41.0.jar) | [77720e8afb6e](https://github.com/zekenaulty/Coppermine/commit/77720e8afb6e5706e3548330b419ecd866b74dba) | 2026-12-30T18:17:30-06:00 | `8240e530b1f54c98fe8be80cfe5708589108e695d070384eec952578cc7e3d38` | 12,500,666 bytes |
 | [0.41.0](https://github.com/zekenaulty/Coppermine/raw/builds/versions/0.41.0/fa2669c18c33/coppermine-0.41.0.jar) | [fa2669c18c33](https://github.com/zekenaulty/Coppermine/commit/fa2669c18c33bd0dceffff7b3a25e1e2857229a9) | 2026-12-30T18:00:16-06:00 | `36bfe425ab5d8b324b984454848a7d54279833cb6dd46d0f0f6d7360da46e2bf` | 12,494,333 bytes |
 | [0.41.0](https://github.com/zekenaulty/Coppermine/raw/builds/versions/0.41.0/87705f4673aa/coppermine-0.41.0.jar) | [87705f4673aa](https://github.com/zekenaulty/Coppermine/commit/87705f4673aa7fcf881add6956b89a30775dbc6e) | 2026-12-30T17:40:31-06:00 | `6bb60d88f9587136115fe82ea24fd4129b713b1cacf4e5d0662415cc514c1346` | 12,493,648 bytes |
 | [0.41.0](https://github.com/zekenaulty/Coppermine/raw/builds/versions/0.41.0/ac484b6546af/coppermine-0.41.0.jar) | [ac484b6546af](https://github.com/zekenaulty/Coppermine/commit/ac484b6546afc23cc6fc327470c9c9ed428d5b31) | 2026-12-30T16:14:24-06:00 | `6bb60d88f9587136115fe82ea24fd4129b713b1cacf4e5d0662415cc514c1346` | 12,493,648 bytes |
