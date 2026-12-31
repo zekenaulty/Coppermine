@@ -111,7 +111,7 @@ In the [assisted Survival replay](evidence/784-island-water-commission/README.md
 
 The other five starter drives run at 8 RPM. Check that a cut log travels to the rear Depot and both fans blow left through their treatment cell. To try the line, feed the matching batch below directly into the machine, Basin or Depot.
 
-**Press.** Keep one air gap below the press. Empty the Depot before swapping it for a Basin. Make one deepslate batch at a time. Extra stone can turn into bricks. Stonecut the result into tiles or bricks for the roof. Once you finish Tier II, open **Clockmaker** for an [optional side bench](workshop-clockmaker.md) that can make a Precision Mechanism before you own an assembly golem.
+**Press.** Keep one air gap below the press. Empty the Depot before swapping it for a Basin. To switch back, empty the Basin and restore an ordinary floor under the Depot. Make one deepslate batch at a time. Extra stone can turn into bricks. Stonecut the result into tiles or bricks for the roof. Once you finish Tier II, open **Clockmaker** for an [optional side bench](workshop-clockmaker.md) that can make a Precision Mechanism before you own an assembly golem.
 
 **Heating a Basin in either house.** From Tier I through V, keep an ordinary floor for a Depot, cold deepslate or dirt. For brass or the Coal Dust route to Netherrack, replace just the block directly under the Basin with a Solar Heat Receiver, Solar Hearth or Blaze Burner with a captured blaze. Leave two blocks of headroom below to feed the burner. Keep open fire away. A cold heater can stay through upgrades and Finish.
 
