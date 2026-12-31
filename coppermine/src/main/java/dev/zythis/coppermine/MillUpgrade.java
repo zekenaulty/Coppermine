@@ -63,6 +63,8 @@ public final class MillUpgrade {
                 () -> { if (context.player() instanceof ServerPlayer player) choose(player, message); }));
     }
 
+    static void dismiss(ServerPlayer player) { OFFERS.remove(player); }
+
     private static String dimension(ServerPlayer player) { return player.level().dimension().location().toString(); }
 
     private static Site reject(ServerPlayer player, String message) {
@@ -164,7 +166,8 @@ public final class MillUpgrade {
     }
 
     static CompoundTag visit(ServerPlayer player, BlockPos stone, String branch, BuildingSession.Door door, boolean start) {
-        OFFERS.remove(player);
+        BuildingSession.dismiss(player);
+        dismiss(player);
         var site = resolve(player, stone, branch, door);
         if (site == null) return new CompoundTag();
         var level = player.serverLevel();
@@ -227,7 +230,7 @@ public final class MillUpgrade {
             status = problem.isEmpty() ? "Ready. Choose Finish to record this tier. No sample batch needed." : problem;
         } else {
             status = WorkshopGuidance.benefit(target.family(), target.stage(), target.branch())
-                + " Choose a guide, build by hand, then Finish.";
+                + " Start upgrade, build by hand, then Finish.";
         }
         data.putString("Status", status);
         if (player.connection != null && player.connection.getConnection().channel() != null)
@@ -281,6 +284,8 @@ public final class MillUpgrade {
         }
         // Also rejects obsolete action 23 (Test). The tallest lot has 16 layers.
         if (choice.action >= site.lot.height()) return false;
+        // The new building screen can only begin via Start. Layer selection resumes an existing guide.
+        if (offer.door != null && site.attempt == null && choice.action != -1) return false;
         var plan = Copperline.child(ledger, KEY);
         if (site.attempt == null) {
             plan.putUUID("BuildingId", site.id);
@@ -295,8 +300,8 @@ public final class MillUpgrade {
             plan.putString("Branch", target.branch());
         }
         plan.putInt("Layer", choice.action);
-        Copperline.say(player, target.plan().title() + " · Shift + right-click the original "
-            + WorkshopGuidance.machine(target.family()) + " with your Omni-Tool to check progress or change layers.");
+        Copperline.say(player, target.plan().title() + " · Open Active guide on the plaque or Shift + right-click the original "
+            + WorkshopGuidance.machine(target.family()) + " with your Omni-Tool.");
         return true;
     }
 

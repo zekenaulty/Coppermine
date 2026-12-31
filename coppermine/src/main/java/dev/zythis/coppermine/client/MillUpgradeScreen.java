@@ -93,7 +93,7 @@ public final class MillUpgradeScreen extends Screen {
             for (var alt : row.getList("Alternatives", Tag.TAG_STRING))
                 need += "\nAlso fits  " + Component.translatable(alt.getAsString()).getString();
             var cell = new Cell(row.getInt("X"), row.getInt("Y"), row.getInt("Z"), mark,
-                item, local, Component.translatable(row.getString("Have")).getString(), need);
+                item, local, data.getBoolean("FullBill") ? "Unknown" : Component.translatable(row.getString("Have")).getString(), need);
             cells.add(cell);
             if (mark != Mark.KEEP) first = Math.min(first, cell.y);
         }
@@ -106,8 +106,11 @@ public final class MillUpgradeScreen extends Screen {
             return;
         }
         var screen = new MillUpgradeScreen(data, null);
-        if (data.getBoolean("Preview") && Minecraft.getInstance().screen instanceof BuildingScreen building)
+        if (data.getBoolean("Preview")) {
+            if (!(Minecraft.getInstance().screen instanceof BuildingScreen building)
+                    || !building.showing(data.getUUID("PreviewSession"))) return;
             screen.previewParent = building;
+        }
         Minecraft.getInstance().setScreen(screen);
     }
 
@@ -340,7 +343,8 @@ public final class MillUpgradeScreen extends Screen {
         StationUi.panel(g, x, top + 68, 175, 27);
         for (Mark mark : Mark.values()) {
             int n = mark.ordinal();
-            g.drawString(font, mark.symbol + " " + mark.label + " " + counts.getOrDefault(mark, 0),
+            String label = mark == Mark.KEEP && data.getBoolean("FullBill") ? "Clear" : mark.label;
+            g.drawString(font, mark.symbol + " " + label + " " + counts.getOrDefault(mark, 0),
                 x + 5 + 79 * (n % 2), top + 72 + 11 * (n / 2), mark.ink);
         }
         String billName = palette.visible ? island ? "Island" : "Style" : "Needed";

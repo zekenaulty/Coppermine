@@ -67,11 +67,11 @@ Each completed workshop has its own ID, retained through sheet recovery. The dim
 
 ### Upgrade one mill to water power
 
-Your Omni-Tool opens the upgrade guide in Smart mode. A plain book also works. The written island guide does not. See the [Sky Island wheel bill and floor feeding instructions](workshop-tiers.md#ii--replace-the-crank).
+Use the entrance plaque empty-handed, or choose **Buildings** on the Village Noticeboard. The [same building](workshop-tiers.md#take-one-tier-at-a-time) opens from the original machine with an Omni-Tool in Smart mode. A plain book also works. The written island guide does not. See the [Sky Island wheel bill and floor feeding instructions](workshop-tiers.md#ii--replace-the-crank).
 
 At your inspected milling house or completed personal copy, **Shift + right-click the original Millstone with your Omni-Tool**. The eight characters at the top identify this mill. The same click reads the mill lessons. Check chat after closing the guide. You need Survival building access to the whole existing lot, in a world where water stays. Finish or set aside any other active blueprint first.
 
-The plan looks down from above, entrance at the bottom. Use the arrows for floor through roof. Hover a square for its position and the part it needs. **This layer** narrows the bill. **Guide layer** projects only that level in the world. **Guide all** shows every remaining change. Either choice starts the upgrade guide. Back closes the guide without canceling.
+Select **Upgrades** and **Plan and bill** to browse without taking a job slot. The plan looks down from above, entrance at the bottom. Use the arrows for floor through roof. Hover a square for its position and the part it needs. **This layer** narrows the bill. Choose **Start upgrade** to begin. In **Active guide**, **Guide layer** projects only that level in the world. **Guide all** shows every remaining change. Back closes the guide without canceling.
 
 | Mark | What to do |
 | --- | --- |

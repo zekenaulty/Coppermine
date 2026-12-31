@@ -41,6 +41,8 @@ final class BuildingScreen extends Screen {
         PacketDistributor.sendToServer(new BuildingSession.Request(Action.BOARD, new UUID(0, 0), menuId, ""));
     }
 
+    boolean showing(UUID token) { return data.getUUID("Session").equals(token); }
+
     private static String label(CompoundTag item) {
         return item.getString("Name").isEmpty() ? item.getString("Type") : item.getString("Name");
     }
@@ -77,9 +79,10 @@ final class BuildingScreen extends Screen {
         StationUi.select(second, upgrades);
         second.active = !tiers.isEmpty();
         if (editing) {
+            var draft = field == null ? data.getString("Name") : field.getValue();
             field = new EditBox(font, left + 14, top + 87, 284, 20, Component.literal("Building name"));
             field.setMaxLength(BuildingSession.NAME_LIMIT);
-            field.setValue(data.getString("Name"));
+            field.setValue(draft);
             addRenderableWidget(field);
             setInitialFocus(field);
             button("Save name", 14, 129, 94, () -> send(Action.RENAME, 0, field.getValue()));
@@ -88,7 +91,7 @@ final class BuildingScreen extends Screen {
         }
         boolean editable = data.getString("EditIssue").isEmpty();
         if (!upgrades) {
-            button("Rename", 10, 179, 67, () -> { editing = true; rebuildWidgets(); }).active = editable;
+            button("Rename", 10, 179, 67, () -> { field = null; editing = true; rebuildWidgets(); }).active = editable;
             boolean installed = data.getBoolean("Mounted");
             button(installed ? "Plaque fitted" : "Fit plaque · free", 81, 179, 102,
                 () -> send(Action.PLAQUE, 0, "")).active = editable && !installed;
@@ -145,10 +148,10 @@ final class BuildingScreen extends Screen {
             for (int i = 0; i < rows.size(); i++) {
                 var row = rows.getCompound(i);
                 int y = 30 + i * 34;
-                String tier = row.getInt("Stage") == 0 ? "" : " · Tier " + row.getInt("Stage");
-                line(g, label(row) + tier, 12, y + 1, 160, StationUi.INK);
+                line(g, label(row), 12, y + 1, 160, StationUi.INK);
                 line(g, row.getString("Status"), 176, y + 1, 75, StationUi.MUTED);
-                line(g, row.getString("Type") + " · " + row.getString("At"), 12, y + 11, 240, StationUi.MUTED);
+                String tier = row.getInt("Stage") == 0 ? "" : " · Tier " + row.getInt("Stage");
+                line(g, row.getString("At") + tier + " · " + row.getString("Type"), 12, y + 11, 240, StationUi.MUTED);
                 line(g, row.getString("Next").split("\n")[0], 12, y + 21, 240, StationUi.INK);
             }
             return;
@@ -165,7 +168,7 @@ final class BuildingScreen extends Screen {
             String locked = lock();
             paragraph(g, locked.isEmpty() ? "Plan and bill previews the footprint. Start upgrade takes your project slot." : locked, 138, 3);
         } else {
-            line(g, data.getString("Type") + " · " + data.getString("At"), 13, 58, 285, StationUi.INK);
+            line(g, data.getString("At") + " · " + data.getString("Type"), 13, 58, 285, StationUi.INK);
             paragraph(g, data.getString("Benefit"), 71, 2);
             paragraph(g, data.getString("Status") + " · " + data.getString("Detail"), 95, 2);
             paragraph(g, stage == 0 ? "Use the entrance plaque empty-handed to return here." : data.getString("Next"), 119, 3);

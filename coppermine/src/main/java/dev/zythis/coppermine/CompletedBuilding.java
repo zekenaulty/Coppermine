@@ -71,12 +71,25 @@ record CompletedBuilding(UUID id, CompoundTag data, VillageBlueprint family, Wor
     static String complete(ServerPlayer player, CompoundTag project, String village, String key, String title) {
         var level = player.serverLevel();
         var sites = VillageCommissions.Villages.in(level);
-        var id = project.hasUUID("Id") ? project.getUUID("Id") : UUID.randomUUID();
-        var tag = structure(id, player.getUUID(), key, title, Blueprints.ground(project), Blueprints.facing(project), village);
-        tag.putString("Dimension", level.dimension().location().toString());
-        sites.structures.put(id.toString(), tag);
-        sites.setDirty();
-        var building = find(level, id);
+        var ground = Blueprints.ground(project);
+        var facing = Blueprints.facing(project);
+        // Repeating the same personal drawing on an already built site must not mint another plaque or lose a name.
+        var building = sites.structures.getAllKeys().stream().map(sites.structures::getCompound)
+            .filter(t -> t.hasUUID("Builder") && player.getUUID().equals(t.getUUID("Builder"))
+                && t.getLong("Ground") == ground.asLong() && facing.getName().equals(t.getString("Facing"))
+                && key.equals(t.getString("Family")) && t.hasUUID("BuildingId"))
+            .map(t -> find(level, t.getUUID("BuildingId"))).filter(java.util.Objects::nonNull).findFirst().orElse(null);
+        if (building == null) {
+            var id = project.hasUUID("Id") ? project.getUUID("Id") : UUID.randomUUID();
+            var tag = structure(id, player.getUUID(), key, title, ground, facing, village);
+            tag.putString("Dimension", level.dimension().location().toString());
+            sites.structures.put(id.toString(), tag);
+            sites.setDirty();
+            building = find(level, id);
+        } else if (!village.isEmpty() && !village.equals(building.village())) {
+            building.data.putString("Village", village);
+            sites.setDirty();
+        }
         BuildingPlaque.install(player, building);
         return building.type() + " complete · " + building.benefit() + "\n" + entrance();
     }
@@ -118,8 +131,22 @@ record CompletedBuilding(UUID id, CompoundTag data, VillageBlueprint family, Wor
             return stage() == 1 ? work : work + " " + WorkshopGuidance.benefit(family, stage(), branch());
         }
         if (family == null) {
-            var plan = VillageSchematics.get(data.getString("Family"));
-            return plan == null ? type() : plan.district() + " · " + type();
+            return switch (data.getString("Family")) {
+                case "ore_mill" -> "Quarries cobblestone and mills it into ore.";
+                case "ore_crusher" -> "Feeds quarried stone through paired crushing wheels.";
+                case "wash_mill", "wash_crusher" -> "Washes and smelts the line’s output into metal.";
+                case "quarry_station" -> "Refines quarried materials at the station.";
+                case "refinery_crew" -> "Houses a crew for the Advanced Refinery.";
+                case "press_shed" -> "Houses a crew for automated pressing.";
+                case "mixer_shed" -> "Houses a crew for automated mixing.";
+                case "gardener_yard" -> "Grows crops with the garden crew.";
+                case "dispatch_post" -> "Provides a dispatch point for village deliveries.";
+                case "freight_yard" -> "Receives goods at the village freight yard.";
+                case "watch_store" -> "Provides village storage for the mason.";
+                case "lumber_mill" -> "Saws timber into planks.";
+                case "dressing_works" -> "Grinds and sluices ore.";
+                default -> type();
+            };
         }
         return switch (family) {
             case WALK -> "Lights the path through the settlement.";

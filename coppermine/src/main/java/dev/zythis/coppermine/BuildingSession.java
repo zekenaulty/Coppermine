@@ -79,6 +79,8 @@ public final class BuildingSession {
         if (site != null && door.valid(player, site)) overview(player, door, site, 0, "");
     }
 
+    static void dismiss(ServerPlayer player) { SESSIONS.remove(player); }
+
     private static UUID guide(ServerPlayer player) {
         var plan = VillageCommissions.ledger(player).getCompound(MillUpgrade.KEY);
         return plan.hasUUID("Copy") ? plan.getUUID("Copy") : null;
@@ -86,6 +88,7 @@ public final class BuildingSession {
 
     private static CompoundTag send(ServerPlayer player, Door door, int page, List<UUID> choices,
                                     CompletedBuilding site, CompoundTag data) {
+        MillUpgrade.dismiss(player);
         var token = UUID.randomUUID();
         SESSIONS.put(player, new Session(door, player.level().getGameTime() + 6000, token, choices, page,
             site == null ? null : site.id(), site == null ? 0 : site.stage(), site == null ? "" : site.name(), guide(player)));
@@ -131,15 +134,17 @@ public final class BuildingSession {
     private static String editIssue(ServerPlayer player, CompletedBuilding site) {
         if (!site.owns(player)) return "Only the original builder can change this site.";
         if (!VillageCommissions.mayBuild(player)) return "Return in Survival to make changes.";
-        if (!player.canInteractWithBlock(site.machine(), 1)) return "Visit " + site.machine().toShortString() + " to make changes.";
+        if (!player.canInteractWithBlock(site.machine(), 1)) return "Visit " + site.machine().toShortString() + ". Use a board beside the site to make changes.";
         if (!site.loaded(player.serverLevel()) || !Blueprints.access(player, site.machine(), true)) return "Check site access and loaded ground.";
         return "";
     }
 
     private static String upgradeIssue(ServerPlayer player, CompletedBuilding site) {
         if (site.lot() == null) return "This building has no upgrade path.";
+        if (player.serverLevel().dimensionType().ultraWarm()) return "This upgrade needs a world where water stays.";
         String issue = editIssue(player, site);
         if (!issue.isEmpty()) return issue;
+        if (!Copperline.canUse(player, site.machine(), InteractionHand.MAIN_HAND)) return "Check access to the original machine.";
         if (!site.id().equals(CompletedBuilding.idOf(MillUpgrade.registered(player.serverLevel(), site.machine()))))
             return "Restore the original " + WorkshopGuidance.machine(site.family()) + ".";
         var ledger = VillageCommissions.ledger(player);
@@ -188,22 +193,24 @@ public final class BuildingSession {
     }
 
     // A preview has no Offer, payment or guide token. The normal upgrade code is entered only on Start or Manage.
-    private static CompoundTag preview(ServerPlayer player, CompletedBuilding site, int stage, String branch) {
+    private static CompoundTag preview(ServerPlayer player, UUID token, CompletedBuilding site, int stage, String branch) {
         var level = player.serverLevel();
         var lot = site.lot();
         var plan = stage == 1 ? null : WorkshopPlan.of(site.family(), stage, branch, lot.floorMill());
         var cells = plan == null ? ConstructionPlan.preset(site.family().name(), false, false, lot.floorMill()) : plan.plan();
-        boolean stock = !site.machine().closerThan(player.blockPosition(), 48) || !site.loaded(level);
+        boolean fullBill = !site.machine().closerThan(player.blockPosition(), 48) || !site.loaded(level);
         var tag = new CompoundTag();
         tag.putBoolean("ReadOnly", true);
         tag.putBoolean("Preview", true);
+        tag.putBoolean("FullBill", fullBill);
+        tag.putUUID("PreviewSession", token);
         tag.putInt("Height", lot.height());
         tag.putInt("GroundY", lot.ground().getY());
         tag.putInt("Stage", stage);
         tag.putString("Mill", site.id().toString().substring(0, 8));
         tag.putString("Title", cells.title());
-        tag.putString("Status", stock ? "Full plan cost. Visit to compare installed parts." : "Preview only. The bill credits installed parts.");
-        tag.put("Cells", WaterMillPlan.survey(level, lot, cells, stage == 2 ? site.family() : null, stock));
+        tag.putString("Status", fullBill ? "Full plan cost. Visit to compare installed parts." : "Preview only. The bill credits installed parts.");
+        tag.put("Cells", WaterMillPlan.survey(level, lot, cells, stage == 2 ? site.family() : null, fullBill));
         var steps = plan == null ? new ListTag() : WorkshopInstructions.steps(plan);
         steps.add(0, StringTag.valueOf(WorkshopGuidance.benefit(site.family(), stage, branch)));
         tag.put("Steps", steps);
@@ -239,7 +246,7 @@ public final class BuildingSession {
         if (request.action == Action.DIRECTORY && door.kind == Kind.BOARD) return directory(player, door, session.page);
         if (request.action == Action.PREVIEW && site.lot() != null
                 && WorkshopPlan.valid(site.family(), request.index, request.text))
-            return preview(player, site, request.index, request.text);
+            return preview(player, session.token, site, request.index, request.text);
         SESSIONS.remove(player);
         if (session.stage != site.stage() || !session.name.equals(site.name()) || !Objects.equals(session.guide, guide(player)))
             return overview(player, door, site, session.page, "Site changed. Check it and try again.");

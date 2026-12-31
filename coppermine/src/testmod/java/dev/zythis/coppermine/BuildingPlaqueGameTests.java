@@ -166,6 +166,35 @@ public final class BuildingPlaqueGameTests {
     }
 
     @GameTest(template = "works_lot", batch = "building_plaques")
+    public static void onlyTheFreshExplicitBranchChoiceCanCommitAndTheDoorMustStillBeInReach(GameTestHelper h) {
+        var p = owner(h);
+        var site = mill(h, p, true, "");
+        site.data().putInt("Stage", 3);
+        site.data().putString("Branch", "automatic");
+        var ledger = VillageCommissions.ledger(p);
+        var first = inspect(p, site, Kind.PLAQUE);
+        var guide = act(p, first, Action.MANAGE, 0, "");
+        h.assertTrue(guide.hasUUID("Token") && !MillUpgrade.choose(p, new MillUpgrade.Choice(guide.getUUID("Token"), 3))
+            && !Blueprints.occupied(ledger), "a layer started an upgrade");
+        var stale = inspect(p, site, Kind.PLAQUE);
+        var selected = inspect(p, site, Kind.MACHINE);
+        act(p, stale, Action.START, 4, "ore");
+        p.setPos(Vec3.atBottomCenterOf(site.ground().east(10)));
+        act(p, selected, Action.START, 4, "crusher");
+        h.assertTrue(!Blueprints.occupied(ledger), "stale or distant request committed");
+        var valid = inspect(p, site, Kind.PLAQUE);
+        act(p, valid, Action.PREVIEW, 4, "ore");
+        act(p, valid, Action.PREVIEW, 4, "crusher");
+        h.assertTrue(!Blueprints.occupied(ledger), "preview chose a branch");
+        act(p, valid, Action.START, 4, "crusher");
+        var before = ledger.getCompound(MillUpgrade.KEY).copy();
+        act(p, valid, Action.START, 4, "ore");
+        h.assertTrue(before.getString("Branch").equals("crusher") && before.equals(ledger.getCompound(MillUpgrade.KEY)),
+            "replayed a click or selected the wrong branch");
+        h.succeed();
+    }
+
+    @GameTest(template = "works_lot", batch = "building_plaques")
     public static void remotePlansNeedNoChunkAndGrantNoAction(GameTestHelper h) {
         var level = h.getLevel();
         var p = owner(h);
@@ -185,7 +214,8 @@ public final class BuildingPlaqueGameTests {
         var view = BuildingSession.overview(p, door, remote, 0, "");
         h.assertTrue(view.getString("Status").equals("Unknown") && !view.getString("Issue").isEmpty(), "false failure or remote edit");
         var preview = act(p, view, Action.PREVIEW, 2, "water");
-        h.assertTrue(preview.getBoolean("Preview") && !level.hasChunkAt(distant), "remote preview failed or loaded the site");
+        h.assertTrue(preview.getBoolean("FullBill") && !preview.getList("Cells", Tag.TAG_COMPOUND).getCompound(0).contains("Have")
+            && preview.getUUID("PreviewSession").equals(view.getUUID("Session")) && !level.hasChunkAt(distant), "remote preview failed or loaded the site");
         act(p, view, Action.RENAME, 0, "Remote");
         h.assertTrue(site.name().isEmpty() && !level.hasChunkAt(distant), "edited at a distance");
         h.succeed();
@@ -214,6 +244,14 @@ public final class BuildingPlaqueGameTests {
         h.assertTrue(BuildingPlaque.install(p, site) && face(site).equals(step.west(4).above())
             && level.getBlockState(face(site)).getValue(BuildingPlaque.STANDING), "failed to use opposite step");
         var view = inspect(p, site, Kind.PLAQUE);
+        act(p, view, Action.RENAME, 0, "Kitchen Garden");
+        var repeat = new CompoundTag();
+        repeat.putLong("Ground", ground.asLong());
+        repeat.putString("Facing", "south");
+        int count = sites.structures.size();
+        CompletedBuilding.complete(p, repeat, "A", family.name(), family.title);
+        h.assertTrue(sites.structures.size() == count && site.name().equals("Kitchen Garden")
+            && BuildingPlaque.bound(level, face(site), site), "a second drawing duplicated the same site");
         h.assertTrue(!view.contains("Tiers") && view.getString("Benefit").contains("crops")
             && view.getString("Issue").contains("no upgrade"), "machine-free control missing");
         h.succeed();

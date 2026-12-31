@@ -42,10 +42,12 @@ public final class BuildingPlaqueRenderer implements BlockEntityRenderer<Buildin
             default -> 0xffffaa87;
         };
         String subtitle = stage > 0 ? (type.equals(title) ? "Tier " + stage : type + " · " + stage) : type.equals(title) ? "Village works" : type;
-        draw(font, pose, buffers, light, title, -25, 0xffffeaac);
-        draw(font, pose, buffers, light, subtitle, -11, 0xfff2e4d0);
-        draw(font, pose, buffers, light, status, 3, color);
-        draw(font, pose, buffers, light, next.isEmpty() ? "Use to view" : "↑ " + next, 16, 0xffffcd76);
+        int top = next.isEmpty() ? -25 : -31;
+        draw(font, pose, buffers, light, title, top, 0xffffeaac);
+        draw(font, pose, buffers, light, subtitle, top + 13, 0xfff2e4d0);
+        draw(font, pose, buffers, light, status, top + 26, color);
+        if (!next.isEmpty()) draw(font, pose, buffers, light, "↑ " + next, top + 39, 0xffffcd76);
+        draw(font, pose, buffers, light, "Use empty hand", next.isEmpty() ? 16 : 21, 0xfff2e4d0);
         pose.popPose();
     }
 
