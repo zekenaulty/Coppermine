@@ -17,9 +17,9 @@ Obtain separate authorization for destructive actions, paid services, use of the
 - On resumption compare the issue, PR head, diff and test revisions with current main. Recover useful commits and check for superseding work before starting over. Respect the owner's scope, including research and review gates.
 - For blind work, seal the independent verdict before opening code, earlier results or lesson content. For other work, ask what earlier decision, correction or lesson might change what you do here. Check the issue thread and [work learning](.agents/skills/copperline-work-learning/SKILL.md). Run `python3 scripts/work_learning.py status` and search only for lessons that could change your decision.
 
-## Finish the outcome. Name the rest.
+## Finish the outcome. Say what else it applies to.
 
-Build the simplest thing that fully delivers your assignment, including anything the player needs for it to work. Then compare it with the owner's decision, which may cover more than you were assigned. If the same rule, gap or cause clearly reaches other families, tiers, screens or items, name them once in your claim or handoff, where the assigner will act on it. Say whether each is deliberately excluded, still owed or undecided. Naming a case doesn't authorize you to build it. If there is nothing to name, say nothing.
+Build the simplest thing that fully delivers your assignment, including whatever a player needs to find it, understand it and use it. Then compare it with the owner's decision, which may cover more than you were assigned. If the same rule, gap or cause clearly reaches other families, tiers, screens or items, say so once in your claim or handoff, where the assigner will act on it. Say whether each is deliberately excluded, still owed or undecided. Mentioning a case doesn't authorize you to build it. If nothing else applies, say nothing.
 
 ## Identify every post
 

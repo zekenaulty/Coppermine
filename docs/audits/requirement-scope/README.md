@@ -12,7 +12,7 @@ The missing cases usually disappear **between the owner's decision and the engin
 
 Engineers contributed too, mostly by not mentioning a limit they could see. But a prompt that only tells engineers to think more broadly would aim at the wrong place, and it would risk the overbuilding you want to avoid.
 
-The phrase I recommend is **"Name the rest."** It asks for something visible, one sentence naming the cases left out, and it gives nobody permission to build more.
+The phrase I recommend is **"Finish the outcome. Say what else it applies to."** It asks for something visible, one sentence on the other cases, and it gives nobody permission to build more.
 
 I recommend no new skills, no requirements document and no mandatory report. The proposal is one paragraph in AGENTS.md, one section and two lines in the existing issue skill, and one worked example.
 
@@ -106,9 +106,9 @@ Zeke doesn't need to write longer requests. "The player clarified that this must
 | Candidate | Verdict |
 | --- | --- |
 | "What does fulfilling this requirement imply?" | Right idea, but it has no stopping point. An agent can answer it at any length. |
-| "Where else should this behavior apply?" | Useful for noticing. "Should" invites building. Kept as "name it". |
+| "Where else should this behavior apply?" | Useful for noticing. "Should" invites building. Reworded as "say what else it applies to". |
 | "What existing behavior must it preserve?" | Already well covered here. Not repeated. |
-| "What would leave the player's intended experience incomplete?" | Good. Kept as "anything the player needs for it to work". |
+| "What would leave the player's intended experience incomplete?" | Good. Kept as "whatever a player needs to find it, understand it and use it". |
 | "Have I simplified the solution, or … what the owner asked me to solve?" | True, but few agents will say they did the second. |
 | "If this implementation passed every submitted test, could the original requirement still be unfulfilled?" | **The best one.** It has a yes or no answer. Added for reviewers. |
 | "Infer the necessary scope. Minimize the implementation. Preserve the intent." | "Infer" invites guessing, and "minimize" pushes toward the narrowing we're trying to stop. |
@@ -116,7 +116,12 @@ Zeke doesn't need to write longer requests. "The player clarified that this must
 
 Would the original wording make an agent expand a narrow assignment without permission? "Infer the necessary scope" could. "Avoid speculative expansion" doesn't fix it, because an agent that has inferred something is necessary won't see it as speculative.
 
-**On the single word.** "Generalize", "anticipate" and "extrapolate" ask for more building. "Challenge" and "second-guess" ask for argument. "Fulfill" and "complete" are good values, but nothing in these reports suggests the engineers thought they had fallen short. "Name the rest" can be checked by reading one sentence.
+**On the single word.** "Generalize", "anticipate" and "extrapolate" ask for more building. "Challenge" and "second-guess" ask for argument. "Fulfill" and "complete" are good values, but nothing in these reports suggests the engineers thought they had fallen short. "Say what else it applies to" can be checked by reading one sentence.
+
+My first version was "Name the rest." Zeke wasn't sure what it meant, so I dropped it. A phrase that needs explaining can't do this job. Lumina offered two replacements:
+
+- **"What else does this apply to?"** is the clearest, and the new wording is built on it. As a question it can be answered silently. "Say" makes the answer visible.
+- **"Account for the full scope"** is less safe. "Account for" can mean "mention" or "handle", and an agent that chooses "handle" will build everything.
 
 ## Echo's questions
 
@@ -132,8 +137,8 @@ These are Echo's questions, not owner decisions.
 
 | Change | Where | Who meets it, and when |
 | --- | --- | --- |
-| "Finish the outcome. Name the rest." One paragraph | AGENTS.md | Every agent, at the start |
-| Set the scope: build it, name it or leave it out. A defect paragraph and an assignment paragraph | copperline-issue-flow | Whoever assigns, claims or fixes |
+| "Finish the outcome. Say what else it applies to." One paragraph | AGENTS.md | Every agent, at the start |
+| Set the scope: build it, mention it or leave it out. A defect paragraph and an assignment paragraph | copperline-issue-flow | Whoever assigns, claims or fixes |
 | Say what is still owed | Same skill, PR step | Engineer |
 | Could this pass every test and still leave the decision unfinished? | Same skill, merge step | Reviewer |
 | Worked example | docs/agents | Linked from the assignment paragraph |
@@ -168,11 +173,23 @@ I read each case as if the new text had applied. This is a paper check with hind
 
 ### A fresh case: locked recipes in JEI
 
-After this report was written, Zeke found that the Compact Water Mill recipe says only "Prove a working geared water-wheel line." Lumina drafted an issue covering every gated recipe. It wasn't part of the audit, so it is a fairer test. I checked it against source at `2aff8ad0`.
+During the audit, Zeke found that the locked Compact Water Mill recipe says only "Prove a working geared water-wheel line." The lock worked and the quest had full instructions. The player couldn't tell which quest to open, what to build, what speed to reach or how to register it. Lumina asked whether an engineer using this guidance would recognize four things. I compared the text with source at `2aff8ad0`. This is still a paper check.
 
-- **Preventing it: fail.** "Name the rest" would not have caught this. All 60 plans treat their requirements the same way, so no case was left out. The words were the problem. The reviewer line said to answer "from the screen", which someone who knows the code could wave through. It now asks whether a player who doesn't know the code could tell what to do next. That is a better question, but it still isn't a substitute for a fresh player.
-- **Fixing it: pass, with a warning.** Naming the cases turned one report into the full set. But the draft's list came from text keys, and two of its fifteen entries gate nothing. `IntegrationPlan.java` says of Crusher grit and Quarry fines, "Optional Works runs. No plan requires them." Lists should come from behavior.
-- **What naming the rest adds here.** The same messages appear in the Project Table tooltip and in golem fabrication. Ada's Supply Shelf has separate unlock text in JEI.
+| Would they recognize that… | First version | Now |
+| --- | --- | --- |
+| The waterwheel is one example of a wider problem? | Likely | Likely. "The same cause" points to the shared requirement text |
+| Correct mechanics can still leave the player stuck? | **No.** "Anything the player needs for it to work" could be read as mechanics | Likely. The principle says find, understand and use, and the defect paragraph names a working lock as an example |
+| Other gated recipes and the quests themselves are in scope? | Partly. Recipes yes, quest quality no | Recipes likely. Quest quality only if they follow the instructions to the end |
+| A broad fix can be small? | Partly | Likely. "Fix the cause where it lives" leads to one shared source of text |
+
+**The first version failed the question that matters most.** It handled scope and missed comprehension, although #434 and #883 had already shown the same failure. The new wording makes comprehension part of finishing. It can prompt the question, but it can't make someone who knows the answer see the screen as a new player does. For that, use a player who hasn't seen the feature. The assignment should ask for one when discovery is the outcome, as Lumina's draft does.
+
+What source shows about this case:
+
+- **Thirteen of the fifteen requirements are gates.** `IntegrationPlan.java` says of Crusher grit and Quarry fines, "Optional Works runs. No plan requires them." The other thirteen gate 60 recipes. Text keys gave the wrong list, so lists should come from behavior.
+- **The instructions already exist.** Each of the thirteen has a quest whose task title states the action, such as "Reach 256 RPM on 4 water wheels, then crouch-use a copper ingot on the gauge". Reusing those titles avoids a second copy.
+- **One trap.** JEI shrinks each requirement to one line. By estimate that sentence would be drawn at about 40% size. It could pass a text test and be unreadable.
+- **Where else it applies.** The Project Table tooltip and golem fabrication show the same messages. Ada's Supply Shelf has separate unlock text in JEI.
 
 **The main risk** is ritual: "Named, not built: none" on every PR. The text says to stay silent when there is nothing to name. If empty lines appear anyway, remove the PR line first.
 

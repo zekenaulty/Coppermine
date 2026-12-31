@@ -10,7 +10,7 @@ Foundry built the mill and reported that [#873 stayed open "for personal variant
 
 Starting with one mill was sensible. Only the record of the rest was missing.
 
-## The same assignment with the rest named
+## The same assignment with every case listed
 
 > **Zeke's decision.** Players and eligible Builder Golems can build a learned workshop directly at any tier they have unlocked. Players can also save their own version of a workshop and build it again.
 >
@@ -30,7 +30,7 @@ This is shorter than the original comment. The slice is just as narrow, and Foun
 
 [#943](https://github.com/zekenaulty/Coppermine/pull/943) let a player find an upgraded mill from a distant Noticeboard, so they could recover it. The code gave upgraded mills an exception to the 48-block limit. One added line would have been enough:
 
-> **Named, not built.** The distance exception applies only to upgraded mills. Tier I mills and the other five families still disappear from the directory beyond 48 blocks. Undecided.
+> **Also applies to, not built.** The distance exception applies only to upgraded mills. Tier I mills and the other five families still disappear from the directory beyond 48 blocks. Undecided.
 
 The recovery itself needs no such line. Only the mill has two layouts to reconcile.
 

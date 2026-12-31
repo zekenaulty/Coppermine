@@ -24,13 +24,13 @@ Find the owner's decision behind the assignment. It may cover more cases than yo
 
 | What you found | What to do |
 | --- | --- |
-| The assigned outcome doesn't work for the player without it | Build it. It is part of the assignment. |
-| The same rule, gap or cause reaches a case outside your slice | Name it as deliberately excluded, still owed or undecided. Don't build it. If the answer would change what you're building, ask one question now. |
+| Without it, the assigned outcome doesn't work, or a player couldn't find, understand or use it | Build it. It is part of the assignment. |
+| The same rule, gap or cause reaches a case outside your slice | Mention it as deliberately excluded, still owed or undecided. Don't build it. If the answer would change what you're building, ask one question now. |
 | It would be a nice improvement | Leave it out. |
 
 [#834](https://github.com/zekenaulty/Coppermine/issues/834#issuecomment-8243544345) shows the middle row working. The agent asked whether a conduit repair should cover machines too, and the owner said yes before the PR opened.
 
-**Fixing a defect.** Keep the report, its cause and other places with the same cause separate. Fix the cause where it lives. [#260](https://github.com/zekenaulty/Coppermine/issues/260) repaired shared storage routing and not one adapter. Look for the same cause elsewhere in proportion to the risk. Code that looks alike but differs for a reason isn't another occurrence.
+**Fixing a defect.** Keep the report, its cause and other places with the same cause separate. The cause can be the wording. A lock that works correctly is still broken for a player who can't tell how to open it. Fix the cause where it lives. [#260](https://github.com/zekenaulty/Coppermine/issues/260) repaired shared storage routing and not one adapter. Look for the same cause elsewhere in proportion to the risk. Code that looks alike but differs for a reason isn't another occurrence.
 
 **Writing or splitting an assignment.** In one comment, give the owner's decision, the cases it covers, the cases this slice takes and the cases still owed. Don't restate a broad decision in the words of its first slice. The next agent will copy the shorter version. See the [worked example](../../../docs/agents/scope-example.md).
 
