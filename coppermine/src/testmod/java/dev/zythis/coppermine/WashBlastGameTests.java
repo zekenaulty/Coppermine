@@ -9,22 +9,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.Container;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -48,16 +37,11 @@ public final class WashBlastGameTests {
             }).thenSucceed();
     }
 
-    static final class Line {
-        final GameTestHelper h;
-        final ServerLevel level;
-        final ServerPlayer player;
-        final WorkshopLot blast, wash;
-        final WorkshopPlan hot = WorkshopPlan.of(BLAST_HOUSE, 3, "automatic");
-        final WorkshopPlan wet = WorkshopPlan.of(WASH_HOUSE, 3, "automatic");
+    static final class Line extends WorkshopLink {
+        final WorkshopLot blast = destination, wash = source;
+        final WorkshopPlan hot = destinationPlan, wet = sourcePlan;
         final Item iron = OreAssayMachineGameTests.grain("iron");
         final Item copper = OreAssayMachineGameTests.grain("copper");
-        final int approach;
         boolean connected;
 
         Line(GameTestHelper h) {
@@ -65,46 +49,16 @@ public final class WashBlastGameTests {
         }
 
         Line(GameTestHelper h, BlockPos corner, int approach) {
-            this.approach = approach;
-            this.h = h;
-            level = h.getLevel();
-            player = VillageBoardGameTests.viewer(level, "GrainRunner");
-            player.setGameMode(GameType.SURVIVAL);
-            player.setShiftKeyDown(false);
-            blast = WorkshopLot.of(BLAST_HOUSE, h.absolutePos(corner), Direction.NORTH);
-            wash = WorkshopLot.of(WASH_HOUSE, blast.local(0, 0, 9), blast.forward());
-            h.assertFalse(blast.bounds().intersects(wash.bounds()), "overlapping workshops");
-            // Stage the finished drawings, level approach and ordinary Tier III sample filters.
-            WorkshopPortsGameTests.fit(h, blast, hot);
-            WorkshopPortsGameTests.fit(h, wash, wet);
-            for (int right = 1; right <= 2; right++) {
-                for (int d = approach; d < 9; d++) {
-                    var ground = blast.local(right, 0, d);
-                    if (level.isEmptyBlock(ground)) level.setBlockAndUpdate(ground, Blocks.COBBLESTONE.defaultBlockState());
-                }
-            }
+            super(h, corner, approach, "GrainRunner", BLAST_HOUSE, WASH_HOUSE);
             filter(wash, iron);
             filter(blast, Items.GLASS);
-            var area = new AABB(blast.local(-2, 0, 0)).minmax(new AABB(wash.local(6, 8, 8)));
             h.onEachTick(() -> {
-                h.assertTrue(level.getEntitiesOfClass(ItemEntity.class, area).isEmpty(), "spilled stock");
                 if (!connected) return;
                 h.assertTrue(barrel(9).getItem(0).is(copper) && barrel(9).countItem(copper) == 1, "unrelated grain moved");
                 if (!onDepot().isEmpty()) guarded();
             });
         }
 
-        PrecisionExtractorEntity funnel(WorkshopLot lot, int depth) {
-            return (PrecisionExtractorEntity) level.getBlockEntity(lot.local(1, 1, depth));
-        }
-
-        void filter(WorkshopLot lot, Item sample) {
-            var outlet = funnel(lot, 1);
-            outlet.policy.ghosts[0] = new ItemStack(sample);
-            outlet.changed();
-        }
-
-        Container barrel(int depth) { return (Container) level.getBlockEntity(blast.local(1, 1, depth)); }
         ItemStack onDepot() { return ((DepotBlockEntity) level.getBlockEntity(blast.local(1, 1, 2))).getHeldItem(); }
 
         void ready() {
@@ -118,38 +72,6 @@ public final class WashBlastGameTests {
                 && WorkshopFanDrive.safe(level, wash, WASH_HOUSE), "lost guarded blast or wash current");
         }
 
-        // Depth from the blast corner. The wash collection barrel is at depth nine.
-        void open(int stand, int depth, ItemStack hand) {
-            use(stand, blast.local(1, 1, depth), hand);
-        }
-
-        void use(int stand, BlockPos target, ItemStack hand) {
-            use(blast.local(2, 1, stand), target, hand);
-        }
-
-        void use(BlockPos feet, BlockPos target, ItemStack hand) {
-            var hit = aim(feet, target, hand);
-            player.gameMode.useItemOn(player, level, hand, InteractionHand.MAIN_HAND, hit);
-        }
-
-        BlockHitResult aim(BlockPos feet, BlockPos target, ItemStack hand) {
-            player.setPos(Vec3.atBottomCenterOf(feet));
-            player.setItemInHand(InteractionHand.MAIN_HAND, hand);
-            var hit = level.clip(new ClipContext(player.getEyePosition(), Vec3.atCenterOf(target),
-                ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
-            h.assertTrue(level.noCollision(player) && level.getBlockState(feet.below()).isFaceSturdy(level, feet.below(), Direction.UP)
-                && player.canInteractWithBlock(target, 0) && hit.getBlockPos().equals(target),
-                "no access from " + feet + " to " + target + " hit " + hit.getBlockPos());
-            return hit;
-        }
-
-        ConduitMenu port(int stand, int depth, Direction face) {
-            open(stand, depth, OmniToolGameTests.fresh());
-            h.assertTrue(player.containerMenu instanceof ConduitMenu menu && menu.domain() == ConduitDomain.ITEM
-                && menu.clickMenuButton(player, face.ordinal()), "cannot configure " + face);
-            return (ConduitMenu) player.containerMenu;
-        }
-
         void connect() {
             open(1, 1, ItemStack.EMPTY);
             h.assertTrue(player.containerMenu instanceof PrecisionMenu menu && menu.editable(player)
@@ -157,13 +79,7 @@ public final class WashBlastGameTests {
             // Supply the ghost directly, without putting an extra nugget in the player's inventory.
             filter(blast, Items.IRON_NUGGET);
             player.closeContainer();
-            var pipes = new ItemStack(SolarThermalContent.CONDUIT_ITEM.get(), 4);
-            for (int d = 5; d <= 8; d++) {
-                var pos = blast.local(1, 1, d);
-                use(d, pos.below(), pipes);
-                h.assertTrue(level.getBlockState(pos).is(SolarThermalContent.CONDUIT.get())
-                    && pipes.getCount() == 8 - d, "cannot lay conduit at depth " + d);
-            }
+            layConduits();
             var from = port(7, 8, Direction.NORTH);
             h.assertTrue(from.clickMenuButton(player, ConduitMenu.FILTER_SIDE)
                 && from.setGhost(0, new ItemStack(iron), FluidStack.EMPTY)
@@ -202,12 +118,6 @@ public final class WashBlastGameTests {
                 && funnel(blast, 1).buffered() == 0 && barrel(0).countItem(Items.IRON_NUGGET) == nuggets
                 && total(barrel(0)) == nuggets, "waiting for " + nuggets + " nuggets, got " + total(barrel(0)) + ", Depot " + onDepot());
             LogUtils.getLogger().info("Wash to blast at {} copper 1, loose iron {}, finished nuggets {}", h.getTick(), waiting, nuggets);
-        }
-
-        static int total(Container barrel) {
-            int count = 0;
-            for (int i = 0; i < barrel.getContainerSize(); i++) count += barrel.getItem(i).getCount();
-            return count;
         }
 
         void collect() { collect(4); }

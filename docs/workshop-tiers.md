@@ -241,6 +241,16 @@ Bring **13 Coppermine Conduits** and an Omni-Tool. Lay two separate runs at righ
 
 Put **one gravel** in the upper hopper. Collect **two Iron Nuggets** at the blast entrance. Copper Fines, Zinc Fines, Clay Dust and bonuses stay at the crusher. If Iron Fines wait there too, check **To block** at 14. Switch **To block** off at 5 before the next gravel to hold two grains at the wash entrance. Switch it back on to finish them.
 
+### Keep one nugget and mix the surplus
+
+Start a **Tier III Mixing House** nine blocks in front of the **Tier III Blast House**, facing the same way. Keep both water drives and the [blast guards](#keep-the-blast-house-safe-at-every-tier). Clear the trial goods. The mixer needs no heat.
+
+1. Set the blast outlet funnel to **Iron Nugget** only and the mixer outlet to **Andesite Alloy** only. Leave both inlets unfiltered.
+2. From the mixer’s starting corner, lay **four Coppermine Conduits** at right 1, height 1, depths 5–8. Keep the aisle at right 2 clear. Use the Omni-Tool on **Items**, White at both ends.
+3. At depth 8 select the blast collection barrel. On **Extract filter**, **Allow** only Iron Nugget, set the sample amount to **1** and turn [**Stock**](conduits.md#filters) on. Enable **From block**. At 5 select the mixer supply barrel and enable **To block**.
+
+Put **two andesite** in the mixer’s rear barrel. Feed loose **Washed Iron Grain** one at a time into the blast supply barrel from the right rear. The first nugget stays at the blast entrance. The second makes **one alloy** at the mixer entrance. Take the saved nugget by hand. The third grain replaces it and the fourth makes the second alloy.
+
 ### Fit the next pair
 
 Start with whichever job you want. A sawmill can supply a press, and a mill can supply a wash house. Keep the original line on water power with both funnels enabled. Open upgrades on the finished workshop’s original machine. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.
