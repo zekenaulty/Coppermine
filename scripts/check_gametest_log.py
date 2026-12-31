@@ -58,7 +58,8 @@ import production_benchmark as benchmark
 # #903 checks four legacy Millstone feedback and privacy paths.
 # #810 sends only Iron Fines from a mixed Crushing House barrel to the Wash House.
 # #810 sends loose Washed Iron Grain between two guarded Tier III workshops.
-MIN_REQUIRED = 2520
+# #810 runs both connections together and holds the second gravel batch at wash collection.
+MIN_REQUIRED = 2521
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

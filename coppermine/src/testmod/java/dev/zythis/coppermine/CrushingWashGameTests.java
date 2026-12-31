@@ -53,7 +53,7 @@ public final class CrushingWashGameTests {
             .thenExecute(() -> line.delivered(4)).thenExecute(line::collect).thenSucceed();
     }
 
-    private static final class Line {
+    static final class Line {
         final GameTestHelper h;
         final ServerLevel level;
         final ServerPlayer player;
@@ -67,16 +67,25 @@ public final class CrushingWashGameTests {
         final Map<Item, Integer> retained = new HashMap<>();
 
         Line(GameTestHelper h) {
+            this(h, WorkshopLot.of(WASH_HOUSE, h.absolutePos(new BlockPos(10, 1, 21)), Direction.NORTH),
+                VillageBoardGameTests.viewer(h.getLevel(), "Gravel"));
+            WorkshopPortsGameTests.fit(h, wash, plan);
+            var outlet = funnel(1);
+            outlet.policy.ghosts[0] = new ItemStack(grain);
+            outlet.changed();
+        }
+
+        // The joined line supplies its own already fitted Wash House and viewer.
+        Line(GameTestHelper h, WorkshopLot wash, ServerPlayer player) {
             this.h = h;
+            this.wash = wash;
+            this.player = player;
             level = h.getLevel();
-            player = VillageBoardGameTests.viewer(level, "Gravel");
             player.setGameMode(GameType.SURVIVAL);
             player.setShiftKeyDown(false);
-            wash = WorkshopLot.of(WASH_HOUSE, h.absolutePos(new BlockPos(10, 1, 21)), Direction.NORTH);
             crush = WorkshopLot.of(WHEEL_HOUSE, wash.local(4, 0, 11), Direction.WEST);
             h.assertFalse(crush.bounds().intersects(wash.bounds()), "overlapping workshops");
             CrushingHouseGameTests.build(h, crush);
-            WorkshopPortsGameTests.fit(h, wash, plan);
             // Level terrain under the path, including the street outside the wash entrance.
             for (int r = 1; r <= 2; r++) {
                 for (int d = -2; d <= 10; d++) {
@@ -84,9 +93,6 @@ public final class CrushingWashGameTests {
                     if (level.isEmptyBlock(ground)) level.setBlockAndUpdate(ground, Blocks.COBBLESTONE.defaultBlockState());
                 }
             }
-            var outlet = funnel(1);
-            outlet.policy.ghosts[0] = new ItemStack(grain);
-            outlet.changed();
             var area = new AABB(wash.local(-2, 0, 0)).minmax(new AABB(wash.local(6, 11, 17)));
             h.onEachTick(() -> h.assertTrue(level.getEntitiesOfClass(ItemEntity.class, area).isEmpty(), "spilled product"));
         }
@@ -105,7 +111,7 @@ public final class CrushingWashGameTests {
                 && wait.isEmpty(), "waiting for wash " + wait);
         }
 
-        void connect() {
+        void connectTap() {
             // The crusher checks clearance at inspection. Fit the rear tap afterwards, before filling the aisle.
             var feet = crush.local(0, 1, 3);
             var target = crush.local(2, 1, 2);
@@ -118,6 +124,10 @@ public final class CrushingWashGameTests {
                 && menu.setGhost(0, new ItemStack(iron), FluidStack.EMPTY)
                 && menu.clickMenuButton(player, ConduitMenu.EXTRACT), "cannot select Iron Fines");
             player.closeContainer();
+        }
+
+        void connect() {
+            connectTap();
             for (int d = 12; d >= 5; d--) {
                 var pos = wash.local(1, 1, d);
                 h.assertTrue(level.isEmptyBlock(pos), "obstructed conduit run " + d + " " + level.getBlockState(pos));

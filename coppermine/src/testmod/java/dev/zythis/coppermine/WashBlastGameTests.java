@@ -47,7 +47,7 @@ public final class WashBlastGameTests {
             }).thenSucceed();
     }
 
-    private static final class Line {
+    static final class Line {
         final GameTestHelper h;
         final ServerLevel level;
         final ServerPlayer player;
@@ -56,22 +56,28 @@ public final class WashBlastGameTests {
         final WorkshopPlan wet = WorkshopPlan.of(WASH_HOUSE, 3, "automatic");
         final Item iron = OreAssayMachineGameTests.grain("iron");
         final Item copper = OreAssayMachineGameTests.grain("copper");
+        final int approach;
         boolean connected;
 
         Line(GameTestHelper h) {
+            this(h, new BlockPos(10, 1, 21), -2);
+        }
+
+        Line(GameTestHelper h, BlockPos corner, int approach) {
+            this.approach = approach;
             this.h = h;
             level = h.getLevel();
             player = VillageBoardGameTests.viewer(level, "GrainRunner");
             player.setGameMode(GameType.SURVIVAL);
             player.setShiftKeyDown(false);
-            blast = WorkshopLot.of(BLAST_HOUSE, h.absolutePos(new BlockPos(10, 1, 21)), Direction.NORTH);
+            blast = WorkshopLot.of(BLAST_HOUSE, h.absolutePos(corner), Direction.NORTH);
             wash = WorkshopLot.of(WASH_HOUSE, blast.local(0, 0, 9), blast.forward());
             h.assertFalse(blast.bounds().intersects(wash.bounds()), "overlapping workshops");
             // Stage the finished drawings, level approach and ordinary Tier III sample filters.
             WorkshopPortsGameTests.fit(h, blast, hot);
             WorkshopPortsGameTests.fit(h, wash, wet);
             for (int right = 1; right <= 2; right++) {
-                for (int d = -2; d < 9; d++) {
+                for (int d = approach; d < 9; d++) {
                     var ground = blast.local(right, 0, d);
                     if (level.isEmptyBlock(ground)) level.setBlockAndUpdate(ground, Blocks.COBBLESTONE.defaultBlockState());
                 }
@@ -199,7 +205,7 @@ public final class WashBlastGameTests {
             open(9, 9, ItemStack.EMPTY);
             h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getContainer() == barrel(9), "wash barrel blocked");
             player.closeContainer();
-            open(-2, 0, ItemStack.EMPTY);
+            open(approach, 0, ItemStack.EMPTY);
             h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getContainer() == barrel(0), "blast collection blocked");
             player.containerMenu.clicked(0, 0, ClickType.QUICK_MOVE, player);
             h.assertTrue(barrel(0).isEmpty() && player.getInventory().countItem(Items.IRON_NUGGET) == 4, "wrong collection");
