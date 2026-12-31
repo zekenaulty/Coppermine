@@ -1,0 +1,13 @@
+{
+  "resource": "minecraft:map/decorations/red_banner",
+  "kind": "reviewed_icon",
+  "recipe": "ed087f29bc7d35b2ace33ffa1e1d4024c7106059db5d3427b2f1900fe9f2f296",
+  "material": "74b1502ee39a1389bc3f49cac47e5f4f06e6b610ffdb38d276d4c16c96a756e7",
+  "cell": 2,
+  "source": "57709f41b96cd58895fb190b4bdde84f069b63b3158d93107938992120b4fc8f",
+  "sizes": {
+    "16": "d8e41217ec42613828283ebbed30baaff717835877fb4023ccaaf1902ec0edc0",
+    "32": "7b095aa734ae1f1c45c5c5b85f96a684c9d0f2f7b005737b6f30a1ad22dd971c",
+    "64": "264047f3e36de6b3722fff9de96d09a90ffd1ca8e94fee0a275c4042cabb915a"
+  }
+}

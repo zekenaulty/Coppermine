@@ -1,0 +1,13 @@
+{
+  "resource": "minecraft:map/decorations/blue_banner",
+  "kind": "reviewed_icon",
+  "recipe": "ed087f29bc7d35b2ace33ffa1e1d4024c7106059db5d3427b2f1900fe9f2f296",
+  "material": "74b1502ee39a1389bc3f49cac47e5f4f06e6b610ffdb38d276d4c16c96a756e7",
+  "cell": 3,
+  "source": "2b083eca05bc576e071665654d4bb0c076b9d90bae97c513f055aaa64e252a99",
+  "sizes": {
+    "16": "b84c11313a960205051a450432a221bd86dd5d54c01fb4ad8df70bd609b318ee",
+    "32": "b400c7d0428746da03a51889a2b46912e1510b502a737be404f627a08fc0f282",
+    "64": "8255effc2526c508eacc5b2e34a3304e7562fa8dca87f683b649dc8c9d0cd779"
+  }
+}

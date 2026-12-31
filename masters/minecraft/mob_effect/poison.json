@@ -1,0 +1,14 @@
+{
+  "resource": "minecraft:mob_effect/poison",
+  "kind": "reviewed_icon",
+  "recipe": "1c6fb25066b5bdd302fc538231470333ffa94cc034764d04fe450820b5c6bdfb",
+  "style": "copper-canvas",
+  "cell": 1,
+  "source": "9645e52d3ba82d4aea34eb57e6852a0c1d54478b3ef2c28e9670408f55c268e4",
+  "material": "74b1502ee39a1389bc3f49cac47e5f4f06e6b610ffdb38d276d4c16c96a756e7",
+  "sizes": {
+    "32": "5f43ad5ceaeb0050b10412d47865a327809fca5ac5714252d97d14c4385b573a",
+    "64": "64821a23c803a40e34ff9dd50c9054857f0d92758dc6eace2f345f3121fb6fc3"
+  },
+  "plate": "31617c579a4ac963b06f72e7fb4ead488c44e93dc91493cfec90e0fceacc0423"
+}

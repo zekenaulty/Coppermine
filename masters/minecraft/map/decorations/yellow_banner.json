@@ -1,0 +1,14 @@
+{
+  "resource": "minecraft:map/decorations/yellow_banner",
+  "kind": "reviewed_icon",
+  "recipe": "9a4b390e96ae206291a80105e1091911a169a85bf96955209eb6fab08b1812e5",
+  "material": "bbef78e326819be7b24ec69d9346b7f3f3c4cb5f65e1c0a34b82fdb6375bcd33",
+  "cell": 2,
+  "source": "35fbdf2cc91225798508acd8e89d6d6eac35fa6cfd3fb3bc3a0e4c0dfe760bc8",
+  "sizes": {
+    "16": "e712f88abfbfdec7fc6244516c38d4e8592ab33c483726bac6cf5f9892e68834",
+    "32": "d78633089ffdcebeccb74c5de5bcb8f7d8f99633f87a5108c5bccf51df69846f",
+    "64": "96d7bfd934185f9ea1a72d6ceeca10b2e751ececaad47a1b6d9bb9bbd82e118d"
+  },
+  "plate": "e4a84d9c06b2227488cf896bd0611ac600c56e26eeb3c6729d6977d1ff090fa3"
+}

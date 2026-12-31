@@ -1,0 +1,14 @@
+{
+  "resource": "minecraft:map/decorations/orange_banner",
+  "kind": "reviewed_icon",
+  "recipe": "9a4b390e96ae206291a80105e1091911a169a85bf96955209eb6fab08b1812e5",
+  "material": "bbef78e326819be7b24ec69d9346b7f3f3c4cb5f65e1c0a34b82fdb6375bcd33",
+  "cell": 3,
+  "source": "09320e04f5f61369be0b107be6db752ccc26f8eac8715e78f33e62a5dc3300fb",
+  "sizes": {
+    "16": "82d68c85f959df2a4941b39c874a70d707b15c585780f43cafd89fadb3336eb0",
+    "32": "7c942a6c9449a294b338ed3238c908ba9dc73e22140af9055bc227b707af9838",
+    "64": "694130e09106a00468d3ed4dc42f4386f1e73167c1c6bbb5542806d31b28ce7c"
+  },
+  "plate": "b27a62720e445f352d70b525eda44a96f757df2c3366b72376177227d7693c55"
+}
