@@ -44,8 +44,15 @@ Running notes for [#506](https://github.com/zekenaulty/Coppermine/issues/506), k
 - The generated records still described a picture of a cog and added alloy; the generator itself had flagged that the sprite is mostly wood. The hand edit naming each region did the work.
 - The small cog's texture has an 8×8 patch no model samples. It was left magenta and refilled, and never shows in game.
 
+**Follow-up [#893](https://github.com/zekenaulty/Coppermine/issues/893#issuecomment-8240250919)**
+
+The corrected atlas still put a continuous bright line around the small gear's teeth. Check where the model cuts through the paint. A worn highlight can look like a clipped border when four bars reuse it. In both small models the perpendicular bar turns its broad faces 90°. Follow the grain through that turn, inspect the end grain from both sides and look between the teeth for the exposed plate edge. Keep the intentional square hub border as a control.
+
+From `scripts`, run `python -m art.cog_faces MODEL.json BEFORE.png AFTER.png` for both Create models (`block/cogwheel` and `block/cogwheel_shaftless`). Use the provider model and the actual packed atlas at each tier. Check half-unit bounds before rounding. The tool checks 28 UV assignments and compares 48 paired bar edges in physical order. Some spans are hidden. Do not choose artwork from a colour cutoff or the mean alone.
+
+To distinguish painted trim from filtering, replace the surroundings of a single island with its own replicated boundary in a scratch copy, then repeat the same reduction and sharpening. Here the bright stroke survived, but the green cast weakened. The [comparison](https://github.com/zekenaulty/Coppermine/issues/893#issuecomment-8240131262) led to a local wood extension and separate reduction of four islands. The packer applies it only to the pinned guided painting at 16×, 32× and 64×. A new painting needs its own visual check. The ordinary 128× output remains unqualified. Confirm stopped and turning views in game.
+
 **Open:**
-- **UV rotation:** a face with `rotation: 90` turns its strip in game, so "grain along the strip" in the atlas becomes grain across it on the model. The region list could note rotated regions.
 - **Unnamed elements:** these appear as "part". Their meaning has to come from the description.
 - **A machinery default:** if the cogs come out right, regions may become the default for guided machinery faces. The pole (17 regions) and the press side would benefit.
 

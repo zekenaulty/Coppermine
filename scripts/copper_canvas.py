@@ -38,7 +38,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from art import banner_cloth, boat_planks, canvas, chest_interior, creature_materials, material_entities, fire_family, campfire_logs, sheet_patches, potion_fluid, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
 from art import approved_icons, approved_items, approved_repairs, item_contours, model_sheets
 from art.descriptions import Art, sha
-from art import melon
+from art import melon, small_cog
 import canvas_portal
 import canvas_item_sheet as items
 
@@ -3025,12 +3025,15 @@ def pack(args):
     if args.only and model_sheets.WARM in sheets:
         args.only = sorted(set(args.only) | {model_sheets.PREFIX + model_sheets.WARM,
                                             model_sheets.PREFIX + model_sheets.COLD})
+    cog_master = None
     fresh_stills = set()
     plates = approved_repairs.selected(library, sources, args.size, args.only)
     native = {}
     procedural = set()
     for record, path in masters(library, args.only):
         resource = record["resource"]
+        if resource == small_cog.NAME:
+            cog_master = small_cog.selected(record, path, sources, args.size)
         expected = checked_item_master(resource, path, record, sources, args.size, library)
         if expected is not None:
             if (out / Sources.entry(resource, suffix=".png.mcmeta")).exists():
@@ -3383,6 +3386,11 @@ def pack(args):
     if plates:
         print(f"{len(plates)} native repairs verified at {args.size}px")
     completed = model_sheets.complete(sheets, out, sources, args.size, fresh_stills)
+    if cog_master is not None:
+        cog = out / Sources.entry(small_cog.NAME)
+        if small_cog.NAME not in fresh_stills or cog.with_suffix(".png.mcmeta").exists():
+            raise ValueError("Expected a fresh static small cog")
+        completed[small_cog.NAME] = small_cog.finish(cog_master, cog.read_bytes(), args.size)
     if completed.keys() & native.keys():
         raise ValueError("Conflicting native and model sheet repairs")
     native.update(completed)
@@ -3424,6 +3432,9 @@ def pack(args):
     approved_icons.check_output(out, Sources.entry, expected_icons,
                                 None if getattr(args, "zip", None) else args.only)
     if getattr(args, "zip", None):
+        cog = out / Sources.entry(small_cog.NAME)
+        if small_cog.NAME not in fresh_stills and (cog.exists() or cog.with_suffix(".png.mcmeta").exists()):
+            raise ValueError("Stale small cog in ZIP folder. Rebuild it or use a fresh folder.")
         # The four static consumers cannot carry metadata. A leftover sheet has
         # no proof of edition or style, even when no reviewed repair applies.
         # Fresh ordinary 128px and alternate-style stills keep their own bytes.
