@@ -408,7 +408,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/foldstone_grain",
-          "title": "Hand-sift cobblestone, sand or gravel until you catch 1 Foldstone Grain"
+          "title": "Hand-sift 4 cobblestone, sand or gravel for your first Foldstone Grain"
         }
       ],
       "facts": ["coppermine:quarry/foldstone_grain"],

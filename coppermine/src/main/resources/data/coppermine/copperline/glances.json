@@ -82,7 +82,7 @@
   "06FD7FC8832ACC72": {
     "needs": [
       {
-        "title": "Run a Millstone you placed yourself",
+        "title": "Run a Millstone you placed, then pick up an item",
         "advancement": "coppermine:assay/mill_batch",
         "criteria": [
           "mill_credited"

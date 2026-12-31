@@ -5,7 +5,7 @@ python tools/mcbotty/scenarios/quest_actions.py --game-dir runs/qa-client-NAME -
 Start a fresh disposable client at the title, 1280x720. Repeat with guiScale:3 in options.txt and --cards-only.
 Run it on the old jar and the new one with separate evidence folders to compare.
 
-It drives The Shed with Two Wheels with a real Millstone. A placeholder mill with no owner, like a village's, must
+It drives The Shed with Two Wheels with a real Millstone. A mill with no recorded owner must
 not earn Create's credit. Nine fines finish one half while the card is open. A mill the player places, feeds and
 empties by hand finishes the other half. Then it frames compound, machine, crafting and non-item cards.
 report.json holds the server's own criteria after each step. The bridge can't read FTB's card, so read the frames:

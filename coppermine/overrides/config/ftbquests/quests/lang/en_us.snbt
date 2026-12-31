@@ -642,7 +642,7 @@
     "",
     "",
     "“The old crushing shed still has both wheels,” Ada wrote. “Bring me a mill sample big enough to weigh. I’ll put your name on the pair.”",
-    "Place and run your own Millstone to earn Create’s milling advancement. Collect nine iron fines in one stack or one dry iron pile. Nine dug gravel need just one pass each. A steadily driven mill can work through them while you build the wash stand.",
+    "Place and run your own Millstone to earn Create’s milling advancement. Your next inventory change records that credit. Existing stock counts, including fines from a village mill. Hold nine Iron Fines in one stack or one Pile of Iron Fines. Nine dug gravel need just one pass each. A steadily driven mill can work through them while you build the wash stand.",
     "Claim two Crushing Wheels on this card, once per team. For another pair, Create’s recipe uses 21 powered Mechanical Crafters in the shape shown in JEI, with 16 andesite alloy, four planks and one stone (on Expert and Extreme, check JEI for the Mechanical Crafter’s industrial parts). One craft makes both wheels. At 8 RPM the 21 crafters draw 336 SU and a small water wheel supplies 256, so power them with two."
   ],
   "reward.1EB5B3F20484169E.title": "The shed’s matched pair",
@@ -1193,7 +1193,7 @@
   "quest.5B252C593E313DDC.title": "Two threads, one Foldstone Grain",
   "quest.5B252C593E313DDC.quest_subtitle": "A fitting for the Work Belt",
   "quest.5B252C593E313DDC.quest_desc": [
-    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Hand-sift cobblestone, sand or gravel until you catch 1 Foldstone Grain.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Hand-sift 4 cobblestone, sand or gravel for your first Foldstone Grain.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Earned by doing it: \", \"color\": \"yellow\", \"bold\": true}, {\"text\": \"Four copper nuggets toward a Work Belt, delivered automatically on your first personal find.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"One grain makes a permanent workshop socket for a Work Belt.\"}]}",
     "",
@@ -1204,7 +1204,7 @@
     "At a placed Project Table, put the Work Belt and fitting in Equipment. Take the belt to install its permanent socket. Fit a spare Project Table next.",
     "Each player can make this find by hand. Use a mesh on flowing water with four matching cobblestone, sand or gravel in your offhand. A gift or a teammate’s discovery leaves your own find to you. If your belt and inventory are full, Ada keeps the copper until you make room."
   ],
-  "task.6FEEB06C9293C8C0.title": "Hand-sift cobblestone, sand or gravel until you catch 1 Foldstone Grain",
+  "task.6FEEB06C9293C8C0.title": "Hand-sift 4 cobblestone, sand or gravel for your first Foldstone Grain",
   "quest.35CACCA8DFA659DF.title": "The copper streak",
   "quest.35CACCA8DFA659DF.quest_subtitle": "Read the Shaft after a mixed ore batch",
   "quest.35CACCA8DFA659DF.quest_desc": [
@@ -1806,7 +1806,7 @@
     "",
     "Keep one Project Table placed. Bring a second one to Equipment with the socketed belt, then take the result. You can also hold the belt in your offhand and crouch-use the spare table on the placed one.",
     "An Advanced Refinery can go straight into the socket with Toolmaking. Keep the same socket when upgrading.",
-    "A gifted fitting works too. To find a grain yourself, hold four cobblestone in your offhand and use a mesh on flowing water."
+    "A gifted fitting works too. For your first grain in Survival, hold four cobblestone, four sand or four gravel in your offhand and use a mesh on flowing water. For another grain, crouch and sift four cobblestone the same way."
   ],
   "task.7C8B83209ABCAF23.title": "Fit a Stabilized Foldstone Fitting to a Work Belt at a Project Table",
   "quest.7121C2B65FFB5939.title": "The bench comes along",

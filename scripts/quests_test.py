@@ -193,6 +193,7 @@ class Authoring(unittest.TestCase):
         for profile, (files, _) in quests.compile_bundles(chapters).items():
             line = json.loads(json.loads(files["lang/en_us.snbt"])[f"quest.{ident}.quest_desc"][0])
             self.assertEqual("".join(part["text"] for part in line["extra"]), "Do: Mill gravel to collect 9 Iron Fines.", profile)
+            self.assertIn("Existing stock counts", " ".join(json.loads(files["lang/en_us.snbt"])[f"quest.{ident}.quest_desc"]))
         needs = json.loads(quests.glance_index(chapters))[ident]["needs"]
         self.assertEqual([n["criteria"] for n in needs], [["mill_credited"], ["held_nine_together", "held_dry_pile"]])
         self.assertEqual({n["advancement"] for n in needs}, {"coppermine:assay/mill_batch"})
@@ -319,9 +320,15 @@ class Authoring(unittest.TestCase):
                     self.assertNotIn("rewards", node)
                     self.assertEqual([t["advancement"] for t in node["tasks"]], [fact])
                     self.assertEqual(next(p["requires"] for p in pages if p["id"] == key), [fact])
+                    description = lang[f"quest.{ident}.quest_desc"]
+                    text = json.dumps(description)
+                    if name == "belt_socket":
+                        self.assertIn("first grain", text)
+                        self.assertIn("another grain", text)
                     if name == "foldstone_grain":
                         self.assertIn("Foldstone Grain", lang[f"quest.{ident}.title"])
-                        text = json.dumps(lang[f"quest.{ident}.quest_desc"])
+                        action = "".join(part["text"] for part in json.loads(description[0])["extra"])
+                        self.assertEqual(action, "Do: Hand-sift 4 cobblestone, sand or gravel for your first Foldstone Grain.")
                         self.assertIn("Four copper nuggets", text)
                         self.assertIn("Stabilized Foldstone Fitting", text)
                         self.assertIn("Crouch and rinse four cobblestone", text)

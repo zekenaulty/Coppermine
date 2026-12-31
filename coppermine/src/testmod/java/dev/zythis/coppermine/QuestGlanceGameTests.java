@@ -106,11 +106,12 @@ public final class QuestGlanceGameTests {
         var weigher = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(), "Weigher"));
         h.assertTrue(QuestGlance.read(team, card, miller.getUUID()).needs().isEmpty(), "a locked card must name its prerequisite instead");
         card.streamDependencies().forEach(q -> team.setCompleted(q.id, new Date()));
-        h.assertTrue(line(team, card, miller).equals("Your progress 0/2\nStill needed: Run a Millstone you placed yourself"
+        h.assertTrue(line(team, card, miller).equals("Your progress 0/2\nStill needed: Run a Millstone you placed, then pick up an item"
             + "\nStill needed: Hold 9 Iron Fines in one stack, or 1 Pile of Iron Fines"), "wrong start: " + line(team, card, miller));
 
         // Create's credit alone, then any inventory change.
         miller.getAdvancements().award(h.getLevel().getServer().getAdvancements().get(ResourceLocation.parse("create:millstone")), "0");
+        h.assertTrue(QuestGlance.met(miller, card.id) == 0, "Create credit displayed before inventory changed");
         hold(miller, "coppermine:iron_fines", 8);
         h.assertTrue(QuestGlance.met(miller, card.id) == 1, "eight fines or the mill credit was misread");
         // Fines alone. The stock's origin does not matter, and a teammate's half stays the teammate's.
@@ -121,6 +122,17 @@ public final class QuestGlanceGameTests {
 
         hold(miller, "coppermine:iron_fines", 9);
         h.assertTrue(QuestGlance.met(miller, card.id) == 3 && Copperline.has(miller, "assay/mill_batch"), "both halves must finish the task");
+        // A later pickup can register existing mill credit after a previously weighed sample was spent.
+        var collector = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(), "Collector"));
+        hold(collector, "coppermine:iron_fines_pile", 1);
+        collector.getInventory().removeItemNoUpdate(9);
+        collector.getAdvancements().award(h.getLevel().getServer().getAdvancements().get(ResourceLocation.parse("create:millstone")), "0");
+        h.assertTrue(QuestGlance.met(collector, card.id) == 2 && !Copperline.has(collector, "assay/mill_batch"),
+            "spent pile lost its credit or the pending mill credit counted early");
+        hold(collector, "coppermine:iron_fines", 1);
+        h.assertTrue(QuestGlance.met(collector, card.id) == 3 && Copperline.has(collector, "assay/mill_batch"),
+            "pickup did not register existing mill credit alongside a past sample");
+
         team.setCompleted(card.id, new Date());
         h.assertTrue(line(team, card, weigher).startsWith("Team complete") && !line(team, card, weigher).contains("needed"),
             "a finished team still sees requirements");
