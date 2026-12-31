@@ -95,9 +95,9 @@ public final class WaterMillPlan {
         if ("Gvsw".indexOf(cell.symbol()) >= 0 && actual.is(cell.sample().getBlock())) return "";
         return switch (cell.symbol()) {
             case 'A', 'f' -> "";
-            case 'F' -> "Floor block";
+            // The minimum bill is always a floor. The local guide explains optional Basin heat.
+            case 'F', 'Z' -> "Floor block";
             case 'Q' -> "Depot or Basin";
-            case 'Z' -> "Floor or sealed heater";
             case 'P' -> "Post";
             case 'R' -> "Roof block";
             case 'G' -> "Cogwheel";
@@ -185,8 +185,7 @@ public final class WaterMillPlan {
                     }
                 }
             } else if (cell.symbol() != 'Z' || !"keep".equals(row.getString("State"))) {
-                row.putString("Item", cell.symbol() == 'Z' && com.simibubi.create.AllBlocks.DEPOT.has(level.getBlockState(pos.above()))
-                    ? "Floor block" : cost(cell, state));
+                row.putString("Item", cost(cell, state));
             }
             report.add(row);
         }

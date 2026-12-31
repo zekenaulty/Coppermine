@@ -311,6 +311,8 @@ final class WorkshopInstructions {
         if (top) add(out, "Place the " + golem + " Golem left of the same Project Table, facing right.");
         else add(out, "Set a Project Table in the rear bay. Place the " + golem + " Golem behind it facing the table.");
         add(out, "Fit an Advanced Compact Water Mill to the new golem's rear shaft. Set 64 RPM.");
+        if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE)
+            add(out, "For heated jobs, fit a separate heater below the Project Table or the working golem. The front Basin heats only its own batch.");
         if (family == VillageBlueprint.SAWMILL && !top)
             add(out, "From the door, put a Tree Pot right of the Gardener. Add dirt and water.");
         add(out, "Optional first order");
