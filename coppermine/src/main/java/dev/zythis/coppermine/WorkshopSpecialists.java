@@ -120,7 +120,11 @@ final class WorkshopSpecialists {
         var branch = site.record.getString("Branch");
         if (!WorkshopPlan.valid(site.family, 5, branch)) return false;
         // Includes unloaded cells, blast guards, actual shaft, water and crew links.
-        return WorkshopTrial.check(level, site.lot, WorkshopPlan.of(site.family, 5, branch, site.lot.floorMill()), false).isEmpty();
+        // Mill tower sockets stay put when the front line moves between raised and floor layouts.
+        var lot = site.lot;
+        if (site.family == VillageBlueprint.MILL_HOUSE && lot.floorMill() != WorkshopLot.floorMill(site.record))
+            lot = WorkshopLot.of(site.family, lot.ground(), lot.forward(), WorkshopLot.floorMill(site.record));
+        return WorkshopTrial.check(level, lot, WorkshopPlan.of(site.family, 5, branch, lot.floorMill()), false).isEmpty();
     }
 
     static boolean standardRoll(List<ProcessingOutput> results, net.minecraft.resources.ResourceLocation product) {

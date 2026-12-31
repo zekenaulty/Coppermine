@@ -262,9 +262,13 @@ public class Copperline {
             || (s.is(IntegrationContent.STATION_ITEM.get()) && block.is(Blocks.BARREL) && rod(l,at));
     }
     static void rightClick(PlayerInteractEvent.RightClickBlock e) {
-        if (e.getHand()!=InteractionHand.MAIN_HAND || !e.getEntity().isShiftKeyDown()
-                || (OmniTool.is(e.getItemStack()) && OmniWrench.ctrlDown(e.getEntity()))
-                || e.getUseBlock()==TriState.FALSE || e.getUseItem()==TriState.FALSE || !relevant(e.getLevel(),e.getPos(),e.getItemStack())) return;
+        if (e.getHand()!=InteractionHand.MAIN_HAND || e.getUseBlock()==TriState.FALSE || e.getUseItem()==TriState.FALSE) return;
+        if (!e.getEntity().isShiftKeyDown()) {
+            if (e.getEntity() instanceof ServerPlayer p) MillRecovery.use(p, e.getPos());
+            return;
+        }
+        if ((OmniTool.is(e.getItemStack()) && OmniWrench.ctrlDown(e.getEntity()))
+                || !relevant(e.getLevel(),e.getPos(),e.getItemStack())) return;
         // A selected companion owns the next Omni-Tool assignment. Do not register the table as a station first.
         if (e.getEntity() instanceof ServerPlayer selecting && OmniTool.is(e.getItemStack())
                 && CompanionWork.selected(selecting) != null) return;
@@ -277,6 +281,7 @@ public class Copperline {
         ServerLevel l=p.serverLevel();
         if (!l.hasChunkAt(at) || !canUse(p,at,hand)) {say(p,"You cannot work on that block here.");return;}
         ItemStack s=p.getItemInHand(hand);
+        if (MillUpgrade.tool(s) && !MillRecovery.use(p, at)) return;
         if (MillUpgrade.machine(l.getBlockState(at)) && (s.is(Items.BOOK)
                 || MillUpgrade.tool(s) && !MillUpgrade.registered(l, at).isEmpty())) {
             // A mill inspection still reads both lessons, including for a visitor who cannot upgrade.

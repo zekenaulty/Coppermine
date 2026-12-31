@@ -32,7 +32,7 @@ public final class WorkshopMillTowerGameTests {
         trial(h, Direction.NORTH, true);
     }
 
-    private static void extend(GameTestHelper h, WorkshopLot lot, WorkshopPlan plan) {
+    static void extend(GameTestHelper h, WorkshopLot lot, WorkshopPlan plan) {
         var level = h.getLevel();
         var cells = plan.plan().oriented(lot.forward());
         for (var cell : cells) {

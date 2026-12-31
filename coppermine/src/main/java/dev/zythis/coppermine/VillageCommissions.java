@@ -117,6 +117,7 @@ final class VillageCommissions {
                     catch (IllegalArgumentException invalid) { /* Ignore an unreadable entry. */ }
                 });
         }
+        final MillRecovery mills = new MillRecovery();
         final WorkshopSpecialists specialists = new WorkshopSpecialists();
         private final java.util.Map<Long, String> byStart = new java.util.HashMap<>();
         private final Set<String> unlinked = new java.util.HashSet<>();
@@ -139,7 +140,7 @@ final class VillageCommissions {
             else for (var id : registry.villages.getAllKeys())
                 CompletedBuilding.recover(registry.structures, id, registry.site(id).getCompound("Plots"));
             for (String key : registry.workshops.getAllKeys())
-                registry.specialists.index(key, registry.workshops.getCompound(key));
+                registry.index(key, registry.workshops.getCompound(key));
             return registry;
         }
 
@@ -269,8 +270,13 @@ final class VillageCommissions {
         void establish(UUID id, CompoundTag data) {
             if (workshops.contains(id.toString())) return;
             workshops.put(id.toString(), data);
-            specialists.index(id.toString(), data);
+            index(id.toString(), data);
             setDirty();
+        }
+
+        private void index(String key, CompoundTag data) {
+            specialists.index(key, data);
+            mills.index(key, data);
         }
 
         boolean overlaps(Set<Long> positions) {

@@ -134,11 +134,21 @@ public final class MillUpgrade {
         return "Raised layout. Restore the Millstone at " + raised.toShortString() + " with the Hand Crank below.";
     }
 
-    private static boolean matchesLot(CompoundTag record, WorkshopLot lot) {
+    static boolean matchesLot(CompoundTag record, WorkshopLot lot) {
         var box = lot.bounds();
         return record.getLong("Entrance") == lot.local(WorkshopLot.ENTRY, 0, 0).asLong()
             && record.getLong("Min") == BlockPos.asLong(box.minX(), box.minY(), box.minZ())
             && record.getLong("Max") == BlockPos.asLong(box.maxX(), box.maxY(), box.maxZ());
+    }
+
+    static boolean matchesGuide(WorkshopLot lot, VillageBlueprint family, CompoundTag record, CompoundTag ticket) {
+        var target = WorkshopPlan.read(ticket);
+        return ticket.hasUUID("BuildingId") && record.getUUID("BuildingId").equals(ticket.getUUID("BuildingId"))
+            && ticket.hasUUID("Copy") && record.getString("Dimension").equals(ticket.getString("Dimension"))
+            && ticket.contains("Ground", Tag.TAG_LONG) && lot.ground().equals(Blueprints.ground(ticket))
+            && lot.forward().getName().equals(ticket.getString("Facing")) && ticket.getInt("LayoutVersion") == lot.version()
+            && target != null && target.family() == family && target.stage() == record.getInt("Stage") + 1
+            && (record.getInt("Stage") != 4 || target.branch().equals(record.getString("Branch")));
     }
 
     private static Site resolve(ServerPlayer player, BlockPos stone, String selected, BuildingSession.Door door) {
@@ -182,13 +192,9 @@ public final class MillUpgrade {
         };
         WorkshopPlan target = WorkshopPlan.of(family, Math.min(current + 1, 5), path, lot.floorMill());
         if (!ticket.isEmpty()) {
-            target = WorkshopPlan.read(ticket);
-            if (!ticket.hasUUID("BuildingId") || !id.equals(ticket.getUUID("BuildingId")) || !ticket.hasUUID("Copy")
-                    || !dimension(player).equals(ticket.getString("Dimension")) || !lot.ground().equals(Blueprints.ground(ticket))
-                    || !lot.forward().getName().equals(ticket.getString("Facing")) || ticket.getInt("LayoutVersion") != lot.version()
-                    || target == null || target.family() != family || target.stage() != current + 1
-                    || current == 4 && !target.branch().equals(branch))
+            if (!matchesGuide(lot, family, record, ticket))
                 return reject(player, "Return to the selected workshop or use /coppermine village board recover.");
+            target = WorkshopPlan.read(ticket);
         }
         var area = lot.accessible(player, false);
         if (area == null) return null;
@@ -199,6 +205,11 @@ public final class MillUpgrade {
     static CompoundTag open(ServerPlayer player, BlockPos stone) { return open(player, stone, ""); }
 
     static CompoundTag open(ServerPlayer player, BlockPos stone, String branch) {
+        if ((player.getMainHandItem().is(Items.BOOK) || tool(player.getMainHandItem())) && !MillRecovery.use(player, stone)) {
+            dismiss(player);
+            BuildingSession.dismiss(player);
+            return new CompoundTag();
+        }
         return visit(player, stone, branch, null, false);
     }
 
