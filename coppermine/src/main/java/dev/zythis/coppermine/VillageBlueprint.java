@@ -151,7 +151,7 @@ enum VillageBlueprint {
             case 'O' -> hot ? "soul sand bed" : "farmland · till dirt with a hoe";
             case 'W' -> hot ? "soul sand in the centre" : "water source in the centre";
             case 'C' -> hot ? "mature Nether wart above soul sand" : "ripe crop above farmland";
-            case 'B' -> "barrel";
+            case 'B' -> "barrel (ordinary or upgraded)";
             case 'D' -> "Create Depot";
             case 'Q' -> "Depot for sheets or Basin for compacting";
             case 'Z' -> "Floor, Solar Heat Receiver, Solar Hearth or fueled Blaze Burner";
@@ -230,7 +230,7 @@ enum VillageBlueprint {
                 && level.getBlockState(pos.below()).is(Blocks.SOUL_SAND)
                 : state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state)
                 && level.getBlockState(pos.below()).is(Blocks.FARMLAND);
-            case 'B' -> state.is(Blocks.BARREL);
+            case 'B' -> WorkshopStorage.barrel(state);
             case 'D', 'M', 'V', 'I' -> state.is(expected.getBlock());
             case 'U' -> !hot && state.is(Blocks.WATER) && state.getFluidState().isSource();
             case 'T', 'J', 'E' -> state.equals(expected);

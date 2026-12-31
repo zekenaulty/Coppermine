@@ -175,7 +175,8 @@ public final class WaterMillPlan {
                         for (var block : cell.alternatives())
                             options.add(net.minecraft.nbt.StringTag.valueOf(block.getDescriptionId()));
                         row.put("Alternatives", options);
-                        if (!(cell.sample().getBlock() instanceof CompactWaterMillBlock)) {
+                        if (!(cell.sample().getBlock() instanceof CompactWaterMillBlock)
+                                && !cell.sample().is(Blocks.BARREL) && !cell.sample().is(Blocks.CHEST)) {
                             // Grilles list iron bars first, roof slopes list a local solid block last.
                             var local = cell.sample().is(Blocks.WAXED_COPPER_GRATE)
                                 ? cell.alternatives().getFirst() : cell.alternatives().getLast();

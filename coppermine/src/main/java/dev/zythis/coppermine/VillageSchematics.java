@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 /** A versioned asset has one address, layout and production checklist across all consumers. */
 public final class VillageSchematics {
-    public record Cell(BlockPos offset, ResourceLocation block, Map<String, String> properties) {
+    public record Cell(BlockPos offset, ResourceLocation block, Map<String, String> properties, boolean workshopStorage) {
         BlockState state() {
             var blockType = BuiltInRegistries.BLOCK.getOptional(block).orElseThrow(
                 () -> new IllegalStateException("Unknown schematic block " + block));
@@ -39,9 +39,10 @@ public final class VillageSchematics {
         }
 
         boolean matches(net.minecraft.world.level.Level level, BlockPos origin, Rotation rotation) {
-            var actual = level.getBlockState(at(origin, offset, rotation));
+            var pos = at(origin, offset, rotation);
             var expected = state().rotate(rotation);
-            return VillageSchematics.matches(actual, expected, properties.keySet());
+            if (workshopStorage) return WorkshopStorage.fits(level, pos, expected, properties.keySet());
+            return VillageSchematics.matches(level.getBlockState(pos), expected, properties.keySet());
         }
     }
 
@@ -149,12 +150,20 @@ public final class VillageSchematics {
             var result = new LinkedHashMap<String, Plan>();
             for (var value : root.getAsJsonArray("schematics")) {
                 var entry = value.getAsJsonObject();
+                // Keep historic contracts, non-production buildings and signed delivery addresses exact.
+                boolean workshop = !resource.equals("schematic_dictionary_legacy_v1.json")
+                    && !entry.getAsJsonArray("proof").isEmpty();
+                var dropoff = entry.get("dropoff").isJsonNull() ? null : pos(entry, "dropoff");
                 var cells = entry.getAsJsonArray("cells").asList().stream().map(raw -> {
                     var cell = raw.getAsJsonObject();
                     var properties = new LinkedHashMap<String, String>();
                     cell.getAsJsonObject("state").entrySet().forEach(pair ->
                         properties.put(pair.getKey(), pair.getValue().getAsString()));
-                    return new Cell(pos(cell, "at"), ResourceLocation.parse(cell.get("block").getAsString()), Map.copyOf(properties));
+                    var offset = pos(cell, "at");
+                    var block = ResourceLocation.parse(cell.get("block").getAsString());
+                    boolean storage = workshop && !offset.equals(dropoff) && (block.equals(ResourceLocation.withDefaultNamespace("barrel"))
+                        || block.equals(ResourceLocation.withDefaultNamespace("chest")));
+                    return new Cell(offset, block, Map.copyOf(properties), storage);
                 }).toList();
                 var proof = entry.getAsJsonArray("proof").asList().stream().map(raw -> {
                     var step = raw.getAsJsonObject();
@@ -163,7 +172,7 @@ public final class VillageSchematics {
                 var id = entry.get("id").getAsString();
                 var plan = new Plan(id, entry.get("title").getAsString(), entry.get("district").getAsString(),
                     ResourceLocation.parse(entry.get("template").getAsString()), pos(entry, "size"), cells, proof,
-                    entry.get("dropoff").isJsonNull() ? null : pos(entry, "dropoff"));
+                    dropoff);
                 if (result.put(id, plan) != null) throw new IllegalStateException("Duplicate schematic " + id);
             }
             return java.util.Collections.unmodifiableMap(result);

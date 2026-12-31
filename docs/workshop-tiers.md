@@ -113,6 +113,8 @@ The other five starter drives run at 8 RPM. Check that a cut log travels to the 
 
 ## III · Ship a batch
 
+**Need more room?** Place a [larger barrel](tiered-storage.md) at either port or use a matching upgrade kit on the barrel in place. Copper holds 45 stacks instead of 27. Keep the funnels and their filters. If the outlet fills, clear a slot and let the waiting batch through. The next upgrade keeps your barrels. Leave the crew’s Project Table in place.
+
 Keep the flat roof under the new lit gable. Run two rows of bottom stairs up each slope, rising toward the ridge. Put lights behind the two street-facing grille positions. At a mill you can fill both with solid oak planks or fit iron bars or copper grilles. Solid blocks also work in place of the stair courses. **Island** counts local materials by default. Choose **Style** to see the illustrated design. Switch back and forth without changing the building. Hover over a square to see **Also fits** for local materials. For example, oak can replace the spruce posts and dark oak planks. Use glowstone in place of shroomlights, polished andesite and stone bricks for the prismarine roof, and ordinary fired bricks for red nether bricks or waxed cut copper. The plan accepts either material at each marked spot. Machinery, blades, dams and guards have their own requirements.
 
 At **180 village reputation**, complete the Public receiving depot for your first pair of Precision Funnels. The job pays once for each player in that village. Leave both installed. After you prove the first line, it can [fit the next pair](#fit-the-next-pair).

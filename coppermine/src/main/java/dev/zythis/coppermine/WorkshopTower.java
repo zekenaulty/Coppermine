@@ -3,10 +3,10 @@ package dev.zythis.coppermine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
-import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 
 /** The tower moves a stack through each of its two actual drop hoppers per turn.
@@ -63,15 +63,14 @@ final class WorkshopTower {
     static void collect(ServerLevel level, IntegratedKilnEntity kiln) {
         var pos = kiln.getBlockPos().below();
         var hopper = drop(level, pos);
-        if (hopper == null || !(level.getBlockEntity(pos.below()) instanceof BarrelBlockEntity barrel)
-                || barrel.getLootTable() != null) return;
+        var barrel = WorkshopStorage.bin(level, pos.below());
+        if (hopper == null || barrel == null) return;
         for (int i = 0; i < kiln.capacity(); i++) {
             int slot = IntegratedKilnEntity.baySlot(IntegratedKilnEntity.OUTPUT, i);
             var product = kiln.getItem(slot);
             if (product.isEmpty() || !kiln.canTakeItemThroughFace(slot, product, Direction.DOWN)) continue;
             if (WorkshopSpecialists.metal(product) && move(kiln, slot, hopper)) {
-                if (drop(level, pos) != hopper || level.getBlockEntity(pos.below()) != barrel
-                        || barrel.getLootTable() != null || !WorkshopSpecialists.active(kiln)) return;
+                if (drop(level, pos) != hopper || WorkshopStorage.bin(level, pos.below()) != barrel || !WorkshopSpecialists.active(kiln)) return;
                 break;
             }
         }
@@ -80,7 +79,7 @@ final class WorkshopTower {
         }
     }
 
-    private static int space(net.minecraft.world.Container target, ItemStack sample) {
+    private static int space(Container target, ItemStack sample) {
         int first = -1;
         for (int i = 0; i < target.getContainerSize(); i++) {
             var old = target.getItem(i);
@@ -93,15 +92,50 @@ final class WorkshopTower {
         return first;
     }
 
-    static boolean move(net.minecraft.world.Container from, int slot, net.minecraft.world.Container to) {
-        var sample = from.getItem(slot);
-        int dest = space(to, sample);
+    // Matrix-backed barrels deliberately expose zero vanilla slots. Use the native counted
+    // stock for one ordinary stack, deferring notifications until both sides have settled.
+    static int first(Container from) {
+        int size = from instanceof TieredStorageEntity t ? t.slots() : from.getContainerSize();
+        for (int i = 0; i < size; i++) if (!view(from, i).isEmpty()) return i;
+        return -1;
+    }
+
+    static ItemStack view(Container from, int slot) {
+        return from instanceof TieredStorageEntity t ? t.display(slot) : from.getItem(slot);
+    }
+
+    static boolean deposit(ItemStack head, Container to) {
+        if (to instanceof TieredStorageEntity t && t.stock() != null) {
+            var stock = t.stock();
+            for (int i = 0; i < stock.size(); i++) {
+                int moved = head.getCount() - stock.insertAt(i, head, false).getCount();
+                if (moved == 0) continue;
+                head.shrink(moved);
+                return true;
+            }
+            return false;
+        }
+        int dest = space(to, head);
         if (dest < 0) return false;
         int count = to.getItem(dest).getCount();
-        // These native containers expose their live stack. Defer notifications until both sides agree.
-        var paid = sample.split(to.getMaxStackSize(sample) - count);
+        var paid = head.split(to.getMaxStackSize(head) - count);
         if (paid.isEmpty()) return false;
         to.setItem(dest, paid.copyWithCount(count + paid.getCount()));
+        return true;
+    }
+
+    static boolean move(Container from, int slot, Container to) {
+        var sample = view(from, slot);
+        if (from instanceof TieredStorageEntity t && t.stock() != null) {
+            // Only the upper feed into a real drop hopper uses a counted source.
+            if (!(to instanceof HopperBlockEntity)) return false;
+            int dest = space(to, sample);
+            if (dest < 0) return false;
+            int count = to.getItem(dest).getCount();
+            var paid = t.stock().take(slot, to.getMaxStackSize(sample) - count, false);
+            if (paid.isEmpty()) return false;
+            to.setItem(dest, paid.copyWithCount(count + paid.getCount()));
+        } else if (!deposit(sample, to)) return false;
         from.setChanged();
         to.setChanged();
         return true;

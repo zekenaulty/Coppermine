@@ -25,6 +25,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
@@ -615,5 +618,51 @@ public final class ConstructionWorkshopGameTests {
                     && s.count(AllBlocks.GEARBOX.asItem()) == 1, "upgrade lost the working turn or paid twice");
                 s.finish();
             });
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_storage", timeoutTicks = 500)
+    public static void paidPressGuideKeepsPlayerStorageAndDoesNotRequestAnotherBarrel(GameTestHelper h) {
+        var s = new Shop(h, PRESS_HOUSE);
+        Blueprints.refresh(s.player, s.ledger().getCompound(Blueprints.PERSONAL));
+        var pos = s.lot.local(1, 1, 0);
+        s.player.setPos(Vec3.atBottomCenterOf(pos.north()));
+        h.assertTrue(MillUpgrade.choose(s.player, action(s, -1)), "starter guide");
+        addDrive(s, s.lot, PRESS_HOUSE);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(MillUpgrade.open(s.player, s.machine).getBoolean("Ready"), "water"))
+          .thenExecute(() -> {
+              h.assertTrue(MillUpgrade.choose(s.player, action(s, 21)) && s.record().getInt("Stage") == 2,
+                  "water stage");
+              h.assertTrue(MillUpgrade.choose(s.player, action(s, -1)), "automatic guide");
+              var plan = WorkshopPlan.of(PRESS_HOUSE, 3, "automatic");
+              var back = s.lot.local(1, 1, 4);
+              s.level.setBlockAndUpdate(back, TieredStorageContent.barrel(StorageTier.IRON).defaultBlockState());
+              for (var cell : plan.oriented(s.lot)) {
+                  var at = s.lot.ground().offset(cell.offset());
+                  if (cell.matches(s.level, at)) continue;
+                  h.assertTrue(s.level.isEmptyBlock(at), "replacing installed stock at " + at);
+                  s.level.setBlockAndUpdate(at, cell.sample());
+              }
+              var old = (BarrelBlockEntity) s.level.getBlockEntity(pos);
+              old.setItem(26, new ItemStack(FLINT, 11));
+              s.player.setGameMode(GameType.SURVIVAL);
+              var kit = new ItemStack(TieredStorageContent.kit(StorageTier.COPPER));
+              s.player.setItemInHand(InteractionHand.MAIN_HAND, kit);
+              var hit = new BlockHitResult(Vec3.atCenterOf(pos.north()).add(0, 0, .5),
+                  Direction.NORTH, pos, false);
+              h.assertTrue(s.player.gameMode.useItemOn(s.player, s.level, kit, InteractionHand.MAIN_HAND, hit).consumesAction()
+                  && kit.isEmpty(), "storage kit not paid");
+              put(s.drawer, "minecraft:barrel", 2);
+              s.click();
+          }).thenExecuteAfter(32, () -> {
+              var kept = (TieredStorageEntity) s.level.getBlockEntity(pos);
+              WorkshopStorageGameTests.reload(kept);
+              h.assertTrue(!s.worker.hasPersonalOrder() && s.count(BARREL) == 2
+                  && kept.countItem(FLINT) == 11 && kept.tier() == StorageTier.COPPER, "builder or reload changed storage");
+              h.assertTrue(MillUpgrade.choose(s.player, action(s, 21)) && s.record().getInt("Stage") == 3
+                  && s.level.getBlockEntity(pos) == kept && kept.countItem(FLINT) == 11
+                  && s.level.getBlockState(s.lot.local(1, 1, 4)).is(TieredStorageContent.barrel(StorageTier.IRON)),
+                  "finish replaced a port or required a demonstration");
+              s.finish();
+          });
     }
 }

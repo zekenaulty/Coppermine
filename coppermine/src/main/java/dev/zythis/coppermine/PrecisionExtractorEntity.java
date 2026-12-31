@@ -85,7 +85,7 @@ public final class PrecisionExtractorEntity extends BlockEntity implements MenuP
             // The reservation can still stall. Only a real insertion into the adjacent receiver counts.
             if (getPersistentData().contains(WorkshopTrial.KEY) && target.pos().equals(worldPosition.relative(output()))) {
                 var receiver = sl.getBlockEntity(target.pos());
-                if (receiver instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity && WorkshopTrial.acceptedOutput(this, sample))
+                if (WorkshopStorage.barrel(receiver) && WorkshopTrial.acceptedOutput(this, sample))
                     VillageSchematics.produced(this, "delivery", moved, sample);
                 else if ((receiver instanceof com.simibubi.create.content.logistics.depot.DepotBlockEntity
                         || receiver instanceof com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity

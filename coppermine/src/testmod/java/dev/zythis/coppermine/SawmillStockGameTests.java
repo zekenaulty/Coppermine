@@ -544,4 +544,36 @@ public final class SawmillStockGameTests {
                 LOG.info("SAWMILL armed {} rejected {} and credited the original order", expected, opposite);
             }).thenSucceed();
     }
+
+    @GameTest(template = "works_lot", batch = "workshop_storage", timeoutTicks = 750)
+    public static void fullSawExitKeepsTheCutAndUpgradesKeepThePorts(GameTestHelper h) {
+        var yard = new Yard(h);
+        yard.install(3);
+        var feed = WorkshopStorageGameTests.upgrade(h, yard.lot.local(1, 1, 0));
+        var goods = WorkshopStorageGameTests.upgrade(h, yard.lot.local(1, 1, 5));
+        var exit = (PrecisionExtractorEntity) yard.at(1, 4);
+        exit.policy.ghosts[0] = new ItemStack(Items.STRIPPED_OAK_LOG);
+        exit.changed();
+        for (int i = 0; i < 45; i++) goods.setItem(i, new ItemStack(Items.STONE, 64));
+        h.startSequence().thenWaitUntil(yard::ready).thenExecute(() -> {
+            yard.arm();
+            feed.setItem(44, new ItemStack(Items.OAK_LOG));
+        }).thenWaitUntil(() -> h.assertTrue(exit.buffered() == 1 && feed.isEmpty(), "blocked cut"))
+          .thenExecute(() -> {
+              WorkshopStorageGameTests.reload(feed);
+              WorkshopStorageGameTests.reload(goods);
+              WorkshopStorageGameTests.reload(exit);
+          }).thenExecuteAfter(32, () -> {
+              h.assertTrue(exit.buffered() == 1 && goods.countItem(Items.STONE) == 45 * 64
+                  && !WorkshopTrial.remaining(yard.level, yard.lot, yard.plan, yard.ticket).isEmpty(), "credited before receipt");
+              h.assertTrue(goods.removeItem(34, 64).getCount() == 64, "drain one slot");
+          }).thenWaitUntil(yard::verify).thenExecute(() -> yard.install(4))
+          .thenWaitUntil(yard::ready).thenExecute(() -> yard.install(5))
+          .thenWaitUntil(yard::ready).thenExecuteAfter(30, () -> {
+              h.assertTrue(yard.at(1, 0) == feed && yard.at(1, 5) == goods && yard.at(1, 4) == exit
+                  && exit.policy.ghosts[0].is(Items.STRIPPED_OAK_LOG) && feed.isEmpty() && exit.buffered() == 0
+                  && goods.getItem(34).is(Items.STRIPPED_OAK_LOG) && goods.countItem(Items.STRIPPED_OAK_LOG) == 1
+                  && goods.countItem(Items.STONE) == 44 * 64, "lost stock, port or settings");
+          }).thenSucceed();
+    }
 }
