@@ -72,3 +72,19 @@ On #898 main `70d21b4ec1456eeff77558d84a2beb8cf9a56530` plus #887, local commit 
 3. Choose Smart and Shift-use the original press. [Ready, 89 kept](early887-ready.png). Press Finish once. [Tier II recorded and Tier III explained](early887-finished.png). The server still reported 16 RPM, the Depot remained empty and its old WorkshopTestId was cleared. No recipe, sample run or book was needed.
 
 All 155 required tests passed on this refresh, using the preceding filter plus `early_wrench,wrench_claims`. The five log-checker tests passed. This proves the compatibility of the two engineering changes on the specified build.
+
+## Existing gearbox positions on the #901 refresh
+
+[Candidate 50a09a35](https://github.com/zekenaulty/Coppermine/commit/50a09a35d01a139337aa97ece95bb9272edabd01) on `5907ac9622c83d7cc5c0ac8eae2681bf58541c02`, tree `9cd4cff33567b9c02dea233c207cbbd414ca6a64`. The checked local package had SHA-256 `deacb894ff20337c916931bb2e938f5712c4fece925be7d167d55e330a9b2207`.
+
+**Early tool on this build.** Repeated the preceding sequence on a separate copy of the #892 save. [Before](live887-before.png) · [Wrench](live887-preview.png) · [stopped, LOW west and HIGH east preview](live887-up.png) · [running at 16 RPM](live887-east.png) · [89 kept](live887-ready.png) · [tier recorded](live887-finished.png). The press went 4 → 0 → 16 RPM. Finish cleared the old Depot marker with both the work surface and output buffer empty.
+
+**Discriminating control.** Run the three fan tests in `WorkshopFanDriveGameTests` on the preceding code at `be31f71e6f419876e815e69cfeb44a8311382670`. Use only the new test source. All three failed. The 2× wheel drive reversed the airflow through the stock corner. With that corner corrected, both north-facing fans had safe flow at −16 RPM, but the server still demanded a horizontal Gearbox. The even-stage control with an Omni box was also safe at −32 RPM and also rejected.
+
+**Regression.** Run the following filter using a new disposable GameTest world. The 159 required tests in 15 batches all passed. Five log-checker tests passed separately. The two new batches add 33 drive and four gearbox tests. The latter cover the three four-bearing fan cases plus a real guide, worker and stale Finish. The geared mill, mixer and side-bench cases in the first batch now include compatible turns as well.
+
+```text
+construction_workshops,mill_routes,mill_upgrade,starter_workshops,workshop_tiers,workshop_upgrades,workshop_drives,press_clockworks,sawmill_stock,blast_firing,blast_firing_safety,early_wrench,wrench_claims,workshop_turns
+```
+
+**Two real gearbox turns across a dedicated restart.** On a copy of the Tier V bench save, disconnect both stock horizontal turns. Stage a Gearshift Gearbox at (26, −58, 34) and an Inverted Gearshift Gearbox at (26, −58, 37). Keep both on Y with no signal. Check the server states and open the side guide with the unmodified tool [before stopping](turn887-before.png). Stop the dedicated process and start another on the same save. Reconnect and [open it again](turn887-reloaded.png). Both times all 31 cells were kept, nothing was billed and both block IDs, axes and unpowered states matched. Corner inputs +32 and −32, press +64 and hand −64 RPM. The same sheet remained in the barrel and the drive used 768 of 1,024 SU. The fan current and the worker accounting were checked in GameTests. The reload check used the bench.
