@@ -116,8 +116,8 @@ public final class BlueprintGuide {
         }
         if (upgrade && work.isEmpty()) {
             hint = unloaded ? "Move closer to check the rest of the workshop"
-                : current.getInt("Layer") >= 0 ? "Layer clear · Change layers with Omni-Tool on original machine"
-                : "Structure ready · Check production with Omni-Tool on original machine";
+                : current.getInt("Layer") >= 0 ? "Layer clear · Change layers with Omni-Tool at machine"
+                : "Ready · Shift + right-click machine with Omni-Tool";
             return true;
         }
         if (work.isEmpty() && anchored()) return false;
@@ -232,8 +232,9 @@ public final class BlueprintGuide {
                 + "  ·  " + work.size() + " left";
         } else if (lot != null) line += "  ·  Violet 9×9 ↑" + lot.height();
         int middle = g.guiWidth() / 2;
-        // Reserve the top centre for the pack's block identification tooltip.
-        int top = 44;
+        // Keep the upgrade guide below the taller workshop tooltip, even as the crosshair
+        // moves between the machine and its parts. Leave the centre clear for placement.
+        int top = current.getBoolean("MillUpgrade") ? Math.min(98, g.guiHeight() / 2 - 38) : 44;
         int width = Math.min(g.guiWidth() - 16, Math.max(mc.font.width(line), mc.font.width(hint)) + 16);
         g.fill(middle - width / 2, top, middle + width / 2, top + 28, 0xcf0d202d);
         g.drawCenteredString(mc.font, mc.font.plainSubstrByWidth(line, width - 8), middle, top + 4, 0xff99f4ed);
