@@ -31,7 +31,8 @@ record MillPrint(int tier, String branch) {
     }
 
     static MillPrint read(CompoundTag ticket) {
-        return DESIGN.equals(ticket.getString("Design")) && WorkshopLot.floorMill(ticket)
+        return DESIGN.equals(ticket.getString("Design")) && (WorkshopLot.floorMill(ticket)
+            || ticket.contains(MillDesign.KEY) && ticket.getInt("LayoutVersion") == 1)
             && !ticket.contains("Job") && !ticket.contains("Palette") && !ticket.contains(MillUpgrade.KEY)
             ? option(ticket.getString(KEY)) : null;
     }
@@ -62,7 +63,8 @@ record MillPrint(int tier, String branch) {
         return earned.contains(this) ? "" : "Finish " + title() + " here first. Only your own mills in this dimension count.";
     }
 
-    WorkshopPlan target() { return WorkshopPlan.of(MILL_HOUSE, tier, branch, true); }
+    WorkshopPlan target() { return target(true); }
+    WorkshopPlan target(boolean floor) { return WorkshopPlan.of(MILL_HOUSE, tier, branch, floor); }
 
     String title() { return "Mill " + WorkshopGuidance.TIERS.get(tier) + " · " + target().plan().title(); }
 

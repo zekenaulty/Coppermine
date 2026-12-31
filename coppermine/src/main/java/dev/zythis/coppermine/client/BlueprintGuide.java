@@ -106,13 +106,16 @@ public final class BlueprintGuide {
                 }
                 // Inspection historically accepts paving below a missing crop. Show the usable
                 // soil instead, including on old sheets, and leave a tilled bed alone.
-                if (cell.symbol() == 'O' ? GardenStep.prepared(mc.level, pos) : cell.matches(mc.level, pos)) continue;
+                if (cell.symbol() == 'O' ? GardenStep.prepared(mc.level, pos)
+                        : upgrade && current.getString("Design").equalsIgnoreCase("mill_house")
+                        ? cell.fitsMill(mc.level, pos) : cell.matches(mc.level, pos)) continue;
                 var state = mc.level.getBlockState(pos);
                 boolean growing = cell.symbol() == 'C' && GardenStep.at(mc.level, pos.below()) == GardenStep.WAIT;
                 boolean swap = upgrade && current.getInt("Target") <= 2
                     && WaterMillPlan.starterCrank(lot, pos, state, current.getString("Design"));
                 boolean blocked = upgrade && !state.isAir() && !swap;
-                work.add(new Work(cell, pos, upgrade ? swap : !growing && !state.isAir() && !state.canBeReplaced(), blocked, growing));
+                work.add(new Work(cell, pos, upgrade ? swap
+                    : !growing && !state.isAir() && !state.canBeReplaced() && !cell.needsCover(mc.level, pos), blocked, growing));
             }
         }
         if (upgrade && work.isEmpty()) {
@@ -122,8 +125,9 @@ public final class BlueprintGuide {
             return true;
         }
         if (work.isEmpty() && anchored()) return false;
-        var focus = hit == null ? null : work.stream().filter(w -> w.pos.getX() == hit.getX() && w.pos.getZ() == hit.getZ())
+        var aimed = hit == null ? null : work.stream().filter(w -> w.pos.getX() == hit.getX() && w.pos.getZ() == hit.getZ())
             .min(java.util.Comparator.comparingInt(w -> Math.abs(w.pos.getY() - hit.getY()))).orElse(null);
+        var focus = aimed == null && current.contains("PersonalMill") && work.size() == 1 ? work.getFirst() : aimed;
         String legend = upgrade ? "Blue · add    Gold · swap crank    Red · check"
             : "Blue · add    Gold · replace    Red · clear";
         if (!beds.isEmpty() && hit != null && (focus == null || GardenStep.isBed(focus.cell.symbol()))) {
@@ -138,6 +142,10 @@ public final class BlueprintGuide {
             String step = anchored() ? CrushingHouse.automaticGuide(focus.cell.symbol(), mc.level, focus.pos, facing)
                 : focus.cell.guide(mc.level, focus.pos);
             hint = "Y " + focus.pos.getY() + "   " + step;
+            return true;
+        }
+        if (focus != null && focus.cell.needsCover(mc.level, focus.pos)) {
+            hint = focus.pos.toShortString() + " · " + focus.cell.guide(mc.level, focus.pos);
             return true;
         }
         hint = focus == null ? legend
@@ -241,7 +249,7 @@ public final class BlueprintGuide {
         int middle = g.guiWidth() / 2;
         // Keep the upgrade guide below the taller workshop tooltip, even as the crosshair
         // moves between the machine and its parts. Leave the centre clear for placement.
-        int top = current.getBoolean("MillUpgrade") ? Math.min(98, g.guiHeight() / 2 - 38) : 44;
+        int top = current.getBoolean("MillUpgrade") || current.contains("PersonalMill") ? Math.min(98, g.guiHeight() / 2 - 38) : 44;
         int width = Math.min(g.guiWidth() - 16, Math.max(mc.font.width(line), mc.font.width(hint)) + 16);
         g.fill(middle - width / 2, top, middle + width / 2, top + 28, 0xcf0d202d);
         g.drawCenteredString(mc.font, mc.font.plainSubstrByWidth(line, width - 8), middle, top + 4, 0xff99f4ed);

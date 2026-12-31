@@ -85,7 +85,7 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
         for (var cell : oriented(lot)) {
             var pos = lot.ground().offset(cell.offset());
             if (!level.hasChunkAt(pos)) return "Load the site at " + pos.toShortString() + ".";
-            if (!cell.matches(level, pos)) {
+            if (!(family == VillageBlueprint.MILL_HOUSE ? cell.fitsMill(level, pos) : cell.matches(level, pos))) {
                 String need = cell.guide(level, pos);
                 return pos.toShortString() + " · " + need;
             }

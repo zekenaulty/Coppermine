@@ -18,7 +18,13 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 /** Shared, relative construction rules. No player, plot, contract or progress lives in a design. */
 public record ConstructionPlan(String title, List<Cell> cells) {
     public record Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties, String instruction,
-                       List<Block> alternatives, WorkshopDrive.Part drive, boolean architectural) {
+                       List<Block> alternatives, WorkshopDrive.Part drive, boolean architectural,
+                       BlockState cover) {
+        Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties, String instruction,
+             List<Block> alternatives, WorkshopDrive.Part drive, boolean architectural) {
+            this(offset, symbol, sample, properties, instruction, alternatives, drive, architectural, null);
+        }
+
         public Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties, String instruction,
                     List<Block> alternatives, WorkshopDrive.Part drive) {
             this(offset, symbol, sample, properties, instruction, alternatives, drive, false);
@@ -37,7 +43,7 @@ public record ConstructionPlan(String title, List<Cell> cells) {
             this(offset, symbol, sample, properties, "");
         }
 
-        private Cell rotate(Rotation rotation) {
+        Cell rotate(Rotation rotation) {
             var state = sample.rotate(rotation);
             // Directional ports without a Block.rotate override still need the authored direction.
             if (!instruction.isEmpty()) {
@@ -52,12 +58,15 @@ public record ConstructionPlan(String title, List<Cell> cells) {
                             Direction.AxisDirection.POSITIVE)).getAxis());
             }
             return new Cell(offset.rotate(rotation), symbol, state, properties, instruction, alternatives,
-                drive == null ? null : drive.rotate(rotation), architectural);
+                drive == null ? null : drive.rotate(rotation), architectural, cover == null ? null : cover.rotate(rotation));
         }
 
         public boolean clearance() { return symbol == 'A' || sample.isAir(); }
 
         public boolean matches(Level level, BlockPos pos) {
+            if (cover != null) return level.getBlockState(pos).is(sample.getBlock())
+                && level.getBlockEntity(pos) instanceof CopperlineConduitEntity
+                && ConduitFacade.at(level, pos) == (cover.isAir() ? null : cover);
             if (drive != null && drive.fits(level, pos, this)) return true;
             if (architectural && symbol == 0) {
                 var material = VillageBlueprint.materialAt(level, pos, true);
@@ -82,7 +91,17 @@ public record ConstructionPlan(String title, List<Cell> cells) {
             return VillageSchematics.matches(level.getBlockState(pos), sample, properties);
         }
 
+        public boolean fitsMill(Level level, BlockPos pos) {
+            return MillCapture.fits(level, pos, this);
+        }
+
+        public boolean needsCover(Level level, BlockPos pos) {
+            return cover != null && level.hasChunkAt(pos) && level.getBlockState(pos).is(sample.getBlock());
+        }
+
         public String guide(Level level, BlockPos pos) {
+            if (needsCover(level, pos)) return cover.isAir() ? "Remove the cover with the Cover Tool"
+                : "Fit " + cover.getBlock().getName().getString() + " with the Cover Tool";
             if (symbol == 'Z' && com.simibubi.create.AllBlocks.DEPOT.has(level.getBlockState(pos.above())))
                 return VillageBlueprint.material('F', false);
             return drive == null ? label(level.dimensionType().ultraWarm()) : drive.hint(level, pos, this);
@@ -133,6 +152,7 @@ public record ConstructionPlan(String title, List<Cell> cells) {
             var upgrade = WorkshopPlan.read(design);
             return upgrade == null ? null : upgrade.plan();
         }
+        if (design.contains(MillDesign.KEY)) return MillDesign.read(level, design);
         if (design.contains(MillPrint.KEY)) {
             var drawing = MillPrint.read(design);
             return drawing == null ? null : drawing.target().plan();

@@ -137,7 +137,7 @@ public final class SchematicScreen extends Screen {
                 + "Then come back here to save the survey."), x + 18, y + 65, 276, 7, StationUi.INK);
         } else {
             String label = (selection + 1) + "/" + rows.size() + (!row().getString("Lock").isEmpty() ? "  Locked"
-                : row().getBoolean("Learned") ? "  Learned" : "  Survey");
+                : row().getBoolean("Learned") ? "  Learned" : row().getBoolean("PersonalMill") ? "  Mill" : "  Survey");
             g.drawString(font, label, x + 13, y + 55, StationUi.INK, false);
             StationUi.line(g, font, Component.literal(row().getString("Height")), x + 96, y + 55, 153, StationUi.MUTED);
             StationUi.paper(g, x + 10, y + LIST - 4, 292, ROWS * STEP + 7);
