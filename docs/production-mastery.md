@@ -11,6 +11,10 @@ The Supply Shelf measures production in **finished items**. Making eight shafts 
 
 The server records who paid for a golem batch and the active profile when the inputs are consumed. Credit arrives on delivery. If the output is full, make room in storage. Saving, reloading or changing the order while a paid batch waits leaves its original attribution intact.
 
+## One-time records
+
+The same ledger keeps three demonstrations for each player: a furnace emptied by automation, a working press and a completed pressing. They hold in every profile. Credit reaches an owner who is offline at their next login. A golem or companion pressing order credits whoever issued it, on delivery.
+
 ## What the counter excludes
 
 Receiving an item from a friend, the shop, a quest or an existing inventory never adds to the count. Placing a casing, rotating a gearbox and unpacking alloy blocks give no credit. A saw cutting alloy into shafts is a supported single-input production recipe.

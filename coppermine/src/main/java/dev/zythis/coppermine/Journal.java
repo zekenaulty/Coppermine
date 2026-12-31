@@ -25,8 +25,8 @@ final class Journal {
         String line;
         if (!d.contains(Copperline.HOME)) line="Choose a home address. Crouch-use a copper ingot on your Project Table.";
         else if (!d.contains(Copperline.FIELD)) line="Home is signed. Sign a freight node 96 horizontal blocks away, or fit both ends with Transit Nodes to span worlds.";
-        else if (!Copperline.has(p,Copperline.AGE)) line="Both addresses are signed. The barrels still store items separately. Witness four stone reaching the kiln chest to open Resonance.";
-        else if (!Copperline.has(p,Copperline.PRESS)) line="Both addresses are signed. Freight is closed. Leave a copper sheet on the depot under a turning press. Crouch-use a copper ingot or an Omni-Tool on the depot.";
+        else if (!Copperline.has(p,Copperline.AGE)) line="Both addresses are signed. The barrels still store items separately. Run a kiln that empties itself by hopper, chute, funnel or conduit to open Resonance.";
+        else if (!Copperline.has(p,Copperline.PRESS)) line="Both addresses are signed. Freight is closed. Press any item in a turning press you own.";
         else if (!d.getBoolean("attuned")) line="Freight is closed. Load both signed stations, then crouch-use a copper sheet at home to open the line.";
         else if (!Copperline.has(p,Copperline.DELIVERY)) line="Freight is open. Crouch-use redstone dust on a station to send up to eight items from the first available storage slot.";
         else if (!Copperline.has(p,Copperline.RETURN_FREIGHT)) {
@@ -42,7 +42,6 @@ final class Journal {
     static String status(ServerPlayer p) {
         var d=Copperline.data(p);
         String line=service(p);
-        if(d.contains("batch"))line+=" Kiln witness active.";
         return line;
     }
     static String stationStatus(ServerPlayer p,String here) {

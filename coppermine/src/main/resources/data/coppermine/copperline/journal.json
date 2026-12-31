@@ -51,7 +51,7 @@
       "coppermine:field/kiln"
     ],
     "title": "An empty slot in the ledger",
-    "text": "Four stone came through my kiln and into storage. Ada sketched a chair beside the furnace. I could put my chair somewhere with a view."
+    "text": "My kiln emptied itself while I was busy. Ada sketched a chair beside the furnace. I could put my chair somewhere with a view."
   },
   {
     "id": "fieldwork.landing",
@@ -67,7 +67,7 @@
       "coppermine:resonance/pressed"
     ],
     "title": "Two marks on the ticket",
-    "text": "I registered a turning press with a copper sheet on its depot. Now the copper ticket in Ada’s notebook feels like something I could actually make."
+    "text": "My press turned out its first piece today. Now the copper ticket in Ada’s notebook feels like something I could actually make."
   },
   {
     "id": "resonance.return_trip",

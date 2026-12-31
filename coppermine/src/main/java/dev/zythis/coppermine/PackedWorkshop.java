@@ -66,6 +66,7 @@ public final class PackedWorkshop {
         attached.remove("VillageProduction"); // A coordinate-bound inspection counter isn't workshop cargo.
         attached.remove(WorkshopTrial.KEY);
         attached.remove("WorkshopTestId");
+        WorksCredit.forget(attached); // Who ran this block here doesn't travel with it.
         return tag.contains("CustomName") || tag.contains("Lock") || !attached.isEmpty()
                 || !tag.getCompound("neoforge:attachments").isEmpty();
     }
@@ -75,6 +76,7 @@ public final class PackedWorkshop {
         if (be instanceof Machine machine && needsPacking(be, machine, context.getLevel())) {
             for (var stack : drops) if (stack.is(be.getBlockState().getBlock().asItem())) {
                 be.saveToItem(stack, context.getLevel().registryAccess());
+                WorksCredit.forget(stack);
                 break; // one inventory, one recipient, even if another mod adds bonuses
             }
         }
@@ -87,6 +89,7 @@ public final class PackedWorkshop {
         if (be instanceof Machine machine && needsPacking(be, machine, level)) {
             var item = new ItemStack(be.getBlockState().getBlock());
             be.saveToItem(item, level.registryAccess());
+            WorksCredit.forget(item);
             Block.popResource(level, pos, item);
         }
     }

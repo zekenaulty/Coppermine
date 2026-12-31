@@ -19,7 +19,7 @@ Two Easy surpluses are intentional (#432): the second-kiln parts include a chest
 
 | Card | ID | Requires | Reward | Easy | Normal | Expert | Extreme | Claimed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Name the stations | `resonance.tuning_commission` | `resonance.pressed` | Three paper passenger fares | 3 × `minecraft:paper` | 3 × `minecraft:paper` | 3 × `minecraft:paper` | 3 × `minecraft:paper` | team |
+| Name the stations | `resonance.tuning_commission` | `resonance.pressed`, `fieldwork.age_two` | Three paper passenger fares | 3 × `minecraft:paper` | 3 × `minecraft:paper` | 3 × `minecraft:paper` | 3 × `minecraft:paper` | team |
 | The first two fares | `resonance.first_fares` | `resonance.tuned` | Two pinches of postage | 2 × `minecraft:redstone` | 2 × `minecraft:redstone` | 2 × `minecraft:redstone` | 2 × `minecraft:redstone` | personal |
 
 ## The Assay Office

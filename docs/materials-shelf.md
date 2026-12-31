@@ -13,9 +13,17 @@ from the beginning and appears first on this shelf.
 
 ## Earn each form once
 
+Sheets need one thing more than ingots: **pressing**. Press any item once in a
+press you own, or have a teammate do it, or take delivery of a pressing order
+from a golem or companion. That covers every metal, but you must still hold
+each kind of sheet once. Leaving the team later doesn't remove it. Placing a
+finished sheet under a press, or compacting in a Basin, doesn't count. Sheets
+already unlocked before this rule stay unlocked. Create's own record that you
+used a press counts for older worlds.
+
 Obtain the exact item to unlock its offer permanently. The first bronze
-ingot unlocks bronze ingots; obtaining a bronze sheet independently unlocks
-bronze sheets. The same rule applies to every other metal. Owning an ingot
+ingot unlocks bronze ingots; obtaining a bronze sheet, once pressing is
+learned, unlocks bronze sheets. The same rule applies to every other metal. Owning an ingot
 does not establish that its sheet has been obtained, and a skill rank or
 another metal does not substitute for that first acquisition. Diamond also
 needs its first acquisition. Emerald needs no discovery.

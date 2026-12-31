@@ -42,7 +42,7 @@ public final class WorkshopManual {
             {"PACK A GATE", "Outside the hub, crouch-use any gate with an Omni-Tool. Every mode works. A moved Wild Gate detaches its old partner and links anew next trip."},
             {"THE FIRST STONES", "At home, mine the Cobbleforge north of the path. A pick gives cobble, a Stone Hammer gives gravel. The face stays solid. Crouch-use an Omni-Tool to move it."},
             {"HAND ASSAY", "Hold a mesh in your main hand and four matching cobble, sand or gravel offhand or in an equipped Work Belt. Use it on running water. JEI's Hand Sifting pages show each weave and feed. Nine matching fines pack into a pile."},
-            {"FOUR STONE", "Stack a furnace over an empty downward hopper and a single empty chest. Load four cobble. Crouch-inspect with copper. After “Batch witnessed”, add fuel and watch four stone reach the chest."},
+            {"FOUR STONE", "Smelt anything in a furnace and let something else empty it. A hopper under the furnace and a chest below that is one way. The first item out signs your folio."},
             {"CHALK ON THE RIM", "The north-west gallery shows four real waterwheels. Crouch-use copper on a hub for a reading. Exhibits sign nothing: turn a wheel of your own for the first-turn gauges."},
             {"FOLLOW THE COGS", "Large cog to small cog doubles RPM. Five steps take 8 to 256 RPM. Inspect the high-end gauge to file the four-wheel drawing. Gearing keeps the SU budget."},
             {"SPEED IS A BUDGET", "One millstone spends 1,024 SU at 256 RPM. Use 128 RPM for two mills or a press. A stalled shaft needs more wheel capacity or a slower machine branch."},

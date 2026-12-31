@@ -154,7 +154,7 @@ Open **The Fanworks** in the quest book. The two drawings are independent. A dep
 | Drawing | Prove the process | Build at the Project Table |
 | --- | --- | --- |
 | **Hydraulic Washing Chamber** | Run a Create Encased Fan through water and across a depot. Put dry metal fines or a dry pile on the depot. Once the washed grains or piles appear, crouch-use **paper on the depot**. | Four Encased Fans, one depot, one Create fluid tank, one glass block and two fluid pipes. |
-| **Thermal Exchanger** | Use a fan blowing through a Sealed Blast Grate to turn ordinary sand on a depot into glass. Read its plate with paper. Complete the original four-stone kiln trial as well. | One Encased Fan, one Create fluid tank, two copper sheets, two fluid pipes, two brick blocks and one set of iron bars. |
+| **Thermal Exchanger** | Use a fan blowing through a Sealed Blast Grate to turn ordinary sand on a depot into glass. Read its plate with paper. Run a self-emptying kiln as well. | One Encased Fan, one Create fluid tank, two copper sheets, two fluid pipes, two brick blocks and one set of iron bars. |
 
 Paper stays in your hand. The two trial cards each supply two fluid pipes once per crew. If your depot did the job in an older version, run one new sample after updating so it can record the mark. You can leave the old rigs in place. Open JEI on either new block for the shaped fabrication drawing.
 
@@ -254,8 +254,8 @@ Search for one of the three items below in JEI. Its **Machine Integration** page
 
 | Project | When you can make it | What to bring to the table |
 | --- | --- | --- |
-| Integrated Kiln | Witness four stone reach the chest in your original kiln test. | 3 chests, 3 hoppers, 1 furnace and 2 copper ingots |
-| Kiln Liner | Witness the kiln test. | 3 chests and 3 Create copper sheets |
+| Integrated Kiln | Let a hopper, chute, funnel or conduit empty any furnace you placed. | 3 chests, 3 hoppers, 1 furnace and 2 copper ingots |
+| Kiln Liner | Run a self-emptying kiln. | 3 chests and 3 Create copper sheets |
 | Freight Station | Send one freight shipment and then another from the opposite end. | 1 barrel, 1 lightning rod, 2 copper ingots and 1 redstone dust |
 
 **Integrated Kiln.** Open **Intake** for smeltable items, **Fuel** for fuel and **Output** for finished goods. Each reserve holds **32 stacks**, the 27 slots of a chest plus the 5 slots of its hopper. The furnace has its own input, fuel and result slots and cooks at ordinary furnace speed. Feed from above, fuel from the sides and collect underneath.
@@ -345,7 +345,7 @@ A **Coppermine Conduit** carries heat, items, fluids, FE and redstone on the sam
 
 **Fieldwork** gives you a home Project Table, a far freight node, and a kiln that works while you do something else. Crouch-use copper to sign each address. Their coordinates are the default labels. Stand at an address and use `/coppermine name home Hearth Quay` or `/coppermine name node Birch Landing` to name it.
 
-**Resonance** opens when you have surveyed the route and witnessed a working kiln batch. After you commission a moving press, load both signed chunks and crouch-use its copper sheet on your home table. Claim the two redstone in **Resonance → The first two fares**. Crouch-use one dust at either address to send up to eight items from storage. Keep the other dust for the return load.
+**Resonance** opens when you have surveyed the route and run a self-emptying kiln. Your press can come first. After it presses an item, load both signed chunks and crouch-use its copper sheet on your home table. Claim the two redstone in **Resonance → The first two fares**. Crouch-use one dust at either address to send up to eight items from storage. Keep the other dust for the return load.
 
 **Cross-world freight** uses a Transit Node fitted in place at both addresses. Crouch-use the fitting on a Project Table, Advanced Refinery, Freight Station, or barrel with an upright lightning rod. Fit and load both ends before signing an address in another world. Keep both chunks loaded for freight. A Project Table or refinery ships from its supply drawer and honors its reserves. The destination needs room for the whole batch before the cargo leaves and the dust is spent.
 

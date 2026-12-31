@@ -13,7 +13,7 @@ Build the Industrial Foundry as soon as you have the kiln lesson. You can cast a
 | Drive | A Create Shaft behind the controller, connected to a turning shaft. A small Create Water Wheel with water flowing under it can run this alone. |
 | Charge | Four plain iron blocks and one water bucket. The bucket comes back immediately. |
 
-The [frames and regulator](industrial-recipes.md) are available on all four difficulties. Make a Ceramic Seal from two quartz chips and one clay dust under a press over a Basin. The controller requires personal kiln mastery. To earn it, stack a regular furnace over a downward hopper over a chest. Empty the output and both containers. Put four cobblestone in the furnace, crouch-use a copper ingot on the furnace, then fuel it. Stay nearby until all four stone arrive untouched.
+The [frames and regulator](industrial-recipes.md) are available on all four difficulties. Make a Ceramic Seal from two quartz chips and one clay dust under a press over a Basin. The controller requires personal kiln mastery. To earn it, smelt anything in a furnace you placed and let a hopper, chute, funnel or conduit take the result out. An Integrated Kiln counts.
 
 ## Place the frame
 

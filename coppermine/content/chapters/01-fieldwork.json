@@ -14,7 +14,7 @@
         "Take a pick along. Mining stone, ore and hand-sifting cobble build mining skill; chopping trees, clearing grass and harvesting ripe crops build harvest skill; crafting, Project Table work, building and machine commissions build your builder’s ledger. Ultimine counts too. Check all three with /coppermine skills (or /coppermine mining, /coppermine harvest and /coppermine build), and spend ordinary XP points in /coppermine shop.",
         "Open “Your first Project Table” to try a pinned recipe. Keep coal and sticks in the drawer and make a second batch of torches.",
         "Hungry already? Break grass for wheat seeds. Put two seeds in separate squares of your inventory crafting grid to make a Seed Patty. Eat it as it is, or read “The first supper” to see how to toast it for a better meal.",
-        "Prefer to build first? “Four stone for the sill” works in either order with the home station. When four stone reach the chest, claim the parts for an Integrated Kiln from “Parts for a second kiln”. They cover this world’s difficulty, and JEI at your Project Table shows how they fit together. Run /coppermine difficulty to check the active mode; a queued change waits for the next world start. This opening page is just a bookmark.",
+        "Prefer to build first? “Four stone for the sill” works in either order with the home station. When something else empties your furnace, claim the parts for an Integrated Kiln from “Parts for a second kiln”. They cover this world’s difficulty, and JEI at your Project Table shows how they fit together. Run /coppermine difficulty to check the active mode; a queued change waits for the next world start. This opening page is just a bookmark.",
         "Your Copperline journal follows your personal survey. Run /coppermine journal if you lose the book, or /coppermine status to check what the station knows.",
         "A loose envelope in The Lost Postmark opens an optional field mystery. Take any ordinary compass, or claim Ada’s when your crew has surveyed the far station."
       ],
@@ -149,9 +149,9 @@
       "title": "Four stone for the sill",
       "text": [
         "Ada used to prop a warped door open with her boot while she unloaded the kiln. Your first job is to give the kiln somewhere else to put its stone.",
-        "Build a vertical stack with a single chest at the bottom, a downward-facing hopper in the middle, and a regular furnace on top.",
-        "Add fuel last. Put at least four cobblestone in the unlit furnace. Leave its output slot, the hopper and the chest empty. Crouch and use a copper ingot on the furnace. Wait for the “Batch witnessed” message, then add fuel. Stay nearby until four stone reach the chest.",
-        "That batch opens the Integrated Kiln plan for you. Your team can claim every part it needs, on any difficulty, in “Parts for a second kiln”. The stack you just built can keep firing."
+        "Smelt anything in a furnace you placed, and have something other than your hands take the result out. A furnace, blast furnace, smoker or Integrated Kiln will do. So will a hopper, chute, funnel or conduit. Your folio signs itself when the first finished item leaves.",
+        "One easy layout is a chest at the bottom, a downward-facing hopper in the middle and a furnace on top. Load cobblestone and coal, then walk away.",
+        "That first load opens the Integrated Kiln plan for you. Your team can claim every part it needs, on any difficulty, in “Parts for a second kiln”. The stack you just built can keep firing."
       ],
       "icon": "minecraft:furnace",
       "x": -2,
@@ -162,11 +162,11 @@
         {
           "type": "advancement",
           "value": "coppermine:field/kiln",
-          "title": "Crouch-use a copper ingot on a furnace holding 4 cobblestone, then smelt it into the chest below"
+          "title": "Smelt any item and let a hopper, chute, funnel or conduit empty the furnace"
         }
       ],
       "hints": [
-        "Already fired a test batch? Pause any fuel feed, take out the remaining fuel and let the flame go out. Clear the furnace output, hopper and chest. Reload at least four cobblestone, use the ingot, then refuel after “Batch witnessed.”",
+        "Did it run before the game was watching? Crouch and use a copper ingot on the furnace to claim it, then let one more item through. A furnace that has already emptied itself signs at once. Items you take out by hand don’t count.",
         "Start with the chest. Crouch and place the hopper on its lid so the spout points straight down. Place the furnace on top. Keep the hopper clear of redstone power.",
         "Budget eight cobblestone for a furnace, five iron ingots and a chest for the hopper, a second chest for the output, and fuel. One coal or charcoal smelts the test batch."
       ]
@@ -176,14 +176,14 @@
       "title": "Parts for a second kiln",
       "text": [
         "Your first kiln passed its firing test. Leave it where it works. Claim every supply on this card. Together they cover the whole Integrated Kiln recipe for this world’s difficulty, as the list above shows.",
-        "At a Project Table, the player who witnessed the batch can fabricate an Integrated Kiln. Look up Integrated Kiln in JEI under Machine Integration for the active mode’s layout, or open “Fit the kiln through the door”.",
+        "At a Project Table, a player whose folio records a working kiln can fabricate an Integrated Kiln. Look up Integrated Kiln in JEI under Machine Integration for the active mode’s layout, or open “Fit the kiln through the door”.",
         "Each stack can be claimed once across your FTB team. You can split the parts among teammates and pass them to the fabricator. Future kilns use the same recipe and your own supplies."
       ],
       "icon": "minecraft:hopper",
       "x": -3.8, "y": 3.5,
       "requires": ["fieldwork.kiln"],
       "glance": {"builds": "integrated_kiln", "benefit": "A second kiln fires stone in another workshop while the first keeps working."},
-      "tasks": [{"type": "advancement", "value": "coppermine:field/kiln", "title": "Finish the kiln trial: 4 stone smelted into the chest below your furnace"}],
+      "tasks": [{"type": "advancement", "value": "coppermine:field/kiln", "title": "Run a kiln that empties itself"}],
       "rewards": ["kiln_commission_chests", "kiln_commission_hoppers", "kiln_commission_furnace", "kiln_commission_copper"],
       "profiles": {
         "expert": {"rewards": ["kiln_commission_chests", "kiln_commission_hoppers", "kiln_commission_furnace", "kiln_commission_frame", "kiln_commission_regulator"]},
@@ -196,7 +196,7 @@
       "title": "Fit the kiln through the door",
       "text": [
         "Your first kiln put hot stone in a chest while you worked elsewhere. Suppose the next job is in a tunnel with room for one machine. The Integrated Kiln fits the feed, furnace and receiving chest in a single block.",
-        "After personally witnessing Four stone for the sill, open a Project Table and look up Integrated Kiln in JEI for your active difficulty. On Normal, the top row is chest, hopper, chest, the middle row is hopper, furnace, hopper, and the bottom row is copper ingot, chest, copper ingot. Easy uses two chests and one hopper; Expert replaces the copper ingots with a Pressure Frame and Thermal Regulator, and Extreme uses a Reinforced Frame Bank and Thermal Regulator Bank. Take the finished kiln to record the plan.",
+        "After finishing Four stone for the sill yourself, open a Project Table and look up Integrated Kiln in JEI for your active difficulty. On Normal, the top row is chest, hopper, chest, the middle row is hopper, furnace, hopper, and the bottom row is copper ingot, chest, copper ingot. Easy uses two chests and one hopper; Expert replaces the copper ingots with a Pressure Frame and Thermal Regulator, and Extreme uses a Reinforced Frame Bank and Thermal Regulator Bank. Take the finished kiln to record the plan.",
         "Open the kiln to stock Intake and Fuel or collect from Output. Each bay holds 32 stacks in all. Page one holds a chest’s 27 stacks and page two holds a hopper’s five. The three working slots belong to the furnace. It cooks at its usual speed.",
         "A hopper above the kiln feeds its intake. The walls accept fuel and the bottom supplies finished goods. If your workshop needs an outlet on a wall, open Sides, select that face and set it to Output. A hopper or a Create funnel can move the goods from there."
       ],
@@ -214,7 +214,7 @@
       "id": "made_liner",
       "title": "Room for another firing",
       "text": [
-        "If the kiln still has fire when the receiving bay fills up, give the bay another shelf. Your first witnessed kiln batch opens the Kiln Liner plan.",
+        "If the kiln still has fire when the receiving bay fills up, give the bay another shelf. Your first self-emptying kiln opens the Kiln Liner plan.",
         "At a Project Table, set a copper sheet, a chest and a copper sheet across the top. Put a chest at each side of the middle row and one more copper sheet in the bottom center. Leave the other squares empty.",
         "Take the liner to record its fabrication, then crouch and use it on an Integrated Kiln to install it. Each reserve gains 27 slots, growing from 32 to 59. Two full pages and a last page of five hold the lot. The same furnace does the firing. If you dismantle the kiln, you get the liner back."
       ],
@@ -306,7 +306,7 @@
       "facts": [
         "coppermine:field/kiln"
       ],
-      "journal": "Four stone came through my kiln and into storage. Ada sketched a chair beside the furnace. I could put my chair somewhere with a view."
+      "journal": "My kiln emptied itself while I was busy. Ada sketched a chair beside the furnace. I could put my chair somewhere with a view."
     },
     {
       "id": "landing",
@@ -338,10 +338,10 @@
       "id": "age_two",
       "title": "Two addresses and a working kiln",
       "text": [
-        "Ada’s timetable finally has two addresses. Four stone can leave a furnace without a porter standing by, and there is a place out in the field where a shipment could do some good.",
+        "Ada’s timetable finally has two addresses. A finished load can leave a furnace without a porter standing by, and there is a place out in the field where a shipment could do some good.",
         "Open Resonance. The next job gives copper a second trade and asks a pair of stations to carry a real load.",
-        "The field record recognizes both demonstrations. Crouch and use a copper ingot on the press depot in the next chapter when your first sheet is ready.",
-        "Commission the press and tune the home station to start freight. You choose and send each load by hand. After the first load goes out and a return load comes back, the line will also carry you."
+        "The field record recognizes both. Your press in the next chapter counts whenever you build it, even if it came first.",
+        "Run a press and tune the home station to start freight. You choose and send each load by hand. After the first load goes out and a return load comes back, the line will also carry you."
       ],
       "icon": "minecraft:copper_ingot",
       "x": 2,
@@ -355,9 +355,9 @@
         {
           "type": "advancement",
           "value": "coppermine:field/age_two",
-          "title": "Finish the kiln trial and sign a far station",
+          "title": "Run a self-emptying kiln and sign a far station",
           "needs": [
-            {"title": "Finish the kiln trial with 4 stone in the chest", "advancement": "coppermine:field/kiln"},
+            {"title": "Run a kiln that empties itself", "advancement": "coppermine:field/kiln"},
             {"title": "Sign a far station at least 96 blocks from home", "advancement": "coppermine:field/survey"}
           ]
         }

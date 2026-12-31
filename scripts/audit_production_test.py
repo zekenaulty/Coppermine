@@ -114,7 +114,7 @@ class BootstrapTest(unittest.TestCase):
                 self.assertEqual("coppermine:frame_bank" in pour["chain"], profile == "extreme")
                 self.assertEqual(result["status"], "reachable", result)
                 chain = result["chain"]
-                self.assertTrue({"proof:coppermine:field/kiln", "armed", "inspector",
+                self.assertTrue({"proof:coppermine:field/kiln", "armed",
                                  "coppermine:project_table"} <= chain.keys())
                 self.assertEqual("coppermine:ceramic_seal" in chain, profile in ("expert", "extreme"))
                 self.assertEqual("coppermine:regulator_bank" in chain, profile == "extreme")

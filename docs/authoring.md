@@ -79,7 +79,7 @@ Chapter JSON still can't carry commands. Only this pack-owned file produces comm
 
 ### Pay for a player's next project
 
-Start with the next recipe and count the actual parts. After the witnessed kiln trial, the crew can claim three chests, three hoppers, a furnace and two copper ingots. That is exactly one Integrated Kiln. A player who learned the process still has to make the machine at the Project Table. They can leave the original rig running and install the compact one somewhere else.
+Start with the next recipe and count the actual parts. After their first self-emptying kiln, the crew can claim three chests, three hoppers, a furnace and two copper ingots. That is exactly one Integrated Kiln. A player who learned the process still has to make the machine at the Project Table. They can leave the original rig running and install the compact one somewhere else.
 
 Keep craft ingredients plain so the player can combine them with existing stocks. Give each physical reward a stable identity, say whether a claim is shared, and say what the player still needs to supply. For an already released chapter, a new optional commission can use the same earned milestone. Preserve the original card, tasks and claims so an existing crew can open the commission without repeating its fieldwork.
 

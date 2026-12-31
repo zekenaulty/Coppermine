@@ -57,6 +57,7 @@ public final class ShopDiscovery {
     /** Backfills existing saves and synchronizes direct buy/show requests before checking a gate. */
     static int reconcile(ServerPlayer player){
         if(!eligible(player))return 0;
+        WorksCredit.sync(player);
         int fresh=0;
         for(int slot=0;slot<player.getInventory().getContainerSize();slot++)
             if(observe(player,player.getInventory().getItem(slot)))fresh++;
