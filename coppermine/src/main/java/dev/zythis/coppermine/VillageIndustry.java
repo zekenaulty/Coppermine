@@ -142,9 +142,10 @@ final class VillageIndustry {
 
     static boolean offerBoard(ServerPlayer player, Villager resident, String village) {
         if (active(player)) {
-            VillageCommissions.action(player, "[Industrial plan]", "industry plan");
-            VillageCommissions.action(player, CLAIM, "industry inspect");
-            VillageCommissions.action(player, "[Cancel industrial commission]", "industry cancel");
+            var idArg = " " + new VillageProjects.Entry(ACTIVE, current(player)).id();
+            VillageCommissions.action(player, "[Industrial plan]", "industry plan" + idArg);
+            VillageCommissions.action(player, CLAIM, "industry inspect" + idArg);
+            VillageCommissions.action(player, "[Cancel industrial commission]", "industry cancel" + idArg);
             return true;
         }
         var site = VillageCommissions.Villages.in(player.serverLevel()).site(village);
@@ -508,10 +509,9 @@ final class VillageIndustry {
             }));
         }
         return industry.then(accept).then(dict)
-            .then(Commands.literal("plan").executes(ctx -> describe(ctx.getSource().getPlayerOrException())))
-            .then(Commands.literal("inspect").executes(ctx -> inspect(ctx.getSource().getPlayerOrException())))
-            .then(Commands.literal("cancel").executes(ctx -> {
-                var player = ctx.getSource().getPlayerOrException();
+            .then(VillageBoard.selected("plan", ACTIVE, VillageIndustry::describe))
+            .then(VillageBoard.selected("inspect", ACTIVE, VillageIndustry::inspect))
+            .then(VillageBoard.selected("cancel", ACTIVE, player -> {
                 if (!active(player)) return VillageProjects.list(player);
                 VillageCommissions.ledger(player).remove(ACTIVE);
                 Copperline.say(player, "Industrial commission canceled. A worker carrying stock returns it to the dock.");

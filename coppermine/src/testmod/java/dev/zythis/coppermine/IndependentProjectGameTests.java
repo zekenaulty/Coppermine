@@ -305,6 +305,10 @@ public final class IndependentProjectGameTests {
             var list = VillageBoard.listing(p, board);
             var menu = new VillageBoardMenu(7, p.getInventory(), board);
             p.containerMenu = menu;
+            p.server.getCommands().performPrefixedCommand(p.createCommandSourceStack(),
+                "coppermine village cancel " + original.getUUID("ProjectId"));
+            h.assertTrue(ledger.getCompound(VillageCommissions.PROJECT).getString("Plan").equals("MILL_HOUSE"),
+                "a chat link for the walk canceled the newly selected mill");
             int cancel = list.offset(list.find("mill_house")) + VillageBoardMenu.CANCEL_ACTIVE;
             menu.commissions.refresh(p);
             var stale = ticket(menu, cancel);

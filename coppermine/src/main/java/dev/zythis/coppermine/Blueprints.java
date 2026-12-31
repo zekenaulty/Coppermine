@@ -94,7 +94,7 @@ public final class Blueprints {
     static boolean issue(ServerPlayer player, CompoundTag previous, CompoundTag pending, String title) {
         WorkshopLot.keepIdentity(previous, pending);
         if (!find(player, previous).isEmpty()) {
-            if (!previous.getUUID("Requester").equals(pending.getUUID("Requester"))) {
+            if (!previous.hasUUID("Requester") || !previous.getUUID("Requester").equals(pending.getUUID("Requester"))) {
                 pending.putUUID("Copy", previous.getUUID("Copy"));
                 return true;
             }
@@ -258,6 +258,7 @@ public final class Blueprints {
         if (entry.slot().equals(PERSONAL)) {
             Copperline.child(ledger, ISSUED).put(ticket.getUUID("Copy").toString(), ticket);
         } else {
+            ticket.remove("ProjectId"); // Old set-aside links must not void a newly recovered sheet.
             VillageProjects.select(ledger, VillageBoard.PENDING, ticket);
         }
         Copperline.say(player, "Recovered the blueprint. Work already built stays in place.");

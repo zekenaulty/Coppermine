@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.ToIntFunction;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.UuidArgument;
@@ -524,6 +525,20 @@ final class VillageBoard {
         return 1;
     }
 
+    // A chat link can outlive the guide that printed it. Typed commands still use the current selection.
+    static LiteralArgumentBuilder<CommandSourceStack> selected(String name, String slot, ToIntFunction<ServerPlayer> action) {
+        return Commands.literal(name).executes(ctx -> action.applyAsInt(ctx.getSource().getPlayerOrException()))
+            .then(Commands.argument("project", UuidArgument.uuid()).executes(ctx -> {
+                var player = ctx.getSource().getPlayerOrException();
+                var record = VillageCommissions.ledger(player).getCompound(slot);
+                if (record.hasUUID("ProjectId") && record.getUUID("ProjectId").equals(UuidArgument.getUuid(ctx, "project")))
+                    return action.applyAsInt(player);
+                Copperline.say(player, "The selection changed. Choose the project again.");
+                VillageProjects.list(player);
+                return 0;
+            }));
+    }
+
     static LiteralArgumentBuilder<CommandSourceStack> commands() {
         var take = Commands.literal("take");
         for (var id : ids()) take.then(Commands.literal(id).executes(ctx -> request(ctx.getSource().getPlayerOrException(), id)));
@@ -540,6 +555,6 @@ final class VillageBoard {
                     return entry == null ? 0 : Blueprints.recover(player, entry.data());
                 })))
             .then(Commands.literal("start").executes(ctx -> start(ctx.getSource().getPlayerOrException())))
-            .then(Commands.literal("cancel").executes(ctx -> cancel(ctx.getSource().getPlayerOrException())));
+            .then(selected("cancel", PENDING, VillageBoard::cancel));
     }
 }

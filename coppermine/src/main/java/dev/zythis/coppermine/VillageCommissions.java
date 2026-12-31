@@ -472,9 +472,10 @@ final class VillageCommissions {
         Copperline.say(player, "Village commissions · Village reputation " + reputation + " · " + villager.getName().getString() + " trust " + trust);
         if (VillageProjects.all(data).findAny().isPresent()) action(player, "[My projects]", "board projects");
         if (data.contains(PROJECT)) {
-            action(player, "[Plan and coordinates]", "plan");
-            action(player, CLAIM, "inspect");
-            action(player, "[Cancel commission]", "cancel");
+            var idArg = " " + new VillageProjects.Entry(PROJECT, data.getCompound(PROJECT)).id();
+            action(player, "[Plan and coordinates]", "plan" + idArg);
+            action(player, CLAIM, "inspect" + idArg);
+            action(player, "[Cancel commission]", "cancel" + idArg);
             return;
         }
         if (VillageIndustry.active(player)) {
@@ -482,7 +483,8 @@ final class VillageCommissions {
             return;
         }
         if (data.contains(VillageBoard.PENDING)) {
-            action(player, "[Set aside my blueprint]", "board cancel");
+            action(player, "[Set aside my blueprint]", "board cancel " + new VillageProjects.Entry(
+                VillageBoard.PENDING, data.getCompound(VillageBoard.PENDING)).id());
             return;
         }
         for (var plan : VillageBlueprint.values()) {
@@ -799,10 +801,9 @@ final class VillageCommissions {
         for (var plan : VillageBlueprint.values())
             village.then(Commands.literal(plan.name().toLowerCase(Locale.ROOT))
                 .executes(ctx -> accept(ctx.getSource().getPlayerOrException(), plan)));
-        village.then(Commands.literal("plan").executes(ctx -> describe(ctx.getSource().getPlayerOrException())));
-        village.then(Commands.literal("inspect").executes(ctx -> inspect(ctx.getSource().getPlayerOrException())));
-        village.then(Commands.literal("cancel").executes(ctx -> {
-            var p = ctx.getSource().getPlayerOrException();
+        village.then(VillageBoard.selected("plan", PROJECT, VillageCommissions::describe));
+        village.then(VillageBoard.selected("inspect", PROJECT, VillageCommissions::inspect));
+        village.then(VillageBoard.selected("cancel", PROJECT, p -> {
             if (!ledger(p).contains(PROJECT)) return VillageProjects.list(p);
             ledger(p).remove(PROJECT);
             Copperline.say(p, "Commission canceled. You can choose another plot.");
