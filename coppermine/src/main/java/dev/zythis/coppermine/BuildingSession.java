@@ -173,8 +173,13 @@ public final class BuildingSession {
         String issue = editIssue(player, site);
         if (!issue.isEmpty()) return issue;
         if (!Copperline.canUse(player, site.machine(), InteractionHand.MAIN_HAND)) return "Check access to the original machine.";
-        if (!site.id().equals(CompletedBuilding.idOf(MillUpgrade.registered(player.serverLevel(), site.machine()))))
+        if (!site.id().equals(CompletedBuilding.idOf(MillUpgrade.registered(player.serverLevel(), site.machine())))) {
+            if (site.family() == VillageBlueprint.MILL_HOUSE && !site.lot().floorMill()) {
+                var hint = MillUpgrade.raisedMillHint(player, site.machine().below(), site.id());
+                if (!hint.isEmpty()) return hint;
+            }
             return "Restore the original " + WorkshopGuidance.machine(site.family()) + ".";
+        }
         return "";
     }
 
