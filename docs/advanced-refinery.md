@@ -196,6 +196,17 @@ Angus waits even before the first cut. If you see **Feed funnel paused**, check 
 
 **Want Angus to strip a spare instead?** For this personal order, fit an axe and put an unreserved Oak Log in **Buffer → Supplies**. Reopen the Artisan and choose **Make here**. The sawmill keeps running independently. If its log arrives before Angus uses the spare, you keep the spare. A later cut stays in stock.
 
+### Make Brass Casings with a sawmill and mixer
+
+Put a [Tier III Mixing House](workshop-tiers.md#supply-the-press-from-a-mixing-house) **nine blocks behind** a Tier III Sawmill, measured from starting corner to starting corner. Face both the same way. Finish both upgrades, clear the lines and keep the water drives. Leave the inlets unfiltered. Set the saw’s output funnel to **Stripped Oak Log** and the mixer’s to **Brass Ingot**.
+
+1. Facing from the saw toward the mixer, find the three spaces between the collection barrels. Stand in the middle space. Turn left and place the Artisan facing you. Put an [Advanced Compact Water Mill](waterwheel-gearing.md#seal-the-water-in-advanced-and-industrial-mills) behind the Artisan with its shaft toward the worker. Set **64 RPM**.
+2. Put a **Project Table** where you stood and a **Coppermine Conduit** in each remaining space. On each conduit open [Items](conduits.md#opening-a-face) with the Omni-Tool. Set **From block** on the barrel face and **To block** on the table face. Leave both channels White and both filters empty.
+3. Right-click the Artisan’s base. Drag **Brass Casing** from JEI into the target slot. Check **Process**, then choose **Order → Craft 1 → Apply**. Put one Oak Log in the saw’s front barrel and one Copper Ingot and one Zinc Ingot in the mixer’s rear barrel. Fit a Blaze Burner with a captured blaze under the Basin. Feed it one charcoal from below.
+4. Look for one casing and one spare Brass Ingot in the drawer. Apply **Craft 1** again and feed another Oak Log for the second casing.
+
+**Waiting for brass?** Metals still in the Basin need Kindled heat. If the brass is already in the collection barrel, check extraction on that conduit. **Feed funnel paused** beside Stripped Oak Log means to check the saw inlet’s redstone setting. Choose **Always** to resume.
+
 ### Split a sawmill batch between two orders
 
 Use the [same barrel, conduit and table](#let-a-sawmill-supply-andesite-casings) after the Tier III trial. Change the output funnel to **Oak Planks** alone. Leave the inlet filter empty, both funnels on **Always** and the conduit filters empty. Start with no spare planks.

@@ -38,7 +38,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from art import banner_cloth, boat_planks, canvas, chest_interior, creature_materials, material_entities, fire_family, campfire_logs, sheet_patches, potion_fluid, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
 from art import approved_icons, approved_items, approved_repairs, item_contours, model_sheets
 from art.descriptions import Art, sha
-from art import melon, small_cog
+from art import melon, millstone, small_cog
 import canvas_portal
 import canvas_item_sheet as items
 
@@ -3025,15 +3025,19 @@ def pack(args):
     if args.only and model_sheets.WARM in sheets:
         args.only = sorted(set(args.only) | {model_sheets.PREFIX + model_sheets.WARM,
                                             model_sheets.PREFIX + model_sheets.COLD})
-    cog_master = None
+    gear_recipes = {small_cog.NAME: (small_cog, "small cog"), millstone.NAME: (millstone, "millstone")}
+    gear_masters = {}
     fresh_stills = set()
     plates = approved_repairs.selected(library, sources, args.size, args.only)
     native = {}
     procedural = set()
     for record, path in masters(library, args.only):
         resource = record["resource"]
-        if resource == small_cog.NAME:
-            cog_master = small_cog.selected(record, path, sources, args.size)
+        if resource in gear_recipes:
+            recipe, _ = gear_recipes[resource]
+            master = recipe.selected(record, path, sources, args.size)
+            if master is not None:
+                gear_masters[resource] = master
         expected = checked_item_master(resource, path, record, sources, args.size, library)
         if expected is not None:
             if (out / Sources.entry(resource, suffix=".png.mcmeta")).exists():
@@ -3386,11 +3390,12 @@ def pack(args):
     if plates:
         print(f"{len(plates)} native repairs verified at {args.size}px")
     completed = model_sheets.complete(sheets, out, sources, args.size, fresh_stills)
-    if cog_master is not None:
-        cog = out / Sources.entry(small_cog.NAME)
-        if small_cog.NAME not in fresh_stills or cog.with_suffix(".png.mcmeta").exists():
-            raise ValueError("Expected a fresh static small cog")
-        completed[small_cog.NAME] = small_cog.finish(cog_master, cog.read_bytes(), args.size)
+    for name, master in gear_masters.items():
+        recipe, label = gear_recipes[name]
+        target = out / Sources.entry(name)
+        if name not in fresh_stills or target.with_suffix(".png.mcmeta").exists():
+            raise ValueError(f"Expected a fresh static {label}")
+        completed[name] = recipe.finish(master, target.read_bytes(), args.size)
     if completed.keys() & native.keys():
         raise ValueError("Conflicting native and model sheet repairs")
     native.update(completed)
@@ -3432,16 +3437,17 @@ def pack(args):
     approved_icons.check_output(out, Sources.entry, expected_icons,
                                 None if getattr(args, "zip", None) else args.only)
     if getattr(args, "zip", None):
-        cog = out / Sources.entry(small_cog.NAME)
-        sidecar = cog.with_suffix(".png.mcmeta")
-        if small_cog.NAME not in fresh_stills and (cog.exists() or sidecar.exists()):
-            raise ValueError("Stale small cog in ZIP folder. Rebuild it or use a fresh folder.")
-        # A fresh PNG says nothing about a sidecar left by a previous build.
-        # Ordinary stills may carry the provider's exact non-animation metadata.
-        if small_cog.NAME in fresh_stills:
+        for name, (_, label) in gear_recipes.items():
+            target = out / Sources.entry(name)
+            sidecar = target.with_suffix(".png.mcmeta")
+            if name not in fresh_stills:
+                if target.exists() or sidecar.exists():
+                    raise ValueError(f"Stale {label} in ZIP folder. Rebuild it or use a fresh folder.")
+                continue
+            # A fresh PNG can still have a stale sidecar. Keep exact provider metadata.
             actual = sidecar.read_bytes() if sidecar.exists() else None
-            if actual != sources.read(small_cog.NAME, ".mcmeta"):
-                raise ValueError("Stale small cog metadata in ZIP folder")
+            if actual != sources.read(name, ".mcmeta"):
+                raise ValueError(f"Stale {label} metadata in ZIP folder")
         # The four static consumers cannot carry metadata. A leftover sheet has
         # no proof of edition or style, even when no reviewed repair applies.
         # Fresh ordinary 128px and alternate-style stills keep their own bytes.
