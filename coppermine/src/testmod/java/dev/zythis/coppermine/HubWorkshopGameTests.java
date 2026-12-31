@@ -9,11 +9,14 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Supplier;
 import net.minecraft.core.*;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.*;
+import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ChunkLevel;
 import net.minecraft.server.level.FullChunkStatus;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.*;
 import net.minecraft.world.item.*;
@@ -24,6 +27,7 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.gametest.*;
 
@@ -442,6 +446,50 @@ public final class HubWorkshopGameTests {
         h.assertTrue(((WildsContent.GateEntity)level.getBlockEntity(at.east(2))).link()==null,"abandoned Wild Gate still points at the old location");
         h.assertTrue(p.getMainHandItem().is(ToolmakingContent.OMNI_TOOL.get()),"the tool was consumed");p.discard();h.succeed();
     }
+
+    // GameTestInfo reports the failing sequence on the first tick past its budget.
+    private static String hubExpiry(GameTestHelper h, ChunkPos chunk, long waitStarted) {
+        long tick = h.getTick();
+        if (tick <= h.testInfo.getTimeoutTicks()) return "";
+        var level = h.getLevel();
+        return ", tick=" + tick + ", waitUs=" + (System.nanoTime() - waitStarted) / 1000
+            + ", forced=" + hubValue(() -> level.getForcedChunks().contains(chunk.toLong()))
+            + ", missingFull=" + hubValue(() -> missingHubTerrain(level, chunk))
+            + ", entityFuture=" + hubValue(() -> hubPromotion(level, chunk))
+            + ", entitiesTicking=" + hubValue(() -> level.isPositionEntityTicking(chunk.getMiddleBlockPosition(level.getMinBuildHeight())));
+    }
+
+    private static String hubValue(Supplier<?> read) {
+        try {
+            return String.valueOf(read.get());
+        } catch (RuntimeException unavailable) {
+            // A failed future must not replace the original readiness assertion or hide the other fields.
+            return "unavailable";
+        }
+    }
+
+    // Block ticking needs the inner 3x3. Entity ticking also needs the outer ring. Only inspect visible holders.
+    private static String missingHubTerrain(ServerLevel level, ChunkPos chunk) {
+        var map = level.getChunkSource().chunkMap;
+        int inner = 0, outer = 0;
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) {
+            var near = map.getVisibleChunkIfPresent(ChunkPos.asLong(chunk.x + x, chunk.z + z));
+            if (near != null && near.getChunkIfPresent(ChunkStatus.FULL) != null) continue;
+            if (Math.max(Math.abs(x), Math.abs(z)) == 2) outer++;
+            else inner++;
+        }
+        return inner + "/9+" + outer + "/16";
+    }
+
+    private static String hubPromotion(ServerLevel level, ChunkPos chunk) {
+        var holder = level.getChunkSource().chunkMap.getVisibleChunkIfPresent(chunk.toLong());
+        if (holder == null) return "absent";
+        var future = holder.getEntityTickingChunkFuture();
+        if (!future.isDone()) return "pending";
+        if (future.isCompletedExceptionally()) return "exception";
+        return future.getNow(ChunkHolder.UNLOADED_LEVEL_CHUNK).isSuccess() ? "ready" : "unavailable";
+    }
+
     @GameTest(template="test_room",batch="hub_workshop",timeoutTicks=900)
     public static void theExhibitsHaveRealWaterPowerAndCanTeachTheWheelLessons(GameTestHelper h){
         var level=h.getLevel();var origin=h.absolutePos(new BlockPos(0,70,0)).east(1200);
@@ -465,10 +513,12 @@ public final class HubWorkshopGameTests {
             if(owned.add(chunk))TestChunkHolds.hold(level,x,z);
             level.getChunk(x,z);
         }
+        long waitStarted=System.nanoTime();
         h.startSequence().thenWaitUntil(()->{
             for(var chunk:covered){
                 boolean entities=level.areEntitiesLoaded(chunk.toLong()),ticking=level.getChunkSource().isPositionTicking(chunk.toLong());
-                h.assertTrue(entities&&ticking,"waiting for hub chunk "+chunk+": entitiesLoaded="+entities+", ticking="+ticking);
+                h.assertTrue(entities&&ticking,"waiting for hub chunk "+chunk+": entitiesLoaded="+entities+", ticking="+ticking
+                    + (entities&&ticking ? "" : hubExpiry(h,chunk,waitStarted)));
             }
         }).thenExecute(()->{
             level.setDayTime(6000);changedTime[0]=true;
