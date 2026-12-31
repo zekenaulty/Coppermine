@@ -1,6 +1,10 @@
 package dev.zythis.coppermine;
 
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.decoration.bracket.BracketedBlockEntityBehaviour;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import com.simibubi.create.content.kinetics.saw.SawBlock;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import java.util.Set;
@@ -9,6 +13,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BooleanSupplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -25,6 +30,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -33,11 +39,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 /**
  * Contextual and force-override wrench behavior for the Omni-Tool.
  * <ul>
- *   <li>Create and non-GUI Create-integrated {@link IWrenchable} blocks auto-wrench once the tool has Engineering
- *       (added at a Project Table with a Create Wrench). GUI workstations such as Golem Docks, Advanced Refineries and
+ *   <li>Create and non-GUI Create-integrated {@link IWrenchable} blocks can turn in place from the start.
+ *       Engineering adds native actions and pickup. GUI workstations such as Golem Docks, Advanced Refineries and
  *       Precision Extractors keep their normal right-click menus unless the {@code Ctrl} wrench override is held.</li>
  *   <li>A Create block that leaves its wrench to Create's default turns the way the clicked region asks, as any other
- *       block does (#400, {@link #regional}); one with wrench behaviour of its own keeps Create's. Crouch-wrench takes
+ *       block does (#400, {@link #regional}); one with wrench behaviour of its own keeps Create's. With Engineering, crouch-wrench takes
  *       a Create block apart, and what it gives goes into the Work Belt where it fits.</li>
  *   <li>Any other rotatable block without its own right-click or primary tool action turns the way the clicked region
  *       of the face asks ({@link WrenchTurn}), or steps through all its valid directions/axes while crouching.</li>
@@ -111,10 +117,8 @@ public final class OmniWrench {
 
     static InteractionResult wrenchCreate(UseOnContext ctx,BlockState state,IWrenchable wrenchable){
         var level=ctx.getLevel();var pos=ctx.getClickedPos();var player=ctx.getPlayer();var tool=ctx.getItemInHand();
-        if(!OmniTool.has(tool,OmniTool.Function.ENGINEERING)){
-            if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.coppermine.omni_tool.needs_engineering").withStyle(ChatFormatting.YELLOW),true);
-            return InteractionResult.FAIL;
-        }
+        if (!OmniTool.usable(tool)) return InteractionResult.FAIL;
+        if (!OmniTool.has(tool, OmniTool.Function.ENGINEERING)) return rotateOnly(ctx, state, wrenchable);
         boolean shift=player!=null&&player.isShiftKeyDown();
         InteractionResult r=null;
         if(!shift&&regional(state)){
@@ -134,6 +138,90 @@ public final class OmniWrench {
             OmniTool.witness(player,OmniTool.TURNED);
         }
         return r;
+    }
+
+    /** Only offer a preview for a plain turn. A bracket is block-entity data, so recheck it on every use. */
+    private static boolean bareShaft(BlockState state, LevelAccessor level, BlockPos pos) {
+        if (!AllBlocks.SHAFT.has(state) && !AllBlocks.COGWHEEL.has(state) && !AllBlocks.LARGE_COGWHEEL.has(state))
+            return false;
+        var behaviour = BlockEntityBehaviour.get(level, pos, BracketedBlockEntityBehaviour.TYPE);
+        return behaviour != null && !behaviour.isBracketPresent();
+    }
+
+    /** Eligibility for standing use only. Unknown native actions stay behind Engineering. */
+    static boolean earlyRotation(BlockState state, LevelAccessor level, BlockPos pos) {
+        if (!(state.getBlock() instanceof IWrenchable) || halved(state)) return false;
+        var type = state.getBlock().getClass();
+        if (AllBlocks.ENCASED_FAN.has(state) || bareShaft(state, level, pos)) return true;
+        return DEFAULT_WRENCH.get(type) && (PLAIN_WRENCH.get(type) || state.getBlock() instanceof CompoundGearboxBlock
+            || AllBlocks.MECHANICAL_PUMP.has(state) || AllBlocks.MECHANICAL_SAW.has(state));
+    }
+
+    /** Accept only a change of orientation on the same block, including after neighbour settlement. */
+    private static boolean orientationOnly(BlockState from, BlockState to) {
+        if (to == null || !to.is(from.getBlock())) return false;
+        for (var property : from.getProperties()) {
+            if (from.getValue(property).equals(to.getValue(property))) continue;
+            if (property.getValueClass() == Direction.class || property.getValueClass() == Direction.Axis.class
+                    || property == DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE
+                    || property == SawBlock.FLIPPED && AllBlocks.MECHANICAL_SAW.has(from)) continue;
+            return false;
+        }
+        return true;
+    }
+
+    /** A null region marks a whole-face turn. A null preview makes no promise of rotation. */
+    public record RotationPlan(WrenchTurn.Plan region, WrenchTurn.Outcome outcome, BlockState result) {}
+
+    public static RotationPlan preview(BlockState state, LevelAccessor level, BlockPos pos, Direction face,
+                                       Vec3 hit, Direction facing, boolean early) {
+        boolean machine = state.getBlock() instanceof IWrenchable;
+        if (machine && early && !earlyRotation(state, level, pos)) return null;
+        WrenchTurn.Plan region = null;
+        WrenchTurn.Outcome outcome;
+        BlockState result;
+        if (machine && !regional(state)) {
+            result = nativeResult(state, level, pos, face);
+            if (result == null) return null;
+            outcome = result == state ? WrenchTurn.Outcome.UNCHANGED : WrenchTurn.Outcome.TURNED;
+        } else {
+            region = WrenchTurn.plan(state, level, pos, face, hit, facing);
+            outcome = region.outcome();
+            if (outcome == WrenchTurn.Outcome.NOT_DIRECTIONAL) return null;
+            result = outcome == WrenchTurn.Outcome.TURNED
+                ? Block.updateFromNeighbourShapes(region.result(), level, pos) : state;
+        }
+        if (machine && early && !orientationOnly(state, result)) return null;
+        if (machine && early && outcome == WrenchTurn.Outcome.TURNED && result == state)
+            outcome = WrenchTurn.Outcome.UNCHANGED;
+        return new RotationPlan(region, outcome, result);
+    }
+
+    // Never dispatch a native wrench callback to find out whether it would rotate or dismantle.
+    private static InteractionResult rotateOnly(UseOnContext ctx, BlockState state, IWrenchable wrenchable) {
+        var level = ctx.getLevel();
+        var pos = ctx.getClickedPos();
+        var player = ctx.getPlayer();
+        if (player == null || player.isShiftKeyDown()) return needsEngineering(player);
+        if (!player.mayUseItemAt(pos, ctx.getClickedFace(), ctx.getItemInHand())) return InteractionResult.FAIL;
+        var turn = preview(state, level, pos, ctx.getClickedFace(), ctx.getClickLocation(), facing(player), true);
+        if (turn == null) return needsEngineering(player);
+        if (turn.outcome() != WrenchTurn.Outcome.TURNED) return refuse(ctx, turn.outcome(), state);
+        var result = turn.result();
+        if (!level.isClientSide) {
+            // The fan's after-turn callback refreshes airflow. No other special hooks or unfitted Engineering XP.
+            if (AllBlocks.ENCASED_FAN.has(state)) wrenchable.updateAfterWrenched(result, ctx);
+            KineticBlockEntity.switchToBlockState(level, pos, result);
+            IWrenchable.playRotateSound(level, pos);
+            OmniTool.witness(player, OmniTool.TURNED);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    private static InteractionResult needsEngineering(Player player) {
+        if (player instanceof ServerPlayer p) p.displayClientMessage(
+            Component.translatable("message.coppermine.omni_tool.needs_engineering").withStyle(ChatFormatting.YELLOW), true);
+        return InteractionResult.FAIL;
     }
 
     /**
@@ -176,7 +264,8 @@ public final class OmniWrench {
      * side click leaves a horizontal machine as it was. Null when the block's wrench is its own and can't be foreseen.
      */
     public static BlockState nativeResult(BlockState state,LevelAccessor level,BlockPos pos,net.minecraft.core.Direction face){
-        if(!(state.getBlock() instanceof IWrenchable wrenchable)||!DEFAULT_WRENCH.get(state.getBlock().getClass()))return null;
+        if (!(state.getBlock() instanceof IWrenchable wrenchable)
+                || !DEFAULT_WRENCH.get(state.getBlock().getClass()) && !bareShaft(state, level, pos)) return null;
         var once=nativeOnce(wrenchable,state,level,pos,face);
         if(once==state&&face.getAxis()!=net.minecraft.core.Direction.Axis.Y&&state.hasProperty(BlockStateProperties.HORIZONTAL_FACING))
             once=nativeOnce(wrenchable,state,level,pos,net.minecraft.core.Direction.UP);
@@ -213,7 +302,7 @@ public final class OmniWrench {
     }
 
     /**
-     * Crouch-wrench takes a Create block apart into the inventory, as Create does. Whatever that put in the inventory, the
+     * With Engineering, crouch-wrench takes a Create block apart into the inventory, as Create does. Whatever that put in the inventory, the
      * Omni-Tool then moves into the Work Belt where it fits, as its harvests do (#400). What the belt won't take stays put.
      */
     private static InteractionResult dismantle(UseOnContext ctx,BlockState state,IWrenchable wrenchable){

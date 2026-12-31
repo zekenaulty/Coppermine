@@ -91,7 +91,7 @@ public final class OmniTool extends Item {
     public enum Function implements StringRepresentable{
         MINING(BlockTags.MINEABLE_WITH_PICKAXE),WOODCUTTING(BlockTags.MINEABLE_WITH_AXE),DIGGING(BlockTags.MINEABLE_WITH_SHOVEL),
         TILLING(BlockTags.MINEABLE_WITH_HOE),SHEARING(null),
-        /** Working Create blocks as their wrench does, in wrench mode: added with a Create Wrench. */
+        /** Pickup and specialized native wrench actions, added with a Create Wrench. */
         ENGINEERING(null);
         public final TagKey<Block> mines;
         Function(TagKey<Block> mines){this.mines=mines;}
@@ -658,12 +658,8 @@ public final class OmniTool extends Item {
         if(m==Mode.SURVEY_CORD)return OmniAttachments.measure(ctx);
         if(m==Mode.SURVEY_COMPASS||broken(s))return InteractionResult.PASS;
         if(m==Mode.LINK)return GolemLink.use(ctx);
-        // Explicit Wrench turns before the block's own right-click, so a furnace or a Create machine with a menu turns
-        // rather than opens. A Create block needs Engineering; without it the block keeps its right-click and useOn says why.
-        if(m==Mode.WRENCH){
-            if(state.getBlock() instanceof IWrenchable&&!has(s,Function.ENGINEERING))return InteractionResult.PASS;
-            return OmniWrench.forceUse(ctx);
-        }
+        // The same wrench path decides whether a standing turn is safe before Engineering.
+        if (m == Mode.WRENCH) return OmniWrench.forceUse(ctx);
         return InteractionResult.PASS;
     }
     @Override public InteractionResult useOn(UseOnContext ctx){

@@ -46,10 +46,10 @@
       "facts": [
         "coppermine:tools/first_turn"
       ],
-      "journal": "My Omni-Tool turns blocks now. Create's machines will need a proper wrench worked into it.",
+      "journal": "My Omni-Tool turns blocks. I can line up the shafts before I fit a wrench for pickup.",
       "text": [
         "Right-click stairs, stripped logs, pistons or observers with the Omni-Tool to turn them a quarter, or crouch-use to step through every facing. On chests, furnaces, hoppers or unstripped logs, hold Ctrl + right-click (or Ctrl + Shift + right-click) to force-wrench without opening inventories or stripping bark.",
-        "Halves of things (doors, beds, double chests, extended pistons) do not turn alone, and nothing turns into a spot it cannot stand in. Create’s machines need Engineering first."
+        "Halves of things (doors, beds, double chests, extended pistons) do not turn alone, and nothing turns into a spot it cannot stand in. Stand upright in Wrench mode to turn a press or Compound Gearbox in place. Click a gearbox side to change its axis or an end to swap LOW and HIGH. Pickup needs Engineering."
       ],
       "requires": [
         "toolmaking.omni_tool"
@@ -243,7 +243,7 @@
       "x": -3,
       "y": 2,
       "optional": true,
-      "glance": {"benefit": "The tool can turn and pick up Create machines."},
+      "glance": {"benefit": "Pick up Create machines and remove shaft brackets."},
       "tasks": [
         {
           "type": "advancement",
@@ -257,7 +257,7 @@
       "journal": "The tool is a Create wrench now as well.",
       "text": [
         "Open Equipment at any Project Table and put a Create Wrench beside the tool to add Engineering. You need Building rank 2.",
-        "Once fitted, right-clicking Create’s machines turns them automatically while keeping their shafts connected, and crouch-use picks them up (or Ctrl + Shift + right-click on workstations and inspection blocks). Each wrench action earns engineering experience toward the tool’s grade and treatment slots."
+        "Basic turns work from the start. With Engineering, crouch-use in Wrench mode picks up Create machines. A standing click on a bracketed shaft removes the bracket first. Fitted wrench work earns Engineering experience toward the tool’s grade and treatment slots."
       ],
       "requires": [
         "toolmaking.omni_tool"

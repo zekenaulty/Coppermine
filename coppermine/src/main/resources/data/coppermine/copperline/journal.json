@@ -414,7 +414,7 @@
       "coppermine:tools/first_turn"
     ],
     "title": "Righty-tighty",
-    "text": "My Omni-Tool turns blocks now. Create's machines will need a proper wrench worked into it."
+    "text": "My Omni-Tool turns blocks. I can line up the shafts before I fit a wrench for pickup."
   },
   {
     "id": "toolmaking.graded",
