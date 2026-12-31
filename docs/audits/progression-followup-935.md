@@ -118,7 +118,7 @@ I agree with Lumina that the records must be independent. Minecraft already save
 - **Test without a fee first.** Add 32 XP a trip only if people commute constantly. That is under half a minute of early forging, and a 1,500-block sprint takes about 4.5 minutes **[Estimate]**.
 - **Limits:** the player's own claims or unclaimed land, never dungeons or the fold gallery. Check permission again on arrival.
 - **Earned worlds (#913):** a destination must never open a world the player hasn't earned. Check on every trip, not only when it is marked.
-- **Freight:** a trip carries at least 2,304 items, and up to 9,216 with a belt. Three free destinations would be a private freight network. **Build Return and Recovery first, and decide on destinations alongside #913 and #920.**
+- **Freight:** a trip carries at least 2,304 items, and up to 9,216 with a belt. Three free destinations would be a private freight network. **Decided by Zeke: named destinations wait for #913.** Return and Recovery don't depend on it.
 
 Moving a whole home stays separate.
 
@@ -242,7 +242,7 @@ Don't extend this to other parts yet. Shafts and casings are made by hand anyway
 1. **Decided:** recovery is a paid unlock at 256 XP.
 2. **Decided:** Ada sells sheets only after your own or your team's press has made one.
 3. **Decided:** the first settlement test is one road project.
-4. Can named destinations wait for #913?
+4. **Decided:** named destinations wait for #913.
 5. What disappointed you in StoneBlock 4? Its shop numbers look healthy.
 
 ## 11. Handoff for Lumina
