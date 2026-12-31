@@ -229,6 +229,9 @@ def build(recipe, pipeline, art, output):
             start = time.monotonic()
             with TemporaryDirectory() as work:
                 report["editions"].append(edition(run, recipe, size, output, Path(work)))
+                # Use the pinned pipeline's catalogue. Historical pipelines predate the gallery.
+                if (pipeline / "scripts/canvas_gallery.py").is_file():
+                    run("canvas_gallery", output.resolve() / report["editions"][-1]["filename"], str(size))
                 print(f"{size}x completed in {time.monotonic() - start:.1f}s, "
                       f"{shutil.disk_usage(output).free} bytes free", flush=True)
     (output / "build-report.json").write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")

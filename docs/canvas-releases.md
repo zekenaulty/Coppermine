@@ -52,6 +52,21 @@ prerelease. The same workflow builds first, checks the assets, creates the missi
 in that run. No second event is needed. Never use the request branch for stable releases. Use only one trigger.
 The create event ignores updates to existing refs. No routine pushes to main, assets or development branches publish.
 
+## Check contributor paintings
+
+For [Living Gallery](../art-and-assets/copper-canvas/gallery/README.md) editions, the pipeline
+pin also selects the mod's contributor index, variants, credits and finished PNGs. Retain the
+reviewed pipeline commit and pair the download with a mod build containing those IDs. The
+artwork snapshot still supplies its existing library. These additions leave vanilla coverage
+and the shared canvas back unchanged.
+
+The packer derives 16× and 32× from the native 64× sprites. Larger editions keep native detail.
+Use a clean folder. A selective build accepts `--only coppermine:painting/gallery/<uuid>`.
+The release builder checks the complete gallery in each final ZIP when the selected pipeline
+contains the gallery checker. From that pipeline checkout repeat the check with
+`python3 scripts/canvas_gallery.py PACK.zip 64`, substituting the requested edition size.
+Missing, duplicate, stale or unexpected files in the gallery fail verification.
+
 ## Check inherited icons
 
 Snapshot 6 inherits regeneration and the red and blue map banners from the game at

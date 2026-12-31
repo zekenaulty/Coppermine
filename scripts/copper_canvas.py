@@ -35,6 +35,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+import canvas_gallery
 from art import banner_cloth, boat_planks, canvas, chest_interior, creature_materials, material_entities, fire_family, campfire_logs, sheet_patches, potion_fluid, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
 from art import approved_icons, approved_items, approved_repairs, item_contours, model_sheets
 from art.descriptions import Art, sha
@@ -3341,7 +3342,10 @@ def pack(args):
             target.parent.mkdir(parents=True, exist_ok=True)
             guides.frame(base, frames, n, width).save(target)
             composed += 1
-    if native or plates:  # A native-only selection may have no other textures to create the folder.
+    # Contributor variants ship with the mod. Add their exact edition after cleanup.
+    gallery = canvas_gallery.sprites(args.size, args.only)
+    written += len(gallery)
+    if native or plates or gallery:  # A native-only selection may have no other textures to create the folder.
         out.mkdir(parents=True, exist_ok=True)
     elif args.only and not out.is_dir():
         raise ValueError(f"No texture produced for the selection at {args.size}px")
@@ -3433,10 +3437,16 @@ def pack(args):
         path = out / Sources.entry(resource)
         if path.read_bytes() != expected or path.with_suffix(".png.mcmeta").exists():
             raise ValueError(f"Changed static model sheet for {resource}")
+    for member, raw in gallery.items():
+        target = out / member
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
     # A ZIP includes the whole folder, even after a selective rebuild.
     approved_icons.check_output(out, Sources.entry, expected_icons,
                                 None if getattr(args, "zip", None) else args.only)
     if getattr(args, "zip", None):
+        if (out / canvas_gallery.TEXTURES).is_dir():
+            canvas_gallery.check_folder(out, canvas_gallery.sprites(args.size) if args.only else gallery)
         for name, (_, label) in gear_recipes.items():
             target = out / Sources.entry(name)
             sidecar = target.with_suffix(".png.mcmeta")
