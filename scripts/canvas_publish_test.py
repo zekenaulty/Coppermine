@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 import canvas_publish as cp
@@ -100,7 +101,13 @@ class PublisherTests(unittest.TestCase):
             spec = json.loads(path.read_text())
             spec["channel"] = "release"
             path.write_text(json.dumps(spec))
-        self.publish()
+        with self.assertRaisesRegex(ValueError, "approved member"):
+            self.publish()
+        self.assertFalse(self.api.writes)
+        pin = hashlib.sha256(b"test").hexdigest()
+        fixture = {"members": {"assets/create/textures/block/test.png": {"16": pin, "64": pin}}}
+        with patch.object(cp, "approvals", return_value=fixture):
+            self.publish()
         self.assertFalse(self.api.draft["prerelease"])
         self.assertEqual("false", self.api.draft["make_latest"])
 
