@@ -131,13 +131,18 @@ Its loop: found a colony, build the Builder's Hut, then ask the builder for ever
 
 ### Kingdoms
 
-I found no mod called just "Kingdoms". I think Zeke means **Tale of Kingdoms** and **Tale of Kingdoms 2**.
+I found no mod called just "Kingdoms". Zeke says it's probably **Tale of Kingdoms**, and remembers it for upgrading castles.
 
 - The original was discontinued, and its developer let others update it, according to the [FTB wiki](https://ftb.fandom.com/wiki/Tale_of_Kingdoms) **[Search]**.
 - [Tale of Kingdoms 2](https://www.technicpack.net/modpack/152-tale-of-kingdoms-2.111087) is listed for Minecraft 1.5.2 **[Search]**. I found nothing saying why it stopped.
 - [A revival](https://www.curseforge.com/minecraft/mc-mods/tale-of-kingdoms-a-new-conquest) says "currently we are in alpha" and supports only the first kingdom tier. Its last file is from September 2024 **[Page]**.
 
 **What I take from it [Judgment]:** a kingdom is a very large promise. The revival has reached only its first tier, and I saw no newer file. #810 is safer when each piece is fun alone, as the road test would be, and doesn't depend on a later kingdom to make sense.
+
+- [Players asking for its return](https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/minecraft-mods/requests-ideas-for-mods/2805579-1-11-2-tale-of-kingdoms-reboot-revive-remake) remembered a castle full of people to trade with and villages to save. One said the person reviving it had quit modding **[Page, players' claims]**.
+- I couldn't find how its castle upgrades worked or what they cost. Zeke's memory is the best source for that.
+
+**Worth keeping from it [Judgment]:** seeing your own place visibly grow, one stage at a time. Our workshop tiers and the road project can give that feeling without a required castle.
 
 [Millénaire](https://www.curseforge.com/minecraft/mc-mods/millenaire) is still updated. Its villages build themselves and the player trades with or helps them. That is a good model for optional residents: life that goes on without needing you.
 
@@ -191,18 +196,20 @@ I found no mod called just "Kingdoms". I think Zeke means **Tale of Kingdoms** a
 - MineColonies' build speed. I read its pages, not its code, and parts were cut off.
 - Quest chains count direct links only, in both packs.
 
-## 10. Decisions for Zeke
+## 10. Zeke's decisions
 
-1. Should the kiln accept any automated smelting?
-2. Should #875's home noticeboard move ahead of the road test?
-3. Should a player's own design be able to count as a workshop (#873)?
-4. Did you mean Tale of Kingdoms?
+1. **The kiln demonstration accepts any automated smelting.**
+2. **A player's own design can count as a workshop** (#873, with #903).
+3. **The home noticeboard (#875's first step) comes before the road test.**
+4. "Kingdoms" is probably Tale of Kingdoms: a very old mod about upgrading castles that eventually failed, and was very good for its time.
+
+Still open: dropping the kiln and survey requirement from the press demonstration.
 
 ## 11. Handoff for Lumina
 
 - **From Zeke:** StoneBlock 4 failed on chores and rails, not economy. Villagers, hunger and happiness are never requirements. A settlement can have no residents. Don't copy MineColonies' loop.
 - **Correction:** earlier notes grouped StoneBlock 4 with reward problems. Please separate them.
-- **Order I'd suggest:** kiln and press rules, #875's first step, then #873 with #903, then the road test.
+- **Order:** Zeke put #875's first step before the road test. I'd fit the kiln rule first, since it's small, and #873 with #903 between them.
 - **Hold:** #913 until it has several routes, and #917 until its bonuses are clearly optional.
 - **Nothing here is approved for implementation.**
 
