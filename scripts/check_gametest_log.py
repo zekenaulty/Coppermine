@@ -50,8 +50,9 @@ import production_benchmark as benchmark
 # #890 covers five Pavilion plan checks and one Artisan build.
 # #884 adds eight checks for building access, placement vetoes, replacement, migration and upgrade previews.
 # #784 adds four Crushing House drive, inspection, construction and storage checks.
+# #834 adds thirteen conduit reconnect checks.
 # #907 exercises six upgraded storage paths and two heated Basin paths.
-MIN_REQUIRED = 2490
+MIN_REQUIRED = 2503
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
