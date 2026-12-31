@@ -141,6 +141,10 @@ public final class WorkshopClockmakerGameTests {
             var gear = CompoundGearboxContent.TIERS.getFirst().get().defaultBlockState();
             h.getLevel().setBlockAndUpdate(lot.local(4, 2, 2), gear.setValue(BlockStateProperties.FACING, high));
             h.getLevel().setBlockAndUpdate(lot.local(6, 2, 4), gear.setValue(BlockStateProperties.FACING, lot.forward()));
+            h.getLevel().setBlockAndUpdate(lot.local(6, 2, 2), ShiftTransmissionContent.GEARBOX.get()
+                .defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
+            h.getLevel().setBlockAndUpdate(lot.local(6, 2, 5), ShiftTransmissionContent.INVERTED_GEARBOX.get()
+                .defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
         }
         var sequence = h.startSequence()
             .thenWaitUntil(() -> shops.forEach(Bench::running))

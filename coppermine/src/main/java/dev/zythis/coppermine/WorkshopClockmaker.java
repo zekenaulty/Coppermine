@@ -89,8 +89,8 @@ final class WorkshopClockmaker {
                 || !HydraulicCommission.running(hand) || hand.getOrCreateNetwork() != press.getOrCreateNetwork()
                 || !press.getOrCreateNetwork().members.containsKey(hand))
             return "Connect the hand at " + handAt.toShortString() + " to the press hub.";
-        for (var cell : cells) if (cell.drive() != null && AllBlocks.SHAFT.has(cell.sample())) {
-            var problem = WorkshopDrive.shaftIssue(level, lot.ground().offset(cell.offset()), cell, hand);
+        for (var cell : cells) if (WorkshopDrive.transmission(cell)) {
+            var problem = WorkshopDrive.connectionIssue(level, lot.ground().offset(cell.offset()), cell, hand);
             if (!problem.isEmpty()) return problem;
         }
         return "";
@@ -103,6 +103,7 @@ final class WorkshopClockmaker {
             "Put a Depot two below the hand. Keep one air gap. Set the lever on its post and switch it ON to pause.",
             "Fit the small cog right of the hand. The large cog sits one lower and one toward the street.",
             "Fit a horizontal Gearbox right of the large cog. Run two Shafts toward the street. Point any Compound HIGH toward the rear.",
+            "Gearshift variants fit both turns. Keep the ports horizontal. Either rotation works for the hand.",
             "Connect last with a horizontal Gearbox on the hub's outer face. Check the hand turns. Stock speed is 16 RPM.",
             "Stop the supply barrel. Empty the Basin and swap it for the original Depot if needed. Keep the exit filtered to Copper Sheet.",
             "Press a gold ingot into a Golden Sheet. Put just that sheet on the bench Depot.",

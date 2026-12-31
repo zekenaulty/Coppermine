@@ -57,8 +57,8 @@ public record ConstructionPlan(String title, List<Cell> cells) {
                 var actual = level.getBlockState(pos);
                 if (alternatives.contains(actual.getBlock())) {
                     if (!(sample.getBlock() instanceof CompactWaterMillBlock)) return true;
-                    if (com.simibubi.create.AllBlocks.GEARBOX.has(actual))
-                        return actual.getFluidState().isEmpty() && actual.getValue(BlockStateProperties.AXIS) == Direction.Axis.Y;
+                    if (WorkshopDrive.gearbox(actual))
+                        return WorkshopDrive.connects(level, pos, actual, Direction.Axis.Y);
                     var expected = sample.getValue(BlockStateProperties.HORIZONTAL_AXIS);
                     return actual.getFluidState().isEmpty() && (actual.getBlock() instanceof CompactWaterMillBlock
                         ? actual.getValue(BlockStateProperties.HORIZONTAL_AXIS)

@@ -4,6 +4,8 @@ import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 import com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlockEntity;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -177,28 +179,8 @@ public final class WorkshopFanDriveGameTests {
         var plan = WorkshopPlan.of(family, 2, "water");
         var houses = new ArrayList<House>();
         for (var facing : Direction.Plane.HORIZONTAL) {
-            int n = houses.size();
-            var center = h.absolutePos(new BlockPos(6 + 11 * (n % 2), 1, 6 + 14 * (n / 2)));
-            var corner = center.relative(facing, -4).relative(facing.getClockWise(), -2);
-            var lot = WorkshopLot.of(family, corner, facing);
-            for (var cell : family.cells(corner.above(), facing)) level.setBlockAndUpdate(cell.pos(), cell.sample(false));
-            var fan = (EncasedFanBlockEntity) level.getBlockEntity(lot.local(3, 1, 2));
-            var depot = (DepotBlockEntity) level.getBlockEntity(lot.local(1, 1, 2));
-            depot.setHeldItem(new ItemStack(input));
-            for (var cell : plan.plan().oriented(facing)) {
-                var pos = corner.offset(cell.offset());
-                h.assertTrue(lot.bounds().isInside(pos), "drive exceeded the existing lot at " + pos);
-                if (cell.matches(level, pos) || cell.sample().is(Blocks.WATER)) continue;
-                h.assertTrue(level.isEmptyBlock(pos) || pos.equals(lot.drive(family)), "unexpected replacement at " + pos);
-                level.setBlockAndUpdate(pos, cell.sample());
-            }
-            h.assertTrue(level.getBlockEntity(fan.getBlockPos()) == fan && level.getBlockEntity(depot.getBlockPos()) == depot
-                && depot.getHeldItem().is(input) && !WorkshopFanDrive.safe(level, lot, family), "dry retrofit lost stock or ran");
-            if (hot) {
-                level.setBlockAndUpdate(lot.local(-1, 1, 2), Blocks.OAK_PLANKS.defaultBlockState());
-                level.setBlockAndUpdate(lot.local(2, 5, 2), Blocks.OAK_PLANKS.defaultBlockState());
-                checkTimber(h, lot);
-            }
+            var lot = site(h, family, facing, houses.size());
+            var house = dry(h, lot, plan, input);
             var hub = lot.local(5, 2, 5);
             if (gear) level.setBlockAndUpdate(lot.local(5, 2, 4), CompoundGearboxContent.TIERS.getFirst().get()
                 .defaultBlockState().setValue(BlockStateProperties.FACING, facing.getOpposite()));
@@ -221,7 +203,7 @@ public final class WorkshopFanDriveGameTests {
                     level.setBlockAndUpdate(lot.local(5, 1, depth), Blocks.WATER.defaultBlockState());
                 }
             }
-            houses.add(new House(lot, fan, depot));
+            houses.add(house);
         }
 
         var first = houses.getFirst();
@@ -302,6 +284,153 @@ public final class WorkshopFanDriveGameTests {
                     "restart reused a receipt or lost the output");
             })
             .thenSucceed();
+    }
+
+    private static WorkshopLot site(GameTestHelper h, VillageBlueprint family, Direction facing, int n) {
+        var center = h.absolutePos(new BlockPos(6 + 11 * (n % 2), 1, 6 + 14 * (n / 2)));
+        return WorkshopLot.of(family, center.relative(facing, -4).relative(facing.getClockWise(), -2), facing);
+    }
+
+    private static House dry(GameTestHelper h, WorkshopLot lot, WorkshopPlan plan, Item input) {
+        var level = h.getLevel();
+        var family = plan.family();
+        var corner = lot.ground();
+        var facing = lot.forward();
+        boolean hot = family == VillageBlueprint.BLAST_HOUSE;
+        for (var cell : family.cells(corner.above(), facing)) level.setBlockAndUpdate(cell.pos(), cell.sample(false));
+        var fan = (EncasedFanBlockEntity) level.getBlockEntity(lot.local(3, 1, 2));
+        var depot = (DepotBlockEntity) level.getBlockEntity(lot.local(1, 1, 2));
+        depot.setHeldItem(new ItemStack(input));
+        for (var cell : plan.plan().oriented(facing)) {
+            var pos = corner.offset(cell.offset());
+            h.assertTrue(lot.bounds().isInside(pos), "drive exceeded the existing lot at " + pos);
+            if (cell.matches(level, pos) || cell.sample().is(Blocks.WATER)) continue;
+            h.assertTrue(level.isEmptyBlock(pos) || pos.equals(lot.drive(family)), "unexpected replacement at " + pos);
+            level.setBlockAndUpdate(pos, cell.sample());
+        }
+        h.assertTrue(level.getBlockEntity(fan.getBlockPos()) == fan && level.getBlockEntity(depot.getBlockPos()) == depot
+            && depot.getHeldItem().is(input) && !WorkshopFanDrive.safe(level, lot, family), "dry retrofit lost stock or ran");
+        if (hot) {
+            level.setBlockAndUpdate(lot.local(-1, 1, 2), Blocks.OAK_PLANKS.defaultBlockState());
+            level.setBlockAndUpdate(lot.local(2, 5, 2), Blocks.OAK_PLANKS.defaultBlockState());
+            checkTimber(h, lot);
+        }
+        return new House(lot, fan, depot);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_turns", timeoutTicks = 700)
+    public static void blastKeepsTheSpeedWhenTheTurnCorrectsTheAir(GameTestHelper h) {
+        turns(h, VillageBlueprint.BLAST_HOUSE, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_turns", timeoutTicks = 700)
+    public static void washKeepsTheSpeedWhenTheTurnCorrectsTheAir(GameTestHelper h) {
+        turns(h, VillageBlueprint.WASH_HOUSE, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_turns", timeoutTicks = 700)
+    public static void evenBlastDriveNeedsNoReversal(GameTestHelper h) {
+        turns(h, VillageBlueprint.BLAST_HOUSE, false);
+    }
+
+    // Leave the original water source untouched. Change only the corner, then its live signal.
+    private static void turns(GameTestHelper h, VillageBlueprint family, boolean odd) {
+        var level = h.getLevel();
+        var plan = WorkshopPlan.of(family, 2, "water");
+        boolean hot = family == VillageBlueprint.BLAST_HOUSE;
+        var input = hot ? Items.SAND : BuiltInRegistries.ITEM.getOptional(Copperline.id("iron_fines")).orElseThrow();
+        var result = hot ? Items.GLASS : BuiltInRegistries.ITEM.getOptional(Copperline.id("washed_iron_grain")).orElseThrow();
+        var houses = new ArrayList<House>();
+        for (var facing : Direction.Plane.HORIZONTAL) {
+            var lot = site(h, family, facing, houses.size());
+            houses.add(dry(h, lot, plan, input));
+            level.setBlockAndUpdate(lot.local(5, 2, 4), CompoundGearboxContent.TIERS.get(odd ? 0 : 1).get()
+                .defaultBlockState().setValue(BlockStateProperties.FACING, facing.getOpposite()));
+            level.setBlockAndUpdate(lot.local(5, 1, 5), Blocks.WATER.defaultBlockState());
+        }
+        int rpm = odd ? 16 : 32;
+        var seq = h.startSequence().thenWaitUntil(() -> {
+            for (var house : houses) {
+                var speed = rpm * house.lot.forward().getCounterClockWise().getAxisDirection().getStep();
+                h.assertTrue(house.fan.getSpeed() == (odd ? -speed : speed)
+                    && WorkshopFanDrive.safe(level, house.lot, family) != odd, "unexpected initial flow " + house.fan.getSpeed());
+                if (odd) {
+                    var problem = WorkshopTrial.check(level, house.lot, plan, false);
+                    h.assertTrue(problem.contains("Blow " + house.lot.forward().getCounterClockWise().getName())
+                        && problem.contains(house.lot.local(5, 2, 5).toShortString()), "reversed fan " + problem);
+                }
+            }
+        });
+        var inverted = ShiftTransmissionContent.INVERTED_GEARBOX.get();
+        var normal = ShiftTransmissionContent.GEARBOX.get();
+        var omni = ShiftTransmissionContent.OMNI_SHIFT.get();
+        var fixed = ShiftTransmissionContent.OMNI.get();
+        seq.thenExecute(() -> {
+            for (var house : houses) {
+                var pos = house.lot.local(5, 2, 2);
+                level.setBlockAndUpdate(pos, inverted.defaultBlockState()
+                    .setValue(BlockStateProperties.AXIS, house.lot.forward().getAxis()));
+                var need = plan.issue(level, house.lot);
+                h.assertTrue(need.contains(pos.toShortString()) && need.contains("X and Z"), "wrong face " + need);
+                level.removeBlock(pos, false);
+            }
+        }).thenIdle(4).thenExecute(() -> {
+            for (var house : houses) {
+                var pos = house.lot.local(5, 2, 2);
+                level.setBlockAndUpdate(pos, (odd ? inverted : fixed).defaultBlockState()
+                    .setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
+            }
+        }).thenWaitUntil(() -> workingTurn(h, houses, plan, rpm))
+            .thenWaitUntil(() -> {
+                for (var house : houses) h.assertTrue(house.depot.getHeldItem().is(result)
+                    && house.depot.getHeldItem().getCount() == (hot ? 1 : 2)
+                    && VillageSchematics.completed(house.depot, hot ? "blasting" : "sluicing") == 1, "missing goods");
+            });
+        if (odd) {
+            seq.thenExecute(() -> houses.forEach(x -> level.setBlockAndUpdate(x.lot.local(5, 3, 2),
+                Blocks.REDSTONE_BLOCK.defaultBlockState()))).thenWaitUntil(() -> {
+                for (var house : houses) {
+                    var turn = house.lot.local(5, 2, 2);
+                    String issue = WorkshopTrial.check(level, house.lot, plan, false);
+                    h.assertTrue(level.getBlockState(turn).getValue(BlockStateProperties.POWERED)
+                        && Math.abs(house.fan.getSpeed()) == rpm && !WorkshopFanDrive.safe(level, house.lot, family)
+                        && issue.contains(turn.toShortString()) && issue.contains("signal"), "powered inversion " + issue);
+                    if (hot) h.assertTrue(BlastHouse.hold(level, house.lot), "kiln ran backward");
+                }
+            }).thenExecute(() -> houses.forEach(x -> level.removeBlock(x.lot.local(5, 3, 2), false)))
+                .thenWaitUntil(() -> workingTurn(h, houses, plan, rpm));
+        }
+        seq.thenExecute(() -> houses.forEach(x -> level.removeBlock(x.lot.local(5, 2, 2), false)))
+            .thenIdle(4).thenExecute(() -> {
+                for (int i = 0; i < houses.size(); i++) {
+                    var pos = houses.get(i).lot.local(5, 2, 2);
+                    level.setBlockAndUpdate(pos, (i % 2 == 0 ? normal : omni).defaultBlockState()
+                        .setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
+                    if (odd) level.setBlockAndUpdate(pos.above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+                }
+            }).thenWaitUntil(() -> workingTurn(h, houses, plan, rpm)).thenSucceed();
+    }
+
+    private static void workingTurn(GameTestHelper h, List<House> houses, WorkshopPlan plan, int rpm) {
+        var level = h.getLevel();
+        for (var house : houses) {
+            var lot = house.lot;
+            var toward = lot.forward().getCounterClockWise();
+            var turn = lot.local(5, 2, 2);
+            String problem = WorkshopTrial.check(level, lot, plan, false);
+            h.assertTrue(WorkshopFanDrive.safe(level, lot, plan.family())
+                && house.fan.getSpeed() == rpm * toward.getAxisDirection().getStep() && problem.isEmpty(),
+                lot.forward() + " at " + house.fan.getSpeed() + " RPM, safe="
+                    + WorkshopFanDrive.safe(level, lot, plan.family()) + " " + problem);
+            var source = (WaterWheelBlockEntity) level.getBlockEntity(lot.local(5, 2, 5));
+            String guide = WorkshopDrive.direction(level, lot, plan);
+            h.assertTrue(guide.contains(source.getSpeed() > 0 ? "positive" : "negative"), guide);
+            var later = WorkshopPlan.of(plan.family(), 5, WorkshopPlan.specialty(plan.family()));
+            var row = WaterMillPlan.survey(level, lot, later).stream().map(net.minecraft.nbt.CompoundTag.class::cast)
+                .filter(c -> lot.local(c.getInt("X"), c.getInt("Y"), c.getInt("Z")).equals(turn)).findFirst().orElseThrow();
+            h.assertTrue("keep".equals(row.getString("State")) && !row.contains("Item") && !row.contains("ItemKey"),
+                "billed the gearbox again " + row);
+        }
     }
 
     private static void reverse(GameTestHelper h, BlockPos wheel) {

@@ -562,4 +562,58 @@ public final class ConstructionWorkshopGameTests {
             s.finish();
         });
     }
+
+    @GameTest(template = "works_lot", batch = "workshop_turns", timeoutTicks = 600)
+    public static void blastFinishRechecksTheSignalAndLeavesTheInstalledTurnAlone(GameTestHelper h) {
+        var family = VillageBlueprint.BLAST_HOUSE;
+        var s = new Shop(h, family);
+        var turn = s.lot.local(5, 2, 2);
+        var shaft = s.lot.local(5, 2, 4);
+        Blueprints.refresh(s.player, s.ledger().getCompound(Blueprints.PERSONAL));
+        s.player.setPos(Vec3.atBottomCenterOf(s.lot.local(3, 1, 0)));
+        h.assertTrue(MillUpgrade.choose(s.player, action(s, -1)), "no blast guide");
+        addDrive(s, s.lot, family);
+        s.level.setBlockAndUpdate(shaft, CompoundGearboxContent.TIERS.getFirst().get()
+            .defaultBlockState().setValue(BlockStateProperties.FACING, Direction.NORTH));
+        s.level.setBlockAndUpdate(turn, ShiftTransmissionContent.INVERTED_GEARBOX.get()
+            .defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
+        var box = s.level.getBlockEntity(turn);
+        var fan = s.level.getBlockEntity(s.machine);
+        var attempt = new MillUpgrade.Choice[1];
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(WorkshopFanDrive.safe(s.level, s.lot, family), "wrong air"))
+            .thenExecute(() -> {
+                put(s.drawer, "create:gearbox", 1);
+                put(s.drawer, "create:shaft", 1);
+                s.click();
+                s.player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BOOK));
+            }).thenIdle(30).thenExecute(() -> {
+                h.assertTrue(!s.worker.hasPersonalOrder() && s.count(AllBlocks.GEARBOX.asItem()) == 1
+                    && s.count(AllBlocks.SHAFT.asItem()) == 1, "worker claimed the guide or charged for fitted parts");
+                var view = MillUpgrade.open(s.player, s.machine);
+                h.assertTrue(view.getBoolean("Ready"), view.getString("Status"));
+                attempt[0] = new MillUpgrade.Choice(view.getUUID("Token"), 21);
+                s.level.setBlockAndUpdate(turn.above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+            }).thenWaitUntil(() -> h.assertTrue(!WorkshopFanDrive.safe(s.level, s.lot, family)
+                && s.level.getBlockState(turn).getValue(BlockStateProperties.POWERED), "signal not applied"))
+            .thenExecute(() -> {
+                h.assertFalse(MillUpgrade.choose(s.player, attempt[0]), "stale Finish accepted reversed airflow");
+                h.assertTrue(s.record().getInt("Stage") == 1, "reversed drive earned a tier");
+                s.level.removeBlock(turn.above(), false);
+            }).thenWaitUntil(() -> h.assertTrue(WorkshopFanDrive.safe(s.level, s.lot, family), "air did not recover"))
+            .thenExecute(() -> {
+                h.assertTrue(MillUpgrade.choose(s.player, action(s, 21)), "corrected turn did not qualify");
+                h.assertTrue(MillUpgrade.choose(s.player, action(s, -1)), "Tier III did not offer a guide");
+                var target = WorkshopPlan.of(family, 3, "automatic");
+                for (var cell : target.oriented(s.lot)) {
+                    var pos = s.lot.ground().offset(cell.offset());
+                    if (cell.matches(s.level, pos)) continue;
+                    h.assertTrue(s.level.isEmptyBlock(pos) && !pos.equals(turn), "unexpected rebuild " + pos);
+                    s.level.setBlockAndUpdate(pos, cell.sample());
+                }
+                h.assertTrue(MillUpgrade.choose(s.player, action(s, 21)) && s.record().getInt("Stage") == 3
+                    && box == s.level.getBlockEntity(turn) && fan == s.level.getBlockEntity(s.machine)
+                    && s.count(AllBlocks.GEARBOX.asItem()) == 1, "upgrade lost the working turn or paid twice");
+                s.finish();
+            });
+    }
 }

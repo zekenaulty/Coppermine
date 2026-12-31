@@ -149,6 +149,8 @@ public final class WorkshopDriveGameTests {
             && WorkshopDrive.issue(h.getLevel(), shop.lot, family).contains("32 RPM"), "underspeed accepted"))
             .thenExecute(() -> {
                 mill.setSelectedRpm(8);
+                h.getLevel().setBlockAndUpdate(shop.lot.local(4, 2, 5), ShiftTransmissionContent.INVERTED_GEARBOX.get()
+                    .defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
                 h.getLevel().setBlockAndUpdate(shop.lot.local(4, 2, 6), CompoundGearboxContent.TIERS.getFirst().get()
                     .defaultBlockState().setValue(BlockStateProperties.FACING, Direction.NORTH));
             }).thenWaitUntil(() -> h.assertTrue(Math.abs(shop.machine.getSpeed()) == 64, "mixer stopped"))

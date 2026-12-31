@@ -189,7 +189,9 @@ public final class MillUpgradeGameTests {
                 level.setBlockAndUpdate(pos, WaterMillContent.ADVANCED_COMPACT.get().defaultBlockState()
                     .setValue(BlockStateProperties.HORIZONTAL_AXIS, Direction.Axis.X));
                 ((CompactWaterMillEntity) level.getBlockEntity(pos)).setSelectedRpm(16);
-            } else if (cell.symbol() == 's') level.setBlockAndUpdate(pos, CompoundGearboxContent.TIERS.getFirst().get()
+            } else if (cell.symbol() == 'v') level.setBlockAndUpdate(pos, ShiftTransmissionContent.INVERTED_GEARBOX.get()
+                .defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+            else if (cell.symbol() == 's') level.setBlockAndUpdate(pos, CompoundGearboxContent.TIERS.getFirst().get()
                 .defaultBlockState().setValue(BlockStateProperties.FACING, Direction.WEST));
             else level.setBlockAndUpdate(pos, cell.sample());
         }
