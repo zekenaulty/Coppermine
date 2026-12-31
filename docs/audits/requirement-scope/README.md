@@ -168,7 +168,7 @@ I read each case as if the new text had applied. This is a paper check with hind
 | #174 | A new wire is only "nice to have" | Partial. The rule doesn't ask whether something already exists. AGENTS.md does |
 | #834 | One question about machines, asked before the PR | Pass. Already done well |
 | #895 | Needs someone to recall a rule from ten days earlier | **Weak** |
-| #434 and #883 | The reviewer question says to answer from the screen | **Weak.** Someone who knows the code can still miss it. See the fresh case below |
+| #434 and #883 | The wording now asks about comprehension | **Weak.** Someone who knows the code can still miss it. See the fresh case below |
 | #399 | "Pass every test and still leave it unfinished?" | Possible, not certain |
 
 ### A fresh case: locked recipes in JEI
@@ -191,7 +191,7 @@ What source shows about this case:
 - **One trap.** JEI shrinks each requirement to one line. By estimate that sentence would be drawn at about 40% size. It could pass a text test and be unreadable.
 - **Where else it applies.** The Project Table tooltip and golem fabrication show the same messages. Ada's Supply Shelf has separate unlock text in JEI.
 
-**The main risk** is ritual: "Named, not built: none" on every PR. The text says to stay silent when there is nothing to name. If empty lines appear anyway, remove the PR line first.
+**The main risk** is ritual: "Applies to nothing else" on every PR. The text says to stay silent when there is nothing to name. If empty lines appear anyway, remove the PR line first.
 
 **Checks run.** `agent_skills.py sync` and `check` found no problems. The 10 skill tests and 17 learning tests pass. `codex_discovery.py` was not run because this container has no Codex. No game code changed, so no GameTests were run.
 
@@ -217,6 +217,6 @@ Recorded only. I changed no issue and assigned nothing.
 1. **Placement: settled.** The shared principle goes in AGENTS.md and the procedure in the issue skill, as proposed here.
 2. **Lumina's instructions: settled.** Zeke is adding the two sentences directly.
 3. **Who answers "undecided"? Settled.** Lumina resolves omissions within established product intent and brings consequential gameplay decisions to Zeke.
-4. **Merging: open.** The proposal stays inactive until the owner approves it.
+4. **Merging: not authorized yet.** The proposal stays inactive on its own branch until the owner approves it.
 
-If you accept it, look again after about ten sliced assignments. Count how many named the rest, how many gaps you still found by playing, and whether anyone built something merely named.
+If you accept it, look again after about ten sliced assignments. Count how many said what else applied, how many gaps you still found by playing, and whether anyone built something merely named.
