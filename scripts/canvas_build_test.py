@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 import warnings
 import zipfile
 
@@ -97,12 +98,65 @@ class BuildTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing create"):
             build.package(self.folder, self.base / "missing.zip")
 
+    def test_approved_inventory_checks_rows_and_disk(self):
+        pins = {f"fonts/{name}": "a"*64 for name in build.FONTS}
+        name = "masters/test.png"
+        f = self.put(name, "reviewed")
+        ledger = {"sources": {name: build.digest(f)}}
+
+        def check():
+            files = [{"path": k, "sha256": v} for k, v in sorted(pins.items())]
+            identity = "".join(f"{k}\t{v}\n" for k, v in sorted(pins.items()))
+            sid = hashlib.sha256(identity.encode()).hexdigest()
+            path = "manifest/snapshot-0001.json"
+            self.put(path, json.dumps(dict(files=files, snapshot_id=sid)))
+            with patch.object(build, "approvals", return_value=ledger):
+                build.check_inventory(self.folder, dict(inventory=path, snapshot_id=sid))
+
+        with self.assertRaisesRegex(ValueError, "approved artwork"):
+            check()
+        pins[name] = "b"*64
+        with self.assertRaisesRegex(ValueError, "approved artwork"):
+            check()
+        pins[name] = build.digest(f)
+        check()
+        f.write_text("changed")
+        with self.assertRaisesRegex(ValueError, "approved artwork"):
+            check()
+
+    def test_cumulative_inclusion_and_inheritance(self):
+        spec = dict(channel="test", version="0035")
+        self.assertIsNone(build.approvals(dict(spec, version="0034")))
+        self.assertTrue(build.approvals(dict(channel="release", version="1.0.0")))
+        ledger = build.approvals(spec)
+        self.assertEqual(len(ledger["sources"]), 22)
+        for size, inherited in ((16, 2), (32, 0), (64, 0), (128, 11)):
+            entries = {k: v[str(size)] for k, v in ledger["members"].items() if v[str(size)]}
+            proof = build.check_approved_members(spec, size, entries)
+            self.assertEqual(len(proof["inherited"]), inherited)
+            self.assertEqual(len(proof["included"]), 33 - inherited)
+            for name in ledger["members"]:
+                if name in entries:
+                    missing = entries.copy()
+                    del missing[name]
+                    with self.assertRaisesRegex(ValueError, "approved member"):
+                        build.check_approved_members(spec, size, missing)
+                with self.assertRaisesRegex(ValueError, "approved member|inheritance"):
+                    build.check_approved_members(spec, size, {**entries, name: "stale"})
+                with self.assertRaisesRegex(ValueError, "metadata"):
+                    build.check_approved_members(spec, size, {**entries, name + ".mcmeta": "old"})
+
+    def test_unreviewed_ledger_edit(self):
+        with patch("canvas_publish.APPROVAL_FILE", self.put("ledger", "{}")):
+            with self.assertRaisesRegex(ValueError, "ledger"):
+                build.approvals(dict(channel="test", version="0035"))
+
     def test_wrong_inventory(self):
         files = [{"path": f"fonts/{name}", "sha256": "a" * 64} for name in build.FONTS]
         identity = "".join(f"{row['path']}\t{row['sha256']}\n" for row in files)
         sid = hashlib.sha256(identity.encode()).hexdigest()
         doc = {"files": files, "snapshot_id": sid}
-        recipe = {"inventory": "manifest/snapshot-0001.json", "snapshot_id": sid}
+        recipe = {"channel": "test", "version": "0028", "inventory": "manifest/snapshot-0001.json", "snapshot_id": sid}
         self.put(recipe["inventory"], json.dumps(doc))
         build.check_inventory(self.folder, recipe)
         with self.assertRaisesRegex(ValueError, "Snapshot ID"):
