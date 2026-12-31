@@ -12,6 +12,8 @@ Hold use to load and release when ready, then click to fire, as with the pistol.
 gives one chance per paid barrel fired. A six-pellet shot gets one chance.
 Firing both barrels together gets two, even when their blasts merge.
 
+[Metal investments](clockwork-flintlock.md#metal-investments) work as they do on the pistol, and each material develops on its own. One hit on one creature is still limited to **64 damage** before Marksmanship, slaying mastery and defenses. A heavily developed shotgun can reach that when all six pellets land, and the bench says so. Further damage then only helps when fewer pellets connect.
+
 ## What each round does
 
 | Round | In the shotgun |

@@ -30,12 +30,7 @@ public final class EquipmentProgress {
     static int originalUnits(CompoundTag data){return Math.clamp(data.getInt("Units"),0,MAX_INVESTMENTS);}
     public static int units(ItemStack stack){
         var data=data(stack);
-        int count=originalUnits(data);
-        if(stack.getItem() instanceof EquipmentContent.Armor){
-            var credits=ArmorInvestments.credits(data);
-            for(var id:credits.getAllKeys())count+=ArmorInvestments.count(credits,id);
-        }
-        return count;
+        return originalUnits(data)+(stack.getItem() instanceof EquipmentContent.Armor?ArmorInvestments.total(data):0);
     }
     public static long explorationExperience(ItemStack stack){return Math.clamp(data(stack).getLong("Travel"),0,MAX_PRACTICE);}
     public static long defenseExperience(ItemStack stack){return Math.clamp(data(stack).getLong("Protection"),0,MAX_PRACTICE);}

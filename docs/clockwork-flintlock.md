@@ -162,10 +162,21 @@ unit's bonus. For example, the first bronze unit adds 60 durability and 0.20
 damage. The second adds 48 durability and 0.16 damage. Other materials can
 also improve enchantability. Shift on a material shows the first unit's stats.
 
+Every material develops on its own, as on [clockwork armor](clockwork-equipment.md#investing-in-armor).
+No total limit is shared between materials. You can finish copper, then start iron
+and keep both. The bench refuses a payment only when it would add no stat and no
+core progress, and it charges nothing. Shift buys at most 256 steps at once. With
+the standard 80% repeats, one material can add at most five times its first
+unit's bonus. Copper stops near +0.5 damage and netherite near +2.5.
+
 With the Toolmaking Module installed, these payments also count toward cores.
-At **16 stat investments** you can still pay the balance for a better core.
-Those extra payments buy core progress only. A fully paid upgrade takes
-effect as soon as the pistol reaches its rank, even if the payment came first.
+A fully paid upgrade takes effect as soon as the pistol reaches its rank, even
+if the payment came first. You can keep investing in that metal while it waits.
+
+Pistols and shotguns from before this change keep every stat they had, including
+those that reached the old limit of 16. The next payment for a metal uses the
+next price and repeat for what you've already paid. Payments that bought
+only core progress stay that way.
 
 | Core | Tier | Pistol rank | Paid units | Total items | Repair per item |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -232,6 +243,17 @@ renaming and compatible enchantment work remain available.
 
 Nonbreaking wear is not death recovery. Ordinary death drops, despawning,
 destruction and loss still apply; this release does not add a pistol soulbond.
+
+## Saved investment data
+
+`FlintlockProgress` in the item's custom data holds the progress of both guns.
+`Metals` counts every payment by item ID and sets the next price. `ArmorCredits`
+is the ledger armor uses, with the same name and format: runs of zero-based,
+half-open payment positions that earned stats. `CopperInvestments`,
+`MetalBonuses` and `MetalOffsets` hold investments from before #899. They still
+count with their original formulas and 16-step clamp, but nothing writes to
+them. Reading an old gun changes nothing. The `firearm_investment` GameTests
+load ten guns saved by the previous build.
 
 ## Source records
 

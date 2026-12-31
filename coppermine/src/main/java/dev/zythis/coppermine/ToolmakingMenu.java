@@ -58,6 +58,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     static final int QUOTE_UNITS=1<<24;
     // Flat-price, non-decaying server configs can give millions of useful steps per compressed
     // stack. Bound work per click, never the piece or the metal. Subsequent clicks resume exactly.
+    // Firearms share the armor ledger, so they share this bound too.
     static final int ARMOR_BATCH=256;
     public static final int PISTOL_LOWER_CORE=32,PISTOL_NO_SLOT=33,PISTOL_NO_SLOT_CORE=34,PISTOL_NOT_CORE=35,PISTOL_NOT_TREATMENT=36;
     private ProjectTableEntity table;
@@ -407,7 +408,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         var result=first.result();
         // Never turn a paid investment into a repair mid-batch or charge for an explicit prepaid swap.
         if(bulk&&spent>0&&first.status()!=REPAIR&&(payment!=null||first.status()==TREAT)){
-            int limit=tool.getItem() instanceof EquipmentContent.Armor?ARMOR_BATCH:Integer.MAX_VALUE;
+            int limit=Metalwork.independent(tool)?ARMOR_BATCH:Integer.MAX_VALUE;
             for(int steps=1;steps<limit&&spent<loose.getCount();steps++){
                 var next=single(result,loose.copyWithCount(loose.getCount()-spent),who,true);
                 if(next.result().isEmpty()||next.materialUse()<=0||next.status()==REPAIR)break;

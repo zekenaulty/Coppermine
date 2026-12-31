@@ -59,9 +59,12 @@ public final class MetalworkGameTests {
         h.assertTrue(EquipmentProgress.coreTier(paid)==1&&EquipmentProgress.identity(paid).equals(id),"paid armor core or identity lost");
         var pistol=bulk(new ItemStack(FlintlockContent.PISTOL.get()),Items.COPPER_BLOCK,64).result();
         var upgrade=bulk(pistol,Items.IRON_BLOCK,64);
-        h.assertTrue(PistolProgression.investments(pistol)==16&&PistolProgression.investments(upgrade.result())==16
-            &&upgrade.materialUse()==1&&upgrade.change()==1&&PistolProgression.metal(upgrade.result(),Items.IRON_INGOT)==4
-            &&upgrade.result().getMaxDamage()==pistol.getMaxDamage(),"pistol core bypassed 16 cap");
+        // #899: iron earns its own stats after copper, and its first four units still count toward the core.
+        int copper=PistolProgression.investments(pistol),iron=PistolProgression.metal(upgrade.result(),Items.IRON_INGOT);
+        h.assertTrue(copper>16&&iron>4&&PistolProgression.investments(upgrade.result())==copper+iron
+            &&PistolProgression.metal(upgrade.result(),Items.COPPER_INGOT)==copper&&PistolProgression.tier(upgrade.result())==0
+            &&upgrade.result().getMaxDamage()==512+Math.round(24*OmniTool.falloff(copper)+30*OmniTool.falloff(iron)),
+            "pistol metals did not develop independently");
         h.succeed();
     }
     @GameTest(template="test_room")
