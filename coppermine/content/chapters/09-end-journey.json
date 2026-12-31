@@ -17,7 +17,7 @@
         {
           "type": "advancement",
           "value": "coppermine:journey/wild_gate",
-          "title": "Carry a Wild Gate"
+          "title": "Craft or pick up 1 Wild Gate"
         }
       ],
       "facts": [
@@ -48,7 +48,7 @@
         {
           "type": "advancement",
           "value": "coppermine:journey/eye_supply",
-          "title": "Hold 12 Eyes of Ender together"
+          "title": "Collect 12 Eyes of Ender in one stack"
         }
       ],
       "facts": [
@@ -129,7 +129,7 @@
         {
           "type": "advancement",
           "value": "coppermine:journey/returned",
-          "title": "Return from the End"
+          "title": "Return home from the End"
         }
       ],
       "facts": [
@@ -157,7 +157,7 @@
         {
           "type": "advancement",
           "value": "coppermine:journey/gateway",
-          "title": "Go through an End gateway"
+          "title": "Enter an End gateway block, using an Ender Pearl to reach it"
         }
       ],
       "facts": [
@@ -184,7 +184,7 @@
         {
           "type": "advancement",
           "value": "coppermine:journey/resummoned",
-          "title": "Summon the dragon again with End Crystals"
+          "title": "Place 4 End Crystals around the End exit to summon the dragon again"
         }
       ],
       "facts": [

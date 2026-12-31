@@ -18,7 +18,7 @@
         {
           "type": "advancement",
           "value": "coppermine:field/first_lava",
-          "title": "Collect a bucket of lava from a Stone Crucible"
+          "title": "Use a bucket on a full Stone Crucible to collect lava"
         }
       ],
       "facts": [
@@ -44,7 +44,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_cobble_crucible",
-          "title": "Craft a Cobble Crucible"
+          "title": "Craft 1 Cobble Crucible"
         }
       ],
       "facts": [
@@ -73,7 +73,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/fitted_crucible_core",
-          "title": "Craft or fit a Crucible Core"
+          "title": "Craft or fit any Crucible Core"
         }
       ],
       "facts": [
@@ -103,7 +103,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/solar_kindled",
-          "title": "Bring a Solar Heat Receiver to Kindled heat"
+          "title": "Heat a Solar Heat Receiver to Kindled, then use its panel with both hands empty"
         }
       ],
       "facts": [
@@ -131,7 +131,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_thermal_cell",
-          "title": "Craft an Insulated Thermal Cell"
+          "title": "Craft 1 Insulated Thermal Cell"
         }
       ],
       "facts": [
@@ -159,7 +159,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/mill_trial",
-          "title": "Use paper on a Millstone that has milled sand into gravel"
+          "title": "Mill sand into gravel, then crouch-use paper on the Millstone"
         }
       ],
       "facts": [
@@ -189,7 +189,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_column",
-          "title": "Take a finished Milling Column from a Project Table"
+          "title": "Build 1 Milling Column at a Project Table"
         }
       ],
       "facts": [
@@ -218,7 +218,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/roll_trial",
-          "title": "Use paper on a Crushing Wheel that has crushed gravel"
+          "title": "Crush gravel, then crouch-use paper on a Crushing Wheel"
         }
       ],
       "facts": [
@@ -247,7 +247,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_crusher",
-          "title": "Take a finished Paired Roll Crusher from a Project Table"
+          "title": "Build 1 Paired Roll Crusher at a Project Table"
         }
       ],
       "facts": [
@@ -277,7 +277,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_refinery",
-          "title": "Take a finished Quarry Refinery from a Project Table"
+          "title": "Build 1 Quarry Refinery at a Project Table"
         }
       ],
       "facts": [
@@ -310,7 +310,7 @@
         {
           "type": "advancement",
           "value": "coppermine:assay/first_quartz_chips",
-          "title": "Collect Quartz Chips"
+          "title": "Sift sand or gravel with a Fiber Mesh to collect Quartz Chips"
         }
       ],
       "facts": [
@@ -340,7 +340,7 @@
         {
           "type": "advancement",
           "value": "coppermine:assay/first_luminous_grit",
-          "title": "Collect Luminous Grit"
+          "title": "Sift sand with a Copper Mesh to collect Luminous Grit"
         }
       ],
       "facts": [
@@ -376,7 +376,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/first_hand_sift",
-          "title": "Hand-sift four cobblestone, four sand or four gravel in flowing water"
+          "title": "Use a mesh on flowing water with 4 cobblestone, sand or gravel in your offhand"
         }
       ],
       "facts": [
@@ -408,7 +408,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/foldstone_grain",
-          "title": "Catch a Foldstone Grain by hand-sifting"
+          "title": "Hand-sift cobblestone, sand or gravel until you catch 1 Foldstone Grain"
         }
       ],
       "facts": ["coppermine:quarry/foldstone_grain"],
@@ -434,7 +434,7 @@
         {
           "type": "advancement",
           "value": "coppermine:assay/first_lapis_concentrate",
-          "title": "Collect Lapis Concentrate"
+          "title": "Sift cobblestone, sand or gravel with a Brass Mesh to collect Lapis Concentrate"
         }
       ],
       "facts": [
@@ -466,7 +466,7 @@
         {
           "type": "advancement",
           "value": "coppermine:assay/first_fired_carbon",
-          "title": "Collect a Fired Carbon Pellet"
+          "title": "Smelt a Carbon Pellet to collect 1 Fired Carbon Pellet"
         }
       ],
       "facts": [
@@ -495,7 +495,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_advanced_refinery",
-          "title": "Take a finished Advanced Refinery from a Project Table"
+          "title": "Build 1 Advanced Refinery at a Project Table"
         }
       ],
       "facts": [
@@ -534,7 +534,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_lava_well",
-          "title": "Take a finished Lava Well from a Project Table"
+          "title": "Build 1 Lava Well at a Project Table"
         }
       ],
       "facts": [
@@ -563,7 +563,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_concentrated_solar_hearth",
-          "title": "Take a finished Concentrated Solar Hearth from a Project Table"
+          "title": "Build 1 Concentrated Solar Hearth at a Project Table"
         }
       ],
       "facts": [
@@ -590,7 +590,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_radiant_solar_hearth",
-          "title": "Take a finished Radiant Solar Hearth from a Project Table"
+          "title": "Build 1 Radiant Solar Hearth at a Project Table"
         }
       ],
       "facts": [
@@ -617,7 +617,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_master_solar_hearth",
-          "title": "Take a finished Master Solar Hearth from a Project Table"
+          "title": "Build 1 Master Solar Hearth at a Project Table"
         }
       ],
       "facts": [
@@ -644,7 +644,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_concentrated_solar_panel",
-          "title": "Take a finished Concentrated Solar Panel from a Project Table"
+          "title": "Build 1 Concentrated Solar Panel at a Project Table"
         }
       ],
       "facts": [
@@ -671,7 +671,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_radiant_solar_panel",
-          "title": "Take a finished Radiant Solar Panel from a Project Table"
+          "title": "Build 1 Radiant Solar Panel at a Project Table"
         }
       ],
       "facts": [
@@ -698,7 +698,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_master_solar_panel",
-          "title": "Take a finished Master Solar Panel from a Project Table"
+          "title": "Build 1 Master Solar Panel at a Project Table"
         }
       ],
       "facts": [
@@ -725,7 +725,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_reinforced_thermal_cell",
-          "title": "Take a finished Reinforced Thermal Cell from a Project Table"
+          "title": "Build 1 Reinforced Thermal Cell at a Project Table"
         }
       ],
       "facts": [
@@ -752,7 +752,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_industrial_thermal_cell",
-          "title": "Take a finished Industrial Thermal Cell from a Project Table"
+          "title": "Build 1 Industrial Thermal Cell at a Project Table"
         }
       ],
       "facts": [
@@ -779,7 +779,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_master_thermal_cell",
-          "title": "Take a finished Master Thermal Cell from a Project Table"
+          "title": "Build 1 Master Thermal Cell at a Project Table"
         }
       ],
       "facts": [
@@ -806,7 +806,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_refinery_works",
-          "title": "Take a finished Twin-source Refinery Works from a Project Table"
+          "title": "Build 1 Twin-source Refinery Works at a Project Table"
         }
       ],
       "facts": [
@@ -838,7 +838,7 @@
         {
           "type": "item",
           "value": "coppermine:fiber_mesh",
-          "title": "Craft a Fiber Mesh"
+          "title": "Craft 1 Fiber Mesh"
         }
       ]
     },
@@ -862,7 +862,7 @@
         {
           "type": "item",
           "value": "coppermine:iron_mesh",
-          "title": "Craft an Iron Mesh"
+          "title": "Craft 1 Iron Mesh"
         }
       ]
     },
@@ -886,7 +886,7 @@
         {
           "type": "item",
           "value": "coppermine:copper_mesh",
-          "title": "Craft a Copper Mesh"
+          "title": "Craft 1 Copper Mesh"
         }
       ]
     },
@@ -910,7 +910,7 @@
         {
           "type": "item",
           "value": "coppermine:brass_mesh",
-          "title": "Craft a Brass Mesh"
+          "title": "Craft 1 Brass Mesh"
         }
       ]
     },
@@ -933,7 +933,7 @@
         {
           "type": "item",
           "value": "coppermine:gold_mesh",
-          "title": "Craft a Gold Mesh"
+          "title": "Craft 1 Gold Mesh"
         }
       ]
     },
@@ -957,7 +957,7 @@
         {
           "type": "item",
           "value": "coppermine:diamond_mesh",
-          "title": "Craft a Diamond Mesh"
+          "title": "Craft 1 Diamond Mesh"
         }
       ]
     },
@@ -983,7 +983,7 @@
         {
           "type": "item",
           "value": "coppermine:netherite_mesh",
-          "title": "Craft a Netherite Mesh"
+          "title": "Craft 1 Netherite Mesh"
         }
       ]
     }

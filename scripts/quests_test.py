@@ -170,6 +170,52 @@ class Authoring(unittest.TestCase):
                     self.assertTrue(g.get("info") or all(t.get("title") for t in q["tasks"]))
                     self.assertFalse([t["title"] for t in q["tasks"] if t.get("title", "").endswith(".")])
 
+    def test_a_do_line_opens_with_an_action_a_player_can_take(self):
+        """#905: the Do line has to work with the story covered. Add a verb here only if it names an in-game action."""
+        actions = set("""Blast Break Build Charge Choose Chop Clear Collect Cook Craft Crouch-use Crush Decide Defeat Do Enter
+            Find Finish Fit Free Hand-sift Harvest Heat Invest Leave Load Make Mark Mesh Mill Mine Open Pin Place Power Press
+            Raise Reach Read Return Run Send Sift Smelt Solve Take Turn Use Wash""".split())
+        for chapter in quests.approved(quests.CHAPTERS):
+            for q in chapter["quests"]:
+                for t in q["tasks"]:
+                    if title := t.get("title"):
+                        with self.subTest(card=chapter["id"] + "." + q["id"]):
+                            self.assertIn(title.split()[0], actions)
+                            self.assertLessEqual(len(title), 100, "a Do line has to read at a glance")
+                            if t["type"] == "checkmark":
+                                self.assertIn("then tick this card", title)
+                            if t.get("count", 1) > 1:
+                                self.assertRegex(title, rf"\b{t['count']}\b")
+
+    def test_the_shed_card_says_what_to_mill_and_lists_both_requirements_in_every_profile(self):
+        chapters = quests.approved(quests.CHAPTERS)
+        ident = quests.stable_id("quest/assay.wheel_commission")
+        for profile, (files, _) in quests.compile_bundles(chapters).items():
+            line = json.loads(json.loads(files["lang/en_us.snbt"])[f"quest.{ident}.quest_desc"][0])
+            self.assertEqual("".join(part["text"] for part in line["extra"]), "Do: Mill gravel to collect 9 Iron Fines.", profile)
+        needs = json.loads(quests.glance_index(chapters))[ident]["needs"]
+        self.assertEqual([n["criteria"] for n in needs], [["mill_credited"], ["held_nine_together", "held_dry_pile"]])
+        self.assertEqual({n["advancement"] for n in needs}, {"coppermine:assay/mill_batch"})
+
+    def test_a_task_that_checks_several_things_must_list_each_one(self):
+        path = quests.data_path(self.data, self.fact)
+        path.write_text(json.dumps({"criteria": {c: {"trigger": "minecraft:impossible"} for c in "abc"},
+                                    "requirements": [["a", "b"], ["c"]]}))
+        task = self.q["tasks"][0]
+        with self.assertRaisesRegex(quests.Invalid, "checks 2 separate things"):
+            self.build()
+        either, last = {"title": "Do either", "criteria": ["b", "a"]}, {"title": "Do the last", "criteria": ["c"]}
+        for wrong in ([either, either], [either, {"title": "Unknown", "criteria": ["d"]}],
+                      [either, {"title": "Elsewhere", "advancement": self.fact}], [either], [either, {"title": "Neither"}],
+                      [either, last | {"advancement": self.fact}]):
+            task["needs"] = wrong
+            with self.subTest(needs=wrong), self.assertRaises(quests.Invalid):
+                self.build()
+        task["needs"] = [either, last]
+        files, _ = self.build()
+        # The list is for the reader. FTB still gets the one task it always had.
+        self.assertEqual(set(json.loads(files["chapters/survey.snbt"])["quests"][0]["tasks"][0]), {"id", "type", "advancement"})
+
     def test_a_card_whose_achievement_pays_xp_says_so(self):
         for chapter in quests.approved(quests.CHAPTERS):
             for q in chapter["quests"]:
