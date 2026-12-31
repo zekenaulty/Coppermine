@@ -17,6 +17,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -51,6 +52,98 @@ public final class ConstructionGolemGameTests {
         var table = WorkshopPlanningGameTests.table(h, BENCH);
         var worker = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
         return new Site(p, at, table, worker);
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void gardenGuideSeparatesPathSoilAndSourceAtEveryBearing(GameTestHelper h) {
+        var air = Blocks.AIR.defaultBlockState();
+        for (boolean hot : new boolean[]{false, true}) {
+            var plan = ConstructionPlan.preset("garden", hot, false);
+            for (var facing : Direction.Plane.HORIZONTAL) {
+                var cells = plan.oriented(facing);
+                var centre = BlockPos.ZERO.relative(facing).relative(facing.getClockWise(), 2);
+                int paths = 0, beds = 0, water = 0;
+                for (var c : cells) {
+                    var pos = c.offset();
+                    if (pos.getY() != 0) continue;
+                    if (pos.equals(centre)) {
+                        h.assertTrue(c.symbol() == 'W' && c.sample().is(hot ? Blocks.SOUL_SAND : Blocks.WATER)
+                            && (hot || c.sample().getFluidState().isSource()), "wrong centre " + facing);
+                        water++;
+                    } else if (pos.closerThan(centre, 2)) {
+                        h.assertTrue(c.symbol() == 'O' && c.sample().is(hot ? Blocks.SOUL_SAND : Blocks.FARMLAND)
+                            && cells.stream().anyMatch(top -> top.symbol() == 'C' && top.offset().equals(pos.above())),
+                            "paved or unplanted bed " + facing);
+                        beds++;
+                    } else {
+                        h.assertTrue(c.symbol() == 'F' && c.sample().is(Blocks.STONE_BRICKS), "missing end path");
+                        paths++;
+                    }
+                }
+                h.assertTrue(beds == 8 && paths == 6 && water == 1, "wrong 5 × 3 bill");
+            }
+        }
+        var sand = Blocks.SOUL_SAND.defaultBlockState();
+        h.assertTrue(GardenStep.next(sand, air, true) == GardenStep.WART
+            && GardenStep.next(sand, Blocks.NETHER_WART.defaultBlockState(), true) == GardenStep.WAIT
+            && GardenStep.next(sand, VillageBlueprint.sample('C', true), true) == GardenStep.READY
+            && GardenStep.next(Blocks.FARMLAND.defaultBlockState(), air, true) == GardenStep.SAND,
+            "ultrawarm beds need wart on soul sand");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void gardenDirectionsFollowTheCropWithoutChangingInspection(GameTestHelper h) {
+        var level = h.getLevel();
+        var soil = h.absolutePos(new BlockPos(3, 2, 3));
+        var cells = ConstructionPlan.preset("garden", false, true).oriented(Direction.EAST);
+        var bed = cells.stream().filter(c -> c.symbol() == 'O').findFirst().orElseThrow();
+        var top = cells.stream().filter(c -> c.offset().equals(bed.offset().above())).findFirst().orElseThrow();
+        level.setBlockAndUpdate(soil, Blocks.STONE_BRICKS.defaultBlockState());
+        h.assertTrue(bed.matches(level, soil) && !GardenStep.prepared(level, soil) && !top.matches(level, soil.above())
+            && GardenStep.at(level, soil) == GardenStep.PAVED, "old paving score changed or accepted as a bed");
+        level.setBlockAndUpdate(soil, Blocks.DIRT.defaultBlockState());
+        h.assertTrue(GardenStep.at(level, soil) == GardenStep.TILL, "till the dirt");
+        level.setBlockAndUpdate(soil, bed.sample());
+        h.assertTrue(GardenStep.at(level, soil) == GardenStep.PLANT && GardenStep.prepared(level, soil) && !bed.matches(level, soil),
+            "bare farmland should prompt planting without granting credit");
+        level.setBlockAndUpdate(soil.above(), Blocks.CARROTS.defaultBlockState());
+        h.assertTrue(GardenStep.at(level, soil) == GardenStep.WAIT && bed.matches(level, soil)
+            && !top.matches(level, soil.above()), "young crop counted or needs replacing");
+        level.setBlockAndUpdate(soil.above(), Blocks.CARROTS.defaultBlockState().setValue(CropBlock.AGE, 7));
+        h.assertTrue(GardenStep.at(level, soil) == GardenStep.READY && top.matches(level, soil.above()),
+            "mature alternative crop rejected");
+        h.succeed();
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void learnedGardenLeavesEightEmptyBedsForTheOwner(GameTestHelper h) {
+        var level = h.getLevel();
+        var player = VillageBoardGameTests.viewer(level, "GardenBuilder");
+        var at = h.absolutePos(new BlockPos(8, 3, 6));
+        player.setPos(at.getX() + .5, at.getY() + 1, at.getZ() - .5);
+        var s = station(h, player, at);
+        Blueprints.learn(player, "garden", VillageBlueprint.GARDEN.title);
+        var bill = SchematicShelf.catalog(player).getList("Rows", 10).getCompound(0).getList("Materials", 8).toString();
+        h.assertTrue(bill.contains("8 × farmland") && bill.contains("8 × ripe crop") && bill.contains("6 × floor")
+            && bill.contains("1 × water source"), "wrong learned bill " + bill);
+        player.getInventory().add(new ItemStack(PAPER));
+        player.getInventory().add(new ItemStack(INK_SAC));
+        h.assertTrue(SchematicShelf.print(player, s.table.getBlockPos(), "garden").startsWith("Personal blueprint"),
+            "could not print garden");
+        var sheet = player.getInventory().items.stream().filter(i -> i.is(VillageBoardContent.BLUEPRINT.get())).findFirst().orElseThrow();
+        level.setBlockAndUpdate(at, Blocks.GRASS_BLOCK.defaultBlockState());
+        h.assertTrue(Blueprints.place(player, sheet, at, Direction.EAST), "could not place learned garden");
+        level.removeBlock(at, false);
+        put(s.table, "minecraft:stone_bricks", 14);
+        player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(BRICK));
+        var job = ConstructionJob.assign(player, s.worker, s.table);
+        for (int i = 0; i < 14; i++) job.advance(player, s.worker, s.table);
+        for (var cell : VillageBlueprint.GARDEN.cells(at.above(), Direction.EAST))
+            if (cell.symbol() == 'F') h.assertTrue(level.getBlockState(cell.pos()).is(Blocks.STONE_BRICKS), "missing path");
+            else h.assertTrue(level.isEmptyBlock(cell.pos()), "automatically paved a growing or water position");
+        h.assertTrue(s.count(STONE_BRICKS) == 8 && !s.plot().isEmpty(), "wrong charge or premature completion");
+        s.finish(h);
     }
 
     // Anchored survey with a buried course, a paving block and a clearance check.

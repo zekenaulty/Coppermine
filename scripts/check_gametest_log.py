@@ -42,7 +42,8 @@ import production_benchmark as benchmark
 # #784 checks eight resident and noticeboard commission routes.
 # #810 adds nine checks for saw and press supplies and safe local overrides.
 # #810 adds five plank delivery and competition checks.
-MIN_REQUIRED = 2412
+# #784 adds three garden checks and one rotated workshop sample check.
+MIN_REQUIRED = 2416
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

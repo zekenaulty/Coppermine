@@ -26,6 +26,10 @@ On an Architectury update, recheck the field names, descriptors and initializati
 
 After a Create or NeoForge update run [WorkshopPressSupplyGameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/WorkshopPressSupplyGameTests.java) and [ArtisanSupplyLineGameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/ArtisanSupplyLineGameTests.java) with `-PgameTests=press_supply,artisan_supply,plank_supply`. Check cold waits, real strokes and cuts, blocked and shared routes, direct pickup protection, independent and unrelated work. For a personal **Craft 1**, recheck stale offers, unreserved buffer inputs, fitted tool wear and arrivals before and after payment.
 
+## Blueprint previews (#882)
+
+[BlueprintParts](../coppermine/src/main/java/dev/zythis/coppermine/client/BlueprintParts.java) draws Create 6.0.10’s baked cogwheel and crank blocks plus the separate stationary parts from `AllPartialModels` with Catnip’s `CachedBuffers`. The crank handle uses the opposite of `FACING` as in `HandCrankBlockEntity.getRenderedHandle`. The resting mixer offset is 7/16 of a block. After Create updates compare the floor mill, mixer and press guides with placed machines, checking all three crank attachments, the gears and the two heads. A wireframe or static housing alone can pass server tests.
+
 ## Resident commissions (#784)
 
 `MerchantCommissionMixin` reads Minecraft 1.21.1's `MerchantMenu.trader` and holds a transient `CommissionSession` per container. The server checks the live trading player, entity, village and proximity. The physical noticeboard and resident share the existing production view and the `commission_choice` payload. A button ticket expires with its job, recipient or menu. No merchant slots or prices are patched.

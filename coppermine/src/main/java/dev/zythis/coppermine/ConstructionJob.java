@@ -155,8 +155,11 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                 return "Construction · load and check access at " + pos.toShortString();
             covered.add(pos.asLong());
             if (cell.matches(level, pos)) continue;
-            if (cell.clearance() || !level.isEmptyBlock(pos) || level.getBlockEntity(pos) != null)
+            if (cell.clearance() || !level.isEmptyBlock(pos) || level.getBlockEntity(pos) != null) {
+                if (GardenStep.isBed(cell.symbol()))
+                    return "Construction · " + GardenStep.instruction(level, pos, cell.symbol());
                 return "Construction · clear " + pos.toShortString() + " by hand";
+            }
             missing.add(cell);
         }
         var lot = WorkshopLot.of(WorkshopLot.family(ticket), ground, Blueprints.facing(plot));
@@ -229,6 +232,8 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
             return progress + ConstructionMaterials.supply(player, worker, ws, site, target, item -> allowed(requested, item));
         }
         var first = missing.getFirst();
+        if (GardenStep.isBed(first.symbol()))
+            return progress + GardenStep.instruction(level, ground.offset(first.offset()), first.symbol());
         return progress + "supply or fit " + first.label(level.dimensionType().ultraWarm())
                 + " at " + ground.offset(first.offset()).toShortString();
     }
