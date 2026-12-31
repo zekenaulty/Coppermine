@@ -59,6 +59,7 @@ public final class MillUpgradeScreen extends Screen {
 
     private final CompoundTag data;
     private final MillUpgradeScreen parent;
+    private BuildingScreen previewParent;
     private final int layers;
     private final List<Cell> cells = new ArrayList<>();
     private final Map<Mark, Integer> counts = new EnumMap<>(Mark.class);
@@ -92,7 +93,7 @@ public final class MillUpgradeScreen extends Screen {
             for (var alt : row.getList("Alternatives", Tag.TAG_STRING))
                 need += "\nAlso fits  " + Component.translatable(alt.getAsString()).getString();
             var cell = new Cell(row.getInt("X"), row.getInt("Y"), row.getInt("Z"), mark,
-                item, local, Component.translatable(row.getString("Have")).getString(), need);
+                item, local, data.getBoolean("FullBill") ? "Unknown" : Component.translatable(row.getString("Have")).getString(), need);
             cells.add(cell);
             if (mark != Mark.KEEP) first = Math.min(first, cell.y);
         }
@@ -100,7 +101,22 @@ public final class MillUpgradeScreen extends Screen {
     }
 
     public static void open(CompoundTag data) {
-        Minecraft.getInstance().setScreen(new MillUpgradeScreen(data, null));
+        if (data.hasUUID("Session")) {
+            Minecraft.getInstance().setScreen(new BuildingScreen(data));
+            return;
+        }
+        var screen = new MillUpgradeScreen(data, null);
+        if (data.getBoolean("Preview")) {
+            if (!(Minecraft.getInstance().screen instanceof BuildingScreen building)
+                    || !building.showing(data.getUUID("PreviewSession"))) return;
+            screen.previewParent = building;
+        }
+        Minecraft.getInstance().setScreen(screen);
+    }
+
+    @Override public void onClose() {
+        if (previewParent != null) minecraft.setScreen(previewParent);
+        else super.onClose();
     }
 
     @Override public boolean isPauseScreen() { return false; }
@@ -143,6 +159,12 @@ public final class MillUpgradeScreen extends Screen {
             return;
         }
         boolean active = data.getBoolean("Active");
+        if (!active) {
+            primary("Start upgrade", 8, 211, 120, "Start this branch and project all layers.", () -> choose(-1));
+            button("Back", 257, 211, 47, "Close without starting.", this::onClose);
+            show(layer);
+            return;
+        }
         primary("Guide all", 8, 211, 61, "Project all layers. Build by hand.", () -> choose(-1));
         button("Guide layer", 72, 211, 75, "Project just this layer.", () -> choose(layer));
         button("Cancel", 150, 211, 52, "Discard the guide. All physical work stays in place.",
@@ -277,7 +299,7 @@ public final class MillUpgradeScreen extends Screen {
         g.drawCenteredString(font, "Tier " + data.getInt("Stage"), x + 27, y + 10, StationUi.WARNING);
         StationUi.line(g, font, getTitle(), x + 51, y + 10, 129, StationUi.PANEL_TEXT);
         StationUi.line(g, font, Component.literal(data.getString("Mill")), x + 185, y + 10, 54, StationUi.PANEL_TEXT);
-        String mode = parent != null ? "Side bench" : data.getBoolean("ReadOnly") ? data.getBoolean("Working") ? "Working" : "Paused"
+        String mode = data.getBoolean("Preview") ? "Preview" : parent != null ? "Side bench" : data.getBoolean("ReadOnly") ? data.getBoolean("Working") ? "Working" : "Paused"
             : data.getBoolean("Ready") ? "Ready"
             : data.getBoolean("Active") ? "Building" : "Preview";
         g.drawString(font, mode, x + 301 - font.width(mode), y + 10, StationUi.PANEL_TEXT, false);
@@ -321,7 +343,8 @@ public final class MillUpgradeScreen extends Screen {
         StationUi.panel(g, x, top + 68, 175, 27);
         for (Mark mark : Mark.values()) {
             int n = mark.ordinal();
-            g.drawString(font, mark.symbol + " " + mark.label + " " + counts.getOrDefault(mark, 0),
+            String label = mark == Mark.KEEP && data.getBoolean("FullBill") ? "Clear" : mark.label;
+            g.drawString(font, mark.symbol + " " + label + " " + counts.getOrDefault(mark, 0),
                 x + 5 + 79 * (n % 2), top + 72 + 11 * (n / 2), mark.ink);
         }
         String billName = palette.visible ? island ? "Island" : "Style" : "Needed";

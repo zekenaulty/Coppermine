@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "coppermine:block/building_plaque"
+    },
+    "facing=east": {
+      "model": "coppermine:block/building_plaque",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "coppermine:block/building_plaque",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "coppermine:block/building_plaque",
+      "y": 270
+    }
+  }
+}

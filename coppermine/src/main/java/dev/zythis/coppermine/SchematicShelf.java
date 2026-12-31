@@ -99,7 +99,8 @@ public final class SchematicShelf {
         if (ledger.getCompound(Blueprints.LEARNED).getBoolean(key)) {
             var preset = new CompoundTag();
             preset.putString("Design", key);
-            if (ConstructionPlan.works(key) == VillageBlueprint.MILL_HOUSE) preset.putInt("LayoutVersion", 2);
+            var plan = ConstructionPlan.works(key);
+            if (plan != null && plan.secondLayout()) preset.putInt("LayoutVersion", 2);
             return preset;
         }
         return ledger.getCompound(SURVEYS).getCompound(key);
@@ -156,15 +157,20 @@ public final class SchematicShelf {
                 row.putBoolean("Learned", source.equals(Blueprints.LEARNED));
                 var counts = new TreeMap<String, Integer>();
                 boolean hot = player.level().dimensionType().ultraWarm();
-                int low = 0, high = 0;
+                int low = 0, high = 0, sockets = 0;
                 for (var cell : plan.cells()) {
-                    counts.merge(cell.label(hot), 1, Integer::sum);
+                    if (VillagePavilion.socket(cell.symbol())) sockets++;
+                    else counts.merge(cell.label(hot), 1, Integer::sum);
                     low = Math.min(low, cell.offset().getY());
                     high = Math.max(high, cell.offset().getY());
                 }
                 row.putString("Height", "Ground offsets " + low + " to +" + high);
                 var lines = new ListTag();
                 counts.forEach((label, count) -> lines.add(net.minecraft.nbt.StringTag.valueOf(count + " × " + label)));
+                if (sockets != 0) {
+                    lines.add(net.minecraft.nbt.StringTag.valueOf(sockets + " clear spaces can hold optional fittings"));
+                    lines.add(net.minecraft.nbt.StringTag.valueOf("Bell, Village Noticeboard and Schematic Table"));
+                }
                 row.put("Materials", lines);
                 rows.add(row);
             }

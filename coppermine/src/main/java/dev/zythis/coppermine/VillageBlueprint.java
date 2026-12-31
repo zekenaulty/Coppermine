@@ -105,6 +105,8 @@ enum VillageBlueprint {
             List.of("RRRRR", "RRRRR", "RRRRR", "RRRRR"));
     }
 
+    boolean reservesLot() { return workshop() || this == WHEEL_HOUSE; }
+
     // Only the six families with a MillUpgrade path.
     boolean workshop() {
         return switch (this) {
@@ -127,8 +129,16 @@ enum VillageBlueprint {
         return cells(anchor, forward, false);
     }
 
-    List<Cell> cells(BlockPos anchor, Direction forward, boolean floorMill) {
-        var layers = floorMill && this == MILL_HOUSE ? FLOOR_MILL : this.layers;
+    boolean secondLayout() { return this == MILL_HOUSE || this == CANOPY; }
+
+    private List<List<String>> drawing(boolean layout2) {
+        if (layout2 && this == MILL_HOUSE) return FLOOR_MILL;
+        if (layout2 && this == CANOPY) return VillagePavilion.LAYERS;
+        return layers;
+    }
+
+    List<Cell> cells(BlockPos anchor, Direction forward, boolean layout2) {
+        var layers = drawing(layout2);
         var cells = new java.util.ArrayList<Cell>();
         for (int y = 0; y < layers.size(); y++) {
             var layer = layers.get(y);
@@ -147,6 +157,14 @@ enum VillageBlueprint {
     static String material(char symbol, boolean hot) {
         return switch (symbol) {
             case 'A' -> "clear two-way passage";
+            case '*' -> "hanging lantern under a gable";
+            case '#' -> "timber beam or bracket (planks)";
+            case '=' -> "lower wooden roof slab";
+            case '1' -> "clear or rear board, plank stand or Bell";
+            case '2' -> "clear or Noticeboard above stand or Bell";
+            case '3' -> "clear or Schematic Table";
+            case '4' -> "clear or hanging Bell";
+            case '5' -> "clear or standing Bell";
             case 'F' -> "floor, e.g. planks, cobblestone or stone bricks";
             case 'P' -> "fence or wall post";
             case 'L' -> "lantern or soul lantern";
@@ -178,7 +196,10 @@ enum VillageBlueprint {
 
     static BlockState sample(char symbol, boolean hot) {
         return switch (symbol) {
-            case 'A' -> Blocks.AIR.defaultBlockState();
+            case 'A', '1', '2', '3', '4', '5' -> Blocks.AIR.defaultBlockState();
+            case '*' -> Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING, true);
+            case '#' -> Blocks.OAK_PLANKS.defaultBlockState();
+            case '=' -> Blocks.SPRUCE_SLAB.defaultBlockState();
             case 'F', 'Z' -> Blocks.STONE_BRICKS.defaultBlockState();
             case 'P' -> Blocks.OAK_FENCE.defaultBlockState();
             case 'L' -> Blocks.LANTERN.defaultBlockState();
@@ -216,7 +237,13 @@ enum VillageBlueprint {
         var state = level.getBlockState(pos);
         boolean hot = level.dimensionType().ultraWarm();
         return switch (symbol) {
-            case 'A' -> state.getCollisionShape(level, pos).isEmpty() && state.getFluidState().isEmpty();
+            case 'A' -> passage(level, pos, state);
+            case '1', '2', '3', '4', '5' -> passage(level, pos, state) || VillagePavilion.fits(symbol, state);
+            case '*' -> state.is(Blocks.LANTERN) && state.getValue(BlockStateProperties.HANGING) && state.getFluidState().isEmpty();
+            case '#' -> state.is(BlockTags.PLANKS) && state.isCollisionShapeFullBlock(level, pos);
+            case '=' -> state.is(BlockTags.WOODEN_SLABS) && state.hasProperty(BlockStateProperties.SLAB_TYPE)
+                && state.getFluidState().isEmpty()
+                && state.getValue(BlockStateProperties.SLAB_TYPE) == net.minecraft.world.level.block.state.properties.SlabType.BOTTOM;
             case 'Q' -> AllBlocks.DEPOT.has(state) || AllBlocks.BASIN.has(state);
             // Beds retain the historical floor check. The crop above still requires its own soil.
             case 'F', 'Z', 'O' -> (symbol == 'Z' && basinHeater(state)) || gardenSoil(level, pos, state) || ((state.is(BlockTags.PLANKS)
@@ -264,13 +291,19 @@ enum VillageBlueprint {
             || (state.is(Blocks.SOUL_SAND) && plant.is(Blocks.NETHER_WART));
     }
 
-    String plan(boolean hot) {
+    private static boolean passage(Level level, BlockPos pos, BlockState state) {
+        return state.getCollisionShape(level, pos).isEmpty() && state.getFluidState().isEmpty();
+    }
+
+    String plan(boolean hot, boolean layout2) {
+        var layers = drawing(layout2);
         var result = new StringBuilder();
         for (int y = 0; y < layers.size(); y++)
             result.append("\n").append(y == 0 ? "Floor" : "Floor +" + y).append("   ")
                 .append(String.join(" / ", layers.get(y)));
         var symbols = new java.util.TreeSet<Character>();
         for (var layer : layers) for (var row : layer) for (char c : row.toCharArray()) if (c != '.') symbols.add(c);
+        if (this == CANOPY && layout2) result.append("\n").append(VillagePavilion.BILL).append(VillagePavilion.GUIDE);
         if (this == MILL_HOUSE) result.append("\nUse cobblestone for the floor. Save one fired stone for the Millstone.");
         for (char c : symbols) result.append("\n").append(c).append(" ").append(material(c, hot));
         return result.toString();

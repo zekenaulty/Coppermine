@@ -13,6 +13,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 public final class CrushingHouse {
     private CrushingHouse() {}
 
+    static final String FEED = "Put gravel in the upper hopper. Collect fines and dust from the barrel below.";
+
     // Looking into the site. The barrel and upper hopper open onto the same two-deep aisle.
     // Leave the roof open above the hopper for a future feed. Nothing is built in the rest of the lot.
     static final List<List<String>> DRAWING = List.of(

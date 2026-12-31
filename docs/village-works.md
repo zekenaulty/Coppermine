@@ -14,7 +14,7 @@ A resident's offer and a noticeboard job both issue a handheld blueprint. Keep a
 | Wash house | 4 gravel | 576 | 384 Mining | 75 / 30 |
 | Blast house | 4 sand | 640 | 448 Building | 75 / 30 |
 | [Crushing House](crushing-house.md) | 4 cobblestone | 576 | 384 Mining | 75 / 30 |
-| Meeting canopy | Barrel Drawer | 768 | 768 Building | 180 / 75 |
+| [Meeting canopy](#village-pavilion) | Barrel Drawer | 768 | 768 Building | 180 / 75 |
 | Village growing beds | Crop Pot | 1,024 | 1,024 Harvest | 200 / 80 |
 | Public receiving depot | 2 Precision Funnels | 2,048 | 2,048 Building | 300 / 120 |
 
@@ -23,6 +23,28 @@ For public works, crouch-use **any adult resident of the same village** with an 
 The commission system uses meeting bells in existing vanilla villages and the expedition settlements of Sky Island, Ocean World and Stone Block, including their Hub home dimensions. In an area without residents, build a safe room with an available bed, a Fitter's Vise and a bell nearby. Stand inside with two clear blocks directly in front of you and four emeralds in one stack. Run `/coppermine village recruit` to invite a native Line Fitter. This is also the way to found a settlement in the Nether or End. In ultrawarm worlds the garden uses mature Nether wart on soul sand. From the protected Exchange, take a gate to a home world to build.
 
 Mining, Harvest and Building now run to rank 40. The first ten ranks retain their bonuses. Each further rank adds one percentage point to that trade's commission marks. Omni-Tool functions and golem disciplines have 20 levels. Beyond level 10, each level adds one quarter of the earlier speed increase. Golem work speed also follows the server's configured maximum. Existing worlds with an explicit 40% maximum retain that setting.
+
+## Village Pavilion
+
+**The Meeting canopy earns its full reward with no furniture.** For a new plan, bring 25 floor blocks, 12 fence or wall posts, 20 planks, 21 wooden slabs and four ordinary lanterns. Planks, cobblestone and stone bricks all work for the floor. Put three posts at each corner. Follow the timber brackets and beam in the guide, place the slabs in the lower half of their blocks and hang the lanterns under the two gables. An Artisan can build the shell. You place the furnishings.
+
+Stand at the entrance facing into the 5×5 plot. This is one way to fit all three pieces before or after inspection.
+
+| Row from the entrance | Left edge | Left | Middle | Right | Right edge |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Post | Open | Entrance | Open | Post |
+| 2 | Open | Open | Open | Open | Open |
+| 3 | Open | Open | Bell overhead | Open | Open |
+| 4 | Open | Schematic Table | Noticeboard facing you | Open | Open |
+| 5 | Post | Open | Open | Open | Post |
+
+Hang the **Bell** below the centre beam so people can walk beneath it. Set the **Village Noticeboard** on the floor or raise it on one extra plank. Keep the blue surface of the **Schematic Table** beside it within reach. Leave the right aisle free.
+
+**Already have a standing Bell?** Line up the middle of row 3 or 4 with it. Stand at the entrance side and place the board on top of the Bell. The table can go to your left in either of those rows. The guide leaves room for these fittings. You only need one of each.
+
+Reopen the completed notice to see the checklist. All three fitted pieces give the canopy its **Village Pavilion** name. Ring the Bell, use the board for commissions, or choose **Blueprints** at the Schematic Table. A personal print costs one paper and one ink sac. Removing a fitting changes the checklist and keeps your credit.
+
+Older sheets, replacements and active plots keep their two-high drawing. Finish those with the passages empty, then furnish them. Existing paid canopies keep their reward. A fresh print of a learned canopy uses the taller design.
 
 ## Village growing beds
 
@@ -72,11 +94,11 @@ Each completed workshop has its own ID, retained through sheet recovery. The dim
 
 ### Upgrade one mill to water power
 
-Your Omni-Tool opens the upgrade guide in Smart mode. A plain book also works. The written island guide does not. See the [Sky Island wheel bill and floor feeding instructions](workshop-tiers.md#ii--replace-the-crank).
+Use the entrance plaque empty-handed, or choose **Buildings** on the Village Noticeboard. The [same building](workshop-tiers.md#take-one-tier-at-a-time) opens from the original machine with an Omni-Tool in Smart mode. A plain book also works. The written island guide does not. See the [Sky Island wheel bill and floor feeding instructions](workshop-tiers.md#ii--replace-the-crank).
 
 At your inspected milling house or completed personal copy, **Shift + right-click the original Millstone with your Omni-Tool**. The eight characters at the top identify this mill. The same click reads the mill lessons. Check chat after closing the guide. You need Survival building access to the whole existing lot, in a world where water stays. Finish or set aside any other active blueprint first.
 
-The plan looks down from above, entrance at the bottom. Use the arrows for floor through roof. Hover a square for its position and the part it needs. **This layer** narrows the bill. **Guide layer** projects only that level in the world. **Guide all** shows every remaining change. Either choice starts the upgrade guide. Back closes the guide without canceling.
+Select **Upgrades** and **Plan and bill** to browse without taking a job slot. The plan looks down from above, entrance at the bottom. Use the arrows for floor through roof. Hover a square for its position and the part it needs. **This layer** narrows the bill. Choose **Start upgrade** to begin. In **Active guide**, **Guide layer** projects only that level in the world. **Guide all** shows every remaining change. Back closes the guide without canceling.
 
 | Mark | What to do |
 | --- | --- |

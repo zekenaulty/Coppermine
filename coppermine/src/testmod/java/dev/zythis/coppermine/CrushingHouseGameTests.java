@@ -17,6 +17,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -177,6 +179,29 @@ public final class CrushingHouseGameTests {
                 "converted mill or free machine");
             h.assertTrue(registry.overlaps(Set.of(reserve.asLong())) && !registry.overlaps(Set.of(reserve.above().asLong()))
                 && level.getBlockState(reserve).is(Blocks.GOLD_BLOCK), "future feed clearance changed or unclaimed");
+            var site = CompletedBuilding.find(level, id);
+            h.assertTrue(site != null && site.data() == record && site.lot() == null && site.type().equals(WHEEL_HOUSE.title),
+                "Crushing House lost its own record or advertised mill upgrades");
+            var plaque = BlockPos.of(record.getLong(BuildingPlaque.KEY));
+            var dimension = level.dimension().location().toString();
+            var door = new BuildingSession.Door(BuildingSession.Kind.PLAQUE, plaque, dimension, "");
+            h.assertTrue(door.valid(p, site), "entrance plaque did not bind");
+            var panel = BuildingSession.overview(p, door, site, 0, "");
+            h.assertTrue(id.equals(panel.getUUID("BuildingId")) && panel.getBoolean("Mounted") && !panel.contains("Tiers")
+                && panel.getString("Status").equals("Complete") && panel.getString("Next").equals(CrushingHouse.FEED),
+                "wrong plaque content " + panel);
+            var board = new BuildingSession.Door(BuildingSession.Kind.BOARD, v.board(), dimension, site.village());
+            h.assertTrue(board.valid(p, site), "no board access");
+            var rows = BuildingSession.directory(p, board, 0).getList("Directory", Tag.TAG_COMPOUND);
+            h.assertTrue(rows.size() == 1 && id.equals(rows.getCompound(0).getUUID("BuildingId")), "directory mismatch " + rows);
+            var saved = registry.save(new CompoundTag(), level.registryAccess());
+            var copy = VillageCommissions.Villages.load(saved.copy(), level.registryAccess());
+            h.assertTrue(record.equals(copy.workshop(id)) && copy.overlaps(Set.of(reserve.asLong())), "lost paid lot on reload");
+            saved.remove("Structures");
+            var legacy = VillageCommissions.Villages.load(saved, level.registryAccess());
+            h.assertTrue(legacy.structures.getAllKeys().stream().map(legacy.structures::getCompound)
+                .noneMatch(tag -> tag.getLong("Ground") == at.asLong() && tag.getString("Family").equals(WHEEL_HOUSE.name())),
+                "legacy recovery duplicated an existing lot");
             h.assertTrue(VillageBoard.accept(p, v.board(), "mill_house"), "old starter lost");
             var mill = ledger.getCompound(VillageBoard.PENDING);
             var paper = Blueprints.find(p, mill);

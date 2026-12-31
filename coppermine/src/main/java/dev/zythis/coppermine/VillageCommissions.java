@@ -108,6 +108,15 @@ final class VillageCommissions {
     static final class Villages extends SavedData {
         private final CompoundTag villages;
         private final CompoundTag workshops = new CompoundTag();
+        final CompoundTag structures = new CompoundTag();
+
+        java.util.stream.Stream<UUID> buildingIds() {
+            return java.util.stream.Stream.concat(workshops.getAllKeys().stream(), structures.getAllKeys().stream())
+                .<UUID>mapMulti((key, out) -> {
+                    try { out.accept(UUID.fromString(key)); }
+                    catch (IllegalArgumentException invalid) { /* Ignore an unreadable entry. */ }
+                });
+        }
         final WorkshopSpecialists specialists = new WorkshopSpecialists();
         private final java.util.Map<Long, String> byStart = new java.util.HashMap<>();
         private final Set<String> unlinked = new java.util.HashSet<>();
@@ -126,6 +135,9 @@ final class VillageCommissions {
         static Villages load(CompoundTag saved, HolderLookup.Provider lookup) {
             var registry = new Villages(saved.getCompound("Villages"));
             registry.workshops.merge(saved.getCompound("Workshops"));
+            if (saved.contains("Structures")) registry.structures.merge(saved.getCompound("Structures"));
+            else for (var id : registry.villages.getAllKeys())
+                CompletedBuilding.recover(registry.structures, id, registry.site(id).getCompound("Plots"));
             for (String key : registry.workshops.getAllKeys())
                 registry.specialists.index(key, registry.workshops.getCompound(key));
             return registry;
@@ -138,6 +150,7 @@ final class VillageCommissions {
         @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider lookup) {
             tag.put("Villages", villages.copy());
             tag.put("Workshops", workshops.copy());
+            tag.put("Structures", structures.copy());
             return tag;
         }
 
@@ -195,6 +208,10 @@ final class VillageCommissions {
                 var plots = other.getCompound("Plots");
                 for (var key : plots.getAllKeys())
                     Copperline.child(town, "Plots").putLongArray(old.get(i) + "/" + key, plots.getLongArray(key));
+                for (var key : structures.getAllKeys()) {
+                    var site = structures.getCompound(key);
+                    if (site.getString("Village").equals(old.get(i))) site.putString("Village", id);
+                }
                 for (var key : workshops.getAllKeys()) {
                     var lot = workshops.getCompound(key);
                     if (lot.getString("Village").equals(old.get(i))) lot.putString("Village", id);
@@ -536,7 +553,10 @@ final class VillageCommissions {
             Copperline.say(player, "The receiving depot calls for 180 village reputation.");
             return 0;
         }
-        var cells = plan.cells(anchor, direction, WorkshopLot.floorMill(data.getCompound(VillageBoard.PENDING)));
+        // New paperless canopies use the raised roof too. Existing tickets keep their issued geometry.
+        var pending = data.getCompound(VillageBoard.PENDING);
+        boolean layout2 = pending.isEmpty() ? plan == VillageBlueprint.CANOPY : pending.getInt("LayoutVersion") == 2;
+        var cells = plan.cells(anchor, direction, layout2);
         if (!validPlot(player, cells)) return 0;
         var covered = footprint(player, plan, anchor.below(), direction, cells);
         if (covered == null) return 0;
@@ -544,9 +564,9 @@ final class VillageCommissions {
             Copperline.say(player, "Choose a fresh plot outside the other completed village works.");
             return 0;
         }
-        var missing = cells.stream().filter(cell -> cell.symbol() != 'A' && !VillageBlueprint.matches(level, cell))
-            .mapToLong(cell -> cell.pos().asLong()).toArray();
-        if (missing.length < 4) {
+        long missing = cells.stream().filter(cell -> cell.symbol() != 'A' && !VillagePavilion.socket(cell.symbol()))
+            .filter(cell -> !VillageBlueprint.matches(level, cell)).limit(4).count();
+        if (missing < 4) {
             Copperline.say(player, "This plot already matches the plan. Select a plot that needs at least four new fittings or blocks.");
             return 0;
         }
@@ -554,6 +574,7 @@ final class VillageCommissions {
         project.putString("Village", id);
         project.putString("Dimension", level.dimension().location().toString());
         project.putString("Plan", plan.name());
+        if (layout2 && !pending.hasUUID("Copy")) project.putInt("LayoutVersion", 2);
         project.putLong("Anchor", anchor.asLong());
         project.putString("Facing", direction.getName());
         project.putInt("Marks", plan.marks + TradeRanks.commissionBonus(switch (plan.skill) {
@@ -589,9 +610,13 @@ final class VillageCommissions {
         return VillageBlueprint.valueOf(project.getString("Plan"));
     }
 
+    static boolean layout2(CompoundTag project) {
+        return project.getInt("LayoutVersion") == 2 || project.getCompound(Blueprints.PAPER).getInt("LayoutVersion") == 2;
+    }
+
     static java.util.List<VillageBlueprint.Cell> cells(CompoundTag project) {
         return plan(project).cells(BlockPos.of(project.getLong("Anchor")), Direction.byName(project.getString("Facing")),
-            WorkshopLot.floorMill(project.getCompound(Blueprints.PAPER)));
+            layout2(project));
     }
 
     private static int describe(ServerPlayer player) {
@@ -604,7 +629,7 @@ final class VillageCommissions {
             + plan.skill + " marks · +" + plan.reputation + " village rep · +" + plan.trust + " resident trust"
             + (project.getBoolean("Built") ? "\n" + inspectionHint(project)
                 : project.contains(Blueprints.PAPER) ? " · Follow the guide at the marked corner."
-                : plan.plan(player.level().dimensionType().ultraWarm())));
+                : plan.plan(player.level().dimensionType().ultraWarm(), layout2(project))));
         if (project.getString("Dimension").equals(player.level().dimension().location().toString())
                 && player.serverLevel().hasChunkAt(anchor))
             player.serverLevel().sendParticles(player, ParticleTypes.HAPPY_VILLAGER, false,
@@ -669,7 +694,9 @@ final class VillageCommissions {
         plots.putLongArray(player.getUUID() + "/" + plan.name(), cells.stream().mapToLong(cell -> cell.pos().asLong()).toArray());
         var lot = WorkshopLot.of(plan, Blueprints.ground(project), Blueprints.facing(project),
             WorkshopLot.floorMill(project.getCompound(Blueprints.PAPER)));
-        String heading = lot == null ? plan.title + " accepted · " : lot.record(player, plan, project, id) + "\n";
+        String heading = lot == null
+            ? CompletedBuilding.complete(player, project, id, plan.name(), plan.title) + "\n" + plan.title + " accepted · "
+            : lot.record(player, plan, project, id) + "\n";
         registry.setDirty();
         Blueprints.learn(player, plan.name(), plan.title);
         data.remove(PROJECT);

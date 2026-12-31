@@ -65,7 +65,7 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height, boolea
 
     static void identify(CompoundTag ticket) {
         var plan = family(ticket);
-        if (plan != null && (plan.workshop() || plan == VillageBlueprint.WHEEL_HOUSE) && !ticket.hasUUID(ID)) ticket.putUUID(ID, UUID.randomUUID());
+        if (plan != null && plan.reservesLot() && !ticket.hasUUID(ID)) ticket.putUUID(ID, UUID.randomUUID());
     }
 
     static void keepIdentity(CompoundTag previous, CompoundTag pending) {
@@ -109,9 +109,10 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height, boolea
         data.putLong("Min", BlockPos.asLong(box.minX(), box.minY(), box.minZ()));
         data.putLong("Max", BlockPos.asLong(box.maxX(), box.maxY(), box.maxZ()));
         VillageCommissions.Villages.in(player.serverLevel()).establish(id, data);
+        BuildingPlaque.install(player, CompletedBuilding.find(player.serverLevel(), id));
         Copperline.say(player, "Workshop established. Its 9×9 expansion lot is reserved against other workshops and commissions.");
         if (plan == VillageBlueprint.WHEEL_HOUSE)
-            return "Crushing House · Tier I complete. Put gravel in the upper hopper. Collect fines and dust from the barrel below.";
+            return plan.title + " · Tier I complete. " + CrushingHouse.FEED + "\n" + CompletedBuilding.entrance();
         return WorkshopGuidance.completion(plan, data);
     }
 

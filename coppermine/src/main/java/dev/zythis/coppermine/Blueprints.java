@@ -262,7 +262,7 @@ public final class Blueprints {
         if (!ticket.contains("Job")) return ticket;
         var design = new CompoundTag();
         design.putString("Design", ticket.getString("Job"));
-        if (WorkshopLot.floorMill(ticket)) design.putInt("LayoutVersion", 2);
+        if (ticket.getInt("LayoutVersion") == 2) design.putInt("LayoutVersion", 2);
         return design;
     }
 
@@ -312,6 +312,7 @@ public final class Blueprints {
         }
         var ledger = VillageCommissions.ledger(player);
         if (plot == ledger.getCompound(PERSONAL)) {
+            String notice = "";
             var family = WorkshopLot.family(ticket);
             var lot = WorkshopLot.of(family, anchor, direction, WorkshopLot.floorMill(ticket));
             if (lot != null) {
@@ -324,10 +325,14 @@ public final class Blueprints {
                     return;
                 }
                 Copperline.say(player, lot.record(player, family, plot, VillageCommissions.settlementAt(level, anchor)));
+            } else if (family != null || !ticket.contains("Palette") && VillageSchematics.get(ticket.getString("Design")) != null) {
+                String key = family == null ? ticket.getString("Design") : family.name();
+                String title = family == null ? VillageSchematics.get(key).title() : family.title;
+                notice = CompletedBuilding.complete(player, plot, VillageCommissions.settlementAt(level, anchor), key, title) + "\n";
             }
             ledger.remove(PERSONAL);
             plot.remove(PAPER);
-            Copperline.say(player, "Personal build complete.");
+            Copperline.say(player, notice + "Personal build complete.");
         } else {
             plot.putBoolean("Built", true);
             plot.putBoolean("Consumed", true);
