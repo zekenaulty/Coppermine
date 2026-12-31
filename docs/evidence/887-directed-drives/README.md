@@ -62,3 +62,13 @@ Restore the shaft to get +64 / +64 at 768 SU. This directed check measures the l
 ```text
 construction_workshops,mill_routes,mill_upgrade,starter_workshops,workshop_tiers,workshop_upgrades,workshop_drives,press_clockworks,sawmill_stock,blast_firing,blast_firing_safety
 ```
+
+## Early Omni-Tool with the workshop guide active
+
+On #898 main `70d21b4ec1456eeff77558d84a2beb8cf9a56530` plus #887, local commit `e0c25fc7fb869adcc11934e89a4337d7250d4491`. Local release SHA-256 `0a662024ad4aa7673ac99be15899156d70c43a801fd7abf139dc86769f44ffb1`.
+
+1. Load a fresh **copy** of the #892 Testing fixture on the disposable dedicated server. Keep the empty Depot, old proof marker and original tool with no Engineering attachment. Stage a backward 2× box between the water wheel and cog. Shift-use the press to see the missing HIGH east correction. Stand three blocks north of the gearbox, looking south. Shift-middle-click to select Wrench. [Before turning](early887-preview.png) the press runs at +4 RPM, drawing 32 of 256 SU.
+2. Use the exposed north side once while standing. [The press stops](early887-up.png). The next-turn preview now shows LOW west and HIGH east, matching the guide. Use that same face again. [The drive reconnects](early887-east.png) at +16 RPM on the press, 128 of 256 SU. Both clicks went through the client. No command rotated the box.
+3. Choose Smart and Shift-use the original press. [Ready, 89 kept](early887-ready.png). Press Finish once. [Tier II recorded and Tier III explained](early887-finished.png). The server still reported 16 RPM, the Depot remained empty and its old WorkshopTestId was cleared. No recipe, sample run or book was needed.
+
+All 155 required tests passed on this refresh, using the preceding filter plus `early_wrench,wrench_claims`. The five log-checker tests passed. This proves the compatibility of the two engineering changes on the specified build.
