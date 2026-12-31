@@ -42,11 +42,11 @@ final class MillDesign {
     }
 
     static String lock(ServerPlayer player, CompoundTag design) {
-        if (!design.contains(KEY) || !MillPrint.DESIGN.equals(design.getString("Design"))
-                || !VillageCommissions.ledger(player).getCompound(Blueprints.LEARNED).getBoolean(MillPrint.DESIGN))
+        if (!design.contains(KEY) || !WorkshopPrint.MILL_DESIGN.equals(design.getString("Design"))
+                || !VillageCommissions.ledger(player).getCompound(Blueprints.LEARNED).getBoolean(WorkshopPrint.MILL_DESIGN))
             return "Learn the Milling House first.";
-        if (!design.contains(MillPrint.KEY)) return "";
-        var drawing = MillPrint.read(design);
+        if (!design.contains(WorkshopPrint.KEY)) return "";
+        var drawing = WorkshopPrint.read(design);
         return drawing == null ? "Unknown mill tier." : drawing.lock(player);
     }
 
@@ -105,7 +105,7 @@ final class MillDesign {
     }
 
     static String description(CompoundTag design) {
-        var tier = MillPrint.read(design);
+        var tier = WorkshopPrint.read(design);
         return tier == null ? "Milling House I" : tier.title();
     }
 
@@ -124,7 +124,7 @@ final class MillDesign {
                     .orElse(null) != DoubleBlockHalf.UPPER) counts.merge(item(state), units(state), Integer::sum);
             if (cell.cover() != null && !cell.cover().isAir()) counts.merge(item(cell.cover()), 1, Integer::sum);
         }
-        var tier = MillPrint.read(design);
+        var tier = WorkshopPrint.read(design);
         if (tier != null && tier.tier() == 5) counts.merge("Water bucket", 1, Integer::sum);
         var lines = new ListTag();
         counts.forEach((name, count) -> lines.add(StringTag.valueOf(count + " × " + name)));
@@ -144,9 +144,9 @@ final class MillDesign {
     }
 
     static ConstructionPlan read(Level level, CompoundTag design) {
-        if (!MillPrint.DESIGN.equals(design.getString("Design")) || design.contains("Job")
+        if (!WorkshopPrint.MILL_DESIGN.equals(design.getString("Design")) || design.contains("Job")
                 || design.contains("Palette") || !WorkshopLot.knownLayout(VillageBlueprint.MILL_HOUSE, design)
-                || design.contains(MillPrint.KEY) && MillPrint.read(design) == null) return null;
+                || design.contains(WorkshopPrint.KEY) && WorkshopPrint.read(design) == null) return null;
         var tag = design.getCompound(KEY);
         var palette = tag.getList("Palette", 10);
         if (palette.isEmpty() || palette.size() > 256) return null;
@@ -176,9 +176,9 @@ final class MillDesign {
             if (cover != null) label += cover.isAir() ? " · uncovered" : " + " + item(cover) + " cover";
             cells.add(new ConstructionPlan.Cell(at, (char) 0, state, properties(state), label, List.of(), null, false, cover));
         }
-        var tier = MillPrint.read(design);
+        var tier = WorkshopPrint.read(design);
         boolean floor = WorkshopLot.floorMill(design);
-        var required = tier == null ? ConstructionPlan.preset(MillPrint.DESIGN, false, false, floor)
+        var required = tier == null ? ConstructionPlan.preset(WorkshopPrint.MILL_DESIGN, false, false, floor)
             : tier.target(floor).plan();
         for (var cell : required.cells()) if (!seen.contains(cell.offset())) return null;
         return new ConstructionPlan(design.getString("Title"), List.copyOf(cells));

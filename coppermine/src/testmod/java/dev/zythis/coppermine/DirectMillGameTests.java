@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -34,12 +35,12 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class DirectMillGameTests {
     @GameTest(template = "works_lot", batch = "construction_workshops", timeoutTicks = 3600)
     public static void directMillOreFoundryByHand(GameTestHelper h) {
-        new Build(h, "ore").run();
+        new Build(h, MILL_HOUSE, 5, "ore").run();
     }
 
     @GameTest(template = "works_lot", batch = "construction_workshops", timeoutTicks = 3600)
     public static void directMillRollFoundryWithBuilder(GameTestHelper h) {
-        new Build(h, "crusher").run();
+        new Build(h, MILL_HOUSE, 5, "crusher").run();
     }
 
     @GameTest(template = "works_lot", batch = "construction_workshops")
@@ -55,7 +56,7 @@ public final class DirectMillGameTests {
         var ledger = VillageCommissions.ledger(player);
         inventory.add(new ItemStack(Items.PAPER));
         inventory.add(new ItemStack(Items.INK_SAC));
-        var drawing = new MillPrint(5, "ore");
+        var drawing = new WorkshopPrint(MILL_HOUSE, 5, "ore");
         var project = new CompoundTag();
         lot.record(other, MILL_HOUSE, project, "");
         var site = VillageCommissions.Villages.in(level).millAt(WorkshopPlan.anchor(lot, MILL_HOUSE));
@@ -67,10 +68,10 @@ public final class DirectMillGameTests {
             && inventory.countItem(Items.PAPER) == 1 && inventory.countItem(Items.INK_SAC) == 1
             && ledger.getCompound(Blueprints.ISSUED).isEmpty(), "borrowed a neighbor's tier");
         site.putUUID("Builder", player.getUUID());
-        h.assertTrue(drawing.lock(player).isEmpty() && !new MillPrint(5, "crusher").lock(player).isEmpty(),
+        h.assertTrue(drawing.lock(player).isEmpty() && !new WorkshopPrint(MILL_HOUSE, 5, "crusher").lock(player).isEmpty(),
             "branch evidence leaked");
         var unknown = drawing.drawing();
-        unknown.putString(MillPrint.KEY, "mill_house@6_ore");
+        unknown.putString(WorkshopPrint.KEY, "mill_house@6_ore");
         h.assertTrue(ConstructionPlan.read(level, unknown) == null, "unknown tier fell back to the starter");
         site.putString("Dimension", "minecraft:the_nether");
         h.assertFalse(drawing.lock(player).isEmpty(), "foreign registration counted");
@@ -91,36 +92,46 @@ public final class DirectMillGameTests {
         h.succeed();
     }
 
-    private static final class Build {
+    static final class Build {
         final GameTestHelper h;
         final ServerLevel level;
         final ServerPlayer player;
+        final VillageBlueprint family;
+        final int end;
         final String route;
         final WorkshopLot first, other;
         final BlockPos table;
         final Map<Item, Integer> spent = new HashMap<>();
         CompoundTag record, original, ticket;
 
-        Build(GameTestHelper h, String route) {
+        Build(GameTestHelper h, VillageBlueprint family, int end) {
+            this(h, family, end, WorkshopPlan.specialty(family));
+        }
+
+        Build(GameTestHelper h, VillageBlueprint family, int end, String route) {
+            this.route = route;
             this.h = h;
             level = h.getLevel();
-            this.route = route;
-            first = WorkshopLot.of(MILL_HOUSE, h.absolutePos(new BlockPos(9, 1, 8)), Direction.SOUTH, true);
-            other = WorkshopLot.of(MILL_HOUSE, first.ground().east(9), Direction.SOUTH, true);
-            player = VillageBoardGameTests.viewer(level, "Mill" + route);
+            this.family = family;
+            this.end = end;
+            first = WorkshopLot.of(family, h.absolutePos(new BlockPos(9, 1, 8)), Direction.SOUTH, mill());
+            other = WorkshopLot.of(family, first.ground().east(9), Direction.SOUTH, mill());
+            player = VillageBoardGameTests.viewer(level, "Dir" + family.ordinal() + end + route);
             player.setGameMode(GameType.SURVIVAL);
             player.setPos(Vec3.atBottomCenterOf(first.local(1, 1, 0)));
             table = first.ground().north(2).above();
             level.setBlockAndUpdate(table, SurveyContent.TABLE.get().defaultBlockState());
-            Blueprints.learn(player, "MILL_HOUSE", MILL_HOUSE.title);
+            Blueprints.learn(player, family.name(), family.title);
             player.getInventory().add(new ItemStack(Items.PAPER, 2));
             player.getInventory().add(new ItemStack(Items.INK_SAC, 2));
         }
 
+        boolean mill() { return family == VillageBlueprint.MILL_HOUSE; }
+
         CompoundTag ledger() { return VillageCommissions.ledger(player); }
 
         WorkshopPlan tier(int stage) {
-            return WorkshopPlan.of(MILL_HOUSE, stage, stage == 2 ? "water" : stage == 3 ? "automatic" : route, true);
+            return WorkshopPlan.of(family, stage, stage == 2 ? "water" : stage == 3 ? "automatic" : route, mill());
         }
 
         CompoundTag anchor(WorkshopLot lot, String key) {
@@ -128,6 +139,9 @@ public final class DirectMillGameTests {
             h.assertTrue(reply.startsWith("Personal blueprint"), reply);
             var sheet = player.getInventory().items.stream()
                 .filter(i -> i.is(VillageBoardContent.BLUEPRINT.get())).findFirst().orElseThrow();
+            if (lot == other)
+                h.assertTrue(!Blueprints.place(player, sheet, first.ground(), first.forward()) && !sheet.isEmpty(),
+                    "direct print overlapped its source");
             player.setPos(Vec3.atBottomCenterOf(lot.local(1, 1, 0)));
             level.setBlockAndUpdate(lot.ground(), Blocks.STONE_BRICKS.defaultBlockState());
             h.assertTrue(Blueprints.place(player, sheet, lot.ground(), lot.forward()), "anchor " + key);
@@ -136,12 +150,12 @@ public final class DirectMillGameTests {
 
         // Stage the hand fittings. Count physical additions, including the clicked corner, only once.
         void starter() {
-            var paper = anchor(first, "mill_house");
+            var paper = anchor(first, drawing(2).design());
             var plan = ConstructionPlan.read(level, paper);
             for (var cell : plan.cells()) {
                 if (cell.clearance()) continue;
                 level.setBlockAndUpdate(first.ground().offset(cell.offset()), cell.sample());
-                spent.merge(cell.sample().getBlock().asItem(), 1, Integer::sum);
+                spent.merge(cell.symbol() == 'U' ? Items.WATER_BUCKET : cell.sample().getBlock().asItem(), 1, Integer::sum);
             }
             Blueprints.refresh(player, Blueprints.active(ledger()));
             record = VillageCommissions.Villages.in(level).workshop(paper.getUUID("BuildingId"));
@@ -151,7 +165,7 @@ public final class DirectMillGameTests {
         }
 
         void choose(int action) {
-            var menu = MillUpgrade.open(player, WorkshopPlan.anchor(first, MILL_HOUSE), route);
+            var menu = MillUpgrade.open(player, WorkshopPlan.anchor(first, family), route);
             h.assertTrue(menu.hasUUID("Token") && MillUpgrade.choose(player,
                 new MillUpgrade.Choice(menu.getUUID("Token"), action)), "upgrade action " + action + " at " + record.getInt("Stage"));
         }
@@ -178,11 +192,27 @@ public final class DirectMillGameTests {
                 if (cell.symbol() != 'f')
                     spent.merge(cell.symbol() == 'U' ? Items.WATER_BUCKET : cell.sample().getBlock().asItem(), 1, Integer::sum);
             }
-            WorkshopMillTowerGameTests.extend(h, first, plan);
-            configure(first, stage);
+            install(first, plan);
         }
 
-        void configure(WorkshopLot lot, int stage) {
+        WorkshopPrint drawing(int stage) {
+            return new WorkshopPrint(family, stage, tier(stage).branch());
+        }
+
+        void install(WorkshopLot lot, WorkshopPlan plan) {
+            WorkshopMillTowerGameTests.extend(h, lot, plan);
+            configure(lot, plan);
+        }
+
+        void configure(WorkshopLot lot, WorkshopPlan plan) {
+            if (mill()) configureMill(lot, plan.stage());
+            else for (var proof : plan.proofs()) {
+                if (level.getBlockEntity(proof.at(lot)) instanceof HydraulicWashingChamberEntity washer)
+                    washer.tank().fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE);
+            }
+        }
+
+        void configureMill(WorkshopLot lot, int stage) {
             if (stage == 4 && route.equals("crusher"))
                 ((MillingColumnEntity) level.getBlockEntity(lot.local(5, 11, 5))).setOrder(MillingColumnEntity.GRAVEL);
             if (stage != 5) return;
@@ -197,16 +227,16 @@ public final class DirectMillGameTests {
         }
 
         void checkBill(int stage) {
-            var plan = tier(stage);
-            var drawing = new MillPrint(stage, plan.branch());
+            var drawing = drawing(stage);
             var rows = SchematicShelf.catalog(player).getList("Rows", 10);
             var entry = rows.stream().map(CompoundTag.class::cast)
                 .filter(row -> drawing.key().equals(row.getString("Key"))).findFirst().orElseThrow();
             h.assertTrue(entry.getString("Lock").isEmpty(), "completed tier still locked");
-            for (var option : MillPrint.OPTIONS) {
-                boolean expected = option.tier() <= stage && (option.tier() <= 3 || option.branch().equals(route));
-                h.assertTrue(expected == option.lock(player).isEmpty(), "wrong tier or branch granted at " + stage + " for " + option);
-            }
+            var earned = WorkshopPrint.earned(player);
+            for (var option : WorkshopPrint.OPTIONS)
+                h.assertTrue(earned.contains(option) == (option.family() == family && option.tier() <= stage
+                    && (option.tier() <= 3 || option.branch().equals(route))),
+                    "wrong family or tier granted at " + stage + " for " + option);
             var bill = entry.getList("Materials", 8);
             var cells = ConstructionPlan.read(level, drawing.drawing()).cells();
             checkParts(first, cells);
@@ -217,7 +247,11 @@ public final class DirectMillGameTests {
             }
             h.assertTrue(total == spent.values().stream().mapToInt(i -> i).sum()
                 && !bill.toString().toLowerCase(java.util.Locale.ROOT).contains("crank"), "bill " + bill);
-            LogUtils.getLogger().info("MILL_COPY {} tier {} net {}", route, stage, total);
+            boolean fill = family == VillageBlueprint.WASH_HOUSE && stage >= 4
+                || stage == 5 && (mill() || family == VillageBlueprint.BLAST_HOUSE);
+            h.assertTrue(fill == bill.toString().contains("water bucket for the washer"), "washer water");
+            if (mill() && end == 5) LogUtils.getLogger().info("MILL_COPY {} tier {} net {}", route, stage, total);
+            else if (stage == end) LogUtils.getLogger().info("DIRECT_WORKSHOP {} {} tier {} net {}", family, drawing.branch(), stage, total);
         }
 
         void checkParts(WorkshopLot lot, java.util.List<ConstructionPlan.Cell> cells) {
@@ -230,20 +264,26 @@ public final class DirectMillGameTests {
             h.assertTrue(installed.equals(spent), "different costs " + installed + " / " + spent);
         }
 
+        BarrelBlockEntity outlet(WorkshopLot lot) {
+            if (mill()) return barrel(lot, 3, 1);
+            int depth = family == VillageBlueprint.SAWMILL ? 5 : 0;
+            return (BarrelBlockEntity) level.getBlockEntity(lot.local(1, 1, depth));
+        }
+
         void direct() {
             original = record.copy();
-            // Mark the old store before printing. A fresh site has its own identity, stock and filter.
-            barrel(first, 3, 1).setItem(20, new ItemStack(Items.DIAMOND, 2));
-            ticket = anchor(other, new MillPrint(5, route).key());
+            if (end >= 3) outlet(first).setItem(20, new ItemStack(Items.DIAMOND, 2));
+            ticket = anchor(other, drawing(end).key());
             h.assertFalse(record.getUUID("BuildingId").equals(ticket.getUUID("BuildingId")), "reused registration");
-            if (route.equals("crusher")) useBuilder();
+            // Exercise both paths for each family. A Builder only supplies paid shell blocks.
+            if (mill() ? route.equals("crusher") : end % 2 == 0) useBuilder();
             var plot = Blueprints.active(ledger());
-            h.assertTrue(Blueprints.cells(player, plot).equals(tier(5).oriented(other)), "wrong direct layout");
-            WorkshopMillTowerGameTests.extend(h, other, tier(5));
+            h.assertTrue(Blueprints.cells(player, plot).equals(tier(end).oriented(other)), "wrong direct layout");
+            WorkshopMillTowerGameTests.extend(h, other, tier(end));
             Blueprints.refresh(player, plot);
-            h.assertTrue(site().isEmpty() && plot.contains(Blueprints.PAPER), "registered before washer and filter");
-            configure(other, 4);
-            configure(other, 5);
+            h.assertTrue(site().isEmpty() && plot.contains(Blueprints.PAPER), "registered before live drive check");
+            if (mill() && end == 5) configureMill(other, 4);
+            configure(other, tier(end));
         }
 
         BarrelBlockEntity barrel(WorkshopLot lot, int right, int height) {
@@ -267,39 +307,43 @@ public final class DirectMillGameTests {
             h.assertTrue(floors() == 2 && site().isEmpty(), "built from empty stock");
             h.assertTrue(Blueprints.recover(player) == 1 && floors() == 2 && site().isEmpty()
                 && Blueprints.place(player, Blueprints.find(player, ticket), other.ground(), other.forward()), "recover and resume");
-            AdvancedWorksGameTests.put(drawer, "minecraft:stone_bricks", 14);
-            h.assertTrue(job.advance(player, worker, drawer) == null && drawer.physicalSupply(stock) == 14,
+            int count = (int) tier(end).plan().cells().stream().filter(c -> "FZ".indexOf(c.symbol()) >= 0).count();
+            AdvancedWorksGameTests.put(drawer, "minecraft:stone_bricks", count - 2);
+            h.assertTrue(job.advance(player, worker, drawer) == null && drawer.physicalSupply(stock) == count - 2,
                 "stale permission spent on recovered sheet");
             var resumed = ConstructionJob.assign(player, worker, drawer);
             var restored = ConstructionJob.read(resumed.save());
-            for (int i = 0; i < 14; ++i) restored.advance(player, worker, drawer);
-            h.assertTrue(floors() == 16 && drawer.physicalSupply(stock) == 0 && site().isEmpty(), "paid twice or finished early");
-            AdvancedWorksGameTests.put(drawer, "create:millstone", 1);
+            for (int i = 0; i < count - 2; ++i) restored.advance(player, worker, drawer);
+            h.assertTrue(floors() == count && drawer.physicalSupply(stock) == 0 && site().isEmpty(), "paid twice or finished early");
+            var machine = level.getBlockState(WorkshopPlan.anchor(first, family)).getBlock().asItem();
+            AdvancedWorksGameTests.put(drawer, BuiltInRegistries.ITEM.getKey(machine).toString(), 1);
             restored.advance(player, worker, drawer);
-            h.assertTrue(drawer.physicalSupply(new ItemStack(AllBlocks.MILLSTONE.asItem())) == 1
-                && level.isEmptyBlock(WorkshopPlan.anchor(other, MILL_HOUSE)), "automatic machinery placement");
+            h.assertTrue(drawer.physicalSupply(new ItemStack(machine)) == 1
+                && level.isEmptyBlock(WorkshopPlan.anchor(other, family)), "automatic machinery placement");
         }
 
         long floors() {
-            return tier(5).plan().cells().stream().filter(c -> c.symbol() == 'F'
+            return tier(end).plan().cells().stream().filter(c -> "FZ".indexOf(c.symbol()) >= 0
                 && level.getBlockState(other.ground().offset(c.offset())).is(Blocks.STONE_BRICKS)).count();
         }
 
         void finish() {
             Blueprints.refresh(player, Blueprints.active(ledger()));
             var copy = site();
-            h.assertTrue(copy.getInt("Stage") == 5, WorkshopTrial.check(level, other, tier(5), false));
-            h.assertTrue(copy.getString("Branch").equals(route) && copy.getLong("Ground") == other.ground().asLong()
+            h.assertTrue(copy.getInt("Stage") == end, WorkshopTrial.check(level, other, tier(end), false));
+            h.assertTrue(copy.getString("Branch").equals(tier(end).branch()) && copy.getLong("Ground") == other.ground().asLong()
                 && !copy.getBoolean("Commissioned") && copy.getUUID("Builder").equals(player.getUUID())
-                && !Blueprints.occupied(ledger()) && !ledger().contains("Paid") && player.totalExperience == 0,
+                && !Blueprints.occupied(ledger()) && !ledger().contains("Paid") && player.totalExperience == 0
+                && BuilderSkill.marks(player) == 0 && !Copperline.data(player).getCompound("Building").contains("Reserves"),
                 "wrong owner, reward or registration");
-            h.assertTrue(record.equals(original) && barrel(first, 3, 1).countItem(Items.DIAMOND) == 2
-                && barrel(other, 3, 1).isEmpty(), "changed or copied the source");
+            h.assertTrue(record.equals(original) && (end < 3 || outlet(first).countItem(Items.DIAMOND) == 2
+                && outlet(other).isEmpty()), "changed or copied the source");
             checkParts(other, ConstructionPlan.read(level, ticket).cells());
             var saved = VillageCommissions.Villages.in(level).save(new CompoundTag(), level.registryAccess());
             var reloaded = VillageCommissions.Villages.load(saved.copy(), level.registryAccess());
-            h.assertTrue(reloaded.millAt(WorkshopPlan.anchor(first, MILL_HOUSE)).equals(original)
-                && reloaded.millAt(WorkshopPlan.anchor(other, MILL_HOUSE)).equals(copy), "lost site after reload");
+            h.assertTrue(reloaded.workshopAt(WorkshopPlan.anchor(first, family), family).equals(original)
+                && reloaded.workshopAt(WorkshopPlan.anchor(other, family), family).equals(copy), "lost site after reload");
+            if (!mill() || end != 5) return;
             var outlet = (PrecisionExtractorEntity) level.getBlockEntity(other.local(2, 1, 2));
             outlet.policy.ghosts[0] = new ItemStack(com.simibubi.create.AllItems.WHEAT_FLOUR.get());
             outlet.changed();
@@ -315,7 +359,7 @@ public final class DirectMillGameTests {
 
         void run() {
             var sequence = h.startSequence().thenExecute(this::starter);
-            for (int i = 2; i <= 5; ++i) {
+            for (int i = 2; i <= end; ++i) {
                 int stage = i;
                 sequence.thenExecute(() -> extend(stage)).thenWaitUntil(() -> {
                     String issue = WorkshopTrial.check(level, first, tier(stage), false);
@@ -327,9 +371,11 @@ public final class DirectMillGameTests {
                 });
             }
             sequence.thenExecute(this::direct).thenWaitUntil(() -> {
-                String issue = WorkshopTrial.check(level, other, tier(5), false);
+                String issue = WorkshopTrial.check(level, other, tier(end), false);
                 h.assertTrue(issue.isEmpty(), issue);
-            }).thenExecute(this::finish).thenWaitUntil(this::batch).thenSucceed();
+            }).thenExecute(this::finish);
+            if (mill() && end == 5) sequence.thenWaitUntil(this::batch);
+            sequence.thenSucceed();
         }
     }
 }

@@ -55,7 +55,7 @@ public final class PersonalMillGameTests {
             owner.getInventory().selected = 8;
             owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ToolmakingContent.OMNI_TOOL.get()));
             owner.setPos(Vec3.atBottomCenterOf(source.local(1, 1, 0)));
-            var drawing = tier == 1 ? null : new MillPrint(tier, tier == 2 ? "water" : tier == 3 ? "automatic" : "ore");
+            var drawing = tier == 1 ? null : new WorkshopPrint(MILL_HOUSE, tier, tier == 2 ? "water" : tier == 3 ? "automatic" : "ore");
             if (drawing == null) {
                 for (var cell : ConstructionPlan.preset("mill_house", false, false, true).cells())
                     if (!cell.clearance()) level.setBlockAndUpdate(source.ground().offset(cell.offset()), cell.sample());
@@ -235,7 +235,7 @@ public final class PersonalMillGameTests {
             .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS, Direction.Axis.X);
         m.level.setBlockAndUpdate(at, shift);
         h.startSequence().thenWaitUntil(() -> {
-            String problem = WorkshopTrial.check(m.level, m.source, new MillPrint(2, "water").target(false), false);
+            String problem = WorkshopTrial.check(m.level, m.source, new WorkshopPrint(MILL_HOUSE, 2, "water").target(false), false);
             h.assertTrue(problem.isEmpty(), problem);
         }).thenExecute(() -> {
             var key = m.save(m.preview(false));
@@ -257,7 +257,7 @@ public final class PersonalMillGameTests {
         var m = new Mill(h, 4);
         var bin = (net.minecraft.world.level.block.entity.BarrelBlockEntity) m.level.getBlockEntity(m.source.local(3, 1, 2));
         bin.setItem(7, new ItemStack(Items.DIAMOND, 11));
-        var tier = new MillPrint(4, "ore").target();
+        var tier = new WorkshopPrint(MILL_HOUSE, 4, "ore").target();
         h.startSequence().thenWaitUntil(() -> {
             String problem = WorkshopTrial.check(m.level, m.source, tier, false);
             h.assertTrue(problem.isEmpty(), problem);
@@ -283,7 +283,7 @@ public final class PersonalMillGameTests {
         var edited = m.source.local(3, 0, 2);
         m.level.setBlockAndUpdate(edited, Blocks.BRICKS.defaultBlockState());
         var original = m.site.data().copy();
-        var tier = new MillPrint(2, "water").target();
+        var tier = new WorkshopPrint(MILL_HOUSE, 2, "water").target();
         var ticket = new CompoundTag();
         h.startSequence().thenWaitUntil(() -> {
             String problem = WorkshopTrial.check(m.level, m.source, tier, false);

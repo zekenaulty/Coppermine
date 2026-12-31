@@ -3,6 +3,7 @@ package dev.zythis.coppermine;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Set;
 import java.util.TreeMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -119,7 +120,7 @@ public final class SchematicShelf {
         if (!VillageCommissions.mayBuild(player) || !Blueprints.access(player, table))
             return "Print in survival at an accessible table.";
         var ledger = VillageCommissions.ledger(player);
-        var drawing = MillPrint.option(key);
+        var drawing = WorkshopPrint.option(key);
         if (drawing != null) {
             String lock = drawing.lock(player);
             if (!lock.isEmpty()) return lock;
@@ -158,6 +159,7 @@ public final class SchematicShelf {
         result.putBoolean("Full", ledger.getCompound(Blueprints.ISSUED).size()
             + VillageProjects.all(ledger).filter(e -> e.slot().equals(Blueprints.PERSONAL)).count() >= MAX_COPIES);
         var rows = new ListTag();
+        Set<WorkshopPrint> earned = null;
         for (String source : List.of(Blueprints.LEARNED, SURVEYS)) {
             for (var key : ledger.getCompound(source).getAllKeys().stream().sorted().toList()) {
                 var plan = ConstructionPlan.read(player.level(), design(ledger, key));
@@ -184,9 +186,12 @@ public final class SchematicShelf {
                 }
                 row.put("Materials", lines);
                 rows.add(row);
-                if (source.equals(Blueprints.LEARNED) && key.equals(MillPrint.DESIGN)) {
-                    var earned = MillPrint.earned(player);
-                    for (var drawing : MillPrint.OPTIONS) rows.add(drawing.row(player, earned));
+                if (source.equals(Blueprints.LEARNED)) {
+                    for (var drawing : WorkshopPrint.OPTIONS) {
+                        if (!drawing.design().equals(key)) continue;
+                        if (earned == null) earned = WorkshopPrint.earned(player);
+                        rows.add(drawing.row(player, earned));
+                    }
                 }
             }
         }

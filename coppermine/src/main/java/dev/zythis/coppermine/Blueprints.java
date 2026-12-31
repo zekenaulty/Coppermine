@@ -155,8 +155,8 @@ public final class Blueprints {
                 Copperline.say(player, lock);
                 return false;
             }
-        } else if (ticket.contains(MillPrint.KEY)) {
-            var drawing = MillPrint.read(ticket);
+        } else if (ticket.contains(WorkshopPrint.KEY)) {
+            var drawing = WorkshopPrint.read(ticket);
             if (drawing == null) return false;
             String lock = drawing.lock(player);
             if (!lock.isEmpty()) {
@@ -353,9 +353,9 @@ public final class Blueprints {
                     plot.putBoolean("Conflict", true);
                     return;
                 }
-                var drawing = MillPrint.read(ticket);
+                var drawing = WorkshopPrint.read(ticket);
                 if (ticket.contains(MillDesign.KEY) && !MillDesign.lock(player, ticket).isEmpty()) return;
-                if (ticket.contains(MillPrint.KEY)) {
+                if (ticket.contains(WorkshopPrint.KEY)) {
                     if (drawing == null) return;
                     String issue = WorkshopTrial.check(level, lot, drawing.target(lot.floorMill()), false);
                     if (issue.isEmpty()) issue = drawing.lock(player);
