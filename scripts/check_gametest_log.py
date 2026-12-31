@@ -60,7 +60,8 @@ import production_benchmark as benchmark
 # #810 sends loose Washed Iron Grain between two guarded Tier III workshops.
 # #810 runs both connections together and holds the second gravel batch at wash collection.
 # #899 checks seven paths through per-material firearm progression and legacy saves.
-MIN_REQUIRED = 2528
+# #784 keeps the wash feed working around the Tier IV metal barrel.
+MIN_REQUIRED = 2529
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
