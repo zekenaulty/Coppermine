@@ -58,6 +58,29 @@ public final class CrushingHouseGameTests {
         level.setBlockAndUpdate(lot.drive(WHEEL_HOUSE).below(), Blocks.WATER.defaultBlockState());
     }
 
+    // Dimension check only. Do not install a future tier or include any of it in the starter.
+    private static void checkExpansionSpace(GameTestHelper h, WorkshopLot lot) {
+        var future = new java.util.HashSet<BlockPos>();
+        // The existing inlet is y4. Keep both Millstones and their side cogs above the y5 roof.
+        for (int y = 5; y <= 10; y++) future.add(lot.local(2, y, 2));
+        for (int y = 6; y <= 8; y++) future.add(lot.local(2, y, 3)); // cog, axle, cog
+        // Rear drive takeoff and riser, then two runs to the cog drive and the drill.
+        future.add(lot.local(3, 3, 5));
+        future.add(lot.local(3, 3, 6));
+        for (int y = 3; y <= 10; y++) future.add(lot.local(2, y, 6));
+        for (int y : List.of(9, 10))
+            for (int depth = 3; depth <= 5; depth++) future.add(lot.local(2, y, depth));
+        // Left service lane and front access to the hopper and barrel.
+        for (int y = 6; y <= 11; y++)
+            for (int depth = 1; depth <= 6; depth++) future.add(lot.local(1, y, depth));
+        for (int y = 1; y <= 4; y++)
+            for (int depth = 0; depth <= 1; depth++) future.add(lot.local(2, y, depth));
+        h.assertTrue(future.size() == 25 + 36 + 8, "overlapping routes");
+        for (var pos : future)
+            h.assertTrue(lot.bounds().isInside(pos) && h.getLevel().isEmptyBlock(pos),
+                "obstructed expansion or service space at " + pos + " facing " + lot.forward());
+    }
+
     @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 600)
     public static void crushingHouseDrawsDownAndRetainsEveryGravelProductAtEveryBearing(GameTestHelper h) {
         var level = h.getLevel();
@@ -83,8 +106,10 @@ public final class CrushingHouseGameTests {
             }
         }).thenExecute(() -> {
             start[0] = h.getTick();
-            for (var lot : lots)
+            for (var lot : lots) {
+                checkExpansionSpace(h, lot);
                 ((Container) level.getBlockEntity(lot.local(2, 4, 2))).setItem(0, new ItemStack(Items.GRAVEL));
+            }
         }).thenWaitUntil(() -> {
             for (var lot : lots) {
                 var barrel = (Container) level.getBlockEntity(lot.local(2, 1, 2));

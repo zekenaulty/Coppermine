@@ -13,6 +13,7 @@ A resident's offer and a noticeboard job both issue a handheld blueprint. Keep a
 | Sawmill | 2 oak logs | 512 | 384 Building | 75 / 30 |
 | Wash house | 4 gravel | 576 | 384 Mining | 75 / 30 |
 | Blast house | 4 sand | 640 | 448 Building | 75 / 30 |
+| [Crushing House](crushing-house.md) | 4 cobblestone | 576 | 384 Mining | 75 / 30 |
 | Meeting canopy | Barrel Drawer | 768 | 768 Building | 180 / 75 |
 | Village growing beds | Crop Pot | 1,024 | 1,024 Harvest | 200 / 80 |
 | Public receiving depot | 2 Precision Funnels | 2,048 | 2,048 Building | 300 / 120 |
@@ -29,7 +30,7 @@ Pave **three blocks at each short end** of the 5×3 plot. Use planks, cobbleston
 
 ## The first three workshops
 
-Start with any resident. All six tier I workshop jobs are optional. Milling, pressing, mixing and sawing use a 4×4 shelter. Bring 16 floor blocks, 12 fence or wall posts for the four corners, 16 roof blocks and the equipment below. Leave the front open. The normal resident inspection covers the structure and drive alignment. Try the first batch to learn the machine. There is no ongoing production requirement.
+Start with any resident. All seven tier I workshop jobs are optional. Milling, pressing, mixing and sawing use a 4×4 shelter. Bring 16 floor blocks, 12 fence or wall posts for the four corners, 16 roof blocks and the equipment below. Leave the front open. The normal resident inspection covers the structure and drive alignment. Try the first batch to learn the machine. There is no ongoing production requirement.
 
 | Workshop | Assemble | Try it |
 | --- | --- | --- |
@@ -57,9 +58,13 @@ Both fan houses take a **5×4** floor and roof, with three posts at each corner.
 - **Blast**. Leave the full stone stop and the low slab in place. Aim through the slot at the near lip of the Depot to load a grain or sand. Crouch and turn the crank for a nugget or glass. Read a finished fan trial by crouch-using paper on its Depot. A resident inspects the build separately.
 - **Keep the heat sealed**. Craft the grate around a lava bucket, with cobblestone in the corners and copper ingots between. The bucket comes back empty. Never place lava in the house. A pickaxe recovers the grate intact. Stop the drive before removing any guard. Create's hot draft can burn a creature in its path. See [older village forges](village-jobs.md#making-an-older-blast-house-safe).
 
+### Crushing House
+
+Choose **Crushing House** for the two ordinary Crushing Wheels. This [5×6 water-powered starter](crushing-house.md) takes gravel from an upper hopper and sends mixed products through a Chute into one barrel. Take a fresh lot. Your mill keeps its own upgrade path.
+
 ### Placing any workshop
 
-Face into the front of the workshop. The **violet box** spans two blocks to the left of the clicked corner, six to the right and eight forward. Count the corner itself for a 9×9 lot. Allow 16 layers including the floor for a mill and nine for each other starter. Put two parallel workshops nine blocks apart to fit their lots side by side. You need building access across the whole box. Excavate and build only what the small guide shows.
+Face into the front of the workshop. The **violet box** spans two blocks to the left of the clicked corner, six to the right and eight forward. Count the corner itself for a 9×9 lot. Allow 16 layers including the floor for a mill, 12 for a Crushing House and nine for each other starter. Put two parallel workshops nine blocks apart to fit their lots side by side. You need building access across the whole box. Excavate and build only what the small guide shows.
 
 A resident reserves the lot at inspection. A personal copy reserves its own lot on completion without any village or reward credit. You can recover an unfinished sheet without leaving a claim. Finished lots keep other workshops and commissions out, even if you later remove the blocks by hand. Ordinary building is still allowed. Choose a lasting site. See [all five workshop tiers](workshop-tiers.md) for drives, shipping and specialist production. Retirement is still tracked in [#784](https://github.com/zekenaulty/Coppermine/issues/784).
 
