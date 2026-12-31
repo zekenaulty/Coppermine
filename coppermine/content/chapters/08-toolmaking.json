@@ -17,7 +17,7 @@
         {
           "type": "item",
           "value": "coppermine:omni_tool",
-          "title": "Get an Omni-Tool"
+          "title": "Craft 1 Omni-Tool, or take one from your starting barrel"
         }
       ],
       "text": [
@@ -40,7 +40,7 @@
         {
           "type": "advancement",
           "value": "coppermine:tools/first_turn",
-          "title": "Turn a block with the Omni-Tool"
+          "title": "Use an Omni-Tool on stairs, a piston or an observer to turn it"
         }
       ],
       "facts": [
@@ -68,7 +68,7 @@
         {
           "type": "advancement",
           "value": "coppermine:tools/graded",
-          "title": "Raise an Omni-Tool to Uncommon"
+          "title": "Use your Omni-Tool until it earns 5 levels and becomes Uncommon"
         }
       ],
       "facts": [
@@ -96,7 +96,7 @@
         {
           "type": "advancement",
           "value": "coppermine:tools/seasoned",
-          "title": "Reach level 5 in one Omni-Tool function"
+          "title": "Raise one Omni-Tool function to level 5"
         }
       ],
       "facts": [
@@ -122,7 +122,7 @@
         {
           "type": "item",
           "value": "coppermine:bronze_ingot",
-          "title": "Make a Bronze Ingot"
+          "title": "Make 1 Bronze Ingot"
         }
       ],
       "text": [
@@ -143,7 +143,7 @@
         {
           "type": "item",
           "value": "coppermine:toolmaking_module",
-          "title": "Craft a Toolmaking Module"
+          "title": "Craft 1 Toolmaking Module"
         }
       ],
       "text": [
@@ -165,7 +165,7 @@
         {
           "type": "advancement",
           "value": "coppermine:tools/invested",
-          "title": "Invest a material in the Omni-Tool"
+          "title": "Invest a material such as copper in your Omni-Tool at a Project Table"
         }
       ],
       "facts": [
@@ -193,7 +193,7 @@
         {
           "type": "advancement",
           "value": "coppermine:tools/treated",
-          "title": "Apply a treatment or a Maintenance Fitting"
+          "title": "Fit a treatment or Maintenance Fitting to your Omni-Tool at a Project Table"
         }
       ],
       "facts": [
@@ -221,7 +221,7 @@
         {
           "type": "advancement",
           "value": "coppermine:tools/added_function",
-          "title": "Fit a hoe, shears or a utility item to the Omni-Tool"
+          "title": "Fit a hoe, shears or a utility item to your Omni-Tool at a Project Table"
         }
       ],
       "facts": [
@@ -248,7 +248,7 @@
         {
           "type": "advancement",
           "value": "coppermine:tools/engineering",
-          "title": "Fit a Create Wrench to the Omni-Tool"
+          "title": "Fit a Create Wrench to your Omni-Tool at a Project Table"
         }
       ],
       "facts": [
@@ -276,7 +276,7 @@
         {
           "type": "item",
           "value": "coppermine:rose_gold_ingot",
-          "title": "Make a Rose Gold Ingot"
+          "title": "Make 1 Rose Gold Ingot"
         }
       ],
       "text": [
@@ -296,7 +296,7 @@
         {
           "type": "item",
           "value": "coppermine:steel_ingot",
-          "title": "Make a Steel Ingot"
+          "title": "Make 1 Steel Ingot"
         }
       ],
       "text": [
@@ -315,7 +315,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_gardener_golem",
-          "title": "Take a Gardener Golem from your Project Table"
+          "title": "Build 1 Gardener Golem at a Project Table"
         }
       ],
       "facts": [
@@ -341,7 +341,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_mixer_golem",
-          "title": "Take a finished Mixer Golem from a Project Table"
+          "title": "Build 1 Mixer Golem at a Project Table"
         }
       ],
       "facts": [
@@ -370,7 +370,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_press_golem",
-          "title": "Take a finished Press Golem from a Project Table"
+          "title": "Build 1 Press Golem at a Project Table"
         }
       ],
       "facts": [
@@ -399,7 +399,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_assembly_golem",
-          "title": "Craft a Mechanical Assembly Golem"
+          "title": "Craft 1 Mechanical Assembly Golem"
         }
       ],
       "facts": [
@@ -425,7 +425,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_artisan_golem",
-          "title": "Take a finished Artisan Golem from a Project Table"
+          "title": "Build 1 Artisan Golem at a Project Table"
         }
       ],
       "facts": [
@@ -455,7 +455,7 @@
         {
           "type": "item",
           "value": "coppermine:flintlock_pistol",
-          "title": "Craft a Clockwork Flintlock"
+          "title": "Craft 1 Clockwork Flintlock"
         }
       ],
       "text": [
@@ -478,7 +478,7 @@
           "type": "item",
           "value": "coppermine:flintlock_cartridge",
           "count": 8,
-          "title": "Hold 8 Flintlock Cartridges"
+          "title": "Craft 8 Flintlock Cartridges"
         }
       ],
       "text": [
@@ -503,7 +503,7 @@
         {
           "type": "item",
           "value": "coppermine:flintlock_barrel",
-          "title": "Craft a Reinforced Barrel"
+          "title": "Craft 1 Reinforced Barrel"
         }
       ],
       "text": [
@@ -528,7 +528,7 @@
         {
           "type": "item",
           "value": "coppermine:flintlock_action",
-          "title": "Craft a Clockwork Action"
+          "title": "Craft 1 Clockwork Action"
         }
       ],
       "text": [
@@ -553,7 +553,7 @@
         {
           "type": "item",
           "value": "coppermine:flintlock_sight",
-          "title": "Craft a Precision Sight"
+          "title": "Craft 1 Precision Sight"
         }
       ],
       "text": [
@@ -575,7 +575,7 @@
         {
           "type": "item",
           "value": "coppermine:clockwork_shotgun",
-          "title": "Craft a Clockwork Shotgun"
+          "title": "Craft 1 Clockwork Shotgun"
         }
       ],
       "text": [
@@ -603,7 +603,7 @@
         {
           "type": "item",
           "value": "coppermine:shotgun_double_barrel",
-          "title": "Craft a Double Barrel"
+          "title": "Craft 1 Double Barrel"
         }
       ],
       "text": [
@@ -625,7 +625,7 @@
         {
           "type": "item",
           "value": "minecraft:bow",
-          "title": "Have a bow ready"
+          "title": "Craft or find 1 bow"
         }
       ],
       "text": [
@@ -717,7 +717,7 @@
         {
           "type": "item",
           "value": "coppermine:work_belt",
-          "title": "Craft a Work Belt"
+          "title": "Craft 1 Work Belt"
         }
       ]
     },
@@ -734,7 +734,7 @@
         {
           "type": "advancement",
           "value": "coppermine:toolmaking/belt_socket",
-          "title": "Fit a permanent workshop socket to a Work Belt"
+          "title": "Fit a Stabilized Foldstone Fitting to a Work Belt at a Project Table"
         }
       ],
       "facts": ["coppermine:toolmaking/belt_socket"],
@@ -758,7 +758,7 @@
         {
           "type": "advancement",
           "value": "coppermine:toolmaking/belt_workshop",
-          "title": "Install a Project Table or Advanced Refinery on a Work Belt"
+          "title": "Fit a Project Table or Advanced Refinery to a socketed Work Belt"
         }
       ],
       "facts": ["coppermine:toolmaking/belt_workshop"],
@@ -787,7 +787,7 @@
       "tasks": [
         {
           "type": "checkmark",
-          "title": "I fitted storage and checked collected resources"
+          "title": "Fit a Barrel Drawer to your Work Belt, mine something into it, then tick this card"
         }
       ]
     }

@@ -12,6 +12,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** One visible card. Ask only when the card or its FTB state changes, never every frame. */
 public final class LiveQuestCard {
     private static int sequence;
+    private static long open;
     private static QuestClaims.Detail latest;
     private int serial;
     private Quest card;
@@ -25,7 +26,12 @@ public final class LiveQuestCard {
     public static void learn(int knowledge) {
         // Replies and knowledge changes arrive in server order. A pending request will read the new mask.
         if (latest != null && latest.serial() == sequence)
-            latest = new QuestClaims.Detail(sequence, knowledge, latest.mine(), latest.others());
+            latest = new QuestClaims.Detail(sequence, knowledge, latest.mine(), latest.others(), latest.met());
+    }
+
+    public static void needs(long quest, int met) {
+        if (quest == open && latest != null && latest.serial() == sequence)
+            latest = new QuestClaims.Detail(sequence, latest.knowledge(), latest.mine(), latest.others(), met);
     }
 
     public Component read(Quest quest) {
@@ -38,6 +44,7 @@ public final class LiveQuestCard {
             card = quest;
             state = current;
             serial = ++sequence;
+            open = quest.id;
             if (state.needsDetail()) PacketDistributor.sendToServer(new QuestClaims.Request(quest.id, serial));
         }
         return state.render(latest != null && latest.serial() == serial ? latest : null);

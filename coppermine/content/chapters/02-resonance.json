@@ -51,7 +51,7 @@
         {
           "type": "advancement",
           "value": "coppermine:resonance/pressed",
-          "title": "Inspect a sheet pressed on your own powered press"
+          "title": "Press a Copper Sheet on a Depot, then crouch-use a copper ingot on the Depot"
         }
       ],
       "hints": [
@@ -79,7 +79,7 @@
         {
           "type": "advancement",
           "value": "coppermine:resonance/pressed",
-          "title": "Inspect a sheet pressed on your own powered press"
+          "title": "Press a Copper Sheet on a Depot, then crouch-use a copper ingot on the Depot"
         }
       ],
       "rewards": [
@@ -133,7 +133,7 @@
         {
           "type": "advancement",
           "value": "coppermine:resonance/tuned",
-          "title": "Use a copper sheet at home to open the line"
+          "title": "Crouch-use 1 Copper Sheet on your home station to open the line"
         }
       ]
     },
@@ -153,7 +153,7 @@
       "tasks": [
         {
           "type": "checkmark",
-          "title": "Read your line’s status and waypoints, then tick this card"
+          "title": "Run /coppermine status and /coppermine waypoint, then tick this card"
         }
       ],
       "optional": true
@@ -193,7 +193,7 @@
       "optional": true,
       "requires": ["resonance.tuned"],
       "glance": {"benefit": "One redstone dust sends up to eight items, so two cover a trip each way."},
-      "tasks": [{"type": "advancement", "value": "coppermine:resonance/tuned", "title": "Hear the tuned line answer"}],
+      "tasks": [{"type": "advancement", "value": "coppermine:resonance/tuned", "title": "Crouch-use 1 Copper Sheet on your home station to open the line"}],
       "rewards": ["first_fares_dust"]
     },
     {
@@ -215,7 +215,7 @@
         {
           "type": "advancement",
           "value": "coppermine:resonance/delivery",
-          "title": "Send a load to your other station"
+          "title": "Load one station, then crouch-use 1 redstone dust on it to send the load"
         }
       ],
       "hints": [
@@ -243,7 +243,7 @@
         {
           "type": "advancement",
           "value": "coppermine:resonance/return_freight",
-          "title": "Send a load back the other way"
+          "title": "Load the other station, then crouch-use 1 redstone dust on it to send a load back"
         }
       ],
       "optional": true,
@@ -293,7 +293,7 @@
       "y": -3.7,
       "requires": ["resonance.return_trip"],
       "glance": {"benefit": "A Freight Station fits the barrel and its rod into one block, for low roofs."},
-      "tasks": [{"type": "advancement", "value": "coppermine:integration/made_station", "title": "Take a finished Freight Station from a Project Table"}],
+      "tasks": [{"type": "advancement", "value": "coppermine:integration/made_station", "title": "Build 1 Freight Station at a Project Table"}],
       "optional": true,
       "facts": ["coppermine:integration/made_station"],
       "journal": "I made a whole freight stop small enough to fit under a low ceiling. If I refit one of my stops, the old address can stay on the timetable."
@@ -312,7 +312,7 @@
       "optional": true,
       "requires": ["resonance.tuned"],
       "glance": {"benefit": "Transit Nodes let your workshop trade supplies with another dimension."},
-      "tasks": [{"type": "advancement", "value": "coppermine:resonance/interworld_freight", "title": "Send freight between two worlds"}],
+      "tasks": [{"type": "advancement", "value": "coppermine:resonance/interworld_freight", "title": "Send a load between two signed stations in different worlds"}],
       "facts": ["coppermine:resonance/interworld_freight"],
       "journal": "A freight batch reached a node in another world. The two fitted stations stayed loaded while the cargo crossed."
     },
@@ -336,7 +336,7 @@
         {
           "type": "advancement",
           "value": "coppermine:resonance/passage",
-          "title": "Ride the line to your other station"
+          "title": "Crouch-use 1 paper on a signed station to ride to the other"
         }
       ],
       "facts": [

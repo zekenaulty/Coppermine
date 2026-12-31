@@ -18,7 +18,7 @@
         {
           "type": "item",
           "value": "coppermine:solar_generator",
-          "title": "Craft a Solar Generator"
+          "title": "Craft 1 Solar Generator"
         }
       ],
       "text": [
@@ -41,7 +41,7 @@
           "type": "item",
           "value": "coppermine:red_alloy_wire",
           "count": 16,
-          "title": "Collect 16 Red Alloy Wire"
+          "title": "Craft 16 Red Alloy Wire"
         }
       ],
       "text": [
@@ -62,7 +62,7 @@
         {
           "type": "advancement",
           "value": "coppermine:power/first_light",
-          "title": "Inspect a powered electric light"
+          "title": "Power an electric light, then use it with both hands empty"
         }
       ],
       "facts": [
@@ -88,7 +88,7 @@
         {
           "type": "advancement",
           "value": "coppermine:power/stored_charge",
-          "title": "Inspect a Battery that is holding charge"
+          "title": "Charge a Battery, then use it with both hands empty"
         }
       ],
       "facts": [
@@ -117,7 +117,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_reinforced_battery",
-          "title": "Take a finished Reinforced Battery from a Project Table"
+          "title": "Build 1 Reinforced Battery at a Project Table"
         }
       ],
       "facts": [
@@ -145,7 +145,7 @@
         {
           "type": "item",
           "value": "coppermine:glowstone_core_generator",
-          "title": "Craft a Glowstone Core Generator"
+          "title": "Craft 1 Glowstone Core Generator"
         }
       ],
       "text": [
@@ -166,7 +166,7 @@
         {
           "type": "advancement",
           "value": "coppermine:power/refinery_plant",
-          "title": "Fit a generator to a placed Advanced Refinery"
+          "title": "Use a Solar or Glowstone Core Generator on a placed Advanced Refinery"
         }
       ],
       "facts": [
@@ -195,7 +195,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/made_concentrated_solar_generator",
-          "title": "Take a finished Concentrated Solar Generator from a Project Table"
+          "title": "Build 1 Concentrated Solar Generator at a Project Table"
         }
       ],
       "facts": [
@@ -220,7 +220,7 @@
         {
           "type": "advancement",
           "value": "coppermine:power/turned_shaft",
-          "title": "Inspect a generator while it turns a shaft"
+          "title": "Turn a Shaft with a generator on top, then use the generator with both hands empty"
         }
       ],
       "facts": [
@@ -247,7 +247,7 @@
         {
           "type": "advancement",
           "value": "coppermine:power/dynamo_running",
-          "title": "Inspect a water dynamo while it generates"
+          "title": "Run a water dynamo, then use it with both hands empty"
         }
       ],
       "facts": [

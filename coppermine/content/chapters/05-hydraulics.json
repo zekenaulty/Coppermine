@@ -22,7 +22,7 @@
         {
           "type": "advancement",
           "value": "coppermine:hydraulics/first_turn",
-          "title": "Inspect a water-driven wheel hub with copper"
+          "title": "Crouch-use a copper ingot on a water wheel that is turning"
         }
       ],
       "rewards": [
@@ -61,7 +61,7 @@
         {
           "type": "advancement",
           "value": "coppermine:hydraulics/gear_train",
-          "title": "Inspect a gauge after two large-to-small cog stages"
+          "title": "Mesh large-to-small cogwheels twice, then crouch-use a copper ingot on the gauge"
         }
       ],
       "facts": [
@@ -95,7 +95,7 @@
         {
           "type": "advancement",
           "value": "coppermine:hydraulics/geared_line",
-          "title": "Inspect a fast gauge on a four-wheel water drive"
+          "title": "Reach 256 RPM on 4 water wheels, then crouch-use a copper ingot on the gauge"
         }
       ],
       "facts": [
@@ -125,7 +125,7 @@
         {
           "type": "advancement",
           "value": "coppermine:hydraulics/compact_mill",
-          "title": "Fabricate a Compact Water Mill at your Project Table"
+          "title": "Build 1 Compact Water Mill at a Project Table"
         }
       ],
       "facts": [
@@ -154,7 +154,7 @@
         {
           "type": "advancement",
           "value": "coppermine:hydraulics/heavy_line",
-          "title": "Inspect a fast gauge driven by four large waterwheels"
+          "title": "Reach 256 RPM on 4 Large Water Wheels, then crouch-use a copper ingot on the gauge"
         }
       ],
       "facts": [
@@ -182,7 +182,7 @@
         {
           "type": "advancement",
           "value": "coppermine:hydraulics/heavy_mill",
-          "title": "Fabricate a Heavy Water Mill at your Project Table"
+          "title": "Build 1 Heavy Water Mill at a Project Table"
         }
       ],
       "facts": [
@@ -210,7 +210,7 @@
         {
           "type": "advancement",
           "value": "coppermine:hydraulics/field_work",
-          "title": "Witness a batch milled on the water-mill drive"
+          "title": "Run a Millstone on a water mill, then crouch-use a copper ingot on the Millstone"
         }
       ],
       "facts": [
@@ -231,7 +231,7 @@
         {
           "type": "advancement",
           "value": "coppermine:hydraulics/advanced_compact_mill",
-          "title": "Take a finished Advanced Compact Water Mill from a Project Table"
+          "title": "Build 1 Advanced Compact Water Mill at a Project Table"
         }
       ],
       "facts": [
@@ -258,7 +258,7 @@
         {
           "type": "advancement",
           "value": "coppermine:hydraulics/industrial_compact_mill",
-          "title": "Take a finished Industrial Compact Water Mill from a Project Table"
+          "title": "Build 1 Industrial Compact Water Mill at a Project Table"
         }
       ],
       "facts": [
@@ -285,7 +285,7 @@
         {
           "type": "advancement",
           "value": "coppermine:hydraulics/advanced_heavy_mill",
-          "title": "Take a finished Advanced Heavy Water Mill from a Project Table"
+          "title": "Build 1 Advanced Heavy Water Mill at a Project Table"
         }
       ],
       "facts": [
@@ -312,7 +312,7 @@
         {
           "type": "advancement",
           "value": "coppermine:hydraulics/industrial_heavy_mill",
-          "title": "Take a finished Industrial Heavy Water Mill from a Project Table"
+          "title": "Build 1 Industrial Heavy Water Mill at a Project Table"
         }
       ],
       "facts": [
