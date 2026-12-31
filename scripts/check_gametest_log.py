@@ -61,7 +61,8 @@ import production_benchmark as benchmark
 # #810 runs both connections together and holds the second gravel batch at wash collection.
 # #899 checks seven paths through per-material firearm progression and legacy saves.
 # #784 keeps the wash feed working around the Tier IV metal barrel.
-MIN_REQUIRED = 2529
+# #810 checks the Blast House iron reserve through two alloy batches and a hand withdrawal.
+MIN_REQUIRED = 2530
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
