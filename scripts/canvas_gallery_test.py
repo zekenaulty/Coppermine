@@ -15,7 +15,7 @@ import canvas_gallery as gallery
 class GalleryTests(unittest.TestCase):
     def test_shipped_catalogue(self):
         entries = gallery.catalogue()
-        self.assertGreaterEqual(len(entries), 21)
+        self.assertGreaterEqual(len(entries), 22)
         for tier in (16, 32, 64, 128):
             sprites = gallery.sprites(tier)
             self.assertEqual(len(set(sprites.values())), len(entries))

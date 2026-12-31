@@ -3,7 +3,7 @@
 [The contributor index](contributors.json) is the editable record of the added works from
 [Coppermine #915](https://github.com/zekenaulty/Coppermine/issues/915). Append the integer
 `source` to `https://github.com/zekenaulty/Coppermine/issues/915#issuecomment-` for the original
-submission. The first wave runs from *Homeward* through *The Smaller Sky*. The index tracks
+submission. The first wave runs from *Homeward* through *A Very Local Eclipse*. The index tracks
 shipped candidates separately from the invitation list, vanilla replacements and shared back.
 
 ## Add a work
