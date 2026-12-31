@@ -1,5 +1,6 @@
 package dev.zythis.coppermine;
 
+import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 import com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlockEntity;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
@@ -331,6 +332,106 @@ public final class WorkshopFanDriveGameTests {
     @GameTest(template = "works_lot", batch = "workshop_turns", timeoutTicks = 700)
     public static void evenBlastDriveNeedsNoReversal(GameTestHelper h) {
         turns(h, VillageBlueprint.BLAST_HOUSE, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_shafts", timeoutTicks = 750)
+    public static void poweredInvertedGearboxCorrectsTheStraightWashLine(GameTestHelper h) {
+        straight(h, VillageBlueprint.WASH_HOUSE, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_shafts", timeoutTicks = 750)
+    public static void unpoweredInvertedGearshiftCorrectsTheStraightBlastLine(GameTestHelper h) {
+        straight(h, VillageBlueprint.BLAST_HOUSE, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_shafts", timeoutTicks = 450)
+    public static void straightGearboxDoesNotHideOverloadOrLostConnection(GameTestHelper h) {
+        var level = h.getLevel();
+        var family = VillageBlueprint.WASH_HOUSE;
+        var plan = WorkshopPlan.of(family, 2, "water");
+        var lot = site(h, family, Direction.SOUTH, 0);
+        var house = dry(h, lot, plan, Items.FLINT);
+        var shaft = lot.local(5, 2, 3);
+        var speed = lot.local(5, 2, 4);
+        level.setBlockAndUpdate(shaft, AllBlocks.GEARBOX.getDefaultState()
+            .setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
+        var installed = level.getBlockEntity(shaft);
+        var cell = plan.oriented(lot).stream().filter(c -> lot.ground().offset(c.offset()).equals(shaft))
+            .findFirst().orElseThrow();
+        var turn = lot.local(5, 2, 2);
+        // 8 × 32 RPM at 2 SU/RPM exceeds one ordinary wheel's 256 SU.
+        level.setBlockAndUpdate(speed, CompoundGearboxContent.TIERS.get(4).get().defaultBlockState()
+            .setValue(BlockStateProperties.FACING, Direction.NORTH));
+        level.setBlockAndUpdate(lot.local(5, 1, 5), Blocks.WATER.defaultBlockState());
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(plan.ready(level, lot) && house.fan.isOverStressed()
+                && WorkshopTrial.check(level, lot, plan, false).startsWith("Overloaded"), "missed overload"))
+            .thenExecute(() -> level.removeBlock(speed, false))
+            .thenWaitUntil(() -> h.assertTrue(house.fan.getSpeed() == 0 && plan.issue(level, lot).contains(speed.toShortString()),
+                "missing connection accepted"))
+            .thenExecute(() -> level.setBlockAndUpdate(speed, CompoundGearboxContent.TIERS.getFirst().get()
+                .defaultBlockState().setValue(BlockStateProperties.FACING, Direction.NORTH)))
+            .thenWaitUntil(() -> workingTurn(h, List.of(house), plan, 16))
+            .thenExecute(() -> {
+                h.assertTrue(level.getBlockEntity(shaft) == installed, "repair replaced the other gearbox");
+                level.removeBlock(turn, false);
+                var input = (WaterWheelBlockEntity) level.getBlockEntity(lot.local(5, 2, 5));
+                h.assertTrue(cell.matches(level, shaft) && WorkshopDrive.connectionIssue(level, shaft, cell, input)
+                    .contains(turn.toShortString()), "powered input without the required output");
+            }).thenSucceed();
+    }
+
+    private static void straight(GameTestHelper h, VillageBlueprint family, boolean box) {
+        var level = h.getLevel();
+        var plan = WorkshopPlan.of(family, 2, "water");
+        var input = box ? BuiltInRegistries.ITEM.getOptional(Copperline.id("iron_fines")).orElseThrow() : Items.SAND;
+        var result = box ? BuiltInRegistries.ITEM.getOptional(Copperline.id("washed_iron_grain")).orElseThrow() : Items.GLASS;
+        var houses = new ArrayList<House>();
+        for (var facing : Direction.Plane.HORIZONTAL) {
+            var lot = site(h, family, facing, houses.size());
+            houses.add(dry(h, lot, plan, input));
+            level.setBlockAndUpdate(lot.local(5, 2, 4), CompoundGearboxContent.TIERS.getFirst().get()
+                .defaultBlockState().setValue(BlockStateProperties.FACING, facing.getOpposite()));
+            var pos = lot.local(5, 2, 3);
+            var shift = (box ? ShiftTransmissionContent.INVERTED_GEARBOX : ShiftTransmissionContent.INVERTED).get();
+            level.setBlockAndUpdate(pos, shift.defaultBlockState().setValue(BlockStateProperties.AXIS,
+                box ? Direction.Axis.Y : facing.getAxis()));
+            if (box) level.setBlockAndUpdate(pos.above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+            level.setBlockAndUpdate(lot.local(5, 1, 5), Blocks.WATER.defaultBlockState());
+        }
+        h.startSequence().thenWaitUntil(() -> {
+            for (var house : houses) {
+                h.assertTrue(WorkshopFanDrive.safe(level, house.lot, family)
+                    && house.depot.getHeldItem().is(result) && house.depot.getHeldItem().getCount() == (box ? 2 : 1)
+                    && VillageSchematics.completed(house.depot, box ? "sluicing" : "blasting") == 1,
+                    "waiting for real output " + house.lot.forward() + " " + house.fan.getSpeed());
+            }
+        }).thenExecute(() -> {
+            workingTurn(h, houses, plan, 16);
+            for (var house : houses) {
+                var pos = house.lot.local(5, 2, 3);
+                if (box) level.removeBlock(pos.above(), false);
+                else level.setBlockAndUpdate(pos.above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+            }
+        }).thenWaitUntil(() -> {
+            for (var house : houses) {
+                var lot = house.lot;
+                var pos = lot.local(5, 2, 3);
+                var issue = WorkshopTrial.check(level, lot, plan, false);
+                var hint = WorkshopDrive.direction(level, lot, plan);
+                var wheel = (WaterWheelBlockEntity) level.getBlockEntity(lot.local(5, 2, 5));
+                h.assertTrue(plan.ready(level, lot) && issue.contains("Blow ") && issue.contains(pos.toShortString())
+                    && issue.contains(box ? "Apply" : "Remove") && hint.contains(wheel.getSpeed() < 0 ? "positive" : "negative")
+                    && !WorkshopFanDrive.safe(level, lot, family) && Math.abs(house.fan.getSpeed()) == 16,
+                    "wrong flow should name the live shaft control " + issue + " " + hint);
+                if (!box) h.assertTrue(BlastHouse.hold(level, lot), "kiln allowed reverse flow");
+            }
+        }).thenExecute(() -> {
+            for (var house : houses) {
+                var pos = house.lot.local(5, 3, 3);
+                if (box) level.setBlockAndUpdate(pos, Blocks.REDSTONE_BLOCK.defaultBlockState());
+                else level.removeBlock(pos, false);
+            }
+        }).thenWaitUntil(() -> workingTurn(h, houses, plan, 16)).thenSucceed();
     }
 
     // Leave the original water source untouched. Change only the corner, then its live signal.
