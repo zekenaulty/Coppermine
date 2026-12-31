@@ -4,6 +4,7 @@ import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
 import java.util.Comparator;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -63,21 +64,27 @@ public final class WorkshopPortsGameTests {
         shipLayout(h, family, facing, false, product, minimum, maximum, ingredients);
     }
 
-    private static void shipLayout(GameTestHelper h, VillageBlueprint family, Direction facing, boolean floorMill,
-                                   Item product, int minimum, int maximum, Item... ingredients) {
+    static List<ConstructionPlan.Cell> fit(GameTestHelper h, WorkshopLot lot, WorkshopPlan plan) {
         var level = h.getLevel();
-        var lot = WorkshopLot.of(family, h.absolutePos(new BlockPos(12, 1, 12)), facing, floorMill);
-        var plan = WorkshopPlan.of(family, 3, "automatic", floorMill);
-        var cells = plan.plan().oriented(facing).stream()
+        var cells = plan.plan().oriented(lot.forward()).stream()
             .sorted(Comparator.comparingInt(cell -> cell.offset().getY())).toList();
         for (var cell : cells) {
             var at = lot.ground().offset(cell.offset());
-            h.assertTrue(lot.bounds().isInside(at), family + " escaped its original lot at " + at);
+            h.assertTrue(lot.bounds().isInside(at), plan.family() + " escaped its original lot at " + at);
             if (!cell.sample().is(Blocks.WATER) && !cell.sample().isAir()) level.setBlockAndUpdate(at, cell.sample());
         }
         // Fill the sources after building all dams. Let the world supply each spill.
         for (var cell : cells) if (cell.symbol() == 'U')
             level.setBlockAndUpdate(lot.ground().offset(cell.offset()), cell.sample());
+        return cells;
+    }
+
+    private static void shipLayout(GameTestHelper h, VillageBlueprint family, Direction facing, boolean floorMill,
+                                   Item product, int minimum, int maximum, Item... ingredients) {
+        var level = h.getLevel();
+        var lot = WorkshopLot.of(family, h.absolutePos(new BlockPos(12, 1, 12)), facing, floorMill);
+        var plan = WorkshopPlan.of(family, 3, "automatic", floorMill);
+        var cells = fit(h, lot, plan);
 
         var inlet = port(h, WorkshopBays.input(family, floorMill).at(lot));
         var outlet = port(h, WorkshopBays.output(family, floorMill).at(lot));

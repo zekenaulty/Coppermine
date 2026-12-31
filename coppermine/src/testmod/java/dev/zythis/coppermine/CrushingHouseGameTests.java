@@ -45,7 +45,7 @@ public final class CrushingHouseGameTests {
     private static final List<String> PRODUCTS = List.of("iron_fines", "copper_fines", "zinc_fines", "clay_dust");
 
     // Stage the fittings only. Neighbour updates, water, power, controller, processing and pickup are live.
-    private static void build(GameTestHelper h, WorkshopLot lot) {
+    static void build(GameTestHelper h, WorkshopLot lot) {
         var level = h.getLevel();
         var cells = WHEEL_HOUSE.cells(lot.ground().above(), lot.forward());
         var guide = ConstructionPlan.preset("wheel_house", false, false).oriented(lot.forward());
@@ -188,7 +188,8 @@ public final class CrushingHouseGameTests {
             h.assertTrue(door.valid(p, site), "entrance plaque did not bind");
             var panel = BuildingSession.overview(p, door, site, 0, "");
             h.assertTrue(id.equals(panel.getUUID("BuildingId")) && panel.getBoolean("Mounted") && !panel.contains("Tiers")
-                && panel.getString("Status").equals("Complete") && panel.getString("Next").equals(CrushingHouse.FEED),
+                && panel.getString("Status").equals("Complete")
+                && panel.getString("Next").equals("Put gravel in the upper hopper. Collect fines and dust from the barrel below."),
                 "wrong plaque content " + panel);
             var board = new BuildingSession.Door(BuildingSession.Kind.BOARD, v.board(), dimension, site.village());
             h.assertTrue(board.valid(p, site), "no board access");
@@ -246,6 +247,22 @@ public final class CrushingHouseGameTests {
                 "wrong automatic placement at " + c + " " + level.getBlockState(c.pos()) + " " + status);
         h.assertTrue(table.physicalSupply(new ItemStack(Items.HOPPER)) == 2
             && !Blueprints.active(VillageCommissions.ledger(player)).isEmpty(), "automatic machinery or early completion");
+        // The reprint's empty feed still needs hand placement after the Artisan finishes.
+        var gap = WorkshopLot.of(WHEEL_HOUSE, at, Direction.EAST).local(2, 3, 2);
+        java.util.function.Supplier<String> hint = () -> CrushingHouse.automaticGuide(CrushingHouse.GAP, level, gap, Direction.EAST);
+        String normal = CrushingHouse.material(CrushingHouse.GAP);
+        h.assertTrue(hint.get().equals(normal), "suggested support without a Chute");
+        level.setBlockAndUpdate(gap.below(), CrushingHouse.sample('!'));
+        h.assertTrue(hint.get().contains("dirt on Chute, hopper on dirt, remove dirt"), "missing temporary support step");
+        level.setBlockAndUpdate(gap, Blocks.DIRT.defaultBlockState());
+        h.assertTrue(hint.get().contains("hopper on dirt, then remove dirt"), "missing hopper placement");
+        level.setBlockAndUpdate(gap.above(), Blocks.HOPPER.defaultBlockState());
+        h.assertTrue(hint.get().startsWith("Remove dirt under the hopper"), "missing support removal");
+        level.removeBlock(gap, false);
+        h.assertTrue(hint.get().equals(normal), "suggested replacing support below a fitted hopper");
+        level.removeBlock(gap.above(), false);
+        level.setBlockAndUpdate(gap.north(), AllBlocks.CRUSHING_WHEEL.getDefaultState());
+        h.assertTrue(hint.get().equals(normal), "suggested support beside an installed wheel");
         level.removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
         h.succeed();
     }

@@ -203,6 +203,35 @@ To make the two Brass Ingots on site, put the Mixing House directly behind the P
 
 Both Brass Ingots travel to the press. The first sheet waits in the drawer with the other ingredients. The second completes one Order Ledger.
 
+### Send washed iron straight to the Blast House
+
+Face both houses the same way. Start the Wash House **nine blocks behind** the Blast House starting corner. Finish both at **Tier III**. Keep both water drives and the [sealed grate, slab and stop](#keep-the-blast-house-safe-at-every-tier). The front fan cooks **one loose Washed Iron Grain into one Iron Nugget** without kiln fuel.
+
+1. Clear out the sand and glass. Open the blast outlet funnel empty-handed. Replace Glass with **Iron Nugget** alone from JEI. Keep **Washed Iron Grain** on the wash outlet and both inlets unfiltered.
+2. From the right aisle, lay **four Coppermine Conduits** between the wash collection barrel and the blast supply barrel. From the blast corner use right 1, height 1, depths 5–8.
+3. With the Omni-Tool, open [**Items**](conduits.md#opening-a-face) at the wash end and select the barrel. Switch to **Extract filter**. Set **Allow** to **Washed Iron Grain** alone, leave **Stock** off, then enable **From block**. At the other end select the blast supply barrel and enable **To block**. Keep both on White.
+
+Collect nuggets at the blast entrance. Other grains stay in the wash barrel. Switch **To block** off to hold the next batch there and back on to resume. The blast supply barrel still opens from the right for hand feeding. Before adding the [Tier IV kiln](#wash-and-blast-towers), clear the conduit at depth 6 for its metal barrel.
+
+### From gravel to iron across three lots
+
+Allow **11 × 27** level blocks plus a step in front. Face into the Blast House from its front left ground block. Measure everything from there, counting depth straight ahead. The lots reach four blocks left and six right.
+
+| Starting corner | Right | Depth | Facing |
+| --- | ---: | ---: | --- |
+| Blast House III | 0 | 0 | Straight ahead |
+| Wash House III | 0 | 9 | Straight ahead |
+| Crushing House I | 4 | 20 | Turn left |
+
+Finish and claim all three first. Keep the water drives, blast guards and a clear aisle at right 2 between houses. Clear the trial goods. Leave the inlet funnels unfiltered. Set the wash outlet to **Washed Iron Grain** and the blast outlet to **Iron Nugget**.
+
+Bring **13 Coppermine Conduits** and an Omni-Tool. Lay two separate runs at right 1, one block above ground. Use **Items**, White, **From block** at collection and **To block** at supply. On each **Extract filter**, allow only the item below with **Stock** off.
+
+* [Crusher to wash](crushing-house.md#send-just-the-iron-to-a-wash-house) · **Iron Fines**, nine sections from depth **22 to 14**. Fit the tap under the trough first, then back out toward the Wash House. Reopen it from right 1, depth 26, looking back under the trough.
+* [Wash to blast](#send-washed-iron-straight-to-the-blast-house) · **Washed Iron Grain**, four sections from depth **8 to 5**. Clear depth **6** for the metal barrel before adding the Tier IV kiln.
+
+Put **one gravel** in the upper hopper. Collect **two Iron Nuggets** at the blast entrance. Copper Fines, Zinc Fines, Clay Dust and bonuses stay at the crusher. If Iron Fines wait there too, check **To block** at 14. Switch **To block** off at 5 before the next gravel to hold two grains at the wash entrance. Switch it back on to finish them.
+
 ### Fit the next pair
 
 Start with whichever job you want. A sawmill can supply a press, and a mill can supply a wash house. Keep the original line on water power with both funnels enabled. Open upgrades on the finished workshop’s original machine. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.

@@ -67,6 +67,8 @@ Start with any resident. All seven tier I workshop jobs are optional. Milling, p
 
 If your drawing shows the crank underneath, follow that drawing. Set the Millstone one block above the floor with the handle below. Existing sheets, completed mills and their upgrades keep that height.
 
+**Moved a starter Millstone down to the floor?** The saved workshop still expects the raised layout. For a floor conversion with the rear Cogwheel and Hand Crank, the builder can check the saved position with a plain book or the Omni-Tool in Smart mode. Crouch-use the floor Millstone, or open the building at its plaque or a nearby Noticeboard. Stop the drive and empty the Millstone before moving anything. Remove the rear crank and cog, put the Millstone back at the indicated coordinates and attach the Hand Crank underneath. The original lot stays reserved.
+
 ### Wash and blast houses
 
 Both fan houses take a **5×4** floor and roof, with three posts at each corner. As you look through the front, build the line across the third row, from left to right. Put the crank on last.

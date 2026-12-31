@@ -135,7 +135,9 @@ public final class BlueprintGuide {
             }
         }
         if (focus != null && CrushingHouse.automatic(focus.cell.symbol())) {
-            hint = "Y " + focus.pos.getY() + "   " + focus.cell.guide(mc.level, focus.pos);
+            String step = anchored() ? CrushingHouse.automaticGuide(focus.cell.symbol(), mc.level, focus.pos, facing)
+                : focus.cell.guide(mc.level, focus.pos);
+            hint = "Y " + focus.pos.getY() + "   " + step;
             return true;
         }
         hint = focus == null ? legend

@@ -14,6 +14,16 @@ Choose **Inspect and claim** at the board or with a local resident. Inspection c
 
 **More room.** Start with any Coppermine barrel or use a Copper Storage Upgrade on a closed vanilla barrel for 45 slots. To make the kit, arrange eight copper, zinc or tin ingots around an empty centre. Keep the barrel and chute in place. A chest does not fit this drawing.
 
+## Send just the iron to a Wash House
+
+Keep both water drives. Facing into a [Tier III Wash House](workshop-tiers.md#iii--ship-a-batch), measure **four blocks right and eleven straight ahead** from its starting corner on level ground. Turn **left** there and start the Crushing House. Finish and claim both buildings before laying pipe. Leave both entrances clear for collection.
+
+1. Leave the wash inlet funnel unfiltered. Set the outlet to **Washed Iron Grain** only. Keep both on **First match**, one item, **Always**.
+2. Approach the crusher from its left side. Crouch-place a Coppermine Conduit against the back of the catch barrel, under the trough. Stand up and use the Omni-Tool on it. In [**Items**](conduits.md#opening-a-face), select the barrel on the map. Switch to **Extract filter**, drag **Iron Fines** from JEI as the only sample and use **Allow** with **Stock** off. Turn on **From block**.
+3. Run eight more conduits straight toward the Wash House. All nine sit one block above ground, at right 1, depths 5–13 from the wash corner. From the right of the last conduit, select the wash supply barrel and turn on **To block**. Leave both ends on **White**.
+
+Put one gravel in the upper hopper. Collect **two Washed Iron Grain** at the wash entrance. Copper Fines, Zinc Fines, Clay Dust and any bonuses stay in the crusher barrel. You can leave them in the first slots. To pause delivery, switch off **To block**. If iron waits in the crusher, turn it back on and check the colours and space in both wash barrels. If it sits on the Depot, check the water in the fan stream and the outlet filter.
+
 ## Bring to the site
 
 | Part | Count |

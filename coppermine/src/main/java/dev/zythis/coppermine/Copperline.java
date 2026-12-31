@@ -288,7 +288,14 @@ public class Copperline {
         }
         if(s.is(IntegrationContent.TRANSIT_NODE.get())){StationEndpoint.fitTransit(p,at,s);return;}
         var be=l.getBlockEntity(at);
-        if (be instanceof com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity mill && inspector(s) && reader(s)) {readMillstone(p,at,mill);return;}
+        if (be instanceof com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity mill && inspector(s) && reader(s)) {
+            readMillstone(p,at,mill);
+            if (MillUpgrade.tool(s)) {
+                var hint = MillUpgrade.raisedMillHint(p, at, null);
+                if (!hint.isEmpty()) say(p, hint);
+            }
+            return;
+        }
         if (inspector(s) && HydraulicCommission.target(l.getBlockState(at))) {HydraulicCommission.inspect(p,at);return;}
         if (be instanceof FurnaceBlockEntity && inspector(s)) {armKiln(p,at);return;}
         if (reader(s) && RefinerCommission.target(l.getBlockState(at))) {RefinerCommission.read(p,be);return;}

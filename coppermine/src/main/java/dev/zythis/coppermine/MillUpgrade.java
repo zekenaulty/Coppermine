@@ -101,6 +101,46 @@ public final class MillUpgrade {
         return record;
     }
 
+    /** A floor drive in the former crank cell can explain a failed lookup, never authorize it. */
+    static String raisedMillHint(ServerPlayer player, BlockPos lower, UUID expected) {
+        var level = player.serverLevel();
+        var raised = lower.above();
+        if (!VillageCommissions.mayBuild(player) || !level.hasChunkAt(lower)
+                || !player.canInteractWithBlock(lower, 1) || !level.isEmptyBlock(raised)
+                || !AllBlocks.MILLSTONE.has(level.getBlockState(lower))
+                || !(level.getBlockEntity(lower) instanceof MillstoneBlockEntity)) return "";
+
+        var registry = VillageCommissions.Villages.in(level);
+        // The saved anchor, drive and key must agree. A second match makes millAt fail closed.
+        var record = registry.millAt(raised);
+        var id = CompletedBuilding.idOf(record);
+        if (id == null || expected != null && !expected.equals(id)
+                || !dimension(player).equals(record.getString("Dimension"))) return "";
+        var site = CompletedBuilding.find(level, id);
+        if (site == null || !site.owns(player) || site.stage() != 1 || site.lot().floorMill()
+                || !record.contains("Entrance", Tag.TAG_LONG) || !record.contains("Min", Tag.TAG_LONG)
+                || !record.contains("Max", Tag.TAG_LONG) || !site.loaded(level) || !matchesLot(record, site.lot())
+                || !record.contains("IndustrialOrigin", Tag.TAG_LONG)
+                || record.getLong("IndustrialOrigin") != site.lot().industrialOrigin().asLong()
+                || !Copperline.canUse(player, raised, InteractionHand.MAIN_HAND)
+                || !Copperline.canUse(player, lower, InteractionHand.MAIN_HAND)) return "";
+
+        // A missing raised stone or an extra machine alone does not establish a floor conversion.
+        for (var cell : VillageBlueprint.MILL_HOUSE.cells(site.ground().above(), site.facing(), true)) {
+            if ((cell.symbol() == 'G' || cell.symbol() == 'Y') && !VillageBlueprint.matches(level, cell)) return "";
+        }
+        var area = site.lot().accessible(player, true);
+        if (area == null || registry.overlapsOther(area, id, site.lot())) return "";
+        return "Raised layout. Restore the Millstone at " + raised.toShortString() + " with the Hand Crank below.";
+    }
+
+    private static boolean matchesLot(CompoundTag record, WorkshopLot lot) {
+        var box = lot.bounds();
+        return record.getLong("Entrance") == lot.local(WorkshopLot.ENTRY, 0, 0).asLong()
+            && record.getLong("Min") == BlockPos.asLong(box.minX(), box.minY(), box.minZ())
+            && record.getLong("Max") == BlockPos.asLong(box.maxX(), box.maxY(), box.maxZ());
+    }
+
     private static Site resolve(ServerPlayer player, BlockPos stone, String selected, BuildingSession.Door door) {
         var level = player.serverLevel();
         var held = player.getMainHandItem();
@@ -111,7 +151,10 @@ public final class MillUpgrade {
             return reject(player, "In Survival, stand beside your original machine with a working Omni-Tool in Smart mode or a plain book.");
         var registry = VillageCommissions.Villages.in(level);
         var record = registered(level, stone);
-        if (record.isEmpty()) return reject(player, "Use the original machine of a finished job or personal workshop.");
+        if (record.isEmpty()) {
+            var hint = raisedMillHint(player, stone, null);
+            return reject(player, hint.isEmpty() ? "Use the original machine of a finished job or personal workshop." : hint);
+        }
         if (!record.hasUUID("Builder") || !record.getUUID("Builder").equals(player.getUUID()))
             return reject(player, "Only the builder can upgrade this workshop.");
         var family = VillageBlueprint.valueOf(record.getString("Family"));
@@ -124,10 +167,7 @@ public final class MillUpgrade {
             return reject(player, "The registered workshop layout or tier is unknown.");
         if (level.dimensionType().ultraWarm()) return reject(player, "These drives need a world where water stays.");
         var lot = WorkshopLot.of(family, BlockPos.of(record.getLong("Ground")), facing, WorkshopLot.floorMill(record));
-        var box = lot.bounds();
-        if (!stone.equals(WorkshopPlan.anchor(lot, family)) || record.getLong("Entrance") != lot.local(WorkshopLot.ENTRY, 0, 0).asLong()
-                || record.getLong("Min") != BlockPos.asLong(box.minX(), box.minY(), box.minZ())
-                || record.getLong("Max") != BlockPos.asLong(box.maxX(), box.maxY(), box.maxZ()))
+        if (!stone.equals(WorkshopPlan.anchor(lot, family)) || !matchesLot(record, lot))
             return reject(player, "The workshop no longer matches its registered lot.");
         var id = record.getUUID("BuildingId");
         if (door != null && !door.valid(player, CompletedBuilding.find(level, id)))
