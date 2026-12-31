@@ -135,7 +135,24 @@ public final class WorkshopBaysGameTests {
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 1200)
     public static void pressSharesItsGoldSheetsWithAnAssemblyDock(GameTestHelper h) {
+        shareSheets(h, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_shafts", timeoutTicks = 1200)
+    public static void originalPressShiftsStayInPlaceWhenTheAssemblyWorkerJoins(GameTestHelper h) {
+        shareSheets(h, true);
+    }
+
+    private static void shareSheets(GameTestHelper h, boolean shifted) {
         var bay = new Bay(h, VillageBlueprint.PRESS_HOUSE, Direction.WEST);
+        if (shifted) {
+            h.getLevel().setBlockAndUpdate(bay.lot.local(2, 3, 2), AllBlocks.GEARSHIFT.getDefaultState()
+                .setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+            h.getLevel().setBlockAndUpdate(bay.lot.local(4, 2, 2), ShiftTransmissionContent.OMNI_SHIFT.get()
+                .defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+        }
+        var inner = bay.at(2, 3, 2);
+        var outer = bay.at(4, 2, 2);
         var table = (ProjectTableEntity) bay.at(0, 1, 6);
         var press = (ProcessGolemEntity) bay.at(0, 1, 7);
         var sheet = item("create:golden_sheet");
@@ -154,6 +171,7 @@ public final class WorkshopBaysGameTests {
             put(table, "minecraft:iron_nugget", 5);
             put(table, "minecraft:gold_ingot", 1);
         }, () -> {
+            h.assertTrue(bay.at(2, 3, 2) == inner && bay.at(4, 2, 2) == outer, "replaced the front transmissions");
             // Create can roll a salvage item on the final step. Require a paid, delivered sequence.
             h.assertTrue(table.countItem(Items.GOLD_INGOT) == 0 && table.countItem(AllBlocks.LARGE_COGWHEEL.asItem()) < 5,
                 "assembler and press did not consume the shared supply");

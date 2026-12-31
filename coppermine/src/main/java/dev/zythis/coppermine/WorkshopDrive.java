@@ -1,6 +1,7 @@
 package dev.zythis.coppermine;
 
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
@@ -27,6 +28,11 @@ final class WorkshopDrive {
             || state.getBlock() instanceof ShiftTransmissionBlock box && box.isGearbox();
     }
 
+    private static boolean shaftOption(BlockState state) {
+        return state.getBlock() instanceof CompoundGearboxBlock || state.getBlock() instanceof ShiftTransmissionBlock
+            || AllBlocks.GEARBOX.has(state) || AllBlocks.GEARSHIFT.has(state);
+    }
+
     // A Gearbox axis is the CLOSED pair. An Omni box exposes the required plane on any axis.
     static boolean connects(Level level, BlockPos pos, BlockState state, Direction.Axis closed) {
         if (!state.getFluidState().isEmpty()) return false;
@@ -44,7 +50,7 @@ final class WorkshopDrive {
         }
 
         boolean replacement(ConstructionPlan.Cell cell, BlockState state) {
-            return AllBlocks.SHAFT.has(cell.sample()) && state.getBlock() instanceof CompoundGearboxBlock
+            return AllBlocks.SHAFT.has(cell.sample()) && shaftOption(state)
                 || AllBlocks.GEARBOX.has(cell.sample()) && gearbox(state)
                 || cell.symbol() == 'w' && state.getBlock() instanceof CompactWaterMillBlock;
         }
@@ -53,8 +59,13 @@ final class WorkshopDrive {
             var state = level.getBlockState(pos);
             if (AllBlocks.GEARBOX.has(cell.sample()))
                 return connects(level, pos, state, cell.sample().getValue(BlockStateProperties.AXIS));
-            if (AllBlocks.SHAFT.has(cell.sample()))
-                return state.getBlock() instanceof CompoundGearboxBlock gear && gear.highSpeedFace(state) == high;
+            if (AllBlocks.SHAFT.has(cell.sample())) {
+                if (!shaftOption(state) || !state.getFluidState().isEmpty()
+                        || !(state.getBlock() instanceof IRotate part)) return false;
+                return part.hasShaftTowards(level, pos, state, high.getOpposite())
+                    && part.hasShaftTowards(level, pos, state, high)
+                    && (!(part instanceof CompoundGearboxBlock gear) || gear.highSpeedFace(state) == high);
+            }
             if (cell.symbol() == 'w')
                 return state.getBlock() instanceof CompactWaterMillBlock
                     && state.getValue(CompactWaterMillBlock.HORIZONTAL_AXIS) == high.getAxis();
@@ -93,7 +104,9 @@ final class WorkshopDrive {
 
         String hint(Level level, BlockPos pos, ConstructionPlan.Cell cell) {
             if (cell.symbol() == 'w') return "Water Wheel or Compact Water Mill · axis " + high.getAxis();
-            if (AllBlocks.SHAFT.has(cell.sample())) return "Shaft or Compound Gearbox · HIGH " + high.getName();
+            if (AllBlocks.SHAFT.has(cell.sample()))
+                return "Shaft, Gearshift or Gearbox · connect " + high.getOpposite().getName() + " and " + high.getName()
+                    + " · Compound HIGH " + high.getName();
             if (AllBlocks.GEARBOX.has(cell.sample())) {
                 var axis = cell.sample().getValue(BlockStateProperties.AXIS);
                 return (axis == Direction.Axis.Y ? "Horizontal" : "Vertical") + " Gearbox · connect "
@@ -136,7 +149,17 @@ final class WorkshopDrive {
         }).toList();
     }
 
-    // Show the required signed hub speed for the installed train. Every odd compound stage inverts it.
+    // Relative to the drawing. Opposite ports of a Create gearbox reverse before the shift is applied.
+    // At a drawn corner the gearbox is already part of the reference train.
+    private static boolean reverses(ConstructionPlan.Cell cell, BlockState state) {
+        if (state.getBlock() instanceof CompoundGearboxBlock gear) return (gear.stages() & 1) != 0;
+        boolean straightBox = AllBlocks.SHAFT.has(cell.sample()) && gearbox(state);
+        boolean shifted = state.getBlock() instanceof ShiftTransmissionBlock box ? box.isReversed(state)
+            : AllBlocks.GEARSHIFT.has(state) && state.getValue(BlockStateProperties.POWERED);
+        return straightBox != shifted;
+    }
+
+    // Show the required signed hub speed for the installed train.
     static String direction(ServerLevel level, WorkshopLot lot, WorkshopPlan plan) {
         var family = plan.family();
         boolean side = family == VillageBlueprint.SAWMILL || family == VillageBlueprint.PRESS_HOUSE;
@@ -151,9 +174,7 @@ final class WorkshopDrive {
             var pos = lot.ground().offset(cell.offset());
             if (!level.hasChunkAt(pos)) continue;
             var state = level.getBlockState(pos);
-            if (state.getBlock() instanceof CompoundGearboxBlock gear && (gear.stages() & 1) != 0
-                    || state.getBlock() instanceof ShiftTransmissionBlock box && box.isGearbox() && box.isReversed(state))
-                sign *= -1;
+            if (reverses(cell, state)) sign *= -1;
         }
         var output = fan ? lot.forward().getCounterClockWise() : lot.forward();
         return shaft + "Hub " + (sign > 0 ? "positive" : "negative") + " RPM. "
@@ -182,7 +203,8 @@ final class WorkshopDrive {
                 || net.getActualCapacityOf(source) <= 0)
             return "Power this line only from the hub at " + hub.toShortString() + ".";
         var line = WorkshopPlan.of(family, 2, "water", lot.floorMill());
-        for (var cell : line.oriented(lot)) {
+        var cells = line.oriented(lot);
+        for (var cell : cells) {
             if (!transmission(cell)) continue;
             var pos = lot.ground().offset(cell.offset());
             String problem = connectionIssue(level, pos, cell, machine);
@@ -195,20 +217,12 @@ final class WorkshopDrive {
             return "Reconnect the Millstone through its rear cog and vertical gearbox.";
         if (machine instanceof SawBlockEntity saw && saw.getItemMovementVec().dot(
                 Vec3.atLowerCornerOf(lot.forward().getNormal())) <= 0)
-            return reverse(source, "Cut " + lot.forward().getName());
+            return reverse(level, lot, cells, source, "Cut " + lot.forward().getName());
         if (family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE) {
             var toward = lot.forward().getCounterClockWise();
             if (!(machine instanceof EncasedFanBlockEntity fan)
-                    || fan.getAirFlowDirection() != toward) {
-                var corner = lot.local(5, 2, 2);
-                var state = level.getBlockState(corner);
-                String goal = "Blow " + toward.getName();
-                if (state.getBlock() instanceof ShiftTransmissionBlock box && box.isGearbox()
-                        && box.isReversed(state) != box.isReversed(state.cycle(BlockStateProperties.POWERED)))
-                    return goal + ". " + (state.getValue(BlockStateProperties.POWERED) ? "Remove" : "Apply")
-                        + " signal at " + corner.toShortString() + ".";
-                return reverse(source, goal);
-            }
+                    || fan.getAirFlowDirection() != toward)
+                return reverse(level, lot, cells, source, "Blow " + toward.getName());
             if (!WorkshopFanDrive.safe(level, lot, family)) return "Check the guarded air path through to the Depot.";
         }
         return "";
@@ -225,10 +239,27 @@ final class WorkshopDrive {
                 || !machine.getOrCreateNetwork().members.containsKey(part)
                 || !pos.relative(cell.drive().high().getOpposite()).equals(part.source))
             return "Reconnect " + pos.toShortString() + " · " + cell.guide(level, pos);
+        // A multi-port box can power a side branch even with the intended output disconnected.
+        if (AllBlocks.SHAFT.has(cell.sample())) {
+            var next = pos.relative(cell.drive().high());
+            if (!level.hasChunkAt(next)) return "Load the drive at " + next.toShortString() + ".";
+            if (!(level.getBlockEntity(next) instanceof KineticBlockEntity output) || !pos.equals(output.source))
+                return "Reconnect " + next.toShortString() + " to " + pos.toShortString() + ".";
+        }
         return "";
     }
 
-    private static String reverse(KineticBlockEntity source, String goal) {
+    private static String reverse(ServerLevel level, WorkshopLot lot, List<ConstructionPlan.Cell> cells,
+                                  KineticBlockEntity source, String goal) {
+        for (var cell : cells) {
+            if (!transmission(cell)) continue;
+            var pos = lot.ground().offset(cell.offset());
+            var state = level.getBlockState(pos);
+            var power = BlockStateProperties.POWERED;
+            if (state.hasProperty(power) && reverses(cell, state) != reverses(cell, state.cycle(power)))
+                return goal + ". " + (state.getValue(power) ? "Remove" : "Apply")
+                    + " signal at " + pos.toShortString() + ".";
+        }
         String action = source instanceof CompactWaterMillEntity mill
             ? mill.sealed() ? "Reverse the mill" : "Reverse flow along the shaft"
             : "Swap source and flow under the wheel";
