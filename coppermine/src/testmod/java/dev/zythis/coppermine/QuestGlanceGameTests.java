@@ -98,7 +98,7 @@ public final class QuestGlanceGameTests {
     }
 
     /** #905: one FTB task, two separate server checks. The card must say which half this player still owes. */
-    @GameTest(template = "test_room", timeoutTicks = 20)
+    @GameTest(template = "test_room", batch = "quest_requirements", timeoutTicks = 20)
     public static void theShedCardShowsWhichHalfEachPlayerStillNeeds(GameTestHelper h) {
         var card = CommissionRewardGameTests.quest("assay.wheel_commission");
         var team = new TeamData(UUID.randomUUID(), ServerQuestFile.INSTANCE);
@@ -127,7 +127,7 @@ public final class QuestGlanceGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "test_room", timeoutTicks = 20)
+    @GameTest(template = "test_room", batch = "quest_requirements", timeoutTicks = 20)
     public static void everyListedRequirementExistsAndTogetherTheyFinishTheTask(GameTestHelper h) {
         var advancements = h.getLevel().getServer().getAdvancements();
         int cards = 0;

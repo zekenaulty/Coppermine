@@ -175,7 +175,10 @@ def main():
         s.act(mode, "command", f"coppermine difficulty set {mode}")
         time.sleep(1)
         rejoin(s)
-        s.act(mode, "command", f"ftbquests change_progress @s reset {SHED}")
+        for command in (f"advancement revoke @s only {CREDIT}", f"advancement revoke @s only {MILL_BATCH}",
+                        "clear @s", f"ftbquests change_progress @s reset {SHED}"):
+            s.act(mode, "command", command)
+        s.act(mode, "settle", 25)
         report[f"{mode}_active"] = [line for line in say(s, mode, "coppermine difficulty") if "Industry" in line]
         card(s, SHED, f"shed-s{scale}-{mode}")
         close(s)
