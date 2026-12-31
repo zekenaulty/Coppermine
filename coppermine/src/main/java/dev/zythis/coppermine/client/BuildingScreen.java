@@ -170,8 +170,9 @@ final class BuildingScreen extends Screen {
         } else {
             line(g, data.getString("At") + " · " + data.getString("Type"), 13, 58, 285, StationUi.INK);
             paragraph(g, data.getString("Benefit"), 71, 2);
-            paragraph(g, data.getString("Status") + " · " + data.getString("Detail"), 95, 2);
-            paragraph(g, stage == 0 ? "Use the entrance plaque empty-handed to return here." : data.getString("Next"), 119, 3);
+            paragraph(g, data.getString("Status") + " · " + data.getString("Detail"), 95, stage == 0 ? 3 : 2);
+            if (stage == 0) paragraph(g, "No more tiers. Use the plaque empty-handed to return.", 129, 2);
+            else paragraph(g, data.getString("Next"), 119, 3);
             String note = data.getString("Note");
             if (note.isEmpty()) note = data.getString(stage == 0 ? "EditIssue" : "Issue");
             if (note.isEmpty() && stage > 0)

@@ -171,7 +171,8 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
             return null;
         }
         // Exact surveyed needs and masonry precede interchangeable trims at the same height.
-        var order = Comparator.comparingInt((ConstructionPlan.Cell c) -> c.offset().getY());
+        // The pavilion's hanging lanterns need their upper beam first.
+        var order = Comparator.comparingInt((ConstructionPlan.Cell c) -> c.symbol() == '*' ? Integer.MAX_VALUE : c.offset().getY());
         if (mobile) order = order.thenComparingInt(c -> trip.priority(ground.offset(c.offset())));
         missing.sort(order.thenComparingInt(c -> c.symbol() == 0 || c.symbol() == 'T' ? 0 : 1));
         var table = ws.drawer(level);
@@ -275,6 +276,9 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                     || block == Blocks.CUT_SANDSTONE || block == Blocks.TERRACOTTA);
             case 'P' -> state.is(BlockTags.FENCES) || state.is(BlockTags.WALLS);
             case 'L' -> block == Blocks.LANTERN || block == Blocks.SOUL_LANTERN;
+            case '*' -> block == Blocks.LANTERN;
+            case '#' -> state.is(BlockTags.PLANKS);
+            case '=' -> state.is(BlockTags.WOODEN_SLABS);
             case 'R' -> state.is(BlockTags.PLANKS) || state.is(BlockTags.SLABS);
             case 0, 'T', 'J' -> cell.sample().is(block);
             default -> false;

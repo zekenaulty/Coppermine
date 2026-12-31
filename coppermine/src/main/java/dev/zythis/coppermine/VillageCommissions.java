@@ -553,7 +553,10 @@ final class VillageCommissions {
             Copperline.say(player, "The receiving depot calls for 180 village reputation.");
             return 0;
         }
-        var cells = plan.cells(anchor, direction, WorkshopLot.floorMill(data.getCompound(VillageBoard.PENDING)));
+        // New paperless canopies use the raised roof too. Existing tickets keep their issued geometry.
+        var pending = data.getCompound(VillageBoard.PENDING);
+        boolean layout2 = pending.isEmpty() ? plan == VillageBlueprint.CANOPY : pending.getInt("LayoutVersion") == 2;
+        var cells = plan.cells(anchor, direction, layout2);
         if (!validPlot(player, cells)) return 0;
         var covered = footprint(player, plan, anchor.below(), direction, cells);
         if (covered == null) return 0;
@@ -561,9 +564,9 @@ final class VillageCommissions {
             Copperline.say(player, "Choose a fresh plot outside the other completed village works.");
             return 0;
         }
-        var missing = cells.stream().filter(cell -> cell.symbol() != 'A' && !VillageBlueprint.matches(level, cell))
-            .mapToLong(cell -> cell.pos().asLong()).toArray();
-        if (missing.length < 4) {
+        long missing = cells.stream().filter(cell -> cell.symbol() != 'A' && !VillagePavilion.socket(cell.symbol()))
+            .filter(cell -> !VillageBlueprint.matches(level, cell)).limit(4).count();
+        if (missing < 4) {
             Copperline.say(player, "This plot already matches the plan. Select a plot that needs at least four new fittings or blocks.");
             return 0;
         }
@@ -571,6 +574,7 @@ final class VillageCommissions {
         project.putString("Village", id);
         project.putString("Dimension", level.dimension().location().toString());
         project.putString("Plan", plan.name());
+        if (layout2 && !pending.hasUUID("Copy")) project.putInt("LayoutVersion", 2);
         project.putLong("Anchor", anchor.asLong());
         project.putString("Facing", direction.getName());
         project.putInt("Marks", plan.marks + TradeRanks.commissionBonus(switch (plan.skill) {
@@ -606,9 +610,13 @@ final class VillageCommissions {
         return VillageBlueprint.valueOf(project.getString("Plan"));
     }
 
+    static boolean layout2(CompoundTag project) {
+        return project.getInt("LayoutVersion") == 2 || project.getCompound(Blueprints.PAPER).getInt("LayoutVersion") == 2;
+    }
+
     static java.util.List<VillageBlueprint.Cell> cells(CompoundTag project) {
         return plan(project).cells(BlockPos.of(project.getLong("Anchor")), Direction.byName(project.getString("Facing")),
-            WorkshopLot.floorMill(project.getCompound(Blueprints.PAPER)));
+            layout2(project));
     }
 
     private static int describe(ServerPlayer player) {
@@ -621,7 +629,7 @@ final class VillageCommissions {
             + plan.skill + " marks · +" + plan.reputation + " village rep · +" + plan.trust + " resident trust"
             + (project.getBoolean("Built") ? "\n" + inspectionHint(project)
                 : project.contains(Blueprints.PAPER) ? " · Follow the guide at the marked corner."
-                : plan.plan(player.level().dimensionType().ultraWarm())));
+                : plan.plan(player.level().dimensionType().ultraWarm(), layout2(project))));
         if (project.getString("Dimension").equals(player.level().dimension().location().toString())
                 && player.serverLevel().hasChunkAt(anchor))
             player.serverLevel().sendParticles(player, ParticleTypes.HAPPY_VILLAGER, false,

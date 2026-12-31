@@ -103,11 +103,11 @@ public final class BuildingSession {
         var tag = new CompoundTag();
         tag.putUUID("BuildingId", site.id());
         tag.putString("Name", site.name());
-        tag.putString("Type", site.type());
         tag.putInt("Stage", site.stage());
         tag.putString("Branch", site.branch());
         tag.putString("At", site.machine().toShortString());
         var status = site.status(player.serverLevel(), site.machine().closerThan(player.blockPosition(), 48));
+        tag.putString("Type", status.typeFor(site));
         tag.putString("Status", status.label());
         tag.putString("Detail", status.detail());
         tag.putString("Next", site.next());

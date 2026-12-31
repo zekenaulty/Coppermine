@@ -130,10 +130,12 @@ public final class BuildingPlaque extends HorizontalDirectionalBlock implements 
             var building = id == null ? null : CompletedBuilding.find(level, id);
             var next = new CompoundTag();
             if (bound(level, worldPosition, building)) {
-                next.putString("Name", building.title());
-                next.putString("Type", building.type());
+                var status = building.status(level, true);
+                String type = status.typeFor(building);
+                next.putString("Name", building.name().isBlank() ? type : building.name());
+                next.putString("Type", type);
                 next.putInt("Stage", building.stage());
-                next.putString("Status", building.status(level, true).label());
+                next.putString("Status", status.label());
                 if (building.lot() != null && building.stage() < 5)
                     next.putString("Next", switch (building.stage()) {
                         case 1 -> "Water power";

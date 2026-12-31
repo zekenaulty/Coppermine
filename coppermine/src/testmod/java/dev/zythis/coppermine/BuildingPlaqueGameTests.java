@@ -222,6 +222,40 @@ public final class BuildingPlaqueGameTests {
     }
 
     @GameTest(template = "works_lot", batch = "building_plaques")
+    public static void furnishingAPaidPavilionChangesItsTitleWithoutChangingItsIdentity(GameTestHelper h) {
+        var level = h.getLevel();
+        var p = owner(h);
+        var ground = h.absolutePos(new BlockPos(8, 1, 4));
+        var cells = VillageBlueprint.CANOPY.cells(ground.above(), Direction.SOUTH, true);
+        var saved = new CompoundTag();
+        var town = Copperline.child(Copperline.child(saved, "Villages"), "A");
+        Copperline.child(town, "Plots").putLongArray(p.getUUID() + "/CANOPY",
+            cells.stream().mapToLong(c -> c.pos().asLong()).toArray());
+        var loaded = VillageCommissions.Villages.load(saved, level.registryAccess());
+        var id = loaded.buildingIds().findFirst().orElseThrow();
+        VillageCommissions.Villages.in(level).structures.merge(loaded.structures);
+        var site = CompletedBuilding.find(level, id);
+        for (var cell : cells) if (cell.symbol() != '*') level.setBlockAndUpdate(cell.pos(), cell.sample(false));
+        var rear = ground.west(2).south(3).above();
+        level.setBlockAndUpdate(rear, Blocks.BELL.defaultBlockState());
+        level.setBlockAndUpdate(rear.above(), VillageBoardContent.BOARD.get().defaultBlockState());
+        level.setBlockAndUpdate(rear.east(), SurveyContent.TABLE.get().defaultBlockState());
+        h.assertTrue(BuildingPlaque.install(p, site), "pavilion not retrofitted");
+        var view = inspect(p, site, Kind.PLAQUE);
+        h.assertTrue(view.getString("Type").equals("Village Pavilion") && view.getString("Detail").contains("Table fitted")
+            && !view.contains("Tiers"), "furnishings not recognized");
+        act(p, view, Action.RENAME, 0, "Town Square");
+        level.removeBlock(rear.east(), false);
+        BuildingPlaque.update(level, site);
+        var face = (BuildingPlaque.Face) level.getBlockEntity(face(site));
+        var now = inspect(p, site, Kind.PLAQUE);
+        h.assertTrue(now.getString("Type").equals(VillageBlueprint.CANOPY.title) && now.getString("Detail").contains("Table missing")
+            && face.lines().getString("Name").equals("Town Square") && now.getUUID("BuildingId").equals(id),
+            "optional amenities changed the site or name");
+        h.succeed();
+    }
+
+    @GameTest(template = "works_lot", batch = "building_plaques")
     public static void paidPublicPlotRecoversWithoutReplacingSignsOrRequiringAWall(GameTestHelper h) {
         var p = owner(h);
         var level = h.getLevel();

@@ -262,7 +262,7 @@ public final class Blueprints {
         if (!ticket.contains("Job")) return ticket;
         var design = new CompoundTag();
         design.putString("Design", ticket.getString("Job"));
-        if (WorkshopLot.floorMill(ticket)) design.putInt("LayoutVersion", 2);
+        if (ticket.getInt("LayoutVersion") == 2) design.putInt("LayoutVersion", 2);
         return design;
     }
 

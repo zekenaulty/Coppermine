@@ -59,8 +59,10 @@ record CompletedBuilding(UUID id, CompoundTag data, VillageBlueprint family, Wor
             if (cells.length == 0) continue;
             var ground = BlockPos.of(cells[0]);
             for (var facing : Direction.Plane.HORIZONTAL) {
-                var shape = family.cells(ground.above(), facing).stream().mapToLong(c -> c.pos().asLong()).toArray();
-                if (!Arrays.equals(cells, shape)) continue;
+                var plan = family.cells(ground.above(), facing);
+                if (family == VillageBlueprint.CANOPY && plan.size() != cells.length)
+                    plan = family.cells(ground.above(), facing, true);
+                if (!Arrays.equals(cells, plan.stream().mapToLong(c -> c.pos().asLong()).toArray())) continue;
                 var id = UUID.nameUUIDFromBytes(("works/" + village + "/" + key + "/" + cells[0]).getBytes(StandardCharsets.UTF_8));
                 structures.put(id.toString(), structure(id, builder, family.name(), family.title, ground, facing, village));
                 break;
@@ -91,7 +93,7 @@ record CompletedBuilding(UUID id, CompoundTag data, VillageBlueprint family, Wor
             sites.setDirty();
         }
         BuildingPlaque.install(player, building);
-        return building.type() + " complete · " + building.benefit() + "\n" + entrance();
+        return building.status(level, true).typeFor(building) + " complete · " + building.benefit() + "\n" + entrance();
     }
 
     static String entrance() {
@@ -157,11 +159,20 @@ record CompletedBuilding(UUID id, CompoundTag data, VillageBlueprint family, Wor
         };
     }
 
-    record Status(String label, String detail) {}
+    record Status(String label, String detail, String variant) {
+        Status(String label, String detail) { this(label, detail, ""); }
+        String typeFor(CompletedBuilding site) { return variant.isEmpty() ? site.type() : variant; }
+    }
     private static final Status UNKNOWN = new Status("Unknown", "Visit the site to check its condition.");
 
     Status status(ServerLevel level, boolean nearby) {
-        if (lot == null) return new Status("Complete", "No upgrade path for this building.");
+        if (family == VillageBlueprint.CANOPY) {
+            if (!nearby) return UNKNOWN;
+            var furnishings = VillagePavilion.check(level, ground, facing);
+            if (!furnishings.loaded()) return UNKNOWN;
+            return new Status(furnishings.furnished() ? "Furnished" : "Complete", furnishings.checklist(), furnishings.title());
+        }
+        if (lot == null) return new Status("Complete", "Open this site from Buildings on the Noticeboard.");
         if (!nearby || !loaded(level)) return UNKNOWN;
         var at = machine();
         if (!(level.getBlockEntity(at) instanceof KineticBlockEntity machine)
