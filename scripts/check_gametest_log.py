@@ -47,8 +47,9 @@ import production_benchmark as benchmark
 # #891 adds five early rotation, protection and drive checks.
 # #887 adds 33 workshop drive and four gearbox checks.
 # #810 adds three two-workshop casing and independent supply checks.
+# #890 covers five Pavilion plan checks and one Artisan build.
 # #907 exercises six upgraded storage paths and two heated Basin paths.
-MIN_REQUIRED = 2472
+MIN_REQUIRED = 2478
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

@@ -52,7 +52,7 @@ final class VillageBoard {
         Map.entry("sawmill", "Build a 4×4 sawmill. Face the blade up with the crank on its right. Drop an oak log onto the saw, crank and feed the stripped log back for planks."),
         Map.entry("wash_house", "Build a 5×4 wash house. Close the trough before adding water. Set iron fines on the depot and crouch-use the crank for washed grain."),
         Map.entry("blast_house", "Build a 5×4 blast house. Fit the stop, hood and Sealed Blast Grate before the crank. Never pour lava. Crouch-use the crank to fire sand into glass on the depot."),
-        Map.entry("canopy", "Raise a roof over an open meeting space from the plan."),
+        Map.entry("canopy", "Follow the original two-high plan. Add furnishings after inspection."),
         Map.entry("garden", "Pave three blocks at each end. Grow eight crops around the centre."),
         Map.entry("depot", "Build the covered public receiving depot from the plan."),
         Map.entry("ore_mill", "Build the ore mill. A powered Cobble Crucible must supply all three milling passes."),
@@ -214,8 +214,28 @@ final class VillageBoard {
                 if (saved == null) saved = local(level, village, worksProject.getCompound(Blueprints.PAPER), "Requester");
                 if (saved != null) contact = saved;
             }
-            jobs.add(new Job(id, plan.title, "Public works", plan == VillageBlueprint.DEPOT ? 2 : 1, "Any resident",
-                contact, OBJECTIVES.get(id), parcel, rewards,
+            String title = plan.title;
+            String objective = OBJECTIVES.get(id);
+            if (plan == VillageBlueprint.CANOPY) {
+                if (status == Status.DONE) {
+                    var fittings = VillagePavilion.paid(level, site, player.getUUID());
+                    if (fittings != null) {
+                        title = fittings.title();
+                        objective = fittings.checklist() + "." + (fittings.furnished() ? "" : " " + VillagePavilion.GUIDE);
+                    }
+                } else if (status == Status.ACTIVE) {
+                    if (VillageCommissions.layout2(worksProject)) {
+                        String check = Blueprints.sameWorld(player, worksProject)
+                            ? VillagePavilion.check(level, Blueprints.ground(worksProject), Blueprints.facing(worksProject)).checklist() + ". "
+                            : "";
+                        objective = check + VillagePavilion.BILL + VillagePavilion.GUIDE;
+                    }
+                } else if (status != Status.ACCEPTED || pending.getInt("LayoutVersion") == 2) {
+                    objective = VillagePavilion.BILL + VillagePavilion.GUIDE;
+                }
+            }
+            jobs.add(new Job(id, title, "Public works", plan == VillageBlueprint.DEPOT ? 2 : 1, "Any resident",
+                contact, objective, parcel, rewards,
                 status, notes, progress, hint));
         }
         var villageXp = site.getInt("VillageXp");
@@ -399,8 +419,9 @@ final class VillageBoard {
         pending.putString("Job", id);
         // Reissuing an older job must keep its drawing, even if the resident changes.
         var prior = ledger.getCompound(PENDING);
-        if (works(id) == VillageBlueprint.MILL_HOUSE
-                && (!id.equals(prior.getString("Job")) || WorkshopLot.floorMill(prior)))
+        var plan = works(id);
+        if (plan != null && plan.secondLayout()
+                && (!id.equals(prior.getString("Job")) || prior.getInt("LayoutVersion") == 2))
             pending.putInt("LayoutVersion", 2);
         pending.putString("Village", listing.village());
         pending.putString("Dimension", dimension);
