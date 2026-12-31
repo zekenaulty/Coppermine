@@ -34,7 +34,9 @@ Throughout this guide, stand in the street looking into the building. Read coord
 
 **Shift + right-click the original machine with your Omni-Tool in Smart mode** for the same Overview. On a Millstone the click also reads the water and gravel lessons. A plain book still opens the plan directly. You keep it. A written guide cannot open upgrades. Use Wrench mode or hold Ctrl for deliberate wrench work. Shift with the wrench can dismantle a machine.
 
-At a **Village Noticeboard**, choose **Buildings**. Find the name, tier and coordinates, then **View**. A distant or sleeping machine can show **Unknown**. You can still read the full bill. Visit the machine to check installed parts and make changes. A nearby board also lists your own personal sites outside a settlement.
+At any **Village Noticeboard**, choose **Buildings** to find your personal Milling House, Pressing House, Mixing House, Sawmill, Wash House or Blast House anywhere in this dimension, starting at Tier I. For a commissioned workshop, use a board in its village. Other personal buildings appear when you are less than 48 blocks away.
+
+Check the coordinates if two sites share a name, then choose **View**. A distant or sleeping machine can show **Unknown**. You can still read the full bill. Visit the machine to check installed parts and make changes.
 
 **Corrected an upgraded Milling House?** In Survival, use your working Millstone. The server recognizes the raised and floor layouts on the same lot from Tier II onward. It checks the whole current tier, branch, drive and building permissions before remembering the new Millstone and drive together. The blocks, stock, settings, guide and credit stay put. No new bill or sample run.
 

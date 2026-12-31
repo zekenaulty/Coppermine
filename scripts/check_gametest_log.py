@@ -69,7 +69,8 @@ import production_benchmark as benchmark
 # #935 adds thirteen kiln, press and sheet credit checks.
 # #873 covers fresh Milling House prints, both branches and Builder recovery.
 # #873 checks private revisions, original sites, utilities, payment and live drive validation.
-MIN_REQUIRED = 2573
+# #950 checks the workshop directory and remote access limits.
+MIN_REQUIRED = 2577
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
