@@ -144,7 +144,7 @@ These are Echo's questions, not owner decisions.
 
 **QA?** No change. Existing guidance already separates directed checks from independent play. #434 and #883 needed that check to run earlier, on the finished screen. That is scheduling, not wording.
 
-**One gap I can't close from here.** Lumina works in ChatGPT Work. I can't tell whether that setup loads AGENTS.md, and it is where this matters most. If you accept the proposal, add this to Lumina's own instructions:
+**One gap I can't close from here.** Lumina works in ChatGPT Work and has confirmed that AGENTS.md isn't loaded automatically in every conversation there. It is where this matters most. Zeke is adding this to Lumina's own instructions:
 
 > When you turn an owner decision into an assignment, list the cases the decision covers, the cases this slice takes and the cases still owed, in the same comment. If an engineer names a case you left out, answer whether it is excluded or owed.
 
@@ -187,10 +187,11 @@ Recorded only. I changed no issue and assigned nothing.
 - #895 asks for other gear that can be destroyed with progress on it to be flagged. I found no list.
 - #873's five remaining families and #950 are already assigned.
 
-## Your decisions
+## Decisions
 
-1. **Should the paragraph go in AGENTS.md?** I recommend yes. It adds about 100 words that every agent loads. The alternative is the skill alone, which is lighter but only reaches agents who open it.
-2. **Will you add the two sentences to Lumina's instructions?** This probably matters more than everything else here.
-3. **Who answers "undecided"?** I suggest Lumina by default, and you only when it changes gameplay. Otherwise naming cases creates questions nobody owns.
+1. **Placement: settled.** The shared principle goes in AGENTS.md and the procedure in the issue skill, as proposed here.
+2. **Lumina's instructions: settled.** Zeke is adding the two sentences directly.
+3. **Who answers "undecided"? Open.** I suggest Lumina by default, and Zeke only when it changes gameplay. Otherwise naming cases creates questions nobody owns.
+4. **Merging: open.** The proposal stays inactive until the owner approves it.
 
 If you accept it, look again after about ten sliced assignments. Count how many named the rest, how many gaps you still found by playing, and whether anyone built something merely named.
