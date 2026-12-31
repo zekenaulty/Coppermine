@@ -10,7 +10,7 @@ Bring **two Create Crushing Wheels** from *The shed with two wheels*. This Tier 
 6. From the inner edge of the rear wall, crouch and pour one source behind the right Gearbox, one block below its axle. Water should flow left one block. Crouch and fit the small Water Wheel to the back of that box. Both inner rims should turn down. Remove any steps and finish the roof, leaving a hole directly above the hopper.
 7. From the front, open the hopper from below and put in **one gravel**. Open the barrel below for **one each of Iron Fines, Copper Fines, Zinc Fines and Clay Dust**. Flint, a clay ball and coal dust can also turn up. Leave up to seven free slots for a mixed batch. When the barrel fills up, empty it to let the waiting batch through. Use the hopper instead of throwing items or climbing between the wheels.
 
-Choose **Inspect and claim** at the board or with a local resident. Inspection checks the running pair and fittings. You can claim without processing anything. Print another for a fresh lot at the Schematic Table for one paper and one ink sac.
+Choose **Inspect and claim** at the board or with a local resident. Inspection checks the running pair and fittings. You can claim without processing anything. After inspection, use the entrance plaque empty-handed or choose **Buildings** on the noticeboard to find the workshop again. Print another for a fresh lot at the Schematic Table for one paper and one ink sac.
 
 **More room.** Start with any Coppermine barrel or use a Copper Storage Upgrade on a closed vanilla barrel for 45 slots. To make the kit, arrange eight copper, zinc or tin ingots around an empty centre. Keep the barrel and chute in place. A chest does not fit this drawing.
 

@@ -84,3 +84,19 @@ Use the same right, up, depth coordinates as above. Crouch to fit the parts. Tra
 | Front centre (2,0,0), standing normally | Open the hopper from below, then open the barrel from the same spot |
 
 The crouched floor-level ray from the left hit the trough instead of the gearbox. The single step cleared it. All four bearings spent the nine fittings and one temporary dirt block per lot and returned an empty bucket. After the guide matched and the wheel reached 8 RPM, the test opened the hopper, staged one gravel inside, waited 110 ticks and opened the barrel. Each barrel contained one of each guaranteed product. Each player had 20 health. The 110 ticks were a sampling delay. The earlier timed test measures delivery.
+
+## Board and entrance after #910
+
+Source `003946d6e1d124ac69a59930666e26d7f9553f47` includes the #910 landing `3764216d19309821b2202c8adcfd1dedc3353693`. To replay in a disposable checkout, repeat the focused command above with `,pavilion,building_plaques` appended to the selector. All 24 required tests passed, including eight plaque tests with native placement refusal and the four starter tests. The last of the four gravel batches arrived within 43 ticks at opposing 8 RPM and 128/256 SU. All five log validator checks passed.
+
+The paid starter test follows one building ID through the board directory, mounted plaque and saved workshop lot. The overview has operating instructions and no tier offers. Removing the structures key from a copy of the save exercises the old public plot recovery path. It must skip the paid crusher instead of creating another building.
+
+In a new disposable flat Survival save with the same staging as above, accept the job on the board, use the sheet facing south and finish the drawing with a vanilla barrel. The probe called the listing, acceptance and resident inspection handlers, staged the 180-cell drawing's fittings and supplied one gravel. Normal flow and Create established the working drive. The client used the actual sheet, plaque, hopper and barrel. This was an informed check.
+
+1. Inspection at tick 794 paid before processing. I opened the plaque empty-handed, then put one gravel in the hopper through its menu at tick 1159.
+2. At tick 1253 before saving to title and tick 1468 after returning, the mounted plaque pointed to `f78993be-5339-4709-94f4-10fa25391803` and the far upper corner was still reserved. There was one building at this anchor. The drive read 8 RPM, the controller pointed down, and barrel slots 1–4 held the three fines and one clay dust. No loose items or rolled extras.
+3. I reopened the [same overview](plaque.png) and collected all four items through the barrel menu at tick 1726. [Server and client observations](integrated.txt) are filtered to this check. The [front view](built.png) shows the hopper, two wheels, chute, barrel and plaque after pickup.
+
+![Tier I overview after reloading the paid workshop](plaque.png)
+
+![Crushing House after collection with its entrance plaque](built.png)
