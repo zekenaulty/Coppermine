@@ -211,7 +211,16 @@ Face both houses the same way. Start the Wash House **nine blocks behind** the B
 2. From the right aisle, lay **four Coppermine Conduits** between the wash collection barrel and the blast supply barrel. From the blast corner use right 1, height 1, depths 5–8.
 3. With the Omni-Tool, open [**Items**](conduits.md#opening-a-face) at the wash end and select the barrel. Switch to **Extract filter**. Set **Allow** to **Washed Iron Grain** alone, leave **Stock** off, then enable **From block**. At the other end select the blast supply barrel and enable **To block**. Keep both on White.
 
-Collect nuggets at the blast entrance. Other grains stay in the wash barrel. Switch **To block** off to hold the next batch there and back on to resume. The blast supply barrel still opens from the right for hand feeding. Before adding the [Tier IV kiln](#wash-and-blast-towers), clear the conduit at depth 6 for its metal barrel.
+Collect nuggets at the blast entrance. Other grains stay in the wash barrel. Switch **To block** off to hold the next batch there and back on to resume. The blast supply barrel still opens from the right for hand feeding. Before adding the Tier IV kiln, [route around depth 6](#keep-the-wash-feed-at-tier-iv) to free the metal barrel’s spot.
+
+#### Keep the wash feed at Tier IV
+
+Bring an iron pickaxe and **two extra Coppermine Conduits**. Measure from the Blast House corner as [above](#send-washed-iron-straight-to-the-blast-house).
+
+1. Switch **To block** off at depth 5. Let the front finish anything already inside. Leave the next grains in wash collection.
+2. Mine **only** the section at right 1, depth 6. Reuse it with the two extras one block left, at **right 0**, still one block above ground. Stand at depth 6 facing deeper into the lot. Place at 7, back up and place at 6, then back up and place at 5. Both configured ends stay put.
+3. Fit the metal barrel in the gap and the [kiln](#wash-and-blast-towers) above it. Leave the conduit faces toward that barrel off. Finish the kiln trial. The aisle at right 2 gives access to the kiln, barrels and manual feed.
+4. Turn **To block** back on at 5. Two waiting grains should give **two nuggets at the front**. The rear barrel collects only the kiln’s output.
 
 ### From gravel to iron across three lots
 
@@ -228,7 +237,7 @@ Finish and claim all three first. Keep the water drives, blast guards and a clea
 Bring **13 Coppermine Conduits** and an Omni-Tool. Lay two separate runs at right 1, one block above ground. Use **Items**, White, **From block** at collection and **To block** at supply. On each **Extract filter**, allow only the item below with **Stock** off.
 
 * [Crusher to wash](crushing-house.md#send-just-the-iron-to-a-wash-house) · **Iron Fines**, nine sections from depth **22 to 14**. Fit the tap under the trough first, then back out toward the Wash House. Reopen it from right 1, depth 26, looking back under the trough.
-* [Wash to blast](#send-washed-iron-straight-to-the-blast-house) · **Washed Iron Grain**, four sections from depth **8 to 5**. Clear depth **6** for the metal barrel before adding the Tier IV kiln.
+* [Wash to blast](#send-washed-iron-straight-to-the-blast-house) · **Washed Iron Grain**, four sections from depth **8 to 5**. [Bypass depth **6**](#keep-the-wash-feed-at-tier-iv) for the Tier IV metal barrel.
 
 Put **one gravel** in the upper hopper. Collect **two Iron Nuggets** at the blast entrance. Copper Fines, Zinc Fines, Clay Dust and bonuses stay at the crusher. If Iron Fines wait there too, check **To block** at 14. Switch **To block** off at 5 before the next gravel to hold two grains at the wash entrance. Switch it back on to finish them.
 

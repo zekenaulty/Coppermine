@@ -23,6 +23,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -123,7 +124,15 @@ public final class WashBlastGameTests {
         }
 
         void use(int stand, BlockPos target, ItemStack hand) {
-            var feet = blast.local(2, 1, stand);
+            use(blast.local(2, 1, stand), target, hand);
+        }
+
+        void use(BlockPos feet, BlockPos target, ItemStack hand) {
+            var hit = aim(feet, target, hand);
+            player.gameMode.useItemOn(player, level, hand, InteractionHand.MAIN_HAND, hit);
+        }
+
+        BlockHitResult aim(BlockPos feet, BlockPos target, ItemStack hand) {
             player.setPos(Vec3.atBottomCenterOf(feet));
             player.setItemInHand(InteractionHand.MAIN_HAND, hand);
             var hit = level.clip(new ClipContext(player.getEyePosition(), Vec3.atCenterOf(target),
@@ -131,7 +140,7 @@ public final class WashBlastGameTests {
             h.assertTrue(level.noCollision(player) && level.getBlockState(feet.below()).isFaceSturdy(level, feet.below(), Direction.UP)
                 && player.canInteractWithBlock(target, 0) && hit.getBlockPos().equals(target),
                 "no access from " + feet + " to " + target + " hit " + hit.getBlockPos());
-            player.gameMode.useItemOn(player, level, hand, InteractionHand.MAIN_HAND, hit);
+            return hit;
         }
 
         ConduitMenu port(int stand, int depth, Direction face) {
@@ -201,19 +210,21 @@ public final class WashBlastGameTests {
             return count;
         }
 
-        void collect() {
+        void collect() { collect(4); }
+
+        void collect(int expected) {
             open(9, 9, ItemStack.EMPTY);
             h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getContainer() == barrel(9), "wash barrel blocked");
             player.closeContainer();
             open(approach, 0, ItemStack.EMPTY);
             h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getContainer() == barrel(0), "blast collection blocked");
             player.containerMenu.clicked(0, 0, ClickType.QUICK_MOVE, player);
-            h.assertTrue(barrel(0).isEmpty() && player.getInventory().countItem(Items.IRON_NUGGET) == 4, "wrong collection");
+            h.assertTrue(barrel(0).isEmpty() && player.getInventory().countItem(Items.IRON_NUGGET) == expected, "wrong collection");
             player.closeContainer();
         }
 
         void handFeed() {
-            // One extra, separately staged loose grain for the manual control, after collecting all four nuggets.
+            // One extra, separately staged loose grain for the manual control.
             h.assertTrue(player.getInventory().getItem(9).isEmpty(), "manual sample slot occupied");
             player.getInventory().setItem(9, new ItemStack(iron));
             open(5, 4, ItemStack.EMPTY);
