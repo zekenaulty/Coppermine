@@ -4,6 +4,8 @@ Claude Code and Codex use the same repository guidance. See the [December 25 han
 
 Use the [standard engineering authorization](../../AGENTS.md#standard-engineering-authorization) for assigned work. Carry forward any narrower instructions. See [recipe and machine balancing](../../AGENTS.md#balance-recipes-and-machines) for tuning decisions.
 
+See the [scope example](scope-example.md) for turning an owner decision into an assignment without losing the rest of it.
+
 See [work learning](work-learning.md) for per-repository lesson discovery, reconciliation and recovery.
 
 Use the [capability map](../capabilities/README.md) to find a generator, follow its outputs into gameplay, choose a test or rehearse an upgrade. Start with [village stairs](../capabilities/villages.md) for a worked example.

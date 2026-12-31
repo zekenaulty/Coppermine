@@ -10,7 +10,7 @@ Shared skills live in `.agents/skills/`, where Codex discovers them. `.claude/sk
 
 | Skill | Use it for |
 | --- | --- |
-| `copperline-issue-flow` | Claiming an issue, PR bodies, CI on the exact head, review threads, merging, evidence and closing |
+| `copperline-issue-flow` | Assigning or claiming an issue, setting its scope, PR bodies, CI on the exact head, review threads, merging, evidence and closing |
 | `copperline-verify` | CI GameTest runs and their logs, local compiles, Python and quest checks, test evidence |
 | `copperline-quests` | Quest cards, the journal, rewards and the Supply Shelf |
 | `copperline-playtest` | Client checks, McBotty runs, instances and saves, the Proving Ground, evidence and bug reports |
