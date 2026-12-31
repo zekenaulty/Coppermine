@@ -33,3 +33,15 @@ bash gradlew --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -Pc
 ```
 
 All 38 required tests passed (7 accessory, 16 armor, 7 firearm and 8 other controls including the Omni-Tool). An initial test helper omitted its completion signal. After correcting it, the first 37 passed. The refreshed run added the original-save check. The full suite runs separately in CI.
+
+## Shared material hover
+
+[Hover change](https://github.com/zekenaulty/Coppermine/commit/85e61e2069c31c9485b6608af1c707123e414678) after the [shared guidance decision](https://github.com/zekenaulty/Coppermine/issues/954#issuecomment-8268139044). Same client settings as above, new disposable world `InvestmentHover954C`. The local helper staged a Project Table with the Toolmaking Module, a fresh Spring Anklet, a block of iron and hotbar items. These frames use the normal item tooltip. No purchase is needed to repeat this check.
+
+1. Open Equipment. Hover the first hotbar slot with [one iron ingot](ingot.png), then [hold Shift](ingot-shift.png). Repeat over [the iron block in the material slot](block.png) with [Shift](block-shift.png). Both name the three accessories, Clockwork armor, Flintlock, Shotgun and Omni-Tool. The block adds the nine-item conversion and change reminder.
+2. Read the first iron gains. The accessories show +30 durability. Only armor gets +0.25 armor and only the guns list +0.25 damage. The tool keeps +15 durability, +0.20 speed, +0.25 blade, Keen and Mining 3. Equipment quotes the individual piece. The block in the slot buys one step with eight back or four with one back on Shift.
+3. Compare the [bronze ingot](bronze-shift.png) with the [diamond block in the center hotbar slot](diamond-shift.png). Armor and accessories need rank 2 for a bronze core and rank 4 for diamond. The guns need 3 and 5 respectively. [Netherite](netherite-shift.png) takes one unit. Gold says there is no accessory gain [normally](gold.png) and [with Shift](gold-shift.png).
+
+The first pass clipped the title near the center. After shortening the shared lines, the captured views fit from the title through the mod name. These are English captures at one scale. Additional tooltips from other packs and other display sizes remain untested. The existing two-order GameTest also checks the hover text, block conversion, rank difference, single-unit cost and refusal without adding a batch.
+
+Java 21 compile, all 38 focused tests and five log-checker tests passed on the revised source. Local jar SHA-256 `db2d1f205fbf40a05b0b27e5e2aed80d480d19684d2a1e6d6970d471d066fe3c`.
