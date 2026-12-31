@@ -213,6 +213,25 @@ Face both houses the same way. Start the Wash House **nine blocks behind** the B
 
 Collect nuggets at the blast entrance. Other grains stay in the wash barrel. Switch **To block** off to hold the next batch there and back on to resume. The blast supply barrel still opens from the right for hand feeding. Before adding the [Tier IV kiln](#wash-and-blast-towers), clear the conduit at depth 6 for its metal barrel.
 
+### From gravel to iron across three lots
+
+Allow **11 × 27** level blocks plus a step in front. Face into the Blast House from its front left ground block. Measure everything from there, counting depth straight ahead. The lots reach four blocks left and six right.
+
+| Starting corner | Right | Depth | Facing |
+| --- | ---: | ---: | --- |
+| Blast House III | 0 | 0 | Straight ahead |
+| Wash House III | 0 | 9 | Straight ahead |
+| Crushing House I | 4 | 20 | Turn left |
+
+Finish and claim all three first. Keep the water drives, blast guards and a clear aisle at right 2 between houses. Clear the trial goods. Leave the inlet funnels unfiltered. Set the wash outlet to **Washed Iron Grain** and the blast outlet to **Iron Nugget**.
+
+Bring **13 Coppermine Conduits** and an Omni-Tool. Lay two separate runs at right 1, one block above ground. Use **Items**, White, **From block** at collection and **To block** at supply. On each **Extract filter**, allow only the item below with **Stock** off.
+
+* [Crusher to wash](crushing-house.md#send-just-the-iron-to-a-wash-house) · **Iron Fines**, nine sections from depth **22 to 14**. Fit the tap under the trough first, then back out toward the Wash House. Reopen it from right 1, depth 26, looking back under the trough.
+* [Wash to blast](#send-washed-iron-straight-to-the-blast-house) · **Washed Iron Grain**, four sections from depth **8 to 5**. Clear depth **6** for the metal barrel before adding the Tier IV kiln.
+
+Put **one gravel** in the upper hopper. Collect **two Iron Nuggets** at the blast entrance. Copper Fines, Zinc Fines, Clay Dust and bonuses stay at the crusher. If Iron Fines wait there too, check **To block** at 14. Switch **To block** off at 5 before the next gravel to hold two grains at the wash entrance. Switch it back on to finish them.
+
 ### Fit the next pair
 
 Start with whichever job you want. A sawmill can supply a press, and a mill can supply a wash house. Keep the original line on water power with both funnels enabled. Open upgrades on the finished workshop’s original machine. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.
