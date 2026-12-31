@@ -131,6 +131,10 @@ public final class CompactWaterMillEntity extends GeneratingKineticBlockEntity {
         if(Math.abs(along)<1e-5 || Math.abs(across)>1e-5)return 0;
         return along>0?1:-1;
     }
+    /** Read the current without waiting for the lazy tick or changing the drive. */
+    boolean driving(){
+        return level instanceof ServerLevel server && generatedRpm!=0 && flowSign(server)*selectedRpm()==generatedRpm;
+    }
     void checkDrive(){
         if(!(level instanceof ServerLevel server))return;
         int next=flowSign(server)*selectedRpm();

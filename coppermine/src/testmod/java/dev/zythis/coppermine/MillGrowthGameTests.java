@@ -135,7 +135,15 @@ public final class MillGrowthGameTests {
         return record;
     }
 
-    private static void grow(GameTestHelper h, String branch) {
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 2400)
+    public static void gearedMillKeepsOreAndFlourRoutes(GameTestHelper h) { grow(h, "ore", true); }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 2400)
+    public static void gearedMillKeepsCrusherAndFlourRoutes(GameTestHelper h) { grow(h, "crusher", true); }
+
+    private static void grow(GameTestHelper h, String branch) { grow(h, branch, false); }
+
+    private static void grow(GameTestHelper h, String branch, boolean geared) {
         var level = h.getLevel();
         var lot = WorkshopLot.of(MILL, h.absolutePos(new BlockPos(9, 1, 8)), Direction.SOUTH);
         var neighbor = WorkshopLot.of(MILL, lot.ground().east(9), Direction.SOUTH);
@@ -144,7 +152,19 @@ public final class MillGrowthGameTests {
         var stone = WorkshopPlan.anchor(lot, MILL);
         var original = (MillstoneBlockEntity) level.getBlockEntity(stone);
         var second = (MillstoneBlockEntity) level.getBlockEntity(WorkshopPlan.anchor(neighbor, MILL));
+        if (geared) {
+            var hub = lot.local(1, 2, 5);
+            level.setBlockAndUpdate(hub, WaterMillContent.INDUSTRIAL_HEAVY.get().defaultBlockState()
+                .setValue(BlockStateProperties.HORIZONTAL_AXIS, Direction.Axis.Z));
+            var motor = (CompactWaterMillEntity) level.getBlockEntity(hub);
+            h.assertTrue(motor.setSelectedRpm(16) && motor.setReversed(true), "mill settings");
+            level.setBlockAndUpdate(lot.local(1, 2, 3), ShiftTransmissionContent.INVERTED_GEARBOX.get()
+                .defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+            level.setBlockAndUpdate(lot.local(1, 2, 4), CompoundGearboxContent.TIERS.getFirst().get().defaultBlockState()
+                .setValue(BlockStateProperties.FACING, Direction.NORTH));
+        }
         var wheel = level.getBlockEntity(lot.local(1, 2, 5));
+        var gearbox = level.getBlockEntity(lot.local(1, 2, 3));
         var player = IntegratedKilnGameTests.actor(h, lot.local(1, 1, 0));
         player.setGameMode(GameType.SURVIVAL);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
@@ -176,7 +196,10 @@ public final class MillGrowthGameTests {
 
             void test(WorkshopPlan plan) {
                 ready(plan);
-                h.assertTrue(choose(23) && !choose(21), "premature or missing test " + plan.stage());
+                h.assertTrue(!choose(23) && MillUpgrade.open(player, stone).getBoolean("Ready"), "not ready " + plan.stage());
+                var ticket = VillageCommissions.ledger(player).getCompound(MillUpgrade.KEY);
+                WorkshopTrial.arm(level, lot, plan, ticket);
+                h.assertFalse(WorkshopTrial.remaining(level, lot, plan, ticket).isEmpty(), "premature receipt");
                 start = h.getTick();
             }
 
@@ -193,6 +216,10 @@ public final class MillGrowthGameTests {
                     .workshop(expected.getUUID("BuildingId"))), "promotion changed identity or lot " + plan.stage());
                 h.assertTrue(original == level.getBlockEntity(stone) && wheel == level.getBlockEntity(lot.local(1, 2, 5))
                     && MillTrial.powered(original, lot) && MillTrial.powered(second, neighbor), "original drive displaced");
+                if (geared) h.assertTrue(wheel instanceof CompactWaterMillEntity motor && motor.reversed()
+                    && motor.selectedRpm() == 16 && Math.abs(original.getSpeed()) == 32
+                    && gearbox instanceof ShiftTransmissionEntity && gearbox == level.getBlockEntity(lot.local(1, 2, 3)),
+                    "mill settings or vertical gearbox changed");
                 h.assertTrue(copy.equals(VillageCommissions.Villages.in(level).workshop(copy.getUUID("BuildingId"))),
                     "neighbor record changed");
                 int load = 0;

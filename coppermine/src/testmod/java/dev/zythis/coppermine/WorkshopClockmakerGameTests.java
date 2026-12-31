@@ -3,6 +3,7 @@ package dev.zythis.coppermine;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.deployer.DeployerBlockEntity;
+import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import java.util.HashSet;
 import java.util.List;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -35,7 +37,11 @@ public final class WorkshopClockmakerGameTests {
         void running() {
             h.assertTrue(WorkshopClockmaker.ready(h.getLevel(), lot), "waiting for " + lot.forward() + " bench at " + hand.getSpeed());
             var net = hand.getOrCreateNetwork();
-            h.assertTrue(net.calculateCapacity() == 256 && net.calculateStress() == 128, "expected 128 SU of 256");
+            if (h.getLevel().getBlockEntity(lot.local(5, 2, 2)) instanceof CompactWaterMillEntity mill)
+                h.assertTrue(mill.selectedRpm() == 16 && Math.abs(hand.getSpeed()) == 64
+                    && net.calculateCapacity() == mill.availableBudget() && net.calculateStress() == 512,
+                    "expected a 32 RPM press and 64 RPM hand on the same drive");
+            else h.assertTrue(net.calculateCapacity() == 256 && net.calculateStress() == 128, "expected 128 SU of 256");
         }
 
         void pause(boolean pause) {
@@ -111,10 +117,35 @@ public final class WorkshopClockmakerGameTests {
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 2400)
     public static void pressAndHandFinishFiveRoundsInEveryRotation(GameTestHelper h) {
+        assemble(h, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 2400)
+    public static void gearedPressAndBenchKeepEveryStroke(GameTestHelper h) {
+        assemble(h, true);
+    }
+
+    private static void assemble(GameTestHelper h, boolean geared) {
         var recipe = SequencedAssemblyHelper.findRecipesForProduct(h.getLevel(), AllItems.PRECISION_MECHANISM.get()).getFirst();
         h.assertTrue(SequencedAssemblyHelper.totalSteps(recipe.value()) == 15, "check the five-round bill");
         var shops = List.of(build(h, 7, 2, Direction.SOUTH), build(h, 15, 10, Direction.NORTH),
             build(h, 1, 16, Direction.EAST), build(h, 21, 20, Direction.WEST));
+        if (geared) for (var b : shops) {
+            var lot = b.lot;
+            var high = lot.forward().getCounterClockWise();
+            var hub = lot.local(5, 2, 2);
+            h.getLevel().setBlockAndUpdate(hub, WaterMillContent.ADVANCED_COMPACT.get().defaultBlockState()
+                .setValue(BlockStateProperties.HORIZONTAL_AXIS, high.getAxis()));
+            var mill = (CompactWaterMillEntity) h.getLevel().getBlockEntity(hub);
+            h.assertTrue(mill.setSelectedRpm(16), "cannot set bench motor");
+            var gear = CompoundGearboxContent.TIERS.getFirst().get().defaultBlockState();
+            h.getLevel().setBlockAndUpdate(lot.local(4, 2, 2), gear.setValue(BlockStateProperties.FACING, high));
+            h.getLevel().setBlockAndUpdate(lot.local(6, 2, 4), gear.setValue(BlockStateProperties.FACING, lot.forward()));
+            h.getLevel().setBlockAndUpdate(lot.local(6, 2, 2), ShiftTransmissionContent.GEARBOX.get()
+                .defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
+            h.getLevel().setBlockAndUpdate(lot.local(6, 2, 5), ShiftTransmissionContent.INVERTED_GEARBOX.get()
+                .defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
+        }
         var sequence = h.startSequence()
             .thenWaitUntil(() -> shops.forEach(Bench::running))
             .thenExecute(() -> shops.forEach(b -> b.press.setHeldItem(new ItemStack(Items.GOLD_INGOT))))
@@ -137,7 +168,26 @@ public final class WorkshopClockmakerGameTests {
                     }
                 });
         }
-        sequence.thenExecute(() -> shops.forEach(Bench::running)).thenSucceed();
+        sequence.thenExecute(() -> shops.forEach(Bench::running));
+        if (geared) {
+            // A backwards box is still a running reduction gear. Do not bless a mismatched press via the bench.
+            var b = shops.getFirst();
+            var shaft = b.lot.local(4, 2, 2);
+            var level = h.getLevel();
+            var press = (MechanicalPressBlockEntity) level.getBlockEntity(WorkshopPlan.anchor(b.lot, PRESS));
+            sequence.thenExecute(() -> level.removeBlock(shaft, false))
+                .thenWaitUntil(() -> h.assertTrue(press.getSpeed() == 0, "shaft removal"))
+                .thenExecute(() -> level.setBlockAndUpdate(shaft, CompoundGearboxContent.TIERS.getFirst().get()
+                    .defaultBlockState().setValue(BlockStateProperties.FACING, Direction.WEST)))
+                .thenWaitUntil(() -> h.assertTrue(Math.abs(press.getSpeed()) == 8 && Math.abs(b.hand.getSpeed()) == 64,
+                    "press and hand must both be turning"))
+                .thenExecute(() -> {
+                    String problem = WorkshopClockmaker.issue(level, b.lot);
+                    h.assertTrue(problem.contains("HIGH east") && problem.contains(shaft.toShortString()),
+                        "bench accepted a backwards press gear " + problem);
+                });
+        }
+        sequence.thenSucceed();
     }
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 700)

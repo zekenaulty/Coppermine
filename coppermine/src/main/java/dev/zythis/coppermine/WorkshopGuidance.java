@@ -29,7 +29,8 @@ public final class WorkshopGuidance {
 
     static String benefit(VillageBlueprint family, int stage, String branch) {
         return switch (stage) {
-            case 1 -> "Turn the hand crank to run the workshop.";
+            case 1 -> family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE
+                ? "Crouch and hold Use on the crank to blow toward the Depot." : "Turn the hand crank to run the workshop.";
             case 2 -> "Water power replaces hand cranking.";
             case 3 -> "Feed and collect goods through barrels.";
             case 4 -> switch (family) {
@@ -61,7 +62,9 @@ public final class WorkshopGuidance {
     static String completion(VillageBlueprint family, CompoundTag record) {
         int stage = record.getInt("Stage");
         String branch = record.getString("Branch");
-        return title(family, stage, branch) + " · Tier " + TIERS.get(stage) + " complete\n"
+        String crank = stage == 1 && (family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE)
+            ? benefit(family, stage, branch) + "\n" : "";
+        return title(family, stage, branch) + " · Tier " + TIERS.get(stage) + " complete\n" + crank
             + next(family, stage, branch) + "\nShift + right-click the original " + machine(family)
             + " with your Omni-Tool for " + (stage == 5 ? "upkeep." : "upgrades.");
     }

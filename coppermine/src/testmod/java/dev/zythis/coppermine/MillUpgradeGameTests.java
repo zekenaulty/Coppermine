@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -171,6 +172,39 @@ public final class MillUpgradeGameTests {
         upgradeBesideRaisedMill(h, true);
     }
 
+    @GameTest(template = "works_lot", batch = "workshop_drives", timeoutTicks = 750)
+    public static void gearedFloorMillKeepsItsCogAndFinishesWithoutWheat(GameTestHelper h) {
+        var level = h.getLevel();
+        var lot = WorkshopLot.of(HAND, h.absolutePos(new BlockPos(8, 1, 8)), Direction.EAST, true);
+        var owner = builder(h, lot);
+        establish(owner, lot);
+        var stone = WorkshopPlan.anchor(lot, HAND);
+        var mill = (MillstoneBlockEntity) level.getBlockEntity(stone);
+        var cog = level.getBlockEntity(lot.local(1, 1, 3));
+        h.assertTrue(MillUpgrade.choose(owner, action(owner, lot, -1)), "no floor guide");
+        for (var cell : WaterMillPlan.target(true).oriented(lot.forward())) {
+            var pos = lot.ground().offset(cell.offset());
+            if (cell.symbol() == 'U' || cell.symbol() == 'f' || cell.matches(level, pos)) continue;
+            if (cell.symbol() == 'w') {
+                level.setBlockAndUpdate(pos, WaterMillContent.ADVANCED_COMPACT.get().defaultBlockState()
+                    .setValue(BlockStateProperties.HORIZONTAL_AXIS, Direction.Axis.X));
+                ((CompactWaterMillEntity) level.getBlockEntity(pos)).setSelectedRpm(16);
+            } else if (cell.symbol() == 'v') level.setBlockAndUpdate(pos, ShiftTransmissionContent.INVERTED_GEARBOX.get()
+                .defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+            else if (cell.symbol() == 's') level.setBlockAndUpdate(pos, CompoundGearboxContent.TIERS.getFirst().get()
+                .defaultBlockState().setValue(BlockStateProperties.FACING, Direction.WEST));
+            else level.setBlockAndUpdate(pos, cell.sample());
+        }
+        h.startSequence().thenWaitUntil(() -> {
+            var view = MillUpgrade.open(owner, stone);
+            h.assertTrue(view.getBoolean("Ready") && Math.abs(mill.getSpeed()) == 32, view.getString("Status"));
+        }).thenExecute(() -> {
+            h.assertTrue(MillUpgrade.choose(owner, action(owner, lot, 21)) && cog == level.getBlockEntity(lot.local(1, 1, 3))
+                && MillUpgrade.registered(level, stone).getInt("Stage") == 2 && VillageSchematics.completed(mill, "grinding") == 0,
+                "floor mill needed a receipt or lost the cog");
+        }).thenSucceed();
+    }
+
     private static void upgradeBesideRaisedMill(GameTestHelper h, boolean floorMill) {
         var level = h.getLevel();
         var lot = WorkshopLot.of(HAND, h.absolutePos(new BlockPos(8, 1, 8)), Direction.SOUTH, floorMill);
@@ -212,7 +246,11 @@ public final class MillUpgradeGameTests {
                 "water failed to reach the original millstone"))
             .thenExecute(() -> {
                 h.assertTrue(level.getBlockEntity(stone) == mill && mill.outputInv.getStackInSlot(0).getCount() == 5
-                    && !MillUpgrade.choose(owner, action(owner, lot, 21)), "pre-existing flour credited or lost");
+                    && MillUpgrade.open(owner, stone).getBoolean("Ready"), "existing flour lost or blocked completion");
+                var attempt = VillageCommissions.ledger(owner).getCompound(MillUpgrade.KEY).getUUID("Copy");
+                h.assertFalse(MillTrial.armed(mill, lot, attempt), "new guide armed a trial");
+                MillTrial.arm(mill, lot, attempt);
+                h.assertFalse(MillTrial.proven(mill, lot, attempt), "old flour counted as a fresh sample");
                 mill.inputInv.setStackInSlot(0, new ItemStack(Items.WHEAT));
             })
             .thenWaitUntil(() -> h.assertTrue(VillageSchematics.completed(hand, "grinding") == 2

@@ -15,6 +15,8 @@ final class WorkshopInstructions {
             add(out, crusher ? "Crushing plant gives iron, copper, zinc and Clay Dust. Budget a crusher and one more drive socket."
                 : "Ore mill gives iron and flint with three passes and two drive sockets. Choose Crushing plant for copper and zinc.");
         add(out, "Choose Guide all or Guide layer. Build by hand, facing in from the door.");
+        add(out, "Keep a working drive. Finish checks the build and power. Recipes below are optional examples.");
+        drive(out, family);
         if (plan.stage() >= 3) {
             add(out, "Island counts local blocks. Choose Style for the illustrated roof. A solid block fits a stair slot.");
             if (plan.stage() == 3) {
@@ -23,7 +25,7 @@ final class WorkshopInstructions {
                 if (family == VillageBlueprint.MILL_HOUSE) {
                     add(out, "Oak planks fit both grille positions. Use 32 planks in all if you skip the two iron bars.");
                     add(out, "Mill 48 dirt for 96 Clay Dust. Pack 24 clay balls, fire them and craft the six brick blocks.");
-                    add(out, "Flour can ship before the gable is finished. Complete the roof, clear the line and start Test before feeding fresh wheat.");
+                    add(out, "Flour can ship before the gable is finished. Complete the roof. Keep your stock in place.");
                 }
                 if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.BLAST_HOUSE)
                     add(out, "Press two stone and one gravel in an unheated Basin. Stonecut the Cobbled Deepslate into bricks or tiles. Ada sells it at Mining 3.");
@@ -57,7 +59,7 @@ final class WorkshopInstructions {
             }
             default -> throw new IllegalArgumentException("Unknown workshop upgrade");
         }
-        add(out, "Keep the wheel running. Shift + right-click the original machine with your Omni-Tool and choose Finish.");
+        add(out, "Keep the drive running. Shift + right-click the original machine with your Omni-Tool and choose Finish.");
         if (family == VillageBlueprint.MIX_HOUSE) MixingHouseOrders.append(out, plan.stage());
         return out;
     }
@@ -66,8 +68,9 @@ final class WorkshopInstructions {
         var out = new ListTag();
         var family = plan.family();
         add(out, benefit(family));
+        drive(out, family);
         add(out, "Choose Fit 2 funnels for another workshop. Keep the original line running with both funnels enabled.");
-        add(out, "Keep the original water wheel and machine running. A stopped or incomplete workshop keeps its tier. Restore the line to regain the benefit.");
+        add(out, "Keep the drive and original machine running. A stopped or incomplete workshop keeps its tier. Restore the line to regain the benefit.");
         add(out, "Check the layer map for missing parts. The repair list credits both local materials and the illustrated design.");
         add(out, "For shared power, fit a Shaft or horizontal Gearbox in a rear drive socket. Connect to a turning compact mill. Leave headroom for the load.");
         switch (family) {
@@ -116,8 +119,19 @@ final class WorkshopInstructions {
         out.add(StringTag.valueOf(text));
     }
 
-    private static void test(ListTag out) {
-        add(out, "Shift + right-click the original machine with your Omni-Tool. Choose Test for a fresh run.");
+    private static void drive(ListTag out, VillageBlueprint family) {
+        add(out, "Start with the wheel and shafts shown. For more speed, swap a Shaft for a Compound Gearbox. Aim LOW at the hub.");
+        add(out, "For more power, fit a Compact Water Mill at the hub. Start at 8 RPM before connecting. Check stress and keep each shaft within 256 RPM.");
+        add(out, "A sealed mill needs no flow. For a basic mill, dam the old outlet. Run water along the shaft under the mill.");
+        add(out, "Close the floor and sides around the new source before opening an end bank. At a lot edge, use a waterlogged stair with its back out.");
+        if (family == VillageBlueprint.MILL_HOUSE || family == VillageBlueprint.MIX_HOUSE)
+            add(out, "A Vertical Gearshift Gearbox works at the same turn. Connect the rear shaft and the upright axle.");
+        if (family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE) {
+            add(out, "Fan pulling? Keep the speed. Replace the corner Gearbox with an Inverted Gearshift Gearbox, no signal.");
+            add(out, "A signal reverses a Gearshift Gearbox and restores normal rotation on an Inverted one. Recheck the air.");
+        }
+        if (family == VillageBlueprint.SAWMILL || family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE)
+            add(out, "Wrong way? Swap the source and flow under the wheel, reverse the axial current or reverse a sealed mill. Recheck after gearing.");
     }
 
     private record Batch(String ingredients, String where, String product) {}
@@ -135,7 +149,9 @@ final class WorkshopInstructions {
     }
 
     private static void water(ListTag out, VillageBlueprint family, boolean floorMill) {
-        add(out, "Crouch-use a Create wrench to take off just the Hand Crank.");
+        if (family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE)
+            add(out, "Before the retrofit, crouch and hold Use on the Hand Crank to blow toward the Depot.");
+        add(out, "Use a pick or crouch-use a Create wrench to take off just the Hand Crank.");
         String flow = switch (family) {
             case MILL_HOUSE -> {
                 if (floorMill) add(out, "Keep the floor Millstone and the small cog behind it. Leave the top of the Millstone clear.");
@@ -164,32 +180,27 @@ final class WorkshopInstructions {
         };
         add(out, "Close the trough floor and all six banks first.");
         add(out, "Pour under the future hub. Water flows " + flow + ". Fit the Water Wheel on the Shaft last.");
-        if (family == VillageBlueprint.MILL_HOUSE)
-            add(out, "The guide counts fresh milling automatically. Leave room for flour and seeds.");
-        else {
-            if (family == VillageBlueprint.MIX_HOUSE) add(out, "Check the Mixer reaches 32 RPM.");
-            if (!processChoices(out, family)) add(out, "Clear all workpieces from the machine and Depots.");
-            test(out);
-        }
+        if (family == VillageBlueprint.MIX_HOUSE) add(out, "Check the Mixer reaches 32 RPM.");
+        processChoices(out, family);
         if (family == VillageBlueprint.MILL_HOUSE && floorMill)
             add(out, "Walk up to the Millstone. Look into the top and drop 1 Wheat. Collect Wheat Flour empty-handed.");
         else if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE)
-            add(out, "Load just the chosen batch. Wait for the result.");
+            add(out, "Try one batch at a time. Wait for the result.");
         else {
-            var trial = batch(family);
-            add(out, "Put " + trial.ingredients() + " " + trial.where() + ". Wait for " + trial.product() + ".");
+            var example = batch(family);
+            add(out, "Put " + example.ingredients() + " " + example.where() + ". Wait for " + example.product() + ".");
         }
     }
 
     private static boolean processChoices(ListTag out, VillageBlueprint family) {
         if (family == VillageBlueprint.PRESS_HOUSE) {
-            add(out, "Fit an empty Depot or Basin two blocks below the Press. Leave one air gap.");
+            add(out, "Fit a Depot or Basin two blocks below the Press. Leave one air gap.");
             add(out, "A Depot turns 1 Copper Ingot into a Copper Sheet.");
             add(out, "A Basin makes Cobbled Deepslate from 2 Stone and 1 Gravel. Extra stone can make bricks.");
             return true;
         }
         if (family == VillageBlueprint.MIX_HOUSE) {
-            add(out, "Empty the Basin. For 2 Dirt, use 1 Sand, 1 Gravel and 1 Clay Ball.");
+            add(out, "For 2 Dirt, use 1 Sand, 1 Gravel and 1 Clay Ball.");
             add(out, "For 2 Brass Ingots, use 1 Copper Ingot and 1 Zinc Ingot.");
             add(out, "Brass needs Kindled heat under the Basin. Use a Solar Heat Receiver, Solar Hearth or fueled Blaze Burner. Never use open fire.");
             add(out, "For a burner, leave a two-block-high path below it. Stand upright to feed the blaze.");
@@ -212,12 +223,11 @@ final class WorkshopInstructions {
             add(out, "For stripping, feed one Oak Log and filter only Stripped Oak Log. For six boards, feed one Stripped Oak Log and filter only Oak Planks.");
             choice = true;
         }
-        var trial = batch(family);
-        String product = choice ? "your chosen product" : trial.product();
+        var example = batch(family);
+        String product = choice ? "your chosen product" : example.product();
         add(out, "Open the exit funnel empty-handed. Drag only " + product + " from JEI into its filter.");
-        add(out, "Clear the supply barrel, funnels, starter machine and any Depots.");
-        test(out);
-        add(out, "Put " + (choice ? "one matching batch" : trial.ingredients()) + " in the supply barrel. Let both funnels work.");
+        add(out, "Optional first order");
+        add(out, "Put " + (choice ? "one matching batch" : example.ingredients()) + " in the supply barrel. Let both funnels work.");
         add(out, "Watch for " + product + " in the goods barrel.");
     }
 
@@ -237,7 +247,7 @@ final class WorkshopInstructions {
             chamber(out, "the rear");
             kiln(out);
         }
-        test(out);
+        add(out, "Optional first order");
         add(out, top ? "Feed charcoal from the right barrel. Watch a fresh run from cobblestone to nuggets."
             : "Let the tower process fresh cobblestone. Watch for fines in the barrel on layer 7.");
     }
@@ -261,7 +271,7 @@ final class WorkshopInstructions {
             chamber(out, "the door");
         }
         if (smelter) kiln(out);
-        test(out);
+        add(out, "Optional first order");
         if (smelter) add(out, "Put charcoal in the fuel barrel on the right.");
         add(out, washer ? "Put Iron Fines in the top barrel. Wait for fresh Washed Iron Grain."
             : "Put Washed Iron Grain in the hopper above the kiln.");
@@ -280,7 +290,7 @@ final class WorkshopInstructions {
         add(out, "Fit an Advanced Compact Water Mill to the new golem's rear shaft. Set 64 RPM.");
         if (family == VillageBlueprint.SAWMILL && !top)
             add(out, "From the door, put a Tree Pot right of the Gardener. Add dirt and water.");
-        test(out);
+        add(out, "Optional first order");
         if (family != VillageBlueprint.SAWMILL || top)
             add(out, "Drag a JEI item to the golem's target square. Supply and collect at the table drawer.");
         switch (family) {

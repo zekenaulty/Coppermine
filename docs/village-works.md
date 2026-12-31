@@ -71,7 +71,7 @@ Your Omni-Tool opens the upgrade guide in Smart mode. A plain book also works. T
 
 At your inspected milling house or completed personal copy, **Shift + right-click the original Millstone with your Omni-Tool**. The eight characters at the top identify this mill. The same click reads the mill lessons. Check chat after closing the guide. You need Survival building access to the whole existing lot, in a world where water stays. Finish or set aside any other active blueprint first.
 
-The plan looks down from above, entrance at the bottom. Use the arrows for floor through roof. Hover a square for its position and the part it needs. **This layer** narrows the bill. **Guide layer** projects only that level in the world. **Guide all** shows every remaining change. Either guide starts the trial. Back closes the guide without canceling.
+The plan looks down from above, entrance at the bottom. Use the arrows for floor through roof. Hover a square for its position and the part it needs. **This layer** narrows the bill. **Guide layer** projects only that level in the world. **Guide all** shows every remaining change. Either choice starts the upgrade guide. Back closes the guide without canceling.
 
 | Mark | What to do |
 | --- | --- |
@@ -108,11 +108,11 @@ With Create’s standard recipes, the floor mill upgrade uses **six shafts, twel
 
 #### Prove the new drive
 
-Start a **fresh wheat batch** after selecting a guide. Use the single local wheel for the trial. Extra generators, unloaded power sources and an overloaded line cannot qualify. Stockpiled flour and wheat already turning when you started the guide do not count. If you replace the wheel, run another batch. You can collect finished flour immediately.
+Keep the stock wheel or [upgrade the drive](workshop-tiers.md#upgrade-the-drive). The front line needs a single loaded water source, a connected shaft and enough capacity to keep the mill turning. You can finish with stock in the Millstone, even before making flour.
 
-Shift + right-click the Millstone with your Omni-Tool again. When **Proven** appears, choose **Finish** while the drive is still running. Only this mill advances to stage II. The building ID, lot, entrance, drive position and commission history stay attached. No new job reward is paid. The Millwright's Ledger still has its own requirements for compact mills.
+Shift + right-click the Millstone with your Omni-Tool again. When **Ready** appears, choose **Finish** while the drive is still running. Only this mill advances to stage II. The building ID, lot, entrance, drive position and commission history stay attached. No new job reward is paid. The Millwright's Ledger still has its own requirements for compact mills.
 
-You can save mid-build. Reopen the guide to see what remains. **Cancel** leaves every block and item in place and discards the trial. If you cannot reach the millstone, use `/coppermine village board recover`. Restart with your Omni-Tool and a fresh wheat batch. A canceled guide never releases the workshop's lot.
+You can save mid-build. Reopen the guide to see what remains. **Cancel** leaves every block and item in place and discards the guide. If you cannot reach the millstone, use `/coppermine village board recover`. Reopen upgrades with your Omni-Tool. A canceled guide never releases the workshop's lot.
 
 ## The village noticeboard
 

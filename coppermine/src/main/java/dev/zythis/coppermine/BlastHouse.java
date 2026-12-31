@@ -1,6 +1,5 @@
 package dev.zythis.coppermine;
 
-import com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlockEntity;
 import java.util.Collections;
 import java.util.Set;
 import net.minecraft.core.Direction;
@@ -28,9 +27,7 @@ final class BlastHouse {
         return !level.hasChunkAt(lot.local(0, 1, 2)) || !level.hasChunkAt(lot.local(5, 2, 2))
             || !level.hasChunkAt(lot.local(0, 1, 5)) || !level.hasChunkAt(wheel)
             || !ConduitRedstone.signalAreaLoaded(level, kiln) || level.hasNeighborSignal(kiln)
-            || !(level.getBlockEntity(wheel) instanceof WaterWheelBlockEntity source)
-            || !HydraulicCommission.waterDriven(source)
-            || !WorkshopFanDrive.safe(level, lot, VillageBlueprint.BLAST_HOUSE);
+            || !WorkshopDrive.issue(level, lot, VillageBlueprint.BLAST_HOUSE).isEmpty();
     }
 
     /** Called only on a live Smeltery's drop. True reserves this transfer turn, including a

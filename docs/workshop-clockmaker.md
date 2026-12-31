@@ -46,7 +46,9 @@ Depth      Right 4       Right 5        Right 6
 4. Fit the small cog at `(5,3,6)` and the large cog at `(5,2,5)`. Their axles run left to right. The small cog is one block higher and one farther back. Leave the other seven spaces clear at right 5, heights 1–3, depths 4–6.
 5. Put a horizontal Gearbox beside the large cog at `(6,2,5)`. Run two Shafts toward the street. Connect the last horizontal Gearbox at `(6,2,2)` to the outer hub of the wheel.
 
-Reopen the guide to check for **Bench powered**. Expect 8 RPM at the press and 16 RPM at the hand. With just those two machines the drive uses 128 of the wheel’s 256 SU. The lever pauses new strokes while the axle keeps spinning.
+Reopen the guide to check for **Bench powered**. With stock parts expect 8 RPM at the press and 16 RPM at the hand. With just those two machines the drive uses 128 of the wheel’s 256 SU. The lever pauses new strokes while the axle keeps spinning.
+
+You can keep a [geared press or Compact Water Mill](workshop-tiers.md#upgrade-the-drive). Both branches must turn from the same hub. Bench gears point HIGH toward the rear. Check each speed separately. A 16 RPM mill with one 2× box on each branch turns the press at 32 RPM and the hand at 64 RPM, using 512 SU.
 
 ## Five rounds on one sheet
 

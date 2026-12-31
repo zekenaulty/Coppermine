@@ -17,7 +17,12 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 /** Shared, relative construction rules. No player, plot, contract or progress lives in a design. */
 public record ConstructionPlan(String title, List<Cell> cells) {
     public record Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties, String instruction,
-                       List<Block> alternatives) {
+                       List<Block> alternatives, WorkshopDrive.Part drive) {
+        Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties, String instruction,
+             List<Block> alternatives) {
+            this(offset, symbol, sample, properties, instruction, alternatives, null);
+        }
+
         Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties, String instruction) {
             this(offset, symbol, sample, properties, instruction, List.of());
         }
@@ -40,18 +45,20 @@ public record ConstructionPlan(String title, List<Cell> cells) {
                         state = state.setValue(property, rotation.rotate(Direction.fromAxisAndDirection(sample.getValue(property),
                             Direction.AxisDirection.POSITIVE)).getAxis());
             }
-            return new Cell(offset.rotate(rotation), symbol, state, properties, instruction, alternatives);
+            return new Cell(offset.rotate(rotation), symbol, state, properties, instruction, alternatives,
+                drive == null ? null : drive.rotate(rotation));
         }
 
         public boolean clearance() { return symbol == 'A' || sample.isAir(); }
 
         public boolean matches(Level level, BlockPos pos) {
+            if (drive != null && drive.fits(level, pos, this)) return true;
             if (!alternatives.isEmpty()) {
                 var actual = level.getBlockState(pos);
                 if (alternatives.contains(actual.getBlock())) {
                     if (!(sample.getBlock() instanceof CompactWaterMillBlock)) return true;
-                    if (com.simibubi.create.AllBlocks.GEARBOX.has(actual))
-                        return actual.getFluidState().isEmpty() && actual.getValue(BlockStateProperties.AXIS) == Direction.Axis.Y;
+                    if (WorkshopDrive.gearbox(actual))
+                        return WorkshopDrive.connects(level, pos, actual, Direction.Axis.Y);
                     var expected = sample.getValue(BlockStateProperties.HORIZONTAL_AXIS);
                     return actual.getFluidState().isEmpty() && (actual.getBlock() instanceof CompactWaterMillBlock
                         ? actual.getValue(BlockStateProperties.HORIZONTAL_AXIS)
@@ -61,6 +68,10 @@ public record ConstructionPlan(String title, List<Cell> cells) {
             if (Character.isLowerCase(symbol)) return WaterMillPlan.matches(level, pos, symbol, sample);
             if (symbol != 0) return VillageBlueprint.matches(level, pos, symbol, sample);
             return VillageSchematics.matches(level.getBlockState(pos), sample, properties);
+        }
+
+        public String guide(Level level, BlockPos pos) {
+            return drive == null ? label(level.dimensionType().ultraWarm()) : drive.hint(level, pos, this);
         }
 
         public String label(boolean hot) {

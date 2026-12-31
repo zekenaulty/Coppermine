@@ -71,14 +71,26 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
 
     boolean originalMill() { return family == VillageBlueprint.MILL_HOUSE && stage == 2; }
 
-    boolean ready(ServerLevel level, WorkshopLot lot) {
-        if (floorMill != lot.floorMill() || level.dimensionType().ultraWarm()) return false;
+    List<ConstructionPlan.Cell> oriented(WorkshopLot lot) {
         var key = new Orientation(new Key(family, stage, branch, floorMill), lot.forward());
-        for (var cell : ORIENTED.computeIfAbsent(key, k -> plan.oriented(k.forward))) {
+        return ORIENTED.computeIfAbsent(key, k -> plan.oriented(k.forward));
+    }
+
+    boolean ready(ServerLevel level, WorkshopLot lot) {
+        return issue(level, lot).isEmpty();
+    }
+
+    String issue(ServerLevel level, WorkshopLot lot) {
+        if (floorMill != lot.floorMill() || level.dimensionType().ultraWarm()) return "Check the layout and dimension.";
+        for (var cell : oriented(lot)) {
             var pos = lot.ground().offset(cell.offset());
-            if (!level.hasChunkAt(pos) || !cell.matches(level, pos)) return false;
+            if (!level.hasChunkAt(pos)) return "Load the site at " + pos.toShortString() + ".";
+            if (!cell.matches(level, pos)) {
+                String need = cell.guide(level, pos);
+                return pos.toShortString() + " · " + need;
+            }
         }
-        return true;
+        return "";
     }
 
     static BlockPos anchor(WorkshopLot lot, VillageBlueprint family) {
@@ -130,7 +142,7 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
             else WorkshopBays.specialist(b, family, top);
             WorkshopArchitecture.annex(b, family, top, key.branch);
         }
-        var plan = new ConstructionPlan(name(family, key.stage, key.branch), List.copyOf(b.cells.values()));
+        var plan = new ConstructionPlan(name(family, key.stage, key.branch), WorkshopDrive.fit(List.copyOf(b.cells.values()), false));
         return new WorkshopPlan(family, key.stage, key.branch, plan, List.copyOf(b.proofs), key.floorMill);
     }
 
@@ -154,6 +166,10 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
                 var options = new ArrayList<net.minecraft.world.level.block.Block>();
                 options.add(AllBlocks.SHAFT.get());
                 options.add(AllBlocks.GEARBOX.get());
+                options.add(ShiftTransmissionContent.GEARBOX.get());
+                options.add(ShiftTransmissionContent.INVERTED_GEARBOX.get());
+                options.add(ShiftTransmissionContent.OMNI.get());
+                options.add(ShiftTransmissionContent.OMNI_SHIFT.get());
                 for (var mill : WaterMillContent.MILLS) if (!state.is(mill.get())) options.add(mill.get());
                 trim(r, y, d, state, label + " or shared axle", options, properties);
             } else trim(r, y, d, state, label, List.of(), properties);

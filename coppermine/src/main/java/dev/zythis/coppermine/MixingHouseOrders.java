@@ -3,7 +3,7 @@ package dev.zythis.coppermine;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 
-/** Optional follow-on work for the Mixing House. Keep the trial and its Finish action independent. */
+/** Optional follow-on work for the Mixing House. Keep orders independent of Finish. */
 final class MixingHouseOrders {
     private MixingHouseOrders() {}
 

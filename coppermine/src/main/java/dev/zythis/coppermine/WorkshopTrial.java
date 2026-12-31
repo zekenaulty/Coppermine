@@ -5,7 +5,6 @@ import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
 import com.simibubi.create.content.kinetics.saw.SawBlockEntity;
-import com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlockEntity;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import java.util.UUID;
@@ -16,10 +15,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-/** A fresh, server-side test of the installed machines. Only real processing and deliveries report here. */
+/** Live installation checks plus production receipts for legacy tickets and automated recipe probes. */
 final class WorkshopTrial {
     private WorkshopTrial() {}
     static final String KEY = "WorkshopTrial";
@@ -56,7 +54,7 @@ final class WorkshopTrial {
         return AllBlocks.BASIN.has(level.getBlockState(lot.local(1, 1, 2)));
     }
 
-    private static BlockPos wheel(WorkshopLot lot, VillageBlueprint family) {
+    static BlockPos wheel(WorkshopLot lot, VillageBlueprint family) {
         return switch (family) {
             case MILL_HOUSE -> lot.local(1, 2, 5);
             case PRESS_HOUSE, SAWMILL -> lot.local(5, 2, 2);
@@ -67,20 +65,7 @@ final class WorkshopTrial {
     }
 
     private static boolean powered(ServerLevel level, WorkshopLot lot, VillageBlueprint f) {
-        var pos = WorkshopPlan.anchor(lot, f);
-        var wheelPos = wheel(lot, f);
-        if (!level.hasChunkAt(pos) || !level.hasChunkAt(wheelPos)
-                || !(level.getBlockEntity(pos) instanceof KineticBlockEntity machine)
-                || !(level.getBlockEntity(wheelPos) instanceof WaterWheelBlockEntity source)
-                || !HydraulicCommission.running(machine) || !machine.isSpeedRequirementFulfilled()
-                || !HydraulicCommission.sourcesVisible(machine) || source.hasSource()
-                || !HydraulicCommission.running(source) || !HydraulicCommission.waterDriven(source)) return false;
-        var net = machine.getOrCreateNetwork();
-        if (net.sources.size() != 1 || !net.sources.containsKey(source) || !net.members.containsKey(machine)
-                || net.getActualCapacityOf(source) <= 0) return false;
-        if (machine instanceof SawBlockEntity saw && saw.getItemMovementVec().dot(
-                Vec3.atLowerCornerOf(lot.forward().getNormal())) <= 0) return false;
-        return f != VillageBlueprint.WASH_HOUSE && f != VillageBlueprint.BLAST_HOUSE || WorkshopFanDrive.safe(level, lot, f);
+        return WorkshopDrive.issue(level, lot, f).isEmpty();
     }
 
     /** A golem can also be powered vertically. The designated rear dock must carry this load. */
@@ -119,7 +104,7 @@ final class WorkshopTrial {
         if (!(level.getBlockEntity(WorkshopBays.input(family, lot.floorMill()).at(lot)) instanceof PrecisionExtractorEntity feed)
                 || !(level.getBlockEntity(WorkshopBays.output(family, lot.floorMill()).at(lot)) instanceof PrecisionExtractorEntity output))
             return "Both installed Precision Funnels must be present.";
-        // The builder has already shipped a trial order. Keep later custom orders and filters intact.
+        // Keep custom orders and filters intact.
         return (fittingStop("Feed", feed) + " " + fittingStop("Output", output)).trim();
     }
 
@@ -134,10 +119,13 @@ final class WorkshopTrial {
     }
 
     static String check(ServerLevel level, WorkshopLot lot, WorkshopPlan plan, boolean starting) {
-        if (!plan.ready(level, lot)) return "Build the marked parts and check obstructions first.";
         var f = plan.family();
-        if (!powered(level, lot, f)) return "Check water flow, wheel-only power, speed and direction.";
-        if (plan.stage() == 3) {
+        var issue = plan.issue(level, lot);
+        if (!issue.isEmpty()) return issue;
+        issue = WorkshopDrive.issue(level, lot, f);
+        if (!issue.isEmpty()) return issue;
+        // Only a recipe probe needs the sample filter. An installed line may already be working on another order.
+        if (starting && plan.stage() == 3) {
             Item selected = exitFilter(level, lot, f);
             if (f == VillageBlueprint.PRESS_HOUSE) {
                 boolean basin = compacting(level, lot);
@@ -154,7 +142,7 @@ final class WorkshopTrial {
         if (plan.stage() >= 4 && f == VillageBlueprint.BLAST_HOUSE && BlastHouse.hold(level, lot))
             return "Check the hood and front drive. Remove the kiln's redstone cutoff to resume.";
         if (plan.stage() >= 4 && f == VillageBlueprint.MILL_HOUSE) {
-            String issue = WorkshopMillTower.check(level, lot, plan.branch().equals("crusher"), plan.stage() == 5);
+            issue = WorkshopMillTower.check(level, lot, plan.branch().equals("crusher"), plan.stage() == 5);
             if (!issue.isEmpty()) return issue;
         }
         for (var proof : plan.proofs()) {
@@ -341,7 +329,7 @@ final class WorkshopTrial {
     }
 
     static String remaining(ServerLevel level, WorkshopLot lot, WorkshopPlan plan, CompoundTag ticket) {
-        if (!ticket.hasUUID(KEY)) return "Choose Test before feeding the machines.";
+        if (!ticket.hasUUID(KEY)) return "No production probe is armed.";
         var id = ticket.getUUID(KEY);
         if (!sameDrive(level, lot, plan, id)) return "Drive changed. Start a new test.";
         if (plan.stage() == 3) {

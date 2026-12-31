@@ -18,7 +18,7 @@ Keep the first machine and build around it. Every workshop starts with a hand cr
 
 **First island floor.** For an F square use full planks, cobblestone or stone bricks. Save a fired stone for the Millstone. Plain stone will leave that square unfinished. For the first iron, a hand mill can process gravel even before the inspection. If the forge gives too few nuggets, rinse four cobblestone per batch on a Fiber Mesh. Hold the mesh in your main hand and cobblestone in the other. Aim at flowing water. On Normal, eight batches give eight iron nuggets and eight andesite. Check your Work Belt first if you wear one. [Sky Island trial and separate mesh check](evidence/784-v1-island/README.md).
 
-Complete a [Village Works starter](village-works.md#the-first-three-workshops) and claim its inspection, or finish a personal copy. Try the [sample batch](#iii--ship-a-batch) by hand. Put the ingredients on the Depot for a press or fan, into the Basin for a mixer, or on top of the Millstone or saw. Stand clear of the blade. Hold use on the crank until the batch finishes. The saw sends its log to the back.
+Complete a [Village Works starter](village-works.md#the-first-three-workshops) and claim its inspection, or finish a personal copy. Try the [sample batch](#iii--ship-a-batch) by hand. Put the ingredients on the Depot for a press or fan, into the Basin for a mixer, or on top of the Millstone or saw. Stand clear of the blade. Hold Use on the crank until the batch finishes. For either fan house crouch while turning it to blow through the treatment cell toward the Depot. The saw sends its log to the back.
 
 **Your first Copper Mesh.** On Normal, the noticeboard’s Pressing House job pays enough copper for one mesh. Finish the starter with a Depot, then choose **Inspect and claim** at any board in that village or under **Commissions** while trading there. If you wear a Work Belt, check **Supplies** for the two Copper Ingots. Place one on **top** of the Depot, hold Use on the crank and collect the sheet empty-handed. Repeat with the second ingot. At a crafting table, put one Copper Sheet above an Iron Mesh and one below. Hold the Copper Mesh in your main hand and four cobblestone in your offhand. Use the mesh on flowing water just downstream from the source.
 
@@ -37,10 +37,10 @@ A plain book in your main hand still works with Shift + right-click. You keep it
 1. **Open upgrades** on the machine in the table. Check the building ID. At a Tier III mill, use the alternative plan button to compare **Ore mill** and **Crushing plant** before starting a guide. Tier V follows your chosen branch.
 2. Use the arrows to change height. **How to** shows instructions. **Supplies** shows the bill. **This layer** narrows the count. Select **Guide all** or **Guide layer** to reserve the upgrade and project the work. Either choice requires the complete building.
 3. Build by hand. Keep matching parts and open spaces marked `=`. Add the missing `+` parts. Recover the `/` crank with a wrench. A stone pick also worked on the mill crank. Check any `!` obstruction and its contents before moving it. The guide never clears a block for you.
-4. **For a mill going from I to II**, selecting a guide starts the trial. Feed fresh wheat once the wheel turns. **For every other upgrade**, reopen the upgrade guide once the structure and drives are ready. At II and III, clear the processing station, Depot and any funnel buffers first. Choose **Test**, then start a fresh batch.
-5. After production, open upgrades on the original machine again and choose **Finish** with the drives still running. The building keeps its lot and identity. The upgrade pays no additional commission.
+4. Reopen upgrades on the original machine. Correct the marked parts and check the live drive. When **Ready** appears, choose **Finish**. The server checks again before advancing the tier. You can leave stock in place and finish without running a recipe.
+5. The building keeps its lot and identity. The upgrade pays no additional commission. The examples below show how to use the workshop when you want its products.
 
-**Back** closes the screen and keeps your guide. **Test** during a trial starts the count over. **Cancel** discards the trial and leaves the building, stock and lot in place. If you replace a trial machine or the wheel, start a fresh trial. Placing finished goods in storage earns no production credit.
+**Back** closes the screen and keeps your guide. **Cancel** discards the guide and leaves the building, stock and lot in place. An older save in **Testing** can go straight to **Finish** once the installation is ready.
 
 ## Keep the blast house safe at every tier
 
@@ -63,7 +63,7 @@ The wash house uses the same stop and fan. Close the front and back of the treat
 
 ## II · Replace the crank
 
-Build a two-cell trough under one ordinary Water Wheel. Give both cells a solid floor and close all six exposed sides with full blocks such as cobblestone. Pour **one bucket** directly under the hub and let the other cell fill by itself. Keep the paddle spaces clear. Collect the source before opening any bank. Use the local wheel alone for the trial.
+Build a two-cell trough under one ordinary Water Wheel. Give both cells a solid floor and close all six exposed sides with full blocks such as cobblestone. Pour **one bucket** directly under the hub and let the other cell fill by itself. Keep the paddle spaces clear. Collect the source before opening any bank. Use one local source for the front line.
 
 | Workshop | Wheel hub | Water flows toward | Follow the drive |
 | --- | --- | --- | --- |
@@ -72,7 +72,18 @@ Build a two-cell trough under one ordinary Water Wheel. Give both cells a solid 
 | Mixer | `(4,2,7)` | Right | Run a shaft toward the door into a Vertical Gearbox at `(4,2,5)`. Follow the gear train below. |
 | Wash or blast | `(5,2,5)` | Left | Run two shafts toward the door into a horizontal Gearbox at `(5,2,2)`. Fit small cogs at `(4,2,2)` and `(4,1,2)` with axles across the doorway. Leave the corner post standing. |
 
-**Floor mill on Sky Island, estimated from the raised run.** Spend one of the seven spare shafts and one plank on the starter’s rear cog. The other six shafts cover the [water upgrade](village-works.md#build-from-the-doorway-toward-the-back). Allow twelve planks for its gears and wheel and a stripped log plus one Andesite Alloy for the casing. Budget zero spare shafts unless you craft another eight. Keep the original Millstone and cog. Open upgrades on the Millstone, select **Guide all** and recover just the crank. Walk up, look into the opening and drop fresh wheat once the wheel turns. Collect the flour empty-handed. Reopen the upgrade guide and choose **Finish** when it shows **Proven**. [Shelter and drive trial](evidence/mill-access-784/README.md).
+### Upgrade the drive
+
+Keep the hub, original machine, cogs and connections in the drawing. **How to** shows the shaft axis and HIGH direction for your building. Reopen it after changing gears. The bill shows the starter parts for empty positions and credits compatible parts already installed.
+
+* **More speed.** Fit a Compound Gearbox in a shaft position with LOW toward the hub and HIGH toward the machine. For the press, try the shaft at `(4,2,2)`. A 2× box takes the stock press from 8 to 16 RPM and raises its load from 64 to 128 SU. The wheel still supplies 256 SU.
+* **More capacity.** Fit a Compact Water Mill at the same hub with its axis along the shaft. Choose 8 RPM **before connecting**. Check stress and the fastest downstream shaft before increasing speed. Create can break parts above 256 RPM. With a basic mill at 32 RPM and a 2× box the press runs at 64 RPM and uses 512 of 1,024 SU.
+* **Water.** A sealed Advanced or Industrial mill can keep the trough or run dry. For a basic Compact or Heavy mill, collect the old source and plug the outlet. Run water directly under the hub **along** its shaft. Replace one end bank with the source after closing its floor and sides. On a press you can put a full block at `(6,1,3)` and a waterlogged cobblestone stair at `(6,1,2)`, flat back facing out to the right. Keep the other banks and the treatment cell intact.
+* **At an existing turn.** Keep the same two connections. A Gearshift Gearbox, its Inverted variant or an Omni gearbox can replace a Gearbox. Use the vertical form on a mill or mixer. On the fan line and side bench connect both horizontal axes.
+* **Keep the speed and reverse the fan.** If the fan pulls after fitting a 2× box, replace the corner at `(5,2,2)` with an Inverted Gearshift Gearbox without a signal. Or power a regular Gearshift Gearbox there. A signal restores ordinary rotation on the Inverted version. A 4× box with the original flow already works with the original corner. Check the air before feeding the Depot.
+* **Rotation.** A 2×, 8× or 32× box reverses the line. Check the hub sign in the guide. Fans must blow through the water or grate to the Depot, and saws must send cuts to the rear. To reverse a standard wheel, swap the source and flow in the same two cells. Reverse the axial current for a basic mill or use the direction control on a sealed mill. No extra gear is needed.
+
+**Floor mill on Sky Island, estimated from the raised run.** Spend one of the seven spare shafts and one plank on the starter’s rear cog. The other six shafts cover the [water upgrade](village-works.md#build-from-the-doorway-toward-the-back). Allow twelve planks for its gears and wheel and a stripped log plus one Andesite Alloy for the casing. Budget zero spare shafts unless you craft another eight. Keep the original Millstone and cog. Open upgrades on the Millstone, select **Guide all** and recover just the crank. Reopen the guide and choose **Finish** when it shows **Ready**. To make flour, walk up and drop wheat through the top. Collect it empty-handed. [Shelter and drive trial](evidence/mill-access-784/README.md).
 
 **Raised mill, water first on Sky Island.** The [paid hand mill](evidence/784-mill-commission/inventory.tsv) left seven shafts. You need eight. Empty the Millstone and select **Guide all** before removing the crank. Keep the Millstone in place.
 
@@ -80,7 +91,7 @@ Build a two-cell trough under one ordinary Water Wheel. Give both cells a solid 
 * Turn four more logs into 16 planks. Use six shafts and six planks for six small cogs. Put four cogs in the corners around the casing for the Vertical Gearbox. Install one cog under the Millstone and one under the gearbox, both axles upright. Surround the seventh shaft with eight planks for the wheel. The eighth joins the gearbox to the wheel.
 * Fill the saved bucket. Solid ground under both cells meant six stone were enough for the [trough banks](village-works.md#build-from-the-doorway-toward-the-back). Keep the empty bucket. Budget **seven spare shafts** for later. The [inventory](evidence/784-island-water-commission/inventory.tsv) shows eleven, including four whose source is unknown.
 
-**Earlier raised mill only.** On this island, stand just east of the Millstone, face west and look down about 35°. Jump and drop one wheat about two ticks into the jump. Check it went in. Collect the flour with an empty hand, reopen the upgrade guide and choose **Finish** when it shows **Proven**.
+**Earlier raised mill only.** On this island, stand just east of the Millstone, face west and look down about 35°. Jump and drop one wheat about two ticks into the jump. Check it went in. Collect the flour with an empty hand.
 
 In the [assisted Survival replay](evidence/784-island-water-commission/README.md#fresh-production-and-persistence), the first three feeds used positioning above the mill. After restart, the original Millstone still ran at 8 RPM. The player harvested and replanted a crop, then fed one wheat from the floor. The four batches yielded two, two, two and one flour. The same builder kept the paid plot, 75 reputation and 30 trust.
 
@@ -94,11 +105,11 @@ In the [assisted Survival replay](evidence/784-island-water-commission/README.md
                          small (2,2,2) → mixer
 ```
 
-The other five drives run at 8 RPM. Check that a cut log travels to the rear Depot and both fans blow left through their treatment cell. For the trial, feed the matching batch below directly into the machine, Basin or Depot.
+The other five starter drives run at 8 RPM. Check that a cut log travels to the rear Depot and both fans blow left through their treatment cell. To try the line, feed the matching batch below directly into the machine, Basin or Depot.
 
 **Press.** Keep one air gap below the press. Empty the Depot before swapping it for a Basin. Make one deepslate batch at a time. Extra stone can turn into bricks. Stonecut the result into tiles or bricks for the roof. Once you finish Tier II, open **Clockmaker** for an [optional side bench](workshop-clockmaker.md) that can make a Precision Mechanism before you own an assembly golem.
 
-**Mixer.** The floor block below the Basin can take a Solar Heat Receiver, Solar Hearth or fueled Blaze Burner. Supply Kindled heat for brass. Keep open fire away from the shop. Both new batches work for the Tier II hand-fed trial too.
+**Mixer.** The floor block below the Basin can take a Solar Heat Receiver, Solar Hearth or fueled Blaze Burner. Supply Kindled heat for brass. Keep open fire away from the shop. You can feed either batch by hand at Tier II.
 
 ## III · Ship a batch
 
@@ -127,7 +138,7 @@ Leave those barrels and the Create Depot in place. The depot paid for the two fu
 
 * Craft a Fiber Mesh with four sticks in the corners and four wheat between them. Use 16 cobblestone for four rinses in flowing water and up to eight for the trough. The rinses bring the two remaining andesite to six. Fire the loose fines. The saved nugget, the fired one and four from rinsing give six iron nuggets for three Andesite Alloy.
 * Strip one log for the casing. Add 16 planks from four logs to the two saved planks. Spend 14 on the drive, two to make four sticks to go with the three on hand and one on firing. One plank remains. For the floor design start with one saved plank, spend twelve on the drive, two for sticks and one for firing. Two planks remain.
-* Add two wheat to the three stored in the starter barrel. Spend four on the mesh and keep one for the wheel trial.
+* Add two wheat to the three stored in the starter barrel. Spend four on the mesh and keep one for the first batch.
 
 Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate barrels. The narrow nozzles point in the direction of travel.
 
@@ -137,15 +148,15 @@ Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate
 | Saw | Front to back at right 1, height 1. Supply at depth 0 → funnel → saw → rear Depot → funnel → collection at depth 5. |
 | Press, mixer, wash, blast | Back to front at right 1, height 1. Supply at depth 4 → funnel → Depot or Basin → funnel → collection at depth 0. |
 
-**Ship before finishing the gable.** On the mill, these four additions already move flour. Set the filter, put one wheat in the inlet and check the collection barrel. A delivery at this point proves the line works. To earn Tier III you still need the other 52 blocks and a fresh trial.
+**Ship before finishing the gable.** On the mill, these four additions already move flour. Set the filter, put one wheat in the inlet and check the collection barrel. A delivery at this point proves the line works. To earn Tier III you still need the other 52 blocks and a running drive.
 
 * For the [tested oak gable](evidence/784-island-shipment/README.md#build-around-the-old-roof), bring **32 oak planks** including two in place of the suggested bars, six stripped oak logs, six brick blocks, four glass, two stone bricks and two glowstone. Keep the old roof.
 * The two public floors returned 50 dirt on this island. Mill 48 dirt for 96 Clay Dust. The flour filter leaves it inside. Collect by hand, pack four dust per clay ball, fire all 24 and craft six brick blocks.
 * For both lights, the builder used the old crank and one shaft for a separate press, made a Copper Mesh and rinsed 128 cobblestone in 32 handfuls at the wheel. Turn 32 Luminous Grit into eight glowstone dust, then two glowstone. [The full supply record](evidence/784-island-shipment/README.md#what-the-last-52-blocks-actually-took) includes the press, sheets and fuel. This leaves **six** of the seven budgeted shafts. Keep the extra shafts and cogs of unknown origin out of the bill.
 
-Open the output funnel with an empty hand. Drag **only the finished item** from JEI into a ghost slot. An empty filter can pull raw materials out early. Use **First match**, one item per turn and **Always** on both funnels. Leave the inlet filter empty. Clear old stock before enclosing the Depot. Collect any seeds in the Millstone. If you have already fitted the funnels, empty the supply barrel, temporarily filter the outlet to the stranded item, and restore the product filter after collection. Choose **Test** before putting ingredients in the **supply barrel only**.
+Open the output funnel with an empty hand. Drag **only the finished item** from JEI into a ghost slot. An empty filter can pull raw materials out early. Use **First match**, one item per turn and **Always** on both funnels. Leave the inlet filter empty. Clear old stock before enclosing the Depot. Collect any seeds in the Millstone. If you have already fitted the funnels, empty the supply barrel, temporarily filter the outlet to the stranded item, and restore the product filter after collection. Put ingredients in the **supply barrel**.
 
-| Workshop | One trial batch | Output filter | Expected delivery |
+| Workshop | Example batch | Output filter | Expected delivery |
 | --- | --- | --- | --- |
 | Mill | 1 wheat | Wheat Flour | 1–3 flour. Collect any seeds separately. |
 | Press over Depot | 1 copper ingot | Copper Sheet | 1 sheet |
@@ -157,24 +168,24 @@ Open the output funnel with an empty hand. Drag **only the finished item** from 
 | Wash | 1 Iron Fines | Washed Iron Grain | 2 grains |
 | Blast | 1 sand | Glass | 1 glass |
 
-**Sign off the mill.** Clear both barrels, buffers and Millstone before **Test**. Feed one fresh wheat. When the flour arrives, open upgrades to check **Proven** and select **Finish**. You can leave the flour in the barrel until then. In [three separate deliveries](evidence/784-island-shipment/README.md#test-finish-and-ship-again), the player collected one flour before the gable, one in Test and one after Finish. The 11 earlier flour stayed in storage. A seed remained in the mill after the last batch. Clear byproducts by hand and check the line before leaving it unattended.
+**Sign off the mill.** With the gable complete and the drive turning, open upgrades and select **Finish**. You can keep the flour in the barrel. In [three separate deliveries](evidence/784-island-shipment/README.md#test-finish-and-ship-again), on the older build the player collected one flour before the gable, one in Test and one after Finish. The 11 earlier flour stayed in storage. A seed remained in the mill after the last batch. Clear byproducts by hand and check the line before leaving it unattended.
 
-For boards from a fresh log, collect it after stripping, change the filter and feed it through again. Choose one pass per trial. Let both funnels work. The trial needs intake, processing and delivery. Leave the collection barrel free to receive the full batch.
+For boards from a fresh log, collect it after stripping, change the filter and feed it through again. Leave the collection barrel free to receive the full batch.
 
 ### Make an Order Ledger from the collection barrel
 
-After **Finish**, take the trial Copper Sheet out of the Tier III Pressing House’s front barrel. Keep the Depot, both funnels and the water wheel. Leave the doorway and the space in front of the collection barrel clear.
+After **Finish**, empty the Tier III Pressing House’s front barrel. Keep the Depot, both funnels and the drive. Leave the doorway and the space in front of the collection barrel clear.
 
 1. Facing in from the street, place a Project Table at `(−1,1,−1)` and an Artisan Golem at `(0,1,−1)`, one step out and one left of the collection barrel. The Artisan can [reach](golem-reach.md) that barrel diagonally. Keep other supplies out of reach.
 2. From the left, crouch-place an [Advanced Compact Water Mill](waterwheel-gearing.md#seal-the-water-in-advanced-and-industrial-mills) on the table, shaft pointing right. From the right, crouch-place a Vertical Gearbox against the mill, above the Artisan. Right-click the mill empty-handed and choose **64 RPM**. Aim low to open the table.
 3. From the doorway, open the **output** funnel. Drag **Brass Sheet** from JEI over the Copper Sheet sample. Keep it the only sample and leave the inlet unfiltered.
 4. Put one Precision Mechanism, one Book and one Electron Tube in the empty drawer. Choose **Order Ledger** on the Artisan and set a [personal order](village-workshop-houses.md#from-presswright-to-order-ledger) for **Craft 1**. Put **two Brass Ingots together** in the rear supply barrel.
 
-The second ingot can wait inside the inlet funnel. The Artisan takes each sheet from the front barrel, so it may look empty. Hover the worker’s status right away for **Last direct pickup · Brass Sheet from Barrel**. Look for one Order Ledger in the drawer. Restore **Copper Sheet** on the outlet before another house trial.
+The second ingot can wait inside the inlet funnel. The Artisan takes each sheet from the front barrel, so it may look empty. Hover the worker’s status right away for **Last direct pickup · Brass Sheet from Barrel**. Look for one Order Ledger in the drawer. Restore **Copper Sheet** on the outlet before pressing copper again.
 
 ### Supply the press from a Mixing House
 
-To make the two Brass Ingots on site, put the Mixing House directly behind the Pressing House. Face both the same way, with the mixer’s starting corner **nine blocks back** from the press’s. Finish both Tier III trials and clear the lines. Keep both water drives and the ledger setup above. Leave the press supply barrel empty.
+To make the two Brass Ingots on site, put the Mixing House directly behind the Pressing House. Face both the same way, with the mixer’s starting corner **nine blocks back** from the press’s. Finish both Tier III upgrades and clear the lines. Keep both water drives and the ledger setup above. Leave the press supply barrel empty.
 
 1. Set the mixer’s output funnel to **Brass Ingot** and the press’s to **Brass Sheet**. Leave both inlets unfiltered.
 2. From the right aisle, lay **four Coppermine Conduits** straight between the mixer’s front barrel and the press’s rear barrel. From the press corner they run at right 1, height 1, depths 5–8. With the Omni-Tool, open [**Items**](conduits.md#opening-a-face) at each end. Select the adjacent barrel on the map. Turn on **From block** at the mixer and **To block** at the press. Leave both on White.
@@ -204,7 +215,7 @@ The installed ports act as templates. Their filters, contents and both barrels s
 
 ## IV and V · Grow into the back lot
 
-Keep the original water line powered and its filters in place. These tests check fresh work in the new section. You can leave the starter supply barrel empty. At V, run the IV machines again alongside the new ones. Use a [compact water mill](waterwheel-gearing.md) at each drive socket, or turn a matching Shaft or horizontal Gearbox from a shared compact mill. Keep every source loaded. Check direction and available stress before connecting a second machine. Start at 64 RPM with the shaft pointing into the machine. The original water wheel stays on its own line.
+Keep the original water line powered and its filters in place. These examples use the new section. You can leave the starter supply barrel empty. At V, run the IV machines again alongside the new ones. Use a [compact water mill](waterwheel-gearing.md) at each drive socket, or turn a matching Shaft or horizontal Gearbox from a shared compact mill. Keep every source loaded. Check direction and available stress before connecting a second machine. Start at 64 RPM with the shaft pointing into the machine. The front drive stays on its own line.
 
 **At Tier V**, open upgrades on the first machine to see **Working** or **Paused**. Check the layer map for repairs and use **How to** for upkeep. A paused workshop keeps its tier. Restore the original line, rear power and guards to recover the benefit. Moving an individual machine elsewhere leaves its bonus behind.
 
@@ -275,7 +286,7 @@ Both grow down the same vertical line at **right 1, depth 6**. The wash house bu
 
 The [Clockworks trials](evidence/press-clockworks-784/README.md) show what happens if the first mechanism turns into salvage. Keep the original bench and try another kit. A working Tier V crew can complete more attempts in the same time. Each kit still has the same chance of returning a mechanism.
 
-Build a Project Table at `(0,1,6)`. Face the first worker toward it from `(0,1,7)` with its drive at `(0,1,8)`. At V, put the second worker at `(-1,1,6)` facing right into the same table. Its drive goes at `(-2,1,6)`. Supply the table's drawer, leave output space and give each worker a fresh order after **Test**. Drag a target from JEI onto the worker and use the arrows to pick the recipe.
+Build a Project Table at `(0,1,6)`. Face the first worker toward it from `(0,1,7)` with its drive at `(0,1,8)`. At V, put the second worker at `(-1,1,6)` facing right into the same table. Its drive goes at `(-2,1,6)`. Supply the table's drawer, leave output space and choose an order for each worker. Drag a target from JEI onto the worker and use the arrows to pick the recipe.
 
 | Workshop | IV · Try this job | V · Repeat it and add this job |
 | --- | --- | --- |
