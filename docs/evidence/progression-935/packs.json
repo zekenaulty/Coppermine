@@ -36,6 +36,22 @@
   "one_of_each_offer": 23820,
   "all_quest_payouts": 127469,
   "creative_chapter_payouts": 110850,
-  "payouts_without_creative_chapter": 16619
+  "payouts_without_creative_chapter": 16619,
+  "quest_graph": {
+   "quests": 942,
+   "open_from_the_start": 284,
+   "deepest_chain": 100,
+   "median_step": 4,
+   "getting_started": {
+    "quests": 38,
+    "open_from_the_start": 1
+   },
+   "world_engine_tiers_1_to_5": {
+    "quests": 154,
+    "open_from_the_start": 0
+   },
+   "crude_brush": "A Getting Started quest whose hidden reward grants the first echo_guidance stage",
+   "method": "Direct dependency lists only; optional or any-of rules were not modelled."
+  }
  }
 }

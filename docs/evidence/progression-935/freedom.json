@@ -1,0 +1,156 @@
+{
+ "quests": 185,
+ "chapters": 14,
+ "open_from_the_start": 58,
+ "chapters_without_an_open_quest": [
+  "resonance"
+ ],
+ "steps_deep": {
+  "1": 58,
+  "2": 75,
+  "3": 20,
+  "4": 12,
+  "5": 9,
+  "6": 6,
+  "7": 3,
+  "8": 2
+ },
+ "most_depended_on": [
+  [
+   "fieldwork.kiln",
+   22
+  ],
+  [
+   "fieldwork.origin",
+   20
+  ],
+  [
+   "fieldwork.survey",
+   17
+  ],
+  [
+   "fieldwork.age_two",
+   15
+  ],
+  [
+   "village_industry.charter",
+   14
+  ],
+  [
+   "resonance.pressed",
+   13
+  ]
+ ],
+ "project_table_plans": 60,
+ "plans_by_demonstration": {
+  "solar_array": 18,
+  "gear_train": 14,
+  "kiln": 10,
+  "heavy_line": 4,
+  "geared_line": 3,
+  "fan_blast": 3,
+  "golemwork": 3,
+  "press": 3,
+  "quarry_mill": 3,
+  "quarry_rolls": 3,
+  "fan_wash": 2,
+  "return_freight": 1,
+  "crusher_grit": 1,
+  "quarry_fines": 1,
+  "survey": 1
+ },
+ "plans": {
+  "geared_line": [
+   "advanced_compact_water_mill",
+   "compact_water_mill",
+   "industrial_compact_water_mill"
+  ],
+  "heavy_line": [
+   "advanced_heavy_water_mill",
+   "drive_cog_core",
+   "heavy_water_mill",
+   "industrial_heavy_water_mill"
+  ],
+  "fan_wash+fan_blast": [
+   "advanced_refinery"
+  ],
+  "golemwork": [
+   "artisan_golem",
+   "mixer_golem",
+   "press_golem"
+  ],
+  "gear_train": [
+   "compound_gearbox",
+   "compound_gearbox_2",
+   "compound_gearbox_2_from_stage",
+   "compound_gearbox_3",
+   "compound_gearbox_3_from_stage",
+   "compound_gearbox_4",
+   "compound_gearbox_4_from_stage",
+   "compound_gearbox_5",
+   "compound_gearbox_5_from_stage",
+   "compound_gearbox_5_from_train",
+   "compound_gearbox_6",
+   "compound_gearbox_6_from_stage",
+   "compound_gearbox_6_from_train",
+   "compound_gearbox_from_stage"
+  ],
+  "kiln+press": [
+   "concentrated_fuel_generator",
+   "master_fuel_generator",
+   "radiant_fuel_generator"
+  ],
+  "solar_array": [
+   "concentrated_glowstone_core_generator",
+   "concentrated_solar_generator",
+   "concentrated_solar_hearth",
+   "concentrated_solar_panel",
+   "industrial_battery",
+   "industrial_thermal_cell",
+   "master_battery",
+   "master_glowstone_core_generator",
+   "master_solar_generator",
+   "master_solar_hearth",
+   "master_solar_panel",
+   "master_thermal_cell",
+   "radiant_glowstone_core_generator",
+   "radiant_solar_generator",
+   "radiant_solar_hearth",
+   "radiant_solar_panel",
+   "reinforced_battery",
+   "reinforced_thermal_cell"
+  ],
+  "kiln+fan_blast": [
+   "electric_kiln_heater",
+   "thermal_exchanger"
+  ],
+  "return_freight": [
+   "freight_station"
+  ],
+  "kiln": [
+   "gardener_golem",
+   "industrial_foundry",
+   "integrated_kiln",
+   "kiln_liner",
+   "lava_well"
+  ],
+  "fan_wash": [
+   "hydraulic_washing_chamber"
+  ],
+  "quarry_mill": [
+   "milling_column"
+  ],
+  "quarry_rolls": [
+   "paired_roll_crusher"
+  ],
+  "quarry_mill+quarry_rolls": [
+   "quarry_refinery"
+  ],
+  "quarry_mill+quarry_rolls+crusher_grit+quarry_fines": [
+   "refinery_works"
+  ],
+  "survey": [
+   "survey_compass"
+  ]
+ }
+}
