@@ -71,9 +71,11 @@ Personal use covers the first step and half of the second. Settlement demand can
 | **Medium: settlement projects** | Choose a road, house or workshop with a bill of 500 to 6,000 finished items, delivered by hand or from a drawer | Large, visible demand | Needs careful delivery accounting; overlaps #810, #871 and #872 |
 | **Large: specialized settlements** | Different wants and offers, standing orders, trade between places | A long-term reason for industry and freight | Belongs in #810, after projects prove fun |
 
-**I recommend the small step as the first test, then one project.** On the 10-sheet price: at eight sheets, buying from Ada (8 XP each) and selling for an emerald (64 XP) breaks even, and at six it pays. Ten loses 16 XP, so there is no loop **[Estimate, Normal]**. The other profiles need the same check, and so do any XP orbs the trade gives.
+**Decided by Zeke: test one road project first.** I had suggested starting with resident trades; those now come later, if the road shows people want a customer. If they do, on the 10-sheet price: at eight sheets, buying from Ada (8 XP each) and selling for an emerald (64 XP) breaks even, and at six it pays. Ten loses 16 XP, so there is no loop **[Estimate, Normal]**. The other profiles need the same check, and so do any XP orbs the trade gives.
 
 **Smallest playtest:** give a player who already owns a parts line one road project needing 1,500 finished items. Do they redirect the line, build another, or ignore it? If they ignore it, larger demand won't help.
+
+The road belongs with #871, which already plans a dirt path built through the blueprint and builder flow, with a hauler that benefits from it. This test adds one question: does a finished-goods bill give surplus a purpose? A dirt path can't answer that, so the test road needs manufactured materials. It stays optional: #871 says a settlement works before any road exists, and nothing may be gated behind a bridge.
 
 ## 3. Travel
 
@@ -239,7 +241,7 @@ Don't extend this to other parts yet. Shafts and casings are made by hand anyway
 
 1. **Decided:** recovery is a paid unlock at 256 XP.
 2. **Decided:** Ada sells sheets only after your own or your team's press has made one.
-3. Should the first settlement test be residents buying finished goods, or one road project?
+3. **Decided:** the first settlement test is one road project.
 4. Can named destinations wait for #913?
 5. What disappointed you in StoneBlock 4? Its shop numbers look healthy.
 
@@ -248,7 +250,7 @@ Don't extend this to other parts yet. Shafts and casings are made by hand anyway
 - **Settled by Zeke:** Gather retires; breathing stays finite; return and recovery both wanted, with recovery a paid unlock at 256 XP; sheets at Ada need one pressing; home travel stays free; short aliases approved once details are final; no blanket Expert rule; no shop limits.
 - **I agree with you on:** separate records, 1,024 XP for Return, no fee on recovery, retiring Familiar.
 - **Recovery unlock:** Zeke chose a paid unlock, as you proposed, at 256 XP.
-- **Order I'd use:** pressing rule, then Return and Recovery, then Long Breath with refunds, then Table prices, then one settlement test.
+- **Order I'd use:** pressing rule, then Return and Recovery, then Long Breath with refunds, then Table prices, then the road project test.
 - **Nothing here is approved for implementation.**
 
 ## 12. Evidence
