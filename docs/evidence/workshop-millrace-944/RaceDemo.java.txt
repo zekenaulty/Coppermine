@@ -1,0 +1,88 @@
+package dev.zythis.coppermine;
+import java.nio.file.*;
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.item.*;
+import net.minecraft.world.Container;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlockEntity;
+import static dev.zythis.coppermine.SolarThermalContent.CONDUIT;
+@net.neoforged.fml.common.EventBusSubscriber(modid="coppermine")
+public final class RaceDemo {
+ static String last="";
+ @net.neoforged.bus.api.SubscribeEvent public static void tick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) throws Exception {
+    var command=Path.of("race.txt");var trace=Path.of("race-read.txt");
+    if(e.getServer().isDedicatedServer()||e.getServer().getTickCount()%4!=0||!Files.exists(command))return;
+    var players=e.getServer().getPlayerList().getPlayers();if(players.size()!=1)return;
+    var p=players.getFirst();var l=p.serverLevel();var v=Files.readString(command).strip();
+    if(v.isEmpty()||v.equals(last)||p.gameMode.getGameModeForPlayer()!=GameType.SURVIVAL)return;
+    last=v;String op=v.split(" ")[0];
+    var family=VillageBlueprint.MILL_HOUSE;
+    var ground=BlockPos.of(Long.parseLong(Files.readString(Path.of("ground.txt")))).west(500).above(3);
+    var lot=WorkshopLot.of(family,ground,Direction.SOUTH);
+    var plan=WorkshopPlan.of(family,2,"water");var next=WorkshopPlan.of(family,3,"automatic");
+    var anchor=WorkshopPlan.anchor(lot,family);
+    var wet=lot.local(1,1,5);var wheel=wet.above();var src=lot.local(0,0,5);var dst=lot.local(3,0,5);
+    if(op.equals("away"))p.teleportTo(l,-11,-60,10,0,0);
+    if(op.equals("visit"))p.teleportTo(l,ground.getX(),ground.getY()-2,ground.getZ()-2,0,0);
+    if(op.equals("front"))p.teleportTo(l,ground.getX()+0.5,ground.getY()+1,ground.getZ()+1.5,0,30);
+    if(op.equals("water"))p.teleportTo(l,ground.getX()+1.5,ground.getY()-2,ground.getZ()+5.5,90,-42);
+    var line=v+" "+l.getGameTime()+" "+p.gameMode.getGameModeForPlayer()+" loaded "+l.hasChunkAt(wheel);
+    if(l.hasChunkAt(wheel)&&l.hasChunkAt(ground)&&l.hasChunkAt(dst)&&l.hasChunkAt(src)){
+      if(op.equals("install") && l.isEmptyBlock(wheel) && l.isEmptyBlock(anchor)){
+        for(var c:plan.oriented(lot)){
+          if(c.clearance()||"Uf".indexOf(c.symbol())>=0)continue;
+          var pos=ground.offset(c.offset());
+          if(c.symbol()=='b'){
+            l.setBlockAndUpdate(pos,CONDUIT.get().defaultBlockState());
+            ((CopperlineConduitEntity)l.getBlockEntity(pos)).setFacade(Blocks.STONE_BRICKS.defaultBlockState());
+          }else l.setBlockAndUpdate(pos,c.sample());
+        }
+        l.setBlockAndUpdate(src,Blocks.BARREL.defaultBlockState());
+        l.setBlockAndUpdate(dst,Blocks.BARREL.defaultBlockState());
+        var a=(CopperlineConduitEntity)l.getBlockEntity(src.west());
+        var b=(CopperlineConduitEntity)l.getBlockEntity(dst.east());
+        a.setSideClosed(Direction.NORTH,true);
+        var from=a.port(ConduitDomain.ITEM,Direction.EAST);
+        from.extract=true;from.extractChannel=6;
+        var to=b.port(ConduitDomain.ITEM,Direction.WEST);
+        to.insert=true;to.insertChannel=6;
+        int n=7;
+        for(var domain:List.of(ConduitDomain.FLUID,ConduitDomain.ENERGY,ConduitDomain.REDSTONE)){
+          var tap=a.port(domain,Direction.NORTH);
+          tap.insert=true;tap.insertChannel=n++;
+        }
+        a.portsChanged();b.portsChanged();
+        l.setBlockAndUpdate(wet,Blocks.WATER.defaultBlockState());
+      }
+      if(l.getBlockEntity(wheel) instanceof WaterWheelBlockEntity w){
+        var a=(CopperlineConduitEntity)l.getBlockEntity(src.west());
+        var b=(CopperlineConduitEntity)l.getBlockEntity(dst.east());
+        var start=(Container)l.getBlockEntity(src);
+        var end=(Container)l.getBlockEntity(dst);
+        if(op.equals("send")&&start.isEmpty())start.setItem(0,new ItemStack(Items.FLINT,3));
+        if(op.equals("register") && plan.ready(l,lot)&&MillUpgrade.registered(l,anchor).isEmpty())lot.record(p,family,new net.minecraft.nbt.CompoundTag(),"");
+        if(op.equals("guide"))MillUpgrade.open(p,anchor);
+        if(op.equals("ports"))for(var c:next.oriented(lot)){
+          var pos=ground.offset(c.offset());
+          if(!c.clearance()&&l.isEmptyBlock(pos)&&!c.matches(l,pos))l.setBlockAndUpdate(pos,c.sample());
+        }
+        int count=0;for(var pos:BlockPos.betweenClosed(lot.local(-1,-2,3),lot.local(4,1,7)))if(!l.getFluidState(pos).isEmpty())count++;
+        int n=0;for(var c:plan.oriented(lot))if(c.symbol()=='b'){
+          var at=ground.offset(c.offset());
+          if(l.getBlockEntity(at) instanceof CopperlineConduitEntity pipe && pipe.facade()!=null && pipe.facade().is(Blocks.STONE_BRICKS) && c.matches(l,at))n++;
+        }
+        var rec=MillUpgrade.registered(l,anchor);var current=l.getBlockState(lot.local(1,2,0)).is(Blocks.BARREL)?next:plan;
+        line+=" stage "+rec.getInt("Stage")+" covers "+n+" wet "+count+" source "+l.getFluidState(wet).isSource()+" flow "+l.getFluidState(wet.west()).getAmount()+" wheel "+w.getSpeed()+" driven "+HydraulicCommission.waterDriven(w)+" stone "+((KineticBlockEntity)l.getBlockEntity(anchor)).getSpeed()+" src "+start.countItem(Items.FLINT)+" dst "+end.countItem(Items.FLINT)+" closed "+a.isSideClosed(Direction.NORTH)+" channels "+a.port(ConduitDomain.ITEM,Direction.EAST).extractChannel+"/"+b.port(ConduitDomain.ITEM,Direction.WEST).insertChannel;
+        for(var domain:List.of(ConduitDomain.FLUID,ConduitDomain.ENERGY,ConduitDomain.REDSTONE)){
+          var tap=a.port(domain,Direction.NORTH);
+          line+="/"+tap.insert+"-"+tap.insertChannel;
+        }
+        line+=" layout ["+current.issue(l,lot)+"] links "+a.getBlockState()+" "+b.getBlockState();
+      }
+    }
+    Files.writeString(trace,line+"\n",StandardOpenOption.CREATE,StandardOpenOption.APPEND);
+ }
+}
