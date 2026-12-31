@@ -3,6 +3,7 @@ package dev.zythis.coppermine.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.zythis.coppermine.Blueprints;
+import dev.zythis.coppermine.CrushingHouse;
 import dev.zythis.coppermine.GardenStep;
 import dev.zythis.coppermine.ConstructionPlan;
 import dev.zythis.coppermine.WaterMillPlan;
@@ -133,6 +134,10 @@ public final class BlueprintGuide {
                 return true;
             }
         }
+        if (focus != null && CrushingHouse.automatic(focus.cell.symbol())) {
+            hint = "Y " + focus.pos.getY() + "   " + focus.cell.guide(mc.level, focus.pos);
+            return true;
+        }
         hint = focus == null ? legend
             : "Y " + focus.pos.getY() + "   " + (focus.blocked ? "Check " + focus.cell.guide(mc.level, focus.pos)
                 : focus.cell.clearance() ? "Clear passage"
@@ -168,7 +173,7 @@ public final class BlueprintGuide {
             pose.translate(-.5, -.5, -.5);
             // Lift the tilled surface just above a full dirt or paving block.
             if (w.replace && state.is(Blocks.FARMLAND)) pose.translate(0, 1 / 16f, 0);
-            if (w.cell.symbol() == 'W' && state.is(Blocks.WATER)) water(mc, pose, ghost);
+            if (state.is(Blocks.WATER) && state.getFluidState().isSource()) water(mc, pose, ghost);
             if (state.getRenderShape() == RenderShape.MODEL)
                 renderer.getModelRenderer().renderModel(pose.last(), ghost, state, renderer.getBlockModel(state),
                     w.replace ? 1f : .45f, .86f, w.replace ? .35f : 1f, LightTexture.FULL_BRIGHT,

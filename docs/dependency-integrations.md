@@ -36,6 +36,13 @@ After a Create or NeoForge update run [WorkshopPressSupplyGameTests](../coppermi
 
 On Minecraft or NeoForge updates check the trader field, `ScreenEvent.Opening`, slot hover and mouse release handling. `ResidentTradeScreen` wraps only the ordinary merchant screen. Check with JEI present, payment in the input and a drag in progress. Run `commission_routes` and the existing board and blueprint checks.
 
+## Crushing House (#784)
+
+The [starter](crushing-house.md) uses Create 6.0.10. Two standard Gearboxes joined by one Shaft turn two ordinary Crushing Wheels in opposite directions. One Water Wheel sits above the source of a two-cell race. Recheck all four bearings with `-PgameTests=crushing_starter`. Expect 8 RPM at the wheel, opposite 8 RPM at the pair, 128 of 256 SU and a valid downward `CrushingWheelControllerBlock`. The centre block forms automatically. Inspection reads that live state with no production trial.
+
+Keep Create’s direct insertion into the Chute below the pair. A hopper there can collect loose items but offers no equivalent protection when full. With gravel above, count all four guaranteed outputs plus any flint, clay ball and coal dust in the barrel, chute and controller. Upgrade the vanilla barrel to Copper in place with 27 slots full. Fill all 45, run another batch and reopen the save while blocked. Drain seven slots and compare the received items to the exact blocked batch. Check for loose items and duplicates. Recheck the ghost shafts, wheel axes, gearbox ports and water source against the placed blocks in a disposable client after renderer updates.
+
+
 ## Workshop tier trials (#784)
 
 The [upgrade book](workshop-tiers.md) reads the same loaded Create 6.0.10 networks as the first mill. The mixer uses two 2× meshes to reach 32 RPM. The saw must deliver toward its rear Depot. The fan must push through the correct catalyst and terminate at the stone stop. The starter line needs one visible, loaded source at its hub. Check the wheel current or the Compact Water Mill’s live axial flow or sealed direction. Verify Compound Gearbox LOW to HIGH propagation, actual stress and any odd-stage reversal. Recheck the Blast House cutoff on flow loss and hood removal. Rear sockets accept compact drives or a correctly aligned shaft or horizontal gearbox on a loaded compact network. Check both network membership and the machine’s source direction before granting work.

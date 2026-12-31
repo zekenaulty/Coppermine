@@ -26,6 +26,12 @@ record CompletedBuilding(UUID id, CompoundTag data, VillageBlueprint family, Wor
             return null;
         var ground = BlockPos.of(tag.getLong("Ground"));
         var family = ConstructionPlan.works(tag.getString("Family"));
+        // The standalone pair reserves a real workshop lot. Show it without MillUpgrade controls.
+        if (family == VillageBlueprint.WHEEL_HOUSE) {
+            if (!workshop || !WorkshopLot.knownLayout(family, tag) || tag.getInt("Stage") != 1
+                    || !"water".equals(tag.getString("Branch"))) return null;
+            return new CompletedBuilding(id, tag, family, null, ground, facing);
+        }
         if (workshop && (family == null || !family.workshop() || !WorkshopLot.knownLayout(family, tag)
                 || !WorkshopPlan.valid(family, tag.getInt("Stage"), tag.getString("Branch")))) return null;
         var lot = workshop ? WorkshopLot.of(family, ground, facing, WorkshopLot.floorMill(tag)) : null;
@@ -51,7 +57,7 @@ record CompletedBuilding(UUID id, CompoundTag data, VillageBlueprint family, Wor
             String[] parts = key.split("/");
             if (parts.length < 2) continue;
             var family = ConstructionPlan.works(parts[parts.length - 1]);
-            if (family == null || family.workshop()) continue;
+            if (family == null || family.reservesLot()) continue;
             UUID builder;
             try { builder = UUID.fromString(parts[parts.length - 2]); }
             catch (IllegalArgumentException ex) { continue; }
@@ -109,10 +115,11 @@ record CompletedBuilding(UUID id, CompoundTag data, VillageBlueprint family, Wor
     BlockPos machine() { return lot == null ? ground : WorkshopPlan.anchor(lot, family); }
     int stage() { return data.getInt("Stage"); }
     String branch() { return data.getString("Branch"); }
-    String type() { return lot == null ? data.getString("Type") : family.title; }
+    String type() { return lot != null || family == VillageBlueprint.WHEEL_HOUSE ? family.title : data.getString("Type"); }
     String name() { return data.getString("DisplayName"); }
     String title() { return name().isBlank() ? type() : name(); }
     String next() {
+        if (family == VillageBlueprint.WHEEL_HOUSE) return CrushingHouse.FEED;
         if (lot == null) return "No upgrade path";
         return stage() == 5 ? "Final tier · Check workshop upkeep" : WorkshopGuidance.next(family, stage(), branch());
     }
@@ -151,6 +158,7 @@ record CompletedBuilding(UUID id, CompoundTag data, VillageBlueprint family, Wor
             };
         }
         return switch (family) {
+            case WHEEL_HOUSE -> "Water-powered wheels crush gravel into fines and dust.";
             case WALK -> "Lights the path through the settlement.";
             case CANOPY -> "Shelters a public meeting place.";
             case GARDEN -> "Provides growing beds for village crops.";

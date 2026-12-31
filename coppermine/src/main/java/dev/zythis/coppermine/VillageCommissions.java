@@ -700,7 +700,9 @@ final class VillageCommissions {
         registry.setDirty();
         Blueprints.learn(player, plan.name(), plan.title);
         data.remove(PROJECT);
-        Copperline.record(player, "village/" + plan.name().toLowerCase(Locale.ROOT));
+        // The pair is already earned. This new lot has no quest or advancement of its own.
+        if (plan != VillageBlueprint.WHEEL_HOUSE)
+            Copperline.record(player, "village/" + plan.name().toLowerCase(Locale.ROOT));
         boards(player, villager, id);
         guidance.ifPresent(player::sendSystemMessage);
         if (plan == VillageBlueprint.GARDEN)

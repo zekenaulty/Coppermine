@@ -7,6 +7,7 @@ import com.simibubi.create.AllPartialModels;
 import net.createmod.catnip.render.CachedBuffers;
 import net.createmod.catnip.render.SuperByteBuffer;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
@@ -15,8 +16,20 @@ final class BlueprintParts {
     private BlueprintParts() {}
 
     static void render(BlockState state, PoseStack pose, VertexConsumer ghost, boolean replace) {
-        if (AllBlocks.COGWHEEL.has(state) || AllBlocks.LARGE_COGWHEEL.has(state)) {
+        if (AllBlocks.COGWHEEL.has(state) || AllBlocks.LARGE_COGWHEEL.has(state)
+                || AllBlocks.CRUSHING_WHEEL.has(state) || AllBlocks.SHAFT.has(state)) {
             part(CachedBuffers.block(state), pose, ghost, replace);
+        } else if (AllBlocks.WATER_WHEEL.has(state)) {
+            pose.pushPose();
+            pose.translate(.5, .5, .5);
+            pose.mulPose(state.getValue(BlockStateProperties.FACING).getRotation());
+            pose.translate(-.5, -.5, -.5);
+            part(CachedBuffers.partial(AllPartialModels.WATER_WHEEL, state), pose, ghost, replace);
+            pose.popPose();
+        } else if (AllBlocks.GEARBOX.has(state)) {
+            for (var face : Direction.values())
+                if (face.getAxis() != state.getValue(BlockStateProperties.AXIS))
+                    part(CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, face), pose, ghost, replace);
         } else if (AllBlocks.HAND_CRANK.has(state)) {
             part(CachedBuffers.block(state), pose, ghost, replace);
             // HandCrankBlockEntity.getRenderedHandle uses the attachment face.
