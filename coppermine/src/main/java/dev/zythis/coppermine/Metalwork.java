@@ -112,11 +112,11 @@ public final class Metalwork {
     }
     private static String key(Item item){return BuiltInRegistries.ITEM.getKey(item).toString();}
 
-    /** Armor and firearms credit each material on its own (#740, #899). Accessories keep one shared limit. */
+    /** Armor, firearms and accessories credit each material on its own (#740, #899, #954). */
     public static boolean independent(ItemStack stack){
-        return stack.getItem() instanceof EquipmentContent.Armor||PistolProgression.is(stack);
+        return EquipmentProgress.is(stack)||PistolProgression.is(stack);
     }
-    // Legacy armor and pistol bonuses keep their original value. Core-only payments never enter this ledger.
+    // Legacy equipment and pistol bonuses keep their original value. Core-only payments never enter this ledger.
     public record Bonus(int legacy,int durability,int enchantability,float damage,double armor,double toughness){}
     static double weight(CompoundTag data,String id,int count){
         // Old payments already contribute their legacy bonus. Resume the repeat curve at the paid unit.
@@ -163,9 +163,9 @@ public final class Metalwork {
         var spec=m.core().get();
         if(OmniTool.is(stack))return spec.tier()>=OmniTool.coreSpec(stack).tier();
         if(PistolProgression.is(stack))return PistolProgression.better(item,spec,core(stack),PistolProgression.core(stack));
-        if(stack.getItem() instanceof EquipmentContent.Armor&&!ArmorInvestments.reachable(spec))return false;
+        if(!ArmorInvestments.reachable(spec))return false;
         if(spec.tier()<=EquipmentProgress.coreTier(stack))return false;
-        // Armor cores in the same tier unlock at the same rank and never replace one another.
+        // Equipment cores in the same tier unlock at the same rank and never replace one another.
         // Once that tier is paid, another metal can still improve stats but cannot buy more core progress.
         for(var entry:history(stack).entrySet()){
             if(entry.getKey()==item)continue;
@@ -179,33 +179,19 @@ public final class Metalwork {
         var m=OmniMaterial.of(material);
         if(m==null)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOT_MATERIAL,0);
         boolean pistol=PistolProgression.is(stack);
-        boolean independent=independent(stack);
-        int units=independent?0:EquipmentProgress.units(stack);
-        int cap=EquipmentProgress.MAX_INVESTMENTS;
+        if(!independent(stack))return ToolmakingMenu.Plan.says(ToolmakingMenu.NOT_TOOL,0);
         int paid=paid(stack,item);
         boolean candidate=candidate(stack,item);
         int needed=candidate?m.core().get().units():0;
         int rank=candidate?requiredRank(stack,item):0;
         boolean coreProgress=candidate&&paid<needed;
-        if(independent&&paid==Integer.MAX_VALUE)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
-        if(!independent&&units>=cap&&!coreProgress)return ToolmakingMenu.Plan.says(ToolmakingMenu.AT_MAX,cap);
+        if(paid==Integer.MAX_VALUE)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
         int cost=cost(paid);
         var out=stack.copyWithCount(1);
         var data=pistol?PistolProgression.data(out):EquipmentProgress.data(out);
         String ledger=pistol?"Metals":"Investments";
         var payments=data.getCompound(ledger);
         payments.putInt(key(item),paid+1);data.put(ledger,payments);
-        if(!independent&&units<cap){
-            var gains=data.getCompound("MetalBonuses");
-            if(paid>0&&!gains.contains(key(item))){
-                var offsets=data.getCompound("MetalOffsets");
-                offsets.putInt(key(item),paid);
-                data.put("MetalOffsets",offsets);
-            }
-            gains.putInt(key(item),gains.getInt(key(item))+1);
-            data.put("MetalBonuses",gains);
-            data.putInt("Units",units+1);
-        }
         if(pistol){
             PistolProgression.write(out,data);
             PistolProgression.promote(out);
@@ -215,11 +201,9 @@ public final class Metalwork {
             EquipmentProgress.promoteEarnedCore(out);
             EquipmentProgress.refreshDurability(out);
         }
-        if(independent){
-            var credited=ArmorInvestments.credit(out,key(item),paid);
-            if(!credited.isEmpty())out=credited;
-            else if(!coreProgress)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
-        }else if(!coreProgress&&!improved(stack,out))return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
+        var credited=ArmorInvestments.credit(out,key(item),paid);
+        if(!credited.isEmpty())out=credited;
+        else if(!coreProgress)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
         if(material.getCount()<cost)return ToolmakingMenu.Plan.says(ToolmakingMenu.NEEDS_MORE,cost);
         if(core(out)!=core(stack))return new ToolmakingMenu.Plan(out,cost,ToolmakingMenu.REFORGE,cost);
         if(coreProgress&&paid+1==needed)return new ToolmakingMenu.Plan(out,cost,ToolmakingMenu.PISTOL_CORE_RANK,rank);
