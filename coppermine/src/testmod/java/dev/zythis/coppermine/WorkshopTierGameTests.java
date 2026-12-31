@@ -12,6 +12,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -64,6 +65,36 @@ public final class WorkshopTierGameTests {
             }
         }
         return routes;
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_tiers")
+    public static void kilnBypassTipOnlyAtTheOccupiedMetalBarrel(GameTestHelper h) {
+        var level = h.getLevel();
+        var family = VillageBlueprint.BLAST_HOUSE;
+        var lot = WorkshopLot.of(family, h.absolutePos(new BlockPos(5, 1, 6)), Direction.EAST);
+        var kiln = WorkshopPlan.of(family, 4, "smeltery");
+        var spot = lot.local(1, 1, 6);
+        var conduit = SolarThermalContent.CONDUIT.get().defaultBlockState();
+        level.setBlockAndUpdate(lot.local(2, 4, 6), conduit); // Fuel barrel, not the wash route.
+        java.util.function.Predicate<net.minecraft.nbt.Tag> bypass =
+            tag -> ((CompoundTag) tag).getString("Need").contains("wash feed");
+        for (var block : List.of(Blocks.AIR, Blocks.COBBLESTONE, SolarThermalContent.REMOTE.get(), Blocks.BARREL)) {
+            level.setBlockAndUpdate(spot, block.defaultBlockState());
+            h.assertTrue(WaterMillPlan.survey(level, lot, kiln).stream().noneMatch(bypass), "misleading tip for " + block);
+        }
+        level.setBlockAndUpdate(spot, conduit);
+        var tips = WaterMillPlan.survey(level, lot, kiln).stream().filter(bypass).map(CompoundTag.class::cast).toList();
+        h.assertTrue(tips.size() == 1, "expected one bypass hint");
+        var row = tips.getFirst();
+        var text = row.getString("Need");
+        h.assertTrue(row.getInt("X") == 1 && row.getInt("Y") == 1 && row.getInt("Z") == 6
+            && row.getString("State").equals("blocked") && row.getString("ItemKey").equals(Blocks.BARREL.getDescriptionId())
+            && text.startsWith("Metal barrel") && text.contains("To block off at depth 5") && text.contains("Keep both ends")
+            && text.contains("2 extra conduits") && text.contains("right 0, depths 7 to 5"), "wrong obstruction " + row);
+        h.assertTrue(WaterMillPlan.survey(level, lot, kiln.plan(), kiln, true).stream().noneMatch(bypass)
+            && WaterMillPlan.survey(level, lot, WorkshopPlan.of(family, 5, "smeltery")).stream().noneMatch(bypass)
+            && level.getBlockState(spot).is(conduit.getBlock()), "tip escaped the live Tier IV survey or changed the line");
+        h.succeed();
     }
 
     @GameTest(template = "works_lot", batch = "workshop_tiers")

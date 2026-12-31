@@ -62,7 +62,8 @@ import production_benchmark as benchmark
 # #899 checks seven paths through per-material firearm progression and legacy saves.
 # #784 keeps the wash feed working around the Tier IV metal barrel.
 # #810 checks the Blast House iron reserve through two alloy batches and a hand withdrawal.
-MIN_REQUIRED = 2530
+# #784 checks the conditional wash feed tip at the Tier IV metal barrel.
+MIN_REQUIRED = 2531
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
