@@ -114,7 +114,8 @@ public final class MillGrowthGameTests {
             else if (plan == AUTO && state.is(Blocks.WAXED_COPPER_GRATE))
                 // The book quotes iron bars. Exercise the solid infill used on the paid island.
                 state = Blocks.OAK_PLANKS.defaultBlockState();
-            else if (!cell.alternatives().isEmpty())
+            // The island bill keeps ordinary storage. Higher tiers are optional, not local infill.
+            else if (!cell.alternatives().isEmpty() && !state.is(Blocks.BARREL) && !state.is(Blocks.CHEST))
                 state = (state.is(Blocks.WAXED_COPPER_GRATE)
                     ? cell.alternatives().getFirst() : cell.alternatives().getLast()).defaultBlockState();
             level.setBlockAndUpdate(pos, state);
