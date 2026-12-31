@@ -52,6 +52,7 @@ final class VillageBoard {
         Map.entry("sawmill", "Build a 4×4 sawmill. Face the blade up with the crank on its right. Drop an oak log onto the saw, crank and feed the stripped log back for planks."),
         Map.entry("wash_house", "Build a 5×4 wash house. Close the trough before adding water. Set iron fines on the depot and crouch-use the crank for washed grain."),
         Map.entry("blast_house", "Build a 5×4 blast house. Fit the stop, hood and Sealed Blast Grate before the crank. Never pour lava. Crouch-use the crank to fire sand into glass on the depot."),
+        Map.entry("wheel_house", "Bring two Crushing Wheels from The shed with two wheels. Build 5×6 on a fresh 9×9 lot. Fill under the Water Wheel. Feed gravel above. The Chute fills a barrel of any tier below."),
         Map.entry("canopy", "Follow the original two-high plan. Add furnishings after inspection."),
         Map.entry("garden", "Pave three blocks at each end. Grow eight crops around the centre."),
         Map.entry("depot", "Build the covered public receiving depot from the plan."),

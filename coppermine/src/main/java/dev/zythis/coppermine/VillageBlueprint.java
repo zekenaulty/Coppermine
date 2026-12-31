@@ -57,7 +57,9 @@ enum VillageBlueprint {
             List.of("FFFFF", "FFFFF", "FFFFF", "FFFFF", "FFFFF"),
             List.of("PAAAP", "AAAAA", "ABDBA", "AAAAA", "PAAAP"),
             List.of("PAAAP", "AAAAA", "AAAAA", "AAAAA", "PAAAP"),
-            List.of("RRRRR", "RRRRR", "RRRRR", "RRRRR", "RRRRR")));
+            List.of("RRRRR", "RRRRR", "RRRRR", "RRRRR", "RRRRR"))),
+    WHEEL_HOUSE("Crushing House", "Mining", 576, 384, 75, 30,
+        () -> new ItemStack(Items.COBBLESTONE, 4), CrushingHouse.DRAWING);
 
     // Same occupied cells as the raised drawing. Only new mill sheets request this variant.
     private static final List<List<String>> FLOOR_MILL = List.of(
@@ -103,6 +105,9 @@ enum VillageBlueprint {
             List.of("RRRRR", "RRRRR", "RRRRR", "RRRRR"));
     }
 
+    boolean reservesLot() { return workshop() || this == WHEEL_HOUSE; }
+
+    // Only the six families with a MillUpgrade path.
     boolean workshop() {
         return switch (this) {
             case MILL_HOUSE, PRESS_HOUSE, MIX_HOUSE, SAWMILL, WASH_HOUSE, BLAST_HOUSE -> true;
@@ -111,10 +116,10 @@ enum VillageBlueprint {
     }
 
     boolean needsCoolerWorld(Level level) {
-        return this == WASH_HOUSE && level.dimensionType().ultraWarm();
+        return (this == WASH_HOUSE || this == WHEEL_HOUSE) && level.dimensionType().ultraWarm();
     }
 
-    static final String WATER_WARNING = "Build the wash house where water can stay in the trough.";
+    static final String WATER_WARNING = "Build where water can stay in the trough.";
 
     record Cell(BlockPos pos, char symbol, Rotation rotation) {
         BlockState sample(boolean hot) { return VillageBlueprint.sample(symbol, hot).rotate(rotation); }
@@ -185,7 +190,7 @@ enum VillageBlueprint {
             case 'V' -> "basin";
             case 'I' -> "mechanical mixer";
             case 'G' -> "small cogwheel, vertical axle";
-            default -> throw new IllegalArgumentException("Unknown plan symbol " + symbol);
+            default -> CrushingHouse.material(symbol);
         };
     }
 
@@ -220,7 +225,7 @@ enum VillageBlueprint {
             case 'V' -> AllBlocks.BASIN.getDefaultState();
             case 'I' -> AllBlocks.MECHANICAL_MIXER.getDefaultState();
             case 'G' -> AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y);
-            default -> throw new IllegalArgumentException("Unknown plan symbol " + symbol);
+            default -> CrushingHouse.sample(symbol);
         };
     }
 
@@ -270,7 +275,7 @@ enum VillageBlueprint {
                 && state.getValue(BlockStateProperties.HORIZONTAL_FACING).getAxis()
                     == expected.getValue(BlockStateProperties.HORIZONTAL_FACING).getAxis();
             case 'G' -> state.is(expected.getBlock()) && state.getValue(BlockStateProperties.AXIS) == Direction.Axis.Y;
-            default -> false;
+            default -> CrushingHouse.matches(symbol, state, expected);
         };
     }
 

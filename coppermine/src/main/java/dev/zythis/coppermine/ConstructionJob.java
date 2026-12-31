@@ -155,6 +155,13 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                 return "Construction · load and check access at " + pos.toShortString();
             covered.add(pos.asLong());
             if (cell.matches(level, pos)) continue;
+            // Create represents the wheel gap as air even once its controller exists.
+            // Let the Artisan finish the shell while the owner fits and powers the pair.
+            if (cell.symbol() == CrushingHouse.GAP && (level.getBlockState(pos).is(Blocks.AIR)
+                    || level.getBlockState(pos).is(cell.sample().getBlock()))) {
+                missing.add(cell);
+                continue;
+            }
             if (cell.clearance() || !level.isEmptyBlock(pos) || level.getBlockEntity(pos) != null) {
                 if (GardenStep.isBed(cell.symbol()))
                     return "Construction · " + GardenStep.instruction(level, pos, cell.symbol());
