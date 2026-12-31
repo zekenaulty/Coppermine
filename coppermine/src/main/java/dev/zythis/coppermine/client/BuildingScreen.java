@@ -23,7 +23,7 @@ final class BuildingScreen extends Screen {
     private EditBox field;
 
     BuildingScreen(CompoundTag data) {
-        super(Component.literal(data.contains("Directory") ? "Buildings" : label(data)));
+        super(Component.literal(data.getBoolean("Projects") ? "My projects" : data.contains("Directory") ? "Buildings" : label(data)));
         this.data = data;
         tiers = data.getList("Tiers", Tag.TAG_COMPOUND);
         for (int i = 0; i < tiers.size(); i++) {
@@ -63,13 +63,17 @@ final class BuildingScreen extends Screen {
         button("Close", 248, 206, 55, this::onClose);
         if (data.contains("Directory")) {
             var rows = data.getList("Directory", Tag.TAG_COMPOUND);
+            boolean projects = data.getBoolean("Projects");
             for (int i = 0; i < rows.size(); i++) {
                 int row = i;
-                button("View", 256, 36 + i * 34, 47, () -> send(Action.SELECT, row, ""));
+                button(projects ? "Focus" : "View", 256, 36 + i * 34, 47,
+                    () -> send(projects ? Action.FOCUS : Action.SELECT, row, ""));
             }
             int page = data.getInt("Page");
-            button("Prev", 9, 206, 48, () -> send(Action.PAGE, page - 1, "")).active = page > 0;
-            button("Next", 115, 206, 48, () -> send(Action.PAGE, page + 1, "")).active = page + 1 < data.getInt("Pages");
+            var turn = projects ? Action.PROJECTS : Action.PAGE;
+            button(projects ? "Buildings" : "Projects", 169, 206, 73, () -> send(projects ? Action.PAGE : Action.PROJECTS, 0, ""));
+            button("Prev", 9, 206, 48, () -> send(turn, page - 1, "")).active = page > 0;
+            button("Next", 115, 206, 48, () -> send(turn, page + 1, "")).active = page + 1 < data.getInt("Pages");
             return;
         }
         if (data.getBoolean("Board")) button("Buildings", 9, 206, 75, () -> send(Action.DIRECTORY, 0, ""));
@@ -143,15 +147,16 @@ final class BuildingScreen extends Screen {
         line(g, title.getString(), 12, 11, 220, StationUi.PANEL_TEXT);
         if (data.contains("Directory")) {
             var rows = data.getList("Directory", Tag.TAG_COMPOUND);
+            boolean projects = data.getBoolean("Projects");
             line(g, "Page " + (data.getInt("Page") + 1) + " / " + data.getInt("Pages"), 232, 11, 68, StationUi.PANEL_TEXT);
-            if (rows.isEmpty()) paragraph(g, "No completed buildings here yet. Use a board in their settlement or beside your own site.", 61, 4);
+            if (rows.isEmpty()) paragraph(g, projects ? "No projects in progress." : "No completed buildings here yet. Use a board in their settlement or beside your own site.", 61, 4);
             for (int i = 0; i < rows.size(); i++) {
                 var row = rows.getCompound(i);
                 int y = 30 + i * 34;
                 line(g, label(row), 12, y + 1, 160, StationUi.INK);
                 line(g, row.getString("Status"), 176, y + 1, 75, StationUi.MUTED);
                 String tier = row.getInt("Stage") == 0 ? "" : " · Tier " + row.getInt("Stage");
-                line(g, row.getString("At") + tier + " · " + row.getString("Type"), 12, y + 11, 240, StationUi.MUTED);
+                line(g, projects ? row.getString("At") : row.getString("At") + tier + " · " + row.getString("Type"), 12, y + 11, 240, StationUi.MUTED);
                 line(g, row.getString("Next").split("\n")[0], 12, y + 21, 240, StationUi.INK);
             }
             return;

@@ -205,7 +205,7 @@ final class ExpeditionPreview {
 
     static boolean readyPath(ServerPlayer viewer, ProjectTableEntity table, NextBatch next) {
         var check = new ExpeditionPreview(next.order());
-        var path = check.path(viewer, table, table.coordinator().crew(table), new CompoundTag());
+        var path = check.path(viewer, table, table.coordinator().crew(table), new CompoundTag(), next.path());
         return path.site() != null && path.active() && check.builderReady()
                 && next.builder().equals(check.builder.getBlockPos()) && next.path().equals(check.builder.buildOrder());
     }
@@ -215,12 +215,18 @@ final class ExpeditionPreview {
     }
 
     private Destination path(ServerPlayer viewer, ProjectTableEntity table, List<AbstractMechanicalGolemEntity> crew, CompoundTag data) {
+        return path(viewer, table, crew, data, null);
+    }
+
+    private Destination path(ServerPlayer viewer, ProjectTableEntity table, List<AbstractMechanicalGolemEntity> crew,
+                             CompoundTag data, ConstructionJob order) {
         // Peek rather than creating a new commission ledger when the viewer has never built anything.
         var ledger = viewer.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG)
                 .getCompound("CoppermineCopperline").getCompound("VillageCommissions");
-        var plot = ledger.getCompound(Blueprints.PERSONAL);
+        var plot = order == null ? ledger.getCompound(Blueprints.PERSONAL)
+            : VillageProjects.byCopy(ledger, order.copy(), false);
         var paper = plot.getCompound(Blueprints.PAPER);
-        if (!paper.hasUUID("Copy") || Blueprints.active(ledger) != plot || plot.getBoolean("Consumed") || paper.contains("Palette")
+        if (!paper.hasUUID("Copy") || plot.contains("Village") || plot.getBoolean("Consumed") || paper.contains("Palette")
                 || ConstructionPlan.works(paper.getString("Design")) != VillageBlueprint.WALK)
             return Destination.blocked("Anchor a personal Footpath lanterns plan");
         var level = viewer.serverLevel();

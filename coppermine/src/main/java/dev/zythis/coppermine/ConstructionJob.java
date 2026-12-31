@@ -104,8 +104,12 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                 BlockPos.of(tag.getLong("Position")), tag.getUUID(STATION), tag.getBoolean("Masonry"), tag.getBoolean("Mobile"));
     }
 
+    CompoundTag plot(ServerPlayer player) {
+        return VillageProjects.byCopy(VillageCommissions.ledger(player), copy, false);
+    }
+
     void cancel(ServerPlayer player) {
-        var plot = Blueprints.active(VillageCommissions.ledger(player));
+        var plot = plot(player);
         if (owner.equals(player.getUUID()) && current(plot)) plot.remove(TOKEN);
     }
 
@@ -132,7 +136,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         if (mobile && (worker.getLevel() != level || !equals(worker.buildOrder()) || worker.mobility.away() != (body != null)
                 || body != null && (!worker.mobility.owns(body) || body.dock() != worker
                 || worker.mobility.phase() != GolemMobility.Phase.OUTBOUND))) return null;
-        var plot = Blueprints.active(VillageCommissions.ledger(player));
+        var plot = plot(player);
         if (!owner.equals(player.getUUID()) || !current(plot) || !Blueprints.sameWorld(player, plot)) return null;
         if (!(ws instanceof BlockEntity host) || !station.equals(ws.workstationPos())
                 || !host.getPersistentData().hasUUID(STATION) || !installation.equals(host.getPersistentData().getUUID(STATION))) {

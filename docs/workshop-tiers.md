@@ -22,7 +22,7 @@ Complete a [Village Works starter](village-works.md#the-first-three-workshops) a
 
 **Your first Copper Mesh.** On Normal, the noticeboard’s Pressing House job pays enough copper for one mesh. Finish the starter with a Depot, then choose **Inspect and claim** at any board in that village or under **Commissions** while trading there. If you wear a Work Belt, check **Supplies** for the two Copper Ingots. Place one on **top** of the Depot, hold Use on the crank and collect the sheet empty-handed. Repeat with the second ingot. At a crafting table, put one Copper Sheet above an Iron Mesh and one below. Hold the Copper Mesh in your main hand and four cobblestone in your offhand. Use the mesh on flowing water just downstream from the source.
 
-The builder needs Survival access to the whole lot and a world where water stays. Finish or set aside any other active blueprint first.
+The builder needs Survival access to the whole lot and a world where water stays. Keep other builds on separate lots. Choose **Buildings → Projects** at a Noticeboard to switch guides without canceling an upgrade.
 
 The violet lot measures **9 × 9**. Two workshops facing the same way can stand nine blocks apart, measured from the same corner on each. Leave 16 layers including the floor for a mill and nine for any other workshop.
 

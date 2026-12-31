@@ -39,7 +39,7 @@ final class CommissionPanel {
     private static final String[] STATUS_FILTERS = {"All", "Open", "Locked", "Active", "Done"};
     private static final int AVAILABLE = 0, LOCKED = 1, BUSY = 2, ACCEPTED = 3, ACTIVE = 4, DONE = 5;
 
-    private record Job(int index, String id, String title, String type, int tier, String requester, String contact, String placement, String inspector,
+    private record Job(int index, int offset, boolean paper, boolean ready, boolean consumed, String id, String title, String type, int tier, String requester, String contact, String placement, String inspector,
                        String objective, ItemStack icon, List<String> rewards, int status, List<String> notes, String progress) {}
 
     private int tierFilter, typeFilter, statusFilter, scroll, noteScroll;
@@ -62,6 +62,11 @@ final class CommissionPanel {
         if (drawn == session.snapshot()) session.request(menuId, button);
     }
 
+    private void act(int button) {
+        var job = current();
+        if (job != null) send(job.offset() + button);
+    }
+
     void init(int x, int y, Consumer<Button> add) {
         leftPos = x;
         topPos = y;
@@ -74,19 +79,19 @@ final class CommissionPanel {
         accept = StationUi.button(Component.literal("Accept"), b -> { var job = current(); if (job != null) send(VillageBoardMenu.ACCEPT + job.index()); })
             .bounds(leftPos + NOTE_X, topPos + 203, 74, 14).primary()
             .tooltip(Tooltip.create(Component.literal("Take the blueprint. Replacing a lost copy voids the old one."))).build();
-        aside = StationUi.button(Component.literal("Set aside"), b -> send(VillageBoardMenu.CANCEL_ACCEPTED))
+        aside = StationUi.button(Component.literal("Set aside"), b -> act(VillageBoardMenu.CANCEL_ACCEPTED))
             .bounds(leftPos + NOTE_X + 78, topPos + 203, 74, 14)
             .tooltip(Tooltip.create(Component.literal("Forget the accepted job before its plot is started"))).build();
-        plan = StationUi.button(Component.literal("Recover"), b -> send(VillageBoardMenu.PLAN))
+        plan = StationUi.button(Component.literal("Recover"), b -> act(VillageBoardMenu.PLAN))
             .bounds(leftPos + NOTE_X, topPos + 203, 74, 14)
             .tooltip(Tooltip.create(Component.literal("Return the unfinished blueprint. Your work stays in place."))).build();
-        inspect = StationUi.button(Component.literal("Inspect and claim"), b -> send(VillageBoardMenu.INSPECT))
+        inspect = StationUi.button(Component.literal("Inspect and claim"), b -> act(VillageBoardMenu.INSPECT))
             .bounds(leftPos + 8, topPos + 203, 137, 14).primary()
             .tooltip(Tooltip.create(Component.literal("Check the structure and required work. Trust goes to the listed inspector."))).build();
         cancel = StationUi.button(Component.literal("Cancel job"), b -> {
                 if (!confirmCancel) { confirmCancel = true; sync(); return; }
                 confirmCancel = false;
-                send(VillageBoardMenu.CANCEL_ACTIVE);
+                act(VillageBoardMenu.CANCEL_ACTIVE);
             }).bounds(leftPos + NOTE_X + 78, topPos + 203, 74, 14)
             .tooltip(Tooltip.create(Component.literal("Cancel your active commission. Click twice."))).build();
         for (var button : List.of(tierButton, typeButton, statusButton, accept, aside, plan, inspect, cancel)) add.accept(button);
@@ -102,7 +107,8 @@ final class CommissionPanel {
         var list = session.snapshot().getList("Jobs", Tag.TAG_COMPOUND);
         for (int i = 0; i < list.size(); i++) {
             CompoundTag tag = list.getCompound(i);
-            out.add(new Job(i, tag.getString("Id"), tag.getString("Title"), tag.getString("Type"), tag.getInt("Tier"),
+            out.add(new Job(i, tag.getInt("Offset"), tag.getBoolean("Anchored"), tag.getBoolean("Ready"),
+                tag.getBoolean("Consumed"), tag.getString("Id"), tag.getString("Title"), tag.getString("Type"), tag.getInt("Tier"),
                 tag.getString("Requester"), tag.getString("Contact"), tag.getString("Placement"), tag.getString("Inspector"), tag.getString("Objective"),
                 tag.contains("Icon") ? ItemStack.parseOptional(minecraft.level.registryAccess(), tag.getCompound("Icon")) : ItemStack.EMPTY,
                 strings(tag.getList("Rewards", Tag.TAG_STRING)), tag.getInt("Status"), strings(tag.getList("Notes", Tag.TAG_STRING)),
@@ -150,6 +156,7 @@ final class CommissionPanel {
     }
 
     void sync() {
+        if (parsed != session.snapshot()) confirmCancel = false;
         String feedback = session.snapshot().getString("Feedback");
         if (!feedback.isEmpty() && !lastFeedback.equals(feedback)) {
             selected = session.snapshot().getString("FeedbackJob");
@@ -178,7 +185,7 @@ final class CommissionPanel {
         statusButton.setMessage(Component.literal("Show: " + STATUS_FILTERS[statusFilter]));
         scroll = Math.clamp(scroll, 0, Math.max(0, visible().size() - ROWS));
         var job = current();
-        if (job != null) selected = job.id();
+        if (job != null && !job.id().equals(selected)) { selected = job.id(); confirmCancel = false; }
         int status = job == null ? -1 : job.status();
         boolean problem = !session.snapshot().getString("Problem").isEmpty();
         accept.visible = !problem && (status == AVAILABLE || status == ACCEPTED);
@@ -186,16 +193,16 @@ final class CommissionPanel {
         accept.setMessage(Component.literal(status == ACCEPTED ? "Replace lost" : "Accept"));
         aside.visible = !problem && status == ACCEPTED;
         cancel.visible = !problem && status == ACTIVE;
-        boolean paper = session.snapshot().getBoolean("Anchored");
-        inspect.visible = cancel.visible && (!paper || session.snapshot().getBoolean("Ready"));
-        inspect.active = session.available(VillageBoardMenu.INSPECT);
-        plan.visible = cancel.visible && !session.snapshot().getBoolean("Consumed");
-        plan.active = session.available(VillageBoardMenu.PLAN);
+        boolean paper = job != null && job.paper();
+        inspect.visible = cancel.visible && (!paper || job.ready());
+        inspect.active = job != null && session.available(job.offset() + VillageBoardMenu.INSPECT);
+        plan.visible = cancel.visible && !job.consumed();
+        plan.active = job != null && session.available(job.offset() + VillageBoardMenu.PLAN);
         plan.setMessage(Component.literal(paper ? "Recover" : "Show plan"));
         plan.setTooltip(Tooltip.create(Component.literal(paper ? "Return the unfinished blueprint. Your work stays in place."
             : "Show plan details in chat.")));
-        aside.active = session.available(VillageBoardMenu.CANCEL_ACCEPTED);
-        cancel.active = session.available(VillageBoardMenu.CANCEL_ACTIVE);
+        aside.active = job != null && session.available(job.offset() + VillageBoardMenu.CANCEL_ACCEPTED);
+        cancel.active = job != null && session.available(job.offset() + VillageBoardMenu.CANCEL_ACTIVE);
         if (status != ACTIVE) confirmCancel = false;
         cancel.setMessage(Component.literal(confirmCancel ? "Confirm cancel" : "Cancel job").withStyle(confirmCancel ? ChatFormatting.GOLD : ChatFormatting.RESET));
         tierButton.visible = typeButton.visible = statusButton.visible = !problem;
@@ -275,7 +282,7 @@ final class CommissionPanel {
         String tier = TIERS[Math.min(job.tier(), TIERS.length - 1)];
         g.drawString(font, tier, x + 4, y + 4, StationUi.MUTED, false);
         String status = STATUS[Math.clamp(job.status(), 0, STATUS.length - 1)];
-        if (job.status() == ACTIVE && session.snapshot().getBoolean("Ready")) status = "Built";
+        if (job.status() == ACTIVE && job.ready()) status = "Built";
         int statusWidth = font.width(status);
         StationUi.line(g, font, Component.literal(job.title()), x + 20, y + 4, LIST_W - 28 - statusWidth, job.status() == DONE ? StationUi.MUTED : StationUi.INK);
         g.drawString(font, status, x + LIST_W - 4 - statusWidth, y + 4, STATUS_COLOR[Math.clamp(job.status(), 0, STATUS_COLOR.length - 1)], false);
@@ -323,7 +330,7 @@ final class CommissionPanel {
             if (job.status() == DONE) return out;
         }
         if (!job.inspector().isEmpty()) {
-            if (inspect.active && session.snapshot().getBoolean("Ready"))
+            if (inspect.active && job.ready())
                 add(out, Component.literal("Built · ready for inspection"), width, STATUS_COLOR[AVAILABLE]);
             add(out, Component.literal(job.inspector()), width, STATUS_COLOR[ACCEPTED]);
         } else if (!job.placement().isEmpty()) add(out, Component.literal(job.placement()), width, STATUS_COLOR[ACCEPTED]);
@@ -331,7 +338,7 @@ final class CommissionPanel {
             add(out, Component.literal("Requested by: " + job.requester()), width, StationUi.MUTED);
             if (!job.contact().isEmpty()) add(out, Component.literal("Contact: " + job.contact()), width, StationUi.MUTED);
         }
-        boolean ready = job.status() == ACTIVE && session.snapshot().getBoolean("Ready");
+        boolean ready = job.status() == ACTIVE && job.ready();
         if (ready) add(out, Component.literal(job.progress()), width, STATUS_COLOR[ACTIVE]);
         add(out, Component.literal(job.objective()), width, StationUi.INK);
         if (!job.notes().isEmpty()) {

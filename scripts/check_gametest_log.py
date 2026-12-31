@@ -53,7 +53,8 @@ import production_benchmark as benchmark
 # #834 adds thirteen conduit reconnect checks.
 # #905 adds two quest requirement checks.
 # #907 exercises six upgraded storage paths and two heated Basin paths.
-MIN_REQUIRED = 2505
+# #902 checks five independent workshop, blueprint and commission paths.
+MIN_REQUIRED = 2510
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

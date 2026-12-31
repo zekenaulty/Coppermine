@@ -108,26 +108,24 @@ public final class CommissionSession {
     private static Map<Integer, Target> choices(ServerPlayer player, VillageBoard.Listing listing) {
         var choices = new HashMap<Integer, Target>();
         if (!VillageCommissions.mayBuild(player)) return choices;
-        var ledger = VillageCommissions.ledger(player);
         for (int i = 0; i < listing.jobs().size(); i++) {
             var job = listing.jobs().get(i);
             var status = job.status();
             if (status != VillageBoard.Status.AVAILABLE && status != VillageBoard.Status.ACCEPTED
                     && status != VillageBoard.Status.ACTIVE) continue;
-            var record = status == VillageBoard.Status.ACTIVE
-                ? ledger.getCompound(ledger.contains(VillageCommissions.PROJECT) ? VillageCommissions.PROJECT : VillageIndustry.ACTIVE)
-                : ledger.getCompound(VillageBoard.PENDING);
+            var record = job.record();
+            int offset = listing.offset(job);
             if (!record.isEmpty() && !player.level().dimension().location().toString().equals(record.getString("Dimension"))) continue;
             var target = new Target(listing.village(), job.id(), status,
                 job.contact() == null ? null : job.contact().getUUID(), record.copy());
             if (status == VillageBoard.Status.ACTIVE) {
-                if (!record.getBoolean("Consumed")) choices.put(VillageBoardMenu.PLAN, target);
+                if (!record.getBoolean("Consumed")) choices.put(offset + VillageBoardMenu.PLAN, target);
                 if ((record.getBoolean("Built") || !record.contains(Blueprints.PAPER)) && job.contact() != null)
-                    choices.put(VillageBoardMenu.INSPECT, target);
-                choices.put(VillageBoardMenu.CANCEL_ACTIVE, target);
+                    choices.put(offset + VillageBoardMenu.INSPECT, target);
+                choices.put(offset + VillageBoardMenu.CANCEL_ACTIVE, target);
             } else {
                 if (job.contact() != null && job.notes().isEmpty()) choices.put(VillageBoardMenu.ACCEPT + i, target);
-                if (status == VillageBoard.Status.ACCEPTED) choices.put(VillageBoardMenu.CANCEL_ACCEPTED, target);
+                if (status == VillageBoard.Status.ACCEPTED) choices.put(offset + VillageBoardMenu.CANCEL_ACCEPTED, target);
             }
         }
         return choices;
@@ -164,11 +162,12 @@ public final class CommissionSession {
     private static boolean perform(ServerPlayer player, BlockPos position, VillageBoard.Listing listing,
                                    VillageBoard.Job job, int button) {
         var ledger = VillageCommissions.ledger(player);
-        boolean works = ledger.contains(VillageCommissions.PROJECT);
+        var record = job.record();
+        boolean works = ConstructionPlan.works(job.id()) != null;
         // An accepted sheet in a payment slot is temporarily invisible to the backpack search.
         // Neither replace nor invalidate that copy while the live trade still holds it.
         if (job.status() == VillageBoard.Status.ACCEPTED && player.containerMenu instanceof MerchantMenu menu) {
-            var pending = ledger.getCompound(VillageBoard.PENDING);
+            var pending = record;
             for (int i = 0; i < 2; ++i) {
                 if (pending.hasUUID("Copy") && pending.getUUID("Copy").equals(
                         Blueprints.copy(menu.getSlot(i).getItem(), player.getUUID()))) {
@@ -177,15 +176,22 @@ public final class CommissionSession {
                 }
             }
         }
-        return switch (button) {
+        if (job.status() == VillageBoard.Status.ACTIVE) {
+            if (record.isEmpty()) return false;
+            VillageProjects.select(ledger, works ? VillageCommissions.PROJECT : VillageIndustry.ACTIVE, record);
+        }
+        if (button == listing.offset(job) + VillageBoardMenu.CANCEL_ACCEPTED && job.status() == VillageBoard.Status.ACCEPTED)
+            VillageProjects.select(ledger, VillageBoard.PENDING, record);
+        int action = button % VillageBoard.ROW_STRIDE;
+        return switch (action) {
             case VillageBoardMenu.INSPECT -> (works ? VillageCommissions.inspect(player, job.contact())
                 : VillageIndustry.inspect(player, job.contact())) > 0;
             case VillageBoardMenu.CANCEL_ACCEPTED -> VillageBoard.cancel(player) > 0;
             case VillageBoardMenu.PLAN, VillageBoardMenu.CANCEL_ACTIVE -> {
                 var project = ledger.getCompound(works ? VillageCommissions.PROJECT : VillageIndustry.ACTIVE);
-                if (button == VillageBoardMenu.PLAN && project.contains(Blueprints.PAPER)) yield Blueprints.recover(player) > 0;
+                if (action == VillageBoardMenu.PLAN && project.contains(Blueprints.PAPER)) yield Blueprints.recover(player, project) > 0;
                 String command = (works ? "coppermine village " : "coppermine village industry ")
-                    + (button == VillageBoardMenu.PLAN ? "plan" : "cancel");
+                    + (action == VillageBoardMenu.PLAN ? "plan" : "cancel");
                 player.server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), command);
                 yield true;
             }

@@ -214,41 +214,45 @@ final class VillageIndustry {
             .collect(java.util.stream.Collectors.toSet());
     }
 
-    static int accept(ServerPlayer player, Contract entry) {
-        if (VillageCommissions.ledger(player).contains(VillageBoard.PENDING)) {
-            Copperline.say(player, "Use your accepted blueprint or set it aside at the board.");
-            return 0;
-        }
-        return acceptAt(player, entry, player.blockPosition().below(), player.getDirection());
+    static boolean intersects(CompoundTag project, java.util.Set<Long> positions) {
+        var entry = contract(project.getString("Plan"));
+        return entry != null && !java.util.Collections.disjoint(positions,
+            footprint(selectedPlan(entry, project), origin(project), rotation(project)));
     }
 
-    static int acceptAt(ServerPlayer player, Contract entry, BlockPos origin, net.minecraft.core.Direction facing) {
+    static int accept(ServerPlayer player, Contract entry) {
+        return acceptAt(player, entry, player.blockPosition().below(), player.getDirection(), new CompoundTag());
+    }
+
+    static int acceptAt(ServerPlayer player, Contract entry, BlockPos origin, net.minecraft.core.Direction facing, CompoundTag pending) {
         var ledger = VillageCommissions.ledger(player);
         Villager giver = VillageCommissions.contact(player, ledger, 48);
-        if (!VillageCommissions.mayBuild(player) || giver == null || Blueprints.occupied(ledger)) {
-            Copperline.say(player, "Talk to a specialist and finish or cancel your active village work first.");
+        if (!VillageCommissions.mayBuild(player) || giver == null) {
+            Copperline.say(player, "Talk to a specialist and choose a plot in Survival.");
             return 0;
         }
         var village = VillageCommissions.settlement(player.serverLevel(), giver);
         if (village.isEmpty()) return 0;
         VillageCommissions.adoptRecords(ledger, VillageCommissions.Villages.in(player.serverLevel()).site(village), village);
-        if (paid(player, village, entry)) return 0;
+        if (paid(player, village, entry) || !VillageProjects.job(ledger, village, entry.key, false).isEmpty()
+                || pending.isEmpty() && !VillageProjects.job(ledger, village, entry.key, true).isEmpty()) return 0;
         var need = gate(player, giver, village, entry);
         if (!need.isEmpty()) {
             Copperline.say(player, "Requires " + need + ".");
             return 0;
         }
         Rotation rotation = VillageSchematics.rotation(facing);
-        var existing = ledger.getCompound(VillageBoard.PENDING).hasUUID("Copy") ? null
+        var existing = pending.hasUUID("Copy") ? null
             : VillageSchematics.matchingPlan(player.serverLevel(), entry.key, origin, rotation);
         var plan = existing == null ? entry.plan() : existing;
         if (!allowed(player, plan, origin, rotation)) return 0;
         var registry = VillageCommissions.Villages.in(player.serverLevel());
-        if (registry.overlaps(footprint(plan, origin, rotation))) {
-            Copperline.say(player, "This footprint overlaps an accepted village building.");
+        var space = footprint(plan, origin, rotation);
+        if (registry.overlaps(space) || VillageProjects.overlaps(player, space)) {
+            Copperline.say(player, "This footprint overlaps another project or an accepted village building.");
             return 0;
         }
-        var project = Copperline.child(ledger, ACTIVE);
+        var project = VillageProjects.start(ledger, ACTIVE);
         project.putUUID("Id", UUID.randomUUID());
         project.putUUID("Giver", giver.getUUID());
         project.putString("Village", village);
@@ -268,7 +272,7 @@ final class VillageIndustry {
             Copperline.child(project, "Baseline").putLong(stage.stage(), VillageSchematics.completed(machine, stage.stage()));
             Copperline.child(project, "Machines").putString(stage.stage(), VillageSchematics.machineStamp(machine));
         }
-        return ledger.contains(VillageBoard.PENDING) ? 1 : describe(player);
+        return pending.isEmpty() ? describe(player) : 1;
     }
 
     private static String planInventory(VillageSchematics.Plan plan) {
@@ -449,10 +453,16 @@ final class VillageIndustry {
         return level.players().stream().filter(player -> player.getUUID().equals(owner) && player.isAlive()).findFirst().orElse(null);
     }
 
+    private static CompoundTag deliveryProject(ServerPlayer owner, UUID id) {
+        return VillageProjects.all(VillageCommissions.ledger(owner)).filter(e -> e.slot().equals(ACTIVE))
+            .map(VillageProjects.Entry::data).filter(p -> p.hasUUID("Id") && p.getUUID("Id").equals(id))
+            .findFirst().orElseGet(CompoundTag::new);
+    }
+
     static Delivery delivery(ServerLevel level, UUID owner, UUID projectId, UUID worker, BlockPos dock, BlockPos target) {
         var player = online(level, owner);
         if (player == null || player.level() != level) return null;
-        var project = current(player);
+        var project = deliveryProject(player, projectId);
         var entry = contract(project.getString("Plan"));
         if (entry == null || entry.cargo.isEmpty() || project.getInt("Version") != VillageSchematics.version()
                 || !here(player, project) || !project.hasUUID("Worker")
@@ -467,7 +477,7 @@ final class VillageIndustry {
         var order = delivery(level, owner, projectId, worker, dock, port);
         if (order == null || amount <= 0) return;
         var player = online(level, owner);
-        var project = current(player);
+        var project = deliveryProject(player, projectId);
         int total = Math.min(DELIVERY, project.getInt("Delivered") + amount);
         project.putInt("Delivered", total);
         Copperline.say(player, "Village cargo received · " + total + "/" + DELIVERY + ".");
@@ -502,6 +512,7 @@ final class VillageIndustry {
             .then(Commands.literal("inspect").executes(ctx -> inspect(ctx.getSource().getPlayerOrException())))
             .then(Commands.literal("cancel").executes(ctx -> {
                 var player = ctx.getSource().getPlayerOrException();
+                if (!active(player)) return VillageProjects.list(player);
                 VillageCommissions.ledger(player).remove(ACTIVE);
                 Copperline.say(player, "Industrial commission canceled. A worker carrying stock returns it to the dock.");
                 return 1;

@@ -754,7 +754,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         var ws=resolveWorkstation();
         if (construction != null && level.getGameTime() % 10 == 0
                 && level.getPlayerByUUID(construction.owner()) instanceof ServerPlayer owner
-                && !construction.current(Blueprints.active(VillageCommissions.ledger(owner)))) {
+                && !construction.current(construction.plot(owner))) {
             construction = null;
             setChanged();
         }

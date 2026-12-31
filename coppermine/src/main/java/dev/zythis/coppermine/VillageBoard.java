@@ -1,13 +1,16 @@
 package dev.zythis.coppermine;
 
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.UuidArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -37,10 +40,22 @@ final class VillageBoard {
 
     /** Contact is the proposed issuer or, for active work, the inspector. Placement follows the saved requester. */
     record Job(String id, String title, String type, int tier, String requester, Villager contact, String objective,
-               ItemStack parcel, List<String> rewards, Status status, List<String> notes, String progress, String placement) {}
+               ItemStack parcel, List<String> rewards, Status status, List<String> notes, String progress, String placement,
+               CompoundTag record) {}
+
+    static final int ROW_STRIDE = 1000; // Above ACCEPT + the last job index.
 
     /** A board's whole view: its settlement, or why it has none, and the jobs. */
     record Listing(String village, String label, String standing, int reputation, List<Job> jobs, String problem) {
+        // Keep the single-job buttons stable. Additional rows need distinct server tickets.
+        int offset(Job job) {
+            if (job.status != Status.ACTIVE && job.status != Status.ACCEPTED) return 0;
+            for (var row : jobs) {
+                if (row == job) return 0;
+                if (row.status == job.status) return (jobs.indexOf(job) + 1) * ROW_STRIDE;
+            }
+            return 0;
+        }
         Job find(String id) { return jobs.stream().filter(job -> job.id.equals(id)).findFirst().orElse(null); }
     }
 
@@ -156,12 +171,8 @@ final class VillageBoard {
         String standing = VillageIndustry.progress(site);
 
         var residents = issuer == null ? residents(level, board, village) : List.of(issuer);
-        var worksProject = ledger.getCompound(VillageCommissions.PROJECT);
-        var industryProject = ledger.getCompound(VillageIndustry.ACTIVE);
-        var pending = ledger.getCompound(PENDING);
         String dimension = level.dimension().location().toString();
-        var requester = pending.hasUUID("Requester") ? pending.getUUID("Requester") : null;
-        Villager anyone = null, placement = null;
+        Villager anyone = null;
         double nearest = Double.POSITIVE_INFINITY;
         for (var resident : residents) {
             double d = distance(resident, board);
@@ -169,22 +180,23 @@ final class VillageBoard {
                 anyone = resident;
                 nearest = d;
             }
-            if (requester != null && requester.equals(resident.getUUID())) placement = resident;
         }
-        if (issuer != null && placement == null && dimension.equals(pending.getString("Dimension"))
-                && village.equals(pending.getString("Village"))) placement = local(level, village, pending, "Requester");
-        // One commission at a time across both systems, as their own accept paths require.
-        String busy = !worksProject.isEmpty() ? VillageBlueprint.valueOf(worksProject.getString("Plan")).title
-            : !industryProject.isEmpty() && VillageIndustry.contract(industryProject.getString("Plan")) != null
-                ? VillageIndustry.contract(industryProject.getString("Plan")).plan().title() : "";
-        if (busy.isEmpty() && ledger.contains(Blueprints.PERSONAL)) busy = "personal build";
-        if (busy.isEmpty() && ledger.contains(MillUpgrade.KEY)) busy = "workshop upgrade";
-        if (busy.isEmpty() && !pending.isEmpty()) busy = "accepted";
         boolean canBuild = VillageCommissions.mayBuild(player);
 
+        var projects = new HashMap<String, CompoundTag>();
+        var papers = new HashMap<String, CompoundTag>();
+        VillageProjects.all(ledger).forEach(entry -> {
+            var data = entry.data();
+            if (!village.equals(data.getString("Village"))) return;
+            if (entry.pending()) papers.putIfAbsent(data.getString("Job"), data);
+            if (entry.commission()) projects.putIfAbsent(data.getString("Plan").toLowerCase(Locale.ROOT), data);
+        });
+        var empty = new CompoundTag();
         var jobs = new ArrayList<Job>();
         for (var plan : VillageBlueprint.values()) {
             String id = id(plan);
+            var worksProject = projects.getOrDefault(id, empty);
+            var pending = papers.getOrDefault(id, empty);
             var notes = new ArrayList<String>();
             String progress = "";
             Status status;
@@ -199,16 +211,15 @@ final class VillageBoard {
                     notes.add("180 village reputation (you have " + reputation + ")");
                 if (anyone == null) notes.add("An adult resident near this board");
                 status = accepted(pending, id, village, dimension) ? Status.ACCEPTED : !notes.isEmpty() ? Status.LOCKED
-                    : !busy.isEmpty() ? Status.BUSY : !canBuild ? Status.BUSY : Status.AVAILABLE;
-                if (status == Status.BUSY) notes.add(busy.isEmpty() ? "Commissions are built in survival"
-                    : "Finish or cancel your " + busy + " commission first");
+                    : !canBuild ? Status.BUSY : Status.AVAILABLE;
+                if (status == Status.BUSY) notes.add("Commissions are built in survival");
             }
             var parcel = plan.reward.get();
             var rewards = List.of(parcel.getCount() + " × " + parcel.getHoverName().getString(), "+" + plan.xp + " XP",
                 "+" + marks(player, plan.skill, plan.marks) + " " + plan.skill + " marks",
                 "+" + plan.reputation + " village reputation", "+" + plan.trust + " trust with the inspector");
             // ACCEPTED already matches this job, village and dimension. Never substitute a nearer issuer.
-            String hint = status == Status.ACCEPTED ? placementHint(placement, board, issuer != null) : "";
+            String hint = status == Status.ACCEPTED ? placementHint(requester(level, village, pending, residents, issuer), board, issuer != null) : "";
             var contact = status == Status.DONE ? null : anyone;
             if (status == Status.ACTIVE && issuer == null) {
                 var saved = dimension.equals(ledger.getString("ContactDimension")) ? local(level, village, ledger, "Contact") : null;
@@ -237,12 +248,14 @@ final class VillageBoard {
             }
             jobs.add(new Job(id, title, "Public works", plan == VillageBlueprint.DEPOT ? 2 : 1, "Any resident",
                 contact, objective, parcel, rewards,
-                status, notes, progress, hint));
+                status, notes, progress, hint, status == Status.ACCEPTED ? pending : worksProject));
         }
         var villageXp = site.getInt("VillageXp");
         int villageLevel = VillageIndustry.rank(villageXp, VillageIndustry.VILLAGE_XP);
         for (var contract : VillageIndustry.CONTRACTS) {
             String id = contract.key();
+            var industryProject = projects.getOrDefault(id, empty);
+            var pending = papers.getOrDefault(id, empty);
             var notes = new ArrayList<String>();
             String progress = "";
             var giver = residents.stream().filter(contract.role()::matches)
@@ -276,9 +289,8 @@ final class VillageBoard {
                 if (reputation < contract.reputation())
                     notes.add(contract.reputation() + " village reputation (you have " + reputation + ")");
                 status = accepted(pending, id, village, dimension) ? Status.ACCEPTED : !notes.isEmpty() ? Status.LOCKED
-                    : !busy.isEmpty() || !canBuild ? Status.BUSY : Status.AVAILABLE;
-                if (status == Status.BUSY) notes.add(busy.isEmpty() ? "Commissions are built in survival"
-                    : "Finish or cancel your " + busy + " commission first");
+                    : !canBuild ? Status.BUSY : Status.AVAILABLE;
+                if (status == Status.BUSY) notes.add("Commissions are built in survival");
             }
             var parcel = contract.parcel();
             int civic = Math.max(150, contract.xp() / 5), job = Math.max(45, contract.xp() / 16);
@@ -286,13 +298,19 @@ final class VillageBoard {
                 "+" + contract.xp() + " XP", "+" + marks(player, contract.skill(), contract.marks()) + " " + contract.skill() + " marks",
                 "+" + civic + " village XP and reputation", "+" + job + " job XP and trust for the " + contract.role().title));
             var plan = contract.plan();
-            String hint = status == Status.ACCEPTED ? placementHint(placement, board, issuer != null) : "";
+            String hint = status == Status.ACCEPTED ? placementHint(requester(level, village, pending, residents, issuer), board, issuer != null) : "";
             jobs.add(new Job(id, plan == null ? id : plan.title(), title(plan == null ? "" : plan.district()),
                 contract.villageRank(), contract.role().title,
                 status == Status.DONE ? null : giver, OBJECTIVES.getOrDefault(id, ""), parcel,
-                rewards, status, notes, progress, hint));
+                rewards, status, notes, progress, hint, status == Status.ACCEPTED ? pending : industryProject));
         }
         return new Listing(village, label, standing, reputation, jobs, "");
+    }
+
+    private static Villager requester(ServerLevel level, String village, CompoundTag pending, List<Villager> residents, Villager issuer) {
+        if (issuer != null) return local(level, village, pending, "Requester");
+        if (!pending.hasUUID("Requester")) return null;
+        return residents.stream().filter(v -> v.getUUID().equals(pending.getUUID("Requester"))).findFirst().orElse(null);
     }
 
     private static boolean accepted(CompoundTag pending, String id, String village, String dimension) {
@@ -335,24 +353,24 @@ final class VillageBoard {
         tag.putString("Standing", listing.standing());
         tag.putInt("Reputation", listing.reputation());
         var ledger = VillageCommissions.ledger(player);
-        var project = ledger.getCompound(ledger.contains(VillageCommissions.PROJECT) ? VillageCommissions.PROJECT : VillageIndustry.ACTIVE);
-        tag.putBoolean("Anchored", project.contains(Blueprints.PAPER));
-        boolean activeHere = listing.jobs().stream().anyMatch(job -> job.status() == Status.ACTIVE);
-        tag.putBoolean("Ready", activeHere && project.getBoolean("Built"));
         if (!VillageCommissions.mayBuild(player)) tag.putString("Away", "Use Survival with building access for commissions.");
-        else if (!activeHere && (!project.isEmpty() || ledger.contains(PENDING)
-                && listing.jobs().stream().noneMatch(job -> job.status() == Status.ACCEPTED)))
-            tag.putString("Away", "Return to the village where you took this job.");
-        tag.putBoolean("Consumed", project.getBoolean("Consumed"));
+        else if (listing.jobs().stream().noneMatch(j -> j.status == Status.ACTIVE || j.status == Status.ACCEPTED)
+                && VillageProjects.all(ledger).anyMatch(e -> e.commission() || e.pending()))
+            tag.putString("Away", "Return to the village where you took the job.");
         var jobs = new ListTag();
         for (var job : listing.jobs()) {
             var entry = new CompoundTag();
+            entry.putInt("Offset", listing.offset(job));
             entry.putString("Id", job.id());
             entry.putString("Title", job.title());
             entry.putString("Type", job.type());
             entry.putInt("Tier", job.tier());
             entry.putString("Requester", job.requester());
             if (job.status() == Status.ACTIVE) {
+                var project = job.record();
+                entry.putBoolean("Anchored", project.contains(Blueprints.PAPER));
+                entry.putBoolean("Ready", project.getBoolean("Built"));
+                entry.putBoolean("Consumed", project.getBoolean("Consumed"));
                 var inspector = job.contact();
                 if (inspector != null) entry.putString("Inspector", "Trust goes to " + inspector.getName().getString()
                     + " at " + inspector.blockPosition().toShortString() + ".");
@@ -412,14 +430,11 @@ final class VillageBoard {
         }
         var ledger = VillageCommissions.ledger(player);
         String dimension = player.level().dimension().location().toString();
-        if (!VillageCommissions.mayBuild(player) || Blueprints.occupied(ledger)) {
-            Copperline.say(player, "Finish or recover the current plan first.");
-            return false;
-        }
+        if (!VillageCommissions.mayBuild(player) || !VillageProjects.job(ledger, listing.village(), id, false).isEmpty()) return false;
         var pending = new CompoundTag();
         pending.putString("Job", id);
-        // Reissuing an older job must keep its drawing, even if the resident changes.
-        var prior = ledger.getCompound(PENDING);
+        // Only an equivalent job at this settlement can replace this paper.
+        var prior = VillageProjects.job(ledger, listing.village(), id, true);
         var plan = works(id);
         if (plan != null && plan.secondLayout()
                 && (!id.equals(prior.getString("Job")) || prior.getInt("LayoutVersion") == 2))
@@ -428,10 +443,11 @@ final class VillageBoard {
         pending.putString("Dimension", dimension);
         pending.putUUID("Requester", job.contact().getUUID());
         pending.putLong("Board", board.asLong());
-        if (!Blueprints.issue(player, pending, job.title())) return false;
+        if (!Blueprints.issue(player, prior, pending, job.title())) return false;
+        if (!prior.isEmpty()) VillageProjects.remove(ledger, prior);
         ledger.putUUID("Contact", job.contact().getUUID());
         ledger.putString("ContactDimension", dimension);
-        ledger.put(PENDING, pending);
+        VillageProjects.select(ledger, PENDING, pending);
         Copperline.say(player, job.title() + " · Take the blueprint near " + where(job.contact(), board)
             + ". Face into your plot and use it on the ground corner.");
         return true;
@@ -445,12 +461,13 @@ final class VillageBoard {
 
     static int start(ServerPlayer player, BlockPos ground, Direction direction, ItemStack sheet) {
         var ledger = VillageCommissions.ledger(player);
-        var pending = ledger.getCompound(PENDING);
+        var copy = Blueprints.copy(sheet, player.getUUID());
+        var pending = copy == null ? ledger.getCompound(PENDING) : VillageProjects.byCopy(ledger, copy, true);
         if (pending.isEmpty()) {
             Copperline.say(player, "Accept a job at a village noticeboard first.");
             return 0;
         }
-        if (!pending.getString("Dimension").equals(player.level().dimension().location().toString())
+        if (!pending.hasUUID("Requester") || !pending.getString("Dimension").equals(player.level().dimension().location().toString())
                 || !(player.serverLevel().getEntity(pending.getUUID("Requester")) instanceof Villager contact) || !contact.isAlive()) {
             Copperline.say(player, "Your contact for this job isn't nearby. Go back to the village, or accept the job again at its noticeboard.");
             return 0;
@@ -474,7 +491,7 @@ final class VillageBoard {
         var plan = works(id);
         var contract = plan == null ? VillageIndustry.contract(id) : null;
         if (plan == null && contract == null) {
-            ledger.remove(PENDING);
+            VillageProjects.remove(ledger, pending);
             return 0;
         }
         int range = plan == null ? 48 : VillageCommissions.REACH;
@@ -485,18 +502,21 @@ final class VillageBoard {
                 return 0;
             }
         }
-        int started = plan != null ? VillageCommissions.acceptAt(player, plan, ground.above(), direction)
-            : VillageIndustry.acceptAt(player, contract, ground, direction);
+        int started = plan != null ? VillageCommissions.acceptAt(player, plan, ground.above(), direction, pending)
+            : VillageIndustry.acceptAt(player, contract, ground, direction, pending);
         if (started > 0) {
+            VillageProjects.remove(ledger, pending);
             if (paper) Blueprints.anchor(player, ledger.getCompound(plan != null ? VillageCommissions.PROJECT : VillageIndustry.ACTIVE), pending, sheet);
-            ledger.remove(PENDING);
         }
         return started;
     }
 
     static int cancel(ServerPlayer player) {
         var ledger = VillageCommissions.ledger(player);
-        if (ledger.getCompound(PENDING).isEmpty()) return 0;
+        if (ledger.getCompound(PENDING).isEmpty()) {
+            VillageProjects.list(player);
+            return 0;
+        }
         var sheet = Blueprints.find(player, ledger.getCompound(PENDING));
         if (!sheet.isEmpty()) sheet.shrink(1);
         ledger.remove(PENDING);
@@ -508,7 +528,17 @@ final class VillageBoard {
         var take = Commands.literal("take");
         for (var id : ids()) take.then(Commands.literal(id).executes(ctx -> request(ctx.getSource().getPlayerOrException(), id)));
         return Commands.literal("board").then(take)
-            .then(Commands.literal("recover").executes(ctx -> Blueprints.recover(ctx.getSource().getPlayerOrException())))
+            .then(Commands.literal("projects").executes(ctx -> VillageProjects.list(ctx.getSource().getPlayerOrException()))
+                .then(Commands.argument("page", IntegerArgumentType.integer(1))
+                    .executes(ctx -> VillageProjects.list(ctx.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(ctx, "page")))))
+            .then(Commands.literal("focus").then(Commands.argument("project", UuidArgument.uuid())
+                .executes(ctx -> VillageProjects.focus(ctx.getSource().getPlayerOrException(), UuidArgument.getUuid(ctx, "project")) ? 1 : 0)))
+            .then(Commands.literal("recover").executes(ctx -> Blueprints.recover(ctx.getSource().getPlayerOrException()))
+                .then(Commands.argument("project", UuidArgument.uuid()).executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    var entry = VillageProjects.find(VillageCommissions.ledger(player), UuidArgument.getUuid(ctx, "project"));
+                    return entry == null ? 0 : Blueprints.recover(player, entry.data());
+                })))
             .then(Commands.literal("start").executes(ctx -> start(ctx.getSource().getPlayerOrException())))
             .then(Commands.literal("cancel").executes(ctx -> cancel(ctx.getSource().getPlayerOrException())));
     }

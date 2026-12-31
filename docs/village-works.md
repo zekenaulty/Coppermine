@@ -96,7 +96,7 @@ Each completed workshop has its own ID, retained through sheet recovery. The dim
 
 Use the entrance plaque empty-handed, or choose **Buildings** on the Village Noticeboard. The [same building](workshop-tiers.md#take-one-tier-at-a-time) opens from the original machine with an Omni-Tool in Smart mode. A plain book also works. The written island guide does not. See the [Sky Island wheel bill and floor feeding instructions](workshop-tiers.md#ii--replace-the-crank).
 
-At your inspected milling house or completed personal copy, **Shift + right-click the original Millstone with your Omni-Tool**. The eight characters at the top identify this mill. The same click reads the mill lessons. Check chat after closing the guide. You need Survival building access to the whole existing lot, in a world where water stays. Finish or set aside any other active blueprint first.
+At your inspected milling house or completed personal copy, **Shift + right-click the original Millstone with your Omni-Tool**. The eight characters at the top identify this mill. The same click reads the mill lessons. Check chat after closing the guide. You need Survival building access to the whole existing lot, in a world where water stays. Other projects can stay in progress on separate lots.
 
 Select **Upgrades** and **Plan and bill** to browse without taking a job slot. The plan looks down from above, entrance at the bottom. Use the arrows for floor through roof. Hover a square for its position and the part it needs. **This layer** narrows the bill. Choose **Start upgrade** to begin. In **Active guide**, **Guide layer** projects only that level in the world. **Guide all** shows every remaining change. Back closes the guide without canceling.
 
@@ -139,7 +139,7 @@ Keep the stock wheel or [upgrade the drive](workshop-tiers.md#upgrade-the-drive)
 
 Shift + right-click the Millstone with your Omni-Tool again. When **Ready** appears, choose **Finish** while the drive is still running. Only this mill advances to stage II. The building ID, lot, entrance, drive position and commission history stay attached. No new job reward is paid. The Millwright's Ledger still has its own requirements for compact mills.
 
-You can save mid-build. Reopen the guide to see what remains. **Cancel** leaves every block and item in place and discards the guide. If you cannot reach the millstone, use `/coppermine village board recover`. Reopen upgrades with your Omni-Tool. A canceled guide never releases the workshop's lot.
+You can save mid-build. Reopen the guide to see what remains. **Cancel** leaves every block and item in place and discards the guide. If you cannot reach the millstone, use `/coppermine village board recover`. With multiple projects, check the coordinates and choose **Cancel upgrade** on the correct entry. Reopen upgrades with your Omni-Tool. A canceled guide never releases the workshop's lot.
 
 ## The village noticeboard
 
@@ -157,12 +157,16 @@ The two views share your job. A resident can offer public work and contracts for
 - **Status.**
   - *Open:* you can take it now.
   - *Locked:* the notice names everything still missing, such as a village level, a specialist who doesn't live here yet, a specialist's job level or your reputation.
-  - *Waiting:* you already have another commission open.
+  - *Waiting:* you need Survival building access.
   - *Accepted*, *Active* (with its plot and progress) or *Done.*
 
 Filter the notices by tier, kind and status. Scroll the list, and the chosen notice, with the mouse wheel. Hover over a locked notice to see what it needs.
 
-**Accept** gives you one blueprint. The board remembers the requester. **Replace lost** invalidates the previous sheet. **Set aside** cancels the accepted job. You may have one anchored plan at a time.
+**Accept** gives you one blueprint. The board remembers the requester. **Replace lost** invalidates the previous sheet. **Set aside** cancels the accepted job. You can accept different jobs and work on separate plots at the same time.
+
+To switch guides, open the Noticeboard and choose **Buildings → Projects**. Check the name, coordinates and dimension, then choose **Focus**. You can also open an upgrade at its machine or plaque. Holding a different sheet previews it until you put it away. Switching guides keeps your other projects, materials and crew assignments in place.
+
+Away from the board, use `/coppermine village board projects`. Click **Focus** to resume a project. Choose **Recover blueprint** only to take an unfinished sheet back. With several projects, `/coppermine village board recover` lists them for you to choose. Inspect and collect each finished commission on its own notice.
 
 To read the board again, **select an empty hotbar slot** first. Using a blueprint on the board can anchor the plan there. If that happens, leave one inventory slot free, open the board empty-handed and choose **Recover** on the active job. The same sheet returns to your inventory while the board stays open.
 
