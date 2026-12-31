@@ -1,0 +1,105 @@
+package dev.zythis.coppermine;
+import java.nio.file.*;
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.item.*;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.server.level.*;
+import net.minecraft.world.phys.BlockHitResult;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.processing.basin.BasinBlockEntity;
+import net.neoforged.neoforge.items.*;
+import static dev.zythis.coppermine.SolarThermalContent.*;
+@net.neoforged.fml.common.EventBusSubscriber(modid="coppermine")
+public final class CoverDemo {
+ static String last="";
+ static final Path command=Path.of("view.txt"),home=Path.of("ground.txt"),trace=Path.of("observed.txt");
+ static String stock(IItemHandler a){
+    String s="";for(int i=0;i<a.getSlots();i++)if(!a.getStackInSlot(i).isEmpty())s+=a.getStackInSlot(i)+",";
+    return s;
+ }
+ static void install(ServerLevel l, WorkshopLot lot, WorkshopPlan plan) {
+    var cells=plan.oriented(lot).stream().sorted(Comparator.comparingInt(c->c.offset().getY())).toList();
+    for(var c:cells)if(!c.clearance()&&c.symbol()!='U'){
+       var pos=lot.ground().offset(c.offset());
+       if(!pos.equals(lot.local(0,0,2))&&!pos.equals(lot.local(1,0,2)))l.setBlockAndUpdate(pos,c.sample());
+    }
+    for(var c:cells)if(c.symbol()=='U')l.setBlockAndUpdate(lot.ground().offset(c.offset()),c.sample());
+ }
+ @net.neoforged.bus.api.SubscribeEvent public static void tick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) throws Exception {
+    if(e.getServer().isDedicatedServer()||e.getServer().getTickCount()%4!=0||!Files.exists(command))return;
+    var players=e.getServer().getPlayerList().getPlayers();if(players.size()!=1)return;
+    var p=players.getFirst();var l=p.serverLevel();var v=Files.readString(command).strip();
+    if(v.isEmpty()||v.equals(last))return;last=v;String[] a=v.split(" ");String op=a[0];
+    boolean press=a.length>1&&a[1].equals("p");
+    if(op.equals("stage")&&!Files.exists(home)) Files.writeString(home,""+p.blockPosition().below().west(2).south(3).asLong());
+    if(!Files.exists(home))return;
+    var origin=BlockPos.of(Long.parseLong(Files.readString(home)));
+    var family=press?VillageBlueprint.PRESS_HOUSE:VillageBlueprint.MIX_HOUSE;
+    var lot=WorkshopLot.of(family,press?origin.south(12):origin,Direction.SOUTH);
+    var plan=WorkshopPlan.of(family,2,"water");
+    var pipe=lot.local(0,0,2);var at=lot.local(1,0,2);
+    if(op.equals("stage")&&l.getBlockEntity(at)==null){
+      l.setDayTime(5700);l.setWeatherParameters(60000,0,false,false);
+      l.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DAYLIGHT).set(false,e.getServer());
+      install(l,lot,plan);
+      l.setBlockAndUpdate(at,SOLAR_RECEIVER.get().defaultBlockState());
+      l.setBlockAndUpdate(at.above(),AllBlocks.BASIN.getDefaultState());
+      ((SolarHeatReceiverEntity)l.getBlockEntity(at)).setOwner(p.getUUID());
+      for(int i=0;i<3;i++)l.setBlockAndUpdate(pipe.east(i),CONDUIT.get().defaultBlockState());
+      for(int i=3;i<=5;i++)for(int z=-1;z<=1;z++)l.setBlockAndUpdate(pipe.east(i).south(z),SOLAR_PANEL.get().defaultBlockState());
+      p.setGameMode(GameType.SURVIVAL);
+      if(!press){
+        p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(COVER_TOOL.get()));
+        p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(Items.GLASS));
+        p.getInventory().setItem(9,new ItemStack(Items.STONE_BRICKS,4));
+        p.getInventory().setItem(10,new ItemStack(Items.DIRT,1));
+      }
+    }
+    if(op.equals("hand")){
+       int n=Integer.parseInt(a[2]);var old=p.getOffhandItem();
+       p.setItemInHand(InteractionHand.OFF_HAND,p.getInventory().getItem(n));p.getInventory().setItem(n,old);
+    }
+    if(op.equals("pose")){
+       p.teleportTo(l,pipe.getX()+Double.parseDouble(a[2]),pipe.getY()+1,pipe.getZ()+Double.parseDouble(a[3]),Float.parseFloat(a[4]),Float.parseFloat(a[5]));
+    }
+    if(op.equals("away"))p.teleportTo(l,origin.getX()+500,origin.getY()+1,origin.getZ(),0,0);
+    if(op.equals("upgrade")||op.equals("tier3"))plan=WorkshopPlan.of(family,3,"automatic");
+    if(op.equals("upgrade"))for(var c:plan.oriented(lot)){
+       var pos=lot.ground().offset(c.offset());
+       if(!c.matches(l,pos)&&l.isEmptyBlock(pos)&&!c.clearance())l.setBlockAndUpdate(pos,c.sample());
+    }
+    if(op.equals("cold"))l.setBlockAndUpdate(at.below(),Blocks.REDSTONE_BLOCK.defaultBlockState());
+    if(op.equals("resume"))l.setBlockAndUpdate(at.below(),Blocks.DIRT.defaultBlockState());
+    var motor=WorkshopPlan.anchor(lot,family);
+    if(op.equals("register") && MillUpgrade.registered(l,motor).isEmpty()) {
+       if(!plan.ready(l,lot))throw new IllegalStateException("wrong assembly");
+       lot.record(p,family,new net.minecraft.nbt.CompoundTag(),"");
+       p.getInventory().setItem(8,new ItemStack(Items.BOOK));
+    }
+    if(op.equals("guide")){
+       var data=MillUpgrade.open(p,motor);
+       var rows=data.getList("Cells",10);
+       for(int i=0;i<rows.size();i++){
+          var row=rows.getCompound(i);
+          if(row.getInt("X")==0&&row.getInt("Y")==0&&row.getInt("Z")==2)
+             Files.writeString(trace,"guide "+l.getGameTime()+" active "+data.getBoolean("Active")+" ready "+data.getBoolean("Ready")+" "+row+"\n",StandardOpenOption.CREATE,StandardOpenOption.APPEND);
+       }
+    }
+    String record=v+" "+l.getGameTime()+" "+p.gameMode.getGameModeForPlayer()+" ground "+p.onGround()+" feet "+p.blockPosition().toShortString()+" loaded "+l.hasChunkAt(pipe);
+    if(l.hasChunkAt(pipe)&&l.getBlockEntity(at) instanceof SolarHeatReceiverEntity heater&&l.getBlockEntity(at.above()) instanceof BasinBlockEntity basin){
+       if(op.equals("feed")){
+          Item[] batch=press?new Item[]{Items.COBBLESTONE,Items.COBBLESTONE,Items.REDSTONE,net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("coppermine:coal_dust"))}:new Item[]{Items.COPPER_INGOT,AllItems.ZINC_INGOT.get()};
+          for(var i:batch)ItemHandlerHelper.insertItemStacked(basin.getInputInventory(),new ItemStack(i),false);
+       }
+       var hit=(BlockHitResult)p.pick(5,1,false);
+       var inv=p.getInventory();
+       record+=" stage "+MillUpgrade.registered(l,motor).getInt("Stage")+" hit "+hit.getBlockPos().subtract(pipe).toShortString()+" "+hit.getDirection()+" pos "+pipe.toShortString()+" cover "+ConduitFacade.at(l,pipe)+" heat "+heater.heatLevel()+" drive "+((KineticBlockEntity)l.getBlockEntity(at.above(3))).getSpeed()+" layout ["+plan.issue(l,lot)+"]"+" in "+stock(basin.getInputInventory())+" out "+stock(basin.getOutputInventory())+" full "+l.getBlockState(pipe).isCollisionShapeFullBlock(l,pipe)+" hands "+p.getMainHandItem()+" / "+p.getOffhandItem()+" wear "+p.getMainHandItem().getDamageValue()+" inv masonry "+inv.countItem(Items.STONE_BRICKS)+" dirt "+inv.countItem(Items.DIRT)+" glass "+inv.countItem(Items.GLASS)+" links "+l.getBlockState(pipe);
+    }
+    Files.writeString(trace,record+"\n",StandardOpenOption.CREATE,StandardOpenOption.APPEND);
+ }
+}
