@@ -48,8 +48,8 @@ import production_benchmark as benchmark
 # #887 adds 33 workshop drive and four gearbox checks.
 # #810 adds three two-workshop casing and independent supply checks.
 # #890 covers five Pavilion plan checks and one Artisan build.
-# #834 adds ten conduit reconnect checks.
-MIN_REQUIRED = 2480
+# #834 adds thirteen conduit reconnect checks.
+MIN_REQUIRED = 2483
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

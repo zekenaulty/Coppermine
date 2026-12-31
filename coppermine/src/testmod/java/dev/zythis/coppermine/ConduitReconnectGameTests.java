@@ -22,13 +22,17 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -151,6 +155,19 @@ public final class ConduitReconnectGameTests {
             expectLink(h, left, Direction.EAST, true, when + " hub click");
             h.assertTrue(at(h, A).transparent() != clear && at(h, B.east()).transparent() != clear, when + " hub click left the casing alone");
         }
+        // An old attempt to reopen the gap could have set a newer casing on only one half.
+        var omni = OmniToolGameTests.fresh();
+        shiftClick(h, player, omni, left, SOUTH_EYE, EAST_ARM, Direction.SOUTH);
+        shiftClick(h, player, omni, left, HUB_EYE, HUB, Direction.SOUTH);
+        var selected = at(h, A).transparent();
+        long revision = at(h, A).displayRevision();
+        h.assertTrue(selected != at(h, B).transparent(), "setup did not split casing preferences");
+        reload(h, left, right);
+        shiftClick(h, player, omni, right, B_CAP_EYE, B_CAP, Direction.WEST);
+        expectLink(h, left, Direction.EAST, true, "old split");
+        for (var local : List.of(A, B))
+            h.assertTrue(at(h, local).transparent() == selected && at(h, local).displayRevision() == revision,
+                    "reopening chose a new casing instead of retaining the last choice");
         h.succeed();
     }
 
@@ -403,6 +420,101 @@ public final class ConduitReconnectGameTests {
                 shiftClick(h, player, omni, pos, BLOCKED_CAP_EYE, BLOCKED_CAP, Direction.EAST);
             }).thenWaitUntil(() -> h.assertTrue(shaft.getSpeed() == 32 && from.isEmpty() && to.countItem(Items.APPLE) == 4,
                 "machine arms did not resume")).thenSucceed();
+    }
+
+    // Drive the same real arm and end hits with each tool. Check the receiver as well as the visible arm.
+    private static void checkRoute(GameTestHelper h, CopperlineConduitEntity node, Runnable whileClosed, Runnable afterOpen) {
+        var pos = node.getBlockPos();
+        var level = h.getLevel();
+        var player = player(h, pos);
+        node.portsChanged();
+        level.setBlockAndUpdate(pos, SolarThermalContent.CONDUIT.get().computeArms(level, pos, node.getBlockState()));
+        settle(h);
+        boolean clear = node.transparent();
+        for (var kind : TOOLS) {
+            var tool = kind.get();
+            // A successful delivery advances the saved round-robin cursor between tools.
+            var ports = node.saveWithoutMetadata(level.registryAccess()).getCompound("Ports").copy();
+            expectMachine(h, node, true, clear, "initial arm");
+            shiftClick(h, player, tool, pos, SOUTH_EYE, EAST_ARM, Direction.SOUTH);
+            expectMachine(h, node, false, clear, "closed arm");
+            whileClosed.run();
+            shiftClick(h, player, tool, pos, BLOCKED_CAP_EYE, BLOCKED_CAP, Direction.EAST);
+            expectMachine(h, node, true, clear, "open arm");
+            h.assertTrue(ports.equals(node.saveWithoutMetadata(level.registryAccess()).getCompound("Ports")),
+                    "reopening edited the route");
+            afterOpen.run();
+        }
+    }
+
+    @GameTest(template = "test_room", batch = "conduit_reconnect")
+    public static void reconnectRestoresTheFluidTank(GameTestHelper h) {
+        var node = place(h, A);
+        var level = h.getLevel();
+        var pos = node.getBlockPos();
+        var source = ConduitTestEndpoint.place(level, pos.west(), 1, 1).tanks[0];
+        level.setBlockAndUpdate(pos.east(), AllBlocks.FLUID_TANK.getDefaultState());
+        var tank = level.getCapability(Capabilities.FluidHandler.BLOCK, pos.east(), Direction.WEST);
+        var pull = node.port(ConduitDomain.FLUID, Direction.WEST);
+        pull.extract = true;
+        node.port(ConduitDomain.FLUID, Direction.EAST).insert = true;
+        int amount = 100;
+        checkRoute(h, node, () -> {
+            source.setFluid(new FluidStack(Fluids.WATER, amount));
+            int before = tank.getFluidInTank(0).getAmount();
+            ConduitTransfer.fluids(level, node, Direction.WEST, pull);
+            h.assertTrue(source.getFluidAmount() == amount && tank.getFluidInTank(0).getAmount() == before,
+                    "closed tank accepted a delivery");
+        }, () -> {
+            int before = tank.getFluidInTank(0).getAmount();
+            ConduitTransfer.fluids(level, node, Direction.WEST, pull);
+            var received = tank.getFluidInTank(0);
+            h.assertTrue(source.isEmpty() && received.is(Fluids.WATER) && received.getAmount() == before + amount,
+                    "reopened tank did not receive its water exactly once");
+        });
+        pull.extract = false;
+        node.portsChanged();
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "conduit_reconnect")
+    public static void reconnectRestoresAnEnergyCapability(GameTestHelper h) {
+        var level = h.getLevel();
+        var node = place(h, A);
+        var pos = node.getBlockPos();
+        // No native conduit connection on this receiver. The energy capability alone supplies the arm.
+        var sink = ConduitTestEndpoint.place(level, pos.east(), 1, 1).energy;
+        node.port(ConduitDomain.ENERGY, Direction.EAST).insert = true;
+        checkRoute(h, node, () -> {
+            int before = sink.getEnergyStored();
+            h.assertTrue(FeNetwork.push(level, pos, 20, false) == 0 && sink.getEnergyStored() == before, "closed FE delivery");
+        }, () -> {
+            int before = sink.getEnergyStored();
+            h.assertTrue(FeNetwork.push(level, pos, 20, false) == 20 && sink.getEnergyStored() == before + 20,
+                    "reopened face lost or duplicated energy");
+        });
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "conduit_reconnect")
+    public static void reconnectRestoresOnlyTheConfiguredSignal(GameTestHelper h) {
+        var node = place(h, A);
+        h.setBlock(B, Blocks.REDSTONE_LAMP);
+        var output = node.port(ConduitDomain.REDSTONE, Direction.EAST);
+        output.insert = true;
+        output.insertChannel = 6;
+        var channels = new int[16];
+        channels[0] = 15;
+        channels[6] = 9;
+        checkRoute(h, node, () -> {
+            node.emitChannels(channels);
+            h.assertTrue(node.emit(Direction.EAST) == 0, "closed face emitted redstone");
+        }, () -> {
+            node.emitChannels(channels);
+            h.assertTrue(node.emit(Direction.EAST) == 9 && h.getBlockState(B).getValue(RedstoneLampBlock.LIT),
+                    "reopened lamp face lost its selected channel");
+        });
+        h.succeed();
     }
 
     @GameTest(template = "works_lot", batch = "conduit_reconnect_claim")
