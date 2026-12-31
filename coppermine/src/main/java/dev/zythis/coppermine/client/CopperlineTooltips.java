@@ -3,15 +3,12 @@ package dev.zythis.coppermine.client;
 import dev.zythis.coppermine.EquipmentContent;
 import dev.zythis.coppermine.EquipmentGuide;
 import dev.zythis.coppermine.EquipmentProgress;
-import dev.zythis.coppermine.FlintlockContent;
-import dev.zythis.coppermine.Metalwork;
 import dev.zythis.coppermine.OmniAttachments;
 import dev.zythis.coppermine.OmniMaintenance;
 import dev.zythis.coppermine.PistolProgression;
 import dev.zythis.coppermine.ToolmakingContent;
 import dev.zythis.coppermine.GardenContent;
 import dev.zythis.coppermine.GardenPotEntity;
-import dev.zythis.coppermine.OmniMaterial;
 import dev.zythis.coppermine.OmniTool;
 import dev.zythis.coppermine.OmniTreatment;
 import dev.zythis.coppermine.PackedContents;
@@ -129,21 +126,11 @@ public final class CopperlineTooltips {
     }
 
     static void material(ItemStack s,List<Component> lines){
-        var payment=Metalwork.payment(s);if(payment==null)return;
-        var m=OmniMaterial.of(payment.item());
-        lines.add(Component.literal("Invest • Omni-Tool, Clockwork armor, flintlock").withStyle(style->style.withColor(m.color())));
-        if(!Screen.hasShiftDown()){hint(lines,"shift");return;}
-        lines.add(Component.literal(EquipmentGuide.source(m)).withStyle(ChatFormatting.GOLD));
-        var omni=EquipmentGuide.material(s,new ItemStack(ToolmakingContent.OMNI_TOOL.get()));
-        omni.forEach(line->lines.add(line.copy().withStyle(ChatFormatting.GRAY)));
-        for(var sample:List.of(new ItemStack(EquipmentContent.CHEST.get()),new ItemStack(FlintlockContent.PISTOL.get()))){
-            var info=EquipmentGuide.material(s,sample);
-            if(!info.getFirst().equals(omni.getFirst()))lines.add(info.getFirst().copy().withStyle(ChatFormatting.GOLD));
-            int start=payment.value()>1?3:2;
-            for(var line:info.subList(start,info.size()))lines.add(line.copy().withStyle(ChatFormatting.AQUA));
-        }
-        lines.add(Component.literal("Armor • Per material   Flintlock • 16").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.literal("Hold Shift to preview a batch. Shift-click to buy it.").withStyle(ChatFormatting.GRAY));
+        boolean details=Screen.hasShiftDown();
+        var info=EquipmentGuide.materialHover(s,details);
+        if(info.isEmpty())return;
+        lines.addAll(info);
+        if(!details)hint(lines,"shift");
     }
 
     static void treatment(ItemStack s,List<Component> lines){

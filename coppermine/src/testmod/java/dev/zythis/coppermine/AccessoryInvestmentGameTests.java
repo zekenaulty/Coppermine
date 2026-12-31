@@ -88,8 +88,32 @@ public final class AccessoryInvestmentGameTests {
         h.succeed();
     }
 
+    private static void paymentHover(GameTestHelper h){
+        for(boolean details:new boolean[]{false,true}){
+            for(Item item:List.of(Items.IRON_INGOT,Items.IRON_BLOCK)){
+                var lines=EquipmentGuide.materialHover(new ItemStack(item),details).stream().map(Component::getString).toList();
+                String hover=String.join("\n",lines);
+                for(String name:List.of("Omni-Tool","Clockwork armor","Flintlock","Shotgun","Rotor Harness","Spring Anklet","Survey Lens","Equipment"))
+                    h.assertTrue(hover.contains(name),item+" missing "+name);
+                h.assertTrue(!hover.contains("16")&&!hover.contains("/32"),"stale shared limit");
+                if(details)h.assertTrue(hover.contains("1 block = 9 items")==(item==Items.IRON_BLOCK)
+                    &&hover.contains("Omni-Tool • +15 durability")&&hover.contains("+0.25 armor")&&hover.contains("+0.25 damage")
+                    &&lines.get(lines.indexOf("Rotor Harness, Spring Anklet, Survey Lens")+1).strip().equals("+30 durability"),
+                    "payment conversion or first gains changed");
+            }
+            var gold=EquipmentGuide.materialHover(new ItemStack(Items.GOLD_INGOT),details).toString();
+            h.assertTrue(gold.contains("No accessory gain")&&!gold.contains("Harness"),"gold offered to accessories");
+        }
+        var bronze=new ItemStack(AdvancedWorksGameTests.item("coppermine:bronze_ingot"));
+        h.assertTrue(EquipmentGuide.materialHover(bronze,true).toString().contains("Core rank • Armor & accessories 2 • Guns 3"),
+            "different core ranks lost");
+        h.assertTrue(EquipmentGuide.materialHover(new ItemStack(Items.NETHERITE_INGOT),true).toString().contains("1 unit (1 item)"),
+            "single-unit core cost lost");
+    }
+
     @GameTest(template="test_room",batch="accessory_investment")
     public static void bothOrdersReachTheLastRoundedGainAndThenSwitch(GameTestHelper h){
+        paymentHover(h);
         for(var item:accessories())for(boolean copperFirst:new boolean[]{true,false}){
             var piece=new ItemStack(item);
             var untouched=piece.copy();

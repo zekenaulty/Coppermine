@@ -57,25 +57,63 @@ public final class EquipmentGuide {
         if(input.is(com.simibubi.create.AllItems.WRENCH.get()))return "Engineering • Building "+CopperlineConfig.engineeringRank();
         return "";
     }
+    /** A payment alone has no piece history. Show starting gains and leave the quote to Equipment. */
+    public static List<Component> materialHover(ItemStack input,boolean details){
+        var payment=Metalwork.payment(input);
+        if(payment==null)return List.of();
+        var m=OmniMaterial.of(payment.item());
+        var lines=new ArrayList<Component>();
+        var core=m.core().filter(c->c.units()>0&&c.tier()>0&&ArmorInvestments.reachable(c));
+        boolean accessory=m.durability()>0||core.isPresent();
+        String pieces=accessory?"Rotor Harness, Spring Anklet, Survey Lens":"No accessory gain";
+        if(!details){
+            lines.add(Component.literal("Invest • Omni-Tool, Clockwork armor").withStyle(ChatFormatting.GOLD));
+            lines.add(Component.literal("Flintlock and Shotgun").withStyle(ChatFormatting.AQUA));
+            lines.add(Component.literal(pieces).withStyle(accessory?ChatFormatting.AQUA:ChatFormatting.GRAY));
+        }else{
+            lines.add(Component.literal(source(m)).withStyle(ChatFormatting.GOLD));
+            lines.add(Component.literal("First gains per metal and piece").withStyle(ChatFormatting.AQUA));
+            for(var line:material(input,new ItemStack(ToolmakingContent.OMNI_TOOL.get()),true))
+                lines.add(line.copy().withStyle(ChatFormatting.GRAY));
+            lines.add(Component.literal("Clockwork armor • "+gains(m,1,false,false)).withStyle(ChatFormatting.AQUA));
+            lines.add(Component.literal("Flintlock and Shotgun • "+gains(m,1,false,true)).withStyle(ChatFormatting.AQUA));
+            lines.add(Component.literal(pieces).withStyle(accessory?ChatFormatting.GREEN:ChatFormatting.GRAY));
+            if(accessory)lines.add(Component.literal(m.durability()>0?"  +"+num(2*m.durability())+" durability":"  Core progress only")
+                .withStyle(ChatFormatting.GREEN));
+            core.ifPresent(c->lines.add(Component.literal("Core rank • Armor & accessories "+(c.tier()*2)
+                +" • Guns "+PistolProgression.coreRank(payment.item())).withStyle(ChatFormatting.GRAY)));
+            lines.add(Component.literal("Batch • Shift to see, Shift-click to buy").withStyle(ChatFormatting.GRAY));
+        }
+        lines.add(Component.literal("Equipment • Cost, gain or refusal").withStyle(ChatFormatting.GOLD));
+        return lines;
+    }
     public static List<Component> material(ItemStack input,ItemStack gear){
+        return material(input,gear,false);
+    }
+    private static List<Component> material(ItemStack input,ItemStack gear,boolean compact){
         var payment=Metalwork.payment(input);
         var m=OmniMaterial.of(payment.item());
         boolean omni=OmniTool.is(gear),pistol=PistolProgression.is(gear);
         var lines=new ArrayList<Component>();
         String station=ToolmakingMenu.requiresModule(gear,input,true)?" • Toolmaking Module":"";
-        lines.add(Component.literal("Project Table → Equipment"+station));
+        lines.add(Component.literal((compact?"Project Table":"Project Table → Equipment")+station));
         if(payment.value()>1)lines.add(Component.literal("1 block = "+String.format(java.util.Locale.US,"%,d",payment.value())+" items • Excess returned"));
         lines.add(Component.literal("Unit costs "+Metalwork.cost(0)+", "+Metalwork.cost(1)+", "+Metalwork.cost(2)+", "+Metalwork.cost(3)+"… • Repeats "+Metalwork.falloffPercent()+"%"));
         if(gear.getItem() instanceof EquipmentContent.GearItem)
             lines.add(Component.literal("Accessory • "+(m.durability()>0?"+"+num(2*m.durability())+" durability":"No durability gain")));
-        else lines.add(Component.literal((omni?"Omni":pistol?"Flintlock":"Armor")+" • "+gains(m,1,omni,pistol)));
+        else{
+            String label=omni?(compact?"Omni-Tool":"Omni"):pistol?"Flintlock":"Armor";
+            lines.add(Component.literal(label+" • "+gains(m,1,omni,pistol)));
+        }
         if(omni)m.trait().ifPresent(t->lines.add(Component.literal(OmniMaterial.TRAIT_UNITS+" units • ")
             .append(Component.translatable("trait.coppermine."+t.getSerializedName())).append(" • ")
             .append(Component.translatable("trait.coppermine."+t.getSerializedName()+".hint"))));
         m.core().filter(c->c.units()>0&&(!EquipmentProgress.is(gear)||ArmorInvestments.reachable(c))).ifPresent(c->{
             int total=0;
             for(int i=0;i<Math.min(c.units(),128);i++)total+=Metalwork.cost(i);
-            lines.add(Component.literal(name(m)+" core • "+c.units()+" units"+(c.units()<=128?" ("+total+" items)":"")+" • "
+            String units=compact&&c.units()==1?"1 unit":c.units()+" units";
+            String items=compact&&total==1?"1 item":total+" items";
+            lines.add(Component.literal((compact?"Core":name(m)+" core")+" • "+units+(c.units()<=128?" ("+items+")":"")+" • "
                 +(omni?"Mining ":"Rank ")+Metalwork.requiredRank(gear,payment.item())));
         });
         return lines;
