@@ -19,3 +19,5 @@ automatic = dict(used, Stage=3, Branch="automatic")
 assert snapshot("automatic") == automatic
 assert snapshot("final") == snapshot("board") == dict(automatic, Drive=raised, LayoutVersion=1)
 print("Five matching site snapshots. Only layout and drive changed during either recovery.")
+assert snapshot("omni-flushed") == old and snapshot("omni-after") == used
+print("Smart Engineering first use matched the ordinary recovery exactly.")

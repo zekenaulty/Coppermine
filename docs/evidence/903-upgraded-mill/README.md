@@ -37,3 +37,30 @@ With both ready, run `python3 "$fixture/replay.py" raised`. After clean shutdown
 ```sh
 python3 -c 'from world_files import read; import json; print(json.dumps(read("runs/qa-server-deepmill/world/data/coppermine_village_commissions.dat")["data"]["Workshops"],sort_keys=True,indent=2))'
 ```
+
+## Smart Omni-Tool as the first interaction
+
+I checked [the automated finding](https://github.com/zekenaulty/Coppermine/pull/943#discussion_r5111465357) separately on refreshed head `636f5e074f7cc015bad4c7c9e35143066c828e62` with the same verified JAR. A fresh disposable server was seeded using the same legacy schema. No earlier use of a Millstone, plaque, book or board on this server. Engineering was fitted by command. The entire SelectedItem upgrades list was `{added:["engineering"]}`, with default Smart mode.
+
+The [flushed registration](mill-omni-flushed.json) was still layout 1 immediately [before the click](mill903-omni-before.png). One McBotty sneak-down, use click, sneak-up opened [the running Tier II Overview](mill903-omni-first.png) at (31, −59, 34). No Millstone in the player's inventory. The block was still present at −32 RPM. The [result](mill-omni-after.json) matched the earlier ordinary-click result exactly and remained identical after shutdown.
+
+To replay on another fresh empty deepmill setup, start from the same seed and run these calls from this folder's replay module in the prepared environment. Pause at each flush for the comparison above. My second fixture used the unused server name deepomni with the same ports and client identity after clean shutdown of the first.
+
+```python
+from replay import *
+join()
+time.sleep(2)
+stage()
+correct()
+run('item replace entity DeepMill hotbar.1 with coppermine:omni_tool[coppermine:omni_upgrades={added:["engineering"]}]')
+at_mill(2)
+run("data get entity DeepMill SelectedItem", "save-all flush")
+cap("mill903-omni-before")
+use()
+time.sleep(1)
+print(a.screen_class())
+cap("mill903-omni-first")
+run("data get block 31 -59 34 Speed", "clear DeepMill create:millstone 0", "save-all flush")
+esc()
+stop()
+```
