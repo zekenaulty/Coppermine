@@ -203,7 +203,7 @@ I found no mod called just "Kingdoms". Zeke says it's probably **Tale of Kingdom
 3. **The home noticeboard (#875's first step) comes before the road test.**
 4. "Kingdoms" is probably Tale of Kingdoms: a very old mod about upgrading castles that eventually failed, and was very good for its time.
 
-Still open: dropping the kiln and survey requirement from the press demonstration.
+5. **A working press counts by itself.** The kiln and survey are no longer needed first. Opening the freight line checks for them separately, so that step is unchanged.
 
 ## 11. Handoff for Lumina
 
