@@ -47,8 +47,12 @@ public final class WashOrderGameTests {
         final DepotBlockEntity plate;
 
         Line(GameTestHelper h, int tier, Direction forward) {
+            this(h, tier, forward, new BlockPos(12, 1, 12));
+        }
+
+        Line(GameTestHelper h, int tier, Direction forward, BlockPos corner) {
             this.h = h;
-            lot = WorkshopLot.of(WASH_HOUSE, h.absolutePos(new BlockPos(12, 1, 12)), forward);
+            lot = WorkshopLot.of(WASH_HOUSE, h.absolutePos(corner), forward);
             plan = WorkshopPlan.of(WASH_HOUSE, tier, tier == 2 ? "water" : tier == 3 ? "automatic" : "assay");
             WorkshopPortsGameTests.fit(h, lot, plan);
             source = bin(1, 1, 4);
@@ -72,6 +76,40 @@ public final class WashOrderGameTests {
             h.assertTrue(WorkshopFanDrive.safe(h.getLevel(), lot, WASH_HOUSE), "water, drive, stop or airflow");
             h.assertTrue(h.getLevel().getEntitiesOfClass(ItemEntity.class, AABB.of(lot.bounds())).isEmpty(), "loose goods");
         }
+    }
+
+    @GameTest(template = "works_lot", batch = "wash_orders", timeoutTicks = 800)
+    public static void onlyTierThreeClearsTheSameFullSideCatch(GameTestHelper h) {
+        var basic = new Line(h, 2, Direction.NORTH, new BlockPos(5, 1, 12));
+        var upgraded = new Line(h, 3, Direction.NORTH, new BlockPos(14, 1, 12));
+        h.assertFalse(basic.lot.bounds().intersects(upgraded.lot.bounds()), "shared lot");
+        var lower = new WashCommissionGameTests.Site(basic);
+        var upper = new WashCommissionGameTests.Site(upgraded);
+        h.startSequence().thenIdle(90).thenExecute(() -> {
+            for (var site : List.of(lower, upper)) {
+                var line = site.line;
+                line.safe();
+                site.teach(false);
+                site.job("mixed_fines");
+                for (int slot = 0; slot < 27; slot++) line.side.setItem(slot, new ItemStack(Items.STONE, 64));
+                // Same staged secondary product. The real split decides where it can go.
+                line.plate.setHeldItem(new ItemStack(Items.FLINT, 8));
+            }
+        }).thenIdle(65).thenExecute(() -> {
+            var wait = WashOrderGuide.read(lower.view()).waitReason();
+            h.assertTrue(basic.plate.getHeldItem().getCount() == 8 && wait.contains("Flint") && wait.contains("side catch"),
+                "missing pressure cue " + wait);
+            h.assertTrue(upgraded.plate.getHeldItem().isEmpty() && upgraded.relief.countItem(Items.FLINT) == 8
+                && WashOrderGuide.read(upper.view()).waitReason().isEmpty(), "missing relief");
+            h.assertTrue(basic.side.removeItemNoUpdate(0).getCount() == 64, "full bin control");
+        }).thenWaitUntil(() -> h.assertTrue(basic.side.countItem(Items.FLINT) == 8, "II did not resume"))
+            .thenIdle(45).thenExecute(() -> {
+                basic.safe();
+                upgraded.safe();
+                h.assertTrue(basic.plate.getHeldItem().isEmpty() && basic.side.countItem(Items.STONE) == 1664
+                    && upgraded.side.countItem(Items.STONE) == 1728 && upgraded.relief.countItem(Items.FLINT) == 8
+                    && basic.street.isEmpty() && upgraded.street.isEmpty(), "altered primary or wrong exit");
+            }).thenSucceed();
     }
 
     @GameTest(template = "works_lot", batch = "wash_orders", timeoutTicks = 1900)

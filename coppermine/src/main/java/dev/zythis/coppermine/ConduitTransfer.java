@@ -66,7 +66,7 @@ final class ConduitTransfer {
         int advance = 1;
         int budget = batch;
         int slots = source.getSlots();
-        for (int slot = 0; slot < slots && budget > 0; slot++) {
+        pull: for (int slot = 0; slot < slots && budget > 0; slot++) {
             if (topology != null) {
                 if (topology != ConduitRedstone.topology(l) || !l.hasChunkAt(sourcePos)) break;
                 topology = null;
@@ -120,6 +120,13 @@ final class ConduitTransfer {
                     if (pulse != null) pulse.offer(t.receiver(), room, accepted, 0);
                     continue;
                 }
+                // Only the registered Wash V top stock leg has a conditional stack allowance.
+                var feed = side == Direction.UP && face == Direction.DOWN
+                    ? WashFeed.check(l, be, port, t.receiver(), offered) : null;
+                if (feed != null) {
+                    accepted = Math.min(accepted, feed.limit());
+                    if (accepted == 0) break pull;
+                }
                 // After any attempted write, subsequent slots can see different inventories.
                 space = null;
                 canInspect = false;
@@ -131,12 +138,13 @@ final class ConduitTransfer {
                     if (!l.hasChunkAt(sourcePos)) return rest;
                     var live = l.getCapability(Capabilities.ItemHandler.BLOCK, sourcePos, face);
                     return live == null ? rest : ItemHandlerHelper.insertItemStacked(live, rest, false);
-                });
+                }, feed);
                 if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved, sample);
                 if (moved < 0) break;
                 if (moved > 0 && budget == batch) advance = rank;
                 budget -= moved;
                 if (moved > 0) ConduitTraffic.moved(l, t.route(), side, sample);
+                if (feed != null) break pull;
                 break;
             }
         }
@@ -153,10 +161,15 @@ final class ConduitTransfer {
      */
     static int commit(ServerLevel l, BlockPos pos, IItemHandler source, int slot, int count, IItemHandler target,
                       UnaryOperator<ItemStack> giveBack) {
+        return commit(l, pos, source, slot, count, target, giveBack, null);
+    }
+
+    private static int commit(ServerLevel l, BlockPos pos, IItemHandler source, int slot, int count, IItemHandler target,
+                              UnaryOperator<ItemStack> giveBack, WashFeed feed) {
         var taken = source.extractItem(slot, count, false);
         if (taken.isEmpty()) return -1;
         int extracted = taken.getCount();
-        var rest = ItemHandlerHelper.insertItemStacked(target, taken, false);
+        var rest = feed != null && !feed.accepts(taken) ? taken : ItemHandlerHelper.insertItemStacked(target, taken, false);
         int moved = extracted - rest.getCount();
         if (!rest.isEmpty()) rest = giveBack.apply(rest);
         if (!rest.isEmpty()) Block.popResource(l, pos, rest);

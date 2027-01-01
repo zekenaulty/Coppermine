@@ -11,7 +11,7 @@ final class WashOrders {
         return switch (stage) {
             case 1 -> "Crouch-crank Iron Fines on the wet Depot. Crouch-use Paper on the plate for the Chamber proof.";
             case 2 -> "Stock the rear barrel. Water power washes batches and separates side products.";
-            case 3 -> "A second catch takes overflow. Both II and III can feed a Blast House with your own link.";
+            case 3 -> "62 more placements add a second catch and frontage. Keep washing when the first catch fills. Both II and III can feed Blast.";
             case 4 -> "Run a second load in the rear Chamber. Four fans and a bucket of water. Available after the plate proof.";
             case 5 -> "Assay recovers a third grain per fine. Supply kiln fuel for automatic firing.";
             default -> throw new IllegalArgumentException("Unknown Wash House tier");
@@ -35,6 +35,7 @@ final class WashOrders {
         if (stage == 5) {
             add(out, "Use Auto and charcoal in the side barrel. Collect fired metal below. Pause charge and fuel separately.");
             add(out, "Fit two optional barrels lid up. Flint and clay go behind the Chamber. Iron nuggets, tin and gold fines go to the side.");
+            add(out, "For stack feed, turn both lids up. Keep the mill running and both catches accessible. Otherwise expect one per pull.");
             add(out, "With either catch fitted, a missing or full mate can hold the line. Clear that catch or collect by hand.");
             add(out, "After the wash clears, choose Rewash caught Tin and Gold Fines to return those fines. Leave nuggets in the catch.");
         }

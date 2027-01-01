@@ -12,15 +12,56 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class WashCommissionGameTests {
+    /** The starter fixture already ran the crank. Collect, sign and pay the actual table drawing. */
+    static void firstChamber(GameTestHelper h, WorkshopLot lot, ServerPlayer player) {
+        var level = h.getLevel();
+        var plate = lot.local(1, 1, 2);
+        player.setPos(Vec3.atBottomCenterOf(lot.local(1, 1, 0)));
+        player.setShiftKeyDown(false);
+        var lip = Vec3.atBottomCenterOf(plate).relative(lot.forward().getOpposite(), .35).add(0, .8, 0);
+        var hit = level.clip(new ClipContext(player.getEyePosition(), lip,
+            ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
+        h.assertTrue(plate.equals(hit.getBlockPos()) && player.getMainHandItem().isEmpty(), "cannot collect wash");
+        player.gameMode.useItemOn(player, level, player.getMainHandItem(), MAIN_HAND, hit);
+        h.assertTrue(player.getInventory().countItem(item("washed_iron_grain")) == 2
+            && !Copperline.has(player, FanCommission.WET), "collection should leave a readable plate");
+        var at = lot.local(1, 1, -2);
+        level.setBlockAndUpdate(at, ProjectTableContent.BLOCK.get().defaultBlockState());
+        var table = (ProjectTableEntity) level.getBlockEntity(at);
+        var plan = (IntegrationPlan) level.getRecipeManager().byKey(
+            Copperline.id("integration/hydraulic_washing_chamber")).orElseThrow().value();
+        for (int i = 0; i < 9; i++)
+            table.setItem(i, plan.shape().getIngredients().get(i).getItems()[0].copyWithCount(1));
+        h.assertTrue(new ProjectTableMenu(45, player.getInventory(), table).getSlot(0).getItem().isEmpty(),
+            "machine available before reading the plate");
+        player.getInventory().selected = 8;
+        player.setItemInHand(MAIN_HAND, new ItemStack(Items.PAPER));
+        player.setShiftKeyDown(true);
+        player.gameMode.useItemOn(player, level, player.getMainHandItem(), MAIN_HAND, hit);
+        player.setShiftKeyDown(false);
+        h.assertTrue(Copperline.has(player, FanCommission.WET) && player.getMainHandItem().is(Items.PAPER),
+            "first wash did not sign the Chamber drawing");
+        var menu = new ProjectTableMenu(46, player.getInventory(), table);
+        player.containerMenu = menu;
+        menu.clicked(0, 0, ClickType.PICKUP, player);
+        h.assertTrue(menu.getCarried().is(FanModuleContent.WASHING_CHAMBER.get().asItem())
+            && menu.getCarried().getCount() == 1 && Copperline.has(player, "fanworks/made_chamber"), "missing paid Chamber");
+        for (int i = 0; i < 9; ++i) h.assertTrue(table.getItem(i).isEmpty(), "unspent part " + i);
+        player.closeContainer();
+    }
+
     static void commission(GameTestHelper h, ServerPlayer player, UUID id, boolean upgrade) {
         var setup = WorkshopService.inspect(player, id);
         h.assertTrue(setup != null && setup.unsafe().isEmpty(), "missing or unsafe Wash site");

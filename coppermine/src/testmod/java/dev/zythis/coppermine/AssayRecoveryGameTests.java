@@ -295,6 +295,7 @@ public final class AssayRecoveryGameTests {
         shop.loadFuel();
         class Run {
             long start, copperTick, plantDone, shopDone;
+            long firstIron, firstCopper, lastIron, lastCopper;
             int heat, ironAtPlant, copperAtPlant;
             void feed(String name, int count) {
                 var paid = new ItemStack(stock(name + "_fines_pile"), count);
@@ -306,6 +307,12 @@ public final class AssayRecoveryGameTests {
             void observe() {
                 int iron = barrel.countItem(Items.IRON_INGOT), copper = barrel.countItem(Items.COPPER_INGOT);
                 long elapsed = h.getTick() - start;
+                if (rack) {
+                    if (firstIron == 0 && upper.getItem(0).isEmpty()) firstIron = elapsed;
+                    if (firstCopper == 0 && upper.getItem(1).isEmpty()) firstCopper = elapsed;
+                    if (lastIron == 0 && iron == 9) lastIron = elapsed;
+                    if (lastCopper == 0 && copper == 12) lastCopper = elapsed;
+                }
                 if (plantDone == 0 && table.countItem(Items.IRON_INGOT) == 6 && table.countItem(Items.COPPER_INGOT) == 8) {
                     plantDone = elapsed;
                     ironAtPlant = iron;
@@ -349,6 +356,8 @@ public final class AssayRecoveryGameTests {
                     && lots(h, ingot, barrel.countItem(ingot), rank) == 1 && lots(h, ingot, table.countItem(ingot), rank) == 0,
                     "wrong Presswright saleable stock " + metal);
             }
+            if (rack) LogUtils.getLogger().info("ASSAY_CLOCK upper_pulse={}t upper_empty_Fe_Cu={}/{} end_9Fe_12Cu={}/{}",
+                feeder.port(ConduitDomain.ITEM, Direction.UP).itemInterval(), run.firstIron, run.firstCopper, run.lastIron, run.lastCopper);
             if (rack) h.assertTrue(run.shopDone <= run.plantDone && run.ironAtPlant == 9 && run.copperAtPlant == 12,
                 "fully fitted upper feed missed the reference cutoff at " + run.plantDone + " ticks, delivered at " + run.shopDone);
             LogUtils.getLogger().info("ASSAY_MIXED rack={} upper={} rpm=256 piles=3Fe+4Cu copper_tick={} solar32_drawer=6+8 t={} tower_at_drawer={}+{} "

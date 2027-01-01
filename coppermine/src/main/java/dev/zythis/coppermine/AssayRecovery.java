@@ -63,7 +63,7 @@ final class AssayRecovery {
         return WorkshopStorage.barrel(state) && state.getValue(BarrelBlock.FACING) == Direction.UP;
     }
 
-    private static boolean completeRack(ServerLevel level, WorkshopLot lot) {
+    static boolean completeRack(ServerLevel level, WorkshopLot lot) {
         for (var side : Catch.values()) {
             var bin = side.at(lot);
             if (!level.hasChunkAt(bin) || !upright(level, bin)

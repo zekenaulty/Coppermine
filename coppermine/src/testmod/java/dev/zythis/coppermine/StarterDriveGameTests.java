@@ -198,6 +198,7 @@ public final class StarterDriveGameTests {
             });
         else sequence.thenExecute(() -> {
             h.assertTrue((depot.getPersistentData().getInt(FanCommission.KEY) & 1) != 0, "water trial missing");
+            WashCommissionGameTests.firstChamber(h, lot, player);
             for (var cell : plan.cells(lot.ground().above(), facing))
                 h.assertTrue(VillageBlueprint.matches(level, cell), "trough leaked or lost a block at " + cell.pos());
         });

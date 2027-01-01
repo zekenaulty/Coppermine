@@ -119,11 +119,18 @@ final class WashTower {
         targets.add(new Target("wash.charge", lot.local(1, 4, 6), "Separate Chamber output",
             fire ? "Washed metal to kiln" : "Bulk wet goods barrel", split));
         targets.add(new Target("wash.bulk", lot.local(1, 6, 6), "Feed top stock", "Chamber intake",
-            List.of(face(Direction.UP, 4, order.rewash() ? none : order.feed(), 0, none),
-                face(Direction.DOWN, 0, none, 4, order.feed()))));
+            List.of(stockFace(order), inletFace(order))));
         if (stage == 5) targets.add(new Target("wash.return", lot.local(2, 6, 6),
             order.rewash() ? "Return only Tin and Gold Fines" : "Park the return", "Chamber intake",
             List.of(face(Direction.DOWN, 4, order.rewash() ? order.feed() : none, 0, none))));
+    }
+
+    static WorkshopRoutes.Face stockFace(WashHouseJobs.Order order) {
+        return face(Direction.UP, 4, order.rewash() ? List.of() : order.feed(), 0, List.of());
+    }
+
+    static WorkshopRoutes.Face inletFace(WashHouseJobs.Order order) {
+        return face(Direction.DOWN, 0, List.of(), 4, order.feed());
     }
 
     record Outlet(ConduitPort pull, ConduitPort insert) {}

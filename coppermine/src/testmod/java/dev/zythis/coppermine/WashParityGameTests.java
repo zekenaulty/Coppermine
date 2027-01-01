@@ -48,7 +48,7 @@ public final class WashParityGameTests {
         start.portsChanged();
         end.portsChanged();
         var fan = (EncasedFanBlockEntity) level.getBlockEntity(lot.local(3, 1, 2));
-        line.preset("wash_fines");
+        var site = new WashCommissionGameTests.Site(line);
         line.source.setItem(1, new ItemStack(Items.STICK, 3));
         line.street.setItem(0, new ItemStack(Items.CLAY_BALL, 7));
         // Both timed batches start with the same staged reserve and must send four more to the fire.
@@ -56,6 +56,14 @@ public final class WashParityGameTests {
         class Load {
             long tick;
             float speed;
+            void upgrade(int action) {
+                site.player.getInventory().selected = 8;
+                site.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
+                var menu = MillUpgrade.open(site.player, WorkshopPlan.anchor(lot, WASH_HOUSE), "assay");
+                h.assertTrue(menu.hasUUID("Token") && MillUpgrade.choose(site.player,
+                    new MillUpgrade.Choice(menu.getUUID("Token"), action)), "Wash upgrade " + action + " " + menu.getString("Status"));
+            }
+
             void run() {
                 line.safe();
                 h.assertTrue(WorkshopFanDrive.safe(level, blast, BLAST_HOUSE), "cold or unguarded fire");
@@ -79,14 +87,24 @@ public final class WashParityGameTests {
             }
         }
         var run = new Load();
-        h.startSequence().thenIdle(90).thenExecute(run::run).thenWaitUntil(() -> run.settled(4))
+        h.startSequence().thenIdle(90).thenExecute(() -> {
+            site.teach(false);
+            h.assertTrue(site.view().job.key().equals("wash_fines"), "wrong stock job");
+            run.run();
+        }).thenWaitUntil(() -> run.settled(4))
             .thenExecute(() -> {
                 run.log(2);
+                run.upgrade(-1);
                 var next = WorkshopPlan.of(WASH_HOUSE, 3, "automatic");
                 WorkshopPortsGameTests.fit(h, lot, next);
                 var target = next.routes().jobs().installed(level, lot, 3).getFirst().targets().getFirst();
                 h.assertTrue(target.key().equals("wash.relief"), "new outlet missing");
-                PressingHouseGameTests.configure(level, target);
+                var nodes = site.view().line.nodes;
+                h.assertTrue(nodes.size() == 3 && !nodes.getFirst().ready()
+                    && nodes.get(1).ready() && nodes.get(2).ready(), "existing setup lost");
+                site.teach(false);
+                run.upgrade(21);
+                h.assertTrue(site.record.getInt("Stage") == 3 && site.view().trained(), "unregistered III");
                 h.assertTrue(level.getBlockEntity(lot.local(1, 1, 0)) == line.street && next.ready(level, lot)
                     && fire.ready(level, blast) && take.extractFilter.limit && take.extract && receive.insert,
                     "upgrade displaced stock, link or neighbor");

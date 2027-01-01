@@ -16,7 +16,7 @@ At II the wheel runs the fan. Use the site’s Commissioning Plan in air, follow
 | Mixed grains or piles | Iron, copper or zinc in that form, plus sand or gravel | Washed metal | Flint, clay, iron nuggets, tin or gold fines and zinc’s Gunpowder when rolled |
 | Dough | Wheat Flour | Dough | No catch needed |
 
-Keep loose and packed orders separate. A mixed order uses all nine exit samples. Tin and gold fines belong in the catch on that pass. Wash them with the five-metal loose job later. Leave room in both the product barrel and the catch. At III the upper catch takes overflow when the lower fills.
+Keep loose and packed orders separate. A mixed order uses all nine exit samples. Tin and gold fines belong in the catch on that pass. Wash them with the five-metal loose job later. Leave room in both the product barrel and the catch. At II a full catch can leave flint on the Depot. Free one slot to restart. The 62 additional placements at III include a second catch above the first. Flint can go there while the lower barrel stays full.
 
 ## Supply a guarded fire
 
@@ -31,6 +31,8 @@ At IV the front remains available. The illustrated Advanced Compact Water Mill n
 When upgrading from IV, check the preview on the split below the Chamber. Confirm the switch from the wet barrel to the kiln. At V the complete working Assay line can recover a third unit from a matching metal wash. Put charcoal beside the kiln and leave it on Auto. Collect the fired metal at the bottom. A loose grain fires to a nugget, a washed pile to an ingot. Packing is a separate craft. Check the charge, fuel and collection connections independently.
 
 Fit two optional barrels with the lids **up**, one behind the Chamber for flint and clay, one beside it for iron nuggets and recovered fines. Use the rear path and the ladder on the flue. After changing the rack, check the connections under both barrels before adding stock. With either catch installed, a sortable item waits for its own upright barrel. Check its capacity, direction and connection. Clear the head by hand at the Chamber if needed. With neither catch, use the spare bins. Gunpowder uses a spare even with both catches.
+
+**One item at a time?** For a stack of metal fines, gravel or sand, check both lids, access, water, drive and the top connection. With an incomplete rack the standard V inlet takes one item per conduit pull. If a lid turns while a stack is coming out, check the top barrel before restocking.
 
 To fire the recovered fines, let the previous wash and kiln finish and choose **Rewash caught Tin and Gold Fines**. That order draws only those two items from the metal catch. Leave the nuggets there. Return to the mixed order for the next lot.
 
