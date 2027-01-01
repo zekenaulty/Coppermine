@@ -1,0 +1,23 @@
+199 gamerule sendCommandFeedback false
+203 time set noon
+207 gamerule doDaylightCycle false
+210 difficulty peaceful
+214 gamemode survival
+217 fill -8 79 -6 10 79 3 minecraft:stone_bricks
+221 tp @s 3.5 80 0.5
+225 item replace entity @s hotbar.6 with coppermine:omni_tool
+228 item replace entity @s hotbar.2 with create:precision_mechanism
+232 item replace entity @s hotbar.3 with create:mechanical_arm
+235 item replace entity @s hotbar.4 with coppermine:mechanical_assembly_golem
+239 item replace entity @s hotbar.5 with coppermine:artisan_golem
+243 dispatch971stage
+337 tp @s 3.5 80 0.5 2.8624052261117474 -3.77134736491442
+376 dispatch971read
+391 tp @s 4.5 80 2.5 -0.0 4.698680517299617
+807 tp @s 4.5 80 2.5 -0.0 4.698680517299617
+996 fill 11 79 -6 19 79 3 stone_bricks
+999 tp @s 12.5 80 0.5
+1003 dispatch971auto
+1087 dispatch971read
+1101 tp @s 13.5 80 2.5 -0.0 4.698680517299617
+3460 tp @s 4.5 80 2.5 -0.0 4.698680517299617

@@ -1,0 +1,6 @@
+[01:32:06] [Server thread/INFO] [de.zy.co.DispatchShop971/]: Water971 Water pressing house · Tier II complete | Tier III · Auto pressing house | Use barrels for bulk jobs. Collect pressed sheets. | Shift + right-click the original Mechanical Press with your Omni-Tool for upgrades. | Use the entrance plaque empty-handed or open Buildings at a Noticeboard. Replace plaques there for free.
+[01:32:06] [Server thread/INFO] [de.zy.co.DispatchShop971/]: DIS971 stage plaque=BlockPos{x=4, y=81, z=3} No setup
+[01:32:12] [Server thread/INFO] [de.zy.co.DispatchShop971/]: DIS971 read plaque=BlockPos{x=4, y=81, z=3} No setup
+[01:32:44] [Server thread/INFO] [de.zy.co.DispatchShop971/]: Water971 Auto pressing house · Tier III complete | Tier IV · Press shop | Add a Press Golem for automated pressing. | Shift + right-click the original Mechanical Press with your Omni-Tool for upgrades. | Use the entrance plaque empty-handed or open Buildings at a Noticeboard. Replace plaques there for free.
+[01:32:44] [Server thread/INFO] [de.zy.co.DispatchShop971/]: DIS971 auto plaque=BlockPos{x=13, y=81, z=3} No setup
+[01:32:48] [Server thread/INFO] [de.zy.co.DispatchShop971/]: DIS971 read plaque=BlockPos{x=13, y=81, z=3} No setup

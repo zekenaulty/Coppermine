@@ -1,0 +1,77 @@
+package dev.zythis.coppermine;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import java.util.*;
+import net.minecraft.server.level.ServerPlayer;
+import static dev.zythis.coppermine.VillageBlueprint.PRESS_HOUSE;
+@EventBusSubscriber(modid="coppermine")
+public final class DispatchShop971 {
+    static UUID id;
+    static boolean auto;
+    static WorkshopLot lot=WorkshopLot.of(PRESS_HOUSE,new BlockPos(4,79,4),Direction.SOUTH);
+    @SubscribeEvent static void add(RegisterCommandsEvent e) {
+        for(String a:List.of("stage","read","fault","report","starter","auto"))
+        e.getDispatcher().register(Commands.literal("dispatch971"+a).requires(s->s.hasPermission(2)).executes(c->{
+            ServerPlayer p=c.getSource().getPlayerOrException();
+            if(!p.getServer().isSingleplayer()) return 0;
+            var l=p.serverLevel();
+            if(a.equals("starter")){
+                var next=WorkshopLot.of(PRESS_HOUSE,new BlockPos(13,79,4),Direction.SOUTH);
+                if(id==null || !p.blockPosition().closerThan(next.ground(),10) || next.accessible(p,true)==null)return 0;
+                var layers=ConstructionPlan.preset(PRESS_HOUSE.name(),false,false,next.floorMill()).oriented(next.forward());
+                for(var cell:layers.stream().sorted(Comparator.comparingInt(c1->c1.offset().getY())).toList()) {
+                    var at=next.ground().offset(cell.offset());
+                    if(cell.matches(l,at))continue;
+                    if(!l.isEmptyBlock(at)) throw new IllegalStateException(at.toShortString());
+                    l.setBlockAndUpdate(at,cell.sample());
+                }
+                var receipt=next.record(p,PRESS_HOUSE,new CompoundTag(),"");
+                com.mojang.logging.LogUtils.getLogger().info("Starter971 {}",receipt.replace("\n"," | "));
+                return 1;
+            }
+            if(a.equals("auto") && !auto && id!=null){
+                lot=WorkshopLot.of(PRESS_HOUSE,new BlockPos(13,79,4),Direction.SOUTH);
+                id=null;
+                auto=true;
+            }
+            if(a.equals("stage") || a.equals("auto")){
+                if(id!=null || !p.blockPosition().closerThan(lot.ground(),10) || lot.accessible(p,true)==null)return 0;
+                var plan=WorkshopPlan.of(PRESS_HOUSE,auto?3:2,auto?"automatic":"water");
+                var cells=plan.plan().oriented(Direction.SOUTH).stream().sorted(Comparator.comparingInt(c1->c1.offset().getY())).toList();
+                for(var cell:cells) {
+                    var at=lot.ground().offset(cell.offset());
+                    if(cell.symbol()=='U'||cell.symbol()=='f'||cell.matches(l,at))continue;
+                    if(!l.isEmptyBlock(at)) throw new IllegalStateException(at.toShortString());
+                    l.setBlockAndUpdate(at,cell.sample());
+                }
+                for(var cell:cells)if(cell.symbol()=='U')l.setBlockAndUpdate(lot.ground().offset(cell.offset()),cell.sample());
+                var project=new CompoundTag();var ticket=new CompoundTag();
+                id=UUID.randomUUID();ticket.putUUID("BuildingId",id);project.put(Blueprints.PAPER,ticket);
+                var receipt=lot.record(p,PRESS_HOUSE,project,"",new WorkshopPrint(PRESS_HOUSE,auto?3:2,auto?"automatic":"water"));
+                com.mojang.logging.LogUtils.getLogger().info("Water971 {}",receipt.replace("\n"," | "));
+            }
+            var site=CompletedBuilding.find(l,id);
+            if(site==null) return 0;
+            var plaque=BlockPos.of(site.data().getLong("Plaque"));
+            if(a.equals("fault")){
+                for(int x:new int[]{1,2}){
+                    var ce=(CopperlineConduitEntity)l.getBlockEntity(lot.local(x,1,3));
+                    ce.port(ConduitDomain.ITEM,Direction.NORTH).extractChannel=4;
+                    ce.portsChanged();
+                }
+            }
+            var setup=WorkshopService.inspect(p,id);
+            String summary=setup==null?"No setup":WorkshopService.view(setup).toString();
+            var logger=com.mojang.logging.LogUtils.getLogger();
+            logger.info("DIS971 {} plaque={} {}",a,plaque,summary);
+            if(setup!=null)for(var node:setup.line.nodes)logger.info("PORT971 {} {}",node.target().key(),node.actual());
+            return 1;
+        }));
+    }
+}
