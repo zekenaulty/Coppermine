@@ -76,7 +76,9 @@ import production_benchmark as benchmark
 # #955 compares belt and bag Shift-clicks on 35 menus and covers the switch's clicks, cursor and exclusions.
 # #955 fills recipe grids from the worn belt through JEI's plan.
 # #952 checks JEI guidance for fabrication and shelf conditions.
-MIN_REQUIRED = 2652
+# #965 covers nine native precision cases and a shared-barrel press run.
+# #971 checks four workshop connection and recipe cases.
+MIN_REQUIRED = 2679
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

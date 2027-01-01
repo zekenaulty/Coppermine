@@ -258,13 +258,14 @@ public final class ConstructionWorkshopGameTests {
         put(s.drawer, "create:depot", 1);
         put(s.drawer, "create:basin", 1);
         put(s.drawer, "minecraft:oak_fence", 1);
+        put(s.drawer, "minecraft:cobblestone", 1);
         put(s.drawer, "minecraft:oak_slab", 1);
         s.click();
         h.startSequence().thenIdle(35).thenExecute(() -> {
             h.assertTrue(s.level.isEmptyBlock(s.surface) && s.worker.status().contains("Depot")
                     && s.worker.status().contains("Basin") && s.record().isEmpty()
-                    && s.level.getBlockState(post).is(Blocks.OAK_FENCE) && s.level.getBlockState(roof).is(Blocks.OAK_SLAB)
-                    && s.count(OAK_FENCE) == 0 && s.count(OAK_SLAB) == 0, "surface or trim · " + s.worker.status());
+                    && s.level.getBlockState(post).is(Blocks.COBBLESTONE) && s.level.getBlockState(roof).is(Blocks.OAK_SLAB)
+                    && s.count(OAK_FENCE) == 1 && s.count(COBBLESTONE) == 0 && s.count(OAK_SLAB) == 0, "surface or trim · " + s.worker.status());
             s.click();
             s.level.setBlockAndUpdate(s.surface, Blocks.BARREL.defaultBlockState());
             s.click();

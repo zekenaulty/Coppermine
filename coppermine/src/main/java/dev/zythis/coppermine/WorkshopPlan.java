@@ -17,7 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** One cumulative retrofit. Its only coordinate system is the registered starter's lot. */
-record WorkshopPlan(VillageBlueprint family, int stage, String branch, ConstructionPlan plan, List<Proof> proofs, boolean floorMill) {
+record WorkshopPlan(VillageBlueprint family, int stage, String branch, ConstructionPlan plan, List<Proof> proofs, boolean floorMill,
+                    WorkshopRoutes.Source routes) {
     private record Key(VillageBlueprint family, int stage, String branch, boolean floorMill) {}
     private record Orientation(Key plan, Direction forward) {}
     private static final Map<Orientation, List<ConstructionPlan.Cell>> ORIENTED = new ConcurrentHashMap<>();
@@ -145,10 +146,11 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
             WorkshopArchitecture.annex(b, family, top, key.branch);
         }
         var plan = new ConstructionPlan(name(family, key.stage, key.branch), WorkshopDrive.fit(List.copyOf(b.cells.values()), false));
-        return new WorkshopPlan(family, key.stage, key.branch, plan, List.copyOf(b.proofs), key.floorMill);
+        return new WorkshopPlan(family, key.stage, key.branch, plan, List.copyOf(b.proofs), key.floorMill, b.routes);
     }
 
     static final class Builder {
+        WorkshopRoutes.Source routes;
         private final Map<BlockPos, ConstructionPlan.Cell> cells = new LinkedHashMap<>();
         private final List<Proof> proofs = new ArrayList<>();
         private BlockPos offset(int r, int y, int d) {

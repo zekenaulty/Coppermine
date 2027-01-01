@@ -33,6 +33,9 @@ public final class ConduitMenu extends AbstractContainerMenu {
             /** Copy with a {@link ConduitClipboard.Scope} (60-63), and paste (64) (#231). */
             COPY = 60, PASTE = 64, FIT = 65, REMOVE = 66;
 
+    public static final int PRECISION_MODE = 67, AMOUNT_DOWN = 68, AMOUNT_UP = 69, BATCH_WAIT = 70,
+            BATCH_CAP = 71, BATCH_PULSE = 72, RATIO_DOWN = 73, RATIO_UP = 74, EDIT_INSERT = 75, EDIT_EXTRACT = 76;
+
     public final BlockPos pos;
     public final CopperlineConduitEntity conduit;
     final ConduitStageSession stages = new ConduitStageSession(this);
@@ -41,7 +44,35 @@ public final class ConduitMenu extends AbstractContainerMenu {
     /** Client presentation only. The compact port map shares the sample palette area. */
     public boolean showPalette = true;
     private final Inventory inventory;
-    private int status;
+    private int status, message, remaining;
+
+    public boolean precisionAvailable() {
+        return conduit != null && domain() == ConduitDomain.ITEM && !conduit.fitted(side());
+    }
+
+    public boolean precisionBusy() { return precisionRemaining() > 0; }
+
+    public int precisionRemaining() {
+        if (!precisionAvailable()) return 0;
+        if (inventory.player.level().isClientSide) return remaining;
+        var p = port();
+        return p.order == null ? 0 : p.order.remaining();
+    }
+
+    private int precisionMessage() {
+        if (!precisionAvailable()) return 0;
+        var p = port();
+        if (p.order == null) return 0;
+        if (!p.extract || conduit.isSideClosed(side())) return ConduitOrder.Status.PAUSED.ordinal();
+        return p.order.status.ordinal();
+    }
+
+    public String precisionStatus() {
+        if (!precisionAvailable() || port().order == null) return "";
+        int id = inventory.player.level().isClientSide ? message : precisionMessage();
+        var statuses = ConduitOrder.Status.values();
+        return id >= statuses.length ? "Paused" : statuses[id].text;
+    }
 
     public String fittingStatus() {
         return ConduitWorld.Status.values()[status].message;
@@ -73,6 +104,8 @@ public final class ConduitMenu extends AbstractContainerMenu {
             public void set(int n) { status = n; }
         });
         addDataSlot(new DataSlot() { public int get() { return selected; } public void set(int n) { selected = n; } });
+        addDataSlot(new DataSlot() { public int get() { return precisionMessage(); } public void set(int n) { message = n; } });
+        addDataSlot(new DataSlot() { public int get() { return precisionRemaining(); } public void set(int n) { remaining = n; } });
     }
 
     public static void open(ServerPlayer sp, CopperlineConduitEntity ce, Direction side) {
@@ -170,7 +203,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
         }, registries, true);
         String where = ConduitClipboard.target(clip, side());
         String skipped = result.skippedRules() == 0 ? "" : " Left out " + result.skippedRules()
-            + " block-face rule" + (result.skippedRules() == 1 ? "" : "s") + ": no block beside it you may use.";
+            + " rule" + (result.skippedRules() == 1 ? "" : "s") + ": busy order, fitting or unavailable block.";
         sp.displayClientMessage(Component.literal(result.changed() == 0
             ? "Nothing to change: " + where + " already matches." + skipped
             : "Pasted " + ConduitClipboard.describe(clip) + " onto " + where + "." + skipped), true);
@@ -211,7 +244,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
 
     /** Puts a sample in a filter slot: the item itself on the item tab, the fluid it holds on the fluid tab. */
     boolean setGhost(int slot, ItemStack item, FluidStack fluid) {
-        if (slot < 0 || slot >= ConduitFilter.SIZE) return false;
+        if (slot < 0 || slot >= ConduitFilter.SIZE || filterSide == 1 && port().precisionBusy()) return false;
         var f = filter();
         switch (domain()) {
             case ITEM -> f.items[slot] = item.isEmpty() ? ItemStack.EMPTY : item.copyWithCount(1);
@@ -280,7 +313,11 @@ public final class ConduitMenu extends AbstractContainerMenu {
         }
         if (id >= 100 && id < 100 + ConduitFilter.SIZE) { selected = id - 100; return true; }
         if (id >= 110 && id < 110 + ConduitFilter.SIZE) return setGhost(id - 110, ItemStack.EMPTY, FluidStack.EMPTY);
-        if (id == FILTER_SIDE) { filterSide = 1 - filterSide; selectFittingFilter(); return true; }
+        if (id == FILTER_SIDE || id == EDIT_INSERT || id == EDIT_EXTRACT) {
+            filterSide = id == FILTER_SIDE ? 1 - filterSide : id - EDIT_INSERT;
+            selectFittingFilter();
+            return true;
+        }
         if (id == NETWORK_VIEW) return ConduitVisualization.toggle((ServerPlayer)p, pos);
         if (id == SHAFT || id == SHAFT_PAIR)
             return blockFace < 0 && conduit.toggleShaft(side(), id == SHAFT_PAIR);
@@ -291,6 +328,16 @@ public final class ConduitMenu extends AbstractContainerMenu {
         if (domain() == ConduitDomain.ITEM && conduit.fitted(side())
                 && (id == INSERT && !conduit.nozzle(side()) || id == EXTRACT && conduit.nozzle(side()))) return false;
         var port = port();
+        if (id >= PRECISION_MODE && id <= RATIO_UP) {
+            if (!precisionAvailable() || filterSide != 1 || port.precisionBusy()) return false;
+            if ((id == RATIO_DOWN || id == RATIO_UP) && port.extractFilter.items[selected].isEmpty()) return false;
+            var next = port.precision().edit(id, selected);
+            if (port.precision().equals(next) || !port.precision(next)) return false;
+            conduit.portsChanged();
+            return true;
+        }
+        if (port.precisionBusy() && (id == EXTRACT_CHANNEL || id == EXTRACT_CHANNEL_BACK
+                || id == SELF_FEED || filterSide == 1 && id >= DENY && id <= MUCH_MORE)) return false;
         var f = filter();
         boolean fluid = domain() == ConduitDomain.FLUID;
         switch (id) {

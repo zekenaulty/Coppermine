@@ -125,7 +125,11 @@ final class WorkshopTrial {
         issue = WorkshopDrive.issue(level, lot, f);
         if (!issue.isEmpty()) return issue;
         // Only a recipe probe needs the sample filter. An installed line may already be working on another order.
-        if (starting && plan.stage() == 3) {
+        if (starting && plan.routes() != null && plan.stage() <= 3) {
+            var job = WorkshopShipment.selection(level, lot, plan);
+            if (job.isEmpty()) return "Set a complete delivery route for the test.";
+            if (!empty(level.getBlockEntity(lot.local(-1, 1, 2)))) return "Empty the Basin before testing.";
+        } else if (starting && plan.stage() == 3) {
             Item selected = exitFilter(level, lot, f);
             if (f == VillageBlueprint.PRESS_HOUSE) {
                 boolean basin = compacting(level, lot);
@@ -186,8 +190,13 @@ final class WorkshopTrial {
         mark(level.getBlockEntity(WorkshopPlan.anchor(lot, plan.family())), id);
         boolean alternate = false;
         if (plan.stage() <= 3 && plan.family() == VillageBlueprint.PRESS_HOUSE) {
-            mark(level.getBlockEntity(lot.local(1, 1, 2)), id);
-            alternate = compacting(level, lot);
+            if (plan.routes() != null) {
+                var job = WorkshopShipment.selection(level, lot, plan);
+                ticket.putString(WorkshopShipment.JOB, job);
+                alternate = !plan.routes().basinProduct().apply(job).isEmpty();
+                if (plan.stage() == 3) WorkshopShipment.start(level, lot, plan, ticket);
+            } else alternate = compacting(level, lot);
+            mark(level.getBlockEntity(lot.local(alternate && plan.routes() != null ? -1 : 1, 1, 2)), id);
         } else if (plan.stage() == 3 && plan.family() == VillageBlueprint.MIX_HOUSE)
             alternate = exitFilter(level, lot, plan.family()) == AllItems.BRASS_INGOT.get();
         else if (plan.stage() == 3 && plan.family() == VillageBlueprint.SAWMILL)
@@ -195,6 +204,10 @@ final class WorkshopTrial {
         for (var proof : plan.proofs()) {
             var be = level.getBlockEntity(proof.at(lot));
             var tag = new CompoundTag();
+            if (ticket.contains(WorkshopShipment.JOB)) {
+                if (proof.activity().equals("compacting") != alternate) continue;
+                tag.putString(WorkshopShipment.JOB, ticket.getString(WorkshopShipment.JOB));
+            }
             tag.putUUID(KEY, id);
             tag.putString("Activity", proof.activity());
             tag.putString("Dimension", level.dimension().location().toString());
@@ -218,6 +231,17 @@ final class WorkshopTrial {
         var machine = level.getBlockEntity(WorkshopPlan.anchor(lot, plan.family()));
         if (!marked(machine, id) || !marked(level.getBlockEntity(wheel(lot, plan.family())), id)) return false;
         if (plan.family() == VillageBlueprint.PRESS_HOUSE && plan.stage() <= 3) {
+            if (plan.routes() != null) {
+                for (var proof : plan.proofs()) {
+                    var head = level.getBlockEntity(proof.at(lot));
+                    if (head == null) continue;
+                    var tag = head.getPersistentData().getCompound(KEY);
+                    if (tag.hasUUID(KEY) && id.equals(tag.getUUID(KEY)) && tag.contains(ALTERNATE)
+                            && tag.getBoolean(ALTERNATE) == proof.activity().equals("compacting"))
+                        return marked(level.getBlockEntity(proof.at(lot).below(2)), id);
+                }
+                return false;
+            }
             var surface = level.getBlockEntity(lot.local(1, 1, 2));
             // Older sheet trials predate both ProcessBatch and Basin support.
             if (!machine.getPersistentData().getCompound(KEY).contains(ALTERNATE))
@@ -250,14 +274,15 @@ final class WorkshopTrial {
         boolean brassByHand = plan.stage() == 2 && plan.family() == VillageBlueprint.MIX_HOUSE
             && output == AllItems.BRASS_INGOT.get();
         if (plan.stage() <= 3 && !activity.equals("intake") && !brassByHand
-                && output != product(plan.family(), tag.getBoolean(ALTERNATE))) return;
+                && output != (tag.contains(WorkshopShipment.JOB) ? WorkshopShipment.sample(tag.getString(WorkshopShipment.JOB))
+                    : product(plan.family(), tag.getBoolean(ALTERNATE)))) return;
         var lot = WorkshopLot.of(plan.family(), BlockPos.of(tag.getLong("Ground")), facing, plan.floorMill());
         var id = tag.getUUID(KEY);
         if (machine.isRemoved() || level.getBlockEntity(machine.getBlockPos()) != machine
                 || plan.proofs().stream().noneMatch(p -> p.activity().equals(activity) && p.at(lot).equals(machine.getBlockPos()))
                 || !plan.ready(level, lot) || !sameDrive(level, lot, plan, id) || !powered(level, lot, plan.family())
                 || !annexDrive(level, lot, plan, machine)) return;
-        if (plan.stage() == 3) {
+        if (plan.stage() == 3 && plan.routes() == null) {
             if (exitFilter(level, lot, plan.family()) != product(plan.family(), tag.getBoolean(ALTERNATE))) return;
             // The starter proof is always first in the plan. Require a paid feed, then work, then shipment.
             if (!activity.equals("intake") && !done(level.getBlockEntity(WorkshopBays.input(plan.family(), lot.floorMill()).at(lot)), id)) return;
@@ -332,6 +357,13 @@ final class WorkshopTrial {
         if (!ticket.hasUUID(KEY)) return "No production probe is armed.";
         var id = ticket.getUUID(KEY);
         if (!sameDrive(level, lot, plan, id)) return "Drive changed. Start a new test.";
+        if (plan.routes() != null && plan.stage() <= 3) {
+            var job = ticket.getString(WorkshopShipment.JOB);
+            if (!job.equals(WorkshopShipment.selection(level, lot, plan))) return "Job changed. Start a new test.";
+            boolean basin = !plan.routes().basinProduct().apply(job).isEmpty();
+            if (!done(level.getBlockEntity(lot.local(basin ? -1 : 1, 3, 2)), id)) return "Waiting for " + job + ".";
+            return plan.stage() == 3 ? WorkshopShipment.remaining(level, id, job) : "";
+        }
         if (plan.stage() == 3) {
             var feed = level.getBlockEntity(WorkshopBays.input(plan.family(), lot.floorMill()).at(lot));
             if (feed == null || !feed.getPersistentData().getCompound(KEY).hasUUID(KEY))
@@ -364,6 +396,11 @@ final class WorkshopTrial {
                 be.getPersistentData().remove(KEY);
                 level.blockEntityChanged(pos);
             }
+        }
+        if (ticket.contains(WorkshopShipment.JOB)) {
+            WorkshopShipment.stop(level, id);
+            ticket.remove(WorkshopShipment.JOB);
+            clearMark(level, lot.local(-1, 1, 2), id);
         }
         clearMark(level, WorkshopPlan.anchor(lot, plan.family()), id);
         clearMark(level, wheel(lot, plan.family()), id);

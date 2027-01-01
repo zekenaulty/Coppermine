@@ -1,0 +1,113 @@
+package dev.zythis.coppermine;
+
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.processing.basin.BasinBlockEntity;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+
+/** A short diagnostic only. Registration and upgrades never require a production run. */
+final class WorkshopShipment {
+    private WorkshopShipment() {}
+    static final String JOB = "ProbeJob";
+
+    static String selection(ServerLevel level, WorkshopLot lot, WorkshopPlan plan) {
+        for (var job : plan.routes().jobs().installed(level, lot, plan.stage())) {
+            var line = new WorkshopConnections(level, lot, job.targets(), Map.of(), new CompoundTag());
+            if (!line.fault.isEmpty()) continue;
+            if (line.nodes.stream().allMatch(node -> node.ready() ||
+                    node.state().equals("pending") && node.target().faces().stream()
+                        .noneMatch(face -> face.settings().insert || face.settings().extract))
+                    && new WorkshopOrder(level, lot, plan.routes(), job).change.isEmpty()) return job.key();
+        }
+        if (plan.stage() == 3) return "";
+        // A hand-fed II can probe the installed Basin by selecting its recipe before arming.
+        if (level.getBlockEntity(lot.local(-1, 1, 2)) instanceof BasinBlockEntity basin) {
+            var filter = basin.getFilter().getFilter();
+            if (filter.is(Items.NETHERRACK)) return "netherrack";
+            if (filter.is(Items.COBBLED_DEEPSLATE)) return "deepslate";
+        }
+        return "copper_sheet";
+    }
+
+    static Item sample(String key) {
+        return switch (key) {
+            case "deepslate" -> Items.COBBLED_DEEPSLATE;
+            case "netherrack" -> Items.NETHERRACK;
+            case "golden_sheet" -> AllItems.GOLDEN_SHEET.get();
+            case "iron_sheet" -> AllItems.IRON_SHEET.get();
+            case "brass_sheet" -> AllItems.BRASS_SHEET.get();
+            case "copper_sheet", "conduit" -> AllItems.COPPER_SHEET.get();
+            default -> Items.AIR;
+        };
+    }
+
+    private record Probe(ConduitObservation.Window feed, ConduitObservation.Window goods) {}
+    private static final Map<ServerLevel, Map<UUID, Probe>> ACTIVE = new WeakHashMap<>();
+
+    static void start(ServerLevel level, WorkshopLot lot, WorkshopPlan plan, CompoundTag ticket) {
+        String key = ticket.getString(JOB);
+        var selected = plan.routes().jobs().installed(level, lot, plan.stage()).stream()
+            .filter(job -> job.key().equals(key)).findFirst();
+        if (selected.isEmpty()) return;
+        var line = new WorkshopConnections(level, lot, selected.get().targets(), Map.of(), new CompoundTag());
+        if (!line.fault.isEmpty()) return;
+        var active = ACTIVE.computeIfAbsent(level, ignored -> new HashMap<>());
+        active.values().removeIf(probe -> {
+            var read = probe.goods.read(level);
+            return read != null && read.complete();
+        });
+        if (active.size() >= 8) return;
+        var input = line.sinks.stream().filter(e -> selected.get().work().contains(e.conduit().relative(e.arm()))).findFirst();
+        var output = line.sinks.stream().filter(e -> !selected.get().work().contains(e.conduit().relative(e.arm()))).findFirst();
+        if (input.isEmpty() || output.isEmpty()) return;
+        var feed = watch(line, input.get());
+        var goods = watch(line, output.get());
+        if (feed != null && goods != null) active.put(ticket.getUUID(WorkshopTrial.KEY), new Probe(feed, goods));
+        else {
+            if (feed != null) feed.close();
+            if (goods != null) goods.close();
+        }
+    }
+
+    private static ConduitObservation.Window watch(WorkshopConnections line, ConduitObservation.Endpoint sink) {
+        return ConduitObservation.watchShipment(line.level, sink,
+            line.sources.stream().filter(e -> e.channel() == sink.channel()).toList());
+    }
+
+    private static int delivered(ServerLevel level, ConduitObservation.Window window) {
+        var read = window.read(level);
+        return read == null ? 0 : read.sources().stream().mapToInt(ConduitObservation.Flow::accepted).sum();
+    }
+
+    static String remaining(ServerLevel level, UUID id, String key) {
+        var probe = ACTIVE.getOrDefault(level, Map.of()).get(id);
+        if (probe == null) return "Shipment observation unavailable. Restart the test.";
+        int need = switch (key) {
+            case "deepslate" -> 3;
+            case "netherrack" -> 4;
+            case "conduit" -> (int) WorkshopOrder.installedPattern(level).stream()
+                .filter(stack -> stack.is(AllItems.COPPER_SHEET.get())).count();
+            default -> 1;
+        };
+        boolean charged = delivered(level, probe.feed) >= need;
+        if (charged && delivered(level, probe.goods) > 0) return "";
+        if (probe.goods.read(level).complete()) return "Shipment observation expired. Restart the test.";
+        return charged ? "Waiting for the selected delivery." : "Waiting for a complete charge.";
+    }
+
+    static void stop(ServerLevel level, UUID id) {
+        var active = ACTIVE.get(level);
+        if (active == null) return;
+        var probe = active.remove(id);
+        if (probe != null) {
+            probe.feed.close();
+            probe.goods.close();
+        }
+    }
+}
