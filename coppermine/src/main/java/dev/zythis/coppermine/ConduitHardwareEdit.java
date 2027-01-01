@@ -272,6 +272,8 @@ final class ConduitHardwareEdit {
             if (!permitted(player, menu, node)) return Verdict.DENIED;
             if (!current(player, menu, node, level)) return Verdict.STALE;
             boolean buying = action == Action.INSTALL;
+            // Never charge for a stage that would do nothing. Fluid and FE extraction have no stage service.
+            if (buying && key.domain() != ConduitDomain.ITEM) return Verdict.INELIGIBLE;
             if (buying ? installed == ConduitHardware.MAX : installed == 0) return Verdict.UNCHANGED;
             ConduitPort rule = null;
             if (buying) {

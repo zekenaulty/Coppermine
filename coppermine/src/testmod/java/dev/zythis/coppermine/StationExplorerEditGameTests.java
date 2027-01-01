@@ -937,6 +937,11 @@ public final class StationExplorerEditGameTests {
 
     @GameTest(template = "test_room", batch = "explorer_claim")
     public static void explorerChecksNewClaimOnApply(GameTestHelper h) {
+        // Both cases in this batch share the server's four scans a tick.
+        onEditTick(h, 0, () -> checkNewClaim(h));
+    }
+
+    private static void checkNewClaim(GameTestHelper h) {
         var rig = new Rig(h);
         var neighbor = rig.bench.viewer("Neighbor");
         var peer = rig.bench.viewer("Peer");
@@ -976,7 +981,6 @@ public final class StationExplorerEditGameTests {
             teams.playerLoggedOut(rig.player);
             teams.playerLoggedOut(neighbor);
         }
-        h.succeed();
     }
 
     @GameTest(template = "test_room", batch = "explorer_edits")

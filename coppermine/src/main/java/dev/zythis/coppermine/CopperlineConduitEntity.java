@@ -672,6 +672,17 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
 
     public boolean transparent() { return transparent; }
     long displayRevision() { return displayRevision; }
+    // Newest casing choice already settled across each reopened link, or null while there is none.
+    private long[] displaySeams;
+    long displaySeam(Direction side) { return displaySeams == null ? -1 : displaySeams[side.ordinal()]; }
+    void displaySeam(Direction side, long revision) {
+        if (displaySeams == null) {
+            displaySeams = new long[6];
+            java.util.Arrays.fill(displaySeams, -1);
+        }
+        displaySeams[side.ordinal()] = revision;
+        setChanged();
+    }
 
     /** Display-only changes never invalidate physical routes or notify neighbouring shapes. */
     void applyDisplay(long revision, boolean clear) {
@@ -823,6 +834,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         if (!rules.isEmpty()) tag.put("BlockFaces", rules);
         if (transparent) tag.putBoolean("Transparent", true);
         if (displayRevision != 0) tag.putLong("DisplayRevision", displayRevision);
+        if (displaySeams != null && !packet) tag.putLongArray("DisplaySeams", displaySeams);
         if (closedMask != 0) tag.putInt("ClosedSides", closedMask);
         ListTag list = new ListTag();
         for (ConduitDomain d : domains) list.add(StringTag.valueOf(d.getSerializedName()));
@@ -862,6 +874,10 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         closedMask = tag.getInt("ClosedSides") & 63;
         transparent = tag.getBoolean("Transparent");
         displayRevision = Math.max(0, tag.getLong("DisplayRevision"));
+        if (!packet) {
+            displaySeams = tag.getLongArray("DisplaySeams");
+            if (displaySeams.length != 6) displaySeams = null;
+        }
         fittings.clear();
         var arms = tag.getCompound("WorldFittings");
         for (var face : Direction.values()) {
