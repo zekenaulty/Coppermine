@@ -57,16 +57,16 @@ Mean tick time above the same blocks at rest, both rounds, in milliseconds. 400 
 
 | Case | Items per 20 ticks per arm | Search every pull | Keep routes |
 | --- | ---: | ---: | ---: |
-| 64 arms, 16 long, `OFF` | 256 | 0.51 / −0.74 | −0.06 / −0.12 |
-| 320 plain arms, same total as the next two | 256 | 1.98 / 0.41 | 1.05 / −0.02 |
-| 64 arms, `TOGETHER` | 1,280 | 0.66 / 0.81 | 0.72 / 1.00 |
-| 64 arms, `SPREAD` | 1,280 | 1.03 / −0.02 | 0.72 / 0.03 |
-| 64 arms, 128 long, `SPREAD` | 1,280 | **17.17 / 9.88** | 0.88 / 0.90 |
-| 512 arms, `OFF` | 256 | 2.66 / 2.59 | 0.51 / 0.82 |
-| 512 arms, `SPREAD` | 1,280 | **15.92 / 16.22** | 2.39 / 2.21 |
-| 512 arms, `TOGETHER` | 1,280 | not run | 2.18 / 3.71 |
+| 64 arms, 16 long, `OFF` | 256 | 0.29 / −0.81 | −0.96 / −0.32 |
+| 320 plain arms, same total as the next two | 256 | 1.47 / 1.63 | 0.70 / −0.24 |
+| 64 arms, `TOGETHER` | 1,280 | 0.82 / −0.57 | 0.74 / 0.09 |
+| 64 arms, `SPREAD` | 1,280 | 0.62 / 0.14 | −0.07 / 0.31 |
+| 64 arms, 128 long, `SPREAD` | 1,280 | **8.06 / 9.02** | −0.56 / −0.67 |
+| 512 arms, `OFF` | 256 | 2.56 / 3.76 | −0.57 / 0.15 |
+| 512 arms, `SPREAD` | 1,280 | **18.34 / 13.88** | 1.89 / 2.14 |
+| 512 arms, `TOGETHER` | 1,280 | not run | 0.84 / 1.83 |
 
-Treat differences under about 1.5 ms as noise. Cases with no transfers varied by that much. Single ticks over 50 ms appeared in both modes, including cases that moved nothing. With routes kept, no search ran during any measured window. No case reached a saturation point, so this gives no upper safe count beyond 512 arms.
+Treat differences under about 2.5 ms as noise. Cases with no transfers varied by that much. Single ticks over 50 ms appeared in both modes, including cases that moved nothing. With routes kept, no search ran during any measured window. No case reached a saturation point, so this gives no upper safe count beyond 512 arms.
 
 All 64 case runs reconciled every item supplied against the sources and arrivals, with none missing. Loose items in the results first appear after a fitted rig is removed. Breaking a fitted conduit returns its stages.
 
@@ -74,14 +74,15 @@ All 64 case runs reconciled every item supplied against the sources and arrivals
 
 ## Why a kept route is safe
 
-A search reads conduits, their settings and links, and which chunks are loaded. Every conduit edit, closure, pairing, load and unload already replaces the shared topology object. The search also records each chunk it consulted and compares them before reuse. Inventories, filters, stock levels, signals and room are read again on every attempt. A write that changes the topology ends the pull, as before.
+A search reads conduits, their settings and links, and which chunks are loaded. Every conduit edit, closure, pairing, load and unload already replaces the shared topology object. Kept searches belong to that object, so an edit drops all of them at once and an idle arm holds nothing from an older arrangement. The search also records each chunk it consulted and compares them before reuse. Inventories, filters, stock levels, signals and room are read again on every attempt. A write that changes the topology ends the pull, as before.
 
-`ConduitTurnGameTests` checks kept routes against a fresh search after each of 400 random closures, channel, priority and block changes.
+`ConduitTurnGameTests` checks kept routes against a fresh search after each of 400 random closures, channel, priority and block changes. It also checks that an unrelated edit releases an idle arm's search and that its next stocked pull still delivers.
 
 ## Not covered
 
 - No real machine, connected client, second player or Survival installation. Sources and sinks were barrels or test handlers.
 - No Wash comparison. [Foundry's equal-link baseline](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8285733433) is theirs to return.
+- No memory measurement of the kept searches.
 - No unload boundary under load, operating-system restart, long soak of 12,000 ticks or sustained overload. Precision ratio, batch and pulse orders passed their existing tests without stages, and were not measured with them.
 - No fluid or FE service. They gain kept routes (fluid) and no rate.
 - No change to purchase, gifting, custody or recovery.
