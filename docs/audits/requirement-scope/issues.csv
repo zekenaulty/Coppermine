@@ -1,0 +1,309 @@
+issue,state,depth,outcome,assessment,title
+2,closed,key,new,Pack-wide rule: keep accumulated investment. Broad and clear. Later work on #222 and #379 did not start from it,"Standardize lossless machine crafting: merge golem inventories, skills and experience"
+3,closed,digest,new,Balance decision with its own arithmetic,Rebalance Advanced Refinery productivity and correct internal throughput math
+4,closed,digest,new,Stock orders. Follow-up commits recorded,Add keep-in-stock production orders for cooperating crafting golems
+5,closed,digest,new,Reserves. Follow-up commits recorded,Add per-item inventory rationing to Project Tables and Refineries
+6,closed,digest,new,Coordinator for connected golems,Add a station crafting coordinator upgrade for connected golems
+7,closed,digest,new,"Large delegated design, delivered in passes","Procedural exploration: template-driven islands, cave networks, dungeons and vanilla villages"
+8,closed,key,new,Asks to investigate worn-out instead of destroyed gear. The wand (#222) arrived without it. See #895,"Persistent modular equipment, Baubles-style accessories and wearable clockwork flight"
+10,closed,digest,named,Worker replacement and remote sowing recorded as deferred,Mobile battery-powered golems with native navigation and Omni-Tool block registration
+15,closed,digest,broad,"All start types covered, then tested in each","Provide a discoverable, earned End journey and reliable return home across all starts"
+24,closed,digest,new,Village distance. A later identity finding is tracked on #285,Guarantee a village within 12 chunks of each team's world entry
+29,closed,digest,new,Early equipment access,Bring Omni equipment work and servicing into the early Project Table
+33,closed,digest,new,Belt workshop,Make Omni belt access standard and add a polished portable belt workshop
+35,closed,key,gap,Asked for quest rewards. The same delivery rule was missing from skill payouts until #41,Deliver quest item rewards to the equipped Work Belt before player inventory
+38,closed,digest,new,Mesh draws from the belt,Let Fiber Mesh hand sifting draw cobblestone from the equipped Work Belt
+41,closed,key,fix,"Corrects #35: Mining, Harvest, Builder and sifting payouts",Make earned material rewards use the Work Belt and clarify chute Gathering
+44,closed,digest,broad,"Names stations, belts and golems up front","Add shared storage transfer docks to workshops, refineries, belts, and golems"
+49,closed,digest,new,Shop shelf,"Add discovery-gated metals, sheets and gems to Ada's shop"
+53,closed,digest,new,Gunpowder and washing lines,Add early gunpowder and alternate mineral washing lines with complete refinery outputs
+58,closed,digest,new,Flintlock,"Add an enduring clockwork flintlock pistol, ammunition and Equipment bench progression"
+69,closed,digest,broad,Owner-directed rename to all village sheds,Upgrade all village sheds and add Crusher and Presswright houses
+73,closed,digest,new,Belt button,Add a Belt button to the player inventory when a Work Belt is equipped
+74,closed,digest,new,Companion over water,Keep rotor-equipped companions above a swimming owner and define safe water behavior
+75,closed,digest,new,Travel verification. Untested routes named,"Verify companion dimension travel preserves identity, equipment, cargo, and recovery"
+76,closed,digest,track,Playtest route,"Create a focused playtest route for companion, village quests, learning, and golem deliveries"
+78,closed,key,gap,Reward mastery for one discipline. Extended to the others the same day in #79,Focus Quarry Mastery on mineral pockets and hand-sifting rewards
+79,closed,digest,fix,Extends #78 to the relevant disciplines at the owner's direction,Align gathering and exploration masteries and improve damage-based Defense practice
+80,closed,key,gap,Back worked on the direct route only. See #83,Return from Inventory to the originating Project Table with Back or Backspace
+83,closed,key,fix,Restores the return route through accessories and belt screens,Preserve Project Table return navigation through accessories and belt detours
+85,closed,digest,new,Upgrade worn gear at the bench,Upgrade equipped gear and the worn Work Belt from the Equipment bench
+86,closed,digest,broad,Skills handled as a set,"Add independent masteries, optional reward discoveries, fishing and critical technique"
+88,closed,key,broad,Owner had to say every belt stage and station. The issue then lists each one,"Keep inventory, belt storage, armor, and Curios inside every workshop stage"
+90,closed,digest,broad,All meshes and feeds,"Unify hand and refinery mesh progression, feeds, and artwork"
+96,closed,digest,new,Worn belt to cursor,Let equipped belts move to the cursor and refresh the current inventory view
+99,closed,digest,new,Conduit controls,Make conduit controls visual and add optional clear casing with item motion
+100,closed,digest,new,Pistol slaying mastery,Give each living flintlock persistent mob-specific slaying mastery
+103,closed,digest,new,Arenas. Later defect split to #767,Add personal endless monster arenas with lossless defeat return
+105,closed,digest,broad,Same protection applied to arenas and the Hub,Protect monster arenas and the hub with automatic FTB server-owned claims
+112,closed,digest,new,Omni-Tool heads,Show the selected Omni-Tool function with mode-specific heads
+113,closed,digest,new,Wrench animation,Animate a large cogwheel on the Omni-Tool in wrench mode
+124,closed,digest,new,Golem recipe mastery,Golem crafting progression and recipe-specific mastery
+125,closed,digest,broad,Table and Refinery together,"Persistent Project Table and Advanced Refinery leveling, crafting categories and passive refinement procs"
+126,closed,digest,defect,Grid latency. Residual work moved to #250,Bug: severe crafting grid latency and sticky cursor requiring repeated clicks
+128,closed,key,gap,Written for belts with a station fitted. The plain belt opens another screen and kept the old behavior until #571,Restore vanilla Shift-click hotbar transfers in upgraded belt inventory; use Ctrl+Shift-click for storage
+129,closed,digest,new,Work order capacity,Expand golem work order capacity with scrollable and searchable order list
+134,closed,key,defect,"Belt screen had removed the 2x2 grid, which blocked a fresh start",Bug: restore functional vanilla 2×2 crafting grid in base Work Belt UI
+140,closed,digest,new,Progress display,"Display contextual skill, level, XP and mastery information in redesigned station UI"
+141,closed,digest,new,Automatic link,Automatically link Omni-Tool to equipped Work Belt
+148,open,digest,open,Reactor roadmap,Add uranium and nuclear reactor progression as an alternative industrial energy path
+149,closed,key,gap,Fluid tanks for refineries. The Project Table followed in #172,Expandable refinery fluid storage using Create copper fluid tanks
+150,closed,digest,new,Install button,Add Install button to the Engines tab
+151,closed,digest,new,Reserve filters,Add filtering and sorting to the Reserves screen
+152,closed,digest,broad,"Golems, tables and refineries named together",Prevent shift-click routing into transfer and input slots
+157,closed,digest,research,Steam audit,"Research steam availability, production and industrial integration"
+158,closed,digest,research,Multiblocks. Continued in #613,Explore industrial multiblock machine representations for refinery processes
+159,closed,digest,new,Shared side configuration,Unify Project Table and refinery item-side configuration with conduit adjacency inspector
+161,closed,digest,broad,Audits all generators and storage blocks,Normalize Advanced Refinery energy generation and storage installation
+162,closed,digest,new,Refinery signals,Complete Advanced Refinery redstone signal integration
+163,closed,key,broad,"Asked for a coverage matrix over every component, and got one",Unify Advanced Refinery component installation and ejection across all subsystems
+165,closed,digest,new,Request control,Add Logistics Pipes-inspired item request control to Advanced Refinery workbench
+168,closed,digest,research,Transmutation,Design late-game XP transmutation tablet integrated with refinery and work orders
+169,closed,digest,broad,Placed and belt stations,Add installable work-order capacity upgrades for Advanced Refinery and Work Belt
+171,closed,digest,new,Channel network. Follow-ups addressed by number,Colored redstone channel networks and station-authoritative signal management
+172,closed,key,fix,"Extends #149 to the Project Table, with an earlier unlock",Enable Project Table fluid management through installed copper tanks
+173,closed,digest,research,Logic blocks,Research RedPower logic blocks and Project Table automation modules
+174,closed,key,narrow,Dropped by the owner. Red Alloy Wire already did the job,Add low-throughput copper wire for Forge Energy lighting circuits
+175,closed,digest,narrow,Existing conduit already served as the bundle,Add bundled copper and red alloy cable
+176,closed,digest,narrow,Reduced to a removable cover on existing wire,Add insulated dyeable red alloy wire
+177,closed,digest,narrow,Reduced to the same cover,Add insulated dyeable copper energy wire
+178,closed,digest,narrow,Reduced to bands on the existing conduit,Add insulated dyeable bundled energy and redstone cable
+179,closed,digest,narrow,Reused four existing lamps,Add low-power Forge Energy lamps and lights
+180,closed,key,weight,One of seven near-identical design issues. Built through #212 and #240,Explore RedPower-inspired Timer block and station upgrade
+181,closed,digest,weight,See #180,Explore RedPower-inspired Sequencer block and station upgrade
+182,closed,digest,weight,See #180,Explore RedPower-inspired State Cell block and station upgrade
+183,closed,digest,weight,See #180,Explore RedPower-inspired Counter block and station upgrade
+184,closed,digest,weight,See #180,Explore RedPower-inspired Pulse Former block and station upgrade
+185,closed,digest,weight,See #180,Explore RedPower-inspired Latch block and station upgrade
+186,closed,digest,weight,See #180,Explore RedPower-inspired Logic Gates block and station upgrade
+201,closed,digest,named,Visual check recorded as open,Add color-channel lever and configurable wall-mounted multi-switch panel
+210,closed,digest,named,Reveal view recorded as not built,Add Cover Tool for full-block conduit camouflage and wall-mounted switch support
+211,closed,digest,named,Visual check recorded as open. Reuses the #201 block,Add configurable momentary redstone channel button panel
+212,closed,digest,named,Lists what was not built and why. Became #240,Integrate installable redstone control modules into Project Table and Advanced Refinery
+213,closed,digest,new,Panel controls,Create unified factory master control interface for Project Table and Advanced Refinery
+214,closed,digest,research,Workflow graph design only,Design visual factory automation workflow graphs using installed redstone modules
+216,closed,digest,research,Energy audit. Options split into #311 to #313,"Research and balance Forge Energy consumers, electric kiln heating and coal generation"
+217,closed,digest,broad,Progression audit across machines,Audit and rebalance machine progression to prevent crafting-ingredient-only stages
+219,closed,digest,broad,All four difficulty profiles,"Design configurable Easy, Normal, Expert and Extreme industrial recipe profiles"
+221,closed,digest,research,Comparison audit with staged choices,"Research comparative mod capabilities and Copperline integration opportunities, including belt-native building tools"
+222,closed,key,gap,"Wand delivered in owner-approved stages, which was right. Permanent grades were added without the keep-worn-gear rule. See #895",Implement belt-integrated Builder's Wand with upgradeable construction modes
+223,closed,digest,named,Unsupported internal fittings and an untested split named,Add Create rotational power transmission to Copperline conduits and reconcile conduit recipes
+231,closed,digest,new,Conduit clipboard,Add conduit configuration clipboard and selective settings copying
+232,open,digest,open,"Network explorer, in slices",Research and implement Ponder-inspired interactive factory network explorer
+233,closed,digest,research,Design,"Design unified factory visualization and cross-navigation across network, crafting and control views"
+238,closed,digest,track,Continuity workflow,Research and implement cross-agent GitHub continuity workflow and repository AGENTS.md guidance
+239,closed,digest,named,Audit reconciled part by part. Used as the example in the learning skill,Audit Create block interoperability and controlled conduit world item transfer
+240,closed,key,broad,Picks up every exclusion named by #212,Implement remaining physical redstone logic components and station integration
+241,closed,digest,new,Shotgun reuses pistol infrastructure,Add upgradeable Clockwork Shotgun using flintlock weapon infrastructure
+242,closed,digest,new,"Scrollbars, with owner acceptance. A later regression is #867",Add usable inventory scrollbars and reduce tooltip obstruction across station and belt views
+243,closed,digest,new,Filters and shortcuts,Refine inventory transfer shortcuts and add persistent metadata-based inventory filters
+246,closed,key,narrow,"Deliberately one target block, extensible, no speculative overengineering",High priority: Assign companion golems to Cobbleforges with Omni-Tool mining progression
+247,closed,key,named,"Body asked for player-equivalent rewards. The PR left them out, said so and asked. Owner answered seven minutes after merge",Unify golem skill trees with player progression and deterministic autonomous skill spending
+248,closed,digest,new,Rotor height,Raise companion golem helicopter rotor and eliminate animation clipping
+250,open,digest,open,Latency investigation,"Investigate residual inventory click latency, sticky interactions and client rollback"
+253,closed,digest,new,Conduit redesign,Redesign conduits as integrated rotating hollow shafts with embedded transport channels
+257,closed,digest,research,Dispatch design,Research shared factory machine discovery and network-aware golem production dispatch
+258,open,digest,open,Noticeboard. Later slices held by the owner,Add village Adventurers Guild-style job board for tiered requests and commissions
+259,closed,key,fix,Delivers the rewards #256 left out,Enable player-equivalent skill material rewards for golems
+260,closed,key,broad,"Audit all callers. Fix shared routing, not one adapter",Route companion golem work output into installed Project Table and Refinery storage
+261,closed,digest,track,Queue,Claude Code — owner-approved post-cooldown execution queue
+262,open,digest,track,Skill consolidation,Claude Code — cross-agent skill consolidation and Copperline project skill library
+263,closed,digest,new,Random teleport,Add safe random teleport command (/copperline rtp) — Lumina implementation challenge
+264,closed,digest,new,CI,Establish GitHub Actions CI for Copperline headless NeoForge GameTests
+268,open,digest,open,Gearbox gate,Gate compound gearboxes behind a working native Create two-stage speed multiplier
+270,closed,digest,new,Foldstone opening,Introduce Foldstone before the first belt-mounted Project Table and use it for compression
+273,closed,digest,defect,Generator now owns all its pool entries,expedition_templates.py rebuild deletes later village pool entries
+275,open,digest,track,Intermittent tests,Intermittent GameTest failures in PR CI
+281,open,digest,open,Quest progression redesign,Quest progression audit and redesign: compact shared-trunk progression trees
+285,open,digest,open,Home relocation,Auto-claim home territories and relocate entire player bases with /copperline rtp home
+288,closed,digest,new,Hammer animation and gears,Animate golem Cobbleforge hammering and always-active companion gears
+298,closed,digest,new,Bounded search. Unfinished checks moved to #300,Wilds: bounded concurrent village search and reliable progress reporting
+299,closed,digest,defect,"Cause traced to paste, not to cold weather as first suspected",WorldEdit clone breaks Create water wheel multiblocks in Wilds
+300,closed,digest,new,Search telemetry,"Wilds destination search: rejection telemetry, deduplication, bounded parallelism and warm reserve"
+311,closed,digest,new,Heater after a demand study,Electric kiln heater under the Integrated Kiln
+312,closed,digest,narrow,Built only after demand was verified,Dispatchable fuel generator after verifying demand
+313,open,digest,open,"Optional loads, one delivered",Optional precision and mobility loads
+321,closed,digest,new,Art refresh,Refresh the Copperline paintings and preserve fitted textures during baking
+328,closed,digest,defect,Model memory,Cut conduit model memory during resource pack reloads
+330,closed,digest,new,Art copy,Make the new Workshop artwork and 64× overlay available outside the cloud workspace
+337,closed,digest,new,Resource pack,Build an original clockwork-steampunk 64× resource pack for Minecraft and Copperline’s mods
+365,closed,digest,new,Shaft model. Multi-axis noted as preview only,Keep conduit channels fixed around a Create-sized rotating item shaft
+367,closed,digest,new,Bevel junctions,Turn and split conduit shafts through hollow bevel junctions
+369,closed,digest,new,Clear junctions,Keep cargo visible and seat the copper frame on clear conduit junctions
+371,closed,digest,new,Companion rounds,Give Companion Golems a round of linked jobs and bring forward #25
+372,closed,key,gap,Compression shipped before gear payment and furnace fuel accepted it. See #379,Add nine reversible tiers of compression using the active resource pack
+374,closed,digest,new,Build publishing,Publish verified Copperline JAR builds to an orphan `builds` branch
+376,closed,digest,broad,All player skills,Expand General into a branching XP sink and rebalance all player skills against industrial difficulty
+379,closed,key,fix,Body requires all gear and all denominations. The PR named compressed nuggets as a question,Preserve gear investment value and furnace fuel through all nine compression tiers
+381,closed,digest,narrow,Documentation chosen over live switching,Document dedicated-server industrial difficulty setup before first login and after world resets
+382,closed,digest,broad,Pack-wide rename with a named exception,"Adopt Create: Coppermine branding, retire demo naming and preserve The Copperline freight network"
+386,closed,digest,defect,Empty manual,Starter Millwright’s Field Manual appears empty on first Hub visit
+387,closed,digest,broad,From one exhibit to Hub interactions in general,Prevent Hub exhibits and interactions from granting quest or mastery progress
+388,closed,digest,defect,Jockeys. Limits named,Chicken jockeys occasionally appear in peaceful home worlds after dimension travel
+389,open,digest,open,Recipe display defect on servers,Expert active on dedicated server but JEI shows no uses for Expert parts and recipes appear unchanged
+390,closed,digest,new,Find filter,Remember the Project Table Find filter until cleared or logout
+391,closed,digest,broad,All four modes,Audit tooltips and quest book guidance across all four difficulty modes
+392,closed,digest,broad,Chest and barrel families together,Add Coppermine chests and barrels with in-place upgrades and shared storage support
+393,closed,digest,research,Dependencies,"Research Coppermine JAR dependencies, Create-only support and a future path without Create"
+394,closed,digest,narrow,"Investigation only, then bounded",Investigate Stone Block underground mapping and upstream FTB Chunks options
+395,closed,digest,new,Benchmark,"Build a repeatable one-hour Expert benchmark for Cobbleforge, companion and Quarry Refinery"
+396,open,digest,open,Dimensional design,"Design the Dimensional Revolution — Foldstone travel, world gates and interdimensional industry"
+397,open,digest,open,WorldEdit coverage audit,"WorldEdit — audit command coverage, add pyramids and improve shape discovery"
+398,open,digest,open,Hand cranks,Let Companion Golems operate Create Hand Cranks and verify Artisan Mill Bushing production
+399,closed,key,purpose,Tests proved nothing was lost but not that the right product came out. #648 fixed the tests,Investigate unfiltered basin recipe conflicts on first Ceramic Seal and diamond production
+400,closed,key,new,"Tool modes. Untested claim case named, became #645",Restore explicit Omni-Tool modes alongside Smart and add nine-region wrench rotation with preview
+401,open,digest,research,Exploratory QA,Research NeoForge GameTests for agent-driven exploratory QA on Expert
+402,closed,digest,research,Playtest receipts,Research a playtest hotkey that turns gameplay receipts into reproducible NeoForge GameTests
+405,closed,digest,track,Identity line,Update AGENTS.md to require host / harness / IDE and model identification on every GitHub post
+414,open,digest,track,QA list,"Consolidated QA task list as of December 22, 2026"
+426,closed,digest,new,Storage tint,Low priority: tint upgraded chests and barrels by material used
+430,closed,digest,broad,Four difficulties,Design and balance a Netherite Mesh for automated recovery across all four difficulties
+432,closed,digest,broad,Progression by difficulty,Restore Create’s Crushing Wheel progression on Expert and Extreme and audit quest rewards by difficulty
+434,closed,key,purpose,Every card got a summary and passed. The player still read paragraphs to learn the input. See #905,"Show quest objectives, rewards and unlocks at a glance without requiring story text"
+446,open,digest,research,Disposable environments,"Investigate reproducible, disposable gameplay environments for QA and benchmarks"
+447,open,key,track,QA ownership,Make agents responsible for repeatable QA and evidence on #414
+448,open,digest,new,Player reset,"Add a safe, selective player reset for repeatable QA"
+449,closed,digest,track,Art authorization,Document Claude’s limited paid artwork authorization in shared agent guidance
+452,closed,digest,defect,Outline,WorldEdit CUI: outline the first selected block before the second corner is set
+459,closed,digest,defect,Waypoint beam,"FTB Chunks puts a gray 'Transient Dev-Mode Waypoint' beam at 0, 65, 0 in every world"
+467,open,digest,research,Companion design,"Research Adapick, an optional talking companion with ties to Ada Pike and the Copperline"
+478,closed,digest,narrow,"Read-only pilot, approved and kept as a pilot",Implement a read-only Foldstone visit inside a compressed storage barrel
+480,open,digest,open,Storage matrices,"Research Storage Matrices for Copper-tier and higher chests and barrels, including overflow and optional pages"
+482,open,digest,open,Matching stack transfer,Fix missing Ctrl+Shift+double-click transfer of matching stacks to Work Belt storage
+483,closed,digest,new,Move inventory button,Add a “Move inventory to belt” button that leaves the hotbar untouched
+484,open,digest,track,Interface QA,"QA: Play through the Work Belt and shared workstation interfaces before source review, then build visual regression coverage"
+485,closed,digest,na,"Joke issue, closed as not planned",Sky is blue. Why?
+490,closed,digest,defect,Hub inventory key,"In the Hub, E opens nothing for a player wearing the Work Belt"
+492,closed,digest,defect,Wrong item name,"Fitting a belt part in survival says ""Fitted Air to your Work Belt"""
+504,open,digest,track,Copper & Canvas,Copper & Canvas — build Coppermine’s signature resource pack and a reusable one-block art workflow
+506,open,digest,track,Art descriptions,Generate editable per-asset art descriptions and assemble hierarchical prompts for Copper & Canvas
+518,closed,digest,track,Learning reconciliation,Track agent-managed learning reconciliation for Coppermine (Agentica #71)
+520,open,digest,open,Connected textures,Explore Fusion connected textures for Copper & Canvas factory windows and copper casings
+521,open,digest,open,Shaders,"Integrate Iris and Sodium, ship ready-to-select shaders, and evaluate Copper & Canvas material maps"
+524,open,digest,open,Deferred variants,Copper & Canvas — add optional weighted variants for natural materials after #504
+533,closed,digest,defect,Stray buttons,Item sides leaves the Workbench's grid buttons showing and clickable
+534,closed,digest,broad,Collects unexplained refusals across stations,"Workstations refuse actions without saying why, or name the wrong reason"
+535,closed,digest,broad,Two gestures plus the default key conflict,"Make the crafting-grid click gestures rebindable, and stop G doing two things"
+536,closed,digest,broad,Same belt tab on every screen that lacked it,"Give the lower Belt tab the same clicks and Find as the Workbench, and add it where it is missing"
+542,closed,digest,new,Return held stack,Return a held belt stack to the belt when its screen closes
+544,closed,digest,new,Swap belts,Swap belts when clicking the worn belt with another one
+546,closed,digest,new,Reopen last task,Station tab should reopen the task you last used
+548,closed,digest,broad,One wording rule for all on/off buttons,"On/off buttons should name the action, not the state"
+551,closed,digest,broad,"Found on one golem, checked on the golem pages",Docked golems give placed-golem advice while the belt is stopped
+553,closed,digest,new,Test dragging,Teach McBotty genuine mouse dragging and test Work Belt cells and scrollbar
+555,closed,digest,new,Test controls,Teach McBotty to discover custom controls and click JEI recipe-transfer buttons
+560,closed,digest,defect,Shutdown hang,Investigate server shutdown hanging during world save after a Wilds home preview
+571,closed,key,fix,Corrects #128 on the plain belt,Shift-click on a Work Belt without a workbench stores items instead of moving them to the hotbar
+573,closed,digest,broad,One fence report. Fixed 77 templates and a second cause,Fix stale fence and glass pane connections in generated structures and check home move and undo
+574,open,digest,track,Playtest notes,Standing playtest observations — quick notes from gameplay
+578,open,digest,research,Animation review,Copper & Canvas — independent animation playback review with Astra
+579,open,digest,broad,Counts coverage with a denominator,Copper & Canvas — audit seamless tiling across all block textures
+580,open,digest,open,Blocked by #578,Copper & Canvas — Astra phase 2: native image experiments before pipeline changes (blocked by #578)
+581,closed,digest,broad,"Reported in two worlds, fixed for every home dimension",Nether portals won't light in the Wilds or any Hub home world
+583,closed,digest,track,Art lessons,Copper & Canvas — reconcile pipeline lessons and teach the retexture skill to apply them
+584,closed,digest,track,Asset inventory,Copper & Canvas — inventory local assets and plan a public orphan branch for cloud work
+587,open,digest,track,Edge cases,"McBotty edge-case wishlist — shared inventories, same-tick races and recovery"
+596,closed,digest,defect,JEI transfer loss,Protect the crafting grid when a JEI transfer would drop displaced items
+605,closed,digest,research,Capability audit,"Archivist — audit capability discovery, skill coverage and cross-system integration"
+606,closed,digest,broad,From house ladders to every generated stair layout,Fix generated stair layouts and replace ladders serving village house floors
+613,open,digest,open,Multiblock roadmap,Roadmap — industrial multiblocks through Project Genesis
+614,closed,digest,defect,Offline checks after a rename,Restore offline village and Underworks checks after the namespace rename
+617,closed,digest,new,Authoring modes,"Support replay, agent and explicit provider modes for structured content authoring"
+618,closed,digest,new,Offline CI checks,Run pinned offline authoring checks and detect missing verification coverage
+621,closed,digest,research,Merge queue study,"Research only — compare merge queues, integration batches and verified CI result reuse"
+625,closed,digest,weight,Coordination log with 831 comments,"Astra coordination · December 26–27, 2026 · Assignments, handoffs and availability"
+626,closed,digest,defect,Progression auditors,Repair progression auditors and station layout validation against current game data
+637,closed,digest,broad,Items and fluids. Keeps polling as required,Conduits — skip item and fluid route discovery when the source has nothing eligible
+638,open,key,open,"Conduit upgrades. Twelve merged PRs, purchases still disabled at the cutoff",Industrial logistics roadmap — upgrade conduit extraction faces and preserve installed hardware
+639,closed,digest,narrow,Cache only if measurement justifies it,Profile conduit routing and evaluate topology caching without losing live inventory checks
+640,closed,digest,research,Mod comparison,Research conduit and machine upgrades against Ender IO and Thermal without changing base gameplay
+641,open,key,open,"Bulk upgrades, depends on #638",Factory Network Explorer — bulk install and recover conduit upgrades from a placed station
+642,closed,digest,narrow,Investigated first. Fixed the confirmed defect only,Investigate possible conduit throughput bypass — 16 rules on one face vs two physical extractors
+645,closed,key,fix,Closes the case #400 named as untested,Fix false green Omni-Tool Wrench previews inside another team’s claim
+646,closed,digest,defect,Stale repair quotes,Refresh equipped repair quotes when change no longer fits and keep warnings readable
+652,open,digest,track,Survival playthrough,"Zeke’s Survival playthrough — player checklist, observations and follow-ups"
+655,closed,digest,defect,Round robin,High priority — Fix conduit round-robin starvation when a pull spans multiple stacks
+660,open,digest,open,Scoped guidance,Integrate optional scoped guidance with Coppermine task-start learning
+665,closed,digest,research,Framing check,Copper & Canvas — verify framing and scale from recorded capture setup at the next handoff review
+668,closed,digest,new,Pack releases,Copper & Canvas — build tagged texture packs from a manifest and publish to GitHub Releases
+673,closed,digest,new,Foundry pour,Follow a working Foundry pour from the aisle and put the bedplate to work in a Refinery Hall
+681,open,digest,open,Steam power,Measure usable steam power and prove a metered industrial heat route
+686,closed,digest,defect,Catalog check,Verify the Underworks catalog against the main parent actually tested in PR CI
+692,closed,digest,defect,Tank restoration,Check filled Create tanks at refinery installation and preserve fitted items across reload
+704,closed,digest,purpose,Refinery Hall worked but players could not find it by machine name,Help players find the Refinery Hall by its machine names and place a second order
+705,closed,digest,defect,Blank JEI cards,JEI Uses on crafting stations shows eight blank firework cards or logs caught inventory errors
+719,closed,digest,narrow,"One deck, sixteen blocks. A pilot that stayed one",Walking Foundry · walk one player-built deck 16 blocks and recover it intact
+721,closed,digest,new,Gate animation,Steady the frame and loop the spiral on Copper & Canvas gate tops
+723,open,digest,weight,Coordination log with 557 comments,Astra coordination · December 27–28 overnight · Engineering and Copper & Canvas
+737,closed,digest,defect,Selected face,Keep the selected Project Table face when returning from a JEI recipe
+738,closed,digest,defect,First list,Send the first Components list when the station menu opens
+740,open,key,gap,"Armor only, by explicit boundary. The investigation recorded that firearms share the cap. Nobody asked about it until #899",Clockwork armor progression — let each metal reach its own useful limit like the Omni-Tool
+744,closed,digest,purpose,Behavior was right and unexplained,Explain why Shift-click into the lower Belt stops at a matching group’s limit
+745,closed,digest,defect,Undo gravel,Wilds undo duplicates gravel that settled below the vacated base
+749,closed,digest,defect,Lost change,Placed Shift at the Equipment bench drops copper change when the upgraded armor takes the last slot
+750,closed,digest,defect,Tooltip crash,Equipment quote tooltip crashes when positive change outlives the payment item in the client view
+767,closed,digest,defect,Arena hunger,Keep Hunger from a lethal husk hit out of the arena return
+771,open,digest,open,Loaded portability design,Design safe transport for loaded Storage Matrix chests and barrels
+773,closed,digest,weight,"One JEI defect, then the merge queue ledger with 901 comments",Prevent stale JEI transfers from moving a replacement ingredient on a shared refinery grid
+774,closed,digest,defect,Ender link,Keep the Omni Tool’s promised Ender link or disconnect action when a partner changes
+775,closed,digest,defect,Stale pickup,Prevent stale filtered Project Table pickups from taking an unseen replacement group
+780,closed,key,new,Handheld blueprints,Give construction jobs handheld blueprints with persistent holograms anchored at ground level
+781,closed,key,named,Machines and unsupported states named as manual,Let station-based Construction Golems craft missing materials and build from placed blueprints
+784,open,key,named,"All six families delivered through Tier V. Source switching named as open, then tracked in #916","Roadmap — staged building evolution, independent workshop tiers and branching upgrades"
+792,open,digest,open,Rights review,"[Deferred] Review Copper & Canvas asset rights, Coppermine distribution and supporter funding — Cartographer audit"
+796,closed,digest,broad,Every world,Make village spacing configurable with about 40 chunks clear between new villages in every world
+807,closed,digest,named,Single builder. Crews tracked in #808,Build a mobile Construction Golem that walks the blueprint and flies with a Companion Rotor
+808,open,digest,open,Shared builds,Let several Construction Golems build one shared blueprint
+810,open,digest,weight,"Roadmap. Ten Order Ledger PRs, most of them guidance or reporting, in under a day",Industrial RTS roadmap — Grow workshops into kingdoms worth exploring
+811,closed,digest,new,Expedition preview,Project Table expedition preview — show who gets the next four bricks
+812,closed,digest,weight,"Test-only freight ledger. Useful proof, no player feature",Prove paid freight between sleeping settlements with a restartable test ledger
+813,closed,digest,defect,Fence disconnect,FTB Ultimine disconnects player with “Internal server error” while targeting oak fences with the Omni-Tool
+818,open,digest,open,Batch choice,Let the player choose who gets the next workshop batch and change their mind before pickup
+819,closed,digest,weight,Second test-only freight slice,Prove sealed freight survives mismatched saves before opening a live route
+824,closed,digest,weight,Third test-only freight slice,Let Westgate use the last four once after a lost reply and a rollback
+825,closed,digest,new,Workshop report,Show what happened to a workshop order while the player was away
+834,open,key,broad,"Agent asked whether machines should count too. Owner said yes, before the PR",First Shift + right-click to toggle village conduit transparency leaves a walk-through gap with no item recovered
+838,open,digest,open,Belt art,Copper & Canvas — mechanical belt art and intermittent brass-sheet appearance in Ponder
+867,open,digest,open,Scrollbar regression from #242,Regression: invisible but interactive scrollbars in Project Table and shared station grids
+869,open,digest,track,Building ideas,"Living catalog of building and workshop ideas — civic life, landmarks and local character"
+870,open,digest,open,Builder's Hut,"Builder’s Hut — manage individual buildings, construction crews and supplies"
+871,open,digest,open,Roads,Roads and bridges that make settlement travel and hauling worth improving
+872,open,digest,open,Settlement Table,Settlement Table — give the player a dedicated view of the settlement
+873,open,thread,gap,Direct building and saved designs shipped for the mill only. See the report,Personal building variants — save and reuse a player’s own workshop designs in Survival
+875,open,digest,open,Homesteaders,"Start alone, found a settlement and welcome the first homesteader through the job board"
+879,open,digest,research,Progression audit,[Reserved for Claude Code] Audit Survival progression from first resources to the End
+880,open,digest,research,Coordination review,[Reserved for Claude Code] Review how Lumina coordinates the Astras in Coppermine
+881,closed,digest,defect,Growing-bed guidance,Village growing beds tells players to pave the eight blocks needed for farmland
+882,closed,digest,gap,"Restored cogs, cranks and internal gears. A shaft report followed in #938, not reproduced","Blueprint holograms omit cogwheels, hand cranks and internal Create machine gears"
+883,open,key,purpose,All six upgrade families worked. The owner had to ask how to start one,Major Survival defect — players can finish workshops without discovering how to upgrade them
+884,closed,key,gap,Directory reached distant upgraded mills only after #943. See #950,Building Plaques and a shared building management screen for completed structures
+885,open,digest,track,Art intake,"Copper & Canvas — living texture intake for new blocks, items, models and screens"
+887,closed,key,broad,"Names six families, both mill routes and later tiers",Workshop upgrades — preserve improved power and gearing across tiers and remove mandatory production tests
+890,closed,digest,new,Meeting Canopy,"Meeting Canopy — raise the roof and integrate the Bell, Noticeboard and Schematic Table into a Village Pavilion"
+891,closed,key,narrow,"Frees basic rotation, keeps intact pickup gated and audits side effects first","Omni-Tool progression — allow basic Create rotation before Engineering, keep intact pickup gated"
+893,open,digest,open,Cog art,Copper & Canvas: small cogwheel asymmetric yellow borders across sampled UV faces
+894,open,digest,open,Deferred,Deferred research · T5 — Can Foundry and Dispatch wake Examiner once when both are ready?
+895,open,key,fix,Keeps the worn wand. Asks for other exceptions to be flagged separately,Builder’s Wand — preserve progress at zero durability and allow copper repairs at the Project Table
+896,open,key,broad,From one node to every purchasable skill,"Audit XP purchases for observable gameplay benefits, starting with General and Architecture reach"
+897,open,digest,research,Production scaling,Research skill-driven production scaling by difficulty while preserving early Survival balance
+899,open,key,fix,Applies the armor rule from #740 to both firearms,Expand Flintlock Pistol and Clockwork Shotgun upgrades to follow armor’s per-material progression
+900,open,digest,open,Millstone art,Copper & Canvas: millstone gear tooth end-cap has a painted cap inside its UV face
+902,open,key,purpose,One active upgrade was an implementation limit with no gameplay reason,Allow multiple active construction projects and workshop upgrades per player
+903,open,key,named,Existing upgraded mill first. Other work listed as open,"Manage workshops — register existing builds, revalidate redesigns, relocate and release claims"
+905,open,key,fix,Corrects #434 across the quest book,[Reserved for Claude Code] Quest book follow-up — make each objective short enough to act on at a glance
+907,closed,key,broad,Every chest or barrel position,"Support upgraded workshop storage, overflow capacity and optional Basin heat in Pressing and Mixing Houses"
+911,open,digest,open,"Deferred, approved",Implement repeat Foldstone drops through ordinary hand and powered sifting
+912,open,digest,open,"Deferred, approved","Implement starter layout selection at Hub portals for Sky, Ocean and Stonehold"
+913,open,digest,open,"Deferred, approved",Implement earned travel beyond the starting world while preserving safe return
+915,open,digest,open,"Paintings, pilot first","Copper & Canvas — The Living Gallery, 50 paintings and a canvas back · pilot first"
+916,open,key,fix,Tracks the source switching left by #784,"Switch existing workshops between local, isolated and district mechanical power"
+917,open,digest,open,Backlog,Let individual buildings develop skills through productive use independently of tier
+918,open,digest,open,Backlog,"Foldstone — persistent writable workshops, shared visits and habitable interiors"
+919,open,digest,open,Backlog,Foldstone — move bound factories and support safe nested workshops
+920,open,digest,open,Backlog,Foldstone — interdimensional freight and transportation networks
+924,open,digest,open,Backlog,"Copper & Canvas — Popular culture paintings, arcade art, pulp covers, posters and tavern humor"
+935,open,digest,research,Progression review,"[Reserved for Claude Code] Review progression across skills, equipment, commands and the XP supply shop"
+938,open,key,named,Not reproduced. Limits reported and left open,Workshop holograms still omit standalone Create shafts during construction or upgrades
+939,open,key,fix,Extends #887 to more gearbox types in shaft positions,Preserve compatible inverted and shift gearboxes in workshop shaft positions across upgrades
+944,closed,key,fix,"One conduit rule across families, tiers and positions, after #907",Recognize valid covered Copperline Conduits across workshop builds and upgrades
+950,open,key,fix,Extends distant listing to six families and every tier,List all six personal workshop families at every tier on distant Noticeboards
