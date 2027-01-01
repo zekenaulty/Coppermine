@@ -4,6 +4,7 @@ import static dev.zythis.coppermine.AdvancedWorksGameTests.item;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.put;
 import static net.minecraft.world.item.Items.*;
 
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -17,6 +18,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -384,10 +386,12 @@ public final class ConstructionProductionGameTests {
         put(table, "create:shaft", 1);
         if (firing) put(table, "minecraft:sand", 1);
         h.startSequence().thenWaitUntil(() -> h.assertTrue(station.holdsWorkerLease(first.workerId())
-                && station.holdsWorkerLease(second.workerId()) && first.workRpm() != 0 && second.workRpm() != 0, "drive"))
+                && station.holdsWorkerLease(second.workerId()) && first.workRpm() != 0 && second.workRpm() != 0
+                && (!(station instanceof AdvancedRefineryEntity plant)
+                    || plant.getSpeed() != 0 && plant.workshopHeat().isAtLeast(HeatLevel.KINDLED)), "drive and kiln heat"))
             .thenExecute(() -> {
                 String wait = ConstructionMaterials.manufacture(alice, first, station, exact);
-                if (firing) h.assertTrue(wait.contains("refinery heat"), wait);
+                if (firing) h.assertTrue(wait.contains("refinery kiln"), wait);
                 String status = ConstructionMaterials.manufacture(bob, second, station, demand);
                 h.assertTrue(!second.dispatchPaid() && table.countItem(OAK_PLANKS) == 1, "spent other lot's plank " + status);
                 authorized[0] = false;
@@ -487,6 +491,143 @@ public final class ConstructionProductionGameTests {
                 h.assertTrue(table.countItem(SAND) == 11 && table.countItem(GLASS) == 1
                     && builder.personalProduction().policy() == ProductionPolicy.CONTINUOUS,
                     "glass overrun " + table.countItem(GLASS) + ", sand " + table.countItem(SAND));
+                level.removePlayerImmediately(owner, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+            }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 400)
+    public static void glassNamesMissingReservoirsAndHeatBeforeOneCharge(GameTestHelper h) {
+        var level = h.getLevel();
+        var plant = AdvancedWorksGameTests.plant(h, new BlockPos(4, 3, 4), 128);
+        plant.refiningEnabled = plant.cobbleEnabled = plant.deepslateEnabled = false;
+        var drawer = plant.table();
+        var builder = ArtisanGolemGameTests.artisan(h, drawer, Direction.NORTH);
+        var owner = VillageBoardGameTests.viewer(level, "ColdKiln");
+        var at = plant.getBlockPos().east(2);
+        owner.setPos(at.getCenter());
+        CommissionRewardGameTests.login(owner);
+        level.addNewPlayer(owner);
+        var site = new ConstructionSupply.Site(owner.getUUID(), UUID.randomUUID(), level.dimension().location(), at, Direction.NORTH);
+        var order = new ConstructionProduction.Request(site, List.of(List.of(GLASS)), (p,w,s) -> true);
+        var heat = plant.getBlockPos().below();
+        level.removeBlock(heat, false);
+        var water = plant.water.drain(1, FluidAction.EXECUTE);
+        var lava = plant.lava.drain(1, FluidAction.EXECUTE);
+        put(drawer, "minecraft:sand", 2);
+        java.util.function.Consumer<String> check = expected -> {
+            var status = ConstructionMaterials.manufacture(owner, builder, plant, order);
+            h.assertTrue(status.contains("Glass") && status.contains(expected) && drawer.countItem(SAND) == 2
+                && plant.kilnItems() == 0 && drawer.countItem(GLASS) == 0, status);
+        };
+        var motor = plant.getBlockPos().west();
+        level.removeBlock(motor, false);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(plant.holdsWorkerLease(builder.workerId())
+                && builder.workRpm() != 0 && plant.getSpeed() == 0, "only the Artisan should have power"))
+            .thenExecute(() -> {
+                check.accept("Power the refinery shaft");
+                RollCrusherGameTests.motor(level, motor, Direction.EAST, 128);
+            }).thenWaitUntil(() -> h.assertTrue(plant.getSpeed() != 0, "waiting for refinery drive"))
+            .thenExecute(() -> check.accept("water to 1,000 mB"))
+            .thenExecuteAfter(5, () -> {
+                plant.water.fill(water, FluidAction.EXECUTE);
+                check.accept("lava to 1,000 mB");
+            }).thenExecuteAfter(5, () -> {
+                plant.lava.fill(lava, FluidAction.EXECUTE);
+                check.accept("Heat the refinery");
+            }).thenExecuteAfter(5, () -> {
+                level.setBlockAndUpdate(heat, SolarThermalContent.HEARTH.get().defaultBlockState());
+            }).thenWaitUntil(() -> {
+                if (drawer.countItem(GLASS) == 0) ConstructionMaterials.manufacture(owner, builder, plant, order);
+                h.assertTrue(drawer.countItem(GLASS) == 1, plant.status());
+            }).thenExecuteAfter(10, () -> {
+                h.assertTrue(drawer.countItem(SAND) == 1 && drawer.countItem(GLASS) == 1 && plant.kilnItems() == 0, "wrong payment");
+                level.removePlayerImmediately(owner, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+            }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 500)
+    public static void refineryReloadDropsUnpaidRequestsAndKeepsPaidWork(GameTestHelper h) {
+        var level = h.getLevel();
+        var plant = AdvancedWorksGameTests.plant(h, new BlockPos(4, 3, 4), 128);
+        plant.refiningEnabled = plant.cobbleEnabled = plant.deepslateEnabled = false;
+        var drawer = plant.table();
+        var builder = ArtisanGolemGameTests.artisan(h, drawer, Direction.NORTH);
+        var press = AdvancedWorksGameTests.golem(h, drawer, false, Direction.WEST);
+        var owner = VillageBoardGameTests.viewer(level, "RenewBill");
+        var at = plant.getBlockPos().west(2);
+        owner.setPos(at.getCenter());
+        CommissionRewardGameTests.login(owner);
+        level.addNewPlayer(owner);
+        var site = new ConstructionSupply.Site(owner.getUUID(), UUID.randomUUID(), level.dimension().location(), at, Direction.WEST);
+        var sheet = item("create:iron_sheet");
+        var order = new ConstructionProduction.Request(site, List.of(List.of(GLASS), List.of(sheet)), (p,w,s) -> true);
+        var regs = level.registryAccess();
+        Runnable reload = () -> {
+            // As in ConstructionGolemGameTests, reconnect the test motors after the
+            // block entities load. Loading them alone doesn't rebuild Create's network.
+            var drive = plant.getBlockPos().west();
+            var artisanDrive = builder.getBlockPos().south();
+            var pressDrive = press.getBlockPos().east();
+            for (var pos : List.of(drive, artisanDrive, pressDrive)) level.removeBlock(pos, false);
+            var station = plant.saveCustomOnly(regs);
+            var maker = builder.saveCustomOnly(regs);
+            var partner = press.saveCustomOnly(regs);
+            plant.loadCustomOnly(station, regs);
+            builder.loadCustomOnly(maker, regs);
+            press.loadCustomOnly(partner, regs);
+            h.runAfterDelay(3, () -> {
+                RollCrusherGameTests.motor(level, drive, Direction.EAST, 128);
+                RollCrusherGameTests.motor(level, artisanDrive, Direction.NORTH, 256);
+                RollCrusherGameTests.motor(level, pressDrive, Direction.WEST, 128);
+            });
+        };
+        put(drawer, "minecraft:sand", 2);
+        put(drawer, "minecraft:iron_ingot", 2);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(plant.holdsWorkerLease(builder.workerId())
+                && plant.holdsWorkerLease(press.workerId()) && press.workRpm() != 0 && builder.workRpm() != 0
+                && plant.getSpeed() != 0 && plant.workshopHeat().isAtLeast(HeatLevel.KINDLED),
+                "waiting for kiln drive and heat"))
+            .thenExecute(() -> {
+                var status = ConstructionMaterials.manufacture(owner, builder, plant, order);
+                h.assertTrue(status.contains("refinery kiln"), status);
+                h.assertTrue(plant.portableNeedsDrive(), "missing kiln request before reload");
+                reload.run();
+                h.assertTrue(!plant.portableNeedsDrive(), "unpaid kiln request survived reload");
+            }).thenExecuteAfter(15, () -> {
+                h.assertTrue(drawer.countItem(SAND) == 2 && plant.kilnItems() == 0, "unpaid firing survived reload");
+                var status = ConstructionMaterials.manufacture(owner, builder, plant, order);
+                h.assertTrue(status.contains("refinery kiln"), "renewal " + status);
+            }).thenWaitUntil(() -> h.assertTrue(plant.kilnItems() == 1, "waiting for paid sand"))
+            .thenExecute(() -> {
+                reload.run();
+                h.assertTrue(plant.kilnItems() == 1 && drawer.countItem(SAND) == 1, "paid firing lost on reload");
+            }).thenWaitUntil(() -> {
+                if (drawer.countItem(GLASS) == 0) ConstructionMaterials.manufacture(owner, builder, plant, order);
+                h.assertTrue(drawer.countItem(GLASS) == 1, "glass delivery");
+            }).thenExecute(() -> {
+                var quote = order.quote(owner, builder, plant);
+                h.assertTrue(quote.maker() == press, quote.status());
+                ConstructionMaterials.manufacture(owner, builder, plant, order);
+                reload.run();
+            }).thenExecuteAfter(15, () -> {
+                h.assertTrue(drawer.countItem(IRON_INGOT) == 2 && !press.dispatchPaid(), "unpaid partner survived reload");
+                ConstructionMaterials.manufacture(owner, builder, plant, order);
+            }).thenWaitUntil(() -> h.assertTrue(press.pendingUnits(new ItemStack(sheet)) == 1, press.status()))
+            .thenExecute(() -> {
+                reload.run();
+                var pending = plant.activeWorkerLeases().stream()
+                    .mapToLong(w -> w.pending().getOrDefault(BuiltInRegistries.ITEM.getKey(sheet), 0L)).sum();
+                h.assertTrue(pending == 1 && press.pendingUnits(new ItemStack(sheet)) == 1, "lost paid sheet");
+            }).thenWaitUntil(() -> h.assertTrue(builder.workRpm() != 0, "waiting for restored Artisan drive"))
+            .thenExecute(() -> {
+                var quote = order.quote(owner, builder, plant);
+                h.assertTrue(quote.part() == sheet && quote.quantity() == 1 && quote.step() == null, quote.status());
+            }).thenWaitUntil(() -> h.assertTrue(drawer.countItem(sheet) == 1, press.status()))
+            .thenExecuteAfter(15, () -> {
+                var status = ConstructionMaterials.manufacture(owner, builder, plant, order);
+                h.assertTrue(drawer.countItem(SAND) == 1 && drawer.countItem(GLASS) == 1 && plant.kilnItems() == 0
+                    && drawer.countItem(IRON_INGOT) == 1 && drawer.countItem(sheet) == 1 && press.batches() == 1
+                    && builder.batches() == 0 && drawer.coordinator().size() == 0 && !press.dispatchPaid(), status);
                 level.removePlayerImmediately(owner, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
             }).thenSucceed();
     }

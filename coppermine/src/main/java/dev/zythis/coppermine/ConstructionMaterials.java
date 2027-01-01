@@ -4,6 +4,7 @@ import static dev.zythis.coppermine.ConstructionSupply.*;
 import static dev.zythis.coppermine.IntegratedKilnEntity.*;
 import static net.minecraft.world.item.Items.*;
 
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -39,7 +40,7 @@ final class ConstructionMaterials {
                 table.coordinator().takeBuilderFiring(worker.workerId());
                 return request.status() + " · reconnect the refinery";
             }
-            return request.status() + " · check refinery heat and power";
+            return request.status() + " · " + firingStatus(ws);
         }
         if (request.maker() != worker) {
             if (!Blueprints.access(player, request.maker().getBlockPos(), true)) return request.status() + " · check partner access";
@@ -52,6 +53,20 @@ final class ConstructionMaterials {
         if (tx == null || !tx.returnContainers() || !tx.commit()) return request.status() + " · check inputs and return space";
         worker.startMasonry(ws, step.producer());
         return request.status();
+    }
+
+    // The existing kiln request owns payment. Report the plant's current constraint
+    // without treating a request, a hot bay or another player's tray as a delivery.
+    private static String firingStatus(GolemWorkstation ws) {
+        if (!(ws instanceof AdvancedRefineryEntity plant)) return "Check the refinery";
+        if (plant.redstonePaused()) return "Refinery paused by redstone";
+        if (plant.isOverStressed()) return "Relieve the overloaded refinery drive";
+        if (plant.operatingRpm() == 0) return "Power the refinery shaft";
+        if (plant.water.getFluidAmount() < AdvancedRefineryEntity.OPERATING) return "Fill refinery water to 1,000 mB";
+        if (plant.lava.getFluidAmount() < AdvancedRefineryEntity.OPERATING) return "Fill refinery lava to 1,000 mB";
+        if (!plant.workshopHeat().isAtLeast(HeatLevel.KINDLED))
+            return "Heat the refinery from below or fit a hot hearth";
+        return "Waiting for the refinery kiln";
     }
 
     static String supply(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws, Site site, Item target,
