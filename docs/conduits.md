@@ -59,9 +59,11 @@ The **Port map** shows the conduit in the center with its six immediate neighbor
 
 ![Selecting adjacent blocks and configuring their ports](evidence/conduit-inspector/ports.gif)
 
-On narrow screens the map shares space with the inventory. Click **Samples** to show inventory samples and **Map** to return. Your filter stays in place.
+On narrow screens the map shares space with the details and inventory. **Details** shows the current settings. Opening a filter brings up **Samples**. Use **Map** to see your neighbors again.
 
-Click **To block** to insert into the selected neighbor or **From block** to extract from it. Gold pulses travel toward the neighbor and mint pulses travel toward the conduit. They show the configured directions even when no resources are moving. To watch actual item traffic, switch the casing to **Clear** and look at the network in the world.
+**Take from** pulls from the selected neighbor into the conduit. **Send into** delivers to that neighbor. Each switch shows its own ON or OFF state. You can use both on a shared barrel, or turn both off while you set up. **Close** disconnects the entire face, including heat.
+
+Gold pulses travel toward the neighbor and mint pulses travel toward the conduit. They show the configured directions even when no resources are moving. To watch actual item traffic, switch the casing to **Clear** and look at the network in the world.
 
 Watch the cog on the extracting face to see when an item, fluid or energy pull succeeds. Each batch turns the cog until the next scheduled pull. An empty source, a full destination or a redstone pause lets it come to rest. This works with both copper and clear casing and in the port map.
 
@@ -69,15 +71,15 @@ Channel swatches show both their color and a number. Circular arrows mean round 
 
 The **Heat: Shared** badge explains automatic heat sharing and shows the available heat-network reading. Closing a whole face disconnects heat as well as the other domains.
 
-Your inventory is a palette. Clicking an item copies it into the selected filter slot and takes nothing. You can also drag items and fluids in from JEI.
+Choose **Take filter** for what leaves the neighbor or **Send filter** for what goes into it. This opens samples without switching flow. Check the direction, selected face or rule and slot number before clicking an inventory item or dragging a sample from JEI. A sample costs nothing. **Done** returns to the routing controls. Changing flow, face, tab or rule ends sample editing and preserves both filters.
 
 ## Sending a packet into the world
 
 Use a **nozzle** where an item needs to float in a stream or pass through a fan current. Use an **intake** where the product stops. A chute, depot, belt or working crushing wheel gap can already take items directly. Give those blocks ordinary ports. A full machine never selects a nozzle as a fallback.
 
-1. Put a vanilla **barrel** behind a conduit. Open the Omni Tool's **Items** tab, select the barrel and turn on **To block**. Choose the colour that supplies this barrel. Keep stock for other jobs in a different container.
+1. Put a vanilla **barrel** behind a conduit. Open the Omni Tool's **Items** tab, select the barrel and turn on **Send into**. Choose the colour that supplies this barrel. Keep stock for other jobs in a different container.
 2. Hold a plain **Dropper** in your off hand. Open **Items**, select the opposite arm facing air or water and click **Fit out**. It takes one Dropper and starts switched off at **Never**. Set the same colour as the barrel. Put a sample of the feed in **Eject filter**. Choose **Exact** to match a name or other components.
-3. At the end of the lane, hold a plain **Hopper** in your off hand. Pick the arm facing the last cell and click **Fit in**. Set **Intake filter** to the finished product. Set an ordinary **To block** port to the intake's colour on the receiving storage. Use a separate return channel. An intake skips nozzle supply barrels.
+3. At the end of the lane, hold a plain **Hopper** in your off hand. Pick the arm facing the last cell and click **Fit in**. Set **Intake filter** to the finished product. Set an ordinary **Send into** port to the intake's colour on the receiving storage. Use a separate return channel. An intake skips nozzle supply barrels.
 4. Change **Never** on each fitting to the desired signal rule. Then click **Collect** on the intake and **Eject** on the nozzle, in that order. The separate switch keeps the lane off while cycling through signal rules. Hover **Nozzle** or **Intake** for the last result. Shift-click that button to remove the part and switch the arm off. Breaking the conduit also returns its fittings. Settings on fitted arms and nozzle feeds are protected from clipboard paste.
 
 Try four iron fines in a washing fan's current. Stop the items over a solid floor at the downstream intake and allow only washed iron grains there. For a stream, aim both arms down into the water at different points and wall off the far end. Test with one packet before starting the supply. Use a redstone interlock for long runs. The nozzle senses congestion at its mouth only. Items already in the world follow ordinary movement, pickup and despawn rules.
@@ -98,17 +100,17 @@ For example, put one conduit above a furnace. Choose **Items** and set up three 
 
 | Furnace face | Flow | Sample filter | Channel |
 | --- | --- | --- | --- |
-| Up | To block | Raw iron | White |
-| North | To block | Oak log | Magenta |
-| Down | From block | Iron ingot | Orange |
+| Up | Send into | Raw iron | White |
+| North | Send into | Oak log | Magenta |
+| Down | Take from | Iron ingot | Orange |
 
-Match those colors at the other ends. Click **Insert filter** to switch to **Extract filter** before copying the iron ingot. To run multiple colors through the same face, left-click or right-click **Rule** to cycle through 16 independent item or fluid rules. Each remembers both filters. All enabled rules run together. Hover **Rule** for a summary.
+Match those colors at the other ends. On the bottom face choose **Take filter** before copying the iron ingot. Use **Send filter** for the ore and fuel on their respective faces. To run multiple colors through the same face, left-click or right-click **Rule** to cycle through 16 independent item or fluid rules. Each remembers both filters. All enabled rules run together. Hover **Rule** for a summary.
 
 [North face fuel filter](evidence/conduit-faces/conduit-furnacefuel.png) · [Bottom extraction on a narrow screen](evidence/conduit-faces/conduit-compactout.png)
 
 **Energy** and **Signal** also work per face. Extra faces start off. Machines still decide what each face accepts. Signal outputs use the world's directional redstone queries. Heat remains shared across the open network. Return to **Port map** and close the arm to pause all routes to that block.
 
-Aim the Omni Tool at the conduit to see exposed machine faces. Gold marks insertion and teal marks extraction. On machine **Item sides** panels, left and right are as seen while looking straight at the front. For a north-facing machine, left is east and right is west. Project Tables and Advanced Refineries can also move items with their neighbours directly, using the same **To block** and **From block** terms and colours; see [station item sides](station-item-sides.md).
+Aim the Omni Tool at the conduit to see exposed machine faces. Gold marks insertion and teal marks extraction. On machine **Item sides** panels, left and right are as seen while looking straight at the front. For a north-facing machine, left is east and right is west. Project Tables and Advanced Refineries can also move items with their neighbours directly, using **To block** for Send and **From block** for Take; see [station item sides](station-item-sides.md).
 
 ## Items and fluids
 
@@ -146,12 +148,12 @@ The [restart exercise](evidence/conduit-recovery-638/README.md) uses a single-us
 
 ### Filters
 
-Each face has two filters: one on what it inserts and one on what it extracts. The **Insert filter / Extract filter** control switches between them. Each filter has nine sample slots.
+Each face has two filters: one on what it inserts and one on what it extracts. Choose the matching filter button beneath the direction switches. Each filter has nine sample slots.
 
-- **An empty filter passes everything.**
+- **An empty ordinary filter passes everything.** World fittings need an Allow sample.
 - **Allow** passes only the samples. **Deny** passes everything but them.
 - **Any data** compares only the item or fluid. **Exact** also compares damage, enchantments and other data.
-- **Stock** uses each sample's amount as a stock level on an Allow filter. Deny pauses stock limits and remembers the saved levels. An insert filter fills the target up to that level, for example "keep 10 iron here". An extract filter leaves that much behind in the source. Set the amount of the selected sample with **-** and **+**. Hold Shift to change it by 8 items or 1,000 mB.
+- **Keep** leaves the sample amount behind in the source. **Cap** fills the destination up to that level. Both control stock levels independently of how much moves per batch. **Deny** pauses stock limits and remembers the saved levels. Set the amount of the selected sample with **-** and **+**. Hold Shift to change it by 8 items or 1,000 mB.
 
 Right-click a sample to remove it. On the fluid tab, clicking a bucket or tank item copies its fluid as the sample. Fluid samples begin at one bucket. The clear icon resets all nine samples and settings in the selected filter.
 
@@ -169,8 +171,8 @@ Right-click a sample to remove it. On the fluid tab, clicking a bucket or tank i
 
 Energy works without any setup, as before. A generator or battery touching a conduit sends FE through it to every machine and light on an open face. Batteries take what is left. Each face has:
 
-- **Insert** starts on for the contact face and off for extra faces. Turn it off to stop delivery through the selected face. FE still crosses the face from a generator that pushes into the conduit.
-- **Extract** pulls FE from storage that does not push by itself, such as another mod's battery or machine buffer. FE pulled from a Coppermine battery serves only machines and lights, so batteries never trade charge.
+- **Send into** starts on for the contact face and off for extra faces. Turn it off to stop delivery through the selected face. FE still crosses the face from a generator that pushes into the conduit.
+- **Take from** pulls FE from storage that does not push by itself, such as another mod's battery or machine buffer. FE pulled from a Coppermine battery serves only machines and lights, so batteries never trade charge.
 - The redstone rule and signal source control extraction, as for items.
 - The available rates are 64, 256, 1,024 (the default), 4,096, 16,384 or 65,536 FE a tick.
 - All extraction rules on a physical arm share one uncolored FE allowance of up to 327,680 FE per five ticks. A signal channel controls when a rule can run. It adds no capacity. Generators can still push power directly.
@@ -179,8 +181,8 @@ Energy works without any setup, as before. A generator or battery touching a con
 
 Every conduit network has 16 redstone channels.
 
-- **Input** reads the signal of the block beside the face into the face's channel. A channel's level is the strongest of its inputs.
-- **Output** gives the channel's level to the block beside the face.
+- **Read signal** reads the signal of the block beside the face into the face's channel. A channel's level is the strongest of its inputs.
+- **Send signal** gives the channel's level to the block beside the face.
 - **Invert** outputs 15 while the channel is off and nothing while it is on.
 - **Strong** powers the block beside the face strongly, so that block powers what touches it, as a repeater does.
 
@@ -213,7 +215,7 @@ A press drives the button's channel for 20 ticks, as long as a stone button, the
 
 A placed **Project Table**, **Advanced Refinery** or **Compact Reactor** connects to channels directly. Each of its six faces has its own 16 channels, so a station has 96 channel endpoints, one for each face and channel.
 
-- **Linking.** A face links to the network of the conduit beside it, as long as that conduit's side toward the station is open. No port setting is needed. A **To block** setting on that side still sends ordinary redstone into the station, which pauses it while its pause is unbound (see [built-in signals](#built-in-signals)).
+- **Linking.** A face links to the network of the conduit beside it, as long as that conduit's side toward the station is open. No port setting is needed. A **Send into** setting on that side still sends ordinary redstone into the station, which pauses it while its pause is unbound (see [built-in signals](#built-in-signals)).
 - **No bridging.** Faces on different networks stay separate. Orange on the left face and orange on the right face are different channels unless both faces reach the same network. The station never connects two networks itself; only installed logic may route a signal between faces.
 - **Strongest source wins.** A channel's level is the strongest of its switches, buttons, From block inputs and stations. A station counts as one source on a network, however many of its faces touch it.
 - **No echo.** On every face, a station sees the strongest source *other than itself*. Its own output never comes back as input, even through a second face on the same network.
@@ -257,7 +259,7 @@ The table below covers the Project Table and Advanced Refinery.
 
 Outputs drive their channel at 15 or 0, and update once a tick.
 
-**On tables and refineries the pause moves when you bind it.** Unbound, the pause reads block redstone as stations always have: any signal into the block pauses it, including a conduit side set to **To block**. Bound to a channel, it reads only that channel, and block redstone beside the station no longer pauses it. Clear the binding to go back to block redstone.
+**On tables and refineries the pause moves when you bind it.** Unbound, the pause reads block redstone as stations always have: any signal into the block pauses it, including a conduit side set to **Send into**. Bound to a channel, it reads only that channel, and block redstone beside the station no longer pauses it. Clear the binding to go back to block redstone.
 
 **No self-pause.** The pause reads only *other* sources on its channel, so a station's own outputs never pause it, even when an output and the pause share one network. A loop through other machines, or back into the station as block redstone while the pause is unbound, is up to the builder. These signals come with the station. Installed controls such as levers and buttons are separate; see [installed controls](#installed-controls).
 
