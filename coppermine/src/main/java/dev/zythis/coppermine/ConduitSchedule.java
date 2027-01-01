@@ -310,9 +310,13 @@ final class ConduitSchedule {
         return any;
     }
 
-    /** Extra turns due this tick. SPREAD places them between base pulls: 2, then 1 and 3, 1 to 3, 1 to 4. */
-    static int due(int count, int phase) {
-        if (stages == Stages.TOGETHER) return phase == 0 ? count : 0;
+    /**
+     * Extra turns due this tick. SPREAD places them between base pulls: 2, then 1 and 3, 1 to 3, 1 to 4.
+     * Competing colors always take them right after the shared pull. Polling between pulls would hand a fitted
+     * color the scarce arrivals its neighbors also need, whenever some common filler kept its turns full.
+     */
+    private int due(int count, int phase) {
+        if (stages == Stages.TOGETHER || channels.size() > 1) return phase == 0 ? count : 0;
         if (stages == Stages.OFF || phase == 0) return 0;
         return switch (count) {
             case 1 -> phase == 2 ? 1 : 0;
@@ -325,8 +329,8 @@ final class ConduitSchedule {
 
     /**
      * Turns bought by this arm's stages. They never touch the shared allowance or the order between colors.
-     * With competing colors they follow only a base pull that used its whole allowance, and stop at the first
-     * partial turn. Otherwise a fitted color could take scarce arrivals before its neighbors get a turn.
+     * With competing colors they follow only a pull that used the whole allowance, and stop at the first partial
+     * turn. Alone on the arm they continue while anything moves, so a machine can refill as soon as it has room.
      */
     void extra(ServerLevel level, CopperlineConduitEntity node, Direction side, long time) {
         int phase = Math.floorMod(time, 5);

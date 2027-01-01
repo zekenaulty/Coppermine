@@ -111,7 +111,7 @@ public final class ConduitTurnGameTests {
             line.fit(0, pass * 4);
             for (int i = 0; i < 64; i++) { line.near.items.setStackInSlot(i, ItemStack.EMPTY); line.far.items.setStackInSlot(i, ItemStack.EMPTY); }
             for (int t = 0; t < 40; t++) {
-                supply(line, 2);
+                supply(line, 6);
                 line.tick(h, t);
             }
             if (pass == 0) { plain[0] = iron(line.near); plain[1] = iron(line.far); }
@@ -133,6 +133,23 @@ public final class ConduitTurnGameTests {
         }
         int a = iron(line.near), b = iron(line.far);
         h.assertTrue(a + b + iron(line.source) == 3200 && Math.abs(a - b) <= 64, "scarce split " + a + " / " + b);
+        // Common filler keeps every fitted turn full. It still must not carry off the other color's iron.
+        line.end.rule(ITEM, OUT, Direction.NORTH, 1).insertFilter.items[0] = new ItemStack(Items.IRON_INGOT);
+        line.configure();
+        int[] share = new int[2];
+        for (int pass = 0; pass < 2; pass++) {
+            line.fit(0, pass * 4);
+            line.source.items.setStackInSlot(0, ItemStack.EMPTY);
+            for (int i = 0; i < 64; i++) line.far.items.setStackInSlot(i, ItemStack.EMPTY);
+            for (int t = 0; t < 400; t++) {
+                line.source.items.insertItem(0, new ItemStack(Items.IRON_INGOT, 4), false);
+                for (int i = 1; i < 9; i++) line.source.items.setStackInSlot(i, new ItemStack(Items.COAL, 64));
+                for (int i = 0; i < 64; i++) if (line.near.items.getStackInSlot(i).is(Items.COAL)) line.near.items.setStackInSlot(i, ItemStack.EMPTY);
+                line.tick(h, t);
+            }
+            share[pass] = iron(line.far);
+        }
+        h.assertTrue(share[0] > 0 && share[1] >= share[0], "filler cost the other color iron " + share[0] + " -> " + share[1]);
         h.succeed();
     }
 
