@@ -257,8 +257,16 @@ public final class PressingHouseGameTests {
         var fitted = PressOrderGuide.read(site.inspect());
         h.assertTrue(fitted.next().equals(expected.next()) && fitted.detail().contains("68 × Copper Sheet left")
             && bin.stock().revision() == revision, "counted barrel " + fitted);
-        bin.applyComponents(DataComponentMap.EMPTY, DataComponentPatch.builder()
-            .set(DataComponents.LOCK, new LockCode("Service key")).build());
+        var lock = DataComponentPatch.builder().set(DataComponents.LOCK, new LockCode("Service key")).build();
+        table.applyComponents(DataComponentMap.EMPTY, lock);
+        var before = table.saveWithFullMetadata(shop.level.registryAccess());
+        var privateTable = PressOrderGuide.read(site.inspect());
+        h.assertTrue(privateTable.bill().equals(fitted.bill()) && privateTable.next().equals("Check access to the front Project Table.")
+            && privateTable.detail().isEmpty() && table.saveWithFullMetadata(shop.level.registryAccess()).equals(before),
+            "disclosed a shortage or changed a locked table " + privateTable);
+        table.applyComponents(DataComponentMap.EMPTY, DataComponentPatch.EMPTY);
+        h.assertTrue(PressOrderGuide.read(site.inspect()).equals(fitted), "feedback did not recover after unlocking the table");
+        bin.applyComponents(DataComponentMap.EMPTY, lock);
         var locked = PressOrderGuide.read(site.inspect());
         h.assertTrue(locked.next().contains("access") && locked.detail().isEmpty() && bin.stock().revision() == revision
             && table.physicalSupply(sheet) == 1 && table.availableSupply(sheet) == 0

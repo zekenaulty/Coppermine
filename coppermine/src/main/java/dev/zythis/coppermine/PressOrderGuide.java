@@ -8,6 +8,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.LockCode;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 
 /** One inspection of the front press. Stock is neither a reservation nor proof of delivery. */
 record PressOrderGuide(String bill, String next, String detail) {
@@ -38,6 +39,10 @@ record PressOrderGuide(String bill, String next, String detail) {
         return String.join("\n", lines);
     }
 
+    private static boolean locked(BaseContainerBlockEntity container) {
+        return !container.collectComponents().getOrDefault(DataComponents.LOCK, LockCode.NO_LOCK).equals(LockCode.NO_LOCK);
+    }
+
     static PressOrderGuide read(WorkshopSetup setup) {
         var lot = setup.site.lot();
         var stock = lot.local(2, 1, 2);
@@ -59,13 +64,14 @@ record PressOrderGuide(String bill, String next, String detail) {
         if (!setup.job.key().equals("conduit") || !setup.ready()) return new PressOrderGuide(bill, "", "");
         var level = setup.level;
         var barrel = WorkshopStorage.bin(level, stock);
-        if (barrel == null || !barrel.collectComponents().getOrDefault(DataComponents.LOCK, LockCode.NO_LOCK)
-                .equals(LockCode.NO_LOCK))
+        if (barrel == null || locked(barrel))
             return new PressOrderGuide(bill, "Check access to the barrel by the Depot.", "");
         if (!level.hasChunkAt(desk) || !level.hasChunkAt(depot)
                 || !(level.getBlockEntity(desk) instanceof ProjectTableEntity table)
                 || !(level.getBlockEntity(depot) instanceof DepotBlockEntity pad))
             return new PressOrderGuide(bill, "Check the Depot and front Project Table.", "");
+        if (locked(table))
+            return new PressOrderGuide(bill, "Check access to the front Project Table.", "");
 
         long ingots = 0, retained = 0;
         if (barrel instanceof TieredStorageEntity tier && tier.protectedStock()) {
