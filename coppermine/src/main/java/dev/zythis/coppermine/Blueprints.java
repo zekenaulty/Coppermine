@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.Item;
@@ -52,6 +53,10 @@ public final class Blueprints {
 
     static final class Sheet extends Item {
         Sheet() { super(new Properties().stacksTo(1)); }
+
+        @Override public void inventoryTick(ItemStack stack, Level level, Entity holder, int slot, boolean selected) {
+            if (holder instanceof ServerPlayer player) WorkshopCommission.returned(player, stack);
+        }
 
         @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
             var guide = WorkshopCommission.guide(stack);

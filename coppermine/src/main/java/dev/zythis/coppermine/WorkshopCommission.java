@@ -14,6 +14,8 @@ import net.minecraft.world.item.component.CustomData;
 public final class WorkshopCommission {
     private WorkshopCommission() {}
     private static final String GUIDE = "WorkshopGuide";
+    private static final String EDITION = "PlanEdition";
+    private static final String RETIRED = "RetiredWorkshopPlans";
     static final String SERIAL = "PlanSerial";
 
     private static CompoundTag tag(ItemStack stack) {
@@ -29,6 +31,7 @@ public final class WorkshopCommission {
         return site.id().equals(CompletedBuilding.idOf(tag)) && tag.hasUUID("Owner")
             && player.getUUID().equals(tag.getUUID("Owner")) && state.hasUUID(SERIAL)
             && tag.hasUUID(SERIAL) && state.getUUID(SERIAL).equals(tag.getUUID(SERIAL))
+            && !retired(player, site.id(), tag)
             && tag.getCompound(GUIDE).getString("Dimension").equals(player.level().dimension().location().toString());
     }
 
@@ -39,15 +42,50 @@ public final class WorkshopCommission {
         return ItemStack.EMPTY;
     }
 
+    // One receipt per site in the owner's persisted ledger, even after many losses. Only
+    // replacement, filing and cancellation retire an edition. A failed site lookup proves nothing.
+    private static void retire(ServerPlayer player, UUID id, CompoundTag state) {
+        long edition = state.getLong(EDITION);
+        if (edition > 0) {
+            var receipts = Copperline.child(VillageCommissions.ledger(player), RETIRED);
+            String key = id.toString();
+            receipts.putLong(key, Math.max(edition, receipts.getLong(key)));
+        }
+        state.remove(EDITION);
+        state.remove(SERIAL);
+    }
+
+    private static boolean retired(ServerPlayer player, UUID id, CompoundTag data) {
+        long edition = data.getLong(EDITION);
+        return edition > 0 && edition <= VillageCommissions.ledger(player).getCompound(RETIRED).getLong(id.toString());
+    }
+
+    static void returned(ServerPlayer player, ItemStack stack) {
+        // Read only. The guide can contain many targets, so avoid copying it on each inventory tick.
+        var data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).getUnsafe();
+        if (!data.contains(GUIDE) || !data.hasUUID(SERIAL) || !data.hasUUID("Owner")
+                || !player.getUUID().equals(data.getUUID("Owner"))) return;
+        var id = CompletedBuilding.idOf(data);
+        if (id == null || !retired(player, id, data)) return;
+        var inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) if (inv.getItem(i) == stack) {
+            inv.setItem(i, ItemStack.EMPTY);
+            Copperline.say(player, "Old commissioning plan removed. If setup is unfinished, use your current plan. "
+                + "Lost it? Choose Reissue plan at the plaque or use an empty hand at the original corner.");
+            return;
+        }
+    }
+
     static void discard(ServerPlayer player, UUID id, CompoundTag state) {
         if (!state.hasUUID(SERIAL)) return;
         var inv = player.getInventory();
         for (int slot = 0; slot < inv.getContainerSize(); slot++) {
             var data = tag(inv.getItem(slot));
-            if (data.contains(GUIDE) && id.equals(CompletedBuilding.idOf(data)) && data.hasUUID("Owner")
+            if (data.contains(GUIDE) && id.equals(CompletedBuilding.idOf(data)) && data.hasUUID(SERIAL)
+                    && state.getUUID(SERIAL).equals(data.getUUID(SERIAL)) && data.hasUUID("Owner")
                     && player.getUUID().equals(data.getUUID("Owner"))) inv.setItem(slot, ItemStack.EMPTY);
         }
-        state.remove(SERIAL);
+        retire(player, id, state);
     }
 
     static String supply(ServerPlayer player, WorkshopSetup setup, boolean replace) {
@@ -74,12 +112,18 @@ public final class WorkshopCommission {
             player.getInventory().setItem(slot, stack);
             replace = true;
         }
-        if (replace) state.putUUID(SERIAL, UUID.randomUUID());
+        if (replace) {
+            if (state.hasUUID(SERIAL)) retire(player, site.id(), state);
+            long last = VillageCommissions.ledger(player).getCompound(RETIRED).getLong(site.id().toString());
+            state.putLong(EDITION, last + 1);
+            state.putUUID(SERIAL, UUID.randomUUID());
+        }
         if (!state.equals(site.state())) setup.remember();
         var id = new CompoundTag();
         id.putUUID("Owner", player.getUUID());
         id.putUUID("BuildingId", site.id());
         id.putUUID(SERIAL, state.getUUID(SERIAL));
+        id.putLong(EDITION, state.getLong(EDITION));
         id.put(GUIDE, WorkshopService.view(setup));
         if (tag(stack).equals(id)) return "";
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(id));
