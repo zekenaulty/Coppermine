@@ -1,0 +1,191 @@
+Launch 1
+RESTART971 action starte1 screen=net.minecraft.client.gui.screens.TitleScreen@77ae2d25
+[01:07:14] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game
+RESTART971 7 t=139 origin=BlockPos{x=4, y=-61, z=8} pdflinkhotsite
+RESTART971 8 t=139 origin=BlockPos{x=18, y=-61, z=8} site
+RESTART971 7 t=259 audit building=8232f47f serial=- guides=0 current=0 configured=0/15 restore=false trained=false plaque=true fault= links=[sheet.stock=pending, sheet.depot=pending, basin.feed=pending, basin.collect=pending, order.take=pending, order.lift=pending, order.collect=pending, clock.turn=pending, clock.small=pending, clock.large=pending, clock.iron=pending, clock.first=pending, clock.second=pending, clock.third=pending, clock.hub=pending]
+RESTART971 8 t=275 audit building=a22382b4 serial=- guides=0 current=0 configured=0/4 restore=false trained=false plaque=true fault= links=[sheet.stock=pending, sheet.depot=pending, basin.feed=pending, basin.collect=pending]
+RESTART971 7 t=291 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=false trained=false unsafe= busy= job=copper_sheet
+RESTART971 click Service
+RESTART971 7 t=342 audit building=8232f47f serial=393ba3e0 guides=1 current=1 configured=0/15 restore=false trained=false plaque=true fault= links=[sheet.stock=pending, sheet.depot=pending, basin.feed=pending, basin.collect=pending, order.take=pending, order.lift=pending, order.collect=pending, clock.turn=pending, clock.small=pending, clock.large=pending, clock.iron=pending, clock.first=pending, clock.second=pending, clock.third=pending, clock.hub=pending]
+RESTART971 click Paste connection
+RESTART971 click Paste connection
+RESTART971 click Paste connection
+RESTART971 click Paste connection
+RESTART971 click Paste connection
+RESTART971 click Paste connection
+RESTART971 click Paste connection
+RESTART971 click Paste connection
+RESTART971 7 t=519 audit building=8232f47f serial=393ba3e0 guides=1 current=1 configured=8/15 restore=false trained=false plaque=true fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=pending, clock.large=pending, clock.iron=pending, clock.first=pending, clock.second=pending, clock.third=pending, clock.hub=pending]
+RESTART971 Saved screenshot as shotemid.png
+RESTART971 click Close
+RESTART971 7 t=573 audit building=8232f47f serial=393ba3e0 guides=1 current=1 configured=8/15 restore=false trained=false plaque=true fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=pending, clock.large=pending, clock.iron=pending, clock.first=pending, clock.second=pending, clock.third=pending, clock.hub=pending]
+RESTART971 8 t=573 audit building=a22382b4 serial=- guides=1 current=0 configured=0/4 restore=false trained=false plaque=true fault= links=[sheet.stock=pending, sheet.depot=pending, basin.feed=pending, basin.collect=pending]
+RESTART971 action savee1 screen=null
+[01:07:46] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+RESTART971 action quite1 screen=net.minecraft.client.gui.screens.TitleScreen@41a4a0d5
+[01:07:50] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+BUILD SUCCESSFUL in 1m 46s
+
+Launch 2
+RESTART971 action starte2 screen=net.minecraft.client.gui.screens.TitleScreen@4a8d8f50
+[01:09:47] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game
+RESTART971 7 t=801 origin=BlockPos{x=4, y=-61, z=8} pdflinkhotsite
+RESTART971 7 t=801 drive -1 Block{create:mechanical_press} rpm=8.0 load=128.0/256.0 net=2473901191109
+RESTART971 7 t=801 drive 1 Block{create:mechanical_press} rpm=8.0 load=128.0/256.0 net=2473901191109
+RESTART971 7 t=801 drive 2 Block{create:deployer} rpm=0.0 load=- net=null
+RESTART971 7 t=801 drive 3 Block{create:deployer} rpm=0.0 load=- net=null
+RESTART971 7 t=801 drive 4 Block{create:deployer} rpm=0.0 load=- net=null
+RESTART971 7 t=801 drive 5 Block{create:water_wheel} rpm=-8.0 load=128.0/256.0 net=2473901191109
+RESTART971 7 t=801 authored check Connect the hand at 9, -58, 4 to the press hub.
+RESTART971 8 t=801 origin=BlockPos{x=18, y=-61, z=8} site
+RESTART971 8 t=801 drive -1 Block{create:mechanical_press} rpm=8.0 load=128.0/256.0 net=6322191888325
+RESTART971 8 t=801 drive 1 Block{create:mechanical_press} rpm=8.0 load=128.0/256.0 net=6322191888325
+RESTART971 8 t=801 drive 5 Block{create:water_wheel} rpm=-8.0 load=128.0/256.0 net=6322191888325
+RESTART971 7 t=801 audit building=8232f47f serial=393ba3e0 guides=1 current=1 configured=8/15 restore=false trained=false plaque=true fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=pending, clock.large=pending, clock.iron=pending, clock.first=pending, clock.second=pending, clock.third=pending, clock.hub=pending]
+RESTART971 8 t=801 audit building=a22382b4 serial=- guides=1 current=0 configured=0/4 restore=false trained=false plaque=true fault= links=[sheet.stock=pending, sheet.depot=pending, basin.feed=pending, basin.collect=pending]
+RESTART971 7 t=923 command wrong 7 8
+RESTART971 7 t=923 audit building=8232f47f serial=393ba3e0 guides=1 current=1 configured=8/15 restore=false trained=false plaque=true fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=pending, clock.large=pending, clock.iron=pending, clock.first=pending, clock.second=pending, clock.third=pending, clock.hub=pending]
+RESTART971 7 t=923 valid plan near=true reach=true hit=true wrong target=BlockPos{x=20, y=-60, z=5} identical neighbor NBT
+RESTART971 8 t=923 audit building=a22382b4 serial=- guides=1 current=0 configured=0/4 restore=false trained=false plaque=true fault= links=[sheet.stock=pending, sheet.depot=pending, basin.feed=pending, basin.collect=pending]
+RESTART971 7 t=923 audit building=8232f47f serial=393ba3e0 guides=1 current=1 configured=8/15 restore=false trained=false plaque=true fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=pending, clock.large=pending, clock.iron=pending, clock.first=pending, clock.second=pending, clock.third=pending, clock.hub=pending]
+[01:09:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coppermine  That is not a marked conduit for this shop. Use the plan in air for covered connections.
+RESTART971 7 t=1012 audit building=8232f47f serial=393ba3e0 guides=1 current=1 configured=8/15 restore=false trained=false plaque=true fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=pending, clock.large=pending, clock.iron=pending, clock.first=pending, clock.second=pending, clock.third=pending, clock.hub=pending]
+RESTART971 7 t=1012 staged plaque loss bound=false
+RESTART971 7 t=1012 audit building=8232f47f serial=393ba3e0 guides=1 current=1 configured=8/15 restore=false trained=false plaque=false fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=pending, clock.large=pending, clock.iron=pending, clock.first=pending, clock.second=pending, clock.third=pending, clock.hub=pending]
+RESTART971 7 t=1028 audit building=8232f47f serial=393ba3e0 guides=1 current=1 configured=8/15 restore=false trained=false plaque=false fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=pending, clock.large=pending, clock.iron=pending, clock.first=pending, clock.second=pending, clock.third=pending, clock.hub=pending]
+RESTART971 7 t=1028 machine=BlockPos{x=5, y=-58, z=6} hit=true reach=true tool=true
+RESTART971 Saved screenshot as shoterefit.png
+RESTART971 click Fit plaque · free
+RESTART971 7 t=1192 audit building=8232f47f serial=393ba3e0 guides=1 current=1 configured=8/15 restore=false trained=false plaque=true fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=pending, clock.large=pending, clock.iron=pending, clock.first=pending, clock.second=pending, clock.third=pending, clock.hub=pending]
+RESTART971 click Close
+RESTART971 7 t=1224 audit building=8232f47f serial=393ba3e0 guides=1 current=1 configured=8/15 restore=false trained=false plaque=true fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=pending, clock.large=pending, clock.iron=pending, clock.first=pending, clock.second=pending, clock.third=pending, clock.hub=pending]
+RESTART971 7 t=1240 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=false trained=false unsafe= busy= job=copper_sheet
+RESTART971 click Service
+RESTART971 Saved screenshot as shoteresume.png
+RESTART971 7 t=1288 audit building=8232f47f serial=393ba3e0 guides=1 current=1 configured=8/15 restore=false trained=false plaque=true fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=pending, clock.large=pending, clock.iron=pending, clock.first=pending, clock.second=pending, clock.third=pending, clock.hub=pending]
+RESTART971 click Paste connection
+RESTART971 click Paste connection
+RESTART971 click Paste connection
+RESTART971 click Paste connection
+RESTART971 click Paste connection
+RESTART971 click Paste connection
+RESTART971 click Paste connection
+RESTART971 7 t=1583 audit building=8232f47f serial=- guides=0 current=0 configured=15/15 restore=true trained=true plaque=true fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=ready, clock.large=ready, clock.iron=ready, clock.first=ready, clock.second=ready, clock.third=ready, clock.hub=ready]
+RESTART971 8 t=1583 audit building=a22382b4 serial=- guides=0 current=0 configured=0/4 restore=false trained=false plaque=true fault= links=[sheet.stock=pending, sheet.depot=pending, basin.feed=pending, basin.collect=pending]
+RESTART971 Saved screenshot as shotefiled.png
+RESTART971 click Close
+RESTART971 7 t=1632 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy= job=copper_sheet
+RESTART971 7 t=1632 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=1632 drive 1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=1632 drive 2 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=1632 drive 3 Block{create:deployer} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=1632 drive 4 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=1632 drive 5 Block{create:water_wheel} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=1718 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy= job=copper_sheet
+RESTART971 click Service
+RESTART971 click Jobs
+RESTART971 click Next
+RESTART971 click Next
+RESTART971 click Next
+RESTART971 click Next
+RESTART971 click Next
+RESTART971 click Next
+RESTART971 click Choose job
+RESTART971 click Confirm changes
+RESTART971 click Close
+RESTART971 7 t=2175 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy= job=conduit
+RESTART971 7 t=2175 command art 7
+RESTART971 7 t=2175 command bill 7
+RESTART971 7 t=2175 +0 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[] artisan=8.0/Choose an output from JEI made=0 alloy=32 planks=256
+RESTART971 7 t=2175 command more 7 8
+RESTART971 7 t=2175 command feed 7 2
+RESTART971 7 t=2175 +0 iron=[copper_ingotx8] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx2,cogwheelx10,large_cogwheelx10,iron_nuggetx10] foreign=[] artisan=8.0/Choose an output from JEI made=0 alloy=32 planks=256
+RESTART971 7 t=2312 +137 iron=[] depot=[copper_ingotx7] feed=[] basin=[] heat=KINDLED catch=[] made=[] stuck=1 D2=golden_sheetx1[golden_sheetx1] H=cogwheelx9[cogwheelx9] D3=@1x1[@1x1] H=large_cogwheelx10[large_cogwheelx10] D4=.[] H=iron_nuggetx10[iron_nuggetx10] bin=[] foreign=[] artisan=8.0/Preparing Shaft · 53% made=0 alloy=32 planks=256
+RESTART971 7 t=2552 +377 iron=[] depot=[copper_ingotx6] feed=[] basin=[] heat=KINDLED catch=[] made=[] stuck=2 D2=.[] H=cogwheelx7[cogwheelx7] D3=@4x1[@4x1] H=large_cogwheelx8[large_cogwheelx8] D4=.[] H=iron_nuggetx8[iron_nuggetx8] bin=[@3x1] foreign=[] artisan=8.0/Preparing Cogwheel · 46% made=0 alloy=30 planks=256
+RESTART971 7 t=2575 +400 iron=[] depot=[copper_ingotx6] feed=[] basin=[] heat=KINDLED catch=[] made=[] stuck=2 D2=@3x1[@3x1] H=cogwheelx7[cogwheelx7] D3=@4x1[@4x1] H=large_cogwheelx8[large_cogwheelx8] D4=.[] H=iron_nuggetx8[iron_nuggetx8] bin=[] foreign=[] artisan=8.0/Preparing Cogwheel · 55% made=0 alloy=30 planks=256
+RESTART971 7 t=2812 +637 iron=[] depot=[copper_ingotx5] feed=[] basin=[] heat=KINDLED catch=[] made=[] stuck=3 D2=.[] H=cogwheelx5[cogwheelx5] D3=@7x1[@7x1] H=large_cogwheelx6[large_cogwheelx6] D4=@5x1[@5x1] H=iron_nuggetx7[iron_nuggetx7] bin=[] foreign=[] artisan=8.0/Working · Process made=0 alloy=30 planks=254
+RESTART971 7 t=2946 +771 iron=[] depot=[copper_ingotx5] feed=[] basin=[] heat=KINDLED catch=[] made=[] stuck=3 D2=.[] H=cogwheelx4[cogwheelx4] D3=@7x1[@7x1] H=large_cogwheelx5[large_cogwheelx5] D4=@8x1[@8x1] H=iron_nuggetx6[iron_nuggetx6] bin=[] foreign=[] artisan=8.0/Batch deposited made=1 alloy=30 planks=254
+RESTART971 7 t=2975 +800 iron=[] depot=[copper_ingotx5] feed=[] basin=[] heat=KINDLED catch=[] made=[] stuck=3 D2=@9x1[@9x1] H=cogwheelx4[cogwheelx4] D3=@7x1[@7x1] H=large_cogwheelx5[large_cogwheelx5] D4=.[] H=iron_nuggetx5[iron_nuggetx5] bin=[] foreign=[] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=3052 +877 iron=[] depot=[copper_ingotx4] feed=[] basin=[] heat=KINDLED catch=[] made=[] stuck=4 D2=.[] H=cogwheelx3[cogwheelx3] D3=@10x1[@10x1] H=large_cogwheelx4[large_cogwheelx4] D4=@8x1[@8x1] H=iron_nuggetx5[iron_nuggetx5] bin=[] foreign=[] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=3055 +880 iron=[] depot=[copper_ingotx4] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx8] stuck=0 D2=.[] H=cogwheelx3[cogwheelx3] D3=@10x1[@10x1] H=large_cogwheelx4[large_cogwheelx4] D4=@8x1[@8x1] H=iron_nuggetx5[iron_nuggetx5] bin=[] foreign=[] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=3292 +1117 iron=[] depot=[copper_ingotx3] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx8] stuck=1 D2=@12x1[@12x1] H=cogwheelx2[cogwheelx2] D3=.[] H=large_cogwheelx2[large_cogwheelx2] D4=@11x1[@11x1] H=iron_nuggetx3[iron_nuggetx3] bin=[] foreign=[] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=3375 +1200 iron=[] depot=[copper_ingotx3] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx8] stuck=1 D2=@12x1[@12x1] H=cogwheelx1[cogwheelx1] D3=@13x1[@13x1] H=large_cogwheelx2[large_cogwheelx2] D4=.[] H=iron_nuggetx2[iron_nuggetx2] bin=[] foreign=[] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=3472 +1297 iron=[] depot=[copper_ingotx3] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx8] stuck=1 D2=.[] H=.[] D3=@13x1[@13x1] H=large_cogwheelx1[large_cogwheelx1] D4=.[] H=iron_nuggetx1[iron_nuggetx1] bin=[] foreign=[precision_mechanismx1] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=3532 +1357 iron=[] depot=[copper_ingotx2] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx8] stuck=2 D2=.[] H=.[] D3=.[] H=.[] D4=@14x1[@14x1] H=iron_nuggetx1[iron_nuggetx1] bin=[] foreign=[precision_mechanismx1] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=3612 +1437 iron=[] depot=[copper_ingotx2] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx8] stuck=2 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=3772 +1597 iron=[] depot=[copper_ingotx1] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx8] stuck=3 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=3775 +1600 iron=[] depot=[copper_ingotx1] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx8] stuck=3 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=3794 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=3794 drive 1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=3794 drive 2 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=3794 drive 3 Block{create:deployer} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=3794 drive 4 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=3794 drive 5 Block{create:water_wheel} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=3794 command feed 7 1
+RESTART971 7 t=3794 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=3794 drive 1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=3794 drive 2 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=3794 drive 3 Block{create:deployer} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=3794 drive 4 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=3794 drive 5 Block{create:water_wheel} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=3794 +0 iron=[] depot=[copper_ingotx1] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx8] stuck=3 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx1,cogwheelx5,large_cogwheelx5,iron_nuggetx5] foreign=[precision_mechanismx2] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=4012 +218 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx8] stuck=4 D2=.[] H=cogwheelx4[cogwheelx4] D3=.[] H=large_cogwheelx4[large_cogwheelx4] D4=@2x1[@2x1] H=iron_nuggetx5[iron_nuggetx5] bin=[] foreign=[precision_mechanismx2] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=4015 +221 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=cogwheelx4[cogwheelx4] D3=.[] H=large_cogwheelx4[large_cogwheelx4] D4=@2x1[@2x1] H=iron_nuggetx5[iron_nuggetx5] bin=[] foreign=[precision_mechanismx2] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=4194 +400 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=cogwheelx3[cogwheelx3] D3=@4x1[@4x1] H=large_cogwheelx4[large_cogwheelx4] D4=.[] H=iron_nuggetx4[iron_nuggetx4] bin=[] foreign=[precision_mechanismx2] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=4594 +800 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=@9x1[@9x1] H=cogwheelx2[cogwheelx2] D3=.[] H=large_cogwheelx2[large_cogwheelx2] D4=.[] H=iron_nuggetx2[iron_nuggetx2] bin=[] foreign=[precision_mechanismx2] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=4679 audit building=8232f47f serial=- guides=0 current=0 configured=15/15 restore=true trained=true plaque=true fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=ready, clock.large=ready, clock.iron=ready, clock.first=ready, clock.second=ready, clock.third=ready, clock.hub=ready]
+RESTART971 8 t=4679 audit building=a22382b4 serial=- guides=0 current=0 configured=0/4 restore=false trained=false plaque=true fault= links=[sheet.stock=pending, sheet.depot=pending, basin.feed=pending, basin.collect=pending]
+RESTART971 7 t=4679 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=4679 drive 1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=4679 drive 2 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=4679 drive 3 Block{create:deployer} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=4679 drive 4 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=4679 drive 5 Block{create:water_wheel} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=4994 +1200 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=@14x1[@14x1] H=iron_nuggetx1[iron_nuggetx1] bin=[] foreign=[precision_mechanismx2] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=5012 +1218 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2,golden_sheetx1] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=5055 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5055 drive 1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5055 drive 2 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5055 drive 3 Block{create:deployer} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5055 drive 4 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5055 drive 5 Block{create:water_wheel} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5055 audit building=8232f47f serial=- guides=0 current=0 configured=15/15 restore=true trained=true plaque=true fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=ready, clock.large=ready, clock.iron=ready, clock.first=ready, clock.second=ready, clock.third=ready, clock.hub=ready]
+RESTART971 8 t=5055 audit building=a22382b4 serial=- guides=0 current=0 configured=0/4 restore=false trained=false plaque=true fault= links=[sheet.stock=pending, sheet.depot=pending, basin.feed=pending, basin.collect=pending]
+RESTART971 7 t=5055 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy= job=conduit
+RESTART971 7 t=5140 command feed 7 1
+RESTART971 7 t=5140 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5140 drive 1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5140 drive 2 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5140 drive 3 Block{create:deployer} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5140 drive 4 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5140 drive 5 Block{create:water_wheel} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5140 +0 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx1,cogwheelx5,large_cogwheelx5,iron_nuggetx5] foreign=[precision_mechanismx2,golden_sheetx1] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=5140 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5140 drive 1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5140 drive 2 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5140 drive 3 Block{create:deployer} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5140 drive 4 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5140 drive 5 Block{create:water_wheel} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=5140 +0 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx1,cogwheelx5,large_cogwheelx5,iron_nuggetx5] foreign=[precision_mechanismx2,golden_sheetx1] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=5540 +400 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=cogwheelx3[cogwheelx3] D3=.[] H=large_cogwheelx3[large_cogwheelx3] D4=@5x1[@5x1] H=iron_nuggetx4[iron_nuggetx4] bin=[] foreign=[precision_mechanismx2,golden_sheetx1] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=5940 +800 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=cogwheelx1[cogwheelx1] D3=@10x1[@10x1] H=large_cogwheelx2[large_cogwheelx2] D4=.[] H=iron_nuggetx2[iron_nuggetx2] bin=[] foreign=[precision_mechanismx2,golden_sheetx1] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=6292 +1152 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2,golden_sheetx1,iron_ingotx1] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=6340 +1200 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2,golden_sheetx1,iron_ingotx1] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=6377 audit building=8232f47f serial=- guides=0 current=0 configured=15/15 restore=true trained=true plaque=true fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=ready, clock.large=ready, clock.iron=ready, clock.first=ready, clock.second=ready, clock.third=ready, clock.hub=ready]
+RESTART971 8 t=6377 audit building=a22382b4 serial=- guides=0 current=0 configured=0/4 restore=false trained=false plaque=true fault= links=[sheet.stock=pending, sheet.depot=pending, basin.feed=pending, basin.collect=pending]
+RESTART971 7 t=6377 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=6377 drive 1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=6377 drive 2 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=6377 drive 3 Block{create:deployer} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=6377 drive 4 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+RESTART971 7 t=6377 drive 5 Block{create:water_wheel} rpm=-8.0 load=224.0/256.0 net=2473901191109
+RESTART971 8 t=6377 drive -1 Block{create:mechanical_press} rpm=8.0 load=128.0/256.0 net=6322191888325
+RESTART971 8 t=6377 drive 1 Block{create:mechanical_press} rpm=8.0 load=128.0/256.0 net=6322191888325
+RESTART971 8 t=6377 drive 5 Block{create:water_wheel} rpm=-8.0 load=128.0/256.0 net=6322191888325
+RESTART971 action savee2 screen=null
+[01:14:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+RESTART971 action quite2 screen=net.minecraft.client.gui.screens.TitleScreen@2f986e26
+[01:14:38] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+BUILD SUCCESSFUL in 6m 44s
+RESTART971 7 t=6377 +1237 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2,golden_sheetx1,iron_ingotx1] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254

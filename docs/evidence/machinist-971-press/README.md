@@ -2,6 +2,8 @@
 
 [Player steps and bills](../../pressing-house.md) · [Bench](../../workshop-clockmaker.md) · [Selected readbacks](readbacks.txt) · [Street](press-front.png) · [Hands](three-hands.png) · [Staff](crew.png)
 
+[Interrupted setup, plaque recovery and sequencing checks](restart.md)
+
 These are informed, staged observations in private disposable QA. Supplies, lots, access, camera and time of day were staged. The machines, recipes, delivery, pauses and random rolls ran in Minecraft. This leaves fresh discovery and unaided Survival to independent verification.
 
 ## Corrected drawing with the installed controls

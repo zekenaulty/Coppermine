@@ -1,0 +1,183 @@
+PREUI971 action starte3 screen=net.minecraft.client.gui.screens.TitleScreen@5c97d5d
+PREUI971 action build 7 pdflinkhotsite;see 7 1 1 -3 166 6 screen=net.minecraft.client.gui.screens.ReceivingLevelScreen@3254f897
+PREUI971 7 t=156 origin=BlockPos{x=4, y=-61, z=8} pdflinkhotsite
+PREUI971 7 t=156 command see 7 1 1 -3 166 6
+PREUI971 action own 7;audit 7 screen=null
+PREUI971 7 t=202 command own 7
+PREUI971 7 t=202 registered
+PREUI971 7 t=202 command audit 7
+PREUI971 7 t=202 audit building=53885246 serial=- guides=0 current=0 configured=0/15 restore=false trained=false plaque=true fault= links=[sheet.stock=pending, sheet.depot=pending, basin.feed=pending, basin.collect=pending, order.take=pending, order.lift=pending, order.collect=pending, clock.turn=pending, clock.small=pending, clock.large=pending, clock.iron=pending, clock.first=pending, clock.second=pending, clock.third=pending, clock.hub=pending]
+PREUI971 action open 7 screen=null
+PREUI971 7 t=225 command open 7
+PREUI971 7 t=225 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=false trained=false unsafe= busy= job=copper_sheet
+PREUI971 action list1 screen=dev.zythis.coppermine.client.BuildingScreen@205783fb
+PREUI971 ui Close true
+PREUI971 ui Overview true
+PREUI971 ui Upgrades true
+PREUI971 ui Save as Personal Design true
+PREUI971 ui Rename true
+PREUI971 ui Plaque fitted false
+PREUI971 ui Workshop true
+PREUI971 action shotfplaque screen=dev.zythis.coppermine.client.BuildingScreen@205783fb
+PREUI971 Saved screenshot as shotfplaque.png
+PREUI971 action shotfclear screen=dev.zythis.coppermine.client.BuildingScreen@205783fb
+PREUI971 Saved screenshot as shotfclear.png
+PREUI971 action click1 workshop screen=dev.zythis.coppermine.client.BuildingScreen@205783fb
+PREUI971 click Workshop
+PREUI971 action list2 screen=dev.zythis.coppermine.client.MillUpgradeScreen@82b4fc7
+PREUI971 ui < true
+PREUI971 ui > true
+PREUI971 ui Style true
+PREUI971 ui This layer true
+PREUI971 ui How to true
+PREUI971 ui Clockmaker true
+PREUI971 ui Start upgrade true
+PREUI971 ui Back true
+PREUI971 action shotfguide screen=dev.zythis.coppermine.client.MillUpgradeScreen@82b4fc7
+PREUI971 Saved screenshot as shotfguide.png
+PREUI971 action click2 back screen=dev.zythis.coppermine.client.MillUpgradeScreen@82b4fc7
+PREUI971 click Back
+PREUI971 action backf screen=null
+PREUI971 action audit 7 screen=null
+PREUI971 7 t=552 command audit 7
+PREUI971 7 t=552 audit building=53885246 serial=- guides=0 current=0 configured=0/15 restore=false trained=false plaque=true fault= links=[sheet.stock=pending, sheet.depot=pending, basin.feed=pending, basin.collect=pending, order.take=pending, order.lift=pending, order.collect=pending, clock.turn=pending, clock.small=pending, clock.large=pending, clock.iron=pending, clock.first=pending, clock.second=pending, clock.third=pending, clock.hub=pending]
+PREUI971 action savef screen=null
+[01:18:58] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+PREUI971 action quitf screen=net.minecraft.client.gui.screens.TitleScreen@24755a46
+BUILD SUCCESSFUL in 1m 52s
+
+CONTROL971 action starte4 screen=net.minecraft.client.gui.screens.TitleScreen@2182cd7c
+CONTROL971 action build 7 pdfsite;build 8 pdflinksite;see 7 1 1 -3 166 6 screen=net.minecraft.client.gui.screens.ReceivingLevelScreen@59dce234
+CONTROL971 7 t=154 origin=BlockPos{x=4, y=-61, z=8} pdfsite
+CONTROL971 8 t=154 origin=BlockPos{x=18, y=-61, z=8} pdflinksite
+CONTROL971 7 t=154 command see 7 1 1 -3 166 6
+CONTROL971 action own 7;open 7 screen=null
+CONTROL971 7 t=226 command own 7
+CONTROL971 7 t=226 registered
+CONTROL971 7 t=226 command open 7
+CONTROL971 7 t=226 stage=2 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} plan issue=[] bench issue=[] routes=false service=false tables=0 heads=1 hands=1 benefit=Water power runs batches. Workshop → Clockmaker after II.
+CONTROL971 action list1 screen=dev.zythis.coppermine.client.BuildingScreen@7d1132a1
+CONTROL971 ui Close true
+CONTROL971 ui Overview true
+CONTROL971 ui Upgrades true
+CONTROL971 ui Save as Personal Design true
+CONTROL971 ui Rename true
+CONTROL971 ui Plaque fitted false
+CONTROL971 ui Workshop true
+CONTROL971 action shotgii screen=dev.zythis.coppermine.client.BuildingScreen@7d1132a1
+CONTROL971 Saved screenshot as shotgii.png
+CONTROL971 action shotgclear screen=dev.zythis.coppermine.client.BuildingScreen@7d1132a1
+CONTROL971 Saved screenshot as shotgclear.png
+CONTROL971 action click1 workshop screen=dev.zythis.coppermine.client.BuildingScreen@7d1132a1
+CONTROL971 click Workshop
+CONTROL971 action list2 screen=dev.zythis.coppermine.client.MillUpgradeScreen@444ec04c
+CONTROL971 ui < true
+CONTROL971 ui > true
+CONTROL971 ui Style true
+CONTROL971 ui This layer true
+CONTROL971 ui How to true
+CONTROL971 ui Prev false
+CONTROL971 ui Next true
+CONTROL971 ui Clockmaker true
+CONTROL971 ui Start upgrade true
+CONTROL971 ui Back true
+CONTROL971 action shotgnext screen=dev.zythis.coppermine.client.MillUpgradeScreen@444ec04c
+CONTROL971 Saved screenshot as shotgnext.png
+CONTROL971 action click2 clockmaker screen=dev.zythis.coppermine.client.MillUpgradeScreen@444ec04c
+CONTROL971 click Clockmaker
+CONTROL971 action list3 screen=dev.zythis.coppermine.client.MillUpgradeScreen@78fba350
+CONTROL971 ui < true
+CONTROL971 ui > true
+CONTROL971 ui This layer true
+CONTROL971 ui How to true
+CONTROL971 ui Workshop true
+CONTROL971 ui Back true
+CONTROL971 action shotgbench screen=dev.zythis.coppermine.client.MillUpgradeScreen@78fba350
+CONTROL971 Saved screenshot as shotgbench.png
+CONTROL971 action click3 how screen=dev.zythis.coppermine.client.MillUpgradeScreen@78fba350
+CONTROL971 click How to
+CONTROL971 action shotghow screen=dev.zythis.coppermine.client.MillUpgradeScreen@78fba350
+CONTROL971 Saved screenshot as shotghow.png
+CONTROL971 action click4 workshop screen=dev.zythis.coppermine.client.MillUpgradeScreen@78fba350
+CONTROL971 click Workshop
+CONTROL971 action click5 next screen=dev.zythis.coppermine.client.MillUpgradeScreen@444ec04c
+CONTROL971 click Next
+CONTROL971 action shotglast screen=dev.zythis.coppermine.client.MillUpgradeScreen@444ec04c
+CONTROL971 Saved screenshot as shotglast.png
+CONTROL971 action click6 back screen=dev.zythis.coppermine.client.MillUpgradeScreen@444ec04c
+CONTROL971 click Back
+CONTROL971 action see 8 1 1 -3 166 6 screen=null
+CONTROL971 8 t=651 command see 8 1 1 -3 166 6
+CONTROL971 action own 8;open 8 screen=null
+CONTROL971 8 t=665 command own 8
+CONTROL971 8 t=665 registered
+CONTROL971 8 t=665 command open 8
+CONTROL971 8 t=665 stage=3 plaque=BlockPos{x=18, y=-59, z=9} player=BlockPos{x=19, y=-60, z=11} plan issue=[] bench issue=[] routes=false service=false tables=0 heads=1 hands=1 benefit=Use barrels for bulk jobs. Feed a Project Table to craft conduits.
+CONTROL971 action list4 screen=dev.zythis.coppermine.client.BuildingScreen@7172c921
+CONTROL971 ui Close true
+CONTROL971 ui Overview true
+CONTROL971 ui Upgrades true
+CONTROL971 ui Save as Personal Design true
+CONTROL971 ui Rename true
+CONTROL971 ui Plaque fitted false
+CONTROL971 ui Workshop true
+CONTROL971 action shotgiii screen=dev.zythis.coppermine.client.BuildingScreen@7172c921
+CONTROL971 Saved screenshot as shotgiii.png
+CONTROL971 action click7 close screen=dev.zythis.coppermine.client.BuildingScreen@7172c921
+CONTROL971 click Close
+CONTROL971 action read 8 screen=null
+CONTROL971 8 t=809 command read 8
+CONTROL971 8 t=809 stage=3 plaque=BlockPos{x=18, y=-59, z=9} player=BlockPos{x=19, y=-60, z=11} plan issue=[] bench issue=[] routes=false service=false tables=0 heads=1 hands=1 benefit=Use barrels for bulk jobs. Feed a Project Table to craft conduits.
+CONTROL971 action saveg screen=null
+[01:21:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+CONTROL971 action quitg screen=net.minecraft.client.gui.screens.TitleScreen@5a4b5298
+BUILD SUCCESSFUL in 2m 5s
+
+F server
+[01:15:24] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_upgrades:0' (2 tests)...
+[01:15:26] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_workshops:0' (9 tests)...
+[01:15:27] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...
+[01:15:28] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'press_clockworks:0' (4 tests)...
+[01:15:32] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_shafts:0' (2 tests)...
+[01:15:33] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'conduit_precision:0' (9 tests)...
+[01:15:34] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_tiers:0' (18 tests)...
+[01:15:38] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_connections:0' (4 tests)...
+[01:15:38] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'direct_workshops:0' (4 tests)...
+[01:15:39] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_basin:0' (3 tests)...
+[01:15:40] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_commission:0' (10 tests)...
+[01:15:42] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_drives:0' (2 tests)...
+[01:15:42] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_storage:0' (2 tests)...
+[01:15:43] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'conduit_precision_press:0' (1 tests)...
+[01:15:44] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'solar_tier_day:0' (1 tests)...
+[01:15:44] [Server thread/INFO] [minecraft/GameTestServer]: All 72 required tests passed :)
+BUILD SUCCESSFUL in 56s
+Counted 72 across 15 batches
+G server
+[01:21:53] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_basin:0' (2 tests)...
+[01:21:55] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_upgrades:0' (3 tests)...
+[01:21:56] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_drives:0' (1 tests)...
+[01:21:56] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'press_clockworks:0' (4 tests)...
+[01:21:59] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_tiers:0' (3 tests)...
+[01:22:00] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_connections:0' (4 tests)...
+[01:22:00] [Server thread/INFO] [minecraft/GameTestServer]: All 17 required tests passed :)
+BUILD SUCCESSFUL in 47s
+Counted 17 across 6 batches
+Both server
+[01:22:54] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_upgrades:0' (2 tests)...
+[01:22:55] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_workshops:0' (9 tests)...
+[01:22:57] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...
+[01:22:57] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'press_clockworks:0' (4 tests)...
+[01:23:00] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_shafts:0' (2 tests)...
+[01:23:01] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'conduit_precision:0' (9 tests)...
+[01:23:02] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_tiers:0' (18 tests)...
+[01:23:05] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_connections:0' (4 tests)...
+[01:23:05] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'direct_workshops:0' (4 tests)...
+[01:23:06] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_basin:0' (3 tests)...
+[01:23:07] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_commission:0' (10 tests)...
+[01:23:09] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_drives:0' (2 tests)...
+[01:23:10] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_storage:0' (2 tests)...
+[01:23:10] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'conduit_precision_press:0' (1 tests)...
+[01:23:11] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'solar_tier_day:0' (1 tests)...
+[01:23:11] [Server thread/INFO] [minecraft/GameTestServer]: All 72 required tests passed :)
+BUILD SUCCESSFUL in 57s
+Counted 72 across 15 batches
