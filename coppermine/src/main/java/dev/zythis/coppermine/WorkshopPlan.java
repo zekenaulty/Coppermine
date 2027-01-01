@@ -130,7 +130,9 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
             case WASH_HOUSE, BLAST_HOUSE -> WorkshopFanDrive.add(b, family);
             default -> WorkshopDrives.add(b, family);
         }
-        if (key.stage >= 3) {
+        if (family == VillageBlueprint.PRESS_HOUSE) {
+            PressingHouseLayout.add(b, key.stage);
+        } else if (key.stage >= 3) {
             WorkshopBays.ports(b, family, key.floorMill);
             WorkshopArchitecture.front(b, family);
         }
