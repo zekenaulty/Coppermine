@@ -19,7 +19,11 @@ final class SawmillDrives {
 
     // A neighboring lot or an accessory on a second shaft changes both the safety and the bill.
     static boolean independent(ServerLevel level, WorkshopLot lot, Line line) {
-        if (line.wheel() && !standardTrain(level, lot)) return false;
+        return (!line.wheel() || standardTrain(level, lot)) && separate(level, lot, line);
+    }
+
+    // Keep leaves an installed wheel alone. A newly ordered wheel needs a safe connection too.
+    static boolean separate(ServerLevel level, WorkshopLot lot, Line line) {
         var pos = line.at(lot, line.hub());
         // Both ends of the sealed drive couple. Even an empty or one-sided wheel socket could
         // start an unintended train when fitted, before the new network has any members to check.
@@ -30,9 +34,6 @@ final class SawmillDrives {
         var state = level.getBlockState(end);
         if (state.getBlock() instanceof IRotate part && part.hasShaftTowards(level, end, state, outward.getOpposite()))
             return false;
-        if (!(level.getBlockEntity(pos) instanceof KineticBlockEntity source) || !source.hasNetwork()) return true;
-        var network = source.getOrCreateNetwork();
-        if (network.sources.keySet().stream().anyMatch(other -> other != source)) return false;
         var allowed = new HashSet<BlockPos>();
         allowed.add(pos);
         allowed.add(line.at(lot, line.consumer()));
@@ -42,7 +43,17 @@ final class SawmillDrives {
             allowed.add(lot.local(3, 1, 2));
             allowed.add(lot.local(2, 1, 2));
         }
-        return network.members.keySet().stream().allMatch(part -> allowed.contains(part.getBlockPos()));
+        // A missing hub or unfinished train can have independently powered sections. Check the
+        // consumer and intermediate gears too, before joining them with a new shaft or drive.
+        var source = level.getBlockEntity(pos);
+        for (var at : allowed) {
+            if (!level.hasChunkAt(at)) return false;
+            if (!(level.getBlockEntity(at) instanceof KineticBlockEntity part) || !part.hasNetwork()) continue;
+            var network = part.getOrCreateNetwork();
+            for (var motor : network.sources.keySet()) if (motor != source) return false;
+            for (var member : network.members.keySet()) if (!allowed.contains(member.getBlockPos())) return false;
+        }
+        return true;
     }
 
     static boolean standardTrain(ServerLevel level, WorkshopLot lot) {

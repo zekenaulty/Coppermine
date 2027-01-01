@@ -195,6 +195,10 @@ public final class WorkshopDriveChoiceGameTests {
     public static void previewsRecheckTheDoorAndEachLine(GameTestHelper h) {
         var yard = new SawmillStockGameTests.Yard(h);
         yard.install(4);
+        var hub = yard.lot.local(5, 2, 2);
+        var cogEnd = yard.lot.local(2, 2, 2);
+        var fit = WorkshopDriveChoices.quote(yard.level, null, hall(), "CCC").selection().at(yard.lot, hub);
+        var saw = (SawBlockEntity) yard.at(1, 2);
         h.startSequence().thenWaitUntil(yard::powered).thenExecute(() -> {
             yard.commission();
             var view = preview(yard);
@@ -217,6 +221,24 @@ public final class WorkshopDriveChoiceGameTests {
             h.assertTrue(review(yard, next, "FFH").isEmpty(), "lost door authority");
             h.assertTrue(gardener.selectedRpm() == 128 && VillageProjects.upgrade(VillageCommissions.ledger(yard.owner),
                 yard.building).isEmpty(), "preview altered the build");
+
+            // An empty socket can still have a live drive at the other end of the shaft.
+            yard.level.removeBlock(hub, false);
+        }).thenWaitUntil(() -> h.assertTrue(saw.getSpeed() == 0, "wheel still powering the saw")).thenExecute(() -> {
+            h.assertTrue(fit.installable(yard.level, yard.lot), "idle train refused a new motor");
+            OreAssayMachineGameTests.motor(yard.level, cogEnd, Direction.WEST).generatedSpeed.setValue(32);
+        }).thenWaitUntil(() -> h.assertTrue(Math.abs(saw.getSpeed()) == 32, "backup drive never reached the saw"))
+        .thenExecute(() -> {
+            var blocked = preview(yard);
+            h.assertTrue(!blocked.hasUUID("Estimate") && blocked.getString("Status").contains("other motors"),
+                "offered a stock wheel on a powered train");
+            h.assertTrue(yard.level.isEmptyBlock(hub) && !fit.installable(yard.level, yard.lot)
+                && WorkshopDriveChoices.quote(yard.level, yard.lot, hall(), "CKC") == null,
+                "offered a second drive on a live saw at " + saw.getSpeed() + " RPM");
+            yard.level.removeBlock(cogEnd, false);
+        }).thenWaitUntil(() -> h.assertTrue(saw.getSpeed() == 0 && fit.installable(yard.level, yard.lot),
+            "cleared train did not recover")).thenExecute(() -> {
+            h.assertTrue(preview(yard).hasUUID("Estimate"), "no new quote after the backup stopped");
         }).thenSucceed();
     }
 

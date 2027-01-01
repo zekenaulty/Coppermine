@@ -256,6 +256,7 @@ public final class BuildingSession {
         tag.putBoolean("ReadOnly", true);
         tag.putBoolean("Preview", true);
         ESTIMATES.remove(player);
+        String driveWarning = "";
         if (!fullBill && WorkshopDriveChoices.supported(plan) && site.stage() >= 4 && site.branch().equals(branch)
                 && guide(player, site) == null && upgradeIssue(player, site).isEmpty()) {
             var quote = WorkshopDriveChoices.quote(level, lot, plan, codes);
@@ -267,6 +268,8 @@ public final class BuildingSession {
                 tag.putBoolean("Refit", site.stage() == stage);
                 tag.putBoolean("CanOrder", quote.canOrder(level, lot, plan, site.stage() == stage));
                 plan = quote.selection().apply(plan);
+            } else {
+                driveWarning = "Drive choice unavailable. Check loaded shafts, other motors and load, then reopen the plan.";
             }
         }
         var cells = plan == null ? ConstructionPlan.preset(site.family().name(), false, false, lot.floorMill()) : plan.plan();
@@ -277,7 +280,8 @@ public final class BuildingSession {
         tag.putInt("Stage", stage);
         tag.putString("Mill", site.id().toString().substring(0, 8));
         tag.putString("Title", cells.title());
-        tag.putString("Status", fullBill ? "Full plan cost. Visit to compare installed parts." : "Preview only. The bill credits installed parts.");
+        tag.putString("Status", !driveWarning.isEmpty() ? driveWarning
+            : fullBill ? "Full plan cost. Visit to compare installed parts." : "Preview only. The bill credits installed parts.");
         tag.put("Cells", WaterMillPlan.survey(level, lot, cells, plan, fullBill));
         var steps = plan == null ? new ListTag() : WorkshopInstructions.steps(plan);
         steps.add(0, StringTag.valueOf(WorkshopGuidance.benefit(site.family(), stage, branch)));

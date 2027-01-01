@@ -204,6 +204,7 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, boolean direct) {
             String old = pos == null ? "" : prior(level, pos);
             before.add(old);
             boolean stock = state.isAir();
+            if (stock && line.wheel() && lot != null && !SawmillDrives.separate(level, lot, line)) return null;
             var code = requested.isEmpty() ? stock && !line.wheel() ? "C" : "K"
                 : requested.substring(codes.length(), codes.length() + 1);
             var row = new CompoundTag();
