@@ -25,6 +25,8 @@
   "conduit_observation_bounds:0": 1,
   "conduit_outlet:0": 6,
   "conduit_pool:0": 3,
+  "conduit_precision:0": 9,
+  "conduit_precision_press:0": 1,
   "conduit_reconnect:0": 11,
   "conduit_reconnect_claim:0": 2,
   "conduit_schedule:0": 8,
