@@ -80,18 +80,19 @@ public final class CopperlineTooltips {
         String item = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         String step = switch (item) {
             case "create:precision_mechanism" -> "One optional route to this part.";
-            case "create:mechanical_arm" -> "Need a Precision Mechanism?";
-            case "coppermine:mechanical_assembly_golem" -> "Arm → needs Precision Mechanism.";
-            case "coppermine:artisan_golem" -> "Assembly Golem needs an Arm.";
+            case "create:mechanical_arm" -> "Needs a Precision Mechanism.";
+            case "coppermine:mechanical_assembly_golem" -> "Its Arm needs a Precision Mechanism.";
+            case "coppermine:artisan_golem" -> "The Assembly Golem’s Arm needs a Precision Mechanism.";
             default -> null;
         };
         if (step == null) return;
         lines.add(Component.literal(Screen.hasShiftDown() ? "Pressing House II" : "Pressing House II · Shift").withStyle(ChatFormatting.GOLD));
         if (!Screen.hasShiftDown()) return;
         lines.add(Component.literal(step).withStyle(ChatFormatting.GRAY));
-        lines.add(Component.literal("Finish II → Workshop → Clockmaker.").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.literal("Try 1 Golden Sheet and 5 each of").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.literal("both cog sizes and Iron Nuggets.").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.literal("Finish II. Open Workshop → Clockmaker.").withStyle(ChatFormatting.GRAY));
+        if (!item.equals("create:precision_mechanism")) return;
+        lines.add(Component.literal("1 Golden Sheet, 5 of each cog").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.literal("size and 5 Iron Nuggets per try.").withStyle(ChatFormatting.GRAY));
         lines.add(Component.literal("Salvage is possible.").withStyle(ChatFormatting.GRAY));
     }
 

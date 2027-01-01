@@ -104,8 +104,9 @@ final class WorkshopServiceScreen extends Screen {
             return;
         }
         if (filed) {
-            describe("Plan filed", service.getString("Next"),
-                service.getBoolean("Installed") ? "Use the plaque empty-handed. Open Service to choose a job or repair a connection." : "");
+            describe("Next step", service.getBoolean("Installed")
+                ? "Use the plaque empty-handed. Open Service to choose a job or repair a connection."
+                : service.getString("Next"));
             button("Close", 246, 204, 56, this::onClose);
             return;
         }
