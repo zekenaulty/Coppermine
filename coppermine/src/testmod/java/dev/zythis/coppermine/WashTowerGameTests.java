@@ -9,6 +9,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
@@ -18,6 +19,61 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class WashTowerGameTests {
+    /** The earned machine can run on its own before a tower. Stage a closed trough in the open II rear bay. */
+    @GameTest(template = "works_lot", batch = "wash_bulk", timeoutTicks = 1900)
+    public static void ordinaryChamberAndFanShareASiteWithoutTowerCredit(GameTestHelper h) {
+        var line = new Line(h, 2, Direction.SOUTH);
+        var lot = line.lot;
+        var level = h.getLevel();
+        var stone = Blocks.COBBLESTONE.defaultBlockState();
+        for (int r = -1; r <= 1; r++) {
+            for (int d : new int[]{5, 7}) level.setBlockAndUpdate(lot.local(r, 1, d), stone);
+            level.setBlockAndUpdate(lot.local(r, 0, 6), stone);
+        }
+        for (int r : new int[]{-2, 2}) level.setBlockAndUpdate(lot.local(r, 1, 6), stone);
+        var spring = lot.local(-1, 1, 6);
+        var hub = lot.local(0, 2, 6);
+        var at = lot.local(1, 2, 6);
+        level.setBlockAndUpdate(hub, WaterMillContent.STANDARD.get().defaultBlockState()
+            .setValue(CompactWaterMillBlock.HORIZONTAL_AXIS, Direction.Axis.X));
+        level.setBlockAndUpdate(at, FanModuleContent.WASHING_CHAMBER.get().defaultBlockState()
+            .setValue(FanModuleBlock.FACING, Direction.NORTH));
+        var motor = (CompactWaterMillEntity) level.getBlockEntity(hub);
+        var washer = (HydraulicWashingChamberEntity) level.getBlockEntity(at);
+        var input = washer.itemPort(Direction.UP);
+        var output = washer.itemPort(Direction.DOWN);
+        h.assertTrue(motor.setSelectedRpm(64), "compact gearing");
+        washer.tank().fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE);
+        var site = new WashCommissionGameTests.Site(line);
+        var iron = item("iron_fines_pile");
+        var wet = item("washed_iron_grain_pile");
+        h.startSequence().thenIdle(90).thenExecute(() -> {
+            line.safe();
+            site.teach(false);
+            site.job("wash_piles");
+            h.assertTrue(!washer.workingDrive() && input.insertItem(0, new ItemStack(iron, 32), false).isEmpty(),
+                "stopped Chamber staging");
+        }).thenIdle(40).thenExecute(() -> {
+            h.assertTrue(input.getStackInSlot(0).getCount() == 32 && output.getStackInSlot(0).isEmpty(), "dry drive");
+            level.setBlockAndUpdate(spring, Blocks.WATER.defaultBlockState());
+            line.source.setItem(0, new ItemStack(iron, 32));
+        }).thenWaitUntil(() -> h.assertTrue(output.getStackInSlot(0).getCount() == 64, "Chamber load " + washer.getSpeed()))
+            .thenExecute(() -> {
+                var taken = output.extractItem(0, 64, false);
+                h.assertTrue(taken.is(wet) && taken.getCount() == 64 && !washer.washPending()
+                    && !WorkshopSpecialists.active(washer) && Math.abs(washer.getSpeed()) == 64
+                    && motor.networkBudget() == 1024 && motor.networkDemand() == 512, "unexpected drive or yield");
+                LogUtils.getLogger().info("WASH971 II single Chamber 32 piles wet=64 ticks={} incl flow start, rpm={} SU={}/{}",
+                    h.getTick() - 130, washer.getSpeed(), motor.networkDemand(), motor.networkBudget());
+            }).thenWaitUntil(() -> h.assertTrue(line.street.countItem(wet) == 64, "parallel fan load " + line.street.countItem(wet)))
+            .thenExecute(() -> {
+                line.safe();
+                h.assertTrue(line.source.isEmpty() && line.side.isEmpty() && !washer.washPending()
+                    && WorkshopLink.total(line.street) == 64 && site.view().ready(), "parallel stock or site");
+                LogUtils.getLogger().info("WASH971 II fan 32 piles wet=64 ticks={} incl barrel transport", h.getTick() - 130);
+            }).thenSucceed();
+    }
+
     static HydraulicWashingChamberEntity chamber(Line line, int speed) {
         var level = line.h.getLevel();
         var washer = (HydraulicWashingChamberEntity) level.getBlockEntity(line.lot.local(1, 5, 6));

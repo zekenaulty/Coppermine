@@ -9,7 +9,7 @@ Keep the first machine and build around it. Every workshop starts with a hand cr
 | Pressing house | Mechanical Press | Sheets, cold deepslate or heated Netherrack | Craft conduits at the Project Table | Press shop with Press Golem | Clockworks with Mechanical Assembly Golem |
 | [Mixing house](mixing-house.md) | Mechanical Mixer | Stock Dirt or Brass Ingots | Supply a press | Mixing shop with Mixer Golem | Whisk works with Press Golem |
 | [Sawmill](sawmill.md) | Mechanical Saw | Side wheel, stripped stock or planks | Building drawer for surplus planks | Timber yard with Gardener and Tree Pot | Forestry hall with Artisan Golem |
-| Wash house | Encased Fan | Rear wheel | Washed Iron Grain | Wash tower with Hydraulic Washing Chamber | Assay works with kiln below |
+| [Wash house](wash-house.md) | Encased Fan | Rear wheel | Washed Iron Grain | Wash tower with Hydraulic Washing Chamber | Assay works with kiln below |
 | Blast house | Encased Fan | Rear wheel | Glass | Kiln house with Integrated Kiln | Smeltery with washer above |
 
 [See the earlier seven designs on one street](evidence/784-workshop-tiers/README.md), including what happened when the mixer lost its shaft.
@@ -184,12 +184,13 @@ Leave those barrels and the Create Depot in place. The depot paid for the two fu
 * Strip one log for the casing. Add 16 planks from four logs to the two saved planks. Spend 14 on the drive, two to make four sticks to go with the three on hand and one on firing. One plank remains. For the floor design start with one saved plank, spend twelve on the drive, two for sticks and one for firing. Two planks remain.
 * Add two wheat to the three stored in the starter barrel. Spend four on the mesh and keep one for the first batch.
 
-Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate barrels. The narrow nozzles point in the direction of travel.
+For the mill and blast line, fit two horizontal [Precision Funnels](precision-extraction.md) and two separate barrels. The narrow nozzles point in the direction of travel.
 
 | Line | Route through the workshop |
 | --- | --- |
 | Mill | Left to right at height 1 for the floor mill or 2 for the raised mill, depth 2. Supply at right −1 → funnel → Millstone → funnel → collection at right 3. |
-| Wash, blast | Back to front at right 1, height 1. Supply at depth 4 → funnel → Depot → funnel → collection at depth 0. |
+| [Wash](wash-house.md#stock-the-fan) | From II at right 1, height 1. Stock at depth 4 → conduit → wet Depot → split → street barrel at depth 0. Leave room for side products beside the stop. |
+| Blast | Back to front at right 1, height 1. Supply at depth 4 → funnel → Depot → funnel → collection at depth 0. |
 
 **Ship before finishing the gable.** On the mill, these four additions already move flour. Set the filter, put one wheat in the inlet and check the collection barrel. A delivery at this point proves the line works. To earn Tier III you still need the other 52 blocks and a running drive.
 
@@ -235,9 +236,9 @@ The second ingot can wait inside the inlet funnel. The Artisan takes each sheet 
 
 ### Send washed iron straight to the Blast House
 
-Face both houses the same way. Start the Wash House **nine blocks behind** the Blast House starting corner. Finish both at **Tier III**. Keep both water drives and the [sealed grate, slab and stop](#keep-the-blast-house-safe-at-every-tier). The front fan cooks **one loose Washed Iron Grain into one Iron Nugget** without kiln fuel.
+Face both houses the same way. Start the Wash House **nine blocks behind** the Blast House starting corner. Use **Wash II** or later and **Blast III**. Wash III adds a second catch for side products. Keep both water drives and the [sealed grate, slab and stop](#keep-the-blast-house-safe-at-every-tier). The front fan cooks **one loose Washed Iron Grain into one Iron Nugget** without kiln fuel.
 
-1. Clear out the sand and glass. Open the blast outlet funnel empty-handed. Replace Glass with **Iron Nugget** alone from JEI. Keep **Washed Iron Grain** on the wash outlet and both inlets unfiltered.
+1. Clear out the sand and glass. Open the blast outlet funnel empty-handed. Replace Glass with **Iron Nugget** alone from JEI. Leave the blast inlet unfiltered. At Wash, commission the connections and choose **Washed grains · five metals** in Service → Jobs.
 2. From the right aisle, lay **four Coppermine Conduits** between the wash collection barrel and the blast supply barrel. From the blast corner use right 1, height 1, depths 5–8.
 3. With the Omni-Tool, open [**Items**](conduits.md#opening-a-face) at depth 8 and select the wash collection barrel. In **Take filter**, **Allow** only **Washed Iron Grain**. Leave **Keep** off. Return to flow and enable **Take from** that barrel. At depth 5 select the blast supply barrel and enable **Send into** it. Keep both on White.
 
@@ -262,7 +263,7 @@ Allow **11 × 27** level blocks plus a step in front. Face into the Blast House 
 | Wash House III | 0 | 9 | Straight ahead |
 | Crushing House I | 4 | 20 | Turn left |
 
-Finish and claim all three first. Keep the water drives, blast guards and a clear aisle at right 2 between houses. Clear the trial goods. Leave the inlet funnels unfiltered. Set the wash outlet to **Washed Iron Grain** and the blast outlet to **Iron Nugget**.
+Finish and claim all three first. Keep the water drives, blast guards and a clear aisle at right 2 between houses. Clear the trial goods. Select **Washed grains · five metals** at Wash. Leave the blast inlet unfiltered and set the blast outlet to **Iron Nugget**.
 
 Bring **13 Coppermine Conduits** and an Omni-Tool. Lay two separate runs at right 1, one block above ground. Use **Items**, White. At each collection end select the source, open **Take filter**, **Allow** only the item below and leave **Keep** off. Return to flow and enable **Take from** the source. At the other end select the supply barrel and enable **Send into** it.
 
@@ -283,7 +284,7 @@ Put **two andesite** in the mixer’s rear barrel. Feed loose **Washed Iron Grai
 
 ### Fit the next pair
 
-Use a Tier III or later shop with two installed Precision Funnels. A mill can supply a wash house. Pressing Houses, Mixing Houses and Sawmills use conduits and have no fitting jig. Keep the original line on water power with both funnels enabled. Open upgrades on the finished workshop’s original machine. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.
+Use a Tier III or later shop with two installed Precision Funnels. Pressing Houses, Mixing Houses, Wash Houses and Sawmills use conduits and have no fitting jig. Keep the original line on water power with both funnels enabled. Open upgrades on the finished workshop’s original machine. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.
 
 | Parts for two Precision Funnels | Workshop fitting | Ordinary crafting |
 | --- | ---: | ---: |
@@ -361,13 +362,15 @@ The refinery won on speed and variety. Extra mesh drops vary. A repeat produced 
 
 ### Wash and blast towers
 
-Both grow down the same vertical line at **right 1, depth 6**. The wash house builds the upper half first. The blast house builds the lower half first. Tier V joins them. Leave the original fan and its guards intact.
+Both grow down the same vertical line at **right 1, depth 6**. Leave the original fan and its guards intact.
+
+**Wash House.** Build the [upper Chamber first](wash-house.md#use-the-rear-tower). At V, the split below it changes from collecting wet goods to feeding the kiln. Check that change in the preview and confirm it on the Commissioning Plan. The fuel, charge and collection runs use conduits. For sorting, fit lid-up barrels behind the Chamber at `(1,5,7)` and beside it at `(2,5,6)`.
+
+**Blast House.** Build the lower half first. Tier V adds the upper half. Use these hopper directions for the Blast House.
 
 - **Upper half.** Place a fines barrel at height 7, downward hopper at 6 and Hydraulic Washing Chamber facing the door at 5. Power it from the left. Fill the chamber with one water bucket. Feed Iron Fines from the top. At IV you can collect washed grains from the chamber with an empty hand.
 - **Lower half.** Place a downward charge hopper at height 4, Integrated Kiln at 3, downward output hopper at 2 and metal barrel at 1. At IV in a blast house, feed Washed Iron Grain into the charge hopper.
 - **Fuel and collection.** This arrangement also serves both mill towers. One block right of the kiln, point a hopper left into its side and put a charcoal barrel on top. Set the kiln to intake above, fuel on that side and output below. Use **Auto** or fuel heat. At V, feed the washer and let the grains travel to the kiln. Collect nuggets from the bottom barrel.
-
-**Assay Works.** To sort sand and gravel, stand in the street facing the door. Place two ordinary barrels with lids up beside the washing chamber. Put one behind at `(1,5,7)` for flint and clay and one on the right at `(2,5,6)` for iron nuggets and tin or gold fines. Rewash the fines. Leave the front clear to reach the chamber. Either barrel enables sorting. If a destination is missing or full, or the drive stops, take the waiting goods by hand or restore the line. With both sorting barrels in place, the powered chamber can draw a stack of fines, sand or gravel through its existing top hopper. A redstone lock on that hopper stops the feed. With fewer than two sorting barrels the hopper feeds at its ordinary rate. See [recovery and feeder measurements](evidence/wash-house-784/README.md).
 
 ### Press, mixer and saw crews
 

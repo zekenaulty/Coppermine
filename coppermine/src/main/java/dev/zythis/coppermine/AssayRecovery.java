@@ -37,6 +37,27 @@ final class AssayRecovery {
         return id.equals(Copperline.id("gold_fines")) || id.equals(Copperline.id("tin_fines")) ? Catch.METAL : null;
     }
 
+    static BlockPos destination(ServerLevel level, WorkshopLot lot, ItemStack head) {
+        var target = route(head);
+        if (target == null || !level.hasChunkAt(Catch.TAILS.at(lot)) || !level.hasChunkAt(Catch.METAL.at(lot)))
+            return null;
+        var pos = target.at(lot);
+        return upright(level, pos) ? pos : null;
+    }
+
+    static String waiting(HydraulicWashingChamberEntity washer, WorkshopLot lot, ItemStack head) {
+        if (!holds(washer, lot, head)) return "";
+        var level = (ServerLevel) washer.getLevel();
+        var where = route(head) == Catch.TAILS ? "rear catch" : "metal catch";
+        String what = head.getHoverName().getString() + " waiting. ";
+        var pos = destination(level, lot, head);
+        if (pos == null) return what + "Check the " + where + " and turn its lid up.";
+        if (WashOrderGuide.open(level, pos) == null) return what + "Check access to the " + where + ".";
+        if (!WashOrderGuide.room(level, pos, head)) return what + "Make room in the " + where + ".";
+        if (!washer.workingDrive()) return what + "Check Chamber water and drive.";
+        return what + "Check the split and the " + where + " connection below the barrel.";
+    }
+
     private static boolean upright(ServerLevel level, BlockPos pos) {
         var state = level.getBlockState(pos);
         return WorkshopStorage.barrel(state) && state.getValue(BarrelBlock.FACING) == Direction.UP;
@@ -98,9 +119,8 @@ final class AssayRecovery {
         var head = discharge.peekFirst();
         if (!holds(washer, lot, head) || !washer.workingDrive()) return false;
         var level = (ServerLevel) washer.getLevel();
-        var pos = route(head).at(lot);
-        if (!level.hasChunkAt(Catch.TAILS.at(lot)) || !level.hasChunkAt(Catch.METAL.at(lot)) || !upright(level, pos))
-            return false;
+        var pos = destination(level, lot, head);
+        if (pos == null) return false;
         var bin = WorkshopStorage.bin(level, pos);
         if (bin == null || !WorkshopSpecialists.active(washer) || !WorkshopTower.deposit(head, bin)) return false;
         if (head.isEmpty()) discharge.removeFirst();

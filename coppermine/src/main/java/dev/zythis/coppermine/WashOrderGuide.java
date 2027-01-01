@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
 
 /** Read the local installation on inspection only. Never expose the reserved queue through the item capability. */
-record WashOrderGuide(String supply, String exit) {
+record WashOrderGuide(String supply, String exit, String waitReason) {
     static RandomizableContainerBlockEntity open(ServerLevel level, BlockPos pos) {
         var bin = WorkshopStorage.bin(level, pos);
         return bin != null && bin.collectComponents().getOrDefault(DataComponents.LOCK, LockCode.NO_LOCK)
@@ -55,12 +55,19 @@ record WashOrderGuide(String supply, String exit) {
         var bin = open(level, pos);
         if (bin == null) return false;
         if (bin instanceof TieredStorageEntity tier && tier.protectedStock())
-            return tier.stock().plan(sample, false).accepted() > 0;
+            return tier.stock().plan(sample.copyWithCount(1), false).accepted() > 0;
         for (int slot = 0; slot < bin.getContainerSize(); slot++) {
             var old = bin.getItem(slot);
             if (old.isEmpty() || ItemStack.isSameItemSameComponents(old, sample)
                     && old.getCount() < bin.getMaxStackSize(sample)) return true;
         }
+        return false;
+    }
+
+    private static boolean stocked(RandomizableContainerBlockEntity bin, ItemStack sample) {
+        if (bin instanceof TieredStorageEntity tier && tier.protectedStock()) return tier.stock().total(sample) > 0;
+        for (int i = 0; i < bin.getContainerSize(); i++)
+            if (ItemStack.isSameItemSameComponents(bin.getItem(i), sample)) return true;
         return false;
     }
 
@@ -72,8 +79,9 @@ record WashOrderGuide(String supply, String exit) {
         var rear = lot.local(1, 1, 4);
         var input = open(level, rear);
         String supply = input == null ? "Check access to the rear barrel." : "Stock the rear barrel with " + names(order.feed()) + ".";
-        if (input != null && order.feed().stream().anyMatch(s -> input.countItem(s.getItem()) > 0))
+        if (input != null && order.feed().stream().anyMatch(s -> stocked(input, s)))
             supply = "Wash stock in rear barrel.";
+        String wait = "";
         String exit = "Wet goods at street. Side catch beside the stop.";
         var plate = lot.local(1, 1, 2);
         if (level.hasChunkAt(plate)) {
@@ -83,12 +91,12 @@ record WashOrderGuide(String supply, String exit) {
                 if (stack.isEmpty()) continue;
                 String what = stack.getHoverName().getString();
                 if (matches(order.goods(), stack) && !room(level, lot.local(1, 1, 0), stack))
-                    exit = what + " waiting. Make room in the street barrel.";
+                    wait = what + " waiting. Make room in the street barrel.";
                 else if (matches(order.sides(), stack) && !room(level, lot.local(0, 1, 1), stack)
                         && (setup.site.plan().stage() < 3 || !room(level, lot.local(0, 2, 1), stack)))
-                    exit = what + " waiting. Check the side catch by the stop.";
+                    wait = what + " waiting. Check the side catch by the stop.";
                 else if (!matches(order.feed(), stack) && !matches(order.discharge(), stack))
-                    exit = "Clear " + what + " from the Depot.";
+                    wait = "Clear " + what + " from the Depot.";
                 else continue;
                 break;
             }
@@ -96,13 +104,17 @@ record WashOrderGuide(String supply, String exit) {
         if (setup.site.plan().stage() >= 4) {
             var socket = lot.local(1, 5, 6);
             if (level.hasChunkAt(socket) && level.getBlockEntity(socket) instanceof HydraulicWashingChamberEntity chamber) {
+                if (wait.isEmpty()) wait = chamber.washWait();
+                if (order.rewash() && wait.isEmpty() && (!WashTower.upright(level, lot, false)
+                        || open(level, lot.local(2, 5, 6)) == null))
+                    wait = "Check access and the upright metal catch beside the Chamber.";
                 supply += !chamber.mediumReady() ? "\nFill Chamber with one bucket of water."
                     : order.rewash() ? "\nRewash from upright metal catch." : "\nBulk stock goes on top.";
                 exit += setup.site.plan().stage() == 5 && !order.dough()
                     ? "\nCharcoal at side. Fired goods below." : "\nBulk goods below Chamber face.";
             }
         }
-        return new WashOrderGuide(supply, exit);
+        return new WashOrderGuide(supply, exit, wait);
     }
 
     private static boolean matches(List<ItemStack> samples, ItemStack stack) {

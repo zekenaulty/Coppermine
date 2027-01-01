@@ -81,7 +81,8 @@ import production_benchmark as benchmark
 # #971 adds six returned commissioning plan cases after Pressing House activation.
 # #971 adds seven Mixer order checks and three linked build and Ledger checks.
 # #971 adds 16 Sawmill route, supply, building and recovery cases. One existing rotation case moves to sawmill_build.
-MIN_REQUIRED = 2711
+# #971 covers Wash setup, access, split, real firing, recovery, local delivery and drives.
+MIN_REQUIRED = 2721
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

@@ -22,7 +22,7 @@ final class WashAssay {
         var lot = WorkshopSpecialists.assayLot(washer);
         if (!AssayRecovery.holds(washer, lot, head)) return -1;
         var level = (ServerLevel) washer.getLevel();
-        var bin = destination(level, lot, head);
+        var bin = AssayRecovery.destination(level, lot, head);
         if (bin == null || !washer.workingDrive() || !split.getBlockPos().equals(washer.getBlockPos().below())
                 || !primary(split, pull) || !pull.extractFilter.test(head) || !split.allows(level, pull)
                 || !WorkshopSpecialists.active(washer)) return 0;
@@ -40,7 +40,9 @@ final class WashAssay {
         if (!primary(node, insert) || !insert.insertFilter.test(head)) return 0;
         var key = outlet.equals(lot.local(1, 4, 7)) ? "wash.tails" : "wash.metals";
         var learned = state.getCompound("Learned");
-        if (!split.getBlockPos().equals(BlockPos.of(learned.getCompound("wash.charge").getLong("At")))
+        if (!learned.getCompound("wash.charge").contains("At", net.minecraft.nbt.Tag.TAG_LONG)
+                || !learned.getCompound(key).contains("At", net.minecraft.nbt.Tag.TAG_LONG)
+                || !split.getBlockPos().equals(BlockPos.of(learned.getCompound("wash.charge").getLong("At")))
                 || !outlet.equals(BlockPos.of(learned.getCompound(key).getLong("At")))) return 0;
         var expected = WashTower.outletFaces(level, lot, job, key);
         if (!WorkshopConnections.equivalent(pull, expected.pull())
@@ -74,13 +76,6 @@ final class WashAssay {
             return moved;
         }
         return 0;
-    }
-
-    private static BlockPos destination(ServerLevel level, WorkshopLot lot, ItemStack head) {
-        if (!level.hasChunkAt(lot.local(1, 5, 7)) || !level.hasChunkAt(lot.local(2, 5, 6))) return null;
-        boolean rear = head.is(net.minecraft.world.item.Items.FLINT) || head.is(net.minecraft.world.item.Items.CLAY_BALL);
-        if (!WashTower.upright(level, lot, rear)) return null;
-        return rear ? lot.local(1, 5, 7) : lot.local(2, 5, 6);
     }
 
     private static boolean primary(CopperlineConduitEntity node, ConduitPort port) {

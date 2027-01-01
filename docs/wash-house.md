@@ -4,6 +4,8 @@ Start with **one Iron Fines** and an empty hand for the crank. Find the fan, the
 
 The trial unlocks the Hydraulic Washing Chamber drawing in Machine Integration. The Project Table assembly takes **four Encased Fans**, a Depot, glass, a Fluid Tank and two Fluid Pipes. You can build a Chamber separately as soon as you have the proof and parts. Give it water and a turning shaft. Keep the cheaper fan if you only wash small lots.
 
+**Early Chamber beside the fan.** The back of II has room while the tower is absent. Face into the shop from its starting corner. Make a three-block trough at depth 6, one block above the floor, from left 1 to right 1. Close the floor, ends and both banks. Pour at the left end. Fit a standard Compact Water Mill over the middle with its axle across the shop, then the Chamber on its right facing the door. Try 64 RPM, which uses 512 of the mill’s 1,024 SU. Fill the Chamber separately and handle the two loads independently. Clear this temporary bay before extending the shop.
+
 ## Stock the fan
 
 At II the wheel runs the fan. Use the site’s Commissioning Plan in air, follow each outstanding outline and paste each connection once. Start at the outlets. Leave working connections alone. The plan files when the last connection is ready. If you lose the plan, use the plaque for a replacement after registration. Open **Service → Jobs** and select the product once.
@@ -14,21 +16,21 @@ At II the wheel runs the fan. Use the site’s Commissioning Plan in air, follow
 | Mixed grains or piles | Iron, copper or zinc in that form, plus sand or gravel | Washed metal | Flint, clay, iron nuggets, tin or gold fines and zinc’s Gunpowder when rolled |
 | Dough | Wheat Flour | Dough | No catch needed |
 
-Keep loose and packed orders separate. The mixed exit has nine samples. Tin and gold fines belong in the catch on that pass. Wash them with the five-metal loose job later. Leave room in both the product barrel and the catch. At III the upper catch takes overflow when the lower fills.
+Keep loose and packed orders separate. A mixed order uses all nine exit samples. Tin and gold fines belong in the catch on that pass. Wash them with the five-metal loose job later. Leave room in both the product barrel and the catch. At III the upper catch takes overflow when the lower fills.
 
 ## Supply a guarded fire
 
-A connected II can already supply a Blast House. III adds relief at the fan. It does not make an identical fan run faster.
+A connected II can already supply a Blast House. III adds relief at the fan. The fan runs at the same speed. The link is optional. Keep the result at Wash by leaving the street barrel disconnected.
 
-Put the two shops facing the same direction on consecutive lots, Wash behind Blast. From the Wash street barrel lay four item conduits straight to the Blast supply barrel in the same column. Set **Extract** toward Wash, allow only **Washed Iron Grain**, and use **Keep 1** to retain a local grain. Set **Insert** toward the Blast supply barrel on the same channel. Set the Blast collection funnel for **Iron Nugget**. Keep the grate, hood, stop and power intact. A single grain left at Wash is the reserve. If more pile up, check the receiver and its filter before adding more stock.
+Put the two shops facing the same direction on consecutive lots, Wash behind Blast. From the Wash street barrel lay four item conduits straight to the Blast supply barrel in the same column. Select the Wash barrel in **Items**. In **Take filter**, **Allow** only **Washed Iron Grain** and use **Keep 1** to retain a local grain. Enable **Take from**. At the Blast supply barrel enable **Send into** on the same channel. Set the Blast collection funnel for **Iron Nugget**. Keep the grate, hood, stop and power intact. A single grain left at Wash is the reserve. If more pile up, check the receiver and its filter before adding more stock.
 
 ## Use the rear tower
 
-At IV the front remains available. Fill the rear Chamber with **one bucket of water**. Use the ladder by the drive to reach the water face and the top stock barrel. Feed the selected grade upstairs. Collect wet stock below the Chamber face. Keep the side outlets clear, including the spare barrels for secondary products.
+At IV the front remains available. The illustrated Advanced Compact Water Mill needs no trough. The tower stocks and empties the Chamber for you. Fill the rear Chamber with **one bucket of water**. Use the ladder by the drive to reach the water face and the top stock barrel. Feed the selected grade upstairs. Collect wet stock below the Chamber face. Keep the side outlets clear, including the spare barrels for secondary products.
 
-At V the complete working Assay line can recover a third unit from a matching metal wash. Put charcoal beside the kiln and leave it on Auto. Collect the fired metal at the bottom. A loose grain fires to a nugget, a washed pile to an ingot. Packing is a separate craft. Check the charge, fuel and collection connections independently.
+When upgrading from IV, check the preview on the split below the Chamber. Confirm the switch from the wet barrel to the kiln. At V the complete working Assay line can recover a third unit from a matching metal wash. Put charcoal beside the kiln and leave it on Auto. Collect the fired metal at the bottom. A loose grain fires to a nugget, a washed pile to an ingot. Packing is a separate craft. Check the charge, fuel and collection connections independently.
 
-Fit two optional barrels with the lids **up**, one behind the Chamber for flint and clay, one beside it for iron nuggets and recovered fines. Use the rear path and the ladder on the flue. With either catch installed, a sortable item waits for its own upright barrel. Check its capacity, direction and connection. Clear the head by hand at the Chamber if needed. With neither catch, use the spare bins. Gunpowder uses a spare even with both catches.
+Fit two optional barrels with the lids **up**, one behind the Chamber for flint and clay, one beside it for iron nuggets and recovered fines. Use the rear path and the ladder on the flue. After changing the rack, check the connections under both barrels before adding stock. With either catch installed, a sortable item waits for its own upright barrel. Check its capacity, direction and connection. Clear the head by hand at the Chamber if needed. With neither catch, use the spare bins. Gunpowder uses a spare even with both catches.
 
 To fire the recovered fines, let the previous wash and kiln finish and choose **Rewash caught Tin and Gold Fines**. That order draws only those two items from the metal catch. Leave the nuggets there. Return to the mixed order for the next lot.
 

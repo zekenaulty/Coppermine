@@ -92,6 +92,10 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
 
     boolean washPending() { return !batch.isEmpty() || !intake.isEmpty() || !discharge.isEmpty(); }
 
+    String washWait() {
+        return discharge.isEmpty() ? "" : AssayRecovery.waiting(this, WorkshopSpecialists.assayLot(this), discharge.peekFirst());
+    }
+
     int offerCatch(CopperlineConduitEntity split, ConduitPort port, ConduitObservation.Pulse pulse,
                    int batchSize, ConduitRoutes.Pull routes) {
         if (!current()) return 0;

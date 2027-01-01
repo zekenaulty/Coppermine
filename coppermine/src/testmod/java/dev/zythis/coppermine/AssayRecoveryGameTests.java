@@ -243,7 +243,7 @@ public final class AssayRecoveryGameTests {
     }
 
     @GameTest(template = "works_lot", batch = "wash_house", timeoutTicks = 1450)
-    public static void mixedAssayWithTheOriginalFeedHopper(GameTestHelper h) {
+    public static void mixedAssayFromTheUpperBarrelWithoutCatches(GameTestHelper h) {
         compare(h, true, false);
     }
 
@@ -253,7 +253,7 @@ public final class AssayRecoveryGameTests {
     }
 
     @GameTest(template = "works_lot", batch = "wash_house", timeoutTicks = 400)
-    public static void assayFeedHonorsTheHopperLockAndQueuedStock(GameTestHelper h) {
+    public static void assayFeedHonorsTheConduitStopAndQueuedStock(GameTestHelper h) {
         var shop = WorkshopBenchmarkGameTests.shop(h, WASH, "assay");
         var level = h.getLevel();
         catchBin(h, shop.lot.local(1, 5, 7));
@@ -278,7 +278,7 @@ public final class AssayRecoveryGameTests {
                 && shop.output.countItem(Items.IRON_INGOT) == 9, "replayed stock after release")).thenSucceed();
     }
 
-    private static void compare(GameTestHelper h, boolean hopper, boolean rack) {
+    private static void compare(GameTestHelper h, boolean upperFeed, boolean rack) {
         var shop = WorkshopBenchmarkGameTests.shop(h, WASH, "assay");
         var upper = (BarrelBlockEntity) h.getLevel().getBlockEntity(shop.lot.local(1, 7, 6));
         var feeder = (CopperlineConduitEntity) h.getLevel().getBlockEntity(shop.lot.local(1, 6, 6));
@@ -299,7 +299,7 @@ public final class AssayRecoveryGameTests {
             void feed(String name, int count) {
                 var paid = new ItemStack(stock(name + "_fines_pile"), count);
                 h.assertTrue(table.depositDrawer(-1, paid.copy(), false).isEmpty(), "refinery rejected " + name);
-                if (hopper) upper.setItem(name.equals("iron") ? 0 : 1, paid);
+                if (upperFeed) upper.setItem(name.equals("iron") ? 0 : 1, paid);
                 else h.assertTrue(shop.washer.itemPort(Direction.UP).insertItem(0, paid, false).isEmpty(),
                     "washer rejected " + name);
             }
@@ -351,14 +351,14 @@ public final class AssayRecoveryGameTests {
             }
             if (rack) h.assertTrue(run.shopDone <= run.plantDone && run.ironAtPlant == 9 && run.copperAtPlant == 12,
                 "fully fitted upper feed missed the reference cutoff at " + run.plantDone + " ticks, delivered at " + run.shopDone);
-            LogUtils.getLogger().info("ASSAY_MIXED rack={} hopper={} rpm=256 piles=3Fe+4Cu copper_tick={} solar32_drawer=6+8 t={} tower_at_drawer={}+{} "
-                + "barrel=9+12 t={} charcoal_ticks={} water_mB={} sale_lots=0/2", rack, hopper, run.copperTick, run.plantDone, run.ironAtPlant,
+            LogUtils.getLogger().info("ASSAY_MIXED rack={} upper={} rpm=256 piles=3Fe+4Cu copper_tick={} solar32_drawer=6+8 t={} tower_at_drawer={}+{} "
+                + "barrel=9+12 t={} charcoal_ticks={} water_mB={} sale_lots=0/2", rack, upperFeed, run.copperTick, run.plantDone, run.ironAtPlant,
                 run.copperAtPlant, run.shopDone, run.heat, shop.washer.tank().getFluidAmount());
         }).thenSucceed();
     }
 
     @GameTest(template = "works_lot", batch = "workshop_storage", timeoutTicks = 500)
-    public static void fittedAssayBinsUseRealSlotsAndRespectTheHopperLock(GameTestHelper h) {
+    public static void fittedAssayBinsUseRealSlotsAndRespectTheFeedStop(GameTestHelper h) {
         var shop = WorkshopBenchmarkGameTests.shop(h, WASH, "assay");
         var level = h.getLevel();
         var tails = catchBin(h, shop.lot.local(1, 5, 7));
@@ -379,7 +379,7 @@ public final class AssayRecoveryGameTests {
                 && barrel.getContainerSize() == 0, "no counted port");
         }
         h.startSequence().thenWaitUntil(shop::ready).thenExecuteAfter(24, () -> {
-            h.assertTrue(feed.quantity(43) == 3, "ignored hopper lock");
+            h.assertTrue(feed.quantity(43) == 3, "ignored conduit stop");
             var roll = new ArrayDeque<>(List.of(new ItemStack(Items.CLAY_BALL, 3)));
             var pos = bin.getBlockPos();
             level.setBlockAndUpdate(pos, bin.getBlockState().setValue(BarrelBlock.FACING, Direction.NORTH));

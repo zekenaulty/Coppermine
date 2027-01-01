@@ -21,6 +21,31 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class WashCommissionGameTests {
+    static void commission(GameTestHelper h, ServerPlayer player, UUID id, boolean upgrade) {
+        var setup = WorkshopService.inspect(player, id);
+        h.assertTrue(setup != null && setup.unsafe().isEmpty(), "missing or unsafe Wash site");
+        boolean redirect = upgrade && setup.site.plan().stage() == 5;
+        int confirmations = 0;
+        for (int i = 0; i < setup.line.nodes.size(); i++) {
+            var node = setup.line.nodes.get(i);
+            if (node.ready()) continue;
+            var paste = new Change(PASTE, i);
+            var reply = WorkshopActions.run(player, setup, paste, false);
+            if (redirect && node.target().key().equals("wash.charge")) {
+                h.assertTrue(paste.equals(reply.preview()) && reply.note().contains("parked")
+                    && reply.note().contains("down") && !WorkshopService.inspect(player, id).line.nodes.get(i).ready(),
+                    "IV wet outlet changed without a kiln preview " + reply.note());
+                confirmations++;
+                reply = WorkshopActions.run(player, setup, paste, true);
+            }
+            setup = WorkshopService.inspect(player, id);
+            h.assertTrue(reply.preview() == null && setup != null && setup.line.nodes.get(i).ready(),
+                node.target().key() + " " + reply.note());
+        }
+        h.assertTrue(setup.ready() && setup.trained() && confirmations == (redirect ? 1 : 0),
+            "missing Wash connection or unexpected redirection");
+    }
+
     static final class Site {
         final Line line;
         final UUID id = UUID.randomUUID();

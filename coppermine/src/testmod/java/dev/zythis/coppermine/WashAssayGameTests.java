@@ -29,6 +29,49 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class WashAssayGameTests {
+    @GameTest(template = "works_lot", batch = "wash_assay", timeoutTicks = 1200)
+    public static void caughtFinesReturnByOrderAndFireOnceWithoutTheNuggets(GameTestHelper h) {
+        var line = new Line(h, 5, Direction.EAST);
+        var washer = WashTowerGameTests.chamber(line, 64);
+        washer.tank().fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE);
+        rack(line, 1, 7);
+        rack(line, 2, 6);
+        var site = new Site(line);
+        var metal = line.bin(2, 5, 6);
+        var top = line.bin(1, 7, 6);
+        var fuel = line.bin(2, 3, 5);
+        var fired = line.bin(1, 1, 6);
+        var kiln = (IntegratedKilnEntity) h.getLevel().getBlockEntity(line.lot.local(1, 3, 6));
+        var tin = item("tin_fines");
+        var gold = item("gold_fines");
+        var nugget = item("tin_nugget");
+        // Fixed post-roll contents. Neither the optional roll nor the next delivery depends on chance.
+        var roll = saved(line, new ItemStack(Items.IRON_NUGGET, 3), new ItemStack(tin, 2), new ItemStack(gold));
+        h.startSequence().thenIdle(90).thenExecute(() -> {
+            line.safe();
+            site.teach(false);
+            site.job("mixed_fines");
+            washer.readModule(roll, h.getLevel().registryAccess());
+        }).thenWaitUntil(() -> h.assertTrue(metal.countItem(gold) == 1, "reserved head held " + snapshot(washer)))
+            .thenIdle(40).thenExecute(() -> {
+                h.assertTrue(metal.countItem(Items.IRON_NUGGET) == 3 && metal.countItem(tin) == 2
+                    && metal.countItem(gold) == 1 && fired.isEmpty() && !washer.washPending(), "early return");
+                site.job("wash_recovery");
+                top.setItem(0, new ItemStack(tin, 4));
+                fuel.setItem(0, new ItemStack(Items.CHARCOAL));
+            }).thenWaitUntil(() -> h.assertTrue(fired.countItem(nugget) == 6 && fired.countItem(Items.GOLD_NUGGET) == 3,
+                "awaiting fired return " + fired.countItem(nugget) + "/" + fired.countItem(Items.GOLD_NUGGET)
+                    + " catch " + metal.countItem(tin) + "/" + metal.countItem(gold) + " washer " + snapshot(washer)))
+            .thenIdle(60).thenExecute(() -> {
+                line.safe();
+                h.assertTrue(metal.countItem(Items.IRON_NUGGET) == 3 && WorkshopLink.total(metal) == 3
+                    && top.countItem(tin) == 4 && !washer.washPending() && kiln.isEmpty()
+                    && fuel.isEmpty() && WorkshopLink.total(fired) == 9 && line.bin(1, 5, 7).isEmpty()
+                    && line.bin(2, 4, 7).isEmpty() && line.bin(2, 4, 5).isEmpty(), "duplicate or wrong return");
+                LogUtils.getLogger().info("WASH971 V staged roll, real return 2 Sn + 1 Au -> 6 + 3. Kept 3 Fe and 4 top fines.");
+            }).thenSucceed();
+    }
+
     static CompoundTag saved(Line line, ItemStack... products) {
         var values = new ListTag();
         for (var stack : products) values.add(stack.save(line.h.getLevel().registryAccess()));
@@ -83,6 +126,8 @@ public final class WashAssayGameTests {
             washer.readModule(restored, level.registryAccess());
         }).thenIdle(50).thenExecute(() -> {
             held.run();
+            String status = WashOrderGuide.read(site.view()).waitReason();
+            h.assertTrue(status.contains("Flint") && status.contains("rear catch"), "missing outlet hint " + status);
             exit.insert = true;
             exit.insertChannel = 12;
             outlet.portsChanged();
@@ -102,22 +147,26 @@ public final class WashAssayGameTests {
                 .set(DataComponents.LOCK, new LockCode("Keep out")).build());
         }).thenIdle(45).thenExecute(() -> {
             held.run();
+            h.assertTrue(washer.washWait().contains("access"), "locked catch should ask for access");
             tails.applyComponents(DataComponentMap.EMPTY, DataComponentPatch.builder()
                 .set(DataComponents.LOCK, LockCode.NO_LOCK).build());
             level.setBlockAndUpdate(tails.getBlockPos(), tails.getBlockState().setValue(BarrelBlock.FACING, Direction.NORTH));
         }).thenIdle(45).thenExecute(() -> {
             held.run();
+            h.assertTrue(washer.washWait().contains("lid up"), "turned catch should ask for its lid");
             rack(line, 1, 7);
             for (int i = 0; i < tails.getContainerSize(); i++) tails.setItem(i, new ItemStack(Items.STONE, 64));
             tails.setItem(3, new ItemStack(Items.FLINT, 62));
         }).thenWaitUntil(() -> h.assertTrue(tails.countItem(Items.FLINT) == 64, "did not take two " + snapshot(washer)))
             .thenIdle(45).thenExecute(() -> {
+                h.assertTrue(washer.washWait().contains("Make room"), "missing capacity cue");
                 var state = snapshot(washer);
                 h.assertTrue(state.equals(partial) && metal.isEmpty() && other.isEmpty(), "unexpected remainder " + state);
                 washer.readModule(state, level.registryAccess());
                 tails.removeItemNoUpdate(0);
             }).thenWaitUntil(() -> h.assertTrue(metal.countItem(tin.getItem()) == 2, "metal delivery"))
             .thenIdle(60).thenExecute(() -> {
+                h.assertTrue(washer.washWait().isEmpty(), "stale hold");
                 h.assertTrue(tails.countItem(Items.FLINT) == 67 && metal.countItem(tin.getItem()) == 2
                     && other.isEmpty() && snapshot(washer).isEmpty() && line.bin(1, 1, 6).isEmpty()
                     && site.view().trained(), "stock, kiln or commissioning changed");
