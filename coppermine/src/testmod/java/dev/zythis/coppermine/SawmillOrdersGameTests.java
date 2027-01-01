@@ -8,10 +8,12 @@ import java.util.HashMap;
 import java.util.List;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -153,5 +155,50 @@ public final class SawmillOrdersGameTests {
             }
         }).thenWaitUntil(() -> batch.delivered(60)).thenExecute(batch::pay)
             .thenWaitUntil(() -> batch.delivered(120)).thenSucceed();
+    }
+
+    @GameTest(template = "works_lot", batch = "sawmill_orders", timeoutTicks = 2000)
+    public static void stoppedBladeAndNearbyArtisanAccountSeparately(GameTestHelper h) {
+        var yard = new Yard(h);
+        yard.install(5);
+        var artisan = (ArtisanGolemEntity) yard.at(-1, 6);
+        var crew = (ProjectTableEntity) yard.at(0, 6);
+        var drawer = (ProjectTableEntity) yard.at(2, 6);
+        var rear = (BarrelBlockEntity) yard.at(1, 5);
+        var saw = (SawBlockEntity) yard.at(1, 2);
+        var street = (BarrelBlockEntity) yard.at(1, 0);
+        var shaft = yard.lot.local(2, 1, 2);
+        var axle = yard.level.getBlockState(shaft);
+        var neighbor = yard.lot.local(-1, 1, 7);
+        h.startSequence().thenIdle(90).thenExecute(() -> {
+            yard.commission();
+            yard.choose("log_boards");
+            yard.level.removeBlock(shaft, false);
+            artisan.commission(yard.owner);
+            artisan.select(new ItemStack(Items.OAK_PLANKS), ResourceLocation.withDefaultNamespace("oak_planks"));
+            artisan.configureProduction(ProductionSettings.NEW_ORDER);
+            street.setItem(0, new ItemStack(Items.OAK_LOG, 4));
+        }).thenIdle(480).thenExecute(() -> {
+            var held = saw.inventory.getStackInSlot(0);
+            h.assertTrue(saw.getSpeed() == 0 && held.is(Items.OAK_LOG) && held.getCount() == 1
+                && street.countItem(Items.OAK_LOG) == 3 && artisan.fetched() == 0 && crew.countItem(Items.OAK_PLANKS) == 0,
+                "stopped saw custody");
+            // Same shortage, one matching substitute inside the Artisan's reach.
+            h.assertTrue(yard.level.isEmptyBlock(neighbor), "occupied test position");
+            yard.level.setBlockAndUpdate(neighbor, Blocks.BARREL.defaultBlockState());
+            ((BarrelBlockEntity) yard.at(-1, 7)).setItem(0, new ItemStack(Items.STRIPPED_OAK_LOG));
+        }).thenWaitUntil(() -> h.assertTrue(crew.countItem(Items.OAK_PLANKS) == 4, "Artisan did not craft"))
+        .thenExecute(() -> {
+            h.assertTrue(artisan.fetched() == 1 && ((BarrelBlockEntity) yard.at(-1, 7)).isEmpty()
+                && street.countItem(Items.OAK_LOG) == 3, "wrong Artisan source");
+            yard.level.setBlockAndUpdate(shaft, axle);
+            var change = new WorkshopActions.Change(BuildingSession.Action.JOB, 2);
+            h.assertTrue(WorkshopActions.run(yard.owner, yard.inspect(), change, false).preview() == null
+                && yard.inspect().job.key().equals("log_boards"), "switched under load");
+        }).thenWaitUntil(() -> h.assertTrue(rear.countItem(Items.OAK_PLANKS) == 24 && idle(h, yard.lot), "short after restart"))
+        .thenExecute(() -> yard.choose("log_build"))
+        .thenWaitUntil(() -> h.assertTrue(drawer.countItem(Items.OAK_PLANKS) == 23, "missing delivery"))
+        .thenExecute(() -> h.assertTrue(rear.countItem(Items.OAK_PLANKS) == 1 && crew.countItem(Items.OAK_PLANKS) == 4
+            && artisan.fetched() == 1 && street.isEmpty(), "reserve or crew balance")).thenSucceed();
     }
 }

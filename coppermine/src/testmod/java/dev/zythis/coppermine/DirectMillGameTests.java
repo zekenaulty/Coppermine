@@ -361,6 +361,7 @@ public final class DirectMillGameTests {
 
         void commission(java.util.UUID id) {
             if (family == VillageBlueprint.MIX_HOUSE) MixingOrderGameTests.commission(h, player, id);
+            else if (family == VillageBlueprint.SAWMILL) SawmillServiceGameTests.commission(h, player, id);
             else PressingHouseGameTests.commission(h, player, id);
         }
 

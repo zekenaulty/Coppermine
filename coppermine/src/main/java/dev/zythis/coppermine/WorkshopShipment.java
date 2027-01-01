@@ -25,7 +25,8 @@ final class WorkshopShipment {
                     node.state().equals("pending") && node.target().faces().stream()
                         .noneMatch(face -> face.settings().insert || face.settings().extract))) continue;
             var order = new WorkshopOrder(level, lot, plan.routes(), job);
-            if (order.change.isEmpty() && order.fault.isEmpty()) return job.key();
+            if (plan.family() == VillageBlueprint.SAWMILL && !order.fault.isEmpty()) continue;
+            if (order.change.isEmpty()) return job.key();
         }
         if (plan.stage() == 3 || plan.family() == VillageBlueprint.SAWMILL) return "";
         // A hand-fed II can probe the installed Basin by selecting its recipe before arming.

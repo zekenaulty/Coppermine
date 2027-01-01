@@ -39,6 +39,7 @@ final class WorkshopInstructions {
         if (family == VillageBlueprint.MILL_HOUSE && plan.stage() == 4)
             add(out, crusher ? "Crushing plant gives iron, copper, zinc and Clay Dust. Budget a crusher and one more drive socket."
                 : "Ore mill gives iron and flint with three passes and two drive sockets. Choose Crushing plant for copper and zinc.");
+        if (family == VillageBlueprint.SAWMILL && plan.stage() == 3) SawmillOrders.compare(out);
         add(out, "Use Start upgrade, then Active guide for all layers or one. Build by hand, facing in from the door.");
         add(out, "Keep a working drive. Finish checks the build and power. Recipes below are optional examples.");
         drive(out, family);
@@ -141,6 +142,7 @@ final class WorkshopInstructions {
         return switch (family) {
             case MILL_HOUSE, WASH_HOUSE, BLAST_HOUSE ->
                 "Working Tier V towers recover three grains per fine or three washed piles per pile. More RPM speeds up the washer. The kiln can fire washed metal in batches.";
+            case SAWMILL -> "Dock and power the Gardener and Artisan at the crew table for twice the work per turn. The saw runs separately.";
             case PRESS_HOUSE -> "Dock and power both golems at the same rear table for twice the work per turn. Assembly uses its sheets and parts. Attempts can return salvage.";
             default -> "Tier V shares the crew's tools. Both workers must be docked for twice the work per turn. Orders still need their ingredients and heat.";
         };

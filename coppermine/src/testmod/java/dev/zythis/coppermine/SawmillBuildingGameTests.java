@@ -30,10 +30,20 @@ public final class SawmillBuildingGameTests {
     @GameTest(template = "works_lot", batch = "sawmill_build", timeoutTicks = 3400)
     public static void earlierBoardsPayForFlexibleFloor(GameTestHelper h) { build(h, true); }
 
+    // Charge the water source once. The adjacent flow is not a second purchase.
+    private static long placements(WorkshopPlan drawing) {
+        return drawing.plan().cells().stream().filter(c -> !c.clearance() && c.symbol() != 'f').count();
+    }
+
     // The order is finite. The commissioned route supplies the drawer until feed runs out.
     private static void build(GameTestHelper h, boolean boardsFirst) {
         var yard = new Yard(h);
         yard.install(3);
+        var second = WorkshopPlan.of(VillageBlueprint.SAWMILL, 2, "water");
+        var steps = WorkshopInstructions.steps(yard.plan);
+        h.assertTrue(placements(second) == 67 && placements(yard.plan) == 121
+            && steps.getString(0).contains("69") && steps.getString(1).contains("121")
+            && steps.getString(2).contains("paving"), "check the pre-purchase comparison against both drawings");
         var level = yard.level;
         var drawer = (ProjectTableEntity) yard.at(2, 6);
         var feed = (BarrelBlockEntity) yard.at(1, 0);

@@ -1,6 +1,6 @@
 # Sawmill
 
-Want six planks per log, or stripped logs for posts? Find **Sawmill** at a village noticeboard under Village Works. Check the drawing and its materials before committing. Leave room behind the shed and on the crank side for the whole 9×9 lot. Right and left here mean looking in from the street.
+Want six planks per log, or stripped logs for posts? Open a village noticeboard or crouch-use an adult villager near the bell. Choose **Commissions** and look for **Sawmill**. Keep a slot free for the blueprint. Check the drawing and its materials before committing. Leave room behind the shed and on the crank side for the whole 9×9 lot. Right and left here mean looking in from the street.
 
 ## I · Try both cuts
 
@@ -27,7 +27,9 @@ Mix species within a row. Each keeps its own finish. The inlet leaves other rows
 
 ## III · Supply a building order
 
-**Building boards** keeps one plank of each kind in the rear barrel and delivers the rest to the separate Project Table behind it on the right. The drawer shows stock available above protected reserves. The saw keeps feeding it after an order finishes. Choose **Planks** instead to keep the next batch at the saw. If you already linked a tap and table to II you can match the speed of III. The upgrade includes the finished front, supply settings and plaque support.
+Compare **Upgrades → 3 → Plan and bill → How to** before buying. II has 67 placements including the water source. One more conduit and a Project Table bring that to 69. You can set a matching plank filter and a reserve of one per kind yourself. III adds those two and 52 frontage blocks to II, for 121 in all. You get **Service → Jobs** for this connection and individual repairs. Both arrangements can feed at the same speed.
+
+**Building boards** keeps one plank of each kind in the rear barrel and delivers the rest to the separate Project Table behind it on the right. The drawer shows stock available above protected reserves. The saw keeps feeding it after an order finishes. Choose **Planks** instead to keep the next batch at the saw.
 
 For a Meeting Canopy, put down the first valid floor block and anchor your personal print. Stock the drawer with 24 cobblestone **before** the planks, 12 oak fences, 21 spruce slabs and four lanterns. The fences are for the canopy. With an eligible powered Builder facing this table, use paper to assign the nearby build. Stay close. Feed four oak logs. The saw makes 24 planks, one stays behind, the Builder spends 20 and three remain in the drawer. If planks go in first, the flexible floor can spend another 24. An extra Builder, its power and the canopy supplies are separate purchases.
 
@@ -43,6 +45,6 @@ Power the Artisan from the left and face it toward the crew table. Keep both wor
 
 ## Find a jam
 
-Stop refilling. Check **Service** for the selected cut, drive, street barrel and waiting work. If the blade has stopped, check water, gears, rotation and stress. If the Depot holds the wrong cut, take it off from the side. For stripped timber waiting for its second pass, check the high barrel. For finished boards check the rear barrel, then the building drawer and its reserves. Make space and watch one piece through before refilling. No wall needs to come down.
+Keep a level approach beside the Depot and behind the tables. Stop refilling. A stopped blade can hold one piece. Restore power and let it finish before switching. Check **Service** for the selected cut, drive, street barrel and waiting work. If the blade has stopped, check water, gears, rotation and stress. If the Depot holds the wrong cut, take it off from the side. For stripped timber waiting for its second pass, check the high barrel. For finished boards check the rear barrel, then the building drawer and its reserves. Make space and watch one piece through before refilling. No wall needs to come down.
 
 Use **Connections** to inspect and repair one arm at a time. An unrelated arm keeps its settings. After first commissioning you can preview and explicitly confirm **Restore workshop defaults** for the current job. It can replace your changes to the listed faces. Replace missing hardware and clear work in progress first. Try one log after a repair. Running a production test is optional.

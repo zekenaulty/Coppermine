@@ -12,6 +12,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.LockCode;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -23,6 +24,19 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class SawmillServiceGameTests {
+    // The drawing or the in-place upgrade must supply this, never the test.
+    static void commission(GameTestHelper h, ServerPlayer owner, java.util.UUID id) {
+        var setup = WorkshopService.inspect(owner, id);
+        h.assertTrue(setup != null && setup.unsafe().isEmpty(), "missing Sawmill service");
+        var inventory = owner.getInventory();
+        int pending = (int) setup.line.nodes.stream().filter(n -> !n.ready()).count();
+        long copies = inventory.items.stream().filter(s -> WorkshopCommission.current(owner, s, setup.site)).count();
+        h.assertTrue(copies == (pending == 0 ? 0 : 1), "expected one plan only for unfinished work, got " + copies);
+        PressingHouseGameTests.commission(h, owner, id);
+        h.assertTrue(inventory.items.stream().noneMatch(s -> !WorkshopCommission.guide(s).isEmpty()),
+            "Sawmill plan still in inventory after filing");
+    }
+
     private static CompoundTag status(Yard yard) {
         var setup = yard.inspect();
         var door = new BuildingSession.Door(BuildingSession.Kind.PLAQUE,

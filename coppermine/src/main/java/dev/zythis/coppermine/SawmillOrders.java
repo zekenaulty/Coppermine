@@ -11,7 +11,7 @@ final class SawmillOrders {
         return switch (stage) {
             case 1 -> "Crank one log to strip it. Put the stripped log back for six planks.";
             case 2 -> "Water power runs both cuts. Choose stripped stock or planks without carrying returns.";
-            case 3 -> "Supply a building drawer. A player link on II can match this speed.";
+            case 3 -> "Builder supply with Service. A conduit and Project Table on II are just as fast.";
             case 4 -> "Grow replacement logs. Send surplus from the Gardener to the saw.";
             case 5 -> "Craft beside the saw. Dock both workers for twice the work per turn.";
             default -> throw new IllegalArgumentException("Unknown Sawmill tier");
@@ -45,13 +45,16 @@ final class SawmillOrders {
         return text.toString();
     }
 
+    static void compare(ListTag out) {
+        add(out, "II has 67 blocks including water. Add a conduit and Project Table yourself for 69. Set the filters and reserve by hand.");
+        add(out, "III adds 54 to II for 121 in all. The same pair comes with 52 frontage blocks and Service → Jobs setup and repair.");
+        add(out, "Keep one plank per kind. Stock stone first or the Builder can use boards for paving. Feed continues after the order.");
+    }
+
     static void append(ListTag out, int stage) {
         if (stage == 2) {
             add(out, "Keep the saw and the Depot behind it. Remove the crank. Fit four conduits and three barrels.");
             add(out, "The barrel over the Depot holds stripped wood while the blade is busy. A direct return can jam.");
-        }
-        if (stage == 3) {
-            add(out, "III adds a finished front and a building supply line. Already linked II? One tap and a Project Table can do the same work.");
         }
         add(out, "Use the site plan in air. Paste each pending conduit once. Use Connections for covered pipes.");
         add(out, "Open the plaque empty-handed. Service → Jobs sets the line. Choose Logs → Planks for oak or spruce.");
