@@ -101,6 +101,35 @@ public final class MixingLedgerGameTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
     }
 
+    // Eight covered floor cells. The channel never joins the two authored faces.
+    static void deliverThreeBrass(GameTestHelper h, WorkshopLot lot) {
+        var level = h.getLevel();
+        for (int d = -1; d <= 6; d++) {
+            var at = d == -1 ? lot.local(1, 0, 0) : lot.local(0, 0, d);
+            var state = level.getBlockState(at);
+            h.assertTrue(state.is(Blocks.COBBLESTONE) || state.is(Blocks.STONE_BRICKS) || state.isAir(),
+                "return crosses equipment " + state);
+            level.setBlockAndUpdate(at, SolarThermalContent.CONDUIT.get().defaultBlockState());
+            ((CopperlineConduitEntity) level.getBlockEntity(at)).setFacade(Blocks.STONE_BRICKS.defaultBlockState());
+        }
+        var owner = VillageBoardGameTests.viewer(level, "MixOrder");
+        owner.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        connect(h, owner, lot.local(0, 0, 6), false, 6, AllItems.BRASS_INGOT.asStack());
+        var from = lot.local(1, 0, 0);
+        connect(h, owner, from, true, 6, AllItems.BRASS_INGOT.asStack());
+        // The outlet is still empty. Wait for all three while protecting one in stock.
+        owner.setItemInHand(InteractionHand.MAIN_HAND, OmniToolGameTests.fresh());
+        ConduitMenu.open(owner, (CopperlineConduitEntity) level.getBlockEntity(from), Direction.DOWN);
+        var menu = (ConduitMenu) owner.containerMenu;
+        for (int button : new int[]{ Direction.UP.ordinal(), ConduitMenu.EDIT_EXTRACT, ConduitMenu.PRECISION_MODE,
+                ConduitMenu.PRECISION_MODE, ConduitMenu.PRECISION_MODE, ConduitMenu.PRECISION_MODE,
+                100, ConduitMenu.RATIO_UP, ConduitMenu.RATIO_UP, ConduitMenu.LIMIT })
+            h.assertTrue(menu.clickMenuButton(owner, button), "cannot set return rule " + button);
+        h.assertTrue(menu.port().precision().count(0) == 3 && menu.port().extractFilter.level(AllItems.BRASS_INGOT.asStack()) == 1,
+            "wrong return portion");
+        owner.closeContainer();
+    }
+
     @GameTest(template = "works_lot", batch = "mixing_orders", timeoutTicks = 1600)
     public static void twoMetalsPayForOneLedgerThroughTheFloor(GameTestHelper h) {
         var level = h.getLevel();
@@ -113,6 +142,8 @@ public final class MixingLedgerGameTests {
         WorkshopPortsGameTests.fit(h, mix, mixPlan);
         var player = VillageBoardGameTests.viewer(level, "MixBuilder");
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        var mixTicket = new CompoundTag();
+        var pressTicket = new CompoundTag();
         var basin = (BasinBlockEntity) level.getBlockEntity(mix.local(1, 1, 2));
         // Run along the floor directly below the Press stock barrel. Turn once under the Mix outlet.
         for (int d = 2; d <= 11; d++) {
@@ -157,6 +188,12 @@ public final class MixingLedgerGameTests {
             connect(h, player, press.local(2, 0, 2), true, 7, AllItems.BRASS_SHEET.asStack());
             connect(h, player, press.local(2, 0, 6), false, 7, AllItems.BRASS_SHEET.asStack());
             h.assertTrue(pressPlan.ready(level, press) && mixPlan.ready(level, mix), "lost a workshop");
+            for (var lot : List.of(press, mix)) {
+                var plan = lot == mix ? mixPlan : pressPlan;
+                var issue = WorkshopTrial.check(level, lot, plan, true);
+                h.assertTrue(issue.isEmpty(), issue);
+                WorkshopTrial.arm(level, lot, plan, lot == mix ? mixTicket : pressTicket);
+            }
             for (var part : parts) h.assertTrue(table.depositDrawer(-1, part.copy(), false).isEmpty(), "drawer rejected part");
             player.setPos(Vec3.atBottomCenterOf(at.north()));
             worker.commission(player);
@@ -169,6 +206,13 @@ public final class MixingLedgerGameTests {
             + WorkshopLink.total(shared) + " Depot " + depot.getHeldItem() + " sheets " + table.countItem(AllItems.BRASS_SHEET.get())))
         .thenExecute(() -> LogUtils.getLogger().info("MIX971 ledger tick={}", h.getTick()))
         .thenIdle(120).thenExecute(() -> {
+            for (var lot : List.of(press, mix)) {
+                var plan = lot == mix ? mixPlan : pressPlan;
+                var ticket = lot == mix ? mixTicket : pressTicket;
+                var issue = WorkshopTrial.remaining(level, lot, plan, ticket);
+                h.assertTrue(issue.isEmpty(), plan.family() + " trial " + issue);
+                WorkshopTrial.clear(level, lot, plan, ticket);
+            }
             h.assertTrue(supply.isEmpty() && brass.isEmpty() && shared.isEmpty() && basin.isEmpty() && depot.getHeldItem().isEmpty()
                 && parts.stream().allMatch(p -> table.countItem(p.getItem()) == 0) && table.countItem(AllItems.BRASS_SHEET.get()) == 0
                 && worker.batches() == 1 && worker.remainingCrafts() == 0 && worker.pendingUnits(target) == 0 && table.countItem(target.getItem()) == 1,

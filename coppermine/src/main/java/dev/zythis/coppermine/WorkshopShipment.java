@@ -29,6 +29,14 @@ final class WorkshopShipment {
         // A hand-fed II can probe the installed Basin by selecting its recipe before arming.
         if (plan.family() == VillageBlueprint.MIX_HOUSE) {
             if (!(level.getBlockEntity(lot.local(1, 1, 2)) instanceof BasinBlockEntity basin)) return "";
+            // A broken or partly configured automatic line cannot claim hand-fed credit.
+            for (int depth : new int[]{1, 3}) {
+                if (!(level.getBlockEntity(lot.local(1, 1, depth)) instanceof CopperlineConduitEntity pipe)) return "";
+                for (var arm : java.util.List.of(lot.forward(), lot.forward().getOpposite())) {
+                    var port = pipe.port(ConduitDomain.ITEM, arm);
+                    if (port.insert || port.extract || pipe.hasAdditionalRoutes(ConduitDomain.ITEM, arm)) return "";
+                }
+            }
             var filter = basin.getFilter().getFilter();
             if (filter.isEmpty()) return "hand_mix";
             if (filter.is(Items.DIRT)) return "hand_dirt";

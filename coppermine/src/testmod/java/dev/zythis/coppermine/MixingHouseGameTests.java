@@ -189,13 +189,17 @@ public final class MixingHouseGameTests {
         ServerPlayer register() {
             var builder = IntegratedKilnGameTests.actor(h, lot.local(1, 1, 0));
             builder.setGameMode(GameType.SURVIVAL);
+            register(builder);
+            return builder;
+        }
+
+        void register(ServerPlayer builder) {
             var project = new CompoundTag();
             Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", id);
             lot.record(builder, HOUSE, project, "");
             var record = VillageCommissions.Villages.in(level).workshop(id);
             record.putString("Branch", plan.branch());
             record.putInt("Stage", plan.stage());
-            return builder;
         }
 
         List<ItemStack> fit(List<ItemStack> parts, WorkshopLot jig) {
@@ -230,6 +234,7 @@ public final class MixingHouseGameTests {
     @GameTest(template = "works_lot", batch = "mixing_house", timeoutTicks = 1500)
     public static void firstBrassKeepsTheColdStarterAndBothPorts(GameTestHelper h) {
         var line = new Line(h, Direction.SOUTH);
+        new MixingHouseSupplies(h).firstMixer();
         var crank = (HandCrankBlockEntity) line.level.getBlockEntity(line.lot.drive(HOUSE));
         line.charge(Items.SAND);
         line.charge(Items.GRAVEL);
@@ -310,6 +315,93 @@ public final class MixingHouseGameTests {
         var motor = (CompactWaterMillEntity) line.level.getBlockEntity(pos.relative(side));
         line.h.assertTrue(motor.setSelectedRpm(RPM), "cannot drive control");
         return (ProcessGolemEntity) line.level.getBlockEntity(pos);
+    }
+
+    // The same sustained front load at II and III. Both use the optional heater.
+    // Compare the earned drive with the starter wheel and keep both running under load.
+    @GameTest(template = "works_lot", batch = "mixing_orders", timeoutTicks = 1800)
+    public static void paidDriveRunsTheSamePortionsAlongsideWhiskOrders(GameTestHelper h) {
+        var level = h.getLevel();
+        var standard = new Line(h, Direction.SOUTH, new BlockPos(9, 4, 6));
+        var faster = new Line(h, Direction.SOUTH, new BlockPos(18, 4, 6));
+        var shops = List.of(standard, faster);
+        var brass = AllItems.BRASS_INGOT.get();
+        var whisk = item("create:whisk");
+        for (var line : shops) {
+            level.setBlockAndUpdate(line.heat, SolarThermalContent.HEARTH.get().defaultBlockState());
+            line.grow(line == standard ? 2 : 3);
+            line.filter();
+        }
+        var hub = faster.lot.local(4, 2, 7);
+        level.setBlockAndUpdate(hub, WaterMillContent.ADVANCED_HEAVY.get().defaultBlockState()
+            .setValue(BlockStateProperties.HORIZONTAL_AXIS, Direction.Axis.Z));
+        var motor = (CompactWaterMillEntity) level.getBlockEntity(hub);
+        h.assertTrue(motor.setSelectedRpm(8), "water drive");
+        level.setBlockAndUpdate(faster.lot.local(4, 2, 6), CompoundGearboxContent.TIERS.getFirst().get()
+            .defaultBlockState().setValue(BlockStateProperties.FACING, Direction.NORTH));
+        class Demand {
+            long start, rearTicks;
+            final long[] shipped = new long[2];
+
+            void start() {
+                start = h.getTick();
+                rearTicks = 0;
+                for (var line : shops) {
+                    line.arm();
+                    line.stock(8);
+                }
+            }
+
+            void sample() {
+                for (int i = 0; i < 2; i++) {
+                    var line = shops.get(i);
+                    int want = faster.plan.stage() == 5 ? 32 : 16;
+                    if (line.barrel(false).countItem(brass) == want && shipped[i] == 0) shipped[i] = h.getTick() - start;
+                }
+                if (faster.plan.stage() == 5 && rearTicks == 0 && faster.table().countItem(whisk) == 4)
+                    rearTicks = h.getTick() - start;
+                h.assertTrue(shipped[0] > 0 && shipped[1] > 0 && (faster.plan.stage() != 5 || rearTicks > 0),
+                    "unfilled brass or Whisk order");
+            }
+
+            void verify() {
+                for (int i = 0; i < 2; i++) {
+                    var line = shops.get(i);
+                    line.finish();
+                    h.assertTrue(line.barrel(true).isEmpty() && line.basin.isEmpty() && MixingOrderGameTests.idle(h, line.lot)
+                        && WorkshopLink.total(line.barrel(false)) == (faster.plan.stage() == 5 ? 32 : 16), "lost or duplicated brass");
+                    LOGGER.info("MIX971 tier={} front_rpm={} mixer_SU={} brass=16 ticks={} concurrent_whisks_ticks={}",
+                        line.plan.stage(), line.mixer.getSpeed(), Math.abs(line.mixer.getSpeed()) * line.mixer.calculateStressApplied(),
+                        shipped[i], i == 1 ? rearTicks : 0);
+                    shipped[i] = 0;
+                }
+            }
+        }
+        var demand = new Demand();
+        h.startSequence().thenWaitUntil(() -> {
+            standard.ready();
+            var issue = WorkshopTrial.check(level, faster.lot, faster.plan, true);
+            h.assertTrue(issue.isEmpty() && Math.abs(faster.mixer.getSpeed()) == 64, issue + " geared Mixer");
+        }).thenExecute(demand::start).thenWaitUntil(demand::sample).thenExecute(() -> {
+            demand.verify();
+            faster.grow(5, 64);
+            faster.register();
+        }).thenWaitUntil(() -> {
+            for (var worker : List.of(faster.worker(true), faster.worker(false)))
+                h.assertTrue(WorkshopSpecialists.active(worker) && Math.abs(worker.getSpeed()) == 64, "no Whisk bonus");
+            h.assertTrue(Math.abs(faster.mixer.getSpeed()) == 64, "lost earned drive");
+        }).thenExecute(() -> {
+            demand.start();
+            deposit(faster.table(), Items.IRON_INGOT, 20);
+            deposit(faster.table(), AllItems.ANDESITE_ALLOY.get(), 8);
+            order(faster.worker(true), whisk, 4);
+        }).thenWaitUntil(demand::sample).thenIdle(60).thenExecute(() -> {
+            demand.verify();
+            var table = faster.table();
+            h.assertTrue(table.countItem(whisk) == 4 && faster.worker(false).batches() == 20 && faster.worker(true).batches() == 4
+                && table.countItem(Items.IRON_INGOT) + table.countItem(AllItems.IRON_SHEET.get())
+                    + table.countItem(AllItems.ANDESITE_ALLOY.get()) == 0, "unbalanced parallel Whisks");
+        }).thenSucceed();
     }
 
     @GameTest(template = "works_lot", batch = "mixing_house", timeoutTicks = 1200)
@@ -403,14 +495,13 @@ public final class MixingHouseGameTests {
         var table = line.table();
         var brass = AllItems.BRASS_INGOT.get();
         h.startSequence().thenWaitUntil(line::ready).thenExecute(() -> {
+            MixingLedgerGameTests.deliverThreeBrass(h, line.lot);
             line.start = h.getTick();
             line.stock(2);
-        }).thenWaitUntil(() -> h.assertTrue(line.barrel(false).countItem(brass) == 4, "no front stock"))
+        }).thenWaitUntil(() -> h.assertTrue(line.barrel(false).countItem(brass) == 1 && table.countItem(brass) == 3,
+              "three brass did not reach the drawer"))
           .thenExecute(() -> {
-              LOGGER.info("MIX784 four_brass_ticks={}", h.getTick() - line.start);
-              var stock = line.barrel(false).removeItem(0, 3);
-              h.assertTrue(stock.is(brass) && stock.getCount() == 3 && table.depositDrawer(-1, stock, false).isEmpty(),
-                  "transfer from original outlet failed");
+              LOGGER.info("MIX971 four_brass_including_delivery_ticks={}", h.getTick() - line.start);
               deposit(table, AllItems.POLISHED_ROSE_QUARTZ.get(), 5);
               deposit(table, Items.IRON_INGOT, 5);
               deposit(table, Items.COMPARATOR, 2);

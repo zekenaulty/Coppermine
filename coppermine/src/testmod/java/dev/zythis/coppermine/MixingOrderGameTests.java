@@ -206,6 +206,104 @@ public final class MixingOrderGameTests {
               "fresh delivery on the original lot")).thenExecute(first::finish).thenSucceed();
     }
 
+    private static void portion(Line line) {
+        line.barrel(true).setItem(0, new ItemStack(Items.SAND));
+        line.barrel(true).setItem(1, new ItemStack(Items.GRAVEL));
+        line.barrel(true).setItem(2, new ItemStack(Items.CLAY_BALL));
+    }
+
+    @GameTest(template = "works_lot", batch = "mixing_orders", timeoutTicks = 1400)
+    public static void replacedPlanRepairsOnlyTheChosenMixer(GameTestHelper h) {
+        var level = h.getLevel();
+        var line = new Line(h, Direction.SOUTH, new net.minecraft.core.BlockPos(9, 4, 6));
+        var other = new Line(h, Direction.SOUTH, new net.minecraft.core.BlockPos(18, 4, 6));
+        var p = VillageBoardGameTests.viewer(level, "MixRecovery");
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        for (var lot : java.util.List.of(line, other)) {
+            lot.grow(2);
+            lot.register(p);
+        }
+        var shop = new Shop(line, p);
+        var neighbor = new Shop(other, p);
+        var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+        var feed = (CopperlineConduitEntity) level.getBlockEntity(line.lot.local(1, 1, 3));
+        var outlet = (CopperlineConduitEntity) level.getBlockEntity(line.lot.local(1, 1, 1));
+        var arm = feed.port(ConduitDomain.ITEM, Direction.SOUTH);
+        var delivery = outlet.port(ConduitDomain.ITEM, Direction.NORTH);
+        h.startSequence().thenWaitUntil(() -> {
+            line.ready();
+            other.ready();
+        }).thenExecute(() -> {
+            p.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(line.lot.local(0, 1, 2)));
+            WorkshopCommission.supply(p, shop.view(), false);
+            for (int i = 0; i < 9; i++)
+                if (WorkshopCommission.current(p, p.getInventory().getItem(i), shop.view().site)) p.getInventory().selected = i;
+            var plan = p.getMainHandItem();
+            var targets = WorkshopCommission.guide(plan).getList("Targets", 10);
+            h.assertTrue(targets.size() == 2 && targets.getCompound(0).getLong("Pos") == feed.getBlockPos().asLong()
+                && targets.getCompound(1).getLong("Pos") == outlet.getBlockPos().asLong(), "wrong hologram coordinates");
+            p.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(other.lot.local(0, 1, 3)));
+            WorkshopCommission.use(p, hand, other.lot.local(1, 1, 3));
+            h.assertFalse(WorkshopCommission.current(p, plan, neighbor.view().site)
+                || neighbor.view().line.nodes.getFirst().ready(), "pasted across lots");
+            p.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(line.lot.local(0, 1, 2)));
+            shop.change(Action.PASTE, 0);
+            var halfway = shop.view();
+            h.assertTrue(!halfway.trained() && halfway.line.nodes.getFirst().ready() && !arm.extract
+                && WorkshopActions.run(p, halfway, new Change(Action.RESTORE, 0), false).preview() == null,
+                "bulk or premature flow");
+            p.setItemInHand(hand, ItemStack.EMPTY);
+            feed.loadWithComponents(feed.saveWithFullMetadata(level.registryAccess()), level.registryAccess());
+            WorkshopActions.run(p, shop.view(), new Change(Action.REISSUE, 0), false);
+            h.assertTrue(!WorkshopCommission.current(p, plan, shop.view().site) && shop.view().line.nodes.getFirst().ready()
+                && !shop.view().line.nodes.getLast().ready(), "lost lesson progress");
+            p.setItemInHand(hand, plan);
+            WorkshopCommission.returned(p, plan);
+            h.assertTrue(p.getMainHandItem().isEmpty(), "obsolete paper retained");
+            shop.change(Action.PASTE, 1);
+            h.assertTrue(shop.view().trained() && shop.view().ready()
+                && p.getInventory().countItem(VillageBoardContent.BLUEPRINT.get()) == 0, "paper not filed");
+            // Create's spout overflow is outside both normal item handlers. Stage an older
+            // matching output in the other Basin and leave it to Create to clear.
+            configure(h, other.lot, other.plan, "dirt");
+            var tag = other.basin.saveWithFullMetadata(level.registryAccess());
+            tag.put("Overflow", net.createmod.catnip.nbt.NBTHelper.writeItemList(
+                java.util.List.of(new ItemStack(Items.DIRT, 2)), level.registryAccess()));
+            other.basin.loadWithComponents(tag, level.registryAccess());
+            h.assertTrue(other.basin.isEmpty() && WorkshopTrial.check(level, other.lot, other.plan, true).contains("overflow"),
+                "old items could be credited to the next test");
+            var restored = feed.port(ConduitDomain.ITEM, Direction.SOUTH);
+            restored.extractChannel = 8;
+            feed.port(ConduitDomain.ITEM, Direction.WEST).priority = 13;
+            delivery.insertChannel = 9;
+            h.assertTrue(shop.view().trained() && !shop.view().ready()
+                && WorkshopShipment.selection(level, line.lot, line.plan).isEmpty(), "damaged line became hand-fed");
+            shop.change(Action.REPAIR, 0);
+            h.assertTrue(restored.extractChannel == 2 && delivery.insertChannel == 9, "repair touched second connection");
+            shop.change(Action.REPAIR, 3);
+            line.ready();
+            line.arm();
+            portion(line);
+        }).thenWaitUntil(() -> h.assertTrue(line.done() && line.barrel(false).countItem(Items.DIRT) == 2,
+            "individual repair failed")).thenExecute(() -> {
+                line.finish();
+                delivery.insertChannel = 8;
+                var restore = new Change(Action.RESTORE, 0);
+                h.assertTrue(restore.equals(WorkshopActions.run(p, shop.view(), restore, false).preview())
+                    && delivery.insertChannel == 8, "restore ran before confirmation");
+                WorkshopActions.run(p, shop.view(), restore, true);
+                h.assertTrue(shop.view().ready() && delivery.insertChannel == 3
+                    && feed.port(ConduitDomain.ITEM, Direction.WEST).priority == 13, "restore touched unrelated arm");
+                line.arm();
+                portion(line);
+            }).thenWaitUntil(() -> h.assertTrue(line.done() && line.barrel(false).countItem(Items.DIRT) == 4,
+                "restore failed")).thenExecute(() -> {
+                    line.finish();
+                    h.assertTrue(line.basin.isEmpty() && line.barrel(true).isEmpty() && !neighbor.view().trained(),
+                        "unbalanced recovery or borrowed history");
+            }).thenSucceed();
+    }
+
     @GameTest(template = "test_room", batch = "mixing_orders")
     public static void mixerReceiptRequiresOrderedEvidence(GameTestHelper h) {
         var brass = AllItems.BRASS_INGOT.get();

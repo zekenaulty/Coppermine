@@ -48,6 +48,17 @@ final class MixingHouseSupplies {
         return output.getStack().copy();
     }
 
+    // Replay the registered crafting patterns separately from the running machine.
+    void firstMixer() {
+        var alloy = AllItems.ANDESITE_ALLOY.asStack();
+        var plate = sheet("iron", new ItemStack(Items.IRON_INGOT));
+        var whisk = craft(3, item("create:whisk"), ItemStack.EMPTY, alloy, ItemStack.EMPTY,
+            plate, alloy, plate, plate, plate, plate);
+        var mixer = craft(1, AllBlocks.MECHANICAL_MIXER.asItem(), AllBlocks.COGWHEEL.asStack(),
+            AllBlocks.ANDESITE_CASING.asStack(), whisk);
+        h.assertTrue(whisk.getCount() == 1 && mixer.getCount() == 1, "changed first Mixer yield");
+    }
+
     ItemStack hearth() {
         var copper = sheet("copper", new ItemStack(Items.COPPER_INGOT));
         var iron = new ItemStack(Items.IRON_INGOT);
