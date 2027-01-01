@@ -189,7 +189,10 @@ public final class ConstructionWorkshopGameTests {
             var floor = rows.stream().map(CompoundTag.class::cast)
                 .filter(c -> c.getInt("X") == 0 && c.getInt("Y") == 0 && c.getInt("Z") == 2)
                 .findFirst().orElseThrow();
-            h.assertTrue("keep".equals(floor.getString("State")) && view.getBoolean("Ready"), "lost floor credit " + floor);
+            h.assertTrue("keep".equals(floor.getString("State")) && !view.getBoolean("Ready"),
+                "lost floor credit or skipped setup " + floor);
+            MixingOrderGameTests.commission(h, s.player, s.id);
+            h.assertTrue(MillUpgrade.open(s.player, s.machine).getBoolean("Ready"), "setup did not enable Finish");
             var finish = action(s, 21);
             pipe.setFacade(null);
             h.assertFalse(MillUpgrade.choose(s.player, finish), "stale Finish accepted bare conduit");
@@ -523,7 +526,14 @@ public final class ConstructionWorkshopGameTests {
                     && s.level.getBlockEntity(s.floor) == heater && Math.abs(mixer.getSpeed()) == 32
                     && basin.getInputInventory().isEmpty() && s.count(COBBLESTONE) == 1
                     && s.worker.batches() == 0, "machine, inventory or power changed");
-            h.assertTrue(MillUpgrade.choose(s.player, action(s, 1)) && MillUpgrade.open(s.player, s.machine).getBoolean("Ready")
+            h.assertTrue(MillUpgrade.choose(s.player, action(s, 1)) && !MillUpgrade.open(s.player, s.machine).getBoolean("Ready")
+                && !s.ledger().getCompound(MillUpgrade.KEY).hasUUID(WorkshopTrial.KEY), "canceled setup carried forward");
+            var goods = basin.getOutputInventory().extractItem(0, 64, false);
+            h.assertTrue(goods.is(AllItems.BRASS_INGOT.get()) && goods.getCount() == 2 && s.player.getInventory().add(goods),
+                "failed to collect both brass before setup");
+            MixingOrderGameTests.commission(h, s.player, s.id);
+            h.assertTrue(MillUpgrade.open(s.player, s.machine).getBoolean("Ready")
+                    && s.player.getInventory().countItem(AllItems.BRASS_INGOT.get()) == 2
                     && !s.ledger().getCompound(MillUpgrade.KEY).hasUUID(WorkshopTrial.KEY)
                     && s.record().getInt("Stage") == 1 && MillUpgrade.cancel(s.player),
                     "canceled trial advanced a fresh attempt");

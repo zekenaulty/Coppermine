@@ -217,11 +217,11 @@ public final class PrivateWorkshopGameTests {
                 + ", found " + b.level.getBlockState(pos));
         }
         var id = b.ticket.getUUID("BuildingId");
-        if (b.family == VillageBlueprint.PRESS_HOUSE && b.end >= 2) {
+        if (b.end >= 2 && b.tier(b.end).routes() != null) {
             Blueprints.refresh(b.player, plot);
             b.h.assertTrue(Blueprints.occupied(ledger) && CompletedBuilding.find(b.level, id) == null,
-                "registered a private press before setup");
-            PressingHouseGameTests.commission(b.h, b.player, id);
+                "registered a private workshop before setup");
+            b.commission(id);
         }
         Blueprints.refresh(b.player, plot);
         var copy = CompletedBuilding.find(b.level, id);

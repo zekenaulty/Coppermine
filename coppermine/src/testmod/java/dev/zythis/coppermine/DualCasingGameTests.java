@@ -47,7 +47,9 @@ public final class DualCasingGameTests {
     private static final class Yard {
         final GameTestHelper h;
         final ServerLevel level;
-        final WorkshopStreetGameTests.Line wood, metal;
+        final WorkshopStreetGameTests.Line wood;
+        final MixingHouseGameTests.Line metal;
+        final BarrelBlockEntity mixSupply, mixGoods;
         final SawBlockEntity saw;
         final DepotBlockEntity depot;
         final BasinBlockEntity basin;
@@ -70,8 +72,11 @@ public final class DualCasingGameTests {
             h.assertFalse(front.bounds().intersects(back.bounds()), "overlapping lots");
             wood = WorkshopStreetGameTests.install(h, front, VillageBlueprint.SAWMILL,
                 VillageBlueprint.DEPOT.reward.get(), log.getItem());
-            metal = WorkshopStreetGameTests.install(h, back, VillageBlueprint.MIX_HOUSE,
-                VillageBlueprint.DEPOT.reward.get(), brass.getItem());
+            metal = new MixingHouseGameTests.Line(h, back);
+            metal.grow(3);
+            metal.filter();
+            mixSupply = metal.barrel(true);
+            mixGoods = metal.barrel(false);
             saw = (SawBlockEntity) level.getBlockEntity(front.local(1, 1, 2));
             depot = (DepotBlockEntity) level.getBlockEntity(front.local(1, 1, 3));
             burner = back.local(1, 0, 2);
@@ -98,8 +103,8 @@ public final class DualCasingGameTests {
             player.setPos(Vec3.atBottomCenterOf(at.west()));
             level.setBlockAndUpdate(at, ProjectTableContent.BLOCK.get().defaultBlockState());
             table = (ProjectTableEntity) level.getBlockEntity(at);
-            route(NORTH, wood);
-            brassRoute = route(SOUTH, metal);
+            route(NORTH, wood.goods());
+            brassRoute = route(SOUTH, mixGoods);
             level.setBlockAndUpdate(at.east(2), WaterMillContent.ADVANCED_COMPACT.get().defaultBlockState()
                 .setValue(CompactWaterMillBlock.HORIZONTAL_AXIS, Direction.Axis.X));
             player.setPos(Vec3.atBottomCenterOf(at.east(2).north()));
@@ -118,9 +123,9 @@ public final class DualCasingGameTests {
             h.assertTrue(result.consumesAction(), "use " + pos + " " + result);
         }
 
-        CopperlineConduitEntity route(Direction from, WorkshopStreetGameTests.Line line) {
+        CopperlineConduitEntity route(Direction from, BarrelBlockEntity goods) {
             var pipe = table.getBlockPos().relative(from);
-            h.assertTrue(pipe.relative(from).equals(line.goods().getBlockPos()), "wrong barrel");
+            h.assertTrue(pipe.relative(from).equals(goods.getBlockPos()), "wrong barrel " + from + " expected " + pipe.relative(from) + " got " + goods.getBlockPos());
             level.setBlockAndUpdate(pipe, SolarThermalContent.CONDUIT.get().defaultBlockState());
             var conduit = (CopperlineConduitEntity) level.getBlockEntity(pipe);
             player.setPos(Vec3.atBottomCenterOf(pipe.west()));
@@ -141,14 +146,12 @@ public final class DualCasingGameTests {
         }
 
         void upgradePorts() {
-            for (var line : new WorkshopStreetGameTests.Line[]{wood, metal}) {
-                for (var barrel : new BarrelBlockEntity[]{line.supply(), line.goods()}) {
-                    var pos = barrel.getBlockPos();
-                    var facing = barrel.getBlockState().getValue(BarrelBlock.FACING);
-                    h.assertTrue(StorageUpgrade.upgrade(level, pos, StorageTier.COPPER) == StorageUpgrade.Result.UPGRADED
-                        && current(barrel).getContainerSize() == 45
-                        && level.getBlockState(pos).getValue(TieredBarrelBlock.FACING) == facing, "storage swap " + pos);
-                }
+            for (var barrel : new BarrelBlockEntity[]{wood.supply(), wood.goods(), mixSupply, mixGoods}) {
+                var pos = barrel.getBlockPos();
+                var facing = barrel.getBlockState().getValue(BarrelBlock.FACING);
+                h.assertTrue(StorageUpgrade.upgrade(level, pos, StorageTier.COPPER) == StorageUpgrade.Result.UPGRADED
+                    && current(barrel).getContainerSize() == 45
+                    && level.getBlockState(pos).getValue(TieredBarrelBlock.FACING) == facing, "storage swap " + pos);
             }
         }
 
@@ -161,14 +164,13 @@ public final class DualCasingGameTests {
                 if (stack.is(AllItems.ZINC_INGOT.get())) zinc += stack.getCount();
             }
             h.assertTrue(WorkshopHeat.at(level, burner) == HeatLevel.SMOULDERING
-                && copper == 1 && zinc == 1 && current(metal.supply()).isEmpty() && metal.in().buffered() == 0, trace());
+                && copper == 1 && zinc == 1 && current(mixSupply).isEmpty() && MixingOrderGameTests.idle(h, metal.lot), trace());
         }
 
         void ready() {
-            for (var line : new WorkshopStreetGameTests.Line[]{wood, metal}) {
-                var issue = WorkshopTrial.check(level, line.lot(), line.plan(), true);
-                h.assertTrue(issue.isEmpty(), "waiting for " + line.plan().family() + " " + issue);
-            }
+            var issue = WorkshopTrial.check(level, wood.lot(), wood.plan(), true);
+            h.assertTrue(issue.isEmpty(), "waiting for saw " + issue);
+            metal.ready();
             h.assertTrue(Math.abs(worker.getSpeed()) == 64 && Math.abs(saw.getSpeed()) == 8 && Math.abs(mixer.getSpeed()) == 32
                 && table.getBlockPos().equals(worker.locateCandidateWorkstationPos()), trace());
         }
@@ -189,8 +191,8 @@ public final class DualCasingGameTests {
             worker.commission(player);
             worker.select(casing, null);
             order();
-            metal.supply().setItem(0, new ItemStack(Items.COPPER_INGOT));
-            metal.supply().setItem(1, AllItems.ZINC_INGOT.asStack());
+            current(mixSupply).setItem(0, new ItemStack(Items.COPPER_INGOT));
+            current(mixSupply).setItem(1, AllItems.ZINC_INGOT.asStack());
             wood.in().policy.redstone = ExtractionPolicy.Redstone.WITH_SIGNAL;
             wood.supply().setItem(0, new ItemStack(Items.OAK_LOG));
         }
@@ -228,13 +230,13 @@ public final class DualCasingGameTests {
         void paid(int done) {
             h.assertTrue(worker.pendingUnits(casing) == 1 && worker.lastBatch() == 1 && worker.batches() == done
                 && table.countItem(casing.getItem()) == done && table.availableSupply(log) == 0
-                && table.availableSupply(brass) + current(metal.goods()).countItem(brass.getItem()) == 1 - done, trace());
+                && table.availableSupply(brass) + current(mixGoods).countItem(brass.getItem()) == 1 - done, trace());
             LogUtils.getLogger().info("Dual casing paid {}", trace());
         }
 
         String trace() {
             return "tick=" + h.getTick() + " rpm=" + saw.getSpeed() + "/" + mixer.getSpeed() + "/" + worker.getSpeed()
-                + " outlets=" + current(wood.goods()).countItem(log.getItem()) + "/" + current(metal.goods()).countItem(brass.getItem())
+                + " outlets=" + current(wood.goods()).countItem(log.getItem()) + "/" + current(mixGoods).countItem(brass.getItem())
                 + " drawer=" + table.physicalSupply(log) + "/" + table.physicalSupply(brass)
                 + " available=" + table.availableSupply(log) + "/" + table.availableSupply(brass)
                 + " casings=" + table.countItem(casing.getItem()) + " pending=" + worker.pendingUnits(casing)
@@ -254,10 +256,10 @@ public final class DualCasingGameTests {
 
         void settled(int made) {
             check(0, 2 - made, made);
-            for (var line : new WorkshopStreetGameTests.Line[]{wood, metal})
-                h.assertTrue(current(line.supply()).isEmpty() && current(line.goods()).isEmpty() && line.in().buffered() == 0
-                    && line.out().buffered() == 0, trace());
-            var area = new AABB(wood.supply().getBlockPos()).minmax(new AABB(metal.supply().getBlockPos())).inflate(4);
+            h.assertTrue(current(wood.supply()).isEmpty() && current(wood.goods()).isEmpty() && wood.in().buffered() == 0
+                && wood.out().buffered() == 0 && current(mixSupply).isEmpty() && current(mixGoods).isEmpty()
+                && MixingOrderGameTests.idle(h, metal.lot), trace());
+            var area = new AABB(wood.supply().getBlockPos()).minmax(new AABB(mixSupply.getBlockPos())).inflate(4);
             // Only casings, the leftover ingot (if any), and deliberately staged spares remain.
             int groups = kept > 0 ? 4 : made == 1 ? 2 : 1;
             h.assertTrue(table.occupiedDrawerGroups() == groups && worker.remainingCrafts() == 0
@@ -279,7 +281,7 @@ public final class DualCasingGameTests {
               h.assertTrue(y.worker.status().contains("Brass Ingot"), y.trace());
               y.extraction(ConduitPort.Control.NEVER);
               y.kindle();
-          }).thenWaitUntil(() -> h.assertTrue(y.current(y.metal.goods()).countItem(y.brass.getItem()) == 2, y.trace()))
+          }).thenWaitUntil(() -> h.assertTrue(y.current(y.mixGoods).countItem(y.brass.getItem()) == 2, y.trace()))
           .thenExecuteAfter(40, () -> {
               y.check(1, 0, 0); // finished brass outside the drawer cannot pay
               y.extraction(ConduitPort.Control.WITHOUT_SIGNAL);
