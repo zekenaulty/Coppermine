@@ -130,6 +130,14 @@ public final class WorkshopCommissionGameTests {
         h.startSequence().thenExecuteAfter(30, () -> {
             teach(b, id);
             var menu = open(b, id);
+            var table = (ProjectTableEntity) b.level.getBlockEntity(b.first.local(1, 1, 0));
+            table.setItem(0, new ItemStack(Items.STICK));
+            menu = click(b.player, menu, JOB, 6);
+            var refusal = menu.getCompound("Service");
+            h.assertTrue(refusal.getBoolean("Busy") && refusal.getString("Next").contains("Retry")
+                && !refusal.getBoolean("Confirm") && table.getItem(0).is(Items.STICK)
+                && inspect(b, id).job.key().equals("copper_sheet"), "busy switch encouraged refilling the old job");
+            table.setItem(0, ItemStack.EMPTY);
             for (int i : new int[]{1, 2, 3, 4, 5, 6, 0}) {
                 var jobs = menu.getCompound("Service").getList("Jobs", net.minecraft.nbt.Tag.TAG_COMPOUND);
                 String bill = jobs.getCompound(i).getString("Bill");

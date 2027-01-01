@@ -50,7 +50,7 @@ record PressOrderGuide(String bill, String next, String detail) {
         if (count == 0) return new PressOrderGuide("Check the active conduit recipe.", "", "");
         var supplies = parts.stream().filter(s -> !s.is(sheet.getItem())).toList();
         String bill = "8 × " + new ItemStack(SolarThermalContent.CONDUIT_ITEM.get()).getHoverName().getString()
-            + " → barrel over the door " + high.toShortString()
+            + "\nBarrel over the door · " + high.toShortString()
             + "\nBarrel by Depot " + stock.toShortString() + " · " + part(count, ingot)
             + "\nFront Project Table " + desk.toShortString() + " · Supplies\n"
             + lines(supplies.stream().map(s -> part(s.getCount(), s)).toList())

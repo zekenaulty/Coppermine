@@ -187,6 +187,7 @@ final class WorkshopServiceScreen extends Screen {
         if (service.contains("Bill"))
             stock = service.getBoolean("Blocked") ? "Check Status"
                 : service.getBoolean("Stocked") ? "Next 8 supplied" : "Check next batch";
+        if (service.getBoolean("Busy")) stock = "Check current work";
         line(g, power + " · " + stock, 12, 41, 286, StationUi.MUTED);
         if (filed) line(g, "Commissioning complete", 12, 59, 286, StationUi.INK);
         if (confirm) line(g, detail.size() > LINES ? "Read every page to enable confirmation." : "Check the affected settings before confirming.", 12, 59, 286, StationUi.INK);

@@ -103,6 +103,11 @@ final class WorkshopService {
         MillUpgrade.dismiss(player);
         var data = new CompoundTag();
         var service = view(setup, true);
+        // Restocking the old job would prolong a refused switch.
+        if (PressOrderGuide.applies(setup) && !setup.order.busy.isEmpty() && setup.order.busy.equals(result.note())) {
+            service.putBoolean("Busy", true);
+            service.putString("Next", "Retry the change before adding more stock.");
+        }
         boolean filed = access.door == null && !WorkshopCommission.current(player, player.getItemInHand(access.hand), setup.site);
         if (filed) {
             for (var key : java.util.List.of("CanPaste", "CanReissue", "CanRestore", "CanJob")) service.putBoolean(key, false);
