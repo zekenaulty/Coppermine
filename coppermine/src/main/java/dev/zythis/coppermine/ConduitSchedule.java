@@ -20,7 +20,7 @@ final class ConduitSchedule {
 
     /** An equivalent copy keeps its address for editing and observation, but gets no extra attempt. */
     private static final class Rule {
-        final ConduitPort port;
+        ConduitPort port;
         final List<ConduitPort> copies = new ArrayList<>();
 
         Rule(ConduitPort port) { this.port = port; }
@@ -29,6 +29,13 @@ final class ConduitSchedule {
             if (port.target != other.target || port.speed != other.speed || port.control != other.control) return false;
             if ((port.control == ConduitPort.Control.WITH_SIGNAL || port.control == ConduitPort.Control.WITHOUT_SIGNAL)
                     && port.signalChannel != other.signalChannel) return false;
+            if (!port.precision().equals(other.precision())) return false;
+            if (port.order != null) {
+                if (port.precision().pulse() && port.signalChannel != other.signalChannel) return false;
+                if (port.precision().mode() == ConduitPrecision.Mode.RECIPE_RATIO)
+                    for (int i = 0; i < ConduitFilter.SIZE; i++)
+                        if (!net.minecraft.world.item.ItemStack.matches(port.extractFilter.items[i], other.extractFilter.items[i])) return false;
+            }
             return port.domain == ConduitDomain.ENERGY || (port.selfFeed == other.selfFeed
                     && port.roundRobin == other.roundRobin && port.extractFilter.equivalent(other.extractFilter, port.domain));
         }
@@ -39,7 +46,8 @@ final class ConduitSchedule {
             // The first network signal read can emit outputs and synchronously notify neighbors.
             if (routes != null && port.signalChannel >= 0 && (port.control == ConduitPort.Control.WITH_SIGNAL
                     || port.control == ConduitPort.Control.WITHOUT_SIGNAL)) routes.beforeWrite();
-            boolean enabled = node.allows(level, port);
+            boolean enabled = port.precision().pulse() ? port.order.busy() || port.order.pending : node.allows(level, port);
+            if (!enabled && port.order != null) port.order.status = ConduitOrder.Status.SIGNAL;
             // A previous attempt or signal notification can close the source during this pull.
             if (node.isRemoved() || node.isSideClosed(side) || !port.extract) return 0;
             ConduitObservation.Pulse pulse = null;
@@ -54,6 +62,11 @@ final class ConduitSchedule {
             if (remaining == 0) {
                 if (pulse != null) pulse.defer();
                 return 0;
+            }
+            if (port.order != null) {
+                int moved = new ConduitOrderTransfer(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes).run();
+                for (var copy : copies) copy.order.pending = port.order.pending;
+                return moved;
             }
             return switch (port.domain) {
                 case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes);
@@ -96,6 +109,13 @@ final class ConduitSchedule {
             }
             for (var r : rules) {
                 if (r.samePull(p)) {
+                    // A previously distinct rule can become an alias. Never bury a paid order behind a fresh copy.
+                    if (p.precisionBusy()) {
+                        if (r.port.precisionBusy()) continue;
+                        r.copies.add(r.port);
+                        r.port = p;
+                        return;
+                    }
                     r.port.ruleRank = Math.max(r.port.ruleRank, p.ruleRank);
                     r.copies.add(p);
                     return;

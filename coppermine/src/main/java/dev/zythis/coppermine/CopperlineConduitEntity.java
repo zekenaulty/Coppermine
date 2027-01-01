@@ -424,7 +424,17 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         if (level instanceof ServerLevel server) server.blockEntityChanged(worldPosition);
     }
 
+    public boolean hasPrecisionWork() {
+        for (var face : Direction.values())
+            for (var port : routes(ConduitDomain.ITEM, face))
+                if (port.precisionBusy()) return true;
+        return false;
+    }
+
     void releaseHardware(ServerLevel server) {
+        for (var face : Direction.values())
+            for (var port : routes(ConduitDomain.ITEM, face))
+                if (port.order != null) port.order.release(server, worldPosition);
         var paid = hardware;
         hardware = ConduitHardware.EMPTY;
         portRevision++;
@@ -457,7 +467,11 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         if (level != null && level.isClientSide) return;
         int w = 0;
         for (var d : Direction.values()) {
-            if (ConduitSchedule.configure(routes(ConduitDomain.ITEM, d))) w |= 1;
+            if (ConduitSchedule.configure(routes(ConduitDomain.ITEM, d))) {
+                w |= 1;
+                for (var p : routes(ConduitDomain.ITEM, d))
+                    if (p.extract && p.precision().pulse()) w |= 16;
+            }
             if (ConduitSchedule.configure(routes(ConduitDomain.FLUID, d))) w |= 2;
             if (ConduitSchedule.configure(routes(ConduitDomain.ENERGY, d))) w |= 4;
             for (var p : routes(ConduitDomain.REDSTONE, d)) if (p.active()) w |= 8;
@@ -477,6 +491,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         }
         if (be.work == 0) return;
         if ((be.work & 8) != 0) ConduitRedstone.refresh(sl, pos);
+        if ((be.work & 16) != 0) be.samplePulses(sl);
         if ((be.work & 7) == 0) return;
         long t = level.getGameTime() + pos.asLong();
         // The item intervals are 5, 10 and 20 ticks. Fluid and FE have their own steps.
@@ -489,6 +504,22 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
             if (items && !be.fitted(side)) be.pull(sl, side, ConduitDomain.ITEM, t);
             if (fluids) be.pull(sl, side, ConduitDomain.FLUID, t);
             if (energy) be.pull(sl, side, ConduitDomain.ENERGY, t);
+        }
+    }
+
+    // Sample rising edges between rate-limited service turns, even when an earlier order is blocked.
+    private void samplePulses(ServerLevel level) {
+        for (var arm : Direction.values()) {
+            if (isSideClosed(arm) || fitted(arm)) continue;
+            for (var p : routes(ConduitDomain.ITEM, arm)) {
+                if (!p.extract || !p.precision().pulse()) continue;
+                boolean direct = p.signalChannel < 0;
+                if (!(direct ? ConduitRedstone.signalAreaLoaded(level, worldPosition)
+                        : ConduitRedstone.channelLoaded(level, worldPosition))) continue;
+                boolean signal = direct ? level.hasNeighborSignal(worldPosition)
+                        : ConduitRedstone.level(level, worldPosition, p.signalChannel) > 0;
+                if (p.order.signal(signal)) setChanged();
+            }
         }
     }
 
@@ -736,6 +767,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
                 if (p.cursor == 0 && p.isDefault(registries)) continue;
                 var t = p.save(registries);
                 p.writeTurns(t);
+                if (!packet && p.order != null) p.order.write(t, registries);
                 faces.put(d.getName(), t);
             }
             if (!faces.isEmpty()) all.put(domain.getSerializedName(), faces);
@@ -759,6 +791,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
                 t.putString("Target", p.target.getName());
                 t.putInt("Rule", p.rule);
                 p.writeTurns(t);
+                if (!packet && p.order != null) p.order.write(t, registries);
                 rules.add(t);
             }
         }
@@ -818,6 +851,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
                 var t = faces.getCompound(d.getName());
                 p.load(t, registries);
                 p.readTurns(t);
+                if (!packet && p.order != null) p.order.read(t, registries);
             }
         }
         for (var faces : ports.values()) for (var entries : faces) entries.subList(1, entries.size()).clear();
@@ -832,6 +866,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
                 var p = rule(domain, arm, target, n);
                 p.load(t, registries);
                 p.readTurns(t);
+                if (!packet && p.order != null) p.order.read(t, registries);
             }
         }
         if (!tag.contains("Ports")) {
