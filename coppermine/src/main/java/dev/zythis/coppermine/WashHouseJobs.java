@@ -17,9 +17,13 @@ final class WashHouseJobs {
     private WashHouseJobs() {}
 
     static final WorkshopRoutes.Source SOURCE = new WorkshopRoutes.Source((level, lot, stage) ->
-        orders().stream().map(order -> front(lot, stage, order)).toList());
+        orders().stream().map(order -> front(level, lot, stage, order)).toList());
 
     record Order(String key, String name, List<ItemStack> feed, List<ItemStack> goods, List<ItemStack> sides) {
+        boolean dough() { return key.equals("wash_dough"); }
+        boolean piles() { return key.endsWith("_piles"); }
+        boolean mixed() { return key.startsWith("mixed_"); }
+
         List<ItemStack> discharge() {
             var all = new ArrayList<>(goods);
             all.addAll(sides);
@@ -63,12 +67,13 @@ final class WashHouseJobs {
             feed, goods, sides);
     }
 
-    private static Job front(WorkshopLot lot, int stage, Order order) {
+    private static Job front(net.minecraft.server.level.ServerLevel level, WorkshopLot lot, int stage, Order order) {
         var back = lot.forward();
         var street = back.getOpposite();
         var side = back.getCounterClockWise();
         var none = List.<ItemStack>of();
         var targets = new ArrayList<Target>();
+        if (stage >= 4) WashTower.targets(level, lot, stage, order, targets);
         var sides = order.sides;
         if (stage >= 3) targets.add(new Target("wash.relief", lot.local(1, 2, 1),
             sides.isEmpty() ? "Park the relief outlet" : "Collect side products", "Upper relief barrel",
