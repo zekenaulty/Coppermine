@@ -1,0 +1,54 @@
+None mouse {'action': 'click', 'button': 0, 'x': 160.0, 'y': 102.0}
+None mouse {'action': 'click', 'button': 0, 'x': 160.0, 'y': 86.0}
+None mouse {'action': 'click', 'button': 0, 'x': 160.0, 'y': 86.0}
+None mouse {'action': 'click', 'button': 0, 'x': 161.0, 'y': 12.0}
+None raw-key {'action': 'down', 'key': 'key.keyboard.left.alt'}
+None mouse {'action': 'click', 'button': 0, 'x': 80.0, 'y': 45.0}
+None raw-key {'action': 'up', 'key': 'key.keyboard.left.alt'}
+None mouse {'action': 'click', 'button': 0, 'x': 159.0, 'y': 86.0}
+None mouse {'action': 'click', 'button': 0, 'x': 81.0, 'y': 224.0}
+None mouse {'action': 'click', 'button': 0, 'x': 80.0, 'y': 148.0}
+201 frame spawn.png
+205 command {'command': 'gamerule sendCommandFeedback false'}
+208 command {'command': 'time set noon'}
+212 command {'command': 'gamerule doDaylightCycle false'}
+216 command {'command': 'difficulty peaceful'}
+220 command {'command': 'gamemode survival'}
+223 command {'command': 'fill -8 79 -6 10 79 3 minecraft:stone_bricks'}
+227 command {'command': 'tp @s 3.5 80 0.5'}
+230 command {'command': 'item replace entity @s hotbar.6 with coppermine:omni_tool'}
+234 command {'command': 'item replace entity @s hotbar.2 with create:precision_mechanism'}
+238 command {'command': 'item replace entity @s hotbar.3 with create:mechanical_arm'}
+241 command {'command': 'item replace entity @s hotbar.4 with coppermine:mechanical_assembly_golem'}
+245 command {'command': 'item replace entity @s hotbar.5 with coppermine:artisan_golem'}
+249 command {'command': 'dispatch971stage'}
+332 key {'action': 'click', 'exact': False, 'mapping': 'key.hotbar.9'}
+343 command {'command': 'tp @s 3.5 80 0.5 2.8624052261117474 -3.77134736491442'}
+376 frame house.png
+379 command {'command': 'dispatch971read'}
+383 key {'action': 'click', 'exact': False, 'mapping': 'key.hotbar.9'}
+394 command {'command': 'tp @s 4.5 80 2.5 -0.0 4.698680517299617'}
+412 key {'action': 'click', 'exact': False, 'mapping': 'key.use'}
+424 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+449 frame overviewII.png
+468 mouse {'action': 'click', 'button': 0, 'x': 153.5, 'y': 44.0}
+489 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+516 frame previewIII.png
+530 mouse {'action': 'click', 'button': 0, 'x': 58.0, 'y': 192.0}
+551 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+578 frame billIII.png
+592 mouse {'action': 'click', 'button': 0, 'x': 281.5, 'y': 59.0}
+614 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+640 frame instructionsIII.png
+652 raw-key {'action': 'click', 'key': 'key.keyboard.escape'}
+670 raw-key {'action': 'click', 'key': 'key.keyboard.escape'}
+685 command {'command': 'fill 11 79 -6 19 79 3 stone_bricks'}
+688 command {'command': 'tp @s 12.5 80 0.5'}
+692 command {'command': 'dispatch971auto'}
+796 command {'command': 'dispatch971read'}
+800 key {'action': 'click', 'exact': False, 'mapping': 'key.hotbar.9'}
+810 command {'command': 'tp @s 13.5 80 2.5 -0.0 4.698680517299617'}
+828 key {'action': 'click', 'exact': False, 'mapping': 'key.use'}
+839 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+866 frame installedIII.png
+881 raw-key {'action': 'click', 'key': 'key.keyboard.escape'}

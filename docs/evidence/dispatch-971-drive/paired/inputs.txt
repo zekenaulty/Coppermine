@@ -1,0 +1,201 @@
+None mouse {'action': 'click', 'button': 0, 'x': 160.0, 'y': 102.0}
+None mouse {'action': 'click', 'button': 0, 'x': 160.0, 'y': 86.0}
+None mouse {'action': 'click', 'button': 0, 'x': 160.0, 'y': 86.0}
+None mouse {'action': 'click', 'button': 0, 'x': 161.0, 'y': 12.0}
+None raw-key {'action': 'down', 'key': 'key.keyboard.left.alt'}
+None mouse {'action': 'click', 'button': 0, 'x': 80.0, 'y': 45.0}
+None raw-key {'action': 'up', 'key': 'key.keyboard.left.alt'}
+None mouse {'action': 'click', 'button': 0, 'x': 159.0, 'y': 86.0}
+None mouse {'action': 'click', 'button': 0, 'x': 81.0, 'y': 224.0}
+None mouse {'action': 'click', 'button': 0, 'x': 80.0, 'y': 148.0}
+210 frame spawn.png
+214 command {'command': 'gamerule sendCommandFeedback false'}
+218 command {'command': 'time set noon'}
+222 command {'command': 'gamerule doDaylightCycle false'}
+225 command {'command': 'difficulty peaceful'}
+229 command {'command': 'gamemode survival'}
+233 command {'command': 'fill -8 79 -6 10 79 3 minecraft:stone_bricks'}
+237 command {'command': 'tp @s 3.5 80 0.5'}
+240 command {'command': 'item replace entity @s hotbar.6 with coppermine:omni_tool'}
+244 command {'command': 'item replace entity @s hotbar.2 with create:precision_mechanism'}
+248 command {'command': 'item replace entity @s hotbar.3 with create:mechanical_arm'}
+251 command {'command': 'item replace entity @s hotbar.4 with coppermine:mechanical_assembly_golem'}
+255 command {'command': 'item replace entity @s hotbar.5 with coppermine:artisan_golem'}
+259 command {'command': 'dispatch971stage'}
+342 key {'action': 'click', 'exact': False, 'mapping': 'key.hotbar.9'}
+354 command {'command': 'tp @s 3.5 80 0.5 2.8624052261117474 -3.77134736491442'}
+387 frame house.png
+391 command {'command': 'dispatch971read'}
+395 key {'action': 'click', 'exact': False, 'mapping': 'key.hotbar.9'}
+405 command {'command': 'tp @s 4.5 80 2.5 -0.0 4.698680517299617'}
+425 key {'action': 'click', 'exact': False, 'mapping': 'key.use'}
+436 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+462 frame overviewII.png
+479 mouse {'action': 'click', 'button': 0, 'x': 153.5, 'y': 44.0}
+501 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+527 frame previewIII.png
+540 mouse {'action': 'click', 'button': 0, 'x': 58.0, 'y': 192.0}
+562 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+587 frame billIII.png
+603 mouse {'action': 'click', 'button': 0, 'x': 281.5, 'y': 59.0}
+624 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+649 frame instructionsIII.png
+661 raw-key {'action': 'click', 'key': 'key.keyboard.escape'}
+678 raw-key {'action': 'click', 'key': 'key.keyboard.escape'}
+694 command {'command': 'fill 11 79 -6 19 79 3 stone_bricks'}
+697 command {'command': 'tp @s 12.5 80 0.5'}
+700 command {'command': 'dispatch971auto'}
+804 command {'command': 'dispatch971read'}
+808 key {'action': 'click', 'exact': False, 'mapping': 'key.hotbar.9'}
+819 command {'command': 'tp @s 13.5 80 2.5 -0.0 4.698680517299617'}
+836 key {'action': 'click', 'exact': False, 'mapping': 'key.use'}
+848 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+874 frame installedIII.png
+889 mouse {'action': 'click', 'button': 0, 'x': 254.5, 'y': 44.0}
+911 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+937 frame noBench.png
+1001 mouse {'action': 'click', 'button': 0, 'x': 49.0, 'y': 67.0}
+1024 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+1050 frame noBenchStatus.png
+1060 raw-key {'action': 'click', 'key': 'key.keyboard.escape'}
+1075 command {'command': 'gamerule sendCommandFeedback true'}
+1078 command {'command': 'fill -5 81 6 -2 81 6 create:mechanical_press[facing=east] keep'}
+1081 command {'command': 'gamerule sendCommandFeedback false'}
+1121 key {'action': 'click', 'exact': False, 'mapping': 'key.hotbar.9'}
+1131 command {'command': 'tp @s 4.5 80 2.5 -0.0 4.698680517299617'}
+1150 key {'action': 'click', 'exact': False, 'mapping': 'key.use'}
+1160 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+1185 frame overload.png
+1196 mouse {'action': 'click', 'button': 0, 'x': 254.5, 'y': 44.0}
+1219 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+1247 frame stoppedConnections.png
+1261 mouse {'action': 'click', 'button': 0, 'x': 49.0, 'y': 67.0}
+1279 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+1310 frame stopped.png
+1339 raw-key {'action': 'click', 'key': 'key.keyboard.escape'}
+1358 command {'command': 'fill -5 81 6 -2 81 6 minecraft:air replace create:mechanical_press'}
+1398 key {'action': 'click', 'exact': False, 'mapping': 'key.hotbar.9'}
+1411 command {'command': 'tp @s 4.5 80 2.5 -0.0 4.698680517299617'}
+1428 key {'action': 'click', 'exact': False, 'mapping': 'key.use'}
+1441 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+1468 frame free.png
+1480 mouse {'action': 'click', 'button': 0, 'x': 254.5, 'y': 44.0}
+1503 mouse {'action': 'click', 'button': 0, 'x': 49.0, 'y': 67.0}
+1522 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+1554 frame onlyPress.png
+1573 raw-key {'action': 'click', 'key': 'key.keyboard.escape'}
+1588 command {'command': 'fill 7 79 8 9 79 11 cobblestone keep'}
+1592 command {'command': 'fill 9 80 7 9 82 7 stone_bricks keep'}
+1596 command {'command': 'fill 9 80 11 9 82 11 stone_bricks keep'}
+1601 command {'command': 'fill 7 83 7 9 83 11 bricks keep'}
+1605 command {'command': 'fill 8 83 8 8 83 10 glass replace bricks'}
+1609 command {'command': 'fill 8 80 8 8 80 10 create:depot keep'}
+1613 command {'command': 'fill 8 82 8 8 82 10 create:deployer[facing=down,axis_along_first=true] keep'}
+1618 command {'command': 'fill 7 80 8 7 80 10 coppermine:copperline_conduit keep'}
+1621 command {'command': 'fill 7 82 8 7 82 10 coppermine:copperline_conduit keep'}
+1626 command {'command': 'setblock 7 81 9 barrel[facing=east] keep'}
+1629 command {'command': 'setblock 7 80 11 barrel[facing=south] keep'}
+1633 command {'command': 'setblock 7 82 7 create:shaft[axis=z] keep'}
+1637 command {'command': 'fill 7 81 6 7 82 6 coppermine:copperline_conduit keep'}
+1681 command {'command': 'dispatch971read'}
+1684 key {'action': 'click', 'exact': False, 'mapping': 'key.hotbar.9'}
+1695 command {'command': 'tp @s 13.5 80 2.5 -0.0 4.698680517299617'}
+1715 key {'action': 'click', 'exact': False, 'mapping': 'key.use'}
+1725 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+1754 frame benchOverview.png
+1773 mouse {'action': 'click', 'button': 0, 'x': 254.5, 'y': 44.0}
+1797 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+1825 frame benchTarget.png
+1838 mouse {'action': 'click', 'button': 0, 'x': 49.0, 'y': 67.0}
+1861 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+1889 frame benchStatus.png
+1968 mouse {'action': 'click', 'button': 0, 'x': 123.0, 'y': 67.0}
+1996 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+2019 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+2045 frame pasted1.png
+2058 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+2081 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+2106 frame pasted2.png
+2119 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+2143 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+2173 frame pasted3.png
+2193 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+2215 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+2242 frame pasted4.png
+2255 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+2277 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+2304 frame pasted5.png
+2315 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+2335 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+2362 frame pasted6.png
+2374 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+2396 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+2422 frame pasted7.png
+2434 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+2455 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+2481 frame pasted8.png
+2491 raw-key {'action': 'click', 'key': 'key.keyboard.escape'}
+2505 command {'command': 'dispatch971read'}
+2509 key {'action': 'click', 'exact': False, 'mapping': 'key.hotbar.9'}
+2522 command {'command': 'tp @s 13.5 80 2.5 -0.0 4.698680517299617'}
+2540 key {'action': 'click', 'exact': False, 'mapping': 'key.use'}
+2551 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+2577 frame benchOverview8.png
+2588 mouse {'action': 'click', 'button': 0, 'x': 254.5, 'y': 44.0}
+2608 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+2636 frame benchTarget8.png
+2647 mouse {'action': 'click', 'button': 0, 'x': 49.0, 'y': 67.0}
+2666 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+2693 frame benchStatus8.png
+2758 mouse {'action': 'click', 'button': 0, 'x': 123.0, 'y': 67.0}
+2784 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+2804 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+2830 frame pasted9.png
+2842 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+2864 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+2888 frame pasted10.png
+2900 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+2923 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+2948 frame pasted11.png
+2960 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+2982 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+3006 frame pasted12.png
+3017 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+3041 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+3066 frame pasted13.png
+3077 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+3096 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+3124 frame pasted14.png
+3135 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+3156 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+3182 frame pasted15.png
+3231 raw-key {'action': 'click', 'key': 'key.keyboard.escape'}
+3246 command {'command': 'dispatch971read'}
+3250 key {'action': 'click', 'exact': False, 'mapping': 'key.hotbar.9'}
+3261 command {'command': 'tp @s 13.5 80 2.5 -0.0 4.698680517299617'}
+3279 key {'action': 'click', 'exact': False, 'mapping': 'key.use'}
+3289 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+3317 frame benchOverview15.png
+3329 mouse {'action': 'click', 'button': 0, 'x': 254.5, 'y': 44.0}
+3351 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+3377 frame benchStatus15.png
+3391 mouse {'action': 'click', 'button': 0, 'x': 197.0, 'y': 67.0}
+3412 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+3437 frame choice.png
+3516 mouse {'action': 'click', 'button': 0, 'x': 136.0, 'y': 190.0}
+3539 mouse {'action': 'click', 'button': 0, 'x': 136.0, 'y': 190.0}
+3561 mouse {'action': 'click', 'button': 0, 'x': 136.0, 'y': 190.0}
+3585 mouse {'action': 'click', 'button': 0, 'x': 136.0, 'y': 190.0}
+3608 mouse {'action': 'click', 'button': 0, 'x': 136.0, 'y': 190.0}
+3630 mouse {'action': 'click', 'button': 0, 'x': 136.0, 'y': 190.0}
+3651 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+3679 frame conduits.png
+3691 mouse {'action': 'click', 'button': 0, 'x': 235.5, 'y': 190.0}
+3714 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+3740 frame previewOrder.png
+3749 mouse {'action': 'click', 'button': 0, 'x': 59.0, 'y': 217.0}
+3771 mouse {'action': 'move', 'button': 0, 'x': 8.0, 'y': 212.0}
+3796 frame cancelOrder.png
+3808 raw-key {'action': 'click', 'key': 'key.keyboard.escape'}
+3821 key {'action': 'click', 'exact': False, 'mapping': 'key.hotbar.9'}
+3831 command {'command': 'dispatch971read'}
