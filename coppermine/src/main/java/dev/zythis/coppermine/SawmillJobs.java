@@ -53,7 +53,7 @@ final class SawmillJobs {
         return orders(stage).stream().map(order -> job(lot, stage, order)).toList();
     }
 
-    private static List<ItemStack> filter(Feed feed, Function<Stock, Item> cut) {
+    static List<ItemStack> filter(Feed feed, Function<Stock, Item> cut) {
         return feed.stocks.stream().map(cut).distinct().map(ItemStack::new).toList();
     }
 
@@ -80,8 +80,8 @@ final class SawmillJobs {
             "Return barrel", List.of(face(Direction.DOWN, 1, again, 0, none), face(Direction.UP, 2, again, 1, again))));
         targets.add(new Target("saw.return", lot.local(1, 2, 2), order.boards ? "Return for the second cut" : "Park the return",
             "Saw", List.of(face(Direction.DOWN, 0, none, 2, again))));
+        // Drain a whole roll. A one-per-second outlet throttles even a geared blade.
         var collect = face(street, 3, product, 0, none);
-        collect.settings().speed = 0;
         targets.add(new Target("saw.collect", lot.local(1, 1, 4), "Collect " + (order.boards ? "planks" : "stripped timber"),
             "Rear barrel", List.of(collect, face(back, 0, none, 3, product))));
         if (stage >= 3) {
