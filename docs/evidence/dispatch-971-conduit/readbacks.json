@@ -1,0 +1,168 @@
+{
+  "original": "{item: {west: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Extract: 1b, Insert: 0b}}}",
+  "setup": {
+    "backpack": {
+      "coppermine:omni_tool": 1,
+      "minecraft:copper_ingot": 17,
+      "create:copper_sheet": 4,
+      "minecraft:iron_ingot": 7,
+      "minecraft:water_bucket": 1
+    },
+    "server": [
+      "0, 81, 0 has the following block data: {item: {east: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, Extract: 1b, Insert: 1b}, west: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, ExtractChannel: 1b, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Extract: 1b, Insert: 1b}}}",
+      "-1, 81, 0 has the following block data: []",
+      "1, 81, 0 has the following block data: []"
+    ]
+  },
+  "blocked": {
+    "backpack": {
+      "coppermine:omni_tool": 1,
+      "minecraft:copper_ingot": 17,
+      "create:copper_sheet": 4,
+      "minecraft:iron_ingot": 7,
+      "minecraft:water_bucket": 1
+    },
+    "server": [
+      "0, 81, 0 has the following block data: {item: {east: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, Extract: 1b, Insert: 1b, Cursor: 1}, west: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, ExtractChannel: 1b, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Extract: 1b, Insert: 1b}}}",
+      "-1, 81, 0 has the following block data: [{count: 8, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 3, Slot: 1b, id: \"create:copper_sheet\"}]",
+      "1, 81, 0 has the following block data: []"
+    ]
+  },
+  "moved": {
+    "backpack": {
+      "coppermine:omni_tool": 1,
+      "minecraft:copper_ingot": 17,
+      "create:copper_sheet": 4,
+      "minecraft:iron_ingot": 7,
+      "minecraft:water_bucket": 1
+    },
+    "server": [
+      "0, 81, 0 has the following block data: {item: {east: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, Extract: 1b, Insert: 1b, Cursor: 1}, west: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Extract: 1b, Insert: 1b, Cursor: 1}}}",
+      "-1, 81, 0 has the following block data: [{count: 3, Slot: 1b, id: \"create:copper_sheet\"}]",
+      "1, 81, 0 has the following block data: [{count: 8, Slot: 0b, id: \"minecraft:copper_ingot\"}]"
+    ]
+  },
+  "press": {
+    "backpack": {
+      "coppermine:omni_tool": 1,
+      "minecraft:copper_ingot": 17,
+      "create:copper_sheet": 4,
+      "minecraft:iron_ingot": 7,
+      "minecraft:water_bucket": 1
+    },
+    "server": [
+      "6, 81, 7 has the following block data: {item: {north: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, InsertChannel: 1b, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Extract: 1b, Insert: 1b, Cursor: 1}}}",
+      "5, 81, 7 has the following block data: {item: {north: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, ExtractChannel: 1b, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, Extract: 1b, Insert: 1b}}}",
+      "6, 81, 6 has the following block data: [{count: 1, Slot: 1b, id: \"create:copper_sheet\"}, {count: 5, Slot: 2b, id: \"minecraft:iron_ingot\"}]",
+      "5, 81, 6 has the following block data: {PrevPos: 0.49841437f, Item: {count: 2, id: \"minecraft:copper_ingot\"}, Angle: 171, Pos: 0.49841437f, PrevOffset: -0.017592592f, InSegment: 0, InDirection: 1, Offset: -0.017592592f}",
+      "5, 83, 6 has the following block data: 0.0f",
+      "-1, 81, 0 has the following block data: [{count: 3, Slot: 1b, id: \"create:copper_sheet\"}]",
+      "1, 81, 0 has the following block data: [{count: 8, Slot: 0b, id: \"minecraft:copper_ingot\"}]"
+    ]
+  },
+  "driven": {
+    "backpack": {
+      "coppermine:omni_tool": 1,
+      "minecraft:copper_ingot": 17,
+      "create:copper_sheet": 4,
+      "minecraft:iron_ingot": 7,
+      "minecraft:water_bucket": 1
+    },
+    "server": [
+      "6, 81, 7 has the following block data: {item: {north: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, InsertChannel: 1b, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Extract: 1b, Insert: 1b, Cursor: 1}}}",
+      "6, 83, 6 has the following block data: {Speed: -32.0f, HasAttachedComputer: 0b, Network: {Capacity: 524288.0f, Size: 2, AddedCapacity: 16384.0f, Id: 1649267466323L, Stress: 256.0f}, x: 6, y: 83, ScrollValue: 32, z: 6, id: \"create:motor\"}",
+      "5, 83, 6 has the following block data: {Speed: -32.0f, Finished: 1b, Ticks: 148, Mode: 1, NeedsUpdate: 0b, Source: [I; 6, 83, 6], Network: {Capacity: 524288.0f, Size: 2, AddedStress: 8.0f, Id: 1649267466323L, Stress: 256.0f}, Running: 1b, x: 5, y: 83, z: 6, id: \"create:mechanical_press\", NeoForgeData: {CopperlineRan: 1b, VillageProduction: {pressing: 2L, Dimension: \"minecraft:overworld\", Stamp: [I; 1605977969, 871059140, -1685340804, 761296705], Position: 1374389559379L}}}",
+      "6, 81, 6 has the following block data: [{count: 3, Slot: 1b, id: \"create:copper_sheet\"}, {count: 5, Slot: 2b, id: \"minecraft:iron_ingot\"}]",
+      "-1, 81, 0 has the following block data: [{count: 3, Slot: 1b, id: \"create:copper_sheet\"}]",
+      "1, 81, 0 has the following block data: [{count: 8, Slot: 0b, id: \"minecraft:copper_ingot\"}]"
+    ]
+  },
+  "pressResult": {
+    "backpack": {
+      "coppermine:omni_tool": 1,
+      "minecraft:copper_ingot": 17,
+      "create:copper_sheet": 4,
+      "minecraft:iron_ingot": 7,
+      "minecraft:water_bucket": 1
+    },
+    "server": [
+      "6, 81, 7 has the following block data: {item: {north: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, InsertChannel: 1b, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Extract: 1b, Insert: 1b, Cursor: 1}}}",
+      "5, 81, 7 has the following block data: {item: {north: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, ExtractChannel: 1b, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, Extract: 1b, Insert: 1b, Cursor: 2}}}",
+      "6, 81, 6 has the following block data: [{count: 3, Slot: 1b, id: \"create:copper_sheet\"}, {count: 5, Slot: 2b, id: \"minecraft:iron_ingot\"}]",
+      "Found no elements matching HeldItem",
+      "5, 83, 6 has the following block data: -32.0f",
+      "-1, 81, 0 has the following block data: [{count: 3, Slot: 1b, id: \"create:copper_sheet\"}]",
+      "1, 81, 0 has the following block data: [{count: 8, Slot: 0b, id: \"minecraft:copper_ingot\"}]"
+    ]
+  },
+  "short": {
+    "backpack": {
+      "coppermine:omni_tool": 1,
+      "minecraft:copper_ingot": 17,
+      "create:copper_sheet": 4,
+      "minecraft:iron_ingot": 7,
+      "minecraft:water_bucket": 1
+    },
+    "server": [
+      "0, 81, 0 has the following block data: {item: {east: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 1b, id: \"minecraft:iron_ingot\"}]}, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, Extract: 0b, Insert: 1b, Cursor: 1}, west: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, Precision: {Cap: 16b, Counts: [I; 2, 1, 1, 1, 1, 1, 1, 1, 1], Mode: \"RECIPE_RATIO\", Amount: 2b, Pulse: 0b, Wait: 1b}, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 1b, id: \"minecraft:iron_ingot\"}], Limit: 1b}, Extract: 1b, Insert: 0b, Cursor: 1}}}",
+      "-1, 81, 0 has the following block data: [{count: 2, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 2, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "1, 81, 0 has the following block data: []"
+    ]
+  },
+  "complete": {
+    "backpack": {
+      "coppermine:omni_tool": 1,
+      "minecraft:copper_ingot": 17,
+      "create:copper_sheet": 4,
+      "minecraft:iron_ingot": 7,
+      "minecraft:water_bucket": 1
+    },
+    "server": [
+      "0, 81, 0 has the following block data: {item: {east: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 1b, id: \"minecraft:iron_ingot\"}]}, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, Extract: 0b, Insert: 1b, Cursor: 1}, west: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, Precision: {Cap: 16b, Counts: [I; 2, 1, 1, 1, 1, 1, 1, 1, 1], Mode: \"RECIPE_RATIO\", Amount: 2b, Pulse: 0b, Wait: 1b}, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 1b, id: \"minecraft:iron_ingot\"}], Limit: 1b}, Extract: 1b, Insert: 0b, Cursor: 2}}}",
+      "-1, 81, 0 has the following block data: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "1, 81, 0 has the following block data: [{count: 2, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 1b, id: \"minecraft:iron_ingot\"}]"
+    ]
+  },
+  "compact": {
+    "backpack": {
+      "coppermine:omni_tool": 1,
+      "minecraft:copper_ingot": 17,
+      "create:copper_sheet": 4,
+      "minecraft:iron_ingot": 7,
+      "minecraft:water_bucket": 1
+    },
+    "server": [
+      "0, 81, 0 has the following block data: {item: {north: {Control: \"NEVER\", Extract: 0b, Insert: 0b}, west: {ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Extract: 1b, Insert: 0b}}, fluid: {west: {ExtractFilter: {Fluids: [{amount: 1000, Slot: 0b, id: \"minecraft:water\"}]}, Extract: 0b, Insert: 0b}}}",
+      "-1, 81, 0 has the following block data: []",
+      "1, 81, 0 has the following block data: []"
+    ]
+  },
+  "final": {
+    "backpack": {
+      "coppermine:omni_tool": 1,
+      "minecraft:copper_ingot": 17,
+      "create:copper_sheet": 4,
+      "minecraft:iron_ingot": 7,
+      "minecraft:water_bucket": 1
+    },
+    "server": [
+      "0, 81, 0 has the following block data: {item: {north: {Control: \"NEVER\", Extract: 0b, Insert: 0b}, west: {Precision: {Cap: 0b, Counts: [I; 2, 1, 1, 1, 1, 1, 1, 1, 1], Mode: \"RECIPE_RATIO\", Amount: 1b, Pulse: 0b, Wait: 1b}, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Extract: 1b, Insert: 0b}}, fluid: {west: {ExtractFilter: {Fluids: [{amount: 1000, Slot: 0b, id: \"minecraft:water\"}]}, Extract: 0b, Insert: 0b}}}",
+      "-1, 81, 0 has the following block data: []",
+      "1, 81, 0 has the following block data: []"
+    ]
+  },
+  "fit": {
+    "backpack": {
+      "coppermine:omni_tool": 1,
+      "minecraft:copper_ingot": 17,
+      "create:copper_sheet": 4,
+      "minecraft:iron_ingot": 7,
+      "minecraft:water_bucket": 1
+    },
+    "server": [
+      "0, 81, 0 has the following block data: {item: {north: {Control: \"NEVER\", ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Extract: 0b, Insert: 0b}, west: {Precision: {Cap: 0b, Counts: [I; 2, 1, 1, 1, 1, 1, 1, 1, 1], Mode: \"RECIPE_RATIO\", Amount: 1b, Pulse: 0b, Wait: 1b}, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Extract: 1b, Insert: 0b}}, fluid: {west: {ExtractFilter: {Fluids: [{amount: 1000, Slot: 0b, id: \"minecraft:water\"}]}, Extract: 0b, Insert: 0b}}}",
+      "-1, 81, 0 has the following block data: []",
+      "1, 81, 0 has the following block data: []"
+    ]
+  }
+}
