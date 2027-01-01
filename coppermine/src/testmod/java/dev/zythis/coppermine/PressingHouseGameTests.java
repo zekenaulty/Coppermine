@@ -9,16 +9,21 @@ import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.LockCode;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -210,7 +215,54 @@ public final class PressingHouseGameTests {
               stock.setItem(0, new ItemStack(Items.IRON_INGOT));
           }).thenWaitUntil(() -> h.assertTrue(stock.countItem(AllItems.IRON_SHEET.get()) == 1
               && output.countItem(conduit) == 16, "sheet did not return to the same barrel"))
+          .thenWaitUntil(() -> h.assertTrue(site.inspect().order.busy.isEmpty(), "press still returning"))
+          .thenExecute(() -> checkBarrelUpgrades(shop, site, stock, table))
           .thenSucceed();
+    }
+
+    // Compare the same paid line in one tick, before any staged input can move.
+    private static void checkBarrelUpgrades(PressClockworksGameTests.Shop shop, Site site,
+                                            BarrelBlockEntity stock, ProjectTableEntity table) {
+        var h = shop.h;
+        site.choose(h, "conduit");
+        var pos = stock.getBlockPos();
+        var sheet = AllItems.COPPER_SHEET.asStack();
+        var depot = (DepotBlockEntity) shop.at(1, 1, 2);
+        stock.setItem(1, sheet.copyWithCount(4));
+        stock.setItem(2, new ItemStack(Items.COPPER_INGOT));
+        depot.setHeldItem(new ItemStack(Items.COPPER_INGOT));
+        h.assertTrue(table.depositDrawer(-1, sheet.copy(), false).isEmpty() && table.setReserveStacks(sheet, 1),
+            "could not stage a reserved sheet");
+        var expected = PressOrderGuide.read(site.inspect());
+        h.assertTrue(expected.next().contains("2 Copper Ingots") && expected.detail().contains("1 on Depot")
+            && expected.detail().contains("4 × Copper Sheet left") && expected.detail().contains("Missing from Supplies"),
+            "counted reserved or retained sheets, or missed Depot work " + expected);
+        for (var tier : StorageTier.UPGRADES) {
+            h.assertTrue(StorageUpgrade.upgrade(shop.level, pos, tier) == StorageUpgrade.Result.UPGRADED, "upgrade " + tier);
+            var bin = (TieredStorageEntity) shop.at(2, 1, 2);
+            var before = bin.saveWithFullMetadata(shop.level.registryAccess());
+            var actual = PressOrderGuide.read(site.inspect());
+            h.assertTrue(actual.equals(expected) && bin.saveWithFullMetadata(shop.level.registryAccess()).equals(before),
+                tier + " changed stock or feedback " + actual);
+        }
+        var bin = (TieredStorageEntity) shop.at(2, 1, 2);
+        bin.setLootTable(BuiltInLootTables.SIMPLE_DUNGEON);
+        var unopened = PressOrderGuide.read(site.inspect());
+        h.assertTrue(unopened.next().contains("access") && unopened.detail().isEmpty() && bin.getLootTable() != null,
+            "inspected unopened loot");
+        bin.setLootTable(null);
+        h.assertTrue(bin.fit(new ItemStack(ProjectTableContent.MATRICES.get(0).get())) == 1
+            && bin.stock().insert(sheet.copyWithCount(64), false).isEmpty(), "fit counted barrel");
+        long revision = bin.stock().revision();
+        var fitted = PressOrderGuide.read(site.inspect());
+        h.assertTrue(fitted.next().equals(expected.next()) && fitted.detail().contains("68 × Copper Sheet left")
+            && bin.stock().revision() == revision, "counted barrel " + fitted);
+        bin.applyComponents(DataComponentMap.EMPTY, DataComponentPatch.builder()
+            .set(DataComponents.LOCK, new LockCode("Service key")).build());
+        var locked = PressOrderGuide.read(site.inspect());
+        h.assertTrue(locked.next().contains("access") && locked.detail().isEmpty() && bin.stock().revision() == revision
+            && table.physicalSupply(sheet) == 1 && table.availableSupply(sheet) == 0
+            && depot.getHeldItem().is(Items.COPPER_INGOT), "inspection exposed or changed protected stock");
     }
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 2600)
