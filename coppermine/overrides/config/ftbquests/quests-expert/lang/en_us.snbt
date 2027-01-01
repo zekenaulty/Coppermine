@@ -1779,6 +1779,7 @@
     "",
     "",
     "At a Project Table, combine a Mechanical Assembly Golem, a Mixer Golem, a Press Golem, a Stone Crucible and a Barrel Drawer. The plan needs golemwork from your first Gardener Golem.",
+    "Need the Mechanical Arm for the Assembly Golem? The optional Clockmaker at Pressing House II makes Precision Mechanisms.",
     "The Artisan mixes, presses, compacts, crafts and runs whole sequenced assemblies, and strips logs with an axe, saw or Omni-Tool. Drag a target from JEI as with the other golems; Mode switches between Process, Crafting and Assembly."
   ],
   "task.0EE3F4B14C181E9B.title": "Build 1 Artisan Golem at a Project Table",
@@ -1824,6 +1825,7 @@
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"It runs whole sequenced assemblies in place of a line of deployers.\"}]}",
     "",
     "",
+    "For your first Mechanical Arm, you need a Precision Mechanism. One route is Village Works → Pressing house. Finish Tier II, then open Workshop → Clockmaker. One attempt costs a Golden Sheet and five each of Cogwheel, Large Cogwheel and Iron Nugget. It can return salvage.",
     "Ada measured the three-deployer belt line, sighed, and drew a little brass craftsman standing on a powered pedestal behind a Project Table. “Once you have built one Mechanical Arm the long way, let a benchhand take the repeat orders.”",
     "Use a regular crafting grid to combine two Brass Sheets, an Electron Tube, two Cogwheels, a Mechanical Arm, a Deployer, a Brass Casing and a Shaft. You can start here before learning golemwork from the Gardener.",
     "Place the golem one block behind a Project Table (either on the same floor or on a one-block drive pedestal overlooking the table) and connect the dock at the rear, top or bottom (12 SU per RPM). Right-click the golem and drag any Sequenced Assembly product straight from JEI into its brass ghost slot—no physical sample required. Load raw supplies (or Lava Buckets for Sturdy Sheets) into the Project Table’s supply drawer; the golem draws parts atomically, preserves Create’s exact assembly sequences and yield chances, pauses safely if stock runs dry or the drawer fills, and deposits finished mechanisms and salvage right back into the table."
@@ -2030,15 +2032,16 @@
   ],
   "task.03B09E56B8E7A45F.title": "Build a village’s milling house, then have a resident inspect it",
   "quest.77F5CDD4284B28C0.title": "Pressing house",
+  "quest.77F5CDD4284B28C0.quest_subtitle": "Sheets first, then the optional Clockmaker for Precision Mechanisms",
   "quest.77F5CDD4284B28C0.quest_desc": [
     "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Build a village’s pressing house, then have a resident inspect it.\"}]}",
-    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Turn a copper ingot into a sheet with a hand crank.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Crank out sheets. Finish II for the optional Clockmaker.\"}]}",
     "",
     "",
     "Take this job at the board. Aim at the front left corner. Build the four-by-four shelter inside the blue line. Leave room for the violet nine-by-nine lot, two blocks left of the corner and six right. Only the shelter needs building today.",
     "Put a Depot on the floor and mount a Mechanical Press two blocks above it. Leave one empty block between them. The shaft runs across the doorway. Mount the Hand Crank on the right end as you face in.",
     "Place a copper ingot on the Depot. Hold use on the crank until the head comes down, then collect the sheet. For building stone, use a Basin instead of the Depot. Compact two stone and one gravel without heat. A Stonecutter turns the result into Deepslate Bricks or Tiles.",
-    "Return for inspection, then crouch-use a book on the press. Once the wheel turns, choose Clockmaker to build a side bench for your first Precision Mechanism."
+    "After inspection, open Upgrades at the plaque. Plan and bill previews II. Start upgrade begins the build. Finish II, then open Workshop → Clockmaker for the optional Precision Mechanism line. A plan preview cannot start it."
   ],
   "task.0296DF9C9CE6AE0E.title": "Build a village’s pressing house, then have a resident inspect it",
   "quest.1E5EA7CDA4562706.title": "Mixing house",

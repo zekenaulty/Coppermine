@@ -164,7 +164,7 @@ public final class BlueprintGuide {
     @SubscribeEvent static void render(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
         var mc = Minecraft.getInstance();
-        showing = !mc.options.hideGui && locate(mc);
+        showing = !WorkshopPlanGuide.render(mc, event) && !mc.options.hideGui && locate(mc);
         if (!showing) return;
         var camera = event.getCamera().getPosition();
         var pose = event.getPoseStack();
@@ -238,7 +238,7 @@ public final class BlueprintGuide {
 
     @SubscribeEvent static void hud(RenderGuiEvent.Post event) {
         var mc = Minecraft.getInstance();
-        if (!showing || mc.options.hideGui || mc.screen != null) return;
+        if (mc.options.hideGui || mc.screen != null || WorkshopPlanGuide.hud(mc, event.getGuiGraphics()) || !showing) return;
         var g = event.getGuiGraphics();
         String line = plan.title() + "  ·  " + facing.getName() + "  ·  "
             + (anchored() ? work.size() + " left" : "Use to anchor") + "  ·  Y " + corner.getY();

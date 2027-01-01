@@ -6,13 +6,33 @@ Keep the first machine and build around it. Every workshop starts with a hand cr
 | --- | --- | --- | --- | --- | --- |
 | Mill, ore route | Millstone | Rear wheel | Wheat Flour | Ore mill with three milling passes | Ore foundry with washing and smelting |
 | Mill, crusher route | Millstone | Rear wheel | Wheat Flour | Crushing plant with gravel and paired rolls | Roll foundry with mixed metal recovery |
-| Pressing house | Mechanical Press | Side wheel | Copper Sheet, Cobbled Deepslate or Netherrack | Press shop with Press Golem | Clockworks with Mechanical Assembly Golem |
+| Pressing house | Mechanical Press | Sheets, cold deepslate or heated Netherrack | Craft conduits at the Project Table | Press shop with Press Golem | Clockworks with Mechanical Assembly Golem |
 | Mixing house | Mechanical Mixer | Geared rear wheel | Dirt or Brass Ingots | Mixing shop with Mixer Golem | Whisk works with Press Golem |
 | Sawmill | Mechanical Saw | Side wheel | Stripped Oak Log or Oak Planks | Timber yard with Gardener and Tree Pot | Forestry hall with Artisan Golem |
 | Wash house | Encased Fan | Rear wheel | Washed Iron Grain | Wash tower with Hydraulic Washing Chamber | Assay works with kiln below |
 | Blast house | Encased Fan | Rear wheel | Glass | Kiln house with Integrated Kiln | Smeltery with washer above |
 
 [See all seven finished designs on one street](evidence/784-workshop-tiers/README.md), including what happened when the mixer lost its shaft.
+
+## From an Artisan to a first Precision Mechanism
+
+An Artisan Golem uses a Mechanical Assembly Golem. The Assembly Golem needs a Mechanical Arm, and the arm needs a Precision Mechanism. One way to make the first mechanism is to take **Pressing house** in Village Works. You can also build your own Create line.
+
+The first press teaches sheets by hand. At its plaque, **Upgrades → 2 → Plan and bill** lets you look ahead. **Start upgrade** begins construction. Stand near the original press to change the workshop. Finish II before looking for **Workshop → Clockmaker**. That button opens the optional bench guide. Fit its parts and set its connections. Budget a Golden Sheet and five each of Cogwheel, Large Cogwheel and Iron Nugget per attempt. Five rounds may still leave salvage. The [Clockmaker guide](workshop-clockmaker.md) follows the stock and results.
+
+### Set up the press
+
+Look at the job before loading anything. For Copper Sheets, the stock barrel sends ingots to the Depot and accepts sheets back. The Basin is a separate job. Cobbled Deepslate works cold. Netherrack needs Kindled heat.
+
+- Hold the commissioning plan for this shop. Check the tier, product and set count. Shift highlights outstanding connections. **+** means set, **?** pending, **!** missing and `*` changed.
+- Use the plan on one marked conduit to teach that connection. Or use the plan in air and choose **Connections**. Read the purpose, destination and affected faces, then choose **Paste connection** for that one conduit. Do this for each remaining connection, including covered ones. The plan supplies filter samples.
+- At a finished shop, use the plaque empty-handed and choose **Service**. **Status** shows what needs attention. Choose **Locate** on a connection or repair to mark it briefly, even under a cover. Return to **Service** to work on it in place. **Reissue plan** resumes unfinished setup. Refitting a missing plaque is free from the building overview. The completed plan files at the plaque.
+
+### Change a job or fix a fault
+
+In **Service → Jobs**, browse installed choices, preview the changes and confirm the product you want. Let work in flight finish before changing jobs. Use **Refresh** to check for recent delivery. A set connection can still lack power, stock or room at the destination.
+
+For a changed port, use **Repair** to review one face at a time. Replace missing hardware separately. Once setup has succeeded, **Status → Restore workshop defaults** previews the changes to this shop’s managed connections. Read through the affected settings before confirming. Leave the view without confirming to keep your changes.
 
 ## Start at the door
 
@@ -121,13 +141,15 @@ In the [assisted Survival replay](evidence/784-island-water-commission/README.md
 
 The other five starter drives run at 8 RPM. Check that a cut log travels to the rear Depot and both fans blow left through their treatment cell. To try the line, feed the matching batch below directly into the machine, Basin or Depot.
 
-**Press.** Keep one air gap below the press. Empty the Depot before swapping it for a Basin. To switch back, empty the Basin and restore an ordinary floor under the Depot. Make one deepslate batch at a time. Extra stone can turn into bricks. Stonecut the result into tiles or bricks for the roof. Once you finish Tier II, open **Clockmaker** for an [optional side bench](workshop-clockmaker.md) that can make a Precision Mechanism before you own an assembly golem.
+**Press.** Keep one air gap below each head. At I you can swap the empty Depot for a Basin. At II the original press keeps its Depot and the second head has its own Basin. Choose the product in **Service → Jobs**. Make one deepslate batch at a time. Extra stone can turn into bricks. Stonecut the result into tiles or bricks for the roof. Once you finish Tier II, open **Clockmaker** for an [optional side bench](workshop-clockmaker.md) that can make a Precision Mechanism before you own an assembly golem.
 
 **Heating a Basin in either house.** From Tier I through V, keep an ordinary floor for a Depot, cold deepslate or dirt. For brass or the Coal Dust route to Netherrack, replace just the block directly under the Basin with a Solar Heat Receiver, Solar Hearth or Blaze Burner with a captured blaze. Leave two blocks of headroom below to feed the burner. Keep open fire away. A cold heater can stay through upgrades and Finish.
 
 Brass and the Coal Dust recipe need **Kindled** heat. At the building, open **Upgrades** → **Active guide** (or **Workshop** from Tier II) → **How to** to check the front Basin. Reopen it after changing the heat. If the ingredients sit there, feed the blaze or check the solar supply and its redstone cutoff. You can feed the Basin by hand at Tier II. The separate Netherrack recipe with four cobblestone, one redstone dust and 250 mB of lava makes four without a heater.
 
 ## III · Ship a batch
+
+**Pressing House exception.** The new press uses [commissioned conduits](#set-up-the-press) from II. At III choose the conduit job to send Copper Sheets into the Project Table. The two-funnel setup and fitting instructions below apply to shops that still use that pair.
 
 **Need more room?** Place a [larger barrel](tiered-storage.md) at either port or use a matching upgrade kit on the barrel in place. Copper holds 45 stacks instead of 27. Keep the funnels and their filters. If the outlet fills, clear a slot and let the waiting batch through. The next upgrade keeps your barrels. Leave the crew’s Project Table in place.
 
@@ -192,6 +214,8 @@ Open the output funnel with an empty hand. Drag **only the finished item** from 
 For boards from a fresh log, collect it after stripping, change the filter and feed it through again. Leave the collection barrel free to receive the full batch.
 
 ### Make an Order Ledger from the collection barrel
+
+The next two trials used the earlier funnel press. On the conduit layout choose **Brass Sheets** and collect from the shared sheet barrel. The original barrel coordinates and funnel settings below apply only to that earlier layout.
 
 After **Finish**, empty the Tier III Pressing House’s front barrel. Keep the Depot, both funnels and the drive. Leave the doorway and the space in front of the collection barrel clear.
 
@@ -272,7 +296,7 @@ Start with whichever job you want. A sawmill can supply a press, and a mill can 
 | Comparators | 2 | 2 |
 | Additional Electron Tubes | 0 | 4 |
 
-**Press your own sheets.** At a finished Tier III Pressing House, keep **Brass Sheet** as the only outlet sample and leave the inlet unfiltered. Feed two Brass Ingots into the rear barrel. **Shift-click both sheets out of the front barrel.** The guide can’t spend them there. Open upgrades on the press. On the **Tier 4 Press shop** preview, choose **How to → Fit 2 funnels**. You can keep shipping Brass Sheets without starting the upgrade.
+**Earlier funnel press trial.** On the former Tier III layout, keep **Brass Sheet** as the only outlet sample and leave the inlet unfiltered. Feed two Brass Ingots into the rear barrel. **Shift-click both sheets out of the front barrel.** The guide can’t spend them there. Open upgrades on the press. On the **Tier 4 Press shop** preview, choose **How to → Fit 2 funnels**. You can keep shipping Brass Sheets without starting the upgrade.
 
 The installed ports act as templates. Their filters, contents and both barrels stay in place. You can use this option again at IV and V. If redstone pauses a port, enable it first. You can always use the ordinary recipe away from a village.
 

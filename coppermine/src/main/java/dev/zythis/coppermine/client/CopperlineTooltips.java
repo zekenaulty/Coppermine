@@ -68,11 +68,31 @@ public final class CopperlineTooltips {
             if(Screen.hasShiftDown())recipe(s,lines);
             else hint(lines,"shift");
         }
+        workshopRoute(s,lines);
         controls(s,lines);
         material(s,lines);
         treatment(s,lines);
         packed(s,lines,e.getContext().registries());
         pots(s,lines);
+    }
+
+    private static void workshopRoute(ItemStack stack, List<Component> lines) {
+        String item = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        String step = switch (item) {
+            case "create:precision_mechanism" -> "Try the optional Clockmaker.";
+            case "create:mechanical_arm" -> "Need a Precision Mechanism?";
+            case "coppermine:mechanical_assembly_golem" -> "A Mechanical Arm needs a Precision Mechanism.";
+            case "coppermine:artisan_golem" -> "The Assembly Golem needs a Mechanical Arm.";
+            default -> null;
+        };
+        if (step == null) return;
+        lines.add(Component.literal("Pressing House II · Clockmaker · Shift").withStyle(ChatFormatting.GOLD));
+        if (!Screen.hasShiftDown()) return;
+        lines.add(Component.literal(step).withStyle(ChatFormatting.GRAY));
+        lines.add(Component.literal("Finish II, then open Workshop → Clockmaker.").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.literal("One attempt uses a Golden Sheet and five").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.literal("each of Cogwheel, Large Cogwheel and Iron Nugget.").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.literal("You may get salvage instead.").withStyle(ChatFormatting.GRAY));
     }
 
     private static void hint(List<Component> lines,String key){

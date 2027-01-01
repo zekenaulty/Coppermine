@@ -82,6 +82,8 @@ final class BuildingScreen extends Screen {
         StationUi.select(first, !upgrades);
         StationUi.select(second, upgrades);
         second.active = !tiers.isEmpty();
+        if (data.contains("Service") && !editing && (!data.getBoolean("Board") || data.getString("EditIssue").isEmpty()))
+            button("Service", 199, 31, 103, () -> send(Action.SERVICE, 0, ""));
         if (editing) {
             var draft = field == null ? data.getString("Name") : field.getValue();
             field = new EditBox(font, left + 14, top + 87, 284, 20, Component.literal("Building name"));
@@ -146,7 +148,7 @@ final class BuildingScreen extends Screen {
 
     @Override public void render(GuiGraphics g, int mx, int my, float delta) {
         super.render(g, mx, my, delta);
-        line(g, title.getString(), 12, 11, 220, StationUi.PANEL_TEXT);
+        line(g, title.getString(), 12, 11, data.contains("Directory") ? 216 : 159, StationUi.PANEL_TEXT);
         if (data.contains("Directory")) {
             var rows = data.getList("Directory", Tag.TAG_COMPOUND);
             boolean projects = data.getBoolean("Projects");
@@ -165,7 +167,7 @@ final class BuildingScreen extends Screen {
         }
         line(g, data.getUUID("BuildingId").toString().substring(0, 8), 246, 11, 53, StationUi.PANEL_TEXT);
         int stage = data.getInt("Stage");
-        line(g, stage > 0 ? "Tier " + stage : "Complete", 230, 36, 70, StationUi.INK);
+        line(g, stage > 0 ? "Tier " + stage : "Complete", 177, 11, 63, StationUi.PANEL_TEXT);
         if (editing) {
             paragraph(g, "Display name · Leave blank to use the building type.", 61, 2);
         } else if (upgrades) {
@@ -182,6 +184,11 @@ final class BuildingScreen extends Screen {
             else paragraph(g, data.getString("Next"), 119, 3);
             String note = data.getString("Note");
             if (note.isEmpty()) note = data.getString(stage == 0 ? "EditIssue" : "Issue");
+            if (note.isEmpty() && data.contains("Service")) {
+                var service = data.getCompound("Service");
+                note = "Service · " + service.getInt("Configured") + "/" + service.getInt("Total") + " set · "
+                    + (service.getBoolean("CanReissue") ? "Resume setup or reissue a lost plan." : service.getString("Next"));
+            }
             if (note.isEmpty() && stage > 0)
                 note = data.getBoolean("Active") ? "Open Active guide to resume." : "Open Upgrades to compare plans and costs.";
             paragraph(g, note, 151, 2);

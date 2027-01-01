@@ -102,7 +102,7 @@ public final class MillUpgradeScreen extends Screen {
 
     public static void open(CompoundTag data) {
         if (data.hasUUID("Session")) {
-            Minecraft.getInstance().setScreen(data.contains("Drawing")
+            Minecraft.getInstance().setScreen(data.getBoolean("Servicing") ? new WorkshopServiceScreen(data) : data.contains("Drawing")
                 ? new WorkshopDesignScreen(data) : new BuildingScreen(data));
             return;
         }
@@ -151,7 +151,7 @@ public final class MillUpgradeScreen extends Screen {
         if (!alternate.isBlank())
             button(fit(alternate, 104), 8, 189, 112, "View the other plan for this site.\n" + alternate, () -> choose(22));
         if (data.contains("Bench"))
-            button("Clockmaker", 8, 189, 112, "Build the side bench for your first Precision Mechanism.", () ->
+            button("Clockmaker", 8, 189, 112, "View the optional Precision Mechanism line. This opens its bill and guide.", () ->
                 minecraft.setScreen(new MillUpgradeScreen(data.getCompound("Bench"), this)));
         if (data.getBoolean("ReadOnly")) {
             if (parent != null) button("Workshop", 8, 211, 82, "Return to the workshop.", () -> minecraft.setScreen(parent));
