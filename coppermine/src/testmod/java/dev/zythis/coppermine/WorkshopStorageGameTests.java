@@ -82,7 +82,9 @@ public final class WorkshopStorageGameTests {
         // The Noticeboard can quote a full plan without visiting or inspecting the site.
         for (var family : List.of(VillageBlueprint.PRESS_HOUSE, VillageBlueprint.MIX_HOUSE)) {
             var remote = WorkshopLot.of(family, pos.east(4096), Direction.SOUTH);
-            var seat = remote.local(1, 0, 2);
+            boolean press = family == VillageBlueprint.PRESS_HOUSE;
+            int basin = press ? -1 : 1;
+            var seat = remote.local(basin, 0, 2);
             var line = WorkshopPlan.of(family, 3, "automatic");
             h.assertFalse(level.hasChunkAt(seat), "need an unloaded plan");
             var rows = WaterMillPlan.survey(level, remote, line.plan(), null, true);
@@ -92,12 +94,12 @@ public final class WorkshopStorageGameTests {
                 h.assertFalse(row.contains("Have"), "remote inspection");
                 if (row.getString("ItemKey").equals(Blocks.BARREL.getDescriptionId()) && !row.contains("LocalKey"))
                     ports++;
-                if (row.getInt("X") == 1 && row.getInt("Y") == 0 && row.getInt("Z") == 2
+                if (row.getInt("X") == basin && row.getInt("Y") == 0 && row.getInt("Z") == 2
                         && row.getString("Item").equals("Floor block") && row.getString("Need").contains("Basin"))
                     floors++;
             }
-            h.assertTrue(ports == 2 && floors == 1 && WorkshopInstructions.basinHeat(level, remote, family).isEmpty()
-                && !level.hasChunkAt(seat), "remote quote changed the price or touched the site");
+            h.assertTrue(ports == (press ? 4 : 2) && floors == 1 && WorkshopInstructions.basinHeat(level, remote, family).isEmpty()
+                && !level.hasChunkAt(seat), "remote quote changed the price or touched the site " + family + " ports " + ports + " floors " + floors);
         }
         var sample = Blocks.CHEST.defaultBlockState();
         var chest = new ConstructionPlan.Cell(BlockPos.ZERO, (char) 0, sample, Set.of("facing"), "Chest",

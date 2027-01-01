@@ -41,19 +41,20 @@ public final class WorkshopProcessGameTests {
             level = h.getLevel();
             lot = WorkshopLot.of(family, h.absolutePos(new BlockPos(12, 1, 12)), facing);
             plan = WorkshopPlan.of(family, stage, stage == 2 ? "water" : "automatic");
-            station = lot.local(1, 1, 2);
+            boolean press = family == VillageBlueprint.PRESS_HOUSE;
+            var first = lot.local(1, 1, 2);
+            station = press ? lot.local(-1, 1, 2) : first;
             heat = station.below();
             var starter = family.cells(lot.ground().above(), facing);
             for (var cell : starter) level.setBlockAndUpdate(cell.pos(), cell.sample(false));
-            original = level.getBlockEntity(station.above(2));
+            original = level.getBlockEntity(lot.local(1, 3, 2));
             h.assertTrue(original != null, "no starter machine");
-            boolean press = family == VillageBlueprint.PRESS_HOUSE;
-            var socket = press ? station : heat;
+            var socket = press ? first : heat;
             var fitting = starter.stream().filter(c -> c.pos().equals(socket)).findFirst().orElseThrow();
             if (press) {
-                level.setBlockAndUpdate(station, Blocks.BARREL.defaultBlockState());
+                level.setBlockAndUpdate(first, Blocks.BARREL.defaultBlockState());
                 h.assertFalse(VillageBlueprint.matches(level, fitting), "a barrel passed as a press work surface");
-                level.setBlockAndUpdate(station, AllBlocks.BASIN.getDefaultState());
+                level.setBlockAndUpdate(first, AllBlocks.BASIN.getDefaultState());
             } else {
                 for (var bad : List.of(Blocks.MAGMA_BLOCK, Blocks.CAMPFIRE, Blocks.LAVA)) {
                     level.setBlock(heat, bad.defaultBlockState(), 2);
@@ -67,11 +68,17 @@ public final class WorkshopProcessGameTests {
                     .setValue(BlazeBurnerBlock.HEAT_LEVEL, HeatLevel.SMOULDERING));
             }
             h.assertTrue(starter.stream().allMatch(c -> VillageBlueprint.matches(level, c)), "Tier I rejected the new fitting");
+            if (press) {
+                level.setBlockAndUpdate(first, AllBlocks.DEPOT.getDefaultState());
+                level.setBlockAndUpdate(station, AllBlocks.BASIN.getDefaultState());
+                basin().getFilter().setFilter(new ItemStack(Items.COBBLED_DEEPSLATE));
+            }
+            var upgraded = press ? station : heat;
             for (int tier = 2; tier <= 5; tier++) {
                 var route = tier == 2 ? "water" : tier == 3 ? "automatic" : WorkshopPlan.specialty(family);
                 var part = WorkshopPlan.of(family, tier, route).plan().oriented(facing).stream()
-                    .filter(c -> lot.ground().offset(c.offset()).equals(socket)).findFirst().orElseThrow();
-                h.assertTrue(part.matches(level, socket), "lost the work surface at tier " + tier);
+                    .filter(c -> lot.ground().offset(c.offset()).equals(upgraded)).findFirst().orElseThrow();
+                h.assertTrue(part.matches(level, upgraded), "lost the work surface at tier " + tier);
             }
             var cells = plan.plan().oriented(facing).stream().sorted(Comparator.comparingInt(c -> c.offset().getY())).toList();
             for (var cell : cells) {
@@ -85,7 +92,7 @@ public final class WorkshopProcessGameTests {
         }
 
         void ready() {
-            h.assertTrue(level.getBlockEntity(station.above(2)) == original, "replaced the original machine");
+            h.assertTrue(level.getBlockEntity(lot.local(1, 3, 2)) == original, "replaced the original machine");
             var issue = WorkshopTrial.check(level, lot, plan, true);
             h.assertTrue(issue.isEmpty(), "waiting to test " + issue);
         }
@@ -101,7 +108,7 @@ public final class WorkshopProcessGameTests {
             h.assertTrue(issue.isEmpty(), "workshop changed " + issue);
             var waiting = WorkshopTrial.remaining(level, lot, plan, ticket);
             h.assertTrue(waiting.isEmpty(), waiting);
-            h.assertTrue(level.getBlockEntity(station.above(2)) == original, "lost the machine");
+            h.assertTrue(level.getBlockEntity(lot.local(1, 3, 2)) == original, "lost the machine");
         }
 
         BasinBlockEntity basin() { return (BasinBlockEntity) level.getBlockEntity(station); }
@@ -133,7 +140,7 @@ public final class WorkshopProcessGameTests {
             shop.verified();
         }).thenExecute(() -> {
             h.assertTrue(VillageSchematics.completed(shop.original, "pressing") == 0, "compaction earned a sheet receipt");
-            var receipt = shop.original.getPersistentData().getCompound(WorkshopTrial.KEY);
+            var receipt = shop.level.getBlockEntity(shop.station.above(2)).getPersistentData().getCompound(WorkshopTrial.KEY);
             receipt.remove("ProcessBatch");
             h.assertFalse(WorkshopTrial.remaining(shop.level, shop.lot, shop.plan, shop.ticket).isEmpty(),
                 "legacy sheet receipt accepted a Basin");
@@ -165,7 +172,35 @@ public final class WorkshopProcessGameTests {
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 1000)
     public static void pressShipsMeteredDeepslate(GameTestHelper h) {
-        ship(h, VillageBlueprint.PRESS_HOUSE, Direction.NORTH, Items.COBBLED_DEEPSLATE, Items.GRAVEL, Items.STONE);
+        var shop = new Shop(h, VillageBlueprint.PRESS_HOUSE, 3, Direction.NORTH);
+        var route = PressingHouseGameTests.job(shop.level, shop.lot, 3, "deepslate");
+        route.targets().forEach(t -> PressingHouseGameTests.configure(shop.level, t));
+        var outlet = (CopperlineConduitEntity) shop.level.getBlockEntity(shop.lot.local(-1, 1, 1));
+        var filter = outlet.port(ConduitDomain.ITEM, shop.lot.forward()).extractFilter;
+        var supply = (BarrelBlockEntity) shop.level.getBlockEntity(shop.lot.local(-1, 1, 4));
+        var goods = (BarrelBlockEntity) shop.level.getBlockEntity(shop.lot.local(-1, 1, 0));
+        h.startSequence().thenWaitUntil(shop::ready).thenExecute(() -> {
+            filter.items[1] = AllItems.COPPER_SHEET.asStack();
+            h.assertFalse(WorkshopTrial.check(shop.level, shop.lot, shop.plan, true).isEmpty(), "mixed filter passed");
+            filter.items[1] = ItemStack.EMPTY;
+            shop.arm();
+            supply.setItem(0, new ItemStack(Items.GRAVEL));
+            supply.setItem(1, new ItemStack(Items.STONE));
+        }).thenIdle(80).thenExecute(() -> {
+            h.assertTrue(supply.countItem(Items.GRAVEL) == 1 && supply.countItem(Items.STONE) == 1
+                && shop.basin().getInputInventory().isEmpty() && goods.isEmpty(), "spent a partial recipe");
+            h.assertFalse(WorkshopTrial.remaining(shop.level, shop.lot, shop.plan, shop.ticket).isEmpty(),
+                "a partial order counted as a delivery");
+            supply.setItem(1, new ItemStack(Items.STONE, 2));
+        }).thenWaitUntil(() -> {
+            h.assertTrue(supply.isEmpty() && goods.countItem(Items.COBBLED_DEEPSLATE) == 1, "waiting for one delivery");
+            shop.verified();
+        }).thenExecute(() -> {
+            filter.items[0] = new ItemStack(Items.DIRT);
+            h.assertFalse(WorkshopTrial.remaining(shop.level, shop.lot, shop.plan, shop.ticket).isEmpty(),
+                "changing the order reused a completed delivery");
+            WorkshopTrial.clear(shop.level, shop.lot, shop.plan, shop.ticket);
+        }).thenSucceed();
     }
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 1000)
@@ -175,7 +210,6 @@ public final class WorkshopProcessGameTests {
 
     private static void ship(GameTestHelper h, VillageBlueprint family, Direction facing, Item result, Item first, Item last) {
         var shop = new Shop(h, family, 3, facing);
-        boolean press = family == VillageBlueprint.PRESS_HOUSE;
         var outlet = (PrecisionExtractorEntity) shop.level.getBlockEntity(WorkshopBays.output(family).at(shop.lot));
         var inlet = (PrecisionExtractorEntity) shop.level.getBlockEntity(WorkshopBays.input(family).at(shop.lot));
         var supply = (BarrelBlockEntity) shop.level.getBlockEntity(inlet.getBlockPos().relative(inlet.output().getOpposite()));
@@ -183,34 +217,31 @@ public final class WorkshopProcessGameTests {
         outlet.policy.ghosts[0] = new ItemStack(result);
         outlet.changed();
         h.startSequence().thenWaitUntil(shop::ready).thenExecute(() -> {
-            outlet.policy.ghosts[1] = press ? AllItems.COPPER_SHEET.asStack() : new ItemStack(Items.DIRT);
+            outlet.policy.ghosts[1] = new ItemStack(Items.DIRT);
             h.assertFalse(WorkshopTrial.check(shop.level, shop.lot, shop.plan, true).isEmpty(), "mixed filter passed");
             outlet.policy.ghosts[1] = ItemStack.EMPTY;
-            if (!press) shop.fuel();
+            shop.fuel();
             shop.arm();
             outlet.policy.ghosts[0] = new ItemStack(Items.DIRT);
             h.assertFalse(WorkshopTrial.acceptedInput(inlet, last, 1), "foreign order accepted a partial input");
             var feed = inlet.getPersistentData().getCompound(WorkshopTrial.KEY);
             h.assertTrue(!feed.contains("Ingredients") && !feed.contains("Stone"), "partial credit survived wrong filter");
             outlet.policy.ghosts[0] = new ItemStack(result);
-            if (!press) outlet.policy.stockLimit = 1;
+            outlet.policy.stockLimit = 1;
             outlet.changed();
             supply.setItem(0, new ItemStack(first));
-            if (press) supply.setItem(1, new ItemStack(last));
         }).thenWaitUntil(() -> {
             h.assertTrue(supply.isEmpty() && inlet.buffered() == 0, "waiting for the first ingredients");
             h.assertTrue(VillageSchematics.completed(inlet, "intake") == 0, "an incomplete batch counted as a full delivery");
         }).thenExecute(() -> supply.setItem(0, new ItemStack(last)))
           .thenWaitUntil(() -> h.assertTrue(goods.countItem(result) == 1, "waiting for the first delivery"))
           .thenExecute(() -> {
-            if (!press) {
-                h.assertFalse(WorkshopTrial.remaining(shop.level, shop.lot, shop.plan, shop.ticket).isEmpty(),
-                    "approved half a brass order");
-                outlet.policy.stockLimit = 0;
-                outlet.changed();
-            }
+            h.assertFalse(WorkshopTrial.remaining(shop.level, shop.lot, shop.plan, shop.ticket).isEmpty(),
+                "approved half a brass order");
+            outlet.policy.stockLimit = 0;
+            outlet.changed();
         }).thenWaitUntil(() -> {
-            h.assertTrue(goods.countItem(result) == (press ? 1 : 2), "waiting for " + result + " via both funnels");
+            h.assertTrue(goods.countItem(result) == 2, "waiting for " + result + " via both funnels");
             shop.verified();
         }).thenExecute(() -> {
             outlet.policy.ghosts[0] = new ItemStack(Items.DIRT);

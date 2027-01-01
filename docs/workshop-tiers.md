@@ -1,18 +1,38 @@
 # Growing a village workshop
 
-Keep the first machine and build around it. Every workshop starts with a hand crank, gains a water wheel, then learns to take materials from one barrel and deliver goods to another. The last two tiers use the space beside or behind that line. Open the same building from its entrance plaque, its original machine or the Village Noticeboard.
+Keep the first machine and build around it. Every workshop starts with a hand crank and gains a water wheel. Most lines use separate barrels for stock and finished goods. The Pressing House can return sheets to the ingot barrel. The last two tiers use the space beside or behind that line. Open the same building from its entrance plaque, its original machine or the Village Noticeboard.
 
 | Workshop | I · Original machine | II · Water power | III · Automatic output | IV · New work | V · Finished workshop |
 | --- | --- | --- | --- | --- | --- |
 | Mill, ore route | Millstone | Rear wheel | Wheat Flour | Ore mill with three milling passes | Ore foundry with washing and smelting |
 | Mill, crusher route | Millstone | Rear wheel | Wheat Flour | Crushing plant with gravel and paired rolls | Roll foundry with mixed metal recovery |
-| Pressing house | Mechanical Press | Side wheel | Copper Sheet, Cobbled Deepslate or Netherrack | Press shop with Press Golem | Clockworks with Mechanical Assembly Golem |
+| Pressing house | Mechanical Press | Sheets, cold deepslate or heated Netherrack | Craft conduits at the Project Table | Press shop with Press Golem | Clockworks with Mechanical Assembly Golem |
 | Mixing house | Mechanical Mixer | Geared rear wheel | Dirt or Brass Ingots | Mixing shop with Mixer Golem | Whisk works with Press Golem |
 | Sawmill | Mechanical Saw | Side wheel | Stripped Oak Log or Oak Planks | Timber yard with Gardener and Tree Pot | Forestry hall with Artisan Golem |
 | Wash house | Encased Fan | Rear wheel | Washed Iron Grain | Wash tower with Hydraulic Washing Chamber | Assay works with kiln below |
 | Blast house | Encased Fan | Rear wheel | Glass | Kiln house with Integrated Kiln | Smeltery with washer above |
 
-[See all seven finished designs on one street](evidence/784-workshop-tiers/README.md), including what happened when the mixer lost its shaft.
+[See the earlier seven designs on one street](evidence/784-workshop-tiers/README.md), including what happened when the mixer lost its shaft.
+
+## From an Artisan to a first Precision Mechanism
+
+An Artisan Golem uses a Mechanical Assembly Golem. The Assembly Golem needs a Mechanical Arm, and the arm needs a Precision Mechanism. One way to make the first mechanism is to take **Pressing house** in Village Works. You can also build your own Create line.
+
+The first press teaches sheets by hand. At its plaque, **Upgrades → 2 → Plan and bill** lets you look ahead. **Start upgrade** begins construction. Stand near the original press to change the workshop. Finish II before looking for **Workshop → Clockmaker**. That button opens the optional bench guide. Fit its parts and set its connections. Budget a Golden Sheet and five each of Cogwheel, Large Cogwheel and Iron Nugget per attempt. Five rounds may still leave salvage. The [Clockmaker guide](workshop-clockmaker.md) follows the stock and results.
+
+### Set up the press
+
+Check the [Pressing House bill and stock locations](pressing-house.md) before building. The press needs four connections at II and three more at III. The optional bench adds eight. For Copper Sheets, the stock barrel sends ingots to the Depot and accepts sheets back. The Basin is a separate job. Cobbled Deepslate works cold. The Netherrack job needs Kindled heat.
+
+- Hold the commissioning plan for this shop. Check the tier, product and set count. Shift highlights outstanding connections. **+** means set, **?** pending, **!** missing and `*` changed.
+- Use the plan on one marked conduit to teach that connection. Or use the plan in air and choose **Connections**. Read the purpose, destination and affected faces, then choose **Paste connection** for that one conduit. Do this for each remaining connection, including covered ones. The plan supplies filter samples.
+- At a finished shop, use the plaque empty-handed and choose **Service**. **Status** shows what needs attention. Choose **Locate** on a connection or repair to mark it briefly, even under a cover. Return to **Service** to work on it in place. If you lose the plan, use **Status → Reissue plan**. If you lose the plaque, Shift + right-click the original press with your Smart Omni-Tool and choose **Fit plaque · free**. The shop remembers the connections already set. The last paste files the plan and clears it from your hand.
+
+### Change a job or fix a fault
+
+Let work in flight finish before changing jobs. In **Service → Jobs**, browse the installed choices and select **Choose job**. Read every page of the preview to enable **Confirm changes**. Use **Refresh** to check for recent delivery. A set connection can still lack power, stock or room at the destination.
+
+For a changed port, use **Repair** to review one face at a time. Replace missing hardware separately. Once setup has succeeded, **Status → Restore workshop defaults** previews the changes to this shop’s managed connections. Read through the affected settings before confirming. Leave the view without confirming to keep your changes.
 
 ## Start at the door
 
@@ -49,7 +69,7 @@ The original builder can **Rename** a site in Survival. A blank name restores it
 1. Choose **Upgrades**. Select a tier to see its benefit and unlock condition. Compare **Ore mill** and **Crushing plant** at Tier IV and both Tier V branches. **Plan and bill** shows the footprint and cost. Change height with the arrows. **How to** shows instructions. **This layer** narrows the bill. **Back** leaves your work untouched.
 2. Stand within reach of the original machine. Use **Start upgrade** on the next tier to take the project slot and project all layers. This is where you choose the mill’s branch. Its fifth tier follows that choice. Reopen **Active guide** to switch between **Guide all** and **Guide layer**.
 3. Build by hand. Keep matching parts and open spaces marked `=`. Add the missing `+` parts. Recover the `/` crank with a wrench. A stone pick also worked on the mill crank. Check any `!` obstruction and its contents before moving it. The guide never clears a block for you.
-4. Reopen **Active guide** at the building. Correct the marked parts and check the live drive. When **Ready** appears, choose **Finish**. The server checks again before advancing the tier. You can leave stock in place and finish without running a recipe.
+4. Reopen **Active guide** at the building. Correct the marked parts and check the live drive. At a Pressing House, [set any new connections](#set-up-the-press) even if you upgraded without another print. When **Ready** appears, choose **Finish**. The server checks again before advancing the tier. You can leave stock in place and finish without running a recipe.
 5. The building keeps its lot and identity. The upgrade pays no additional commission. The examples below show how to use the workshop when you want its products.
 
 **Back** closes the screen and keeps your guide. **Cancel** discards the guide and leaves the building, stock and lot in place. An older save in **Testing** can go straight to **Finish** once the installation is ready.
@@ -80,7 +100,7 @@ Build a two-cell trough under one ordinary Water Wheel. Give both cells a solid 
 | Workshop | Wheel hub | Water flows toward | Follow the drive |
 | --- | --- | --- | --- |
 | Mill | `(1,2,5)` | Right | Rear shaft to a Vertical Gearbox above the rear cog. The floor Millstone meshes with the rear cog. A raised mill also has a cog underneath. See the [trough drawing](village-works.md#build-from-the-doorway-toward-the-back). |
-| Press or saw | `(5,2,2)` | Door | Run a shaft left to the small cog at `(3,2,2)`. Fit a second cog directly above for the press or below for the saw. Extend left into the old crank socket. All axles run across the doorway. |
+| Press or saw | `(5,2,2)` | Door | Run a shaft left to the small cog at `(3,2,2)`. Fit a second cog directly above for the press or below for the saw. Extend left into the old crank socket. On the press, continue through the original head with a shaft at `(0,3,2)` to the second head at `(−1,3,2)`. All axles run across the doorway. |
 | Mixer | `(4,2,7)` | Right | Run a shaft toward the door into a Vertical Gearbox at `(4,2,5)`. Follow the gear train below. |
 | Wash or blast | `(5,2,5)` | Left | Run two shafts toward the door into a horizontal Gearbox at `(5,2,2)`. Fit small cogs at `(4,2,2)` and `(4,1,2)` with axles across the doorway. Leave the corner post standing. |
 
@@ -88,12 +108,12 @@ Build a two-cell trough under one ordinary Water Wheel. Give both cells a solid 
 
 Keep the hub, original machine, cogs and connections in the drawing. **How to** shows the shaft axis and HIGH direction for your building. Reopen it after changing gears. The bill shows the starter parts for empty positions and credits compatible parts already installed.
 
-* **More speed.** Fit a Compound Gearbox in a shaft position with LOW toward the hub and HIGH toward the machine. For the press, try the shaft at `(4,2,2)`. A 2× box takes the stock press from 8 to 16 RPM and raises its load from 64 to 128 SU. The wheel still supplies 256 SU.
+* **More speed.** Fit a Compound Gearbox in a shaft position with LOW toward the hub and HIGH toward the machine. For the press, try the shaft at `(4,2,2)`. At 8 RPM the two presses use 128 of 256 SU. A 2× box there would take both to 16 RPM and use all 256 SU. Leave the stock gearing for the Clockmaker. With three hands connected, the whole shop uses 224 SU at 8 RPM.
 * **Keep the shaft connections.** At a straight Shaft in the workshop drive or Clockmaker’s bench, connect the two opposite faces shown in the guide. Use a Shaft, Create Gearshift, Inverted Gearshift, Compound Gearbox, ordinary or Gearshift Gearbox (including Inverted), Omni Shaft Gearbox or Omni Gearshift Gearbox. A Gearbox’s axis marks its **closed** faces. A vertical box fits if its two horizontal ports follow the shaft. An Omni exposes all six faces. Keep power coming from the hub. Clutches can disconnect, and sequenced or adjustable drives can change the ratio or interrupt the line. The guide excludes those controls, extra sources and new routes.
 * **Straight and corner rotation differ.** A Gearbox reverses between opposite ports. A Gearshift reverses with a signal, while an Inverted Gearshift reverses without one. In a Gearshift Gearbox the two effects combine. To correct a pulling fan after adding a 2× Compound at `(5,2,4)`, keep the original corner. At `(5,2,3)` try an unpowered Inverted Gearshift, a powered Inverted Gearshift Gearbox or a plain Gearbox. Check **How to** again after changing a signal. The guide credits fitted parts and points out a wrong axis without charging a second Shaft.
-* **More capacity.** Fit a Compact Water Mill at the same hub with its axis along the shaft. Choose 8 RPM **before connecting**. Check stress and the fastest downstream shaft before increasing speed. Create can break parts above 256 RPM. With a basic mill at 32 RPM and a 2× box the press runs at 64 RPM and uses 512 of 1,024 SU.
+* **More capacity.** Fit a Compact Water Mill at the same hub with its axis along the shaft. Choose 8 RPM **before connecting**. Check stress and the fastest downstream shaft before increasing speed. Create can break parts above 256 RPM. With an Advanced Compact Water Mill at 32 RPM and the stock gearing, both presses and the three hands drew 896 of 4,096 SU.
 * **Water.** A sealed Advanced or Industrial mill can keep the trough or run dry. For a basic Compact or Heavy mill, collect the old source and plug the outlet. Run water directly under the hub **along** its shaft. Replace one end bank with the source after closing its floor and sides. On a press you can put a full block at `(6,1,3)` and a waterlogged cobblestone stair at `(6,1,2)`, flat back facing out to the right. Keep the other banks and the treatment cell intact.
-* **At an existing turn.** Keep the same two connections. A Gearshift Gearbox, its Inverted variant or an Omni gearbox can replace a Gearbox. Use the vertical form on a mill or mixer. On the fan line and side bench connect both horizontal axes.
+* **At an existing turn.** Keep the same two connections. A Gearshift Gearbox, its Inverted variant or an Omni gearbox can replace a Gearbox. Use the vertical form on a mill or mixer. On the fan line connect both horizontal axes. The Clockmaker uses conduits for the two turns outside the hub.
 * **Keep the speed and reverse the fan.** If the fan pulls after fitting a 2× box, replace the corner at `(5,2,2)` with an Inverted Gearshift Gearbox without a signal. Or power a regular Gearshift Gearbox there. A signal restores ordinary rotation on the Inverted version. A 4× box with the original flow already works with the original corner. Check the air before feeding the Depot.
 * **Rotation.** A 2×, 8× or 32× box reverses the line. Check the hub sign in the guide. Fans must blow through the water or grate to the Depot, and saws must send cuts to the rear. To reverse a standard wheel, swap the source and flow in the same two cells. Reverse the axial current for a basic mill or use the direction control on a sealed mill. No extra gear is needed.
 
@@ -121,13 +141,15 @@ In the [assisted Survival replay](evidence/784-island-water-commission/README.md
 
 The other five starter drives run at 8 RPM. Check that a cut log travels to the rear Depot and both fans blow left through their treatment cell. To try the line, feed the matching batch below directly into the machine, Basin or Depot.
 
-**Press.** Keep one air gap below the press. Empty the Depot before swapping it for a Basin. To switch back, empty the Basin and restore an ordinary floor under the Depot. Make one deepslate batch at a time. Extra stone can turn into bricks. Stonecut the result into tiles or bricks for the roof. Once you finish Tier II, open **Clockmaker** for an [optional side bench](workshop-clockmaker.md) that can make a Precision Mechanism before you own an assembly golem.
+**Press.** Keep one air gap below each head. At I you can swap the empty Depot for a Basin. When upgrading to II, move any starter Basin and heater to the left bay. Restore a floor and Depot under the original head. Pick up the removed crank if it falls on the Depot. Choose the product in **Service → Jobs**. When feeding by hand, make one deepslate batch at a time. Extra stone can turn into bricks. Once you finish Tier II, open **Workshop → Clockmaker** for an [optional side bench](workshop-clockmaker.md) that can make a Precision Mechanism before you own an assembly golem.
 
 **Heating a Basin in either house.** From Tier I through V, keep an ordinary floor for a Depot, cold deepslate or dirt. For brass or the Coal Dust route to Netherrack, replace just the block directly under the Basin with a Solar Heat Receiver, Solar Hearth or Blaze Burner with a captured blaze. Leave two blocks of headroom below to feed the burner. Keep open fire away. A cold heater can stay through upgrades and Finish.
 
-Brass and the Coal Dust recipe need **Kindled** heat. At the building, open **Upgrades** → **Active guide** (or **Workshop** from Tier II) → **How to** to check the front Basin. Reopen it after changing the heat. If the ingredients sit there, feed the blaze or check the solar supply and its redstone cutoff. You can feed the Basin by hand at Tier II. The separate Netherrack recipe with four cobblestone, one redstone dust and 250 mB of lava makes four without a heater.
+Brass and the Coal Dust recipe need **Kindled** heat. At the building, open **Active guide** (or **Workshop** from Tier II) → **How to** to check the front Basin. Reopen it after changing the heat. If the ingredients sit there, feed the blaze or check the solar supply and its redstone cutoff. The mixer can still take ingredients by hand at II. The III press drawing shows a Solar Hearth. Keep a suitable cold floor for cold jobs or reuse the heater you fitted earlier. The separate lava recipe makes four Netherrack from four cobblestone, one redstone dust and 250 mB of lava without a heater. Use it manually outside the commissioned jobs.
 
 ## III · Ship a batch
+
+**Pressing House exception.** The new press uses [commissioned conduits](#set-up-the-press) from II. At III choose **Copperline Conduits** to send Copper Sheets to the front Project Table. [Stock its drawers](pressing-house.md#iii--make-an-order-of-conduits) and collect above the doorway. Use the two lit ridges and flue in the press drawing. The gable, two-funnel setup and fitting instructions below are for other shops.
 
 **Need more room?** Place a [larger barrel](tiered-storage.md) at either port or use a matching upgrade kit on the barrel in place. Copper holds 45 stacks instead of 27. Keep the funnels and their filters. If the outlet fills, clear a slot and let the waiting batch through. The next upgrade keeps your barrels. Leave the crew’s Project Table in place.
 
@@ -164,7 +186,7 @@ Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate
 | --- | --- |
 | Mill | Left to right at height 1 for the floor mill or 2 for the raised mill, depth 2. Supply at right −1 → funnel → Millstone → funnel → collection at right 3. |
 | Saw | Front to back at right 1, height 1. Supply at depth 0 → funnel → saw → rear Depot → funnel → collection at depth 5. |
-| Press, mixer, wash, blast | Back to front at right 1, height 1. Supply at depth 4 → funnel → Depot or Basin → funnel → collection at depth 0. |
+| Mixer, wash, blast | Back to front at right 1, height 1. Supply at depth 4 → funnel → Depot or Basin → funnel → collection at depth 0. |
 
 **Ship before finishing the gable.** On the mill, these four additions already move flour. Set the filter, put one wheat in the inlet and check the collection barrel. A delivery at this point proves the line works. To earn Tier III you still need the other 52 blocks and a running drive.
 
@@ -174,7 +196,9 @@ Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate
 
 Open the output funnel with an empty hand. Drag **only the finished item** from JEI into a ghost slot. An empty filter can pull raw materials out early. Use **First match**, one item per turn and **Always** on both funnels. Leave the inlet filter empty. Clear old stock before enclosing the Depot. Collect any seeds in the Millstone. If you have already fitted the funnels, empty the supply barrel, temporarily filter the outlet to the stranded item, and restore the product filter after collection. Put ingredients in the **supply barrel**.
 
-| Workshop | Example batch | Output filter | Expected delivery |
+For the press rows, choose the job through **Service** from II onward. Collect sheets beside the Depot and compacted blocks in the left street barrel.
+
+| Workshop | Example batch | Job or output filter | Expected delivery |
 | --- | --- | --- | --- |
 | Mill | 1 wheat | Wheat Flour | 1–3 flour. Collect any seeds separately. |
 | Press over Depot | 1 copper ingot | Copper Sheet | 1 sheet |
@@ -193,6 +217,8 @@ For boards from a fresh log, collect it after stripping, change the filter and f
 
 ### Make an Order Ledger from the collection barrel
 
+The next two trials used the earlier funnel press. On the conduit layout choose **Brass Sheets** and collect from the shared sheet barrel. The original barrel coordinates and funnel settings below apply only to that earlier layout.
+
 After **Finish**, empty the Tier III Pressing House’s front barrel. Keep the Depot, both funnels and the drive. Leave the doorway and the space in front of the collection barrel clear.
 
 1. Facing in from the street, place a Project Table at `(−1,1,−1)` and an Artisan Golem at `(0,1,−1)`, one step out and one left of the collection barrel. The Artisan can [reach](golem-reach.md) that barrel diagonally. Keep other supplies out of reach.
@@ -203,6 +229,8 @@ After **Finish**, empty the Tier III Pressing House’s front barrel. Keep the D
 The second ingot can wait inside the inlet funnel. The Artisan takes each sheet from the front barrel, so it may look empty. Hover the worker’s status right away for **Last direct pickup · Brass Sheet from Barrel**. Look for one Order Ledger in the drawer. Restore **Copper Sheet** on the outlet before pressing copper again.
 
 ### Supply the press from a Mixing House
+
+This continuation uses the earlier funnel press. The current shared sheet barrel sits beside the Depot, so the four-block route below no longer reaches it.
 
 To make the two Brass Ingots on site, put the Mixing House directly behind the Pressing House. Face both the same way, with the mixer’s starting corner **nine blocks back** from the press’s. Finish both Tier III upgrades and clear the lines. Keep both water drives and the ledger setup above. Leave the press supply barrel empty.
 
@@ -263,7 +291,7 @@ Put **two andesite** in the mixer’s rear barrel. Feed loose **Washed Iron Grai
 
 ### Fit the next pair
 
-Start with whichever job you want. A sawmill can supply a press, and a mill can supply a wash house. Keep the original line on water power with both funnels enabled. Open upgrades on the finished workshop’s original machine. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.
+Use a Tier III or later shop with two installed Precision Funnels. A sawmill can supply a mixer, and a mill can supply a wash house. Keep the original line on water power with both funnels enabled. Open upgrades on the finished workshop’s original machine. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.
 
 | Parts for two Precision Funnels | Workshop fitting | Ordinary crafting |
 | --- | ---: | ---: |
@@ -272,7 +300,7 @@ Start with whichever job you want. A sawmill can supply a press, and a mill can 
 | Comparators | 2 | 2 |
 | Additional Electron Tubes | 0 | 4 |
 
-**Press your own sheets.** At a finished Tier III Pressing House, keep **Brass Sheet** as the only outlet sample and leave the inlet unfiltered. Feed two Brass Ingots into the rear barrel. **Shift-click both sheets out of the front barrel.** The guide can’t spend them there. Open upgrades on the press. On the **Tier 4 Press shop** preview, choose **How to → Fit 2 funnels**. You can keep shipping Brass Sheets without starting the upgrade.
+**Pressing House.** Its conduits cannot serve as funnel templates. Choose **Brass Sheets** and collect the sheets from the barrel beside the Depot. Bring them to a workshop with an installed funnel pair to use the fitting discount.
 
 The installed ports act as templates. Their filters, contents and both barrels stay in place. You can use this option again at IV and V. If redstone pauses a port, enable it first. You can always use the ordinary recipe away from a village.
 
@@ -351,7 +379,7 @@ Both grow down the same vertical line at **right 1, depth 6**. The wash house bu
 
 ### Press, mixer and saw crews
 
-The [Clockworks trials](evidence/press-clockworks-784/README.md) show what happens if the first mechanism turns into salvage. Keep the original bench and try another kit. A working Tier V crew can complete more attempts in the same time. Each kit still has the same chance of returning a mechanism.
+The [earlier Clockworks trials](evidence/press-clockworks-784/README.md) show what happens if the first attempt returns salvage. On the current [three-hand bench](workshop-clockmaker.md), collect salvage at the rear and stock another kit in the middle barrel. A working Tier V crew can complete more attempts in the same time. Each kit still has the same chance of returning a mechanism.
 
 Build a Project Table at `(0,1,6)`. Face the first worker toward it from `(0,1,7)` with its drive at `(0,1,8)`. At V, put the second worker at `(-1,1,6)` facing right into the same table. Its drive goes at `(-2,1,6)`. Supply the table's drawer, leave output space and choose an order for each worker. Drag a target from JEI onto the worker and use the arrows to pick the recipe.
 

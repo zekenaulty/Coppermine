@@ -1,7 +1,6 @@
 package dev.zythis.coppermine;
 
 import com.simibubi.create.AllBlocks;
-import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -17,11 +16,15 @@ final class WorkshopInstructions {
         boolean press = family == VillageBlueprint.PRESS_HOUSE;
         if (!press && family != VillageBlueprint.MIX_HOUSE) return "";
         var basin = lot.local(1, 1, 2);
+        if (press) {
+            var second = lot.local(-1, 1, 2);
+            if (level.isLoaded(second) && AllBlocks.BASIN.has(level.getBlockState(second))) basin = second;
+        }
         if (!level.isLoaded(basin) || !AllBlocks.BASIN.has(level.getBlockState(basin))) return "";
         var id = press ? Copperline.id("compacting/netherrack") : ResourceLocation.parse("create:mixing/brass_ingot");
         var example = level.getRecipeManager().byKey(id).orElse(null);
         if (example == null || !(example.value() instanceof StandardProcessingRecipe<?> recipe)) return "";
-        var heat = BasinBlockEntity.getHeatLevelOf(level.getBlockState(basin.below()));
+        var heat = WorkshopHeat.below(level, basin);
         String product = press ? "Netherrack with Coal Dust" : "Brass";
         return "Front Basin · " + product + (recipe.getRequiredHeat().testBlazeBurner(heat)
             ? " has enough heat." : " needs " + WorkshopHeat.requirement(recipe.getRequiredHeat())
@@ -40,7 +43,7 @@ final class WorkshopInstructions {
         drive(out, family);
         if (plan.stage() >= 3) {
             add(out, "Island counts local blocks. Choose Style for the illustrated roof. A solid block fits a stair slot.");
-            if (plan.stage() == 3) {
+            if (plan.stage() == 3 && family != VillageBlueprint.PRESS_HOUSE) {
                 add(out, "At 180 village reputation, finish the Public receiving depot for both Precision Funnels. An automatic shop can fit the next pair.");
                 add(out, "Rinse 64 sand or 128 cobblestone by hand with a Copper Mesh on Normal. Turn 32 Luminous Grit into eight dust, then two Glowstone.");
                 if (family == VillageBlueprint.MILL_HOUSE) {
@@ -48,17 +51,17 @@ final class WorkshopInstructions {
                     add(out, "Mill 48 dirt for 96 Clay Dust. Pack 24 clay balls, fire them and craft the six brick blocks.");
                     add(out, "Flour can ship before the gable is finished. Complete the roof. Keep your stock in place.");
                 }
-                if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.BLAST_HOUSE)
+                if (family == VillageBlueprint.BLAST_HOUSE)
                     add(out, "Press two stone and one gravel in an unheated Basin. Stonecut the Cobbled Deepslate into bricks or tiles. Ada sells it at Mining 3.");
             }
         }
         if (plan.stage() >= 4) {
-            add(out, "For the next shop, keep this automatic line running. Choose Fit 2 funnels here to see the cost before paying.");
+            if (family != VillageBlueprint.PRESS_HOUSE)
+                add(out, "For the next shop, keep this automatic line running. Choose Fit 2 funnels here to see the cost before paying.");
             add(out, "Use a sealed mill, or connect a shared compact mill with a Shaft or horizontal Gearbox. Count the load before connecting.");
             add(out, "To learn compact drives, turn a gauge at 256 RPM with four water wheels. Crouch-use copper on the gauge.");
         }
-        if (family == VillageBlueprint.PRESS_HOUSE && plan.stage() >= 3)
-            add(out, "Choose Clockmaker to build a side bench for the first Precision Mechanism. The Assembly Golem needs one for its arm.");
+        if (family == VillageBlueprint.PRESS_HOUSE) pressing(out, plan.stage());
         if (plan.stage() == 5) add(out, benefit(family));
         if (family == VillageBlueprint.WASH_HOUSE && plan.stage() == 5) catches(out);
         if (family == VillageBlueprint.BLAST_HOUSE)
@@ -68,8 +71,12 @@ final class WorkshopInstructions {
         if (family == VillageBlueprint.WASH_HOUSE)
             add(out, "Keep the wash water, both dams and the stone stop in place.");
         switch (plan.stage()) {
-            case 2 -> water(out, family, plan.floorMill());
-            case 3 -> shipping(out, family);
+            case 2 -> {
+                if (family != VillageBlueprint.PRESS_HOUSE) water(out, family, plan.floorMill());
+            }
+            case 3 -> {
+                if (family != VillageBlueprint.PRESS_HOUSE) shipping(out, family);
+            }
             case 4, 5 -> {
                 boolean top = plan.stage() == 5;
                 switch (family) {
@@ -90,7 +97,8 @@ final class WorkshopInstructions {
         var family = plan.family();
         add(out, benefit(family));
         drive(out, family);
-        add(out, "Choose Fit 2 funnels for another workshop. Keep the original line running with both funnels enabled.");
+        if (family == VillageBlueprint.PRESS_HOUSE) pressing(out, plan.stage());
+        else add(out, "Choose Fit 2 funnels for another workshop. Keep the original line running with both funnels enabled.");
         add(out, "Keep the drive and original machine running. A stopped or incomplete workshop keeps its tier. Restore the line to regain the benefit.");
         add(out, "Check the layer map for missing parts. The repair list credits both local materials and the illustrated design.");
         add(out, "For shared power, fit a Shaft or horizontal Gearbox in a rear drive socket. Connect to a turning compact mill. Leave headroom for the load.");
@@ -100,8 +108,6 @@ final class WorkshopInstructions {
                 if (family == VillageBlueprint.MIX_HOUSE) MixingHouseOrders.append(out, plan.stage());
                 if (family == VillageBlueprint.SAWMILL)
                     add(out, "Set the Artisan to Continuous for stock. At 256 RPM it needs 6,144 SU. Use an Industrial Compact drive or a shared mill with room.");
-                if (family == VillageBlueprint.PRESS_HOUSE)
-                    add(out, "Open Clockmaker for the optional manual bench. It stays independent of crew orders.");
             }
             default -> {
                 if (family == VillageBlueprint.BLAST_HOUSE) {
@@ -215,15 +221,26 @@ final class WorkshopInstructions {
         }
     }
 
-    private static boolean processChoices(ListTag out, VillageBlueprint family) {
-        if (family == VillageBlueprint.PRESS_HOUSE) {
-            add(out, "Fit a Depot or Basin two blocks below the Press. Leave one air gap.");
-            add(out, "A Depot on an ordinary floor turns 1 Copper Ingot into a Copper Sheet.");
-            add(out, "A cold Basin makes Cobbled Deepslate from 2 Stone and 1 Gravel. Extra stone can make bricks.");
-            add(out, "For 2 Netherrack, use 2 Cobblestone, 1 Redstone Dust and 1 Coal Dust. Supply Kindled heat under the Basin.");
-            add(out, "Replace only the floor below the Basin with a Solar Heat Receiver, Solar Hearth or captured Blaze Burner. Leave access below for fuel.");
-            return true;
+    private static void pressing(ListTag out, int stage) {
+        if (stage == 2) {
+            add(out, "Remove the crank. Keep the Depot on the right. Move any starter Basin and its heater to the left and restore the Depot floor.");
+            add(out, "Run the wheel through two small cogs. Continue the shaft through both heads. Leave one air gap above each work surface.");
         }
+        add(out, "Choose the job at the plaque. Follow the plans one connection at a time. Use the plaque for hidden connections.");
+        add(out, "For sheets, stock matching ingots beside the Depot. Collect in that same barrel.");
+        add(out, "For blocks, stock the rear barrel on the left. Collect at the street. Check the Basin filter before filling.");
+        add(out, "For Cobbled Deepslate use 2 Stone and 1 Gravel. For 2 Netherrack use 2 Cobblestone, 1 Redstone Dust and 1 Coal Dust.");
+        add(out, "Only Netherrack needs Kindled heat here. Use a Solar Hearth, powered Solar Heat Receiver or fueled Blaze Burner under the Basin.");
+        if (stage >= 3) {
+            add(out, "For 8 conduits check the pinned order. Put 4 Copper Ingots by the Depot on Normal or 2 on other profiles.");
+            add(out, "Put the other ingredients in the front Project Table drawers. Leave the grid clear. Collect in the top barrel.");
+        }
+        add(out, "Empty the working line before changing orders. Check power and room for results. Repair individual connections at the plaque.");
+        add(out, "Optional Clockmaker at the right rear. For two attempts stock 2 Golden Sheets and 10 each of small cogs, large cogs and Iron Nuggets.");
+        add(out, "Collect mechanisms and salvage at the far end. The bench runs independently of crew orders.");
+    }
+
+    private static boolean processChoices(ListTag out, VillageBlueprint family) {
         if (family == VillageBlueprint.MIX_HOUSE) {
             add(out, "For 2 Dirt, use 1 Sand, 1 Gravel and 1 Clay Ball.");
             add(out, "For 2 Brass Ingots, use 1 Copper Ingot and 1 Zinc Ingot.");

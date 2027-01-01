@@ -38,14 +38,14 @@ public final class WorkshopClockmakerGameTests {
             h.assertTrue(WorkshopClockmaker.ready(h.getLevel(), lot), "waiting for " + lot.forward() + " bench at " + hand.getSpeed());
             var net = hand.getOrCreateNetwork();
             if (h.getLevel().getBlockEntity(lot.local(5, 2, 2)) instanceof CompactWaterMillEntity mill)
-                h.assertTrue(mill.selectedRpm() == 16 && Math.abs(hand.getSpeed()) == 64
-                    && net.calculateCapacity() == mill.availableBudget() && net.calculateStress() == 512,
-                    "expected a 32 RPM press and 64 RPM hand on the same drive");
-            else h.assertTrue(net.calculateCapacity() == 256 && net.calculateStress() == 128, "expected 128 SU of 256");
+                h.assertTrue(mill.selectedRpm() == 16 && Math.abs(hand.getSpeed()) == 32
+                    && net.calculateCapacity() == mill.availableBudget() && net.calculateStress() == 896,
+                    "expected two 32 RPM presses and three 32 RPM hands on the same drive");
+            else h.assertTrue(net.calculateCapacity() == 256 && net.calculateStress() == 224, "expected 224 SU of 256");
         }
 
         void pause(boolean pause) {
-            var pos = lot.local(3, 3, 6);
+            var pos = lot.local(4, 3, 4);
             var state = h.getLevel().getBlockState(pos);
             if (state.getValue(LeverBlock.POWERED) != pause)
                 ((LeverBlock) state.getBlock()).pull(state, h.getLevel(), pos, player);
@@ -76,6 +76,19 @@ public final class WorkshopClockmakerGameTests {
         }
     }
 
+    /** Set only the paid shaft couplings. These tests exercise the manual reach and wrong-part controls. */
+    static void couple(GameTestHelper h, WorkshopLot lot) {
+        var level = h.getLevel();
+        var targets = ClockmakerLine.targets(level, lot);
+        h.assertTrue(targets.size() == 8, "missing Clockmaker targets");
+        for (var t : targets) {
+            var pipe = (CopperlineConduitEntity) level.getBlockEntity(t.pos());
+            var shaft = ClockmakerLine.shafts(lot, t.key());
+            for (var face : Direction.values()) if (pipe.shaftCoupled(face) != shaft.contains(face))
+                h.assertTrue(pipe.toggleShaft(face, false), "shaft refused at " + t.key());
+        }
+    }
+
     private static Bench build(GameTestHelper h, int x, int z, Direction facing) {
         var level = h.getLevel();
         var lot = WorkshopLot.of(PRESS, h.absolutePos(new BlockPos(x, 1, z)), facing);
@@ -89,13 +102,14 @@ public final class WorkshopClockmakerGameTests {
             h.assertTrue(lot.bounds().isInside(at) && level.isEmptyBlock(at), "bench would overwrite " + at);
             if (!cell.sample().isAir()) level.setBlockAndUpdate(at, cell.sample());
         }
-        var player = IntegratedKilnGameTests.actor(h, lot.local(4, 1, 6));
+        couple(h, lot);
+        var player = IntegratedKilnGameTests.actor(h, lot.local(4, 1, 4));
         player.setGameMode(GameType.SURVIVAL);
         player.setShiftKeyDown(false);
-        player.setPos(Vec3.atBottomCenterOf(lot.local(4, 1, 5)));
+        player.setPos(Vec3.atBottomCenterOf(lot.local(4, 1, 4)));
         return new Bench(h, lot, player,
-            (DeployerBlockEntity) level.getBlockEntity(lot.local(4, 3, 6)),
-            (DepotBlockEntity) level.getBlockEntity(lot.local(4, 1, 6)),
+            (DeployerBlockEntity) level.getBlockEntity(lot.local(5, 3, 4)),
+            (DepotBlockEntity) level.getBlockEntity(lot.local(5, 1, 4)),
             (DepotBlockEntity) level.getBlockEntity(lot.local(1, 1, 2)));
     }
 
@@ -140,11 +154,7 @@ public final class WorkshopClockmakerGameTests {
             h.assertTrue(mill.setSelectedRpm(16), "cannot set bench motor");
             var gear = CompoundGearboxContent.TIERS.getFirst().get().defaultBlockState();
             h.getLevel().setBlockAndUpdate(lot.local(4, 2, 2), gear.setValue(BlockStateProperties.FACING, high));
-            h.getLevel().setBlockAndUpdate(lot.local(6, 2, 4), gear.setValue(BlockStateProperties.FACING, lot.forward()));
-            h.getLevel().setBlockAndUpdate(lot.local(6, 2, 2), ShiftTransmissionContent.GEARBOX.get()
-                .defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
-            h.getLevel().setBlockAndUpdate(lot.local(6, 2, 5), ShiftTransmissionContent.INVERTED_GEARBOX.get()
-                .defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
+            h.getLevel().setBlockAndUpdate(lot.local(6, 3, 3), gear.setValue(BlockStateProperties.FACING, lot.forward()));
         }
         var sequence = h.startSequence()
             .thenWaitUntil(() -> shops.forEach(Bench::running))
@@ -179,7 +189,7 @@ public final class WorkshopClockmakerGameTests {
                 .thenWaitUntil(() -> h.assertTrue(press.getSpeed() == 0, "shaft removal"))
                 .thenExecute(() -> level.setBlockAndUpdate(shaft, CompoundGearboxContent.TIERS.getFirst().get()
                     .defaultBlockState().setValue(BlockStateProperties.FACING, Direction.WEST)))
-                .thenWaitUntil(() -> h.assertTrue(Math.abs(press.getSpeed()) == 8 && Math.abs(b.hand.getSpeed()) == 64,
+                .thenWaitUntil(() -> h.assertTrue(Math.abs(press.getSpeed()) == 8 && Math.abs(b.hand.getSpeed()) == 32,
                     "press and hand must both be turning"))
                 .thenExecute(() -> {
                     String problem = WorkshopClockmaker.issue(level, b.lot);
@@ -194,7 +204,11 @@ public final class WorkshopClockmakerGameTests {
     public static void wrongPartPauseAndDisconnectedBranchKeepTheWork(GameTestHelper h) {
         var b = build(h, 11, 12, Direction.EAST);
         var level = h.getLevel();
-        var shaft = b.lot.local(6, 2, 4);
+        // An optional player switch on the aisle-side post can pause the first hand.
+        level.setBlockAndUpdate(b.lot.local(4, 3, 4), Blocks.LEVER.defaultBlockState()
+            .setValue(BlockStateProperties.ATTACH_FACE, net.minecraft.world.level.block.state.properties.AttachFace.WALL)
+            .setValue(BlockStateProperties.HORIZONTAL_FACING, b.lot.forward()));
+        var shaft = b.lot.local(6, 3, 3);
         var original = level.getBlockState(shaft);
         var recipe = SequencedAssemblyHelper.findRecipesForProduct(level, AllItems.PRECISION_MECHANISM.get()).getFirst();
         h.startSequence().thenWaitUntil(b::running)

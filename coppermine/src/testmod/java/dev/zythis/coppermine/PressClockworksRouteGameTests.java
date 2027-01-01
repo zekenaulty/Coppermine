@@ -28,7 +28,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.slf4j.Logger;
 
 /** Staged building materials, live machine steps, no gift of a mechanism or seeded result. */
@@ -92,18 +91,18 @@ public final class PressClockworksRouteGameTests {
         var shop = new PressClockworksGameTests.Shop(h, new BlockPos(12, 2, 16), Direction.NORTH);
         var level = h.getLevel();
         var lot = shop.lot;
-        var surface = lot.local(1, 1, 2);
-        // Q is the player's choice. Set the empty Depot aside, keep the actual press.
-        h.assertTrue(shop.at(1, 1, 2) instanceof DepotBlockEntity depot && depot.getHeldItem().isEmpty(), "empty Depot");
-        var original = level.getBlockState(surface);
-        level.setBlockAndUpdate(surface, AllBlocks.BASIN.getDefaultState());
-        var basin = (BasinBlockEntity) shop.at(1, 1, 2);
+        var original = shop.at(1, 1, 2);
+        h.assertTrue(original instanceof DepotBlockEntity depot && depot.getHeldItem().isEmpty(), "empty Depot");
         shop.grow(2);
+        var basin = (BasinBlockEntity) shop.at(-1, 1, 2);
+        var cold = PressingHouseGameTests.job(level, lot, 2, "deepslate");
+        basin.getFilter().setFilter(PressingHouseJobs.basinProduct(cold.key()));
+        cold.targets().forEach(target -> PressingHouseGameTests.configure(level, target));
         var wheel = shop.at(5, 2, 2);
         var builder = IntegratedKilnGameTests.actor(h, lot.local(4, 1, 6));
         builder.setGameMode(GameType.SURVIVAL);
         builder.setShiftKeyDown(false);
-        builder.setPos(Vec3.atBottomCenterOf(lot.local(4, 1, 5)));
+        builder.setPos(Vec3.atBottomCenterOf(lot.local(4, 1, 4)));
         var recipe = SequencedAssemblyHelper.findRecipesForProduct(level, AllItems.PRECISION_MECHANISM.get()).getFirst();
         class Trial {
             long start;
@@ -135,29 +134,32 @@ public final class PressClockworksRouteGameTests {
             }
             void intact() {
                 shop.ready();
-                h.assertTrue(shop.at(5, 2, 2) == wheel && hand == shop.at(4, 3, 6) && bench == shop.at(4, 1, 6)
+                h.assertTrue(shop.at(5, 2, 2) == wheel && hand == shop.at(5, 3, 4) && bench == shop.at(5, 1, 4)
                     && WorkshopClockmaker.ready(level, lot), "lost the wheel or bench");
             }
         }
         var t = new Trial();
         var seq = h.startSequence().thenWaitUntil(shop::ready).thenExecute(() -> {
             t.arm();
-            for (var stack : List.of(new ItemStack(Items.STONE, 2), new ItemStack(Items.GRAVEL)))
-                h.assertTrue(ItemHandlerHelper.insertItemStacked(basin.getInputInventory(), stack, false).isEmpty(), "charge");
-        }).thenWaitUntil(() -> h.assertTrue(!basin.getOutputInventory().isEmpty(), "waiting for cobbled deepslate"))
+            var stock = (BarrelBlockEntity) shop.at(-1, 1, 4);
+            stock.setItem(0, new ItemStack(Items.STONE, 2));
+            stock.setItem(1, new ItemStack(Items.GRAVEL));
+        }).thenWaitUntil(() -> h.assertTrue(((BarrelBlockEntity) shop.at(-1, 1, 0))
+              .countItem(Items.COBBLED_DEEPSLATE) == 1, "waiting for cobbled deepslate"))
           .thenExecute(() -> {
-              var stone = basin.getOutputInventory().extractItem(0, 64, false);
-              h.assertTrue(stone.is(Items.COBBLED_DEEPSLATE) && stone.getCount() == 1
-                  && basin.getInputInventory().isEmpty() && basin.getOutputInventory().isEmpty(), "surface still occupied");
+              h.assertTrue(original == shop.at(1, 1, 2) && basin.getInputInventory().isEmpty()
+                  && basin.getOutputInventory().isEmpty(), "lost the Depot or left work in the Basin");
               t.finish();
               t.log("Basin");
-              level.setBlockAndUpdate(surface, original);
-              var paid = deployer(level);
+              var paid = List.of(deployer(level), deployer(level), deployer(level));
               shop.fit(WorkshopClockmaker.plan());
-              t.hand = (DeployerBlockEntity) shop.at(4, 3, 6);
-              t.bench = (DepotBlockEntity) shop.at(4, 1, 6);
-              h.assertTrue(paid.is(t.hand.getBlockState().getBlock().asItem()), "wrong bench");
-              paid.shrink(1);
+              WorkshopClockmakerGameTests.couple(h, lot);
+              t.hand = (DeployerBlockEntity) shop.at(5, 3, 4);
+              t.bench = (DepotBlockEntity) shop.at(5, 1, 4);
+              for (int i = 0; i < 3; i++) {
+                  h.assertTrue(paid.get(i).is(shop.at(5, 3, 4 + i).getBlockState().getBlock().asItem()), "wrong hand");
+                  paid.get(i).shrink(1);
+              }
           }).thenWaitUntil(t::intact).thenExecute(() -> {
               t.start = h.getTick();
               ((DepotBlockEntity) shop.at(1, 1, 2)).setHeldItem(new ItemStack(Items.GOLD_INGOT));
@@ -187,21 +189,30 @@ public final class PressClockworksRouteGameTests {
                 h.assertTrue(t.first.isEmpty(), "mechanism reused");
             }
             shop.grow(3);
-            var exit = (PrecisionExtractorEntity) level.getBlockEntity(WorkshopBays.output(VillageBlueprint.PRESS_HOUSE).at(lot));
-            exit.policy.ghosts[0] = AllItems.COPPER_SHEET.asStack();
-            exit.changed();
-        }).thenWaitUntil(t::intact).thenExecute(() -> {
+            PressingHouseGameTests.job(level, lot, 3, "copper_sheet").targets()
+                .forEach(target -> PressingHouseGameTests.configure(level, target));
+        }).thenWaitUntil(() -> {
+            t.intact();
+            var issue = WorkshopTrial.check(level, lot, shop.plan, true);
+            h.assertTrue(issue.isEmpty(), issue);
+        }).thenExecute(() -> {
             t.arm();
-            ((BarrelBlockEntity) shop.at(1, 1, 4)).setItem(0, new ItemStack(Items.COPPER_INGOT));
-        }).thenWaitUntil(() -> h.assertTrue(((BarrelBlockEntity) shop.at(1, 1, 0)).countItem(AllItems.COPPER_SHEET.get()) == 1,
+            ((BarrelBlockEntity) shop.at(2, 1, 2)).setItem(0, new ItemStack(Items.COPPER_INGOT));
+        }).thenWaitUntil(() -> h.assertTrue(((BarrelBlockEntity) shop.at(2, 1, 2)).countItem(AllItems.COPPER_SHEET.get()) == 1,
             "missing front delivery"))
-          .thenExecute(() -> {
+          .thenWaitUntil(() -> {
+              var waiting = WorkshopTrial.remaining(level, lot, shop.plan, t.ticket);
+              h.assertTrue(waiting.isEmpty(), waiting);
+          }).thenExecute(() -> {
               t.finish();
               t.log("barrel");
               shop.grow(4);
               t.table = (ProjectTableEntity) shop.at(0, 1, 6);
               t.rear = (ProcessGolemEntity) shop.at(0, 1, 7);
-          }).thenWaitUntil(t::intact).thenExecute(() -> {
+          }).thenWaitUntil(() -> {
+              t.intact();
+              h.assertTrue(t.rear != null && t.table != null, "IV dock missing");
+          }).thenExecute(() -> {
               t.arm();
               t.rear.select(AllItems.GOLDEN_SHEET.asStack(), null);
               AdvancedWorksGameTests.put(t.table, "minecraft:gold_ingot", 1);
@@ -217,7 +228,7 @@ public final class PressClockworksRouteGameTests {
           }).thenWaitUntil(t::intact).thenExecute(() -> {
               h.assertTrue(shop.at(0, 1, 7) == t.rear && shop.at(0, 1, 6) == t.table
                   && t.table.countItem(AllItems.GOLDEN_SHEET.get()) == 1 && t.rear.batches() == 1
-                  && ((BarrelBlockEntity) shop.at(1, 1, 0)).countItem(AllItems.COPPER_SHEET.get()) == 1,
+                  && ((BarrelBlockEntity) shop.at(2, 1, 2)).countItem(AllItems.COPPER_SHEET.get()) == 1,
                   "lost a worker, paid sheet or shipment");
               if (shop.plan.stage() == 4) {
                   h.assertTrue(!t.first.isEmpty() && !t.first.is(AllItems.PRECISION_MECHANISM.get())

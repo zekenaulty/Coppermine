@@ -60,51 +60,51 @@ public final class WorkshopStreetGameTests {
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 300)
     public static void fittingNamesTheStoppedPortsAndTheirSignalPolarity(GameTestHelper h) {
         var level = h.getLevel();
-        var family = VillageBlueprint.PRESS_HOUSE;
+        var family = VillageBlueprint.MIX_HOUSE;
         var lot = WorkshopLot.of(family, h.absolutePos(new BlockPos(9, 1, 7)), Direction.SOUTH);
-        var press = install(h, lot, family, VillageBlueprint.DEPOT.reward.get(), AllItems.BRASS_SHEET.get());
-        h.startSequence().thenWaitUntil(() -> expectFitting(h, press, "")).thenExecute(() -> {
-            press.in.policy.redstone = ExtractionPolicy.Redstone.WITH_SIGNAL;
-            press.out.policy.redstone = ExtractionPolicy.Redstone.WITHOUT_SIGNAL;
-            expectFitting(h, press, "Feed funnel is waiting for a redstone signal.");
-            level.setBlockAndUpdate(press.out.getBlockPos().east(), Blocks.REDSTONE_TORCH.defaultBlockState());
-            expectFitting(h, press, "Feed funnel is waiting for a redstone signal. Output funnel is paused by a redstone signal.");
-            level.setBlockAndUpdate(press.in.getBlockPos().west(), Blocks.REDSTONE_TORCH.defaultBlockState());
-            expectFitting(h, press, "Output funnel is paused by a redstone signal.");
-            press.out.policy.redstone = ExtractionPolicy.Redstone.WITH_SIGNAL;
-            expectFitting(h, press, "");
+        var mixer = install(h, lot, family, VillageBlueprint.DEPOT.reward.get(), AllItems.BRASS_INGOT.get());
+        h.startSequence().thenWaitUntil(() -> expectFitting(h, mixer, "")).thenExecute(() -> {
+            mixer.in.policy.redstone = ExtractionPolicy.Redstone.WITH_SIGNAL;
+            mixer.out.policy.redstone = ExtractionPolicy.Redstone.WITHOUT_SIGNAL;
+            expectFitting(h, mixer, "Feed funnel is waiting for a redstone signal.");
+            level.setBlockAndUpdate(mixer.out.getBlockPos().east(), Blocks.REDSTONE_TORCH.defaultBlockState());
+            expectFitting(h, mixer, "Feed funnel is waiting for a redstone signal. Output funnel is paused by a redstone signal.");
+            level.setBlockAndUpdate(mixer.in.getBlockPos().west(), Blocks.REDSTONE_TORCH.defaultBlockState());
+            expectFitting(h, mixer, "Output funnel is paused by a redstone signal.");
+            mixer.out.policy.redstone = ExtractionPolicy.Redstone.WITH_SIGNAL;
+            expectFitting(h, mixer, "");
 
-            press.in.policy.redstone = ExtractionPolicy.Redstone.WITHOUT_SIGNAL;
+            mixer.in.policy.redstone = ExtractionPolicy.Redstone.WITHOUT_SIGNAL;
             var machine = (KineticBlockEntity) level.getBlockEntity(WorkshopPlan.anchor(lot, family));
             machine.setSpeed(0);
-            h.assertTrue(press.plan.ready(level, lot), "power fixture broke the structure");
-            expectFitting(h, press, "Restore the original automatic line and water power.");
+            h.assertTrue(mixer.plan.ready(level, lot), "power fixture broke the structure");
+            expectFitting(h, mixer, "Restore the original automatic line and water power.");
         }).thenSucceed();
     }
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 300)
     public static void fittingChecksPulseStateWithoutConsumingTheBatch(GameTestHelper h) {
         var level = h.getLevel();
-        var family = VillageBlueprint.PRESS_HOUSE;
+        var family = VillageBlueprint.MIX_HOUSE;
         var lot = WorkshopLot.of(family, h.absolutePos(new BlockPos(9, 1, 7)), Direction.SOUTH);
-        var press = install(h, lot, family, VillageBlueprint.DEPOT.reward.get(), AllItems.BRASS_SHEET.get());
-        var torch = press.in.getBlockPos().west();
-        h.startSequence().thenWaitUntil(() -> expectFitting(h, press, "")).thenExecute(() -> {
-            press.in.policy.redstone = ExtractionPolicy.Redstone.ONE_BATCH_PER_PULSE;
-            expectFitting(h, press, "Feed funnel is waiting for a pulse.");
+        var mixer = install(h, lot, family, VillageBlueprint.DEPOT.reward.get(), AllItems.BRASS_INGOT.get());
+        var torch = mixer.in.getBlockPos().west();
+        h.startSequence().thenWaitUntil(() -> expectFitting(h, mixer, "")).thenExecute(() -> {
+            mixer.in.policy.redstone = ExtractionPolicy.Redstone.ONE_BATCH_PER_PULSE;
+            expectFitting(h, mixer, "Feed funnel is waiting for a pulse.");
             level.setBlockAndUpdate(torch, Blocks.REDSTONE_TORCH.defaultBlockState());
         }).thenIdle(3).thenExecute(() -> level.removeBlock(torch, false)).thenIdle(2).thenExecute(() -> {
             // Empty supply leaves a pending pulse even after the signal falls.
-            press.out.policy.redstone = ExtractionPolicy.Redstone.ONE_BATCH_PER_PULSE;
-            expectFitting(h, press, "Output funnel is waiting for a pulse.");
-            press.out.buffer.add(new ItemStack(AllItems.BRASS_SHEET.get()));
-            expectFitting(h, press, "");
-            h.assertTrue(!level.hasNeighborSignal(press.in.getBlockPos()) && press.in.buffered() == 0
-                    && press.in.saveWithFullMetadata(level.registryAccess()).getBoolean("Pulse")
-                    && press.out.buffered() == 1, "fitting consumed the pending pulse or reserved sheet");
-            press.out.buffer.clear();
-            level.removeBlock(press.in.getBlockPos(), false);
-            expectFitting(h, press, "Restore the original automatic line and water power.");
+            mixer.out.policy.redstone = ExtractionPolicy.Redstone.ONE_BATCH_PER_PULSE;
+            expectFitting(h, mixer, "Output funnel is waiting for a pulse.");
+            mixer.out.buffer.add(new ItemStack(AllItems.BRASS_INGOT.get()));
+            expectFitting(h, mixer, "");
+            h.assertTrue(!level.hasNeighborSignal(mixer.in.getBlockPos()) && mixer.in.buffered() == 0
+                    && mixer.in.saveWithFullMetadata(level.registryAccess()).getBoolean("Pulse")
+                    && mixer.out.buffered() == 1, "fitting consumed the pending pulse or reserved sheet");
+            mixer.out.buffer.clear();
+            level.removeBlock(mixer.in.getBlockPos(), false);
+            expectFitting(h, mixer, "Restore the original automatic line and water power.");
         }).thenSucceed();
     }
 
@@ -164,12 +164,14 @@ public final class WorkshopStreetGameTests {
                     && filters.equals(saw.out.policy.save(level.registryAccess()))
                     && saw.goods.countItem(Items.STRIPPED_OAK_LOG) == 1, "altered payment, filter or stock");
             var pair = inventory.items.stream().filter(s -> s.is(PrecisionContent.FUNNEL_ITEM.get())).findFirst().orElseThrow();
-            second[0] = install(h, WorkshopLot.of(VillageBlueprint.PRESS_HOUSE, lot.ground().east(9), Direction.SOUTH),
-                VillageBlueprint.PRESS_HOUSE, pair, AllItems.COPPER_SHEET.get());
+            second[0] = install(h, WorkshopLot.of(VillageBlueprint.MIX_HOUSE, lot.ground().east(9), Direction.SOUTH),
+                VillageBlueprint.MIX_HOUSE, pair, Items.DIRT);
             saw.supply.setItem(0, new ItemStack(Items.OAK_LOG));
-            second[0].supply.setItem(0, new ItemStack(Items.COPPER_INGOT));
+            second[0].supply.setItem(0, new ItemStack(Items.SAND));
+            second[0].supply.setItem(1, new ItemStack(Items.GRAVEL));
+            second[0].supply.setItem(2, new ItemStack(Items.CLAY_BALL));
         }).thenWaitUntil(() -> h.assertTrue(saw.goods.countItem(Items.STRIPPED_OAK_LOG) == 2
-                && second[0].goods.countItem(AllItems.COPPER_SHEET.get()) == 1, "waiting for both workshops"))
+                && second[0].goods.countItem(Items.DIRT) == 2, "waiting for both workshops"))
         .thenExecute(() -> {
             h.assertTrue(saw.in == level.getBlockEntity(saw.in.getBlockPos()) && saw.out == level.getBlockEntity(saw.out.getBlockPos())
                     && WorkshopTrial.fittingIssue(level, lot, family).isEmpty()
