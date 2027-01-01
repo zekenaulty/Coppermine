@@ -62,12 +62,10 @@ public final class ConduitTurnProcessor extends StructureProcessor {
                 for (var name : faces.getAllKeys()) {
                     var face = Direction.byName(name);
                     var entry = faces.get(name);
-                    if (entry instanceof CompoundTag port) {
-                        var settings = port.copy();
-                        settings.remove(ConduitOrder.KEY);
-                        entry = settings;
-                    }
-                    if (entry != null) moved.put(face == null ? name : turn(face, mirror, rotation).getName(), entry.copy());
+                    if (entry == null) continue;
+                    var settings = entry.copy();
+                    if (settings instanceof CompoundTag port) port.remove(ConduitOrder.KEY);
+                    moved.put(face == null ? name : turn(face, mirror, rotation).getName(), settings);
                 }
                 turned.put(domain, moved);
             }

@@ -102,6 +102,7 @@ public final class ConduitPort {
     }
 
     public void reset() {
+        if (precisionBusy()) return;
         // Energy flows to every machine it touches, as before ports existed. Items, fluids and redstone start off.
         precision = ConduitPrecision.OFF;
         order = null;
@@ -205,6 +206,7 @@ public final class ConduitPort {
     }
 
     public void load(CompoundTag tag, HolderLookup.Provider r) {
+        if (precisionBusy()) return;
         reset();
         if (tag.contains("Insert")) insert = tag.getBoolean("Insert");
         extract = tag.getBoolean("Extract");
@@ -226,6 +228,14 @@ public final class ConduitPort {
         strong = tag.getBoolean("Strong");
         insertFilter.load(tag.getCompound("InsertFilter"), r);
         extractFilter.load(tag.getCompound("ExtractFilter"), r);
+    }
+
+    /** Only the owning block entity may replace traffic, and only from its own save. */
+    void restore(CompoundTag tag, HolderLookup.Provider r, boolean packet) {
+        order = null;
+        load(tag, r);
+        readTurns(tag);
+        if (!packet && order != null) order.read(tag, r);
     }
 
     public boolean isDefault(HolderLookup.Provider r) {

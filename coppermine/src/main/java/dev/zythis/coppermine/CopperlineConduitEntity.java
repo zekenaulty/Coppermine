@@ -849,9 +849,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
             for (var d : Direction.values()) {
                 var p = port(domain, d);
                 var t = faces.getCompound(d.getName());
-                p.load(t, registries);
-                p.readTurns(t);
-                if (!packet && p.order != null) p.order.read(t, registries);
+                p.restore(t, registries, packet);
             }
         }
         for (var faces : ports.values()) for (var entries : faces) entries.subList(1, entries.size()).clear();
@@ -864,9 +862,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
             for (var domain : PORTS) if (domain.getSerializedName().equals(t.getString("Domain"))) {
                 if (n != 0 && domain != ConduitDomain.ITEM && domain != ConduitDomain.FLUID) continue;
                 var p = rule(domain, arm, target, n);
-                p.load(t, registries);
-                p.readTurns(t);
-                if (!packet && p.order != null) p.order.read(t, registries);
+                p.restore(t, registries, packet);
             }
         }
         if (!tag.contains("Ports")) {

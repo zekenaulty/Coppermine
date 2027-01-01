@@ -18,6 +18,7 @@ final class ConduitOrder {
 
     enum Status {
         IDLE("Ready"), FILTER("Set an Allow list for the recipe"), SIGNAL("Waiting for signal"),
+        POWERED("Remove the signal to run"), PULSE("Waiting for a pulse"), PAUSED("Paused"),
         SHORT("Waiting for ingredients above reserve"), ROUTE("Check channel and receiver filter"),
         LOCKED("Reconnect the original receiver"), FULL("Make room at the receiver or check its cap"),
         COLLECTING("Collecting ingredients"), SENDING("Sending to the same receiver"), DONE("Order delivered");

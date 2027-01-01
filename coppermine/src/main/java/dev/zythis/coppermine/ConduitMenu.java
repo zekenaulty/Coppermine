@@ -63,7 +63,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
         if (!precisionAvailable()) return 0;
         var p = port();
         if (p.order == null) return 0;
-        if (!p.extract || conduit.isSideClosed(side())) return ConduitOrder.Status.values().length;
+        if (!p.extract || conduit.isSideClosed(side())) return ConduitOrder.Status.PAUSED.ordinal();
         return p.order.status.ordinal();
     }
 
@@ -203,7 +203,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
         }, registries, true);
         String where = ConduitClipboard.target(clip, side());
         String skipped = result.skippedRules() == 0 ? "" : " Left out " + result.skippedRules()
-            + " block-face rule" + (result.skippedRules() == 1 ? "" : "s") + ": no block beside it you may use.";
+            + " rule" + (result.skippedRules() == 1 ? "" : "s") + ": busy order, fitting or unavailable block.";
         sp.displayClientMessage(Component.literal(result.changed() == 0
             ? "Nothing to change: " + where + " already matches." + skipped
             : "Pasted " + ConduitClipboard.describe(clip) + " onto " + where + "." + skipped), true);

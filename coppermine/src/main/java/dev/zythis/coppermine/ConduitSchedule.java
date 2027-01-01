@@ -26,10 +26,12 @@ final class ConduitSchedule {
         Rule(ConduitPort port) { this.port = port; }
 
         boolean samePull(ConduitPort other) {
-            if (port.target != other.target || port.speed != other.speed || port.control != other.control) return false;
-            if ((port.control == ConduitPort.Control.WITH_SIGNAL || port.control == ConduitPort.Control.WITHOUT_SIGNAL)
-                    && port.signalChannel != other.signalChannel) return false;
-            if (!port.precision().equals(other.precision())) return false;
+            if (port.target != other.target || port.speed != other.speed || !port.precision().equals(other.precision())) return false;
+            if (!port.precision().pulse()) {
+                if (port.control != other.control) return false;
+                if ((port.control == ConduitPort.Control.WITH_SIGNAL || port.control == ConduitPort.Control.WITHOUT_SIGNAL)
+                        && port.signalChannel != other.signalChannel) return false;
+            }
             if (port.order != null) {
                 if (port.precision().pulse() && port.signalChannel != other.signalChannel) return false;
                 if (port.precision().mode() == ConduitPrecision.Mode.RECIPE_RATIO)
@@ -47,7 +49,13 @@ final class ConduitSchedule {
             if (routes != null && port.signalChannel >= 0 && (port.control == ConduitPort.Control.WITH_SIGNAL
                     || port.control == ConduitPort.Control.WITHOUT_SIGNAL)) routes.beforeWrite();
             boolean enabled = port.precision().pulse() ? port.order.busy() || port.order.pending : node.allows(level, port);
-            if (!enabled && port.order != null) port.order.status = ConduitOrder.Status.SIGNAL;
+            if (!enabled && port.order != null) {
+                port.order.status = port.precision().pulse() ? ConduitOrder.Status.PULSE : switch (port.control) {
+                    case WITHOUT_SIGNAL -> ConduitOrder.Status.POWERED;
+                    case NEVER -> ConduitOrder.Status.PAUSED;
+                    default -> ConduitOrder.Status.SIGNAL;
+                };
+            }
             // A previous attempt or signal notification can close the source during this pull.
             if (node.isRemoved() || node.isSideClosed(side) || !port.extract) return 0;
             ConduitObservation.Pulse pulse = null;
@@ -65,7 +73,8 @@ final class ConduitSchedule {
             }
             if (port.order != null) {
                 int moved = new ConduitOrderTransfer(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes).run();
-                for (var copy : copies) copy.order.pending = port.order.pending;
+                if (port.order != null && port.precision().pulse())
+                    for (var copy : copies) if (copy.order != null) copy.order.pending = port.order.pending;
                 return moved;
             }
             return switch (port.domain) {

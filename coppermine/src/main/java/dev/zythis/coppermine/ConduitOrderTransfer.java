@@ -27,7 +27,7 @@ final class ConduitOrderTransfer {
     private final int budget;
     private final long revision;
     private final Object topology;
-    private int taken, delivered, advance;
+    private int taken, delivered, advance, selectedSlot;
     private boolean available, found;
 
     ConduitOrderTransfer(ServerLevel level, CopperlineConduitEntity node, Direction arm, ConduitPort port,
@@ -54,9 +54,13 @@ final class ConduitOrderTransfer {
             boolean starting = order.parts.isEmpty();
             var parts = starting ? select() : order.parts;
             if (parts.isEmpty()) return 0;
+            available = true;
             if (observation != null) {
                 observation.stock = true;
-                observation.offered = Math.min(budget, parts.getFirst().remaining);
+                for (var part : parts) {
+                    observation.offered = Math.min(budget, observation.offered + part.remaining);
+                    if (!settings.waitForBatch()) break;
+                }
             }
             var destination = choose(parts);
             if (destination == null || !live()) return 0;
@@ -82,7 +86,7 @@ final class ConduitOrderTransfer {
         } finally {
             order.moving = false;
             if (observation != null) observation.finish(budget, delivered, available, found);
-            if (node.isRemoved() || level.getBlockEntity(pos) != node) order.release(level, pos);
+            if (level.hasChunkAt(pos) && level.getBlockEntity(pos) != node) order.release(level, pos);
             else if (taken + delivered > 0) {
                 node.setChanged();
                 if (delivered > 0) node.extracted(level, arm, port.itemInterval());
@@ -102,8 +106,6 @@ final class ConduitOrderTransfer {
     private static boolean same(ItemStack a, ItemStack b) {
         return !a.isEmpty() && !b.isEmpty() && ItemStack.isSameItemSameComponents(a, b);
     }
-
-    private int selectedSlot;
 
     private Deque<Part> select() {
         var parts = new ArrayDeque<Part>();
@@ -192,6 +194,11 @@ final class ConduitOrderTransfer {
             order.status = Status.LOCKED;
             for (var r : receivers) {
                 if (order.receiver.matches(r, port.extractChannel)) {
+                    if (!level.hasChunkAt(r.pos()) || ConduitItemRouting.resolve(level, r) == null) return null;
+                    if (parts.stream().anyMatch(p -> !r.port().insertFilter.test(p.sample))) {
+                        order.status = Status.ROUTE;
+                        return null;
+                    }
                     found = true;
                     return r;
                 }
@@ -203,17 +210,20 @@ final class ConduitOrderTransfer {
         for (var r : ConduitRoutes.order(receivers, v -> v.port().priority, port.cursor, port.roundRobin)) {
             rank = prior == r.port().priority ? rank + 1 : 1;
             prior = r.port().priority;
-            if (parts.stream().anyMatch(p -> !r.port().insertFilter.test(p.sample))) continue;
+            if (!live()) return null;
+            if (!level.hasChunkAt(r.pos()) || parts.stream().anyMatch(p -> !r.port().insertFilter.test(p.sample))) continue;
             var target = ConduitItemRouting.resolve(level, r);
             if (target == null) continue;
             found = true;
-            var first = parts.getFirst();
-            int n = room(target, first.sample, first.remaining);
-            if (n > 0 && ItemHandlerHelper.insertItemStacked(target.handler(), first.sample.copyWithCount(n), true).getCount() < n) {
-                advance = rank;
-                return r;
+            for (var part : parts) {
+                int n = room(target, part.sample, Math.min(part.remaining, budget));
+                if (n > 0 && ItemHandlerHelper.insertItemStacked(target.handler(), part.sample.copyWithCount(n), true).getCount() < n) {
+                    advance = rank;
+                    return r;
+                }
+                if (observation != null) observation.offer(r, n, 0, 0);
+                if (!settings.waitForBatch()) break;
             }
-            if (observation != null) observation.offer(r, n, 0, 0);
             order.status = Status.FULL;
         }
         return null;
@@ -258,8 +268,11 @@ final class ConduitOrderTransfer {
 
     private void dispatch(ConduitRoutes.Receiver receiver) {
         if (settings.waitForBatch() && order.parts.stream().anyMatch(part -> part.needed() > 0)) return;
-        while (!order.parts.isEmpty() && delivered < budget && live()) {
-            var part = order.parts.getFirst();
+        // A capped ingredient can need a different paid ingredient to start the machine and free space.
+        // Only a prepaid order can pass a blocked part. Streamed orders keep strict ingredient order.
+        var pending = order.parts.iterator();
+        while (pending.hasNext() && delivered < budget && live()) {
+            var part = pending.next();
             if (part.needed() > 0) return;
             if (!level.hasChunkAt(receiver.pos())) { order.status = Status.LOCKED; return; }
             var target = ConduitItemRouting.resolve(level, receiver);
@@ -267,7 +280,11 @@ final class ConduitOrderTransfer {
             int n = room(target, part.sample, Math.min(part.paid, budget - delivered));
             int accepted = n == 0 ? 0 : n - ItemHandlerHelper.insertItemStacked(target.handler(), part.sample.copyWithCount(n), true).getCount();
             order.status = Status.FULL;
-            if (accepted == 0 || !live()) return;
+            if (!live()) return;
+            if (accepted == 0) {
+                if (!settings.waitForBatch()) return;
+                continue;
+            }
             var rest = ItemHandlerHelper.insertItemStacked(target.handler(), part.sample.copyWithCount(accepted), false);
             int moved = accepted - rest.getCount();
             if (observation != null) observation.offer(receiver, n, accepted, moved);
@@ -275,7 +292,7 @@ final class ConduitOrderTransfer {
             delivered += moved;
             part.paid -= moved;
             part.remaining -= moved;
-            if (part.remaining == 0) order.parts.removeFirst();
+            if (part.remaining == 0) pending.remove();
             order.status = Status.SENDING;
             ConduitTraffic.moved(level, receiver.route(), arm, part.sample.getItem());
             if (moved < accepted || !settings.waitForBatch()) break;
