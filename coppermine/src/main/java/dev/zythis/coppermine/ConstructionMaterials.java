@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 
-/** Reprice the next missing masonry cell after every transfer. No speculative or durable unpaid orders. */
+/** Reprice the next missing cell after every transfer. No speculative or durable unpaid orders. */
 final class ConstructionMaterials {
     private ConstructionMaterials() {}
 
@@ -24,26 +24,28 @@ final class ConstructionMaterials {
     }
 
     /** One request from the validated shortage path. The worker owns paid outputs until drawer delivery. */
-    static String manufacture(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws, Site site,
-                              List<List<Item>> parts) {
+    static String manufacture(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws,
+                              ConstructionProduction.Request drawing) {
         var level = player.serverLevel();
-        if (!site.player().equals(player.getUUID()) || !site.dimension().equals(level.dimension().location())
-                || worker.getLevel() != level || worker.mobility.away() || worker.dispatchPaid()
-                || !ws.holdsWorkerLease(worker.workerId()) || !ws.workstationPos().equals(worker.locateCandidateWorkstationPos())
-                || worker.isPausedByRedstone() || worker.isOverStressed() || worker.workRpm() == 0
-                || !Blueprints.access(player, worker.getBlockPos(), true) || !Blueprints.access(player, ws.workstationPos(), true))
-            return "Check worker, station access and power";
-        var request = ConstructionProduction.next(level, ws, worker, IntegrationPlan.Mastery.earned(player), site, parts);
+        var request = drawing.quote(player, worker, ws);
         var step = request.step();
         if (step == null) return request.status();
+        var table = ws.drawer(level);
         if (step.kind() == WorkshopPlanner.Kind.SMELT) {
-            ws.requestIngredientSmelting(worker.workerId(), step.demand());
+            table.coordinator().requestBuilderHelp(worker, worker, drawing);
+            if (!ws.requestIngredientSmelting(worker.workerId(), step.demand())) {
+                table.coordinator().takeBuilderFiring(worker.workerId());
+                return request.status() + " · reconnect the refinery";
+            }
             return request.status() + " · check refinery heat and power";
         }
-        if (request.maker() != worker) return request.status() + " · waiting for partner";
+        if (request.maker() != worker) {
+            if (!Blueprints.access(player, request.maker().getBlockPos(), true)) return request.status() + " · check partner access";
+            table.coordinator().requestBuilderHelp(worker, request.maker(), drawing);
+            return request.status() + " · " + request.maker().getName().getString();
+        }
         if (step.kind() != WorkshopPlanner.Kind.CRAFT || step.producer().outputs().size() != 1)
             return request.status() + " · check processing equipment";
-        var table = ws.drawer(level);
         var tx = GolemSupplies.reservePlain(List.of(table), request.payment());
         if (tx == null || !tx.returnContainers() || !tx.commit()) return request.status() + " · check inputs and return space";
         worker.startMasonry(ws, step.producer());

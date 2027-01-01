@@ -12,7 +12,7 @@ import net.minecraft.world.item.crafting.Ingredient;
  * A charge never consumes raw stock that the same order needs unfired, and never outgrows what the order can use.
  */
 final class RequestedIngredientSmelting {
-    private record Demand(List<Ingredient> ingredients,long tick){}
+    private record Demand(List<Ingredient> ingredients, long tick, ConstructionProduction.Request drawing) {}
     record Charge(ItemStack input,KilnFanHeat.Job job){}
     private final AdvancedRefineryEntity host;
     private final Map<UUID,Demand> requests=new LinkedHashMap<>();
@@ -22,7 +22,8 @@ final class RequestedIngredientSmelting {
         if(ingredients.isEmpty()){requests.remove(worker);return false;}
         // The whole demand is needed to protect raw stock the order uses unfired. A planner demand never exceeds MAX_DEMAND.
         if(host.getLevel()==null||host.getLevel().isClientSide||host.isRemoved()||!host.holdsWorkerLease(worker)||ingredients.size()>WorkshopPlanner.MAX_DEMAND)return false;
-        requests.put(worker,new Demand(ingredients.stream().filter(in->!in.isEmpty()).toList(),host.getLevel().getGameTime()));return true;
+        requests.put(worker,new Demand(ingredients.stream().filter(in->!in.isEmpty()).toList(),host.getLevel().getGameTime(),
+                host.table().coordinator().takeBuilderFiring(worker)));return true;
     }
     void remove(UUID id){requests.remove(id);}
     void clear(){requests.clear();lastWorker=null;}
@@ -33,11 +34,22 @@ final class RequestedIngredientSmelting {
     List<Charge> batch(int slots,List<ItemStack> cooking){
         var level=host.getLevel();var table=host.table();long now=level.getGameTime();
         var bounded=new HashSet<UUID>();
+        var building = new HashMap<UUID, ConstructionProduction.Quote>();
         requests.entrySet().removeIf(e->{
             if(now-e.getValue().tick()>3)return true;
             var lease=host.activeWorkerLeases().stream().filter(l->l.workerId().equals(e.getKey())).findFirst().orElse(null);
             var g=lease==null?null:host.worker(level,lease);
             if(g==null||!g.beltMounted()&&!host.getBlockPos().equals(g.locateCandidateWorkstationPos())||g.isPausedByRedstone()||g.workRpm()==0||g.isOverStressed())return true;
+            var drawing = e.getValue().drawing();
+            if (drawing != null) {
+                if (!(g instanceof ArtisanGolemEntity builder)
+                        || !(level.getPlayerByUUID(drawing.site().player()) instanceof net.minecraft.server.level.ServerPlayer player))
+                    return true;
+                var quote = drawing.quote(player, builder, host);
+                if (quote.step() == null || quote.step().kind() != WorkshopPlanner.Kind.SMELT) return true;
+                building.put(g.workerId(), quote);
+                return false;
+            }
             var settings=g.productionSettings();
             if(g.stationJob()!=null&&g.stationJob().once()){
                 if(g.dispatchPaid()||!table.coordinator().valid(g.stationJob()))return true;
@@ -62,12 +74,30 @@ final class RequestedIngredientSmelting {
         int left=slots;
         for(int w=0;w<workers.size()&&left>0;w++){
             UUID worker=workers.get((start+w)%workers.size());var needs=requests.get(worker).ingredients();
+            var quote = building.get(worker);
+            if (quote != null) {
+                // An assigned drawing owes one priced conversion, regardless of the Artisan's
+                // saved personal repeat setting. A paid or shared kiln load gets first refusal.
+                var product = quote.step().product();
+                if (count(supply, product) > count(raws, product)) continue;
+                for (var raw : raws) {
+                    if (!raw.isComponentsPatchEmpty() || washFirst(raw) || !quote.payment().getFirst().test(raw)
+                            || count(supply, raw) <= 0) continue;
+                    var job = KilnFanHeat.find(level, raw);
+                    if (job == null || !job.recipe().equals(quote.step().recipe()) || !ItemStack.matches(job.output(), product)) continue;
+                    charges.add(new Charge(raw.copyWithCount(1), job));
+                    supply = fired(supply, raw, 1, job);
+                    left--;
+                    lastWorker = worker;
+                    break;
+                }
+                continue;
+            }
             for(var raw:raws){
                 if(left<=0)break;
                 int before=flow(needs,1,supply);if(before==needs.size())break;
-                var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(raw.getItem());
                 // Preserve the refinery's washing upgrade instead of firing dry piles for half the yield.
-                if(id.getNamespace().equals("coppermine")&&id.getPath().endsWith("_fines_pile"))continue;
+                if(washFirst(raw))continue;
                 int avail=count(supply,raw);if(avail<=0)continue;
                 var job=KilnFanHeat.find(level,raw);if(job==null||needs.stream().noneMatch(in->in.test(job.output())))continue;
                 // A conversion must improve the complete order. Raw inputs needed by that same order are protected.
@@ -79,6 +109,11 @@ final class RequestedIngredientSmelting {
             }
         }
         return charges;
+    }
+
+    static boolean washFirst(ItemStack stack) {
+        var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return id.getNamespace().equals("coppermine") && id.getPath().endsWith("_fines_pile");
     }
 
     /** Units of {@code raw} to fire: enough for the most complete crafts the stock allows, at least one. */

@@ -124,6 +124,169 @@ public final class ConstructionProductionGameTests {
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 400)
     public static void refineryPaysForShaftsAndCogOnce(GameTestHelper h) { automated(h, true); }
 
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 400)
+    public static void secondLotSeesPaidAlternativeAcrossReloadAndBlockedDelivery(GameTestHelper h) {
+        var level = h.getLevel();
+        var table = WorkshopPlanningGameTests.table(h, new BlockPos(5, 3, 3));
+        var first = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        var second = ArtisanGolemGameTests.artisan(h, table, Direction.WEST);
+        var player = VillageBoardGameTests.viewer(level, "SharedTimber");
+        var pos = table.getBlockPos();
+        player.setPos(pos.west().getCenter());
+        var a = new ConstructionSupply.Site(player.getUUID(), UUID.randomUUID(), level.dimension().location(), pos.north(2), Direction.NORTH);
+        var b = new ConstructionSupply.Site(player.getUUID(), UUID.randomUUID(), level.dimension().location(), pos.south(2), Direction.SOUTH);
+        var exact = new ConstructionProduction.Request(a, List.of(List.of(DARK_OAK_PLANKS)), (p,w,s) -> true);
+        var open = new ConstructionProduction.Request(b, List.of(List.of(SPRUCE_PLANKS, DARK_OAK_PLANKS)), (p,w,s) -> true);
+        var locked = new ConstructionProduction.Request(b, List.of(List.of(SPRUCE_PLANKS)), (p,w,s) -> true);
+        put(table, "minecraft:dark_oak_log", 1);
+        put(table, "minecraft:spruce_log", 1);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(table.holdsWorkerLease(first.workerId())
+                && table.holdsWorkerLease(second.workerId()) && first.workRpm() != 0 && second.workRpm() != 0, "drive"))
+            .thenExecute(() -> {
+                ConstructionMaterials.manufacture(player, first, table, exact);
+                var status = ConstructionMaterials.manufacture(player, second, table, open);
+                h.assertTrue(first.pendingUnits(new ItemStack(DARK_OAK_PLANKS)) == 4 && status.contains("paid")
+                    && table.countItem(SPRUCE_LOG) == 1 && !second.dispatchPaid(), "missed incoming alternative " + status);
+                h.assertTrue(locked.quote(player, second, table).step() != null, "incoming alternative overrode a locked finish");
+                var motor = first.getBlockPos().south();
+                level.removeBlock(motor, false);
+                first.loadCustomOnly(first.saveCustomOnly(level.registryAccess()), level.registryAccess());
+                for (int i = 0; i < table.drawerSlots(); i++) {
+                    int slot = ProjectTableEntity.GRID + i;
+                    if (!table.drawerPreview(slot).isEmpty()) continue;
+                    var filler = new ItemStack(BOOK, 64);
+                    filler.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Full " + i));
+                    table.setItem(slot, filler);
+                }
+                h.runAfterDelay(3, () -> RollCrusherGameTests.motor(level, motor, Direction.NORTH, 256));
+            }).thenWaitUntil(() -> h.assertTrue(first.status().contains("Output full"), first.status()))
+            .thenExecute(() -> {
+                var waiting = ConstructionMaterials.manufacture(player, second, table, open);
+                h.assertTrue(waiting.contains("paid") && table.countItem(SPRUCE_LOG) == 1
+                    && table.countItem(DARK_OAK_PLANKS) == 0 && !second.dispatchPaid(), waiting);
+                h.assertTrue(table.tryWithdrawMatching(s -> s.is(BOOK), 64).getCount() == 64, "need one free address");
+            }).thenWaitUntil(() -> h.assertTrue(table.countItem(DARK_OAK_PLANKS) == 4, first.status()))
+            .thenExecute(() -> {
+                ConstructionMaterials.manufacture(player, second, table, open);
+                h.assertTrue(first.batches() == 1 && second.batches() == 0 && !second.dispatchPaid()
+                    && table.countItem(SPRUCE_LOG) == 1 && table.countItem(DARK_OAK_LOG) == 0
+                    && table.countItem(DARK_OAK_PLANKS) == 4, "blocked or replayed work was lost or duplicated");
+            }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 500)
+    public static void upgradeGlassIsOneChargeDespiteContinuousSetting(GameTestHelper h) {
+        var level = h.getLevel();
+        var station = AdvancedWorksGameTests.plant(h, new BlockPos(4, 3, 4), 128);
+        station.refiningEnabled = station.cobbleEnabled = station.deepslateEnabled = false;
+        var table = station.table();
+        var builder = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        builder.configureProduction(new ProductionSettings(ProductionPolicy.CONTINUOUS, 1));
+        var owner = VillageBoardGameTests.viewer(level, "GlassOrder");
+        var ground = table.getBlockPos().east(2);
+        owner.setPos(ground.getCenter());
+        CommissionRewardGameTests.login(owner);
+        level.addNewPlayer(owner);
+        var lot = new ConstructionSupply.Site(owner.getUUID(), UUID.randomUUID(), level.dimension().location(), ground, Direction.EAST);
+        boolean[] current = {true};
+        var drawing = new ConstructionProduction.Request(lot, List.of(List.of(GLASS)), (p,w,s) -> current[0]);
+        put(table, "minecraft:sand", 12);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(station.holdsWorkerLease(builder.workerId()) && builder.workRpm() != 0, "drive"))
+            .thenExecute(() -> {
+                var status = ConstructionMaterials.manufacture(owner, builder, station, drawing);
+                h.assertTrue(status.contains("Glass"), status);
+                current[0] = false;
+            }).thenExecuteAfter(15, () -> {
+                h.assertTrue(table.countItem(SAND) == 12, "stale glass charge, sand left " + table.countItem(SAND));
+                current[0] = true;
+            }).thenWaitUntil(() -> {
+                var status = ConstructionMaterials.manufacture(owner, builder, station, drawing);
+                h.assertTrue(table.countItem(GLASS) >= 1, status);
+            }).thenIdle(35).thenExecute(() -> {
+                h.assertTrue(table.countItem(SAND) == 11 && table.countItem(GLASS) == 1
+                    && builder.personalProduction().policy() == ProductionPolicy.CONTINUOUS,
+                    "glass overrun " + table.countItem(GLASS) + ", sand " + table.countItem(SAND));
+                level.removePlayerImmediately(owner, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+            }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 450)
+    public static void twoLogsCoverFiveUpgradeBoards(GameTestHelper h) {
+        var level = h.getLevel();
+        var table = WorkshopPlanningGameTests.table(h, new BlockPos(5, 3, 3));
+        var builder = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        var owner = VillageBoardGameTests.viewer(level, "TimberBill");
+        var ground = table.getBlockPos().east(2);
+        owner.setPos(ground.getCenter());
+        var lot = new ConstructionSupply.Site(owner.getUUID(), UUID.randomUUID(), level.dimension().location(), ground, Direction.SOUTH);
+        var drawing = new ConstructionProduction.Request(lot, java.util.Collections.nCopies(5, List.of(DARK_OAK_PLANKS)), (p,w,s) -> true);
+        put(table, "minecraft:dark_oak_log", 1);
+        put(table, "minecraft:oak_planks", 5);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(builder.workRpm() != 0 && table.holdsWorkerLease(builder.workerId()), "drive"))
+            .thenExecute(() -> {
+                var ready = ConstructionMaterials.manufacture(owner, builder, table, drawing);
+                h.assertTrue(builder.pendingUnits(new ItemStack(DARK_OAK_PLANKS)) == 4, ready);
+            }).thenWaitUntil(() -> h.assertTrue(table.countItem(DARK_OAK_PLANKS) == 4, builder.status()))
+            .thenExecute(() -> {
+                var shortage = ConstructionMaterials.manufacture(owner, builder, table, drawing);
+                h.assertTrue(!builder.dispatchPaid() && shortage.startsWith("1 × ") && table.countItem(OAK_PLANKS) == 5, shortage);
+                put(table, "minecraft:dark_oak_log", 1);
+                var next = ConstructionMaterials.manufacture(owner, builder, table, drawing);
+                h.assertTrue(builder.pendingUnits(new ItemStack(DARK_OAK_PLANKS)) == 4, next);
+            }).thenWaitUntil(() -> h.assertTrue(table.countItem(DARK_OAK_PLANKS) == 8, builder.status()))
+            .thenExecute(() -> {
+                ConstructionMaterials.manufacture(owner, builder, table, drawing);
+                h.assertTrue(builder.batches() == 2 && !builder.dispatchPaid() && table.countItem(OAK_PLANKS) == 5
+                    && table.countItem(DARK_OAK_LOG) == 0 && table.coordinator().size() == 0, "overpaid or used wrong finish");
+            }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 450)
+    public static void qualifiedPartnerRechecksBeforePayment(GameTestHelper h) {
+        var level = h.getLevel();
+        var station = CoordinatorGameTests.station(h);
+        var table = station.table();
+        var builder = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        var press = AdvancedWorksGameTests.golem(h, table, false, Direction.WEST);
+        var owner = VillageBoardGameTests.viewer(level, "SawPartner");
+        var ground = table.getBlockPos().west(2);
+        owner.setPos(ground.getCenter());
+        CommissionRewardGameTests.login(owner);
+        level.addNewPlayer(owner);
+        var lot = new ConstructionSupply.Site(owner.getUUID(), UUID.randomUUID(), level.dimension().location(), ground, Direction.NORTH);
+        var sheet = item("create:iron_sheet");
+        boolean[] valid = {true};
+        var drawing = new ConstructionProduction.Request(lot, List.of(List.of(sheet)), (p,w,s) -> valid[0]);
+        put(table, "minecraft:iron_ingot", 3);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(station.holdsWorkerLease(builder.workerId())
+                && station.holdsWorkerLease(press.workerId()) && press.workRpm() != 0 && builder.workRpm() != 0, "drive"))
+            .thenExecute(() -> {
+                var quote = drawing.quote(owner, builder, station);
+                h.assertTrue(quote.maker() == press, quote.status());
+                ConstructionMaterials.manufacture(owner, builder, station, drawing);
+                valid[0] = false;
+            }).thenExecuteAfter(12, () -> {
+                h.assertTrue(table.countItem(IRON_INGOT) == 3 && !press.dispatchPaid(), "paid on stale assignment");
+                valid[0] = true;
+                ConstructionMaterials.manufacture(owner, builder, station, drawing);
+                put(table, "create:iron_sheet", 1);
+            }).thenExecuteAfter(12, () -> {
+                h.assertTrue(table.countItem(IRON_INGOT) == 3 && !press.dispatchPaid(), "ignored player help");
+                table.tryWithdrawMatching(s -> s.is(sheet), 1);
+                ConstructionMaterials.manufacture(owner, builder, station, drawing);
+            }).thenWaitUntil(() -> h.assertTrue(press.pendingUnits(new ItemStack(sheet)) == 1, press.status()))
+            .thenExecute(() -> {
+                var status = ConstructionMaterials.manufacture(owner, builder, station, drawing);
+                h.assertTrue(status.contains("paid") && !builder.dispatchPaid(), status);
+                valid[0] = false;
+            }).thenWaitUntil(() -> h.assertTrue(table.countItem(sheet) == 1, press.status()))
+            .thenExecute(() -> {
+                h.assertTrue(table.countItem(IRON_INGOT) == 2 && press.batches() == 1 && builder.batches() == 0
+                    && table.coordinator().size() == 0 && press.stationJob() == null, "partner paid twice or lost paid goods");
+                level.removePlayerImmediately(owner, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+            }).thenSucceed();
+    }
+
     // Station boundary only. A validated placement caller normally supplies the outstanding cell.
     private static void automated(GameTestHelper h, boolean refinery) {
         var level = h.getLevel();
@@ -139,22 +302,22 @@ public final class ConstructionProductionGameTests {
         var cog = item("create:cogwheel");
         var alloy = item("create:andesite_alloy");
         materials(drawer);
-        var parts = List.of(List.of(cog));
+        var parts = new ConstructionProduction.Request(lot, List.of(List.of(cog)), (p, w, s) -> true);
         h.startSequence().thenWaitUntil(() -> h.assertTrue(worker.workRpm() != 0 && station.holdsWorkerLease(worker.workerId()), "drive"))
             .thenExecute(() -> {
-                var status = ConstructionMaterials.manufacture(player, worker, station, lot, parts);
+                var status = ConstructionMaterials.manufacture(player, worker, station, parts);
                 h.assertTrue(worker.pendingUnits(new ItemStack(shaft)) == 8 && drawer.countItem(alloy) == 0
                     && drawer.countItem(shaft) == 0 && drawer.countItem(OAK_PLANKS) == 1, "unpaid shaft batch " + status);
-                ConstructionMaterials.manufacture(player, worker, station, lot, parts);
+                ConstructionMaterials.manufacture(player, worker, station, parts);
                 h.assertTrue(worker.pendingUnits(new ItemStack(shaft)) == 8, "duplicate promise");
             }).thenWaitUntil(() -> h.assertTrue(drawer.countItem(shaft) == 8, worker.status()))
             .thenExecute(() -> {
-                var status = ConstructionMaterials.manufacture(player, worker, station, lot, parts);
+                var status = ConstructionMaterials.manufacture(player, worker, station, parts);
                 h.assertTrue(worker.pendingUnits(new ItemStack(cog)) == 1 && drawer.countItem(shaft) == 7
                     && drawer.countItem(OAK_PLANKS) == 0, "cog payment " + status);
             }).thenWaitUntil(() -> h.assertTrue(drawer.countItem(cog) == 1, worker.status()))
             .thenExecute(() -> {
-                ConstructionMaterials.manufacture(player, worker, station, lot, parts);
+                ConstructionMaterials.manufacture(player, worker, station, parts);
                 h.assertTrue(worker.batches() == 2 && !worker.dispatchPaid() && drawer.countItem(shaft) == 7
                     && drawer.countItem(cog) == 1 && drawer.coordinator().size() == 0, "surplus or queue drift");
             }).thenSucceed();

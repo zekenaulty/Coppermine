@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -15,6 +16,30 @@ import net.minecraft.world.item.crafting.Ingredient;
  * No stored queue entry or right to spend survives the assignment. */
 final class ConstructionProduction {
     private ConstructionProduction() {}
+
+    /** The drawing must still authorize this exact cell when a partner or kiln is ready to pay. */
+    @FunctionalInterface
+    interface Check {
+        boolean current(ServerPlayer owner, ArtisanGolemEntity builder, GolemWorkstation station);
+    }
+
+    record Request(ConstructionSupply.Site site, List<List<Item>> parts, Check check) {
+        Request {
+            parts = parts.stream().map(List::copyOf).toList();
+        }
+
+        Quote quote(ServerPlayer player, ArtisanGolemEntity builder, GolemWorkstation ws) {
+            var level = player.serverLevel();
+            if (!site.player().equals(player.getUUID()) || !site.dimension().equals(level.dimension().location())
+                    || builder.getLevel() != level || builder.isRemoved() || builder.mobility.away() || builder.dispatchPaid()
+                    || !ws.holdsWorkerLease(builder.workerId()) || !ws.workstationPos().equals(builder.locateCandidateWorkstationPos())
+                    || builder.isPausedByRedstone() || builder.isOverStressed() || builder.workRpm() == 0
+                    || !Blueprints.access(player, builder.getBlockPos(), true) || !Blueprints.access(player, ws.workstationPos(), true)
+                    || !check.current(player, builder, ws))
+                return Quote.waitFor(null, 0, "Check assignment, station access and power");
+            return next(level, ws, builder, IntegrationPlan.Mastery.earned(player), site, parts);
+        }
+    }
 
     record Quote(Item part, long quantity, WorkshopPlanner.Step step, AbstractMechanicalGolemEntity maker,
                  List<Ingredient> payment, String status) {
@@ -88,7 +113,18 @@ final class ConstructionProduction {
                 return worker == null ? null : worker.fluidNeeds(p);
             }
             public boolean mayDispatch(WorkshopPlanner.Producer p) {
-                if (p.kind() == WorkshopPlanner.Kind.SMELT || maker(p) != null) return true;
+                if (p.kind() == WorkshopPlanner.Kind.SMELT) {
+                    for (var group : view.spendableGroups()) {
+                        var raw = group.getKey();
+                        if (!p.inputs().getFirst().test(raw) || RequestedIngredientSmelting.washFirst(raw)) continue;
+                        var job = KilnFanHeat.find(level, raw);
+                        if (job != null && job.recipe().equals(p.id()) && ItemStack.matches(job.output(), p.outputs().getFirst()))
+                            return true;
+                    }
+                    if (why.isEmpty()) why = "Check refinery firing recipe or wash the fines first";
+                    return false;
+                }
+                if (maker(p) != null) return true;
                 if (why.isEmpty()) why = blocker(p);
                 return false;
             }

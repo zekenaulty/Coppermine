@@ -99,6 +99,48 @@ public final class WorkshopCoordinator {
     private final Map<UUID,SupplyRequest> supplies=new LinkedHashMap<>();
     private long nextSupply=-1;
 
+    // Only a hint to recheck a Builder's drawing on the partner's next poll. No player or world
+    // references, ingredient reservation or persistent order. Paid batches live on the worker.
+    private record BuilderHelp(UUID partner, ConstructionProduction.Request drawing, long expires) {}
+    private final Map<UUID,BuilderHelp> building = new LinkedHashMap<>();
+
+    void requestBuilderHelp(ArtisanGolemEntity builder, AbstractMechanicalGolemEntity partner, ConstructionProduction.Request drawing) {
+        long now = table.getLevel().getGameTime();
+        building.values().removeIf(b -> b.expires < now);
+        building.put(builder.workerId(), new BuilderHelp(partner.workerId(), drawing, now + 10));
+    }
+
+    // The station kiln takes the drawing synchronously when the Builder requests its own firing.
+    ConstructionProduction.Request takeBuilderFiring(UUID worker) {
+        var hint = building.get(worker);
+        return hint != null && hint.partner.equals(worker) ? building.remove(worker).drawing : null;
+    }
+
+    private Job builderHelp(AbstractMechanicalGolemEntity worker, GolemWorkstation station, ServerLevel level,
+                            List<AbstractMechanicalGolemEntity> crew) {
+        if (building.isEmpty()) return null;
+        building.values().removeIf(b -> b.expires < level.getGameTime());
+        for (var member : crew) {
+            if (!(member instanceof ArtisanGolemEntity builder)) continue;
+            var hint = building.get(builder.workerId());
+            if (hint == null || !hint.partner.equals(worker.workerId())) continue;
+            building.remove(builder.workerId());
+            if (!(level.getPlayerByUUID(hint.drawing.site().player()) instanceof net.minecraft.server.level.ServerPlayer owner)
+                    || !Blueprints.access(owner, worker.getBlockPos(), true)) continue;
+            var quote = hint.drawing.quote(owner, builder, station);
+            if (quote.maker() != worker) continue;
+            var step = quote.step();
+            var product = step.product().copyWithCount(1);
+            long held = ProductionSettings.physical(station, level, product) + ProductionSettings.pending(station, level, product);
+            if (held >= Integer.MAX_VALUE) continue;
+            // Same keep-stock helper as a native ingredient request. An unpaid hint expires
+            // immediately, so the next poll must check the assignment again before paying.
+            return new Job(stationId, nextSupply--, product, step.recipe(), true, (int) held + 1,
+                    IntegrationPlan.Mastery.earned(owner), 1, false, ProductionMastery.issuer(owner));
+        }
+        return null;
+    }
+
     /** Unpaid personal orders advertise missing materials at their own table. They are reissued after loading. */
     void requestSupply(AbstractMechanicalGolemEntity worker, ItemStack target, List<Ingredient> inputs, int knowledge) {
         if(target.isEmpty() || inputs.isEmpty() || inputs.size()>ProjectTableEntity.MAX_ORDER)return;
@@ -247,7 +289,7 @@ public final class WorkshopCoordinator {
         queue.remove(i); reasons.remove(id); table.setChanged(); return true;
     }
     boolean configured(){return !queue.isEmpty();}
-    void clear(){preference=null;choiceVersion++;queue.clear();supplies.clear();reasons.clear();cursor=0;stationId=UUID.randomUUID();nextId=1;nextSupply=-1;}
+    void clear(){preference=null;choiceVersion++;queue.clear();supplies.clear();building.clear();reasons.clear();cursor=0;stationId=UUID.randomUUID();nextId=1;nextSupply=-1;}
     void write(CompoundTag tag,HolderLookup.Provider regs) {
         if (nextId == 1 && queue.isEmpty()) return;
         var data = new CompoundTag(); var list = new ListTag();
@@ -519,6 +561,8 @@ public final class WorkshopCoordinator {
             var help=choose(worker,ws,level,crew,request.order,null,request.inputs,false);
             if(help!=null)return help;
         }
+        var buildingJob = builderHelp(worker, ws, level, crew);
+        if (buildingJob != null) return buildingJob;
         if(queue.isEmpty() || !enabled())return null;
         var leases=ws.activeWorkerLeases();
         // Keep recipe planning bounded to two attempts per worker poll, regardless of board size.
