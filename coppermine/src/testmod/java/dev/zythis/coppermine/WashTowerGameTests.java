@@ -116,9 +116,15 @@ public final class WashTowerGameTests {
             }).thenSucceed();
     }
 
+    static ConduitPort collection(CopperlineConduitEntity node) {
+        return node.routes(ConduitDomain.ITEM, Direction.DOWN).stream()
+            .filter(p -> p.target == Direction.DOWN && p.rule == 0).findFirst().orElseThrow();
+    }
+
     static void stop(Line line, int r, int y, Direction face, boolean stop) {
         var node = (CopperlineConduitEntity) line.h.getLevel().getBlockEntity(line.lot.local(r, y, 6));
-        node.port(ConduitDomain.ITEM, face).control = stop ? ConduitPort.Control.NEVER : ConduitPort.Control.WITHOUT_SIGNAL;
+        var port = face == Direction.DOWN && y == 4 ? collection(node) : node.port(ConduitDomain.ITEM, face);
+        port.control = stop ? ConduitPort.Control.NEVER : ConduitPort.Control.WITHOUT_SIGNAL;
         node.portsChanged();
     }
 
@@ -140,7 +146,7 @@ public final class WashTowerGameTests {
         rack(line, 1, 7);
         var metals = line.bin(2, 5, 6);
         var fuel = line.bin(2, 3, 5);
-        var product = line.bin(1, 1, 6);
+        var product = line.bin(1, 4, 5);
         var grain = item("washed_gold_grain");
         var gold = item("gold_fines");
         var lower = washer.itemPort(Direction.DOWN);
@@ -148,7 +154,7 @@ public final class WashTowerGameTests {
         stop(line, 2, 6, Direction.DOWN, true);
         stop(line, 1, 4, Direction.UP, true);
         stop(line, 2, 3, front, true);
-        stop(line, 1, 2, Direction.UP, true);
+        stop(line, 1, 4, Direction.DOWN, true);
         h.startSequence().thenIdle(80).thenExecute(() -> {
             line.safe();
             h.assertTrue(line.plan.ready(h.getLevel(), lot), line.plan.issue(h.getLevel(), lot));
@@ -170,7 +176,7 @@ public final class WashTowerGameTests {
             }).thenWaitUntil(() -> h.assertTrue(kiln.countItem(Items.GOLD_NUGGET) == 2, "kiln did not finish"))
             .thenIdle(40).thenExecute(() -> {
                 h.assertTrue(product.isEmpty() && fuel.isEmpty(), "collection bypass");
-                stop(line, 1, 2, Direction.UP, false);
+                stop(line, 1, 4, Direction.DOWN, false);
             }).thenWaitUntil(() -> h.assertTrue(product.countItem(Items.GOLD_NUGGET) == 2, "collection stalled"))
             .thenIdle(60).thenExecute(() -> {
                 line.safe();
