@@ -1,0 +1,18 @@
+Focused server regression with -PgameTests=pressingordercraftstwo,pintheprofilesownconduitrecipe,presssharesitsgoldsheets
+Added the new table-lock assertion to 95607f33 with the guard still absent
+[08:26:41] [Server thread/ERROR] [minecraft/LogTestReporter]: pressingordercraftstwopaidbatchesandreturnstosharedsheets failed at -4524987, -60, -11685018! disclosed a shortage or changed a locked table PressOrderGuide[bill=8 × Coppermine Conduit
+Collect at barrel over the door · -4524977, -55, -11685006
+Barrel by Depot -4524977, -57, -11685004 · 4 × Copper Ingot
+Front Project Table -4524976, -57, -11685006 · Supplies
+2 × Andesite Alloy, 1 × Redstone Dust
+1 × Shaft, 1 × Fluid Pipe
+Keep the grid clear. Only ingots feed from the barrel. Move spare Copper Sheets by hand to Supplies instead of adding ingots., next=Next 8 need 2 Copper Ingots by Depot + table parts., detail=Depot barrel · 1 × Copper Ingot · 1 on Depot
+68 × Copper Sheet left in the barrel
+Or move 2 by hand to Supplies.
+Front table · 0 × Copper Sheet available
+Missing from Supplies
+Lock guard applied as in 1431703ea53d4ef921ba154b9e7404448815798e
+[08:27:29] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_tiers:0' (2 tests)...
+[08:27:32] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_connections:0' (1 tests)...
+[08:27:32] [Server thread/INFO] [minecraft/GameTestServer]: All 3 required tests passed :)
+BUILD SUCCESSFUL in 38s
