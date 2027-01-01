@@ -108,12 +108,13 @@ public final class WorkshopBenchmarkGameTests {
             }
             washer = (HydraulicWashingChamberEntity) level.getBlockEntity(lot.local(r, 5, d));
             washer.tank().fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE);
-            charge = (HopperBlockEntity) level.getBlockEntity(lot.local(r, 4, d));
+            boolean wash = family == VillageBlueprint.WASH_HOUSE;
+            charge = wash ? null : (HopperBlockEntity) level.getBlockEntity(lot.local(r, 4, d));
             kiln = (IntegratedKilnEntity) level.getBlockEntity(lot.local(r, 3, d));
-            collection = (HopperBlockEntity) level.getBlockEntity(lot.local(r, 2, d));
+            collection = wash ? null : (HopperBlockEntity) level.getBlockEntity(lot.local(r, 2, d));
             output = (BarrelBlockEntity) level.getBlockEntity(lot.local(r, 1, d));
-            fuel = (BarrelBlockEntity) level.getBlockEntity(lot.local(r + 1, 4, d));
-            fuelHopper = (HopperBlockEntity) level.getBlockEntity(lot.local(r + 1, 3, d));
+            fuel = (BarrelBlockEntity) level.getBlockEntity(wash ? lot.local(2, 3, 5) : lot.local(r + 1, 4, d));
+            fuelHopper = wash ? null : (HopperBlockEntity) level.getBlockEntity(lot.local(r + 1, 3, d));
 
             var builder = IntegratedKilnGameTests.actor(h, lot.local(1, 1, 0));
             builder.setGameMode(GameType.SURVIVAL);
@@ -124,6 +125,34 @@ public final class WorkshopBenchmarkGameTests {
             record = VillageCommissions.Villages.in(level).workshop(id);
             record.putString("Branch", branch);
             record.putInt("Stage", 5);
+            if (wash) order("wash_piles");
+        }
+
+        // Benchmarks stage settings. WashCommissionGameTests covers the actual paste and switch sequence.
+        void order(String key) {
+            var level = h.getLevel();
+            var job = plan.routes().jobs().installed(level, lot, 5).stream().filter(j -> j.key().equals(key))
+                .findFirst().orElseThrow();
+            for (var target : job.targets()) PressingHouseGameTests.configure(level, target);
+            var state = Copperline.child(record, WorkshopSetup.KEY);
+            var routes = new WorkshopConnections(level, lot, job.targets(), java.util.Map.of(), state);
+            h.assertTrue(routes.fault.isEmpty(), "benchmark wiring " + routes.fault);
+            state.put("Learned", routes.shape);
+            state.putString("Job", key);
+        }
+
+        boolean emptyLeg(int y) {
+            if (plan.family() != VillageBlueprint.WASH_HOUSE) return (y == 4 ? charge : collection).isEmpty();
+            return h.getLevel().getBlockEntity(lot.local(1, y, 6)) instanceof CopperlineConduitEntity pipe
+                && !pipe.hasPrecisionWork();
+        }
+
+        boolean running(int x, int y, Direction face) {
+            var level = h.getLevel();
+            var block = level.getBlockEntity(lot.local(x, y, 6));
+            if (!(block instanceof CopperlineConduitEntity pipe)) return false;
+            var port = pipe.port(ConduitDomain.ITEM, face);
+            return port.extract && pipe.allows(level, port);
         }
 
         void ready() {
@@ -142,7 +171,7 @@ public final class WorkshopBenchmarkGameTests {
         }
 
         int charcoal() {
-            return fuel.countItem(Items.CHARCOAL) + fuelHopper.countItem(Items.CHARCOAL) + kiln.countItem(Items.CHARCOAL);
+            return fuel.countItem(Items.CHARCOAL) + (fuelHopper == null ? 0 : fuelHopper.countItem(Items.CHARCOAL)) + kiln.countItem(Items.CHARCOAL);
         }
 
         // Count the running starter and upper tower too. A shared shaft only counts once.
@@ -192,7 +221,10 @@ public final class WorkshopBenchmarkGameTests {
                 h.assertTrue(Math.abs(plant.getSpeed()) == RPM && !plant.isOverStressed()
                         && plant.workshopHeat().isAtLeast(HeatLevel.KINDLED), "waiting for the powered, hot refinery");
                 if (!warm) h.assertTrue(shop.kiln.countItem(Items.CHARCOAL) > 0, "waiting for workshop fuel");
-                h.assertTrue(shop.fuelHopper.getBlockState().getValue(HopperBlock.ENABLED)
+                if (shop.plan.family() == VillageBlueprint.WASH_HOUSE)
+                    h.assertTrue(shop.running(1, 4, Direction.UP) && shop.running(1, 2, Direction.UP)
+                        && shop.running(2, 3, shop.lot.forward().getOpposite()), "stopped Wash leg");
+                else h.assertTrue(shop.fuelHopper.getBlockState().getValue(HopperBlock.ENABLED)
                         && shop.charge.getBlockState().getValue(HopperBlock.ENABLED)
                         && shop.collection.getBlockState().getValue(HopperBlock.ENABLED), "locked workshop hopper");
             }
@@ -222,7 +254,7 @@ public final class WorkshopBenchmarkGameTests {
                 if (shopWash == 0 && VillageSchematics.completed(shop.washer, "washing") - shopBase == shopTarget
                         && shop.washer.workingStack().isEmpty() && shop.washer.itemPort(Direction.UP).getStackInSlot(0).isEmpty())
                     shopWash = elapsed;
-                int fired = stored + shop.collection.countItem(Items.IRON_INGOT) + shop.kiln.countItem(Items.IRON_INGOT);
+                int fired = stored + (shop.collection == null ? 0 : shop.collection.countItem(Items.IRON_INGOT)) + shop.kiln.countItem(Items.IRON_INGOT);
                 if (shopSmelt == 0 && fired == shopTarget) shopSmelt = elapsed;
                 if (matched == 0 && stored >= plantTarget) matched = elapsed;
                 if (delivered == 0 && stored == shopTarget) {
@@ -251,7 +283,7 @@ public final class WorkshopBenchmarkGameTests {
                     && table.countItem(raw.getItem()) == 0 && table.countItem(washed) == 0, "unfinished refinery charge");
                 h.assertTrue(VillageSchematics.completed(shop.washer, "washing") - shopBase == shopTarget
                     && shop.washer.itemPort(Direction.DOWN).getStackInSlot(0).isEmpty()
-                    && shop.charge.isEmpty() && shop.collection.isEmpty() && shop.kiln.countItem(washed) == 0
+                    && shop.emptyLeg(4) && shop.emptyLeg(2) && shop.kiln.countItem(washed) == 0
                     && shop.kiln.countItem(Items.IRON_INGOT) == 0, "uncollected workshop stock");
                 LogUtils.getLogger().info("WORKSHOP_RECOVERY branch={} rpm={} iron_fines_piles={} refinery_drive={} "
                         + "refinery_ingots={} refinery_wash_ticks={} refinery_smelt_ticks={} "

@@ -15,7 +15,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -44,7 +43,11 @@ public final class WashHouseSupplyGameTests {
                 if (stage == 2 && AllBlocks.HAND_CRANK.get() == entry.getValue()) continue;
                 h.assertTrue(now.get(entry.getKey()) == entry.getValue(), "displaced " + entry + " at tier " + stage);
             }
-            if (stage == 3) h.assertTrue(bill.getOrDefault("precision_funnel", 0) == 2, "expected two new ports");
+            if (stage == 2 || stage == 3) {
+                var conduit = BuiltInRegistries.BLOCK.getKey(SolarThermalContent.CONDUIT.get()).getPath();
+                h.assertTrue(bill.getOrDefault(conduit, 0) == (stage == 2 ? 2 : 1)
+                    && !bill.containsKey("precision_funnel"), "wrong feed, split or relief charge " + bill);
+            }
             LogUtils.getLogger().info("ASSAY_BILL tier={} new={}", stage, bill);
             prior = now;
         }
@@ -59,17 +62,17 @@ public final class WashHouseSupplyGameTests {
     }
 
     @GameTest(template = "works_lot", batch = "wash_house", timeoutTicks = 600)
-    public static void secondFunnelPairWhileTheFirstStillDelivers(GameTestHelper h) {
-        var shop = WorkshopBenchmarkGameTests.shop(h, WASH, "assay");
+    public static void funnelPairRecipeWhileTheWashStillDelivers(GameTestHelper h) {
+        var line = new WashOrderGameTests.Line(h, 3, net.minecraft.core.Direction.SOUTH);
         var level = h.getLevel();
-        var input = (PrecisionExtractorEntity) level.getBlockEntity(WorkshopBays.input(WASH).at(shop.lot));
-        var exit = (PrecisionExtractorEntity) level.getBlockEntity(WorkshopBays.output(WASH).at(shop.lot));
-        var supply = (BarrelBlockEntity) level.getBlockEntity(input.getBlockPos().relative(input.output().getOpposite()));
-        var output = (BarrelBlockEntity) level.getBlockEntity(exit.getBlockPos().relative(exit.output()));
+        line.preset("wash_fines");
+        var input = level.getBlockEntity(line.lot.local(1, 1, 3));
+        var exit = level.getBlockEntity(line.lot.local(1, 1, 1));
+        var supply = line.source;
+        var output = line.street;
         var grain = OreAssayMachineGameTests.grain("iron");
-        exit.policy.ghosts[0] = new ItemStack(grain);
-        exit.changed();
-        h.startSequence().thenWaitUntil(shop::ready).thenExecute(() -> {
+        h.startSequence().thenIdle(90).thenExecute(() -> {
+            line.safe();
             supply.setItem(0, new ItemStack(OreAssayMachineGameTests.fines("iron")));
         }).thenWaitUntil(() -> h.assertTrue(supply.isEmpty(), "original input not feeding")).thenExecute(() -> {
             var reward = VillageBlueprint.DEPOT.reward.get();
@@ -84,11 +87,11 @@ public final class WashHouseSupplyGameTests {
                 h.assertTrue(fitted.is(reward.getItem()) && fitted.getCount() == 1, "precision fitting recipe");
             }
             h.assertTrue(brass.isEmpty() && tubes.isEmpty(), "wrong cost on second pair");
-        }).thenWaitUntil(() -> h.assertTrue(output.countItem(grain) == 2, "original funnel pair did not deliver"))
+        }).thenWaitUntil(() -> h.assertTrue(output.countItem(grain) == 2, "original conduit pair did not deliver"))
             .thenExecute(() -> {
-                shop.ready();
+                line.safe();
                 h.assertTrue(level.getBlockEntity(input.getBlockPos()) == input && level.getBlockEntity(exit.getBlockPos()) == exit,
-                    "original funnels replaced");
+                    "original conduits replaced");
             }).thenSucceed();
     }
 }

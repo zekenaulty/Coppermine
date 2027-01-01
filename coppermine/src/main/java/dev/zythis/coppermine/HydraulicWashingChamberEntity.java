@@ -90,6 +90,16 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
         return !discharge.isEmpty() && AssayRecovery.holds(this, WorkshopSpecialists.assayLot(this), discharge.peekFirst());
     }
 
+    boolean washPending() { return !batch.isEmpty() || !intake.isEmpty() || !discharge.isEmpty(); }
+
+    int offerCatch(CopperlineConduitEntity split, ConduitPort port, ConduitObservation.Pulse pulse,
+                   int batchSize, ConduitRoutes.Pull routes) {
+        if (!current()) return 0;
+        int moved = WashAssay.move(this, discharge, split, port, pulse, batchSize, routes);
+        if (moved > 0) inventoryChanged();
+        return moved;
+    }
+
     private final class Port implements IItemHandler {
         final boolean inlet;
         Port(boolean inlet){this.inlet=inlet;}
@@ -117,7 +127,8 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
     private static String describe(ItemStack s){return s.isEmpty()?"empty":s.getCount()+" × "+s.getHoverName().getString();}
     @Override public void tick(){
         super.tick();if(level==null||level.isClientSide)return;
-        if (!discharge.isEmpty() && AssayRecovery.collect(this, WorkshopSpecialists.assayLot(this), discharge)) {
+        if (!discharge.isEmpty() && level.getBlockEntity(worldPosition.below()) instanceof HopperBlockEntity
+                && AssayRecovery.collect(this, WorkshopSpecialists.assayLot(this), discharge)) {
             inventoryChanged();
             if (!current()) return;
         }

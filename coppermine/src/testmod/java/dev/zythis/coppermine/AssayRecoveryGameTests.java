@@ -131,8 +131,9 @@ public final class AssayRecoveryGameTests {
         var out = washer.itemPort(Direction.DOWN);
         var at = washer.getBlockPos();
         var face = washer.getBlockState().getValue(FanModuleBlock.FACING);
-        var hopper = shop.charge.getBlockPos();
-        level.setBlockAndUpdate(hopper.relative(shop.lot.forward()), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        var split = (CopperlineConduitEntity) level.getBlockEntity(shop.lot.local(1, 4, 6));
+        split.port(ConduitDomain.ITEM, Direction.UP).control = ConduitPort.Control.NEVER;
+        split.portsChanged();
         class Run {
             int remaining;
             long start, pause;
@@ -163,7 +164,7 @@ public final class AssayRecoveryGameTests {
             h.assertTrue(washer.tank().isEmpty() && user.getMainHandItem().is(Items.WATER_BUCKET), "bucket did not recover water");
         }).thenIdle(20).thenExecute(() -> {
             h.assertTrue(washer.remainingExposures() == run.remaining && washer.workingStack().getCount() == 2
-                && out.getStackInSlot(0).isEmpty() && shop.charge.isEmpty(), "dry progress or output");
+                && out.getStackInSlot(0).isEmpty() && shop.emptyLeg(4), "dry progress or output");
             run.bucket();
         }).thenWaitUntil(() -> h.assertTrue(!out.getStackInSlot(0).isEmpty(), "no retained output")).thenExecute(() -> {
             shop.feed(1);
@@ -176,7 +177,7 @@ public final class AssayRecoveryGameTests {
             h.assertTrue(out.getStackInSlot(0).isEmpty(), "fixture failed to clear the queue");
             washer.readModule(cargo, regs);
             h.assertTrue(washer.itemPort(Direction.UP).getStackInSlot(0).getCount() == 1
-                && washer.workingStack().isEmpty() && shop.charge.isEmpty(), "backlog processed another lot");
+                && washer.workingStack().isEmpty() && shop.emptyLeg(4), "backlog processed another lot");
             int piles = 0;
             for (int i = 0; i < 3; i++) {
                 var part = out.extractItem(0, 64, false);
@@ -193,7 +194,7 @@ public final class AssayRecoveryGameTests {
                 h.assertTrue(part.is(stock("washed_iron_grain_pile")), "wrong queued product");
                 piles += part.getCount();
             }
-            h.assertTrue(piles == 3 && washer.mediumReady() && shop.charge.isEmpty() && shop.output.isEmpty()
+            h.assertTrue(piles == 3 && washer.mediumReady() && shop.emptyLeg(4) && shop.output.isEmpty()
                 && out.getStackInSlot(0).isEmpty(), "queued pile duplicated or lost");
             run.source();
             LogUtils.getLogger().info("ASSAY_WATER rpm=16 sources=2 bucket_mB=1000 remaining={} pause_at={} "
@@ -258,29 +259,29 @@ public final class AssayRecoveryGameTests {
         catchBin(h, shop.lot.local(1, 5, 7));
         catchBin(h, shop.lot.local(2, 5, 6));
         var upper = (BarrelBlockEntity) level.getBlockEntity(shop.lot.local(1, 7, 6));
-        var feeder = (HopperBlockEntity) level.getBlockEntity(shop.lot.local(1, 6, 6));
+        var feeder = (CopperlineConduitEntity) level.getBlockEntity(shop.lot.local(1, 6, 6));
         var lock = feeder.getBlockPos().relative(shop.lot.forward());
         var fines = stock("iron_fines_pile");
         shop.loadFuel();
         h.startSequence().thenWaitUntil(shop::ready).thenExecute(() -> {
             h.assertTrue(level.isEmptyBlock(lock), "occupied feed switch");
             level.setBlockAndUpdate(lock, Blocks.REDSTONE_BLOCK.defaultBlockState());
-            feeder.setItem(0, new ItemStack(fines, 1));
+            upper.setItem(1, new ItemStack(fines, 1));
             upper.setItem(0, new ItemStack(fines, 2));
         }).thenIdle(16).thenExecute(() -> {
-            h.assertTrue(upper.countItem(fines) == 2 && feeder.countItem(fines) == 1 && shop.output.isEmpty()
+            h.assertTrue(upper.getItem(0).getCount() == 2 && upper.getItem(1).getCount() == 1 && !feeder.hasPrecisionWork() && shop.output.isEmpty()
                     && shop.washer.workingStack().isEmpty() && shop.washer.itemPort(Direction.UP).getStackInSlot(0).isEmpty(),
                 "locked feed was bypassed");
             level.removeBlock(lock, false);
         }).thenWaitUntil(() -> h.assertTrue(shop.output.countItem(Items.IRON_INGOT) == 9, "missing restarted feed"))
-          .thenIdle(12).thenExecute(() -> h.assertTrue(upper.isEmpty() && feeder.isEmpty()
+          .thenIdle(12).thenExecute(() -> h.assertTrue(upper.isEmpty() && !feeder.hasPrecisionWork()
                 && shop.output.countItem(Items.IRON_INGOT) == 9, "replayed stock after release")).thenSucceed();
     }
 
     private static void compare(GameTestHelper h, boolean hopper, boolean rack) {
         var shop = WorkshopBenchmarkGameTests.shop(h, WASH, "assay");
         var upper = (BarrelBlockEntity) h.getLevel().getBlockEntity(shop.lot.local(1, 7, 6));
-        var feeder = (HopperBlockEntity) h.getLevel().getBlockEntity(shop.lot.local(1, 6, 6));
+        var feeder = (CopperlineConduitEntity) h.getLevel().getBlockEntity(shop.lot.local(1, 6, 6));
         if (rack) {
             catchBin(h, shop.lot.local(1, 5, 7));
             catchBin(h, shop.lot.local(2, 5, 6));
@@ -312,9 +313,7 @@ public final class AssayRecoveryGameTests {
                 }
                 if (shopDone == 0 && iron == 9 && copper == 12) {
                     shopDone = elapsed;
-                    var fuelHopper = (HopperBlockEntity) h.getLevel().getBlockEntity(shop.lot.local(2, 3, 6));
-                    int left = shop.fuel.countItem(Items.CHARCOAL) + fuelHopper.countItem(Items.CHARCOAL)
-                        + shop.kiln.countItem(Items.CHARCOAL);
+                    int left = shop.charcoal();
                     heat = (8 - left) * new ItemStack(Items.CHARCOAL).getBurnTime(RecipeType.SMELTING) - shop.kiln.furnaceData(0);
                 }
                 h.assertTrue(shopDone > 0 && plantDone > 0, "assay " + iron + "/" + copper + " refinery "
@@ -334,7 +333,7 @@ public final class AssayRecoveryGameTests {
             run.feed("copper", 4);
         }).thenWaitUntil(run::observe).thenIdle(20).thenExecute(() -> {
             shop.ready();
-            h.assertTrue(upper.isEmpty() && feeder.isEmpty() && shop.charge.isEmpty() && shop.collection.isEmpty()
+            h.assertTrue(upper.isEmpty() && !feeder.hasPrecisionWork() && shop.emptyLeg(4) && shop.emptyLeg(2)
                 && shop.washer.workingStack().isEmpty()
                 && shop.washer.itemPort(Direction.DOWN).getStackInSlot(0).isEmpty()
                 && shop.washer.itemPort(Direction.UP).getStackInSlot(0).isEmpty() && plant.sourceCharges() == 0
@@ -393,7 +392,7 @@ public final class AssayRecoveryGameTests {
           .thenExecuteAfter(30, () -> {
               shop.ready();
               h.assertTrue(feed.quantity(43) == 0 && output.quantity(0) == 9 && bin.quantity(0) == 67
-                  && shop.collection.isEmpty(), "duplicate or stranded output");
+                  && shop.emptyLeg(2), "duplicate or stranded output");
           }).thenSucceed();
     }
 }

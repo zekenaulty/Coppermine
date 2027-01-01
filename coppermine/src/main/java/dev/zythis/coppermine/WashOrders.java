@@ -30,7 +30,13 @@ final class WashOrders {
         }
         if (stage >= 4) {
             add(out, "The Chamber needs its own drive and 1,000 mB water. Fill from the front using the ladder.");
-            add(out, "The small fan stays available. Put bulk stock in the top barrel.");
+            add(out, "The small fan stays available. Put bulk stock in the top barrel. Power its conduit to stop the feed.");
+        }
+        if (stage == 5) {
+            add(out, "Use Auto and charcoal in the side barrel. Collect fired metal below. Pause charge and fuel separately.");
+            add(out, "Fit two optional barrels lid up. Flint and clay go behind the Chamber. Iron nuggets, tin and gold fines go to the side.");
+            add(out, "With either catch fitted, a missing or full mate can hold the line. Clear that catch or collect by hand.");
+            add(out, "After the wash clears, choose Rewash caught Tin and Gold Fines to return those fines. Leave nuggets in the catch.");
         }
     }
 

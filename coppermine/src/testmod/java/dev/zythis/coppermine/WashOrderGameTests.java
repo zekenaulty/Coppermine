@@ -25,6 +25,20 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class WashOrderGameTests {
+    static void front(GameTestHelper h, WorkshopLot lot) {
+        var plan = WorkshopPlan.of(VillageBlueprint.WASH_HOUSE, 3, "automatic");
+        var job = plan.routes().jobs().installed(h.getLevel(), lot, 3).getFirst();
+        for (var target : job.targets()) PressingHouseGameTests.configure(h.getLevel(), target);
+    }
+
+    static boolean idle(GameTestHelper h, WorkshopLot lot) {
+        var level = h.getLevel();
+        for (int depth : new int[]{1, 3})
+            if (!(level.getBlockEntity(lot.local(1, 1, depth)) instanceof CopperlineConduitEntity node)
+                    || node.hasPrecisionWork()) return false;
+        return !WashOrderGuide.plateBusy(level, lot.local(1, 1, 2), lot.forward().getOpposite());
+    }
+
     static final class Line {
         final GameTestHelper h;
         final WorkshopLot lot;
@@ -100,14 +114,21 @@ public final class WashOrderGameTests {
     public static void flourUsesTheSameStationWithoutMovingAnyMetal(GameTestHelper h) {
         var line = new Line(h, 2, Direction.NORTH);
         line.preset("wash_dough");
+        var ticket = new net.minecraft.nbt.CompoundTag();
         var ore = item("iron_fines");
         h.startSequence().thenIdle(90).thenExecute(() -> {
             line.safe();
+            var issue = WorkshopTrial.check(h.getLevel(), line.lot, line.plan, true);
+            h.assertTrue(issue.isEmpty(), issue);
+            WorkshopTrial.arm(h.getLevel(), line.lot, line.plan, ticket);
             line.source.setItem(0, new ItemStack(ore, 4));
             line.source.setItem(1, AllItems.WHEAT_FLOUR.asStack(5));
         }).thenWaitUntil(() -> h.assertTrue(line.street.countItem(AllItems.DOUGH.get()) == 5, "dough missing"))
             .thenIdle(60).thenExecute(() -> {
                 line.safe();
+                var wait = WorkshopTrial.remaining(h.getLevel(), line.lot, line.plan, ticket);
+                h.assertTrue(wait.isEmpty(), "dough receipt " + wait);
+                h.assertTrue(line.plate.getPersistentData().getInt(FanCommission.KEY) == 0, "dough earned a metal proof");
                 h.assertTrue(line.source.countItem(ore) == 4 && line.street.countItem(AllItems.DOUGH.get()) == 5
                     && line.source.countItem(AllItems.WHEAT_FLOUR.get()) == 0 && line.side.isEmpty(), "wrong wash");
             }).thenSucceed();

@@ -45,6 +45,16 @@ final class ConduitTransfer {
             if (pulse != null) pulse.finish(batch, 0, false, false);
             return 0;
         }
+        // Only the scheduled split immediately below an Assay Chamber may carry its reserved head.
+        if (side == Direction.UP && face == Direction.DOWN && l.getBlockEntity(sourcePos) instanceof HydraulicWashingChamberEntity washer
+                && source == washer.itemPort(Direction.DOWN)) {
+            int caught = washer.offerCatch(be, port, pulse, batch, routes);
+            if (caught >= 0) {
+                if (pulse != null) pulse.finish(batch, caught, true, caught > 0);
+                if (caught > 0) delivered(l, be, side, port, port.itemInterval(), 1);
+                return caught;
+            }
+        }
         // Keep the turn order even when an earlier receiver disappears during a write.
         List<ConduitItemRouting.Target> ordered = null;
         ConduitItemRouting.Space space = null;
