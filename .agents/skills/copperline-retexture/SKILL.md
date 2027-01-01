@@ -111,4 +111,4 @@ Search connected Google Drive for the **Copperline Assets** folder and list its 
 - animated strips, which need animation metadata;
 - legibility of small marks.
 
-That needs a real client. Hand it to the owner via [copperline-playtest](../copperline-playtest/SKILL.md), and list the exact views to check. The texture gallery (`Copperline Textures.cmd`) gives an offline side-by-side view of the source and generated art.
+Use [copperline-playtest](../copperline-playtest/SKILL.md) to capture these views in a disposable client and check the results. Bring the owner only the visual judgment still needed, with the relevant views. The texture gallery (`Copperline Textures.cmd`) gives an offline side-by-side view of the source and generated art.

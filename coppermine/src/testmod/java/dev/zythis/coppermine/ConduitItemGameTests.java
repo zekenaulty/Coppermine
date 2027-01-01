@@ -116,7 +116,9 @@ public final class ConduitItemGameTests {
         var tool = OmniToolGameTests.fresh();
         p.setItemInHand(InteractionHand.MAIN_HAND, tool);
         p.setShiftKeyDown(false);
-        p.gameMode.useItemOn(p, h.getLevel(), tool, InteractionHand.MAIN_HAND, hit);
+        // An unset chest has no arm yet, so the click lands on the body's west end.
+        p.gameMode.useItemOn(p, h.getLevel(), tool, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(at).add(-0.15, 0, 0), Direction.WEST, at, false));
         if (!(p.containerMenu instanceof ConduitMenu m)) throw new net.minecraft.gametest.framework.GameTestAssertException("the Omni Tool opened no port screen");
         h.assertTrue(m.side() == Direction.WEST && m.domain() == ConduitDomain.ITEM, "the screen opened on " + m.side() + " " + m.domain());
         m.clickMenuButton(p, ConduitMenu.INSERT);

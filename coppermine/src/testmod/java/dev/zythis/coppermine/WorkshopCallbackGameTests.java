@@ -87,6 +87,13 @@ public final class WorkshopCallbackGameTests {
         }).thenSucceed();
     }
 
+    /** One whole scheduled turn, including the arm's extra stage turns. */
+    private static void turn(net.minecraft.server.level.ServerLevel world, CopperlineConduitEntity feeder, int time) {
+        feeder.port(ConduitDomain.ITEM, Direction.UP).schedule.pull(world, feeder, Direction.UP, time);
+        for (int i = 0; i < 5; i++)
+            feeder.port(ConduitDomain.ITEM, Direction.UP).schedule.extra(world, feeder, Direction.UP, time + i);
+    }
+
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 400)
     public static void assayLosesStackFeedWhenACatchTurnsDuringBarrelDebit(GameTestHelper h) {
         var s = shop(h, VillageBlueprint.WASH_HOUSE, "assay");
@@ -125,6 +132,32 @@ public final class WorkshopCallbackGameTests {
             ConduitTransfer.items(world, feeder, Direction.UP, pull);
             h.assertTrue(supply.countItem(fines) == 7 && inlet.getStackInSlot(0).is(fines)
                     && inlet.getStackInSlot(0).getCount() == 1, "ordinary feed did not resume one at a time");
+            // Four extraction stages buy no extra fallback feed, on a refused debit or on the next scheduled pull.
+            pull.speed = ConduitPort.ITEM_RATES.length - 1;
+            feeder.portsChanged();
+            feeder.hardwareChanged(feeder.hardware().with(
+                new ConduitHardware.Key(Direction.UP, ConduitDomain.ITEM, pull.extractChannel), 4));
+            world.setBlockAndUpdate(metal, upright);
+            supply.setItem(0, new ItemStack(fines, 8));
+            supply.armed = true;
+            turn(world, feeder, 0);
+            int refused = supply.countItem(fines), caught = s.washer.itemPort(Direction.UP).getStackInSlot(0).getCount();
+            turn(world, feeder, 5);
+            int left = supply.countItem(fines), fed = s.washer.itemPort(Direction.UP).getStackInSlot(0).getCount();
+            com.mojang.logging.LogUtils.getLogger().info("WASH_FALLBACK stages=4 refused source={} inlet={} retry source={} inlet={}",
+                refused, caught, left, fed);
+            h.assertTrue(!supply.armed && refused == 8 && caught == 1 && left == 7 && fed == 2,
+                "stages multiplied the single feed. refused " + refused + "+" + caught + " retry " + left + "+" + fed);
+            // With the rack upright again, the same four stages move commissioned bulk until the inlet is full.
+            world.setBlockAndUpdate(metal, upright);
+            turn(world, feeder, 10);
+            int rest = supply.countItem(fines), whole = s.washer.itemPort(Direction.UP).getStackInSlot(0).getCount();
+            supply.setItem(0, new ItemStack(fines, 64));
+            supply.setItem(1, new ItemStack(fines, 64));
+            turn(world, feeder, 15);
+            int spare = supply.countItem(fines), full = s.washer.itemPort(Direction.UP).getStackInSlot(0).getCount();
+            h.assertTrue(rest == 0 && whole == 9 && spare == 73 && full == 64,
+                "complete rack lost bulk intake " + rest + "+" + whole + " then " + spare + "+" + full);
         }).thenSucceed();
     }
 }

@@ -15,14 +15,15 @@ record WashFeed(ServerLevel level, WorkshopLot lot, CopperlineConduitEntity node
                 ItemStack sample, int limit) {
 
     static WashFeed check(ServerLevel level, CopperlineConduitEntity node, ConduitPort pull,
-                          ConduitRoutes.Receiver receiver, ItemStack offered) {
+                          ConduitRoutes.Receiver receiver, ItemStack offered, boolean stage) {
         if (receiver.distance() != 0 || receiver.face() != DOWN || receiver.port().target != UP
                 || !receiver.conduit().equals(node.getBlockPos()) || node.port(ITEM, UP) != pull
                 || !(level.getBlockEntity(receiver.pos()) instanceof HydraulicWashingChamberEntity washer)) return null;
         var lot = WorkshopSpecialists.assayLot(washer);
         if (lot == null) return null;
         var source = WashOrderGuide.open(level, node.getBlockPos().above());
-        int limit = source == null ? 0 : bulk(level, lot, node, pull, receiver.port(), washer) ? pull.itemBatch() : 1;
+        // The fallback is one item per scheduled pull. An extraction stage's extra turn adds nothing to it.
+        int limit = source == null ? 0 : bulk(level, lot, node, pull, receiver.port(), washer) ? pull.itemBatch() : stage ? 0 : 1;
         return new WashFeed(level, lot, node, pull, receiver.port(), washer, source, offered, limit);
     }
 

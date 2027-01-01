@@ -224,7 +224,7 @@ public class SolarThermalGameTests {
                         "isolated conduit still delivered heat"))
                 .thenExecute(() -> {
                     // Re-open the wrenched face, replace Basin with an Integrated Kiln (MECHANICAL_ONLY), and expand to 24 panels -> SEETHING!
-                    var hit = new BlockHitResult(Vec3.atCenterOf(midConduit).add(0.35, 0, 0), Direction.UP, midConduit, false);
+                    var hit = new BlockHitResult(Vec3.atCenterOf(midConduit).add(0.15, 0, 0), Direction.EAST, midConduit, false);
                     SolarThermalContent.CONDUIT.get().onWrenched(level.getBlockState(midConduit), new UseOnContext(p, InteractionHand.MAIN_HAND, hit));
 
                     level.removeBlock(mixerPos, false);

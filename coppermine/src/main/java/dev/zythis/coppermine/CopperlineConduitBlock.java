@@ -42,9 +42,8 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 
 /**
  * Multi-domain Copperline Conduit block. Segments form one bus for heat, items, fluids, energy and redstone.
- * Use an Omni Tool on a face to open its ports. Shift-use the hub to switch network casing; a shifted
- * arm or a plain Create Wrench still opens or closes its face. Shift-use on a closed end that meets
- * a conduit or connected machine reconnects it before the casing is considered.
+ * Use an Omni Tool on a face to open its ports. Shift-use has three regions. The part of an arm that would retract
+ * disconnects it, a disconnected end only reconnects, and the permanent center switches the network casing.
  */
 public final class CopperlineConduitBlock extends BaseEntityBlock implements ConduitConnectable, IRotate {
     /**
@@ -326,27 +325,61 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         return true;
     }
 
-    private static Direction resolveWrenchedSide(BlockPos pos, Vec3 hitLocation, Direction clickedFace) {
-        double lx = hitLocation.x - pos.getX();
-        double ly = hitLocation.y - pos.getY();
-        double lz = hitLocation.z - pos.getZ();
-        double low = LOW / 16.0, high = HIGH / 16.0;
-        if (lx < low) return Direction.WEST;
-        if (lx > high) return Direction.EAST;
-        if (ly < low) return Direction.DOWN;
-        if (ly > high) return Direction.UP;
-        if (lz < low) return Direction.NORTH;
-        if (lz > high) return Direction.SOUTH;
-        return clickedFace;
+    /** What a click on a conduit means. Only the arm that would retract can disconnect, a gap can only reconnect. */
+    enum Part { ARM, GAP, HUB }
+    record Region(Part part, Direction side) {}
+
+    /** How far the body still reaches along an arm's axis, in pixels from the center, once that arm has retracted. */
+    private static double reachWithout(BlockState state, Direction arm) {
+        int axes = 0;
+        for (var side : Direction.values()) if (side != arm && connected(state, side)) axes |= 1 << side.getAxis().ordinal();
+        // The same rules as SHAPES: a straight run ends short, a junction or a crossing run keeps its full width.
+        // With nothing left, the bare body lies along X.
+        int own = 1 << arm.getAxis().ordinal();
+        return axes == own || axes == 0 && arm.getAxis() == Direction.Axis.X ? ITEM_RADIUS : BUNDLE_RADIUS;
     }
 
-    private static boolean centralHub(BlockState state, BlockPos pos, Vec3 hit) {
-        int axes = 0;
-        for (var side : Direction.values()) if (connected(state, side)) axes |= 1 << side.getAxis().ordinal();
-        double radius = Integer.bitCount(axes) > 1 ? JUNCTION_RADIUS : BUNDLE_RADIUS;
-        double low = (8 - radius) / 16 - 1e-7, high = (8 + radius) / 16 + 1e-7;
-        double x = hit.x - pos.getX(), y = hit.y - pos.getY(), z = hit.z - pos.getZ();
-        return x >= low && x <= high && y >= low && y <= high && z >= low && z <= high;
+    /**
+     * Sorts a hit into the three regions. An arm is exactly the part that disappears when it disconnects.
+     * A gap is a clicked face whose connection is closed on either half. Everything else is the permanent center.
+     */
+    static Region region(Level level, BlockPos pos, CopperlineConduitEntity be, Vec3 hit, Direction clicked) {
+        // A neighbor can change a tick before the stored arms follow. Sort by what is connected now.
+        var state = level.getBlockState(pos);
+        if (state.getBlock() instanceof CopperlineConduitBlock block) state = block.computeArms(level, pos, state);
+        return region(level, pos, be, state, hit, clicked);
+    }
+
+    static Region region(Level level, BlockPos pos, CopperlineConduitEntity be, BlockState state, Vec3 hit, Direction clicked) {
+        // A cover hides the arms, so its faces stand for them.
+        if (be.facade() != null) {
+            if (connected(state, clicked)) return new Region(Part.ARM, clicked);
+        } else {
+            Direction arm = null;
+            double furthest = 0;
+            for (var side : Direction.values()) {
+                if (!connected(state, side)) continue;
+                double along = 16 * ((hit.x - pos.getX() - .5) * side.getStepX() + (hit.y - pos.getY() - .5) * side.getStepY()
+                        + (hit.z - pos.getZ() - .5) * side.getStepZ());
+                if (along > reachWithout(state, side) + 1e-4 && along > furthest) {
+                    arm = side;
+                    furthest = along;
+                }
+            }
+            if (arm != null) return new Region(Part.ARM, arm);
+        }
+        return new Region(gap(level, pos, be, clicked) ? Part.GAP : Part.HUB, clicked);
+    }
+
+    /** A closed connection to another conduit, or to something this face would join. An unloaded neighbor might be either. */
+    private static boolean gap(Level level, BlockPos pos, CopperlineConduitEntity be, Direction side) {
+        boolean closed = be.isSideClosed(side);
+        var other = pos.relative(side);
+        if (!level.hasChunkAt(other)) return closed;
+        if (level.getBlockState(other).getBlock() instanceof CopperlineConduitBlock)
+            return closed || level.getBlockEntity(other) instanceof CopperlineConduitEntity neighbor
+                    && neighbor.isSideClosed(side.getOpposite());
+        return closed && openLink(level, pos, be, side) != Link.NONE;
     }
 
     @Override
@@ -373,6 +406,9 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
 
     private static boolean setFace(Level level, BlockPos pos, CopperlineConduitEntity be, CopperlineConduitBlock block,
             Direction side, boolean nowClosed) {
+        if (!nowClosed && level instanceof ServerLevel sl && level.hasChunkAt(pos.relative(side))
+                && level.getBlockEntity(pos.relative(side)) instanceof CopperlineConduitEntity other)
+            ConduitVisualization.join(sl, be, other, side);
         be.setSideClosed(side, nowClosed);
         BlockPos neighborPos = pos.relative(side);
         if (level.hasChunkAt(neighborPos) && level.getBlockEntity(neighborPos) instanceof CopperlineConduitEntity neighborBe) {
@@ -389,63 +425,66 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         return nowClosed;
     }
 
-    /**
-     * Shift-use on a closed end reopens it. A closed arm retracts inside the hub's bounds, so the clicked surface,
-     * not the position, tells the end from the casing. A conduit on the other side makes a pair, and either half may
-     * hold the closure. Anything else must be something this face would connect to. Returns null when the click
-     * means something else.
-     */
-    private static InteractionResult reconnect(ServerPlayer player, BlockPos pos, UseOnContext context) {
+    private static InteractionResult reconnect(ServerPlayer player, BlockPos pos, CopperlineConduitEntity be, Direction side,
+            InteractionHand hand) {
         var level = player.serverLevel();
-        var side = context.getClickedFace();
-        var state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof CopperlineConduitBlock block)
-                || !(level.getBlockEntity(pos) instanceof CopperlineConduitEntity be)) return null;
-        // A visible arm keeps its own gesture, even where its flank faces a closed neighbour. A cover shows no arms.
-        if (be.facade() == null && !centralHub(state, pos, context.getClickLocation())) return null;
         var other = pos.relative(side);
-        if (!level.hasChunkAt(other)) return null;
-        boolean closed = be.isSideClosed(side);
-        if (level.getBlockState(other).getBlock() instanceof CopperlineConduitBlock) {
-            if (!closed && !(level.getBlockEntity(other) instanceof CopperlineConduitEntity neighbor
-                    && neighbor.isSideClosed(side.getOpposite()))) return null;
-        } else if (!closed || openLink(level, pos, be, side) == Link.NONE) return null;
+        if (!level.hasChunkAt(other)) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                    "The block past this face isn't loaded. Move closer to reconnect it."), true);
+            return InteractionResult.FAIL;
+        }
         // Reopening joins what lies on both sides, so it needs access to both.
-        if (!player.isAlive() || !player.canInteractWithBlock(pos, 4) || !Copperline.canUse(player, pos, context.getHand())
-                || !Copperline.canUse(player, other, context.getHand())) return InteractionResult.FAIL;
+        if (!player.isAlive() || !player.canInteractWithBlock(pos, 4)
+                || !Copperline.canUse(player, pos, hand) || !Copperline.canUse(player, other, hand)
+                || !(level.getBlockState(pos).getBlock() instanceof CopperlineConduitBlock block)) return InteractionResult.FAIL;
         setFace(level, pos, be, block, side, false);
-        IWrenchable.playRotateSound(level, pos);
+        return turned(player, pos, side, false);
+    }
+
+    private static InteractionResult turned(ServerPlayer player, BlockPos pos, Direction side, boolean closed) {
+        IWrenchable.playRotateSound(player.serverLevel(), pos);
         player.displayClientMessage(net.minecraft.network.chat.Component.literal(
-                "Conduit " + side.getName() + " face opened."), true);
+                "Conduit " + side.getName() + " face " + (closed ? "closed." : "opened.")), true);
         return InteractionResult.SUCCESS;
+    }
+
+    /** The shared tool gesture. Casing changes only from the center, and only while crouching. */
+    private static InteractionResult work(ServerPlayer player, BlockPos pos, CopperlineConduitEntity be, UseOnContext context) {
+        var level = player.serverLevel();
+        var region = region(level, pos, be, context.getClickLocation(), context.getClickedFace());
+        var side = region.side();
+        if (!Copperline.canUse(player, pos, context.getHand())) return InteractionResult.FAIL;
+        return switch (region.part()) {
+            case ARM -> {
+                if (!(level.getBlockState(pos).getBlock() instanceof CopperlineConduitBlock block)) yield InteractionResult.FAIL;
+                setFace(level, pos, be, block, side, true);
+                yield turned(player, pos, side, true);
+            }
+            case GAP -> reconnect(player, pos, be, side, context.getHand());
+            case HUB -> {
+                if (player.isShiftKeyDown() && be.facade() == null) {
+                    if (!ConduitVisualization.toggle(player, pos, context.getHand())) yield InteractionResult.FAIL;
+                    IWrenchable.playRotateSound(level, pos);
+                    yield InteractionResult.SUCCESS;
+                }
+                // A closed face with nothing beside it can still be cleared for a later connection.
+                if (!player.isShiftKeyDown() && be.isSideClosed(side)) yield reconnect(player, pos, be, side, context.getHand());
+                player.displayClientMessage(net.minecraft.network.chat.Component.literal(be.facade() != null
+                        ? "Nothing connects on this side. Change the casing in the port screen."
+                        : "Aim at an arm to disconnect it. Crouch and use the center to change the casing."), true);
+                yield InteractionResult.SUCCESS;
+            }
+        };
     }
 
     @Override
     public InteractionResult onWrenched(BlockState state, UseOnContext context) {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
-        if (!(level.getBlockEntity(pos) instanceof CopperlineConduitEntity)) {
-            return InteractionResult.PASS;
-        }
+        if (!(level.getBlockEntity(pos) instanceof CopperlineConduitEntity be)) return InteractionResult.PASS;
         if (level.isClientSide) return InteractionResult.SUCCESS;
-        if (context.getPlayer() instanceof ServerPlayer sp && sp.isShiftKeyDown()) {
-            var reconnected = reconnect(sp, pos, context);
-            if (reconnected != null) return reconnected;
-        }
-        if (context.getPlayer() instanceof ServerPlayer sp && sp.isShiftKeyDown()
-                && centralHub(level.getBlockState(pos), pos, context.getClickLocation())) {
-            if (!ConduitVisualization.toggle(sp, pos, context.getHand())) return InteractionResult.FAIL;
-            IWrenchable.playRotateSound(level, pos);
-            return InteractionResult.SUCCESS;
-        }
-        Direction side = resolveWrenchedSide(pos, context.getClickLocation(), context.getClickedFace());
-        boolean nowClosed = toggleFace(level, pos, side);
-        IWrenchable.playRotateSound(level, pos);
-        if (context.getPlayer() instanceof ServerPlayer sp) {
-            sp.displayClientMessage(net.minecraft.network.chat.Component.literal(
-                    "Conduit " + side.getName() + " face " + (nowClosed ? "closed." : "opened.")), true);
-        }
-        return InteractionResult.SUCCESS;
+        return context.getPlayer() instanceof ServerPlayer player ? work(player, pos, be, context) : InteractionResult.PASS;
     }
 
     @Override
@@ -454,8 +493,8 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
     }
 
     /**
-     * The Omni Tool, in any mode: use opens the ports. Shift-use on a closed end reconnects it, on the rest of the
-     * central hub changes the connected network's casing, and on an arm closes that face. Opening also reads the heat network.
+     * The Omni Tool, in any mode: use opens the ports. Shift-use follows the three regions of {@link #region}.
+     * Opening also reads the heat network.
      */
     public static InteractionResult omniUse(UseOnContext ctx) {
         Level level = ctx.getLevel();
@@ -464,21 +503,8 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (!(ctx.getPlayer() instanceof ServerPlayer sp) || !(level instanceof ServerLevel sl)) return InteractionResult.PASS;
         if (!Copperline.canUse(sp, pos, ctx.getHand())) return InteractionResult.FAIL;
-        Direction side = resolveWrenchedSide(pos, ctx.getClickLocation(), ctx.getClickedFace());
-        if (sp.isShiftKeyDown()) {
-            var reconnected = reconnect(sp, pos, ctx);
-            if (reconnected != null) return reconnected;
-            if (centralHub(level.getBlockState(pos), pos, ctx.getClickLocation())) {
-                if (!ConduitVisualization.toggle(sp, pos, ctx.getHand())) return InteractionResult.FAIL;
-                IWrenchable.playRotateSound(level, pos);
-                return InteractionResult.SUCCESS;
-            }
-            boolean nowClosed = toggleFace(level, pos, side);
-            IWrenchable.playRotateSound(level, pos);
-            sp.displayClientMessage(net.minecraft.network.chat.Component.literal(
-                    "Conduit " + side.getName() + " face " + (nowClosed ? "closed." : "opened.")), true);
-            return InteractionResult.SUCCESS;
-        }
+        if (sp.isShiftKeyDown()) return work(sp, pos, ce, ctx);
+        Direction side = region(level, pos, ce, ctx.getClickLocation(), ctx.getClickedFace()).side();
         var summary = SolarThermalNetwork.inspect(sl, pos);
         ce.applyNetworkSummary(summary);
         if (!sp.getAbilities().instabuild && !sp.isSpectator() && !HubContent.exhibit(sl, pos) // Hub conduits sign nothing (#387)

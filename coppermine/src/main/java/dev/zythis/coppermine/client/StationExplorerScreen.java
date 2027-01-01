@@ -4,7 +4,6 @@ import com.mojang.math.Axis;
 import dev.zythis.coppermine.ConduitDomain;
 import dev.zythis.coppermine.ConduitPort;
 import dev.zythis.coppermine.ProjectTableMenu;
-import dev.zythis.coppermine.StationUpgradeOrder;
 import dev.zythis.coppermine.StationExplorer.*;
 import dev.zythis.coppermine.StationExplorerEdit.Apply;
 import dev.zythis.coppermine.StationExplorerEdit.Field;
@@ -155,7 +154,7 @@ final class StationExplorerScreen extends Screen {
     }
 
     private void upgrades() {
-        if (!StationUpgradeOrder.enabled() || !canTravel() || ordering) return;
+        if (!canTravel() || ordering) return;
         var reading = menu.explorer.receivedSupply();
         if (watch == null || reading == null || !watch.focus.equals(reading.focus())
                 || reading.cursor() != snapshot.cursor() || !reading.complete()) reading = null;
@@ -605,7 +604,7 @@ final class StationExplorerScreen extends Screen {
         } else {
             StationUi.status(g, font, status, LEFT + 10, TOP + 12, viewW - 20, 4, StationUi.WARNING);
         }
-        upgrades.visible = StationUpgradeOrder.enabled() && !ordering && node != null && canTravel()
+        upgrades.visible = !ordering && node != null && canTravel()
                 && (notice == null || ticks >= noticeUntil);
         upgrades.setY(watch == null ? TOP + viewH - 19 : height - 25);
         upgrades.setX(cardX + (watch == null ? 5 : 23));
@@ -737,7 +736,7 @@ final class StationExplorerScreen extends Screen {
 
     private void inspect(GuiGraphics g, Node node) {
         int x = cardX + 5;
-        if (watch == null || !StationUpgradeOrder.enabled())
+        if (watch == null)
             g.drawCenteredString(font, text("node", scene.nodes().indexOf(node) + 1, scene.nodes().size()),
                     x + (CARD - 10) / 2, height - 21, StationUi.PANEL_TEXT);
         if (watch != null) {
