@@ -16,7 +16,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.phys.Vec3;
 
-/** Normal-profile recipe replay, separate from elapsed machine time. The lot supplies brass and the rolls supply grit. */
+/** Profile-specific recipe replay, separate from elapsed machine time. The lot supplies brass and the rolls supply grit. */
 final class MixingHouseSupplies {
     private final GameTestHelper h;
 
@@ -25,7 +25,9 @@ final class MixingHouseSupplies {
     private ItemStack craft(int width, Item expected, ItemStack... grid) {
         var level = h.getLevel();
         var input = CraftingInput.of(width, grid.length / width, List.of(grid));
-        var recipe = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level).orElseThrow();
+        var match = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level);
+        h.assertTrue(match.isPresent(), "missing " + expected + " recipe for " + input.items());
+        var recipe = match.orElseThrow();
         var result = recipe.value().assemble(input, level.registryAccess());
         h.assertTrue(result.is(expected), recipe.id() + " gave " + result);
         return result;
@@ -69,13 +71,30 @@ final class MixingHouseSupplies {
         var core = craft(3, item("coppermine:glowstone_core"), copper, dust, copper, dust, glass, dust, copper, dust, copper);
         var cell = craft(3, item("coppermine:insulated_thermal_cell"),
             stone, copper, stone, copper, new ItemStack(Items.COPPER_BLOCK), copper, stone, alloy, stone);
-        var receiver = craft(3, SolarThermalContent.SOLAR_RECEIVER.get().asItem(),
-            iron, glass, iron, copper, new ItemStack(Items.FURNACE), copper, stone, copper, stone);
+        var profile = IndustrialProfile.active(h.getLevel().getServer());
+        var furnace = new ItemStack(Items.FURNACE);
+        var simple = profile == IndustrialProfile.EASY;
+        var left = switch (profile) {
+            case EASY -> new ItemStack(Items.COPPER_INGOT);
+            case NORMAL -> copper;
+            case EXPERT -> new ItemStack(item("coppermine:pressure_frame"));
+            case EXTREME -> new ItemStack(item("coppermine:frame_bank"));
+        };
+        var right = switch (profile) {
+            case EASY, NORMAL -> left;
+            case EXPERT, EXTREME -> new ItemStack(item("coppermine:thermal_regulator"));
+        };
+        var receiver = SolarThermalContent.SOLAR_RECEIVER.get().asItem();
+        var base = simple ? new ItemStack(Items.STONE) : stone;
+        var socket = simple
+            ? craft(3, receiver, ItemStack.EMPTY, glass, ItemStack.EMPTY, iron, furnace, ItemStack.EMPTY, base, left, base)
+            : craft(3, receiver, iron, glass, iron, left, furnace, right, base, copper, base);
+        var corner = simple ? ItemStack.EMPTY : alloy;
         var panels = craft(3, item("coppermine:solar_thermal_panel"),
-            glass, glass, glass, copper, AllItems.ZINC_INGOT.asStack(), copper, alloy, iron, alloy);
+            glass, glass, glass, left, AllItems.ZINC_INGOT.asStack(), right, corner, iron, corner);
         h.assertTrue(panels.getCount() == 3, "two panel crafts must cover one hearth");
         var p = panels.copyWithCount(1);
-        return craft(3, SolarThermalContent.HEARTH.get().asItem(), p, core, p, p, receiver, p, p, cell, p);
+        return craft(3, SolarThermalContent.HEARTH.get().asItem(), p, core, p, p, socket, p, p, cell, p);
     }
 
     record Pair(List<ItemStack> goods, int surplusGrit) {}

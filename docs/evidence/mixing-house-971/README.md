@@ -18,7 +18,23 @@ The personal print retests a cold upgrade against another lot and counts physica
 
 The [earlier design](../mixing-house-784/README.md) needed two Precision Funnels and two barrels at III. The commissioned line moves the barrels up to II, replaces the funnels with two ordinary conduits and needs no extra internal connections at III. Neither print includes the separate consumer, external line or its settings. An already heated and connected II needs no extra labor to do the same front job at III. The extra 52 placements do not buy speed or an additional job.
 
-## Load rather than nameplate
+### Which costs can wait
+
+One Solar Hearth calls for six Solar Thermal Panels, one Glowstone Core, one Solar Heat Receiver and one Insulated Thermal Cell. A cold II avoids all four subassemblies. The two panel crafts and one receiver together use three Pressure Frames and three Thermal Regulators on Expert. Extreme replaces those three frames with three Reinforced Frame Banks. The direct III drawing can still use a valid ordinary floor until heat is needed.
+
+The following are modeled **raw input units / operations** for separate orders from empty stock. A craft can leave extras. Do not add rows as a shopping list. They exclude the gear proving run, labor at the site, travel, fuel and the parts already installed. These are recipe operations, not measured player time.
+
+| Order | Easy | Normal | Expert | Extreme |
+| --- | ---: | ---: | ---: | ---: |
+| One Mixer | 13 / 18 | 13 / 18 | 13 / 18 | 13 / 18 |
+| Eight conduits | 11 / 12 | 13 / 14 | 18 / 18 | 40 / 44 |
+| One Solar Hearth | 54 / 35 | 61 / 48 | 85 / 75 | 142 / 138 |
+| One Advanced Compact Water Mill | 108 / 256 | 115 / 266 | 124 / 281 | 130 / 291 |
+| One Advanced Heavy Water Mill | 139 / 305 | 146 / 315 | 155 / 330 | 164 / 345 |
+
+Reproduce the estimate with [the cost audit](../../../scripts/profile_costs.py) at this revision. For each profile, build `producers(recipes(root, mode))`. For the Heavy route add the locked Create 6.0.10 crafting/kinetics/large_water_wheel recipe through `step` and the heavy_water_mill and advanced_heavy_water_mill integration assembly patterns as shaped recipes. Run `expand` for one unit of each named product in its own order. Count `materials.total()` and `runs.total()`. One ordinary conduit craft already makes eight.
+
+## Loaded deliveries
 
 Each loaded front received eight copper and eight zinc twice. Delivery times count server ticks from stocking, with both fronts running in the same fixture. These are samples, not rates guaranteed to the player.
 
@@ -40,15 +56,15 @@ Build the [two lots](../../mixing-house.md#make-one-order-ledger). The compariso
 
 | Industry | Heated II, Ledger tick | III, Ledger tick |
 | --- | ---: | ---: |
-| Easy | 599 | 600 |
-| Normal | 613 | 612 |
-| Expert | 607 | 600 |
-| Extreme | 605 | 605 |
+| Easy | 601 | 600 |
+| Normal | 605 | 603 |
+| Expert | 603 | 597 |
+| Extreme | 605 | 603 |
 
-Separate disposable worlds. No repeatable speed or labor gain from the tier at equal equipment. In the Normal load pair the ordinary water wheel at 8 RPM spun the Mixer at 32 RPM for 128 SU. It delivered 16 brass in 544 and 539 ticks. The separately supplied Advanced Heavy at 8 RPM and 2× Compound Gearbox reached 64 RPM for 256 SU. III delivered 16 in 428 ticks. V delivered another 16 in 423 while the rear pair made four Whisks in 357.
+Separate disposable worlds. No repeatable speed or labor gain from the tier at equal equipment. In the Normal load pair the ordinary water wheel at 8 RPM spun the Mixer at 32 RPM for 128 SU. It delivered 16 brass in 545 and 539 ticks. The separately supplied Advanced Heavy at 8 RPM and 2× Compound Gearbox reached 64 RPM for 256 SU. III delivered 16 in 429 ticks. V delivered another 16 in 423 while the rear pair made four Whisks in 357.
 
-Run `-PgameTests=mixing_orders,mixing_ledger,mixing_house` in the disposable GameTest environment. Diagnostic observers are bounded. Running both Ledger comparisons in the same batch as the load and neighboring-lot tests exhausted the observation pool. Both neighbors actually made two Dirt but one could not start its observation. The Ledger tests have their own batch. No production limit or retry changed.
+Run `-PgameTests=mixing_orders,mixing_ledger,mixing_house` in the disposable GameTest environment. Diagnostic observers are bounded. Running both Ledger comparisons in the same batch as the load and neighboring-lot tests exhausted the observation pool. Both neighbors actually made two Dirt but one could not start its observation. The Ledger tests have their own batch. No production limit or retry changed. In a separate control the first paste correctly refused a dropped Hand Crank in the Basin. Pick it up after dismantling. The direct fixture checks the recovered crank in the owner’s inventory.
 
-A later refit assertion in the same comparison starts after II has paid and settled. Stage one new copper at the rear. Open the upgrade with a book, start III, count the 52 additions and stage just the new parts. Finish. The same heater, first external conduit and both barrels remained installed, along with the copper and a learned, ready brass job. No new plan was issued. The fresh III copy check separately counts one fewer plain floor and one actual Solar Hearth.
+The refit assertion starts after II has paid and settled. Stage one new copper at the rear. Open the upgrade with a book, start III, count the 52 additions and stage just the new parts. Finish. The same heater, first external conduit and both barrels remained installed, along with the copper and a learned, ready brass job. No new plan was issued. The fresh III copy check separately counts one fewer plain floor and one actual Solar Hearth.
 
 The Easy, Expert and Extreme selections used a new world each, with the requested profile selected before first server start. The registered Whisk and Mixer patterns were checked by crafting against the recipe manager. The first iron sheet was checked by recipe and yield. The player did not gather the ingredients. The paid linked jobs used real presses.

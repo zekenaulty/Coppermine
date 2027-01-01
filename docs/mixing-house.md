@@ -31,6 +31,8 @@ One craft makes eight conduits. Bring two Andesite Alloy, Redstone Dust, a Shaft
 
 **Before you buy**, look under the Basin. A cold II needs heat for brass. The III drawing shows one Solar Hearth in place of one ordinary floor block. The materials list quotes the minimum floor, and a refit keeps a valid floor or heater. To build the hot version, supply the heater yourself. The other 52 additions finish the gable and frontage. That makes 120 installed pieces in all, including the water source.
 
+For a Solar Hearth, bring six Solar Thermal Panels, a Glowstone Core, a Solar Heat Receiver and an Insulated Thermal Cell. On Expert the two panel crafts and receiver together take three Pressure Frames and three Thermal Regulators. Extreme replaces those frames with three Reinforced Frame Banks. A fueled burner can save you those parts.
+
 A heated II can already feed a press. If you have that line running, keep it. Upgrading adds no speed, saves no more trips and leaves the external link to you. An Advanced Heavy Water Mill at 8 RPM with a 2× Compound Gearbox in place of the rear Shaft, LOW toward the wheel, drives the Mixer at 64 RPM for 256 SU.
 
 Buying the extra speed or fitting the rear drives? [Prove your gearing](waterwheel-gearing.md) at 256 RPM. Crouch-use a Copper Ingot on the turning gauge with four Water Wheels for Compact or four Large Water Wheels for Heavy. The Advanced versions run without a flume.
