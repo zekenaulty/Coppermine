@@ -5,6 +5,7 @@ import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.WeakHashMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
@@ -47,7 +48,7 @@ final class WorkshopShipment {
     }
 
     private record Probe(ConduitObservation.Window feed, ConduitObservation.Window goods) {}
-    private static final Map<UUID, Probe> ACTIVE = new HashMap<>();
+    private static final Map<ServerLevel, Map<UUID, Probe>> ACTIVE = new WeakHashMap<>();
 
     static void start(ServerLevel level, WorkshopLot lot, WorkshopPlan plan, CompoundTag ticket) {
         String key = ticket.getString(JOB);
@@ -56,17 +57,18 @@ final class WorkshopShipment {
         if (selected.isEmpty()) return;
         var line = new WorkshopConnections(level, lot, selected.get().targets(), Map.of(), new CompoundTag());
         if (!line.fault.isEmpty()) return;
-        ACTIVE.values().removeIf(probe -> {
+        var active = ACTIVE.computeIfAbsent(level, ignored -> new HashMap<>());
+        active.values().removeIf(probe -> {
             var read = probe.goods.read(level);
             return read != null && read.complete();
         });
-        if (ACTIVE.size() >= 8) return;
+        if (active.size() >= 8) return;
         var input = line.sinks.stream().filter(e -> selected.get().work().contains(e.conduit().relative(e.arm()))).findFirst();
         var output = line.sinks.stream().filter(e -> !selected.get().work().contains(e.conduit().relative(e.arm()))).findFirst();
         if (input.isEmpty() || output.isEmpty()) return;
         var feed = watch(line, input.get());
         var goods = watch(line, output.get());
-        if (feed != null && goods != null) ACTIVE.put(ticket.getUUID(WorkshopTrial.KEY), new Probe(feed, goods));
+        if (feed != null && goods != null) active.put(ticket.getUUID(WorkshopTrial.KEY), new Probe(feed, goods));
         else {
             if (feed != null) feed.close();
             if (goods != null) goods.close();
@@ -74,8 +76,8 @@ final class WorkshopShipment {
     }
 
     private static ConduitObservation.Window watch(WorkshopConnections line, ConduitObservation.Endpoint sink) {
-        return ConduitObservation.watch(line.level, sink,
-            line.sources.stream().filter(e -> e.channel() == sink.channel()).toList(), 200);
+        return ConduitObservation.watchShipment(line.level, sink,
+            line.sources.stream().filter(e -> e.channel() == sink.channel()).toList());
     }
 
     private static int delivered(ServerLevel level, ConduitObservation.Window window) {
@@ -84,19 +86,25 @@ final class WorkshopShipment {
     }
 
     static String remaining(ServerLevel level, UUID id, String key) {
-        var probe = ACTIVE.get(id);
-        if (probe == null) return "Restart the shipment probe.";
+        var probe = ACTIVE.getOrDefault(level, Map.of()).get(id);
+        if (probe == null) return "Shipment observation unavailable. Restart the test.";
         int need = switch (key) {
             case "deepslate" -> 3;
-            case "netherrack", "conduit" -> 4;
+            case "netherrack" -> 4;
+            case "conduit" -> (int) WorkshopOrder.installedPattern(level).stream()
+                .filter(stack -> stack.is(AllItems.COPPER_SHEET.get())).count();
             default -> 1;
         };
-        if (delivered(level, probe.feed) < need) return "Waiting for a complete charge.";
-        return delivered(level, probe.goods) == 0 ? "Waiting for the selected delivery." : "";
+        boolean charged = delivered(level, probe.feed) >= need;
+        if (charged && delivered(level, probe.goods) > 0) return "";
+        if (probe.goods.read(level).complete()) return "Shipment observation expired. Restart the test.";
+        return charged ? "Waiting for the selected delivery." : "Waiting for a complete charge.";
     }
 
-    static void stop(UUID id) {
-        var probe = ACTIVE.remove(id);
+    static void stop(ServerLevel level, UUID id) {
+        var active = ACTIVE.get(level);
+        if (active == null) return;
+        var probe = active.remove(id);
         if (probe != null) {
             probe.feed.close();
             probe.goods.close();

@@ -216,7 +216,7 @@ public final class BuildingSession {
         }
         if (site.lot() != null) {
             data.putBoolean("Active", guide(player, site) != null);
-            WorkshopService.overview(player, site, data);
+            WorkshopService.overview(player, door, site, data);
             var tiers = new ListTag();
             for (int stage = 1; stage <= 5; stage++) {
                 tiers.add(option(site, stage, false));
@@ -303,6 +303,7 @@ public final class BuildingSession {
         var site = CompletedBuilding.find(level, session.building);
         if (site == null || !door.valid(player, site)) return empty;
         if (request.action == Action.SERVICE) {
+            if (!WorkshopService.accessible(player, door, site)) return empty;
             var setup = WorkshopService.inspect(player, site.id());
             if (setup == null) return empty;
             return WorkshopService.open(player, setup, door, session.page, null);

@@ -398,7 +398,7 @@ final class WorkshopTrial {
             }
         }
         if (ticket.contains(WorkshopShipment.JOB)) {
-            WorkshopShipment.stop(id);
+            WorkshopShipment.stop(level, id);
             ticket.remove(WorkshopShipment.JOB);
             clearMark(level, lot.local(-1, 1, 2), id);
         }

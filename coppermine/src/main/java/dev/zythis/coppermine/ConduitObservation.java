@@ -43,7 +43,16 @@ final class ConduitObservation {
 
     /** Begin on the next game tick. Decline excess work instead of evicting an active viewer. */
     static Window watch(ServerLevel level, Endpoint receiver, List<Endpoint> sources, int ticks) {
-        if (receiver == null || ticks < 1 || ticks > MAX_TICKS || sources.isEmpty() || sources.size() > MAX_SOURCES
+        return ticks < 1 || ticks > MAX_TICKS ? null : collect(level, receiver, sources, ticks);
+    }
+
+    /** A slow press needs four strokes for one table order. Same constant space and shared slot cap. */
+    static Window watchShipment(ServerLevel level, Endpoint receiver, List<Endpoint> sources) {
+        return collect(level, receiver, sources, 1200);
+    }
+
+    private static Window collect(ServerLevel level, Endpoint receiver, List<Endpoint> sources, int ticks) {
+        if (receiver == null || sources.isEmpty() || sources.size() > MAX_SOURCES
                 || sources.stream().anyMatch(java.util.Objects::isNull)
                 || sources.stream().distinct().count() != sources.size()) return null;
         long now = level.getGameTime();

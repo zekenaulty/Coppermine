@@ -38,8 +38,14 @@ final class WorkshopService {
         return site == null ? null : WorkshopSetup.read(player.serverLevel(), site, null);
     }
 
-    static void overview(ServerPlayer player, CompletedBuilding site, CompoundTag data) {
-        if (site.family() != VillageBlueprint.PRESS_HOUSE || !site.owns(player)) return;
+    static boolean accessible(ServerPlayer player, Door door, CompletedBuilding site) {
+        return site != null && door.valid(player, site)
+            && (door.kind() != BuildingSession.Kind.BOARD || player.canInteractWithBlock(site.machine(), 1))
+            && Copperline.canUse(player, site.machine(), InteractionHand.MAIN_HAND);
+    }
+
+    static void overview(ServerPlayer player, Door door, CompletedBuilding site, CompoundTag data) {
+        if (site.family() != VillageBlueprint.PRESS_HOUSE || !site.owns(player) || !accessible(player, door, site)) return;
         var setup = inspect(player, site.id());
         if (setup != null) data.put("Service", view(setup));
     }
@@ -47,8 +53,8 @@ final class WorkshopService {
     static CompoundTag open(ServerPlayer player, WorkshopSetup setup, Door door, int page, InteractionHand hand) {
         if (!setup.trained()) {
             if (setup.ready()) setup.finish(player);
-            else if (!setup.state.hasUUID("PlanSerial") && setup.structure.isEmpty())
-                WorkshopCommission.supply(player, setup, false);
+            else if (!setup.state.hasUUID(WorkshopCommission.SERIAL) && setup.structure.isEmpty())
+                WorkshopCommission.supply(player, setup, false, door != null);
         }
         return send(player, setup, new Access(door, page, hand), new Result(""), null);
     }
@@ -75,7 +81,7 @@ final class WorkshopService {
         var access = offer.access;
         var building = CompletedBuilding.find(level, offer.id);
         if (access.door != null) {
-            if (building == null || !access.door.valid(player, building)) return empty;
+            if (!accessible(player, access.door, building)) return empty;
         } else if (!WorkshopCommission.near(player, setup.site)
                 || !WorkshopCommission.current(player, player.getItemInHand(access.hand), setup.site)) return empty;
         if (request.action() == BACK) return access.door == null ? empty
@@ -97,6 +103,13 @@ final class WorkshopService {
         MillUpgrade.dismiss(player);
         var data = new CompoundTag();
         var service = view(setup);
+        boolean filed = access.door == null && !WorkshopCommission.current(player, player.getItemInHand(access.hand), setup.site);
+        if (filed) {
+            for (var key : java.util.List.of("CanPaste", "CanReissue", "CanRestore", "CanJob")) service.putBoolean(key, false);
+            service.putString("Next", setup.site.installed() ? "Return to the plaque for service." : "Finish the build at this site.");
+        }
+        service.putBoolean("CanBack", access.door != null);
+        data.putBoolean("CanBack", access.door != null);
         if (reading != null) {
             for (var flow : reading.sources()) {
                 if (flow.accepted() > 0) service.putBoolean("Delivering", true);
@@ -122,13 +135,13 @@ final class WorkshopService {
         var line = setup.line;
         // Observe the selected product's final receiver only. Existing stock proves no delivery.
         ConduitObservation.Window watch = null;
-        if (setup.ready() && !line.sinks.isEmpty()) {
+        if (!filed && setup.ready() && !line.sinks.isEmpty()) {
             var end = line.sinks.stream().filter(e -> setup.job.work().stream().noneMatch(pos ->
                 pos.equals(e.conduit().relative(e.arm())))).findFirst().orElse(null);
             if (end != null) watch = ConduitObservation.watch(setup.level, end,
                 line.sources.stream().filter(e -> e.channel() == end.channel()).toList(), 200);
         }
-        OPEN.put(player, new Offer(token, setup.site.id(), service.getString("Dimension"), setup.level.getGameTime() + 6000,
+        if (!filed) OPEN.put(player, new Offer(token, setup.site.id(), service.getString("Dimension"), setup.level.getGameTime() + 6000,
             access, setup.stamp(), result.preview(), watch));
         if (player.connection != null && player.connection.getConnection().channel() != null)
             PacketDistributor.sendToPlayer(player, new MillUpgrade.Review(data));
@@ -150,7 +163,8 @@ final class WorkshopService {
         data.putInt("Stage", plan.stage());
         data.putBoolean("Installed", site.installed());
         data.putBoolean("Structural", setup.structure.isEmpty());
-        data.putBoolean("Commissioned", setup.trained());
+        data.putBoolean("Commissioned", setup.trained() || setup.state.getBoolean("Bench") && !setup.bench
+            && setup.state.contains("Learned"));
         data.putBoolean("Powered", setup.power.isEmpty());
         data.putBoolean("Stocked", line.stocked);
         data.putInt("Configured", (int) line.nodes.stream().filter(WorkshopConnections.Node::ready).count());
@@ -195,7 +209,9 @@ final class WorkshopService {
         data.putString("Purpose", target.purpose() + (arm == null ? "" : " · " + arm.getName()));
         data.putString("Destination", target.destination());
         data.putString("Faces", WorkshopActions.describe(node, arm));
-        data.putString("State", node.state());
+        boolean faceReady = arm != null && node.pipe() != null && !node.missing() && target.faces().stream().anyMatch(f ->
+            f.arm() == arm && WorkshopConnections.equivalent(node.pipe().port(ConduitDomain.ITEM, arm), f.settings()));
+        data.putString("State", faceReady ? "ready" : node.state());
         data.putString("Fault", node.fault());
         data.putLong("Pos", target.pos().asLong());
         data.putBoolean("CanPaste", available);

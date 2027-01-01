@@ -42,8 +42,10 @@ final class WorkshopSetup {
                 if (!ticket.isEmpty()) {
                     if (!MillUpgrade.matchesGuide(lot, building.family(), building.data(), ticket)) return null;
                     var target = WorkshopPlan.read(ticket);
-                    if (target.routes() != null && (ticket.contains(KEY) || target.ready(level, lot)))
+                    if (target.routes() != null && (ticket.contains(KEY) || target.ready(level, lot))) {
+                        WorkshopCommission.inherit(player, ticket, id);
                         return new Site(id, lot, target, ticket, ticket.getUUID("Copy"));
+                    }
                 }
                 if (building.stage() < 2) return null;
                 var plan = WorkshopPlan.of(building.family(), building.stage(), building.branch(), lot.floorMill());
@@ -138,7 +140,8 @@ final class WorkshopSetup {
         tag.put("Settings", line.snapshot);
         tag.put("Layout", line.shape);
         tag.put("Selectors", order.snapshot);
-        tag.put("State", state);
+        tag.put("State", state.copy());
+        tag.putString("Jobs", jobs.stream().map(Job::key).toList().toString());
         tag.putLong("Ground", site.lot.ground().asLong());
         tag.putString("Facing", site.lot.forward().getName());
         tag.putString("Branch", site.plan.branch());

@@ -32,7 +32,7 @@ final class WorkshopActions {
     static Result run(ServerPlayer player, WorkshopSetup setup, Change change, boolean confirmed) {
         if (change.action == SERVICE) return new Result("");
         if (change.action == REISSUE && !setup.trained())
-            return new Result(WorkshopCommission.supply(player, setup, true));
+            return new Result(WorkshopCommission.supply(player, setup, true, true));
         if (!setup.unsafe().isEmpty()) return new Result(setup.unsafe());
         if (!setup.allowed(player)) return new Result("Check permission at each connection.");
         if (change.action == PASTE || change.action == REPAIR) {
@@ -110,7 +110,7 @@ final class WorkshopActions {
             if (node.pipe() != null) {
                 var current = node.pipe().port(ITEM, face.arm());
                 if (!current.save(node.pipe().getLevel().registryAccess()).equals(face.settings().save(node.pipe().getLevel().registryAccess())))
-                    text.append(settings(current)).append(" → ");
+                    text.append("custom ").append(settings(current)).append(" → ");
             }
             text.append(settings(face.settings())).append(". ");
         }
@@ -120,19 +120,27 @@ final class WorkshopActions {
 
     private static String settings(ConduitPort port) {
         var text = new StringBuilder();
-        if (port.extract) text.append("take #").append(port.extractChannel).append(samples(port.extractFilter))
+        if (port.extract) text.append("take ").append(channel(port.extractChannel)).append(samples(port.extractFilter))
             .append(" ").append(ConduitPort.ITEM_RATES[port.speed]).append("/s ").append(port.control.label());
-        if (port.insert) text.append(" send #").append(port.insertChannel).append(samples(port.insertFilter))
+        if (port.insert) text.append(" send ").append(channel(port.insertChannel)).append(samples(port.insertFilter))
             .append(" priority ").append(port.priority);
         if (!port.insert && !port.extract) text.append("parked");
+        if (!port.insert && !port.insertFilter.isDefault()) text.append(" stored send filter").append(samples(port.insertFilter));
+        if (!port.extract && !port.extractFilter.isDefault()) text.append(" stored take filter").append(samples(port.extractFilter));
         if (!port.precision().equals(ConduitPrecision.OFF)) text.append(" ").append(port.precision().mode())
-            .append(" ").append(port.precision().counts());
+            .append(" ").append(port.precision().counts()).append(" batch ").append(port.precision().amount())
+            .append(" cap ").append(port.precision().cap());
         return text.toString().strip();
+    }
+
+    private static String channel(int value) {
+        return ConduitPort.channelName(value) + " #" + (value + 1);
     }
 
     private static String samples(ConduitFilter filter) {
         var names = new java.util.LinkedHashSet<String>();
-        for (ItemStack sample : filter.items) if (!sample.isEmpty()) names.add(sample.getHoverName().getString());
+        for (ItemStack sample : filter.items) if (!sample.isEmpty()) names.add(sample.getHoverName().getString()
+            + (filter.limit ? " ×" + sample.getCount() : ""));
         return names.isEmpty() ? " any" : (filter.deny ? " except " : " ") + String.join(", ", names);
     }
 }

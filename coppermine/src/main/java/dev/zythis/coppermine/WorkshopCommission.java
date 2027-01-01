@@ -14,7 +14,7 @@ import net.minecraft.world.item.component.CustomData;
 public final class WorkshopCommission {
     private WorkshopCommission() {}
     private static final String GUIDE = "WorkshopGuide";
-    private static final String SERIAL = "PlanSerial";
+    static final String SERIAL = "PlanSerial";
 
     private static CompoundTag tag(ItemStack stack) {
         return stack.is(VillageBoardContent.BLUEPRINT.get())
@@ -51,6 +51,10 @@ public final class WorkshopCommission {
     }
 
     static String supply(ServerPlayer player, WorkshopSetup setup, boolean replace) {
+        return supply(player, setup, replace, false);
+    }
+
+    static String supply(ServerPlayer player, WorkshopSetup setup, boolean replace, boolean keepHand) {
         var site = setup.site;
         var state = setup.state;
         var stack = carried(player, site);
@@ -62,7 +66,7 @@ public final class WorkshopCommission {
             if (player.getMainHandItem().isEmpty()) {
                 slot = inventory.selected;
                 // A plaque session requires an empty main hand until the user closes the view.
-                if (site.installed()) for (int i = 0; i < inventory.items.size(); i++)
+                if (keepHand || site.installed()) for (int i = 0; i < inventory.items.size(); i++)
                     if (i != slot && inventory.getItem(i).isEmpty()) { slot = i; break; }
             }
             if (slot < 0) return "Make one free slot for the commissioning plan.";
@@ -71,12 +75,13 @@ public final class WorkshopCommission {
             replace = true;
         }
         if (replace) state.putUUID(SERIAL, UUID.randomUUID());
-        setup.remember();
+        if (!state.equals(site.state())) setup.remember();
         var id = new CompoundTag();
         id.putUUID("Owner", player.getUUID());
         id.putUUID("BuildingId", site.id());
         id.putUUID(SERIAL, state.getUUID(SERIAL));
         id.put(GUIDE, WorkshopService.view(setup));
+        if (tag(stack).equals(id)) return "";
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(id));
         stack.set(DataComponents.CUSTOM_NAME, Component.literal("Commissioning · " + site.plan().plan().title()));
         return "";
@@ -144,12 +149,7 @@ public final class WorkshopCommission {
         var ticket = project.contains(Blueprints.PAPER) ? project.getCompound(Blueprints.PAPER) : project;
         var id = CompletedBuilding.idOf(ticket);
         if (id == null || !ticket.hasUUID("Copy")) return "Check the original workshop guide.";
-        if (!project.contains(WorkshopSetup.KEY) && ticket == project) {
-            var prior = VillageCommissions.Villages.in(level).workshop(id);
-            var inherited = prior.getCompound(WorkshopSetup.KEY).copy();
-            discard(player, id, inherited);
-            project.put(WorkshopSetup.KEY, inherited);
-        }
+        if (ticket == project) inherit(player, project, id);
         var site = new WorkshopSetup.Site(id, lot, plan, project, ticket.getUUID("Copy"));
         var setup = WorkshopSetup.read(level, site, null);
         if (setup == null) return "Check installed workshop jobs.";
@@ -160,6 +160,14 @@ public final class WorkshopCommission {
         String issue = supply(player, setup, false);
         if (!issue.isEmpty()) return issue;
         return setup.unsafe().isEmpty() ? "Use the commissioning plan in air or on each marked conduit." : setup.unsafe();
+    }
+
+    static void inherit(ServerPlayer player, CompoundTag project, UUID id) {
+        if (project.contains(WorkshopSetup.KEY)) return;
+        var prior = VillageCommissions.Villages.in(player.serverLevel()).workshop(id);
+        var inherited = prior.getCompound(WorkshopSetup.KEY).copy();
+        discard(player, id, inherited);
+        project.put(WorkshopSetup.KEY, inherited);
     }
 
     static void upgradeTick(ServerPlayer player, CompoundTag project) {

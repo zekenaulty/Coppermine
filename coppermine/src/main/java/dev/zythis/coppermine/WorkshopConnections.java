@@ -76,7 +76,7 @@ final class WorkshopConnections {
                 || !pipe.supportsDomain(ITEM))
             return new Node(target, null, shafts, "missing", "Fit the conduit at " + pos.toShortString(), actual);
         busy |= pipe.hasPrecisionWork();
-        boolean correct = true, changed = false;
+        boolean correct = true, changed = false, parked = true;
         var problem = "";
         int mask = 0;
         for (var d : Direction.values()) {
@@ -93,6 +93,7 @@ final class WorkshopConnections {
         for (var face : target.faces()) {
             var arm = face.arm();
             var expected = face.settings();
+            parked &= !expected.extract && !expected.insert;
             var port = pipe.port(ITEM, arm);
             var at = pos.relative(arm);
             if (!seen.add(arm) || !lot.bounds().isInside(at) || !level.hasChunkAt(at)
@@ -105,10 +106,8 @@ final class WorkshopConnections {
                 problem = "Restore the " + arm.getName() + " inventory connection";
             var now = port.save(level.registryAccess());
             actual.put(arm.getName(), now);
-            if (!equivalent(port, expected)) {
-                correct = false;
-                if (!port.isDefault(level.registryAccess())) changed = true;
-            }
+            if (!equivalent(port, expected)) correct = false;
+            if (!port.isDefault(level.registryAccess()) && !now.equals(expected.save(level.registryAccess()))) changed = true;
             if (expected.extract) {
                 sources.add(new ConduitObservation.Endpoint(pos, arm, port.target, 0, expected.extractChannel));
                 if (handler != null && !stocked)
@@ -121,14 +120,10 @@ final class WorkshopConnections {
         }
         if (!problem.isEmpty()) return new Node(target, pipe, shafts, "missing", problem + " at " + pos.toShortString(), actual);
         // A pending paste only arms its own saved settings. A replacement or edit breaks the match.
-        if (correct && shafts.isEmpty() && target.faces().stream().noneMatch(f -> f.settings().extract || f.settings().insert)
-                && !shape.get(target.key()).equals(learned.get(target.key()))) {
-            // Parked connections still need one lesson. An unused, blank arm is not proof of setup.
-            correct = false;
-            changed = actual.getAllKeys().stream().anyMatch(k -> !k.equals("At")
-                && !pipe.port(ITEM, Direction.byName(k)).isDefault(level.registryAccess()));
-        }
+        // A blank parked arm alone is not proof of first setup.
+        if (parked && shafts.isEmpty() && !shape.get(target.key()).equals(learned.get(target.key()))) correct = false;
         if (actual.equals(staged.get(target.key()))) correct = true;
+        else if (correct) staged.remove(target.key());
         return new Node(target, pipe, shafts, correct ? "ready" : changed ? "changed" : "pending", "", actual);
     }
 
