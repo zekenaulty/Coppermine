@@ -12,6 +12,7 @@ import java.util.function.ToIntFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 
 /**
  * Loaded-only, bounded walk from a conduit to the inserting faces of one domain. Receivers come highest priority
@@ -19,6 +20,8 @@ import net.minecraft.server.level.ServerLevel;
  */
 final class ConduitRoutes {
     static final int LIMIT = 256;
+    /** Graph searches since start, for measurement. */
+    static long walks;
 
     record Receiver(BlockPos conduit, Direction face, BlockPos pos, ConduitPort port, int distance, Route route) {}
 
@@ -37,42 +40,44 @@ final class ConduitRoutes {
     private ConduitRoutes() {}
 
     /**
-     * Scratch space for one synchronous pull from one physical arm in one transport. Share
-     * geometry across read-only attempts. Never retain handlers or a stock/room decision.
-     * A commit, even one refused at execution, can change the graph through callbacks.
+     * The receivers one physical arm can reach, kept between pulls. A walk reads only conduits, their settings
+     * and links, and which chunks are loaded. Conduit changes replace {@link ConduitRedstone#topology}. Chunks are
+     * compared here, so a gap that unloads and returns cannot leave a stale route. Addresses only: resolve
+     * handlers, filters, stock and room again on every attempt.
      */
-    static final class Pull {
-        private Map<Integer, List<Receiver>> byChannel;
-        private final boolean shareFirst;
-        private boolean selfFeed, direct;
-        private int reads;
-
-        Pull(boolean shareFirst) { this.shareFirst = shareFirst; }
-
-        boolean repeated() { return reads > 1; }
-
-        // Once writes start, many small successful rules can follow. Rebuilding all colors
-        // for each of those writes costs more than the original single-channel search.
-        void beforeWrite() {
-            byChannel = null;
-            direct = true;
+    static final class Known {
+        private record Walk(Map<Integer, List<Receiver>> byChannel, Map<Long, Boolean> chunks) {
+            boolean current(ServerLevel level) {
+                for (var e : chunks.entrySet())
+                    if (level.hasChunk(ChunkPos.getX(e.getKey()), ChunkPos.getZ(e.getKey())) != e.getValue()) return false;
+                return true;
+            }
         }
 
-        static List<Receiver> find(Pull pull, ServerLevel level, BlockPos start, BlockPos source, ConduitPort port) {
-            if (pull != null && !pull.direct) pull.reads++;
-            if (pull != null && pull.byChannel != null && pull.selfFeed == port.selfFeed)
-                return pull.byChannel.getOrDefault(port.extractChannel, List.of());
+        private Object topology;
+        private Walk plain, selfFed;
+
+        static List<Receiver> find(Known known, ServerLevel level, BlockPos start, BlockPos source, ConduitPort port) {
             var skip = port.selfFeed ? new BlockPos[0] : new BlockPos[]{source};
-            boolean trace = port.domain == ConduitDomain.FLUID || ConduitTraffic.collect(level, start);
-            // A successful first attempt commonly fills the arm. Only build all colors after
-            // repeated read-only discovery on this pull or the previous one.
-            if (pull == null || pull.direct || !pull.shareFirst && !pull.repeated())
+            boolean fluid = port.domain == ConduitDomain.FLUID;
+            // A sampled item delivery needs its path. Those walks have their own small budget.
+            boolean trace = fluid || ConduitTraffic.collect(level, start);
+            if (known == null || trace && !fluid)
                 return receivers(level, start, port.domain, port.extractChannel, trace, skip);
-            pull.selfFeed = port.selfFeed;
-            pull.byChannel = new HashMap<>();
-            for (var r : receivers(level, start, port.domain, -1, trace, skip))
-                pull.byChannel.computeIfAbsent(r.port().insertChannel, k -> new ArrayList<>()).add(r);
-            return pull.byChannel.getOrDefault(port.extractChannel, List.of());
+            var now = ConduitRedstone.topology(level);
+            if (known.topology != now) {
+                known.plain = known.selfFed = null;
+                known.topology = now;
+            }
+            var walk = port.selfFeed ? known.selfFed : known.plain;
+            if (walk == null || !walk.current(level)) {
+                walk = new Walk(new HashMap<>(), new HashMap<>());
+                for (var r : receivers(level, start, port.domain, -1, fluid, walk.chunks, skip))
+                    walk.byChannel.computeIfAbsent(r.port().insertChannel, k -> new ArrayList<>()).add(r);
+                if (port.selfFeed) known.selfFed = walk;
+                else known.plain = walk;
+            }
+            return walk.byChannel.getOrDefault(port.extractChannel, List.of());
         }
     }
 
@@ -85,6 +90,19 @@ final class ConduitRoutes {
     }
 
     static List<Receiver> receivers(ServerLevel l, BlockPos start, ConduitDomain domain, int channel, boolean trace, BlockPos... skip) {
+        return receivers(l, start, domain, channel, trace, null, skip);
+    }
+
+    private static boolean loaded(ServerLevel l, BlockPos pos, Map<Long, Boolean> chunks) {
+        boolean loaded = l.hasChunkAt(pos);
+        if (chunks != null) chunks.put(ChunkPos.asLong(pos), loaded);
+        return loaded;
+    }
+
+    /** @param chunks if present, collects every chunk consulted and whether it was loaded */
+    private static List<Receiver> receivers(ServerLevel l, BlockPos start, ConduitDomain domain, int channel, boolean trace,
+                                            Map<Long, Boolean> chunks, BlockPos... skip) {
+        walks++;
         var depth = new HashMap<BlockPos, Integer>();
         Map<BlockPos, BlockPos> parents = trace ? new HashMap<>() : null;
         var todo = new ArrayDeque<BlockPos>();
@@ -96,7 +114,10 @@ final class ConduitRoutes {
         while (!todo.isEmpty() && depth.size() < LIMIT) {
             var p = todo.poll();
             int d0 = depth.get(p);
-            if (!l.hasChunkAt(p) || !(l.getBlockEntity(p) instanceof CopperlineConduitEntity c) || !c.supportsDomain(domain)) continue;
+            if (!loaded(l, p, chunks) || !(l.getBlockEntity(p) instanceof CopperlineConduitEntity c) || !c.supportsDomain(domain)) continue;
+            // An unloaded partner has no edge yet. Notice when it returns.
+            var partner = RemotePair.target(c);
+            if (partner != null) loaded(l, partner, chunks);
             var remote = RemotePair.peer(c);
             if (remote != null && !skipped(remote, skip) && !depth.containsKey(remote)) {
                 depth.put(remote, d0 + 1);
@@ -106,7 +127,7 @@ final class ConduitRoutes {
             for (var d : Direction.values()) {
                 if (c.isSideClosed(d)) continue;
                 var next = p.relative(d);
-                if (!l.hasChunkAt(next) || skipped(next, skip)) continue;
+                if (!loaded(l, next, chunks) || skipped(next, skip)) continue;
                 if (l.getBlockEntity(next) instanceof CopperlineConduitEntity other) {
                     if (other.supportsDomain(domain) && !other.isSideClosed(d.getOpposite()) && !depth.containsKey(next)) {
                         depth.put(next, d0 + 1);

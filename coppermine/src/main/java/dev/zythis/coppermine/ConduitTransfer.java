@@ -36,7 +36,7 @@ final class ConduitTransfer {
     }
 
     static int items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port,
-                     ConduitObservation.Pulse pulse, int batch, ConduitRoutes.Pull routes) {
+                     ConduitObservation.Pulse pulse, int batch, ConduitRoutes.Known routes) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
         var face = port.target;
@@ -74,7 +74,7 @@ final class ConduitTransfer {
             if (spare < offered.getCount()) offered = offered.copyWithCount(spare);
             if (pulse != null) pulse.offered += offered.getCount();
             if (ordered == null) {
-                var receivers = ConduitRoutes.Pull.find(routes, l, pos, sourcePos, port);
+                var receivers = ConduitRoutes.Known.find(routes, l, pos, sourcePos, port);
                 var targets = ConduitItemRouting.targets(l, receivers);
                 if (targets.isEmpty()) break;
                 ordered = ConduitRoutes.order(targets, ConduitItemRouting.Target::priority, port.cursor, port.roundRobin);
@@ -114,7 +114,6 @@ final class ConduitTransfer {
                 space = null;
                 canInspect = false;
                 var sample = offered.getItem();
-                if (routes != null) routes.beforeWrite();
                 // Even a refusal can rebind a capability. Resolve live providers before the next slot.
                 topology = ConduitRedstone.topology(l);
                 int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> {
@@ -170,7 +169,7 @@ final class ConduitTransfer {
     }
 
     static int fluids(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port, int batch,
-                      ConduitRoutes.Pull routes) {
+                      ConduitRoutes.Known routes) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
         var face = port.target;
@@ -204,7 +203,7 @@ final class ConduitTransfer {
             if (offered.isEmpty()) continue;
             if (ordered == null) {
                 var targets = new ArrayList<FluidTarget>();
-                var receivers = ConduitRoutes.Pull.find(routes, l, pos, sourcePos, port);
+                var receivers = ConduitRoutes.Known.find(routes, l, pos, sourcePos, port);
                 for (var r : receivers) {
                     if (!l.hasChunkAt(r.pos())) continue;
                     var h = l.getCapability(Capabilities.FluidHandler.BLOCK, r.pos(), r.port().target);
@@ -232,7 +231,6 @@ final class ConduitTransfer {
                 if (room <= 0) continue;
                 int fits = handler.fill(offered.copyWithAmount(room), IFluidHandler.FluidAction.SIMULATE);
                 if (fits <= 0) continue;
-                if (routes != null) routes.beforeWrite();
                 topology = ConduitRedstone.topology(l);
                 var request = offered.copyWithAmount(Math.min(room, fits));
                 int filled;
