@@ -1,0 +1,13 @@
+fill -2 79 8 0 79 11 cobblestone keep
+fill 0 80 7 0 82 7 stone_bricks keep
+fill 0 80 11 0 82 11 stone_bricks keep
+fill -2 83 7 0 83 11 bricks keep
+fill -1 83 8 -1 83 10 glass replace bricks
+fill -1 80 8 -1 80 10 create:depot keep
+fill -1 82 8 -1 82 10 create:deployer[facing=down,axis_along_first=true] keep
+fill -2 80 8 -2 80 10 coppermine:copperline_conduit keep
+fill -2 82 8 -2 82 10 coppermine:copperline_conduit keep
+setblock -2 81 9 barrel[facing=east] keep
+setblock -2 80 11 barrel[facing=south] keep
+setblock -2 82 7 create:shaft[axis=z] keep
+fill -2 81 6 -2 82 6 coppermine:copperline_conduit keep

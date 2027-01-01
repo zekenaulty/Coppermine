@@ -1,0 +1,4 @@
+dev.zythis.coppermine.client.BuildingScreen [('Close', True), ('Overview', True), ('Upgrades', True), ('Save as Personal Design', True), ('Rename', True), ('Plaque fitted', False)]
+dev.zythis.coppermine.client.MillUpgradeScreen [('<', False), ('>', True), ('Style', True), ('This layer', True), ('How to', True), ('Prev', False), ('Next', True), ('Back', True)]
+afterone [(0, 'minecraft:written_book', 1), (1, 'coppermine:construction_blueprint', 1), (2, 'create:precision_mechanism', 1), (3, 'create:mechanical_arm', 1), (4, 'coppermine:mechanical_assembly_golem', 1), (5, 'coppermine:artisan_golem', 1), (6, 'coppermine:omni_tool', 1)]
+receipt [(0, 'minecraft:written_book', 1), (2, 'create:precision_mechanism', 1), (3, 'create:mechanical_arm', 1), (4, 'coppermine:mechanical_assembly_golem', 1), (5, 'coppermine:artisan_golem', 1), (6, 'coppermine:omni_tool', 1)]

@@ -1,0 +1,12 @@
+one [(0, 'minecraft:written_book', 1), (1, 'coppermine:construction_blueprint', 1)]
+reissued [(0, 'minecraft:written_book', 1), (1, 'coppermine:construction_blueprint', 1)]
+done [(0, 'minecraft:written_book', 1)]
+one fault [(0, 'minecraft:written_book', 1)]
+defaults [(0, 'minecraft:written_book', 1)]
+switched [(0, 'minecraft:written_book', 1)]
+new targets [(0, 'minecraft:written_book', 1), (1, 'coppermine:construction_blueprint', 1)]
+[00:35:22] [Server thread/INFO] [minecraft/MinecraftServer]: Dev fell from a high place
+afterfall []
+recovered [(0, 'coppermine:construction_blueprint', 1)]
+after 4 more [(0, 'coppermine:construction_blueprint', 1)]
+filed []

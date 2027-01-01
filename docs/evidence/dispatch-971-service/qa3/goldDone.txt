@@ -1,0 +1,1 @@
+['Gamerule sendCommandFeedback is now set to: true', '2, 80, 6 has the following block data: [{count: 2, Slot: 0b, id: "create:copper_sheet"}, {count: 3, Slot: 1b, id: "minecraft:iron_ingot"}, {count: 1, Slot: 2b, id: "create:golden_sheet"}]', 'Found no elements matching HeldItem']
