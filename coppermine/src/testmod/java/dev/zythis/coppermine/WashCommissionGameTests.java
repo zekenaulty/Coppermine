@@ -6,6 +6,7 @@ import static net.minecraft.world.InteractionHand.MAIN_HAND;
 import static net.minecraft.world.InteractionHand.OFF_HAND;
 
 import com.mojang.logging.LogUtils;
+import com.simibubi.create.AllBlocks;
 import dev.zythis.coppermine.WashOrderGameTests.Line;
 import dev.zythis.coppermine.WorkshopActions.Change;
 import java.util.UUID;
@@ -44,10 +45,20 @@ public final class WashCommissionGameTests {
         var at = lot.local(1, 1, -2);
         level.setBlockAndUpdate(at, ProjectTableContent.BLOCK.get().defaultBlockState());
         var table = (ProjectTableEntity) level.getBlockEntity(at);
-        var plan = (IntegrationPlan) level.getRecipeManager().byKey(
-            Copperline.id("integration/hydraulic_washing_chamber")).orElseThrow().value();
-        for (int i = 0; i < 9; i++)
-            table.setItem(i, plan.shape().getIngredients().get(i).getItems()[0].copyWithCount(1));
+        // Build the expected grid independently. Easy intentionally leaves the top left empty.
+        var profile = IndustrialProfile.active(level.getServer());
+        var corner = switch (profile) {
+            case EASY -> ItemStack.EMPTY;
+            case NORMAL -> new ItemStack(Items.GLASS);
+            case EXPERT -> new ItemStack(item("ceramic_seal"));
+            case EXTREME -> new ItemStack(item("thermal_regulator"));
+        };
+        table.setItem(0, corner.copy());
+        for (int slot : new int[]{1, 3, 5, 7}) table.setItem(slot, AllBlocks.ENCASED_FAN.asStack());
+        table.setItem(2, AllBlocks.FLUID_TANK.asStack());
+        table.setItem(4, AllBlocks.DEPOT.asStack());
+        table.setItem(6, AllBlocks.FLUID_PIPE.asStack());
+        table.setItem(8, AllBlocks.FLUID_PIPE.asStack());
         h.assertTrue(new ProjectTableMenu(45, player.getInventory(), table).getSlot(0).getItem().isEmpty(),
             "machine available before reading the plate");
         player.getInventory().selected = 8;
@@ -57,12 +68,18 @@ public final class WashCommissionGameTests {
         player.setShiftKeyDown(false);
         h.assertTrue(Copperline.has(player, FanCommission.WET) && player.getMainHandItem().is(Items.PAPER),
             "first wash did not sign the Chamber drawing");
-        var menu = new ProjectTableMenu(46, player.getInventory(), table);
+        var fourth = table.removeItemNoUpdate(7);
+        h.assertTrue(fourth.is(AllBlocks.ENCASED_FAN.asItem()) && fourth.getCount() == 1
+            && new ProjectTableMenu(46, player.getInventory(), table).getSlot(0).getItem().isEmpty(),
+            "Chamber with only three fans on " + profile.id());
+        table.setItem(7, fourth);
+        var menu = new ProjectTableMenu(47, player.getInventory(), table);
         player.containerMenu = menu;
         menu.clicked(0, 0, ClickType.PICKUP, player);
         h.assertTrue(menu.getCarried().is(FanModuleContent.WASHING_CHAMBER.get().asItem())
             && menu.getCarried().getCount() == 1 && Copperline.has(player, "fanworks/made_chamber"), "missing paid Chamber");
         for (int i = 0; i < 9; ++i) h.assertTrue(table.getItem(i).isEmpty(), "unspent part " + i);
+        LogUtils.getLogger().info("WASH971 Chamber profile={} corner={} fans=4 grain=2 paid=1", profile.id(), corner);
         player.closeContainer();
     }
 
@@ -269,6 +286,17 @@ public final class WashCommissionGameTests {
                 && neighbor.view().line.nodes.stream().noneMatch(WorkshopConnections.Node::ready)
                 && shop.view().line.nodes.stream().noneMatch(WorkshopConnections.Node::ready), "crossed sites");
             p.setPos(Vec3.atBottomCenterOf(first.lot.local(2, 1, 0)));
+            // A returned starter crank can land on the Depot. Refuse setup until it is collected.
+            first.plate.setHeldItem(AllBlocks.HAND_CRANK.asStack());
+            var refused = WorkshopActions.run(p, shop.view(), new Change(PASTE, 0), false);
+            h.assertTrue(refused.preview() == null && refused.note().contains("Depot")
+                && shop.view().line.nodes.stream().noneMatch(WorkshopConnections.Node::ready)
+                && first.plate.getHeldItem().is(AllBlocks.HAND_CRANK.asItem()), "occupied plate accepted setup");
+            var plate = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                first.plate.getBlockPos(), Direction.SOUTH);
+            h.assertTrue(plate != null && p.getInventory().add(plate.extractItem(0, 1, false))
+                && p.getInventory().countItem(AllBlocks.HAND_CRANK.asItem()) == 1 && first.plate.getHeldItem().isEmpty(),
+                "returned crank missing after collection");
             var menu = WorkshopService.open(p, shop.view(), null, 0, MAIN_HAND);
             BuildingSession.act(p, new BuildingSession.Request(PASTE, menu.getUUID("Session"), 0, ""));
             h.assertTrue(shop.view().line.nodes.getFirst().ready() && !shop.view().trained(), "first paste");
@@ -297,6 +325,7 @@ public final class WashCommissionGameTests {
             first.safe();
             next.safe();
             h.assertTrue(first.source.isEmpty() && first.street.countItem(result) == 2 && conduit.facade() == panel
+                && p.getInventory().countItem(AllBlocks.HAND_CRANK.asItem()) == 1
                 && neighbor.view().line.nodes.stream().noneMatch(WorkshopConnections.Node::ready)
                 && next.source.countItem(stock) == 2 && next.street.isEmpty(), "wrong lot or duplication");
             LogUtils.getLogger().info(

@@ -39,3 +39,28 @@ This tests a clean stop and restart from a disposable GameTest save. It does not
 ## Observed on the packaged replay
 
 Both phases passed on 2027-01-01. The separate processes loaded the same registered shop. Its reloaded order had all ten learned connections. Two inputs had left the top barrel. One unrelated stick remained. All six washed piles stayed behind the closed charge connection. After opening it, the lower barrel held six ingots and the line had zero pending. The total held through the final 60 ticks.
+
+## Four industrial profiles
+
+Use a fresh, separate disposable GameTest directory per mode. Before the first world open put `{"schema":1,"active":"easy","history":[]}` in the new `world/coppermine-industrial.json`, substituting `normal`, `expert` or `extreme` as needed. Use the ordinary test sources without the restart fixture.
+
+```bash
+bash gradlew -Pcoppermine -PcopperTests \
+    -PgameTests=washhouseturnsfinesintograinbyhand,directworkshopwash,private_wash_house,wash_setup,checkedmanualupgradecannotbetakenorchargedbyaconstructionworker \
+    runGameTestServer
+```
+
+The initial Easy run on `6c35dd2c` threw `ArrayIndexOutOfBoundsException` in `firstChamber`. The drawing leaves the upper-left slot empty. The corrected fixture builds each expected grid independently. The Project Table refused a complete grid before reading the plate and three fans after reading it. Four fans and the remaining parts paid for one Chamber. The two grains came from the hand-cranked fan.
+
+An Expert run also reported the Tier III print locked. The disposable save still recorded Tier I and one returned Hand Crank on the Depot. The direct fixture now collects the real crank drop before refitting. The separate covered-site check puts a crank on the Depot deliberately, verifies the paste refusal and collects it through the item handler before continuing.
+
+Each profile passed the same 13 checks on the corrected fixtures.
+
+```text
+WASH971 Chamber profile=easy corner=0 minecraft:air fans=4 grain=2 paid=1
+WASH971 Chamber profile=normal corner=1 minecraft:glass fans=4 grain=2 paid=1
+WASH971 Chamber profile=expert corner=1 coppermine:ceramic_seal fans=4 grain=2 paid=1
+WASH971 Chamber profile=extreme corner=1 coppermine:thermal_regulator fans=4 grain=2 paid=1
+```
+
+The five private registrations, four direct builds, manual upgrade restriction, starter and two setup tests use staged lots and materials. II and IV exercised a Builder paying for shell floors. III and V used the player path. Direct and upgraded installations matched at 78, 140, 196 and 211 placements respectively. These counts exclude the work of crafting the parts. The tests do not price a full Survival build or cover every combination of worker and tier.

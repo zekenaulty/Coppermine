@@ -187,7 +187,8 @@ public final class DirectMillGameTests {
                     var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(1));
                     h.assertTrue(drops.size() == 1 && drops.getFirst().getItem().is(AllBlocks.HAND_CRANK.asItem())
                         && spent.remove(AllBlocks.HAND_CRANK.asItem()) == 1, "expected one returned crank");
-                    if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE || family == VillageBlueprint.SAWMILL) {
+                    if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE
+                            || family == VillageBlueprint.SAWMILL || family == VillageBlueprint.WASH_HOUSE) {
                         // A loose crank on the Depot or in the Basin correctly blocks the first paste.
                         var crank = drops.getFirst();
                         crank.setNoPickUpDelay();

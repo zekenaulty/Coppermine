@@ -2,13 +2,15 @@
 
 Start with **one Iron Fines** and an empty hand for the crank. Find the fan, the water between two dams, the Depot and the solid stop. Put the fines on the Depot. Crouch while you turn the crank so the fan blows through the water toward the stop. Collect **two Washed Iron Grain**. Crouch-use Paper or an Omni-Tool on the Depot to record the trial. The mark stays on the plate after collection. Flour is useful for dough, but it cannot earn this metal proof.
 
-The trial unlocks the Hydraulic Washing Chamber drawing in Machine Integration. The Project Table assembly takes **four Encased Fans**, a Depot, glass, a Fluid Tank and two Fluid Pipes. You can build a Chamber separately as soon as you have the proof and parts. Give it water and a turning shaft. Keep the cheaper fan if you only wash small lots.
+The trial unlocks the **Hydraulic Washing Chamber** drawing in Machine Integration. At the Project Table, put a Depot in the center with **four Encased Fans** around it. The Fluid Tank goes in the top right and two Fluid Pipes go in the bottom corners. Leave the top left empty on Easy. Use Glass on Normal, a Ceramic Seal on Expert or a Thermal Regulator on Extreme.
+
+You can build a Chamber separately as soon as you have the proof and parts. Give it water and a turning shaft. Keep the cheaper fan if you only wash small lots.
 
 **Early Chamber beside the fan.** The back of II has room while the tower is absent. Face into the shop from its starting corner. Make a three-block trough at depth 6, one block above the floor, from left 1 to right 1. Close the floor, ends and both banks. Pour at the left end. Fit a standard Compact Water Mill over the middle with its axle across the shop, then the Chamber on its right facing the door. Try 64 RPM, which uses 512 of the mill’s 1,024 SU. Fill the Chamber separately and handle the two loads independently. Clear this temporary bay before extending the shop.
 
 ## Stock the fan
 
-At II the wheel runs the fan. Use the site’s Commissioning Plan in air, follow each outstanding outline and paste each connection once. Start at the outlets. Leave working connections alone. The plan files when the last connection is ready. If you lose the plan, use the plaque for a replacement after registration. Open **Service → Jobs** and select the product once.
+At II the wheel runs the fan. When replacing the crank, pick it up. If setup asks you to clear the Depot, check for the loose crank there. Use the site’s Commissioning Plan in air, follow each outstanding outline and paste each connection once. Start at the outlets. Leave working connections alone. The plan files when the last connection is ready. If you lose the plan, use the plaque for a replacement after registration. Open **Service → Jobs** and select the product once.
 
 | Job | Rear barrel | Street barrel | Beside the stop |
 | --- | --- | --- | --- |
