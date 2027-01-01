@@ -51,7 +51,7 @@ public final class WashBlastGameTests {
 
         Line(GameTestHelper h, BlockPos corner, int approach) {
             super(h, corner, approach, "GrainRunner", BLAST_HOUSE, WASH_HOUSE);
-            filter(wash, iron);
+            WashOrderGameTests.front(h, wash);
             filter(blast, Items.GLASS);
             h.onEachTick(() -> {
                 if (!connected) return;

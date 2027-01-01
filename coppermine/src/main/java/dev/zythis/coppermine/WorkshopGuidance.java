@@ -28,6 +28,7 @@ public final class WorkshopGuidance {
     }
 
     static String benefit(VillageBlueprint family, int stage, String branch) {
+        if (family == VillageBlueprint.WASH_HOUSE) return WashOrders.benefit(stage);
         if (family == VillageBlueprint.SAWMILL) return SawmillOrders.benefit(stage);
         if (family == VillageBlueprint.PRESS_HOUSE) {
             if (stage == 1) return "Turn the crank. Finish II for Precision Mechanisms.";

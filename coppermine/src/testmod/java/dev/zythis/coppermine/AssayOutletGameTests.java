@@ -68,13 +68,15 @@ public final class AssayOutletGameTests {
         var save = new CompoundTag();
         save.put("Products", products);
         h.startSequence().thenWaitUntil(shop::ready).thenExecute(() -> {
+            shop.order("mixed_fines");
             washer.readModule(save, level.registryAccess());
             blocked(h, washer);
         }).thenIdle(16).thenExecute(() -> {
-            h.assertTrue(save.equals(snapshot(washer)) && shop.charge.isEmpty(), "missing mate drained the queue");
+            h.assertTrue(save.equals(snapshot(washer)) && shop.emptyLeg(4), "missing mate drained the queue");
             level.removeBlock(motor, false);
         }).thenWaitUntil(() -> h.assertTrue(washer.getSpeed() == 0, "shaft still turning")).thenExecute(() -> {
             barrel(h, lot.local(1, 5, 7));
+            shop.order("mixed_fines");
             blocked(h, washer);
         }).thenIdle(16).thenExecute(() -> {
             var tails = (BarrelBlockEntity) level.getBlockEntity(lot.local(1, 5, 7));
@@ -86,7 +88,7 @@ public final class AssayOutletGameTests {
             level.setBlockAndUpdate(motor, drive);
         }).thenWaitUntil(() -> h.assertTrue(metal.countItem(Items.IRON_NUGGET) == 3, "no restart"))
             .thenIdle(16).thenExecute(() -> {
-                h.assertTrue(snapshot(washer).isEmpty() && shop.charge.isEmpty() && other.isEmpty()
+                h.assertTrue(snapshot(washer).isEmpty() && shop.emptyLeg(4) && other.isEmpty()
                     && metal.countItem(Items.IRON_NUGGET) == 3, "wrong neighbor, double transfer or kiln leak");
                 LogUtils.getLogger().info("ASSAY_STOP missing=16 stopped=16 manual_flint=7 restart_nuggets=3");
             }).thenSucceed();
@@ -106,6 +108,7 @@ public final class AssayOutletGameTests {
         var paid = new HashMap<Item, Integer>();
         var delivered = new HashMap<Item, Integer>();
         var fines = new HashMap<Item, ItemStack>();
+        shop.order("mixed_fines");
         shop.loadFuel();
         class Run {
             long start;
@@ -127,7 +130,7 @@ public final class AssayOutletGameTests {
                 blocked(h, washer);
             }
             void resume() {
-                h.assertTrue(retained.equals(snapshot(washer)) && shop.charge.isEmpty(), "jam changed the first roll");
+                h.assertTrue(retained.equals(snapshot(washer)) && shop.emptyLeg(4), "jam changed the first roll");
                 washer.readModule(new CompoundTag(), regs);
                 washer.readModule(retained, regs);
                 blocked(h, washer);
@@ -146,7 +149,7 @@ public final class AssayOutletGameTests {
                         actual.merge(part.getItem(), part.getCount(), Integer::sum);
                     }
                 }
-                h.assertTrue(paid.equals(actual) && shop.charge.isEmpty(), "reroll, loss or duplication " + paid + " vs " + actual);
+                h.assertTrue(paid.equals(actual) && shop.emptyLeg(4), "reroll, loss or duplication " + paid + " vs " + actual);
                 actual.forEach((product, count) -> delivered.merge(product, count, Integer::sum));
                 for (int i = 0; i < metal.getContainerSize(); i++) {
                     var part = metal.getItem(i);
@@ -176,13 +179,13 @@ public final class AssayOutletGameTests {
                 .thenIdle(16).thenExecute(run::resume).thenWaitUntil(() -> h.assertTrue(snapshot(washer).isEmpty(), "bin still blocked"))
                 .thenExecute(run::check);
         }
-        sequence.thenExecute(() -> run.rewash(tin)).thenWaitUntil(() -> run.fired(tin, tinNugget))
+        sequence.thenExecute(() -> shop.order("wash_fines")).thenExecute(() -> run.rewash(tin)).thenWaitUntil(() -> run.fired(tin, tinNugget))
             .thenExecute(() -> run.rewash(gold)).thenWaitUntil(() -> run.fired(gold, Items.GOLD_NUGGET))
-            .thenExecute(() -> shop.feed(1))
+            .thenExecute(() -> shop.order("wash_piles")).thenExecute(() -> shop.feed(1))
             .thenWaitUntil(() -> h.assertTrue(shop.output.countItem(Items.IRON_INGOT) == 3, "kiln failed to follow the catches"))
             .thenExecute(() -> {
                 shop.ready();
-                h.assertTrue(washer.mediumReady() && shop.charge.isEmpty() && shop.collection.isEmpty()
+                h.assertTrue(washer.mediumReady() && shop.emptyLeg(4) && shop.emptyLeg(2)
                     && snapshot(washer).isEmpty(), "residual material");
                 run.fired(tin, tinNugget);
                 run.fired(gold, Items.GOLD_NUGGET);

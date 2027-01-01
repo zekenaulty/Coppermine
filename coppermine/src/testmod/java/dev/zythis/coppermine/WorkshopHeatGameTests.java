@@ -46,7 +46,7 @@ public final class WorkshopHeatGameTests {
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 400)
     public static void poweredHoppersHoldTheChargeAndThenTheFinishedMetal(GameTestHelper h) {
-        var s = shop(h, VillageBlueprint.WASH_HOUSE, "assay");
+        var s = shop(h, VillageBlueprint.BLAST_HOUSE, "smeltery");
         s.loadFuel();
         h.startSequence().thenWaitUntil(s::ready).thenExecute(() -> {
             lock(s, s.charge, true);
@@ -68,7 +68,7 @@ public final class WorkshopHeatGameTests {
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 400)
     public static void collectionSkipsBlockedMetalsAndLeavesUnrelatedStacksAlone(GameTestHelper h) {
-        var s = shop(h, VillageBlueprint.WASH_HOUSE, "assay");
+        var s = shop(h, VillageBlueprint.BLAST_HOUSE, "smeltery");
         h.startSequence().thenWaitUntil(s::ready).thenExecute(() -> {
             fill(s.output);
             s.output.setItem(0, new ItemStack(Items.GOLD_INGOT, 61));

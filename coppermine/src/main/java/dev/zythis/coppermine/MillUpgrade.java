@@ -32,7 +32,7 @@ public final class MillUpgrade {
         // Only workshops built around an installed pair of funnels can use them as a jig.
         boolean offersFitting() {
             return stage >= 3 && target.family() != VillageBlueprint.PRESS_HOUSE && target.family() != VillageBlueprint.MIX_HOUSE
-                && target.family() != VillageBlueprint.SAWMILL;
+                && target.family() != VillageBlueprint.SAWMILL && target.family() != VillageBlueprint.WASH_HOUSE;
         }
     }
     private static final Map<ServerPlayer, Offer> OFFERS = new WeakHashMap<>();

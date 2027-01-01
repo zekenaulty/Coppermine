@@ -82,7 +82,9 @@ import production_benchmark as benchmark
 # #971 adds seven Mixer order checks and three linked build and Ledger checks.
 # #971 adds 16 Sawmill route, supply, building and recovery cases. One existing rotation case moves to sawmill_build.
 # #638 adds five kept-route and seven extraction stage checks.
-MIN_REQUIRED = 2723
+# #971 covers Wash setup, covered connections and site identity, access, split, firing, recovery, delivery and drives.
+# #971 adds four Service and five scheduled, hopper and external Assay controls.
+MIN_REQUIRED = 2745
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

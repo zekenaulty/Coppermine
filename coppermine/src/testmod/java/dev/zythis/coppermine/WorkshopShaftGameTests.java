@@ -130,6 +130,15 @@ public final class WorkshopShaftGameTests {
                 worker.assignConstruction(owner);
                 h.assertTrue(!worker.hasPersonalOrder() && saved.equals(guide)
                     && ConstructionJob.assign(owner, worker, table) == null, "builder took the manual guide");
+                var why = WorkshopCommission.check(owner, lot, WorkshopPlan.of(family, 2, "water"), guide);
+                h.assertTrue(why.contains("commissioning plan"), "expected service before Finish " + why);
+                var setup = WorkshopService.inspect(owner, id);
+                h.assertTrue(setup != null && setup.line.nodes.size() == 2, "missing shaft commissioning");
+                for (int i = 0; i < 2; i++)
+                    WorkshopActions.run(owner, WorkshopService.inspect(owner, id),
+                        new WorkshopActions.Change(BuildingSession.Action.PASTE, i), false);
+                h.assertTrue(WorkshopService.inspect(owner, id).ready(), "setup failed");
+                saved.merge(guide);
                 ready.merge(MillUpgrade.open(owner, machine));
                 level.setBlockAndUpdate(position.above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
             }).thenWaitUntil(() -> h.assertTrue(WorkshopDrive.issue(level, lot, family).contains("Remove signal"),

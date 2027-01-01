@@ -128,7 +128,10 @@ final class WorkshopTrial {
         if (starting && plan.routes() != null && plan.stage() <= 3) {
             var job = WorkshopShipment.selection(level, lot, plan);
             if (job.isEmpty()) return "Set a complete delivery route for the test.";
-            if (f == VillageBlueprint.SAWMILL) {
+            if (f == VillageBlueprint.WASH_HOUSE) {
+                if (WashOrderGuide.plateBusy(level, lot.local(1, 1, 2), lot.forward().getOpposite()))
+                    return "Empty the wet Depot and collect all side products first.";
+            } else if (f == VillageBlueprint.SAWMILL) {
                 var wait = SawmillOrderGuide.returnWait(level, lot.local(1, 3, 3));
                 if (!wait.isEmpty()) return wait;
                 for (var jobSpec : plan.routes().jobs().installed(level, lot, plan.stage())) {
@@ -222,6 +225,10 @@ final class WorkshopTrial {
                 if (plan.stage() == 3) WorkshopShipment.start(level, lot, plan, ticket);
             } else alternate = compacting(level, lot);
             mark(level.getBlockEntity(lot.local(alternate && plan.routes() != null ? -1 : 1, 1, 2)), id);
+        } else if (plan.stage() <= 3 && plan.family() == VillageBlueprint.WASH_HOUSE && plan.routes() != null) {
+            var job = WorkshopShipment.selection(level, lot, plan);
+            ticket.putString(WorkshopShipment.JOB, job);
+            if (!job.equals("hand_wash")) WorkshopShipment.start(level, lot, plan, ticket);
         } else if (plan.stage() <= 3 && plan.family() == VillageBlueprint.MIX_HOUSE) {
             var job = WorkshopShipment.selection(level, lot, plan);
             ticket.putString(WorkshopShipment.JOB, job);
@@ -308,7 +315,9 @@ final class WorkshopTrial {
             && (output == AllItems.BRASS_INGOT.get() || output == Items.DIRT);
         var job = tag.getString(WorkshopShipment.JOB);
         boolean sawing = plan.stage() <= 3 && plan.family() == VillageBlueprint.SAWMILL && tag.contains(WorkshopShipment.JOB);
-        if (!sawing && plan.stage() <= 3 && !activity.equals("intake") && !handMix && !WorkshopShipment.mixing(job)
+        boolean washing = plan.stage() <= 3 && plan.family() == VillageBlueprint.WASH_HOUSE
+            && tag.contains(WorkshopShipment.JOB) && !job.equals("hand_wash");
+        if (!washing && !sawing && plan.stage() <= 3 && !activity.equals("intake") && !handMix && !WorkshopShipment.mixing(job)
                 && output != (tag.contains(WorkshopShipment.JOB) ? WorkshopShipment.sample(tag.getString(WorkshopShipment.JOB))
                     : product(plan.family(), tag.getBoolean(ALTERNATE)))) return;
         var lot = WorkshopLot.of(plan.family(), BlockPos.of(tag.getLong("Ground")), facing, plan.floorMill());
@@ -317,7 +326,7 @@ final class WorkshopTrial {
                 || plan.proofs().stream().noneMatch(p -> p.activity().equals(activity) && p.at(lot).equals(machine.getBlockPos()))
                 || !plan.ready(level, lot) || !sameDrive(level, lot, plan, id) || !powered(level, lot, plan.family())
                 || !annexDrive(level, lot, plan, machine)) {
-            if (WorkshopShipment.mixing(job)) WorkshopShipment.stop(level, id);
+            if (washing || WorkshopShipment.mixing(job)) WorkshopShipment.stop(level, id);
             return;
         }
         if (plan.stage() == 3 && plan.routes() == null) {
@@ -339,6 +348,8 @@ final class WorkshopTrial {
                 }
             }
         }
+        if (washing && (!job.equals(WorkshopShipment.selection(level, lot, plan))
+                || !WorkshopShipment.washed(level, id, output, units))) return;
         if (sawing && (!(machine instanceof SawBlockEntity saw) || !job.equals(WorkshopShipment.selection(level, lot, plan))
                 || !WorkshopShipment.sawn(level, id, output, units, saw.inventory.getStackInSlot(1).getCount()))) return;
         if (WorkshopShipment.mixing(job) && !WorkshopShipment.mixed(level, id,
@@ -402,8 +413,15 @@ final class WorkshopTrial {
         if (plan.routes() != null && plan.stage() <= 3) {
             var job = ticket.getString(WorkshopShipment.JOB);
             if (!job.equals(WorkshopShipment.selection(level, lot, plan))) {
-                if (WorkshopShipment.mixing(job)) WorkshopShipment.stop(level, id);
+                if (plan.family() == VillageBlueprint.WASH_HOUSE || WorkshopShipment.mixing(job)) WorkshopShipment.stop(level, id);
                 return "Job changed. Start a new test.";
+            }
+            if (plan.family() == VillageBlueprint.WASH_HOUSE) {
+                if (!job.equals("hand_wash")) {
+                    var wait = WorkshopShipment.remaining(level, id, job);
+                    if (!wait.isEmpty()) return wait;
+                }
+                return done(level.getBlockEntity(lot.local(1, 1, 2)), id) ? "" : "Waiting for the wet Depot.";
             }
             if (WorkshopShipment.mixing(job) || plan.family() == VillageBlueprint.SAWMILL) {
                 var outstanding = WorkshopShipment.remaining(level, id, job);
