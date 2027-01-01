@@ -30,7 +30,7 @@ Use a disposable checkout with the test cache and JDK 21. For the focused reprod
 ```sh
 bash ./gradlew --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -PcopperTests \
   compileJava runGameTestServer \
-  -PgameTests=workshop_faces,workshop_plan_return,workshop_connections,workshop_commission,mixing_ledger,mixing_orders,sawmill_orders
+  -PgameTests=workshop_faces,workshop_plan_return,workshop_connections,workshop_commission,mixing_ledger,mixing_orders,sawmill_orders,conduit_routes,conduit_turns,wash_access,wash_assay,wash_bulk,wash_clock,wash_house,wash_link,wash_orders,wash_permission,wash_service,wash_setup,independent_projects
 ```
 
 [WorkshopFaceGameTests](../../../coppermine/src/testmod/java/dev/zythis/coppermine/WorkshopFaceGameTests.java) uses staged fixtures and the real server. These checks do not measure unaided discovery.
@@ -38,10 +38,22 @@ bash ./gradlew --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -
 | Check | Observation |
 |---|---|
 | Before the change | On `60ed23fbe1c6`, the first three tests from `451c0b15aa5f` failed. Both kiln faces and two rules on one face hit the extra-rule guard. A lone remote Take wrote to the touching intake. |
+| After bringing in Wash | On `ccf6a7a2` with the new assertions, the first paste stopped at “Check work station” and two Repair entries described the same rule. The revised tests check both failures through Service data and server actions. |
 | Addressing and safety | The three cases pass. A non-null intake used for Take, fuel input offered ore, duplicate address, unowned active rule and competing receiver all refuse. Inspection leaves absent routes unallocated. |
 | Persistence | A block entity save and reload retains both rules. A paused copy stays off. Editing its secondary channel invalidates progress. Reordering the same addresses invalidates the indexed confirmation. |
-| Paid smelt | An east-facing test line uses an authored connection and the normal conduit scheduler, kiln and shipment observer. With all 27 slots full, one raw iron and one charcoal yield one ingot held in the kiln. No delivery credit accrues. Freeing slot 7 delivers exactly one there, leaves 26 full stone stacks and clears the pending delivery. |
+| Paid smelt | One guided paste sets the covered connection and files the plan. After a conduit save and reload the normal scheduler, kiln and shipment observer run the test. With all 27 slots full, one raw iron and one charcoal yield one ingot held in the kiln. No delivery credit accrues. A job change refuses. Freeing slot 7 delivers exactly one there, leaves 26 full stone stacks and clears the pending delivery. A fresh preview and confirmation switch both kiln faces to copper without moving the delivered iron. |
 | In flight | A two-copper, one-iron order through a secondary rule fits only the copper. After reloading the conduit, the iron stays paid and bound to the same receiver. Repair, restore and job change must leave the saved pipe untouched. Freeing slot 7 delivers the iron and permits a switch. |
 | Refit | A test drawing splits a Pressing House II barrel across two faces. The server actions cover one paste per conduit, reissue after loss, filing, Copper to Gold, permission loss, individual repair, re-paste preserving a working rate, and confirmed restore. An unrelated dormant rule and the cover survive. Two copper ingots return as two Copper Sheets. The next job delivers one Golden Sheet before the repair and one after restore, leaving three available copper ingots untouched. |
 
-The kiln check above exercises route application directly. The Pressing House test calls the server actions on an isolated site and supplies the confirmation flag after preview. Existing commissioning tests exercise live menu requests and stale tokens on installed plans. Block entity reload is narrower than a fresh server process. Family layouts and their performance need separate installed runs.
+The kiln fixture places a test-authored line at local (−1, 8, 6) on an east-facing Blast House III shell. It uses real ore, fuel and firing. The shell’s drive is idle. This does not qualify a production family layout or heat choice. Both fixtures supply their own site and job drawings, call the server actions and confirm after preview. Existing commissioning tests cover live menu requests and stale tickets on installed plans. These checks reload block entities within one process. They do not establish a cold restart or independent discovery.
+
+## What Service shows
+
+The disposable client replayed server menus from the two fixtures above. A temporary server hook called `WorkshopService.open` before the first paste, after the channel change and with an extra rule active, saving each returned tag. A temporary client hook passed those tags to the normal `WorkshopServiceScreen` on an isolated title screen. McBotty selected Connections or Repair and paged through the details at 1280 × 720, GUI scales 2 and 3. This checks layout and navigation. No paste, confirmation, locator or network request was driven from that client.
+
+| View | Check |
+|---|---|
+| Covered kiln, compact [first page](kiln-1.png) and [second page](kiln-2.png) | One connection lists the feed, both faces of the same kiln below and the finished barrel. |
+| [Port map guidance](guidance.png) | Configure block and its compact label Faces both appear. |
+| [Ordinary repair](repair.png) and [compact repair](repair-compact.png) | Repair selects rule 2 on the Down face. The wrong channel and the intended channel are both visible. |
+| [Extra rule](conflict.png) | The screen identifies rule 3, keeps the neighbor visible and disables the repair. |

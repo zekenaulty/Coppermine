@@ -53,10 +53,15 @@ public final class WorkshopFaceGameTests {
         CompoundTag state = new CompoundTag();
 
         Line(GameTestHelper h, Direction forward) {
-            this.forward = forward;
+            this(h, WorkshopLot.of(VillageBlueprint.PRESS_HOUSE, h.absolutePos(new BlockPos(10, 1, 8)), forward),
+                1, 2, 2);
+        }
+
+        Line(GameTestHelper h, WorkshopLot lot, int x, int y, int z) {
+            this.lot = lot;
+            forward = lot.forward();
             level = h.getLevel();
-            lot = WorkshopLot.of(VillageBlueprint.PRESS_HOUSE, h.absolutePos(new BlockPos(10, 1, 8)), forward);
-            at = lot.local(1, 2, 2);
+            at = lot.local(x, y, z);
             var inlet = at.relative(forward.getOpposite());
             var store = at.relative(forward);
             level.setBlockAndUpdate(at.below(), IntegrationContent.KILN.get().defaultBlockState());
@@ -227,14 +232,43 @@ public final class WorkshopFaceGameTests {
 
     @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 520)
     public static void paidKilnShipmentWaitsForRotatedReceiver(GameTestHelper h) {
-        var l = new Line(h, EAST);
+        var b = new DirectMillGameTests.Build(h, VillageBlueprint.BLAST_HOUSE, 3);
+        var lot = WorkshopLot.of(b.family, b.first.local(4, 0, 1), EAST);
+        var base = b.tier(3);
+        b.install(lot, base);
+        var l = new Line(h, lot, -1, 8, 6);
+        l.pipe.setFacade(Blocks.STONE_BRICKS.defaultBlockState());
         var job = l.job(l.feed(), l.charge(), l.collect(), l.store());
-        var base = WorkshopPlan.of(VillageBlueprint.BLAST_HOUSE, 3, "automatic");
+        var copper = new Job("copper", "Copper ingots", List.of(
+            new Target("kiln", l.at, "Fire copper", "Finished metal barrel", List.of(
+                route(WEST, EAST, 0, true, 5, Items.RAW_COPPER),
+                route(DOWN, UP, 0, false, 5, Items.RAW_COPPER),
+                route(DOWN, DOWN, 0, true, 6, Items.COPPER_INGOT),
+                route(EAST, WEST, 0, false, 6, Items.COPPER_INGOT)))), job.work());
         var plan = new WorkshopPlan(base.family(), base.stage(), base.branch(), base.plan(), base.proofs(), false,
-            new Source((level, lot, stage) -> List.of(job)));
-        var line = l.read();
-        h.assertTrue(line.fault.isEmpty(), line.fault);
-        line.write(line.nodes.getFirst(), null, false, true, l.state);
+            new Source((level, site, stage) -> List.of(job, copper)));
+        var lesson = new Lesson(b, new WorkshopSetup.Site(UUID.randomUUID(), lot, plan, new CompoundTag(), UUID.randomUUID()));
+        h.runAfterDelay(40, () -> fire(h, b, l, job, plan, lesson));
+    }
+
+    private static void fire(GameTestHelper h, DirectMillGameTests.Build b, Line l, Job job, WorkshopPlan plan, Lesson lesson) {
+        var setup = lesson.read();
+        h.assertTrue(setup.structure.isEmpty(), "structure " + setup.structure);
+        h.assertTrue(setup.line.fault.isEmpty(), "routes " + setup.line.fault);
+        WorkshopCommission.supply(b.player, setup, false);
+        h.assertTrue(setup.unsafe().isEmpty(), "preflight " + setup.unsafe());
+        h.assertFalse(lesson.sheet().isEmpty(), "missing plan");
+        var service = WorkshopService.view(setup);
+        var rows = service.getList("Targets", net.minecraft.nbt.Tag.TAG_COMPOUND);
+        var entry = rows.getCompound(0);
+        h.assertTrue(rows.size() == 1 && entry.getBoolean("CanPaste")
+            && entry.getString("Faces").contains("Finished metal barrel (covered)")
+            && entry.getString("Faces").contains("down arm → Integrated Kiln")
+            && entry.getString("Faces").contains("up face, rule 1 · send lime #6")
+            && entry.getString("Faces").contains("down face, rule 1 · take pink #7"), "split paste or hidden face");
+        var reply = lesson.click(PASTE, 0, false);
+        h.assertTrue(lesson.read().trained() && lesson.read().ready() && lesson.sheet().isEmpty(),
+            "one paste should configure both ports and file the plan " + reply.note());
         var registry = l.level.registryAccess();
         l.pipe.loadWithComponents(l.pipe.saveWithoutMetadata(registry), registry);
         l.pipe.portsChanged();
@@ -255,6 +289,9 @@ public final class WorkshopFaceGameTests {
                 && l.output.countItem(Items.IRON_INGOT) == 0, "blocked stock lost or duplicated");
             var waiting = WorkshopShipment.remaining(l.level, id, job.key());
             h.assertTrue(waiting.equals("Waiting for the selected delivery."), "premature credit or no debit: " + waiting);
+            var blocked = lesson.click(JOB, 1, false);
+            h.assertTrue(blocked.preview() == null && blocked.note().contains("kiln") && lesson.read().job == job,
+                "job switched under a blocked smelt " + blocked.note());
             l.output.removeItem(7, 64);
         }).thenWaitUntil(() -> h.assertTrue(l.output.countItem(Items.IRON_INGOT) == 1, "no delivery after relief"))
           .thenIdle(2).thenExecute(() -> {
@@ -263,6 +300,14 @@ public final class WorkshopFaceGameTests {
                 && l.output.countItem(Items.STONE) == (l.output.getContainerSize() - 1) * 64
                 && l.kiln.countItem(Items.IRON_INGOT) == 0 && l.stock.isEmpty(), "uncredited or misdirected " + waiting);
             WorkshopShipment.stop(l.level, id);
+            var change = lesson.click(JOB, 1, false);
+            h.assertTrue(change.preview() != null && lesson.read().job == job
+                && change.note().contains("down face, rule 1"), "no face preview " + change.note());
+            lesson.click(JOB, 1, true);
+            h.assertTrue(lesson.read().ready() && lesson.read().job.key().equals("copper")
+                && l.collect().read(l.pipe).extractFilter.items[0].is(Items.COPPER_INGOT)
+                && l.charge().read(l.pipe).insertFilter.items[0].is(Items.RAW_COPPER)
+                && l.output.countItem(Items.IRON_INGOT) == 1, "lost custody or stale selection");
         }).thenSucceed();
     }
 
@@ -372,6 +417,14 @@ public final class WorkshopFaceGameTests {
         take.speed = 6;
         send.insertChannel = 8;
         pipe.portsChanged();
+        var rows = WorkshopService.view(lesson.read()).getList("Repairs", net.minecraft.nbt.Tag.TAG_COMPOUND);
+        var first = rows.getCompound(0);
+        var second = rows.getCompound(1);
+        h.assertTrue(!first.getString("Key").equals(second.getString("Key"))
+            && first.getString("State").equals("ready") && second.getString("State").equals("changed")
+            && first.getString("Faces").contains("south face, rule 1")
+            && second.getString("Faces").contains("down face, rule 2")
+            && !second.getString("Faces").contains("south face, rule 1"), "repair rows alias the same rule");
         var repair = lesson.click(REPAIR, 1, false);
         h.assertTrue(repair.preview() != null && repair.note().contains("down face, rule 2")
             && !repair.note().contains("south face, rule 1") && send.insertChannel == 8, "wrong repair preview " + repair.note());
@@ -384,6 +437,9 @@ public final class WorkshopFaceGameTests {
         extra.extractChannel = 15;
         pipe.portsChanged();
         var other = extra.save(registry);
+        var conflict = WorkshopService.view(lesson.read()).getList("Repairs", net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(1);
+        h.assertTrue(!conflict.getBoolean("CanPaste") && conflict.getString("Fault").contains("down face, rule 3")
+            && conflict.getString("Faces").contains("north arm → Barrel"), "ambiguous rule conflict");
         h.assertTrue(lesson.click(REPAIR, 1, false).note().contains("other rules") && send.insertChannel == 8
             && other.equals(extra.save(registry)), "adopted an unowned route");
         extra.extract = false;

@@ -5,10 +5,10 @@ import static dev.zythis.coppermine.BuildingSession.Action.*;
 import dev.zythis.coppermine.BuildingSession.Door;
 import dev.zythis.coppermine.WorkshopActions.Change;
 import dev.zythis.coppermine.WorkshopActions.Result;
+import dev.zythis.coppermine.WorkshopRoutes.Face;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
-import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -291,7 +291,7 @@ final class WorkshopService {
         var repairs = new ListTag();
         for (var node : line.nodes) {
             targets.add(row(node, null, safe && !node.ready()));
-            for (var face : node.target().faces()) repairs.add(row(node, face.arm(), safe && setup.trained()));
+            for (var face : node.target().faces()) repairs.add(row(node, face, safe && setup.trained()));
         }
         data.put("Targets", targets);
         data.put("Repairs", repairs);
@@ -310,16 +310,20 @@ final class WorkshopService {
         return data;
     }
 
-    private static CompoundTag row(WorkshopConnections.Node node, Direction arm, boolean available) {
+    private static CompoundTag row(WorkshopConnections.Node node, Face face, boolean available) {
         var data = new CompoundTag();
         var target = node.target();
-        data.putString("Key", target.key() + (arm == null ? "" : "." + arm.getName()));
-        data.putString("Purpose", target.purpose() + (arm == null ? "" : " · " + arm.getName()));
+        data.putString("Key", target.key() + (face == null ? "" : "." + face.key()));
+        data.putString("Purpose", target.purpose() + (face == null ? "" :
+            " · " + face.arm().getName() + " → " + face.target().getName() + " #" + (face.rule() + 1)));
         data.putString("Destination", target.destination());
-        data.putString("Faces", WorkshopActions.describe(node, arm));
-        boolean faceReady = arm != null && node.pipe() != null && !node.missing() && target.faces().stream().anyMatch(f ->
-            f.arm() == arm && WorkshopConnections.equivalent(node.pipe().port(ConduitDomain.ITEM, arm), f.settings()));
-        data.putString("State", faceReady ? "ready" : node.state());
+        data.putString("Faces", WorkshopActions.describeRoute(node, face));
+        String state = node.state();
+        if (face != null && !node.missing()) {
+            if (WorkshopConnections.equivalent(face.read(node.pipe()), face.settings())) state = "ready";
+            else if (available) state = "changed";
+        }
+        data.putString("State", state);
         data.putString("Fault", node.fault());
         data.putLong("Pos", target.pos().asLong());
         data.putBoolean("CanPaste", available);

@@ -112,11 +112,6 @@ final class WorkshopActions {
         return text.toString().strip();
     }
 
-    static String describe(Node node, Direction arm) {
-        return describeRoute(node, arm == null ? null : node.target().faces().stream()
-            .filter(f -> f.arm() == arm).findFirst().orElseThrow());
-    }
-
     static String describeRoute(Node node, Face single) {
         return describeRoute(node, single, false);
     }
@@ -125,6 +120,7 @@ final class WorkshopActions {
         boolean mixer = node.target().key().startsWith("mix.") || node.target().key().startsWith("saw.");
         var text = new StringBuilder(node.target().purpose()).append(" → ").append(node.target().destination());
         var pipe = node.pipe();
+        if (pipe != null && (pipe.cover() != null || pipe.facade() != null)) text.append(" (covered)");
         Direction previous = null;
         for (var face : node.target().faces()) {
             if (single != null && face != single) continue;
@@ -132,11 +128,14 @@ final class WorkshopActions {
                 previous = face.arm();
                 var at = node.target().pos().relative(face.arm());
                 text.append("\n").append(face.arm().getName()).append(" arm → ");
-                if (!node.missing() && pipe != null && pipe.getLevel().hasChunkAt(at))
+                if (pipe != null && node.actual().contains(face.key()) && pipe.getLevel().hasChunkAt(at))
                     text.append(pipe.getLevel().getBlockState(at).getBlock().getName().getString()).append(" ");
-                text.append(at.toShortString());
+                text.append(at.toShortString()).append("\n");
+            } else {
+                // On a later page the preceding neighbor may be out of view.
+                text.append("\n").append(face.arm().getName()).append(" arm → ");
             }
-            text.append("\n").append(face.target().getName()).append(" face, rule ").append(face.rule() + 1).append(" · ");
+            text.append(face.target().getName()).append(" face, rule ").append(face.rule() + 1).append(" · ");
             if (pipe != null) {
                 var current = face.read(pipe);
                 var registry = pipe.getLevel().registryAccess();
