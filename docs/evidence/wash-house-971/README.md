@@ -63,7 +63,9 @@ WASH971 Chamber profile=expert corner=1 coppermine:ceramic_seal fans=4 grain=2 p
 WASH971 Chamber profile=extreme corner=1 coppermine:thermal_regulator fans=4 grain=2 paid=1
 ```
 
-The five private registrations, four direct builds, manual upgrade restriction, starter and two setup tests use staged lots and materials. II and IV exercised a Builder paying for shell floors. III and V used the player path. Direct and upgraded installations matched at 78, 140, 196 and 211 placements respectively. These counts exclude the work of crafting the parts. The tests do not price a full Survival build or cover every combination of worker and tier.
+The five private registrations, four direct builds, manual upgrade restriction, starter and two setup tests use staged lots and materials. Direct and upgraded installations matched at 78, 140, 196 and 211 positions respectively. These counts exclude the work of crafting the parts.
+
+In [the direct tests](../../../coppermine/src/testmod/java/dev/zythis/coppermine/DirectMillGameTests.java#L292-L355), the fixture placed the clicked corner first. At II and IV the Builder paid for the other 19 floor positions from drawer stock, resumed after print recovery and left a supplied machine untouched. At III and V the print stayed with the player. The fixture installed the remaining blocks at all four tiers. No count here represents a complete hand build. Commissioning is separate. A fresh II, III, IV or V has 2, 3, 7 or 10 conduit targets. A player upgrading an existing shop fits the missing blocks and pastes only outstanding connections.
 
 ## What it costs to stop handling each load
 
@@ -139,3 +141,9 @@ bash gradlew -Pcoppermine -PcopperTests \
     -PgameTests=wash_,mixedassay,workshop_tiers,workshop_shafts,workshop_storage,mill_upgrade,workshop_upgrades,private_workshops,workshop_turns,workshop_drives,starter_workshops,direct_workshops,crushing_starter,conduit_space,conduit_precision,conduit_schedule,conduit_observation,workshop_connections,workshop_directory,workshop_plan_return,workshop_commission \
     runGameTestServer
 ```
+
+### Recheck after conduit route reuse
+
+On [#985](https://github.com/zekenaulty/Coppermine/pull/985) the combined selection above plus `conduit_routes,conduit_turns,conduit_discovery,conduit_traffic,conduit_outlet,conduit_world,conduit_pool,conduit_reconnect,conduit_signal` passed 358/358 across 45 batches. The 32× reference reached 6 + 8 by tick five. At that point default Wash held 0 + 0 and fastest held 9 + 0. First inlet pulls at 10 and 1 led to final collections at 34 and 10. Both supplied 9 + 12. The repeat external and Service controls still passed.
+
+For a separate local probe, start with the [turning catch fixture](../../../coppermine/src/testmod/java/dev/zythis/coppermine/WorkshopCallbackGameTests.java#L90-L132). Instead of calling transfer directly, let the installed inlet take its ordinary 20-tick turns. Watch channel 4 from the upper take to the lower send for 48 ticks. Record the global route walk count before stocking and on each side of the second pull in this isolated plot. The first debit turned the catch at tick 82. All eight piles stayed at source and the inlet stayed empty. The next eligible pull at 102 left seven in stock and one in the inlet. Walk counts went 6 → 7 on the refusal and stayed at 7 through the retry. Two observed turns, one refusal, one accepted and zero elsewhere. The kept address did not preserve the former stack allowance.
