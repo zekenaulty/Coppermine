@@ -47,7 +47,7 @@ Use an **Omni Tool** on a conduit, in any mode. The port screen opens on the fac
 
 **Gap in an older run?** If you can still target both ends, keep the same tool, aim at the flat end facing the gap and crouch-use it once. Either end works. This also reopens a closed face toward a compatible machine, shaft or fitting. You need access to both blocks. Check that any live drives agree on speed and direction first. Create can break a block if you join opposing drives.
 
-Only the targeted connection reopens. The click leaves your casing choice alone. If you changed casing on one half while the run was split, the joined network uses the most recent choice. For a face with nothing to connect to, use the Omni Tool normally, select the closed face and click **Open**, or use a Create Wrench on that side of the hub without crouching.
+Only the targeted connection reopens. The click leaves your casing choice alone. If you changed casing on one half while the run was split, the joined network uses the most recent choice. For a face with nothing to connect to, use the Omni Tool normally, select the closed face and click **Reopen**, or use a Create Wrench on that side of the hub without crouching.
 
 **Crouch-use the central hub** with the Omni Tool or Create Wrench to switch the connected network between copper and clear casing. Aiming at an arm keeps the face-control gesture, and a closed end that has something to connect to reconnects first. You can also change the casing with the **Copper / Clear** control at the top of the port screen.
 
@@ -116,7 +116,7 @@ Aim the Omni Tool at the conduit to see exposed machine faces. Gold marks insert
 
 Each face has these settings:
 
-- **Insert** delivers into the block on this face. **Extract** pulls from it.
+- **Send into** delivers into the block on this face. **Take from** pulls from it.
 - **Channels:** each direction has one of 16 colors. An extracting face feeds only inserting faces of its color. Left-click a swatch to advance; right-click to step back.
 - **Extraction redstone rule:** **Always**, **With signal**, **Without signal** or **Never**. The default is **Without signal**, so a signal pauses extraction. Its separate signal-source swatch selects **Direct**, which reads redstone at this conduit, or one of the network's color channels.
 - **Rate:** items offer 1, 4, 8, 16, 32, 64 (the default), 128 or 256 a second. Fluids offer 25, 50, 100 (the default), 250, 500, 1,000 or 4,000 mB a tick.
@@ -126,7 +126,7 @@ Each face has these settings:
 
 A face's settings are its own. The receiving face's priority, channel and insert filter decide what it accepts. The extracting face's channel, rate, redstone control and extract filter decide what leaves.
 
-Faces begin with items and fluids off, so laying conduit beside a chest or tank moves nothing until you turn a face on. Nothing waits inside a conduit. A move happens only after a receiver has agreed to take it. Anything a receiver hands back returns to the source.
+Faces begin with items and fluids off, so laying conduit beside a chest or tank moves nothing until you turn a face on. Ordinary transfers first check what the receiver can accept and return rejected items to the source. A [counted order](#counted-orders) can hold parts for its chosen receiver across interruptions.
 
 An item rule checks once a second, or every 10 or 5 ticks at 128 and 256 a second. A fluid rule checks every 5 ticks. A slot or tank that no receiver accepts is skipped, so one unwanted item does not block the rest.
 
@@ -152,10 +152,21 @@ Each face has two filters: one on what it inserts and one on what it extracts. C
 
 - **An empty ordinary filter passes everything.** World fittings need an Allow sample.
 - **Allow** passes only the samples. **Deny** passes everything but them.
-- **Any data** compares only the item or fluid. **Exact** also compares damage, enchantments and other data.
+- **Any** compares only the item or fluid. **Exact** also compares damage, enchantments and other data.
 - **Keep** leaves the sample amount behind in the source. **Cap** fills the destination up to that level. Both control stock levels independently of how much moves per batch. **Deny** pauses stock limits and remembers the saved levels. Set the amount of the selected sample with **-** and **+**. Hold Shift to change it by 8 items or 1,000 mB.
 
 Right-click a sample to remove it. On the fluid tab, clicking a bucket or tank item copies its fluid as the sample. Fluid samples begin at one bucket. The clear icon resets all nine samples and settings in the selected filter.
+
+### Counted orders
+
+On an ordinary **Items** connection, choose **Batch** next to the filters. It controls **Take** from this neighbor. You can set it up while Take is off. The receiver still needs **Send** on the matching channel.
+
+- **First match** uses the first eligible stack. **Rotate slots** gives each source slot a turn. **Rotate items** gives each distinct item a turn even when it occupies several slots. Set the maximum per turn with **−** and **+**. The extraction rate still limits throughput.
+- **Recipe ratio** uses the **Take filter** in **Allow** mode. Put one ingredient in each sample slot in delivery order. Open **Batch**, select each sample and set its recipe count. For eight Coal Dust and one Flint, set the counts here to 8 and 1. **Keep** in the filter sets what stays behind. Leave it off if the last eight should be used.
+- **Wait for all** waits for a full recipe. **Stream parts** sends the ingredients in order as stock arrives. A started order keeps its receiver. If it stalls, check the message in **Batch**, the supply above reserve and room at that receiver. Finish the order before changing the Take channel, samples or counts.
+- **Batch cap** limits how many of each item the receiver holds. **Per pulse** starts one order on a rising edge from the chosen signal source. Switch back to **Signal rule** to use the usual extraction control.
+
+**Done** returns to routing. Switch **Take** off to pause. Cycling the order back to **Off** resets its batch settings.
 
 ### Copying settings
 
@@ -197,7 +208,7 @@ A **Channel Switch** is a lever that drives one of the 16 channels. Craft one fr
 - **Use another Channel Switch** on it to add a switch, up to 16 in a 4 × 4 panel. A plain switch takes a color the panel does not use yet. A switch you took from a panel keeps its color and position. Empty sockets stay visible as dark pads.
 - **Crouch-use** a switch with an empty hand to take it back. The last switch stays until you mine the block. Mining a panel keeps every switch, color and position on the item.
 
-Set the conduit face beside the panel to **From block**, its redstone input, to read every switch on it at once. The face's own channel swatch is not used for a panel. Switches that share a channel combine like other inputs: the channel is on while any of them is on.
+Set the conduit face beside the panel to **Read signal** to read every switch on it at once. The face's own channel swatch is not used for a panel. Switches that share a channel combine like other inputs: the channel is on while any of them is on.
 
 Covered red alloy wire takes only the switches of its own color, so one panel can feed several covered runs. Bare wire, lamps and other redstone see the strongest switch, as from a lever. A switch never powers the block it is mounted on, so a channel cannot leak through a wall into the wire behind it.
 
@@ -217,7 +228,7 @@ A placed **Project Table**, **Advanced Refinery** or **Compact Reactor** connect
 
 - **Linking.** A face links to the network of the conduit beside it, as long as that conduit's side toward the station is open. No port setting is needed. A **Send into** setting on that side still sends ordinary redstone into the station, which pauses it while its pause is unbound (see [built-in signals](#built-in-signals)).
 - **No bridging.** Faces on different networks stay separate. Orange on the left face and orange on the right face are different channels unless both faces reach the same network. The station never connects two networks itself; only installed logic may route a signal between faces.
-- **Strongest source wins.** A channel's level is the strongest of its switches, buttons, From block inputs and stations. A station counts as one source on a network, however many of its faces touch it.
+- **Strongest source wins.** A channel's level is the strongest of its switches, buttons, Read signal inputs and stations. A station counts as one source on a network, however many of its faces touch it.
 - **No echo.** On every face, a station sees the strongest source *other than itself*. Its own output never comes back as input, even through a second face on the same network.
 - **What drives a station's channels.** Its [built-in signals](#built-in-signals) and [installed controls](#installed-controls) drive them, and only on endpoints they are bound to. A fresh station drives nothing.
 - **Placed stations only.** A packed table, a Work Belt workshop or a companion station neither drives nor reads channels. It keeps its labels.
@@ -289,7 +300,7 @@ The hollow copper sleeve runs continuously along straight sections and meets a b
 
 The casing choice applies across open conduit-to-conduit connections. A closed face separates networks; a machine between two conduits does not join their appearance settings. Each explicit choice has a saved revision, so the most recent choice wins when networks are joined. New segments inherit the connected network's choice. Unloaded segments reconcile when their chunks load; toggling never loads chunks itself. Large networks update progressively, processing at most 256 queued positions per server tick.
 
-Item pictures represent **successful, completed transfers**. The actual items still move directly between inventories under the existing transport rules. There is no new in-flight inventory, entity, delay or recipe timing. Ordinary item extraction and precision extraction both supply these visual samples. A sampled stack produces one picture, regardless of stack size. Samples carry the item type only, so a transferred container does not send its stored inventory or other item data for rendering.
+Item pictures represent **successful, completed transfers**. The actual items still move directly between inventories under the existing transport rules. The pictures add no storage or delay. Ordinary item extraction and precision extraction both supply these visual samples. A sampled stack produces one picture, regardless of stack size. Samples carry the item type only, so a transferred container does not send its stored inventory or other item data for rendering.
 
 The visualization deliberately samples busy networks. The client keeps at most 64 pictures, draws them only within 64 blocks and inside the visible camera area, and expires each within eight seconds. Server budgets cap captures and outgoing samples; only nearby players tracking part of the route receive them. Both casings use the same route samples to drive the gears. Only clear segments display item pictures. A casing change leaves the gears in motion. The corner effects draw directly on the shaft’s bevels and spawn no particles.
 
