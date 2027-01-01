@@ -97,3 +97,48 @@ bash gradlew --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -Pc
 ```
 
 Verify the activated profile in the journal, the three `PRESSQA` lines including the actual pattern, and `All 4 required tests passed`. Remove the disposable fixture from consideration for any ordinary run. The extra assertion expects the selected profile in the environment.
+
+## Four metals in the shared barrel
+
+[Observed stock at each handoff](mixed.txt) · [Disposable test patch](mixed.patch)
+
+These are two private GameTests. A fixture built and registered a south-facing II and a west-facing III in separate test plots. It supplied the materials, selected jobs with the server's preview and confirm actions, and staged a blockage. Workshop setup used individual connection actions. The installed wheel, press, Basin and conduits ran in game. This checks paid deliveries and switching. It does not exercise the client or count toward the PR's +13.
+
+1. Put one Copper Ingot, one Brass Ingot, one Gold Ingot and one Iron Ingot in separate slots. Fill the other 23 slots with dirt. Leave two Stone and one Gravel in the Basin supply barrel.
+2. Start Copper Sheets. Once the ingot reaches the Depot, fill its vacated slot with 64 dirt. Wait 160 ticks after the sheet appears. In both plots the sheet stayed on its Depot. Requesting Brass Sheets returned “Finish or clear the item on the Depot.” The current job remained Copper Sheets.
+3. Remove the extra 64 dirt. Switch only after the prior sheet has returned and the press is clear. Select Brass Sheets, Golden Sheets, then Iron Sheets. Each time only that ingot left stock. The cold charge remained intact until the switch to Cobbled Deepslate.
+4. After the block arrives, select Copper Sheets again. Wait 120 ticks and replace one more dirt stack with one Copper Ingot. At the final check both barrels held two Copper Sheets, one Brass Sheet, one Golden Sheet and one Iron Sheet apiece with 22 dirt stacks and no ingots. Both street catches held one Cobbled Deepslate apiece. III's order barrel and drawer groups remained empty.
+
+| GameTest tick | II | III |
+| --- | ---: | ---: |
+| Load the four metals | 61 | 61 |
+| Switch refused, then free the slot | 368 | 353 |
+| Copper returned | 375 | 368 |
+| Brass returned | 629 | 634 |
+| Gold returned | 889 | 894 |
+| Iron returned | 1,149 | 1,154 |
+| Cold block collected at street | 1,409 | 1,398 |
+| Final stock check after restocking and settling | 1,889 | 1,874 |
+
+The arrays in the log follow copper, brass, gold, iron. The tick values are observations and may vary between runs.
+
+### Replay only in a fresh disposable worktree
+
+Java 21. Use the patch from this evidence directory. The test uses hardware `5bbc4ed7934f7171f2394c122c1e94c6951cec6f` (Java unchanged from `7e85ad56`), ordinary controls `1f3117f3`, Deep `541e579e` and the workshop Java from Dispatch `88c8e75c`. To reconstruct the Java combination in a clean throwaway checkout of this evidence branch, fetch the pins if needed, then run the following once. These source combinations are provisional until the actual landings.
+
+```sh
+set -eu
+base=762499151e06cd4ce6da849fd53f1d7d7f76c962
+apply_java_971() {
+    git diff "$1" "$2" -- coppermine/src/main/java coppermine/src/testmod/java | git apply --3way
+}
+apply_java_971 "$base" 1f3117f3d354f958ee4d58b62955bdae5f1d9420
+apply_java_971 "$base" 541e579e9150eb8cd6657c1aaa5804e1cb05f1a2
+apply_java_971 6440994e6093d2a3f4dc5638a2563403eba3d773 88c8e75c96ea157f06fa77505c5eee32ac43a2d1
+git apply docs/evidence/machinist-971-press/mixed.patch
+test ! -e runs/coppermine-gametest/world
+bash gradlew --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -PcopperTests \
+  -PgameTests=press_mixed_qa compileJava runGameTestServer
+```
+
+Expect two cases in `press_mixed_qa:0`, eight `MIX971` lines per tier and `All 2 required tests passed`. Keep the fixture out of normal registration.

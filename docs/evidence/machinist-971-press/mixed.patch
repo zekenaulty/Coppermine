@@ -1,0 +1,94 @@
+--- a/coppermine/src/testmod/java/dev/zythis/coppermine/PressingHouseGameTests.java
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/PressingHouseGameTests.java
+@@ -277,3 +277,91 @@
+             }).thenSucceed();
+     }
++    @GameTest(template = "works_lot", batch = "press_mixed_qa", timeoutTicks = 3000)
++    public static void mixedStockPressTwo(GameTestHelper h) {
++        mixed(h, 2, Direction.SOUTH);
++    }
++
++    @GameTest(template = "works_lot", batch = "press_mixed_qa", timeoutTicks = 3000)
++    public static void mixedStockPressThree(GameTestHelper h) {
++        mixed(h, 3, Direction.WEST);
++    }
++
++    private static void mixed(GameTestHelper h, int stage, Direction facing) {
++        var shop = new PressClockworksGameTests.Shop(h, new BlockPos(12, 2, 12), facing);
++        shop.grow(stage);
++        var site = register(shop);
++        var stock = (BarrelBlockEntity) shop.at(2, 1, 2);
++        var depot = (DepotBlockEntity) shop.at(1, 1, 2);
++        var feed = (BarrelBlockEntity) shop.at(-1, 1, 4);
++        var blocks = (BarrelBlockEntity) shop.at(-1, 1, 0);
++        var ingots = List.of(Items.COPPER_INGOT, AllItems.BRASS_INGOT.get(), Items.GOLD_INGOT, Items.IRON_INGOT);
++        var sheets = List.of(AllItems.COPPER_SHEET.get(), AllItems.BRASS_SHEET.get(),
++            AllItems.GOLDEN_SHEET.get(), AllItems.IRON_SHEET.get());
++        var keys = List.of("copper_sheet", "brass_sheet", "golden_sheet", "iron_sheet");
++        java.util.function.Consumer<String> record = label -> System.out.println("MIX971 stage=" + stage
++            + " tick=" + h.getTick() + " " + label + " job=" + site.inspect().job.key()
++            + " ingots=" + ingots.stream().map(stock::countItem).toList()
++            + " sheets=" + sheets.stream().map(stock::countItem).toList() + " held=" + depot.getHeldItem()
++            + " dirt=" + stock.countItem(Items.DIRT) + " stone=" + feed.countItem(Items.STONE)
++            + " gravel=" + feed.countItem(Items.GRAVEL) + " blocks=" + blocks.countItem(Items.COBBLED_DEEPSLATE));
++        var sequence = h.startSequence().thenWaitUntil(shop::ready).thenExecute(() -> {
++            commission(h, site.owner(), site.id());
++            for (int slot = 0; slot < 4; slot++) stock.setItem(slot, new ItemStack(ingots.get(slot)));
++            for (int slot = 4; slot < 27; slot++) stock.setItem(slot, new ItemStack(Items.DIRT, 64));
++            feed.setItem(0, new ItemStack(Items.STONE, 2));
++            feed.setItem(1, new ItemStack(Items.GRAVEL));
++            record.accept("start");
++        }).thenWaitUntil(() -> h.assertTrue(stock.getItem(0).isEmpty()
++            && depot.getHeldItem().is(Items.COPPER_INGOT), "copper arrival"))
++          .thenExecute(() -> stock.setItem(0, new ItemStack(Items.DIRT, 64)))
++          .thenWaitUntil(() -> h.assertTrue(depot.getHeldItem().is(sheets.getFirst()), "no copper sheet held"))
++          .thenIdle(160).thenExecute(() -> {
++              var check = site.inspect();
++              int index = check.jobs.stream().map(WorkshopRoutes.Job::key).toList().indexOf(keys.get(1));
++              var preview = WorkshopActions.run(site.owner(), check,
++                  new WorkshopActions.Change(BuildingSession.Action.JOB, index), false);
++              record.accept("blocked=" + preview.note());
++              h.assertTrue(preview.preview() == null && preview.note().contains("Depot")
++                  && site.inspect().job.key().equals(keys.getFirst())
++                  && depot.getHeldItem().is(sheets.getFirst()) && depot.getHeldItem().getCount() == 1
++                  && stock.countItem(sheets.getFirst()) == 0 && stock.countItem(Items.DIRT) == 24 * 64, "blocked job moved");
++              stock.setItem(0, ItemStack.EMPTY);
++          });
++        for (int i = 0; i < 4; ++i) {
++            int step = i;
++            if (step > 0) sequence.thenExecute(() -> site.choose(h, keys.get(step)));
++            sequence.thenWaitUntil(() -> h.assertTrue(stock.countItem(sheets.get(step)) == 1
++                && site.inspect().order.busy.isEmpty(), "waiting for " + keys.get(step)))
++                .thenExecute(() -> {
++                    record.accept("returned");
++                    h.assertTrue(depot.getHeldItem().isEmpty() && blocks.isEmpty()
++                        && feed.countItem(Items.STONE) == 2 && feed.countItem(Items.GRAVEL) == 1,
++                        "touched unselected Basin stock");
++                    for (int m = 0; m < 4; ++m)
++                        h.assertTrue(stock.countItem(ingots.get(m)) == (m > step ? 1 : 0)
++                            && stock.countItem(sheets.get(m)) == (m > step ? 0 : 1), "wrong metal at " + step);
++                });
++        }
++        sequence.thenExecute(() -> site.choose(h, "deepslate"))
++            .thenWaitUntil(() -> h.assertTrue(blocks.countItem(Items.COBBLED_DEEPSLATE) == 1
++                && feed.isEmpty() && site.inspect().order.busy.isEmpty(), "cold charge did not arrive"))
++            .thenExecute(() -> {
++                record.accept("cold-delivery");
++                site.choose(h, "copper_sheet");
++            }).thenIdle(120).thenExecute(() -> {
++                h.assertTrue(stock.getItem(26).is(Items.DIRT) && stock.countItem(Items.DIRT) == 23 * 64,
++                    "filler displaced");
++                stock.setItem(26, new ItemStack(Items.COPPER_INGOT));
++            }).thenWaitUntil(() -> h.assertTrue(stock.countItem(sheets.getFirst()) == 2
++                && site.inspect().order.busy.isEmpty(), "idle copper restart"))
++            .thenIdle(100).thenExecute(() -> {
++                record.accept("restart");
++                h.assertTrue(stock.countItem(Items.DIRT) == 22 * 64 && blocks.countItem(Items.COBBLED_DEEPSLATE) == 1
++                    && depot.getHeldItem().isEmpty() && feed.isEmpty(), "unexpected receiver state");
++                for (int m = 0; m < 4; ++m)
++                    h.assertTrue(stock.countItem(ingots.get(m)) == 0 && stock.countItem(sheets.get(m)) == (m == 0 ? 2 : 1), "lost payment");
++                if (stage == 3) h.assertTrue(((BarrelBlockEntity) shop.at(2, 3, 0)).isEmpty()
++                    && ((ProjectTableEntity) shop.at(1, 1, 0)).occupiedDrawerGroups() == 0, "crossed order table");
++            }).thenSucceed();
++    }
+ }
