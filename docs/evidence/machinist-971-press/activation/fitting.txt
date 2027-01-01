@@ -1,0 +1,64 @@
+.local/final971/red.log:[02:53:01] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...
+.local/final971/red.log:[02:53:02] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_tiers:0' (3 tests)...
+.local/final971/red.log:[02:53:02] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'direct_workshops:0' (4 tests)...
+.local/final971/red.log:[02:53:03] [Server thread/ERROR] [minecraft/LogTestReporter]: directworkshoppressv failed at 11861371, -60, 11809241! installed press offered funnel fitting at 3
+.local/final971/red.log:[02:53:03] [Server thread/ERROR] [minecraft/LogTestReporter]: directworkshoppressiii failed at 11861400, -60, 11809241! installed press offered funnel fitting at 3
+.local/final971/red.log:[02:53:03] [Server thread/ERROR] [minecraft/LogTestReporter]: directworkshoppressiv failed at 11861458, -60, 11809241! installed press offered funnel fitting at 3
+.local/final971/red.log:[02:53:03] [Server thread/INFO] [minecraft/GameTestServer]: 3 required tests failed :(
+.local/final971/red.log:BUILD FAILED in 41s
+.local/final971/green.log:[02:53:51] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_upgrades:0' (2 tests)...
+.local/final971/green.log:[02:53:54] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_workshops:0' (9 tests)...
+.local/final971/green.log:[02:53:57] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...
+.local/final971/green.log:[02:53:58] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'press_clockworks:0' (4 tests)...
+.local/final971/green.log:[02:54:04] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_shafts:0' (2 tests)...
+.local/final971/green.log:[02:54:04] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'conduit_precision:0' (9 tests)...
+.local/final971/green.log:[02:54:06] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_tiers:0' (18 tests)...
+.local/final971/green.log:[02:54:09] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_connections:0' (4 tests)...
+.local/final971/green.log:[02:54:10] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'direct_workshops:0' (4 tests)...
+.local/final971/green.log:[02:54:10] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_basin:0' (3 tests)...
+.local/final971/green.log:[02:54:12] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_commission:0' (10 tests)...
+.local/final971/green.log:[02:54:14] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_drives:0' (2 tests)...
+.local/final971/green.log:[02:54:15] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_storage:0' (2 tests)...
+.local/final971/green.log:[02:54:15] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'conduit_precision_press:0' (1 tests)...
+.local/final971/green.log:[02:54:16] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'solar_tier_day:0' (1 tests)...
+.local/final971/green.log:[02:54:16] [Server thread/INFO] [minecraft/GameTestServer]: All 72 required tests passed :)
+.local/final971/green.log:BUILD SUCCESSFUL in 1m 5s
+RESTART971 7 t=8825 audit building=2697ea81 serial=- guides=0 current=0 configured=15/15 restore=true trained=true plaque=true fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=ready, clock.large=ready, clock.iron=ready, clock.first=ready, clock.second=ready, clock.third=ready, clock.hub=ready]
+RESTART971 8 t=8825 audit building=8829ccc3 serial=- guides=0 current=0 configured=0/4 restore=false trained=false plaque=true fault= links=[sheet.stock=pending, sheet.depot=pending, basin.feed=pending, basin.collect=pending]
+RESTART971 7 t=8826 +1 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[cogwheelx3,precision_mechanismx6] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=8842 +17 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[cogwheelx3,precision_mechanismx6] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+RESTART971 7 t=8842 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy= job=conduit
+RESTART971 7 t=8858 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy= job=conduit
+RESTART971 click Workshop
+RESTART971 ui < true
+RESTART971 ui > true
+RESTART971 ui Style true
+RESTART971 ui This layer true
+RESTART971 ui How to true
+RESTART971 ui Clockmaker true
+RESTART971 ui Start upgrade true
+RESTART971 ui Back true
+RESTART971 click How to
+RESTART971 ui < true
+RESTART971 ui > true
+RESTART971 ui Supplies true
+RESTART971 ui Prev false
+RESTART971 ui Next true
+RESTART971 ui Clockmaker true
+RESTART971 ui Start upgrade true
+RESTART971 ui Back true
+RESTART971 Saved screenshot as shothfixed.png
+RESTART971 click Clockmaker
+RESTART971 ui < true
+RESTART971 ui > true
+RESTART971 ui This layer true
+RESTART971 ui How to true
+RESTART971 ui Workshop true
+RESTART971 ui Back true
+RESTART971 Saved screenshot as shothbench.png
+RESTART971 click Back
+RESTART971 7 t=9184 audit building=2697ea81 serial=- guides=0 current=0 configured=15/15 restore=true trained=true plaque=true fault= links=[sheet.stock=ready, sheet.depot=ready, basin.feed=ready, basin.collect=ready, order.take=ready, order.lift=ready, order.collect=ready, clock.turn=ready, clock.small=ready, clock.large=ready, clock.iron=ready, clock.first=ready, clock.second=ready, clock.third=ready, clock.hub=ready]
+RESTART971 8 t=9184 audit building=8829ccc3 serial=- guides=0 current=0 configured=0/4 restore=false trained=false plaque=true fault= links=[sheet.stock=pending, sheet.depot=pending, basin.feed=pending, basin.collect=pending]
+RESTART971 7 t=9184 +359 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[cogwheelx3,precision_mechanismx6] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+[02:58:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 3m 57s
