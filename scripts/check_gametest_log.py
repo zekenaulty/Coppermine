@@ -73,8 +73,9 @@ import production_benchmark as benchmark
 # #873 checks 24 additional standard drawings and cross-family locks.
 # #954 checks accessory payments, legacy history and all three equipped effects.
 # #873 checks all six private workshop starters and 26 earned drawings.
+# #955 compares belt and bag Shift-clicks on 35 menus and covers the switch's clicks, cursor and exclusions.
 # #952 checks JEI guidance for fabrication and shelf conditions.
-MIN_REQUIRED = 2643
+MIN_REQUIRED = 2649
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

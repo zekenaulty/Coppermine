@@ -12,7 +12,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 /** The right-hand panel switches between orders and linked sites without moving a single inventory slot. */
-public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
+public final class CompanionScreen extends TransferDockScreen<CompanionMenu> implements BeltTabHost {
     private static final String[] MODES={"Assist","Defend","Explore","Follow"};
     private static final String[] MODE_TIPS={
             "Gather marked drops when your pockets are full.","Stay near you and guard against hostiles.",
@@ -205,7 +205,8 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
         String skills="Pockets "+menu.pocketRank()+" · Golem "+menu.workerRank()+" · You "+menu.operatorRank();
         g.pose().pushPose();
         g.pose().translate(8,150,0);
-        g.pose().scale(Math.min(1f,144f/font.width(skills)),1,1);
+        float room=BeltSwitchClient.available(this)?142f-BeltSwitchClient.width():144f;
+        g.pose().scale(Math.min(1f,room/font.width(skills)),1,1);
         g.drawString(font,skills,0,0,ink,false);
         g.pose().popPose();
         if(routes)renderSites(g);
@@ -216,6 +217,10 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
             line(g,"Heat "+menu.heat(),194,StationUi.PANEL_TEXT);
             StationUi.progress(g,SIDE+3,205,CARD-6,4,(double)menu.heat()/CompanionMenu.HEAT_CAPACITY,StationUi.COPPER);
         }
+    }
+    /** Between the rank line and the sorter above the bag. */
+    @Override public net.minecraft.client.renderer.Rect2i beltTab(int width,int height){
+        return new net.minecraft.client.renderer.Rect2i(leftPos+152-width,topPos+149,width,height);
     }
     private void line(GuiGraphics g,String text,int y,int color){
         StationUi.line(g,font,Component.literal(text),SIDE+3,y,CARD-6,color);
