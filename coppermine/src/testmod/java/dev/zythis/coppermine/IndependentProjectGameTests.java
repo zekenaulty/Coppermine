@@ -111,6 +111,29 @@ public final class IndependentProjectGameTests {
             h.assertTrue(guide(p, mill, 21) && VillageProjects.upgrade(ledger, saved.getUUID("BuildingId")) == old
                 && old.getInt("Layer") == 2 && MillUpgrade.registered(level, wash).getInt("Stage") == 1,
                 "finishing mill also finished wash " + chat);
+            var id = saved.getUUID("BuildingId");
+            h.assertTrue(!guide(p, wash, 21) && chat.getLast().contains("commissioning plan")
+                && VillageProjects.upgrade(ledger, id) == old && MillUpgrade.registered(level, wash).getInt("Stage") == 1,
+                "powered Wash II should still need its own connections");
+            var setup = WorkshopService.inspect(p, id);
+            h.assertTrue(setup != null && !setup.ready(), "missing unfinished Wash setup");
+            var inventory = p.getInventory();
+            int previous = inventory.selected;
+            for (int slot = 0; slot < 9; slot++) {
+                if (WorkshopCommission.current(p, inventory.getItem(slot), setup.site)) {
+                    inventory.selected = slot;
+                    break;
+                }
+            }
+            h.assertTrue(WorkshopCommission.current(p, p.getMainHandItem(), setup.site), "missing Wash plan");
+            var menu = WorkshopService.open(p, setup, null, 0, InteractionHand.MAIN_HAND);
+            for (int i = 0; i < setup.line.nodes.size(); i++) {
+                if (setup.line.nodes.get(i).ready()) continue;
+                menu = BuildingSession.act(p, new BuildingSession.Request(BuildingSession.Action.PASTE,
+                    menu.getUUID("Session"), i, ""));
+                h.assertTrue(WorkshopService.inspect(p, id).line.nodes.get(i).ready(), "Wash connection " + i);
+            }
+            inventory.selected = previous;
             h.assertTrue(guide(p, wash, 21) && !Blueprints.occupied(ledger) && p.totalExperience == 0
                 && MillUpgrade.registered(level, wash).getInt("Stage") == 2 && MillUpgrade.registered(level, mill).getInt("Stage") == 2
                 && level.getBlockEntity(wash) == fan && level.getBlockEntity(mill) == stone, "missing original machine or stage " + chat);

@@ -326,6 +326,10 @@ public final class WorkshopBaysGameTests {
         var grain = item("coppermine:washed_iron_grain");
         bay.run(() -> {
             if (washFirst) {
+                configureWash(bay);
+                var charge = (CopperlineConduitEntity) bay.at(1, 4, 6);
+                charge.port(ConduitDomain.ITEM, Direction.UP).control = ConduitPort.Control.NEVER;
+                charge.portsChanged();
                 wash(bay);
             } else {
                 fuel(bay);
@@ -343,7 +347,10 @@ public final class WorkshopBaysGameTests {
                     "kiln did not deliver the original grain");
             }
         }, () -> {
-            if (washFirst) fuel(bay);
+            if (washFirst) {
+                configureWash(bay);
+                ((BarrelBlockEntity) bay.at(2, 3, 5)).setItem(0, new ItemStack(Items.CHARCOAL, 3));
+            }
             wash(bay);
         }, () -> {
             bay.checkEnclosure();
@@ -351,6 +358,12 @@ public final class WorkshopBaysGameTests {
             var barrel = (BarrelBlockEntity) bay.at(1, 1, 6);
             h.assertTrue(barrel.countItem(Items.IRON_NUGGET) == (washFirst ? 4 : 3), "missing washed and fired metal");
         });
+    }
+
+    private static void configureWash(Bay bay) {
+        var level = bay.h.getLevel();
+        var job = bay.plan.routes().jobs().installed(level, bay.lot, bay.plan.stage()).getFirst();
+        for (var target : job.targets()) PressingHouseGameTests.configure(level, target);
     }
 
     private static void fuel(Bay bay) {

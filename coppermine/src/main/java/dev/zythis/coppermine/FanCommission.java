@@ -31,6 +31,9 @@ public final class FanCommission {
                 .filter(item -> expected.equals(BuiltInRegistries.ITEM.getKey(item))).findFirst().orElse(Items.AIR);
             if (washed != Items.AIR) bit = 1;
         }
+        if (type == AllFanProcessingTypes.SPLASHING && input.stack.is(com.simibubi.create.AllItems.WHEAT_FLOUR.get())
+                && result.getOutputs().stream().anyMatch(t -> t.stack.is(com.simibubi.create.AllItems.DOUGH.get())))
+            washed = com.simibubi.create.AllItems.DOUGH.get();
         if (type == AllFanProcessingTypes.SPLASHING) VillageSchematics.produced(depot, "sluicing", input.stack.getCount(), washed);
         if(type==AllFanProcessingTypes.BLASTING && input.stack.is(Items.SAND) && result.getOutputs().stream().anyMatch(t->t.stack.is(Items.GLASS)))bit=2;
         if (bit == 2) VillageSchematics.produced(depot, "blasting", 1, Items.GLASS);

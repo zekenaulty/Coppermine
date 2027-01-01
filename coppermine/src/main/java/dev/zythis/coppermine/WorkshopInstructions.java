@@ -65,7 +65,6 @@ final class WorkshopInstructions {
         }
         if (family == VillageBlueprint.PRESS_HOUSE) pressing(out, plan.stage());
         if (plan.stage() == 5) add(out, benefit(family));
-        if (family == VillageBlueprint.WASH_HOUSE && plan.stage() == 5) catches(out);
         if (family == VillageBlueprint.BLAST_HOUSE)
             add(out, "Keep the Sealed Blast Grate, hood and stone stop in place. Never pour lava.");
         if (family == VillageBlueprint.BLAST_HOUSE && plan.stage() >= 4)
@@ -83,12 +82,14 @@ final class WorkshopInstructions {
                 boolean top = plan.stage() == 5;
                 switch (family) {
                     case MILL_HOUSE -> tower(out, crusher, top);
-                    case WASH_HOUSE, BLAST_HOUSE -> refinery(out, family, top);
+                    case WASH_HOUSE -> add(out, "Fit the Chamber from the ladder. Face the service panel toward the street.");
+                    case BLAST_HOUSE -> refinery(out, family, top);
                     default -> crew(out, family, top);
                 }
             }
             default -> throw new IllegalArgumentException("Unknown workshop upgrade");
         }
+        if (family == VillageBlueprint.WASH_HOUSE) WashOrders.append(out, plan.stage());
         if (mixer) MixingHouseOrders.append(out, plan.stage());
         if (family == VillageBlueprint.SAWMILL) SawmillOrders.append(out, plan.stage());
         add(out, "Keep the drive running. Shift + right-click the original machine with your Omni-Tool and choose Finish.");
@@ -106,6 +107,7 @@ final class WorkshopInstructions {
         add(out, "Check the layer map for missing parts. The repair list credits both local materials and the illustrated design.");
         add(out, "For shared power, fit a Shaft or horizontal Gearbox in a rear drive socket. Connect to a turning compact mill. Leave headroom for the load.");
         switch (family) {
+            case WASH_HOUSE -> WashOrders.append(out, plan.stage());
             case PRESS_HOUSE, MIX_HOUSE, SAWMILL -> {
                 add(out, "Both crew members must face and reach the same Project Table. Check both shafts, even for a single order.");
                 if (family == VillageBlueprint.MIX_HOUSE) MixingHouseOrders.append(out, plan.stage());
@@ -119,7 +121,6 @@ final class WorkshopInstructions {
                     add(out, "Power the kiln with redstone to pause firing. Lock the hopper separately to stop feed. A broken guard or stopped fan holds the kiln cold.");
                     add(out, "Load washed grains in nines into the charge hopper. A stack of 63 makes 7 ingots. Loose remainders make nuggets.");
                 }
-                if (family == VillageBlueprint.WASH_HOUSE) catches(out);
                 if (family == VillageBlueprint.MILL_HOUSE) {
                     add(out, "Keep the upper mill running. Filter loose fines through the Precision Chute for automatic nuggets.");
                     add(out, "For ingots, pause the chute. Craft nine matching fines into a pile and feed it directly into the washer from above.");
@@ -130,12 +131,6 @@ final class WorkshopInstructions {
             }
         }
         return out;
-    }
-
-    private static void catches(ListTag out) {
-        add(out, "For gravel or sand, fit two barrels lid up beside the chamber. Flint and clay go behind it. Iron nuggets and tin or gold fines go to its right.");
-        add(out, "Both sorting barrels let the working chamber draw a stack through the top hopper. Power that hopper with redstone to stop the feed.");
-        add(out, "Wash the recovered fines again. If either barrel fills, clear it or take the waiting goods from the chamber by hand.");
     }
 
     static String benefit(VillageBlueprint family) {

@@ -70,9 +70,7 @@ public final class CrushingWashGameTests {
             this(h, WorkshopLot.of(WASH_HOUSE, h.absolutePos(new BlockPos(10, 1, 21)), Direction.NORTH),
                 VillageBoardGameTests.viewer(h.getLevel(), "Gravel"));
             WorkshopPortsGameTests.fit(h, wash, plan);
-            var outlet = funnel(1);
-            outlet.policy.ghosts[0] = new ItemStack(grain);
-            outlet.changed();
+            WashOrderGameTests.front(h, wash);
         }
 
         // The joined line supplies its own already fitted Wash House and viewer.
@@ -100,7 +98,6 @@ public final class CrushingWashGameTests {
         Container barrel(int depth) { return (Container) level.getBlockEntity(wash.local(1, 1, depth)); }
         Container catchBarrel() { return (Container) level.getBlockEntity(crush.local(2, 1, 2)); }
         Container hopper() { return (Container) level.getBlockEntity(crush.local(2, 4, 2)); }
-        PrecisionExtractorEntity funnel(int depth) { return (PrecisionExtractorEntity) level.getBlockEntity(wash.local(1, 1, depth)); }
         CopperlineConduitEntity pipe(int depth) { return (CopperlineConduitEntity) level.getBlockEntity(wash.local(1, 1, depth)); }
 
         void ready() {
@@ -253,8 +250,8 @@ public final class CrushingWashGameTests {
 
         void settled(Map<Item, Integer> output) {
             var depot = (DepotBlockEntity) level.getBlockEntity(wash.local(1, 1, 2));
-            h.assertTrue(barrel(4).isEmpty() && funnel(3).buffered() == 0 && depot.getHeldItem().isEmpty()
-                && funnel(1).buffered() == 0 && contents(barrel(0)).equals(output),
+            h.assertTrue(barrel(4).isEmpty() && WashOrderGameTests.idle(h, wash) && depot.getHeldItem().isEmpty()
+                && contents(barrel(0)).equals(output),
                 "wash output " + contents(barrel(0)) + " expected " + output);
         }
 

@@ -97,7 +97,7 @@ public final class WorkshopCallbackGameTests {
         world.setBlockAndUpdate(s.lot.local(1, 5, 7), upright);
         h.startSequence().thenWaitUntil(s::ready).thenExecute(() -> {
             var top = s.lot.local(1, 7, 6);
-            var hopper = (HopperBlockEntity) world.getBlockEntity(top.below());
+            var feeder = (CopperlineConduitEntity) world.getBlockEntity(top.below());
             var fines = item("coppermine:iron_fines_pile");
             // Only this barrel reacts to its own debit, between the two legs of the transfer.
             var supply = new BarrelBlockEntity(top, world.getBlockState(top)) {
@@ -113,18 +113,18 @@ public final class WorkshopCallbackGameTests {
             world.setBlockEntity(supply);
             supply.setItem(0, new ItemStack(fines, 8));
             supply.armed = true;
-            s.washer.tick();
+            var pull = feeder.port(ConduitDomain.ITEM, Direction.UP);
+            ConduitTransfer.items(world, feeder, Direction.UP, pull);
             var inlet = s.washer.itemPort(Direction.UP);
-            h.assertTrue(!supply.armed && supply.isEmpty() && WorkshopSpecialists.active(s.washer)
+            h.assertTrue(!supply.armed && WorkshopSpecialists.active(s.washer)
                     && world.getBlockState(metal).getValue(BarrelBlock.FACING) == Direction.NORTH,
                 "expected just the optional catch to turn on the supply debit");
-            h.assertTrue(hopper.countItem(fines) == 8 && inlet.getStackInSlot(0).isEmpty()
+            h.assertTrue(supply.countItem(fines) == 8 && inlet.getStackInSlot(0).isEmpty()
                     && s.washer.workingStack().isEmpty() && VillageSchematics.completed(s.washer, "washing") == 0,
-                "the incomplete rack took the paid stack from the hopper");
-            hopper.setCooldown(0);
-            HopperBlockEntity.pushItemsTick(world, hopper.getBlockPos(), hopper.getBlockState(), hopper);
-            h.assertTrue(hopper.countItem(fines) == 7 && inlet.getStackInSlot(0).is(fines)
-                    && inlet.getStackInSlot(0).getCount() == 1, "ordinary hopper feed did not resume one at a time");
+                "rack turned during debit. Source=" + supply.countItem(fines) + " inlet=" + inlet.getStackInSlot(0).getCount());
+            ConduitTransfer.items(world, feeder, Direction.UP, pull);
+            h.assertTrue(supply.countItem(fines) == 7 && inlet.getStackInSlot(0).is(fines)
+                    && inlet.getStackInSlot(0).getCount() == 1, "ordinary feed did not resume one at a time");
         }).thenSucceed();
     }
 }

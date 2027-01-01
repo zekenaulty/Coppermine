@@ -29,6 +29,16 @@ final class WorkshopShipment {
             if (order.change.isEmpty()) return job.key();
         }
         if (plan.stage() == 3 || plan.family() == VillageBlueprint.SAWMILL) return "";
+        if (plan.family() == VillageBlueprint.WASH_HOUSE) {
+            for (int depth : new int[]{1, 3}) {
+                if (!(level.getBlockEntity(lot.local(1, 1, depth)) instanceof CopperlineConduitEntity pipe)) return "";
+                for (var face : net.minecraft.core.Direction.values()) {
+                    var port = pipe.port(ConduitDomain.ITEM, face);
+                    if (port.insert || port.extract || pipe.hasAdditionalRoutes(ConduitDomain.ITEM, face)) return "";
+                }
+            }
+            return "hand_wash";
+        }
         // A hand-fed II can probe the installed Basin by selecting its recipe before arming.
         if (plan.family() == VillageBlueprint.MIX_HOUSE) {
             if (!(level.getBlockEntity(lot.local(1, 1, 2)) instanceof BasinBlockEntity basin)) return "";
@@ -55,6 +65,7 @@ final class WorkshopShipment {
 
     static Item sample(String key) {
         return switch (key) {
+            case "hand_wash" -> WashHouseJobs.item("washed_iron_grain");
             case "dirt", "hand_dirt" -> Items.DIRT;
             case "brass", "hand_brass" -> AllItems.BRASS_INGOT.get();
             case "deepslate" -> Items.COBBLED_DEEPSLATE;
@@ -69,7 +80,7 @@ final class WorkshopShipment {
 
     static boolean mixing(String key) { return key.equals("dirt") || key.equals("brass"); }
 
-    private record Probe(List<ConduitObservation.Window> windows, MixingShipment mix, SawmillShipment saw) {
+    private record Probe(List<ConduitObservation.Window> windows, MixingShipment mix, SawmillShipment saw, WashShipment wash) {
         ConduitObservation.Window feed() { return windows.getFirst(); }
         ConduitObservation.Window goods() { return windows.get(1); }
     }
@@ -91,11 +102,14 @@ final class WorkshopShipment {
         if (plan.family() == VillageBlueprint.SAWMILL) {
             var ledger = new SawmillShipment(SawmillJobs.find(plan.stage(), key));
             var windows = ledger.watch(line);
-            if (!windows.isEmpty()) active.put(ticket.getUUID(WorkshopTrial.KEY), new Probe(windows, null, ledger));
+            if (!windows.isEmpty()) active.put(ticket.getUUID(WorkshopTrial.KEY), new Probe(windows, null, ledger, null));
             return;
         }
         var input = line.sinks.stream().filter(e -> selected.get().work().contains(e.conduit().relative(e.arm()))).findFirst();
-        var output = line.sinks.stream().filter(e -> !selected.get().work().contains(e.conduit().relative(e.arm()))).findFirst();
+        boolean washing = plan.family() == VillageBlueprint.WASH_HOUSE;
+        var output = line.sinks.stream().filter(e -> washing
+            ? e.conduit().relative(e.arm()).equals(lot.local(1, 1, 0))
+            : !selected.get().work().contains(e.conduit().relative(e.arm()))).findFirst();
         if (input.isEmpty() || output.isEmpty()) return;
         var feed = watch(line, input.get());
         var goods = watch(line, output.get());
@@ -105,7 +119,12 @@ final class WorkshopShipment {
                 feed.onAccepted(mix::feed);
                 goods.onAccepted(mix::collect);
             }
-            active.put(ticket.getUUID(WorkshopTrial.KEY), new Probe(List.of(feed, goods), mix, null));
+            var wash = washing ? new WashShipment(WashHouseJobs.find(key)) : null;
+            if (wash != null) {
+                feed.onAccepted(wash::feed);
+                goods.onAccepted(wash::collect);
+            }
+            active.put(ticket.getUUID(WorkshopTrial.KEY), new Probe(List.of(feed, goods), mix, null, wash));
         } else {
             if (feed != null) feed.close();
             if (goods != null) goods.close();
@@ -128,6 +147,12 @@ final class WorkshopShipment {
             && probe.saw.cut(item, inputs, results);
     }
 
+    static boolean washed(ServerLevel level, UUID id, Item item, long units) {
+        var probe = ACTIVE.getOrDefault(level, Map.of()).get(id);
+        return probe != null && probe.wash != null && !probe.feed().read(level).complete()
+            && probe.wash.produced(item, units);
+    }
+
     static boolean mixed(ServerLevel level, UUID id, Item item) {
         var probe = ACTIVE.getOrDefault(level, Map.of()).get(id);
         return probe != null && probe.mix != null && !probe.feed().read(level).complete() && probe.mix.produced(item);
@@ -136,6 +161,7 @@ final class WorkshopShipment {
     static String remaining(ServerLevel level, UUID id, String key) {
         var probe = ACTIVE.getOrDefault(level, Map.of()).get(id);
         if (probe == null) return "Shipment observation unavailable. Restart the test.";
+        if (probe.wash != null) return probe.wash.remaining(probe.goods().read(level).complete());
         if (probe.saw != null) return probe.saw.remaining(probe.goods().read(level).complete());
         if (probe.mix != null) return probe.mix.remaining(probe.goods().read(level).complete());
         int need = switch (key) {
