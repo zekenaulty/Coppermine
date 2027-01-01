@@ -104,16 +104,32 @@ public final class WorkshopCoordinator {
     private record BuilderHelp(UUID partner, ConstructionProduction.Request drawing, long expires) {}
     private final Map<UUID,BuilderHelp> building = new LinkedHashMap<>();
 
-    void requestBuilderHelp(ArtisanGolemEntity builder, AbstractMechanicalGolemEntity partner, ConstructionProduction.Request drawing) {
+    void noteDrawing(ArtisanGolemEntity builder, AbstractMechanicalGolemEntity partner, ConstructionProduction.Request drawing) {
         long now = table.getLevel().getGameTime();
         building.values().removeIf(b -> b.expires < now);
-        building.put(builder.workerId(), new BuilderHelp(partner.workerId(), drawing, now + 10));
+        building.put(builder.workerId(), new BuilderHelp(partner == null ? null : partner.workerId(), drawing, now + 10));
+    }
+
+    List<ConstructionSupply.Assignment> otherDrawings(ServerLevel level, GolemWorkstation station,
+            List<AbstractMechanicalGolemEntity> crew, ArtisanGolemEntity current) {
+        if (building.isEmpty()) return List.of();
+        var lots = new LinkedHashMap<ConstructionSupply.Site, ConstructionSupply.Assignment>();
+        for (var member : crew) {
+            if (member == current || !(member instanceof ArtisanGolemEntity builder)) continue;
+            var hint = building.get(builder.workerId());
+            if (hint == null || hint.expires < level.getGameTime()) continue;
+            var drawing = hint.drawing;
+            if (level.getPlayerByUUID(drawing.site().player()) instanceof net.minecraft.server.level.ServerPlayer owner
+                    && drawing.current(owner, builder, station))
+                lots.put(drawing.site(), new ConstructionSupply.Assignment(drawing.site(), drawing.parts(), Map.of()));
+        }
+        return List.copyOf(lots.values());
     }
 
     // The station kiln takes the drawing synchronously when the Builder requests its own firing.
     ConstructionProduction.Request takeBuilderFiring(UUID worker) {
         var hint = building.get(worker);
-        return hint != null && hint.partner.equals(worker) ? building.remove(worker).drawing : null;
+        return hint != null && worker.equals(hint.partner) ? building.remove(worker).drawing : null;
     }
 
     private Job builderHelp(AbstractMechanicalGolemEntity worker, GolemWorkstation station, ServerLevel level,
@@ -123,8 +139,8 @@ public final class WorkshopCoordinator {
         for (var member : crew) {
             if (!(member instanceof ArtisanGolemEntity builder)) continue;
             var hint = building.get(builder.workerId());
-            if (hint == null || !hint.partner.equals(worker.workerId())) continue;
-            building.remove(builder.workerId());
+            if (hint == null || !worker.workerId().equals(hint.partner)) continue;
+            building.put(builder.workerId(), new BuilderHelp(null, hint.drawing, hint.expires));
             if (!(level.getPlayerByUUID(hint.drawing.site().player()) instanceof net.minecraft.server.level.ServerPlayer owner)
                     || !Blueprints.access(owner, worker.getBlockPos(), true)) continue;
             var quote = hint.drawing.quote(owner, builder, station);

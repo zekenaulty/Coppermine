@@ -28,11 +28,13 @@ final class ConstructionMaterials {
                               ConstructionProduction.Request drawing) {
         var level = player.serverLevel();
         var request = drawing.quote(player, worker, ws);
+        var table = ws.drawer(level);
+        if (table != null && drawing.site().player().equals(player.getUUID()) && ws.holdsWorkerLease(worker.workerId()))
+            table.coordinator().noteDrawing(worker, null, drawing);
         var step = request.step();
         if (step == null) return request.status();
-        var table = ws.drawer(level);
         if (step.kind() == WorkshopPlanner.Kind.SMELT) {
-            table.coordinator().requestBuilderHelp(worker, worker, drawing);
+            table.coordinator().noteDrawing(worker, worker, drawing);
             if (!ws.requestIngredientSmelting(worker.workerId(), step.demand())) {
                 table.coordinator().takeBuilderFiring(worker.workerId());
                 return request.status() + " · reconnect the refinery";
@@ -41,7 +43,7 @@ final class ConstructionMaterials {
         }
         if (request.maker() != worker) {
             if (!Blueprints.access(player, request.maker().getBlockPos(), true)) return request.status() + " · check partner access";
-            table.coordinator().requestBuilderHelp(worker, request.maker(), drawing);
+            table.coordinator().noteDrawing(worker, request.maker(), drawing);
             return request.status() + " · " + request.maker().getName().getString();
         }
         if (step.kind() != WorkshopPlanner.Kind.CRAFT || step.producer().outputs().size() != 1)

@@ -28,16 +28,21 @@ final class ConstructionProduction {
             parts = parts.stream().map(List::copyOf).toList();
         }
 
-        Quote quote(ServerPlayer player, ArtisanGolemEntity builder, GolemWorkstation ws) {
+        boolean current(ServerPlayer player, ArtisanGolemEntity builder, GolemWorkstation ws) {
             var level = player.serverLevel();
-            if (!site.player().equals(player.getUUID()) || !site.dimension().equals(level.dimension().location())
-                    || builder.getLevel() != level || builder.isRemoved() || builder.mobility.away() || builder.dispatchPaid()
-                    || !ws.holdsWorkerLease(builder.workerId()) || !ws.workstationPos().equals(builder.locateCandidateWorkstationPos())
+            return site.player().equals(player.getUUID()) && site.dimension().equals(level.dimension().location())
+                && builder.getLevel() == level && !builder.isRemoved() && ws.holdsWorkerLease(builder.workerId())
+                && ws.workstationPos().equals(builder.locateCandidateWorkstationPos())
+                && Blueprints.access(player, builder.getBlockPos(), true) && Blueprints.access(player, ws.workstationPos(), true)
+                && check.current(player, builder, ws);
+        }
+
+        Quote quote(ServerPlayer player, ArtisanGolemEntity builder, GolemWorkstation ws) {
+            if (builder.mobility.away() || builder.dispatchPaid() || builder.stationJob() != null
                     || builder.isPausedByRedstone() || builder.isOverStressed() || builder.workRpm() == 0
-                    || !Blueprints.access(player, builder.getBlockPos(), true) || !Blueprints.access(player, ws.workstationPos(), true)
-                    || !check.current(player, builder, ws))
+                    || !current(player, builder, ws))
                 return Quote.waitFor(null, 0, "Check assignment, station access and power");
-            return next(level, ws, builder, IntegrationPlan.Mastery.earned(player), site, parts);
+            return next(player.serverLevel(), ws, builder, IntegrationPlan.Mastery.earned(player), site, parts);
         }
     }
 
@@ -62,18 +67,19 @@ final class ConstructionProduction {
             // This snapshot is updated at payment and delivery. Do not add a loaded worker a second time.
             lease.pending().forEach((id, n) -> pending.merge(BuiltInRegistries.ITEM.get(id), n, Long::sum));
         }
-        var bill = ConstructionSupply.bill(site, parts, stock, pending);
+        var book = drawer.coordinator();
+        var crew = book.crew(station);
+        var bill = ConstructionSupply.bill(site, parts, stock, pending, book.otherDrawings(level, station, crew, builder));
         if (bill.needed().isEmpty()) {
-            for (var options : parts) for (var i : options) if (pending.containsKey(i))
-                return Quote.waitFor(i, pending.get(i), "Waiting for paid " + name(i) + " at the drawer");
+            for (var arrival : bill.incoming().entrySet())
+                return Quote.waitFor(arrival.getKey(), arrival.getValue(), "Waiting for " + arrival.getValue()
+                    + " paid " + name(arrival.getKey()) + " · check drawer space");
             return Quote.waitFor(null, 0, "Use the parts in the drawer");
         }
         var first = bill.needed().entrySet().iterator().next();
         var part = first.getKey();
         long count = first.getValue();
         String need = count + " × " + name(part) + " → drawer · ";
-        var book = drawer.coordinator();
-        var crew = book.crew(station);
         var orders = book.orders(station);
         String hold = waiting(part, pending, orders, drawer, station, level);
         if (!hold.isEmpty()) return Quote.waitFor(part, count, need + hold);

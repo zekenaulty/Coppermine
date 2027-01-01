@@ -145,11 +145,16 @@ final class ConstructionSupply {
         return ordered;
     }
 
-    record Bill(Map<Item, Long> needed, Map<Item, Long> spare) {}
+    record Bill(Map<Item, Long> needed, Map<Item, Long> spare, Map<Item, Long> incoming) {}
 
     // Price the remaining drawing, then let the station select an actual producer (including tag recipes).
     // Never choose a different finish to manufacture simply because its recipe is cheaper.
     static Bill bill(Site site, List<List<Item>> parts, Map<Item, Long> stock, Map<Item, Long> paid) {
+        return bill(site, parts, stock, paid, List.of());
+    }
+
+    static Bill bill(Site site, List<List<Item>> parts, Map<Item, Long> stock, Map<Item, Long> paid,
+                     List<Assignment> neighbors) {
         var book = new Balance();
         book.free.putAll(stock);
         book.future.putAll(paid);
@@ -158,12 +163,21 @@ final class ConstructionSupply {
             if (options.isEmpty()) throw new IllegalArgumentException("No selected material");
             needs.merge(new Demand(site, options), 1L, Long::sum);
         }
-        allocateStock(book, needs, new HashMap<>(), new HashMap<>());
+        for (var lot : neighbors) {
+            if (lot.site.equals(site)) continue;
+            for (var options : lot.remaining) needs.merge(new Demand(lot.site, options), 1L, Long::sum);
+        }
+        var waiting = new LinkedHashMap<Order, Long>();
+        allocateStock(book, needs, new HashMap<>(), waiting);
         var remaining = new LinkedHashMap<Item, Long>();
         needs.forEach((demand, n) -> {
-            if (n > 0) remaining.merge(demand.choices.getFirst(), n, Long::sum);
+            if (demand.site.equals(site) && n > 0) remaining.merge(demand.choices.getFirst(), n, Long::sum);
         });
-        return new Bill(Collections.unmodifiableMap(remaining), Map.copyOf(book.free));
+        var incoming = new LinkedHashMap<Item, Long>();
+        waiting.forEach((order, n) -> {
+            if (order.site.equals(site)) incoming.merge(order.item, n, Long::sum);
+        });
+        return new Bill(Collections.unmodifiableMap(remaining), Map.copyOf(book.free), Collections.unmodifiableMap(incoming));
     }
 
     /** Move an earlier flexible allocation to a spare alternative before starting production.
