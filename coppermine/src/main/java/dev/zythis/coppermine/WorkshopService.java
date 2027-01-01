@@ -51,7 +51,7 @@ final class WorkshopService {
 
     static void overview(ServerPlayer player, Door door, CompletedBuilding site, CompoundTag data) {
         if ((site.family() != VillageBlueprint.PRESS_HOUSE && site.family() != VillageBlueprint.MIX_HOUSE
-                && site.family() != VillageBlueprint.SAWMILL)
+                && site.family() != VillageBlueprint.SAWMILL && site.family() != VillageBlueprint.WASH_HOUSE)
                 || !site.owns(player) || !accessible(player, door, site)) return;
         var setup = inspect(player, site.id());
         if (setup != null) data.put("Service", view(setup));
@@ -113,7 +113,8 @@ final class WorkshopService {
         // Restocking the old job would prolong a refused switch.
         boolean mixing = setup.site.plan().family() == VillageBlueprint.MIX_HOUSE;
         boolean sawing = setup.site.plan().family() == VillageBlueprint.SAWMILL;
-        if ((sawing || mixing || PressOrderGuide.applies(setup)) && !setup.order.busy.isEmpty() && setup.order.busy.equals(result.note())) {
+        boolean washing = setup.site.plan().family() == VillageBlueprint.WASH_HOUSE;
+        if ((sawing || mixing || washing || PressOrderGuide.applies(setup)) && !setup.order.busy.isEmpty() && setup.order.busy.equals(result.note())) {
             service.putBoolean("Busy", true);
             service.putString("Next", "Retry the change before adding more stock.");
         }
@@ -121,7 +122,7 @@ final class WorkshopService {
         if (filed) {
             for (var key : java.util.List.of("CanPaste", "CanReissue", "CanRestore", "CanJob")) service.putBoolean(key, false);
             service.putString("Next", setup.site.installed() ? "Return to the plaque for service."
-                : (sawing || mixing || setup.site.plan().family() == VillageBlueprint.PRESS_HOUSE) && setup.site.record().contains(Blueprints.PAPER)
+                : (sawing || mixing || washing || setup.site.plan().family() == VillageBlueprint.PRESS_HOUSE) && setup.site.record().contains(Blueprints.PAPER)
                     ? "The build is checked automatically. Once complete, open Service at the plaque to choose a job."
                     : "Finish the build at this site.");
         }
@@ -160,8 +161,11 @@ final class WorkshopService {
         if (!setup.ready() || line.sinks.isEmpty()) return null;
         var plan = setup.site.plan();
         var saw = plan.family() == VillageBlueprint.SAWMILL ? SawmillJobs.find(plan.stage(), setup.job.key()) : null;
-        var end = line.sinks.stream().filter(e -> saw != null ? e.channel() == (saw.building() ? 4 : 3)
-            : !setup.job.work().contains(e.conduit().relative(e.arm()))).findFirst().orElse(null);
+        var end = line.sinks.stream().filter(e -> {
+            if (saw != null) return e.channel() == (saw.building() ? 4 : 3);
+            if (plan.family() == VillageBlueprint.WASH_HOUSE) return WashOrderGuide.receiver(setup, e);
+            return !setup.job.work().contains(e.conduit().relative(e.arm()));
+        }).findFirst().orElse(null);
         if (end == null) return null;
         var sources = line.sources.stream().filter(e -> e.channel() == end.channel()).toList();
         var at = end.conduit().relative(end.arm());
@@ -245,13 +249,19 @@ final class WorkshopService {
             data.putString("Bill", MixingOrderGuide.bill(site.lot(), setup.job));
             data.putString("Supply", mixer.supply());
         }
+        var wash = plan.family() == VillageBlueprint.WASH_HOUSE ? WashOrderGuide.read(setup) : null;
+        if (menu && wash != null) {
+            data.putString("Bill", WashOrderGuide.bill(site.lot(), setup.job));
+            data.putString("Supply", wash.supply() + "\n" + wash.exit());
+        }
         boolean batch = pressJobs && setup.job.key().equals("conduit");
         var press = pressJobs && (menu || batch) ? PressOrderGuide.read(setup) : null;
         if (menu && batch) {
             data.putString("Bill", press.bill());
             data.putString("Supply", press.detail());
         }
-        String shortage = saw != null ? saw.shortage() : batch ? press.next() : mixing ? MixingOrderGuide.shortage(setup) : line.shortage(setup.job);
+        String shortage = wash != null ? wash.shortage()
+            : saw != null ? saw.shortage() : batch ? press.next() : mixing ? MixingOrderGuide.shortage(setup) : line.shortage(setup.job);
         if (!batch && shortage.isEmpty()) shortage = setup.order.shortage();
         if (mixing && !shortage.isEmpty()) shortage = "Next portion · " + shortage;
         data.putBoolean("Stocked", shortage.isEmpty() && !line.nodes.isEmpty() && (!batch || !press.detail().isEmpty())
@@ -260,6 +270,7 @@ final class WorkshopService {
         data.putInt("Total", line.nodes.size());
         var fault = setup.unsafe();
         if (fault.isEmpty()) fault = setup.power;
+        if (fault.isEmpty() && wash != null) fault = wash.waitReason();
         if (fault.isEmpty() && mixer != null) fault = mixer.exit();
         if (fault.isEmpty() && saw != null) fault = saw.fault();
         if (fault.isEmpty()) fault = setup.order.heat;
@@ -272,7 +283,7 @@ final class WorkshopService {
         data.putBoolean("CanReissue", !setup.trained() && !setup.ready());
         data.putBoolean("Blocked", !fault.isEmpty() || pending);
         data.putString("Fault", fault);
-        String connections = (batch || mixing || saw != null) && setup.trained() ? "Check changed connections in Repair before stocking."
+        String connections = (batch || mixing || saw != null || wash != null) && setup.trained() ? "Check changed connections in Repair before stocking."
             : "Apply one marked connection at a time.";
         data.putString("Next", !safe ? fault : pending ? connections
             : !fault.isEmpty() ? fault : !shortage.isEmpty() ? shortage : "Refresh to check recent delivery.");
@@ -292,6 +303,7 @@ final class WorkshopService {
             if (menu && press != null && job.key().equals("conduit")) row.putString("Bill", press.bill());
             if (menu && saw != null) row.putString("Bill", SawmillOrderGuide.bill(site.lot(), SawmillJobs.find(plan.stage(), job.key())));
             if (mixer != null) row.putString("Bill", MixingOrderGuide.bill(site.lot(), job));
+            if (menu && wash != null) row.putString("Bill", WashOrderGuide.bill(site.lot(), job));
             jobs.add(row);
         }
         data.put("Jobs", jobs);

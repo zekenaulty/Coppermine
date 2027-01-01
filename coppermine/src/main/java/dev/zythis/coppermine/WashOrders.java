@@ -13,7 +13,7 @@ final class WashOrders {
             case 2 -> "Stock the rear barrel. Water power washes batches and separates side products.";
             case 3 -> "62 more placements add a second catch and frontage. Keep washing when the first catch fills. Both II and III can feed Blast.";
             case 4 -> "Run a second load in the rear Chamber. Four fans and a bucket of water. Available after the plate proof.";
-            case 5 -> "Assay recovers a third grain per fine. Supply kiln fuel for automatic firing.";
+            case 5 -> "Assay yields a third grain per fine. Fuel the kiln for firing. Add two upright barrel catches for stack feed.";
             default -> throw new IllegalArgumentException("Unknown Wash House tier");
         };
     }
