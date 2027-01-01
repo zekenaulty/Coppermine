@@ -1,6 +1,6 @@
 # Sawmill
 
-Want six planks per log, or stripped logs for posts? Open a village noticeboard or crouch-use an adult villager near the bell. Choose **Commissions** and look for **Sawmill**. Keep a slot free for the blueprint. Check the drawing and its materials before committing. Leave room behind the shed and on the crank side for the whole 9×9 lot. Right and left here mean looking in from the street.
+Want six planks per log, or stripped logs for posts? Open a Village Noticeboard or choose **Commissions** when trading with an adult villager. Select **Sawmill** and choose **Accept** with a slot free for the blueprint. Check the drawing and its materials before placing it. Leave room behind the shed and on the crank side for the whole 9×9 lot. Right and left here mean looking in from the street.
 
 ## I · Try both cuts
 
@@ -12,7 +12,7 @@ Use the resident inspection for a village job or finish a personal print. Open t
 
 Remove the crank, keep the saw and Depot and follow the shaft and wheel guide. The water should move toward the entrance. The small gears reverse the drive so cuts still reach the Depot. At 8 RPM the saw draws 32 SU. Fit **three barrels** and **four conduits**. The barrel over the Depot gives the stripped stock somewhere to wait while the blade is busy.
 
-1. Use the site’s Commissioning Plans in air. Check each connection, then paste once on each outstanding conduit. Use the individual entries in **Connections** for covered ones. Leave working connections alone. Lost the plan? Ask the plaque for a replacement. If the plaque is missing, use the Omni-Tool at the saw to refit it.
+1. Use the site’s Commissioning Plans in air. Check each connection, then paste once on each outstanding conduit. For a covered conduit, select it in **Connections** and choose **Paste connection**. This sets up the whole connection. Leave working connections alone. Lost the plan? Ask the plaque for a replacement. If the plaque is missing, use the Omni-Tool at the saw to refit it.
 2. Once the last connection checks out the plan files at the plaque. Open **Service → Jobs**, read the proposed changes and confirm one product. The first setting is **Logs → Stripped**.
 3. Put untreated timber in the **street barrel**. Collect from the **rear barrel**. For **Planks**, stripped stock goes up from the Depot, waits in the high barrel and returns to the saw for the second cut automatically.
 
@@ -27,13 +27,15 @@ Mix species within a row. Each keeps its own finish. The inlet leaves other rows
 
 ## III · Supply a building order
 
-Compare **Upgrades → 3 → Plan and bill → How to** before buying. II has 67 placements including the water source. One more conduit and a Project Table bring that to 69. You can set a matching plank filter and a reserve of one per kind yourself. III adds those two and 52 frontage blocks to II, for 121 in all. You get **Service → Jobs** for this connection and individual repairs. Both arrangements can feed at the same speed.
+Compare **Upgrades → 3 → Plan and bill → How to** before buying. II has 67 placements including the water source. One more conduit and a Project Table bring that to 69. You can set a matching plank filter and a reserve of one per kind yourself. III adds those two and 52 frontage blocks to II, for 121 in all. You can configure this connection in **Service → Jobs** and fix individual faces in **Service → Repair**. Both arrangements can feed at the same speed.
 
 **Building boards** keeps one plank of each kind in the rear barrel and delivers the rest to the separate Project Table behind it on the right. The drawer shows stock available above protected reserves. The saw keeps feeding it after an order finishes. Choose **Planks** instead to keep the next batch at the saw.
 
 For a Meeting Canopy, put down the first valid floor block and anchor your personal print. Stock the drawer with 24 cobblestone **before** the planks, 12 oak fences, 21 spruce slabs and four lanterns. The fences are for the canopy. With an eligible powered Builder facing this table, use paper to assign the nearby build. Stay close. Feed four oak logs. The saw makes 24 planks, one stays behind, the Builder spends 20 and three remain in the drawer. If planks go in first, the flexible floor can spend another 24. An extra Builder, its power and the canopy supplies are separate purchases.
 
 ## IV · Keep a tree growing
+
+For IV and V, hover over a shortened drive name in the bill or open **How to** before buying. The drawing uses an **Advanced Compact Water Mill** at 64 RPM for each new golem.
 
 The Gardener faces the crew table on the other side of the building supply. Put dirt and an oak sapling from the starter barrel into the Tree Pot, or bring one from a tree. All eight log species above work, including a propagule for mangrove. A crop takes 3,600 ticking game ticks (three minutes at 20 ticks/s). Pour in a bucket of water to halve that. Bone meal is optional. The tree stays planted through harvest.
 
@@ -47,4 +49,9 @@ Power the Artisan from the left and face it toward the crew table. Keep both wor
 
 Keep a level approach beside the Depot and behind the tables. Stop refilling. A stopped blade can hold one piece. Restore power and let it finish before switching. Check **Service** for the selected cut, drive, street barrel and waiting work. If the blade has stopped, check water, gears, rotation and stress. If the Depot holds the wrong cut, take it off from the side. For stripped timber waiting for its second pass, check the high barrel. For finished boards check the rear barrel, then the building drawer and its reserves. Make space and watch one piece through before refilling. No wall needs to come down.
 
-Use **Connections** to inspect and repair one arm at a time. An unrelated arm keeps its settings. After first commissioning you can preview and explicitly confirm **Restore workshop defaults** for the current job. It can replace your changes to the listed faces. Replace missing hardware and clear work in progress first. Try one log after a repair. Running a production test is optional.
+Replace missing hardware and clear work in progress first. After commissioning, choose how much to change.
+
+- For one arm, open **Service → Repair**, select the affected face and choose **Repair face…**. Other faces keep their settings.
+- For the whole job, open **Service → Status → Restore workshop defaults…**. This can replace your custom settings on the listed faces.
+
+Read every page of the preview. Choose **Confirm changes** only if the listed changes are the ones you want. Try one log after the repair. Running a production test is optional.

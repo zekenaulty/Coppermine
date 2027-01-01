@@ -90,6 +90,12 @@ Directed, staged tests on Java 21 with the integrated client and a fresh flat sa
 
 [Two neighboring lots](front.png) · [next benefit](upgrade.png) · [IV incremental bill, style](style.png) · [remaining materials](bill2.png). The III → IV comparison has 45 additions, no swap and no obstruction. The 140 retained cells include clear space. The shared bill abbreviates the long Advanced Compact Water Mill name at compact size. The placement count above excludes air.
 
+### Compact bill and repair controls
+
+Directed client follow-up at `4d9637b5f552`, 750×500. Reopen the commissioned III above and preview IV without starting it. On the first page of the Style bill, hover over the fourth row. [The tooltip](driveiv.png) reads “1 × Advanced Compact Water Mill”. Open **How to** and page forward to [step 14](detailiv.png) for the full name, shaft and 64 RPM setting. The abbreviated row alone omits the word “Mill”.
+
+Return to the same plaque and open **Service**. With all five conduits ready, [Connections](connections.png) lists five whole connections and disables **Paste connection** on the ready inlet. [Repair](repairs.png) lists nine faces and offers **Repair face…** on the south face at that same inlet. [Status](statusrestore.png) offers **Restore workshop defaults…** for the current job. See the [single-face](fix.png) and [whole-job](restore.png) previews from the fault checks above. No changes were applied in this follow-up. The status view showed 17 available in the drawer and “No delivery observed” on opening. That indicator cannot establish prior deliveries.
+
 ## Stock, reach and profile controls
 
 In three independent V lots choose Logs → Planks. Remove the front shaft, then place four raw oak logs at the street, four stripped oak logs in the high barrel or four oak boards at the rear, respectively. Order Oak Planks in the first two cases, Sticks in the third. Give the crew no ingredients. At +480 the Artisan still needed one oak equivalent or two planks. All three fetch counters were zero. The first two barrels held three each and the stopped blade held the corresponding fourth piece. The rear case still held all four.
