@@ -52,7 +52,7 @@ Pave **three blocks at each short end** of the 5×3 plot. Use planks, cobbleston
 
 ## The first three workshops
 
-Start with any resident. All seven tier I workshop jobs are optional. Milling, pressing, mixing and sawing use a 4×4 shelter. Bring 16 floor blocks, 12 fence or wall posts for the four corners, 16 roof blocks and the equipment below. Leave the front open. The normal resident inspection covers the structure and drive alignment. Try the first batch to learn the machine. There is no ongoing production requirement.
+Start with any resident. All seven tier I workshop jobs are optional. Milling, pressing, mixing and sawing use a 4×4 shelter. Bring 16 floor blocks, 12 post blocks for the four corners (use solid blocks for the [Mixing House](mixing-house.md)), 16 roof blocks and the equipment below. Leave the front open. The normal resident inspection covers the structure and drive alignment. Try the first batch to learn the machine. There is no ongoing production requirement.
 
 | Workshop | Assemble | Try it |
 | --- | --- | --- |

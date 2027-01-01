@@ -27,6 +27,21 @@ final class WorkshopShipment {
         }
         if (plan.stage() == 3) return "";
         // A hand-fed II can probe the installed Basin by selecting its recipe before arming.
+        if (plan.family() == VillageBlueprint.MIX_HOUSE) {
+            if (!(level.getBlockEntity(lot.local(1, 1, 2)) instanceof BasinBlockEntity basin)) return "";
+            // A broken or partly configured automatic line cannot claim hand-fed credit.
+            for (int depth : new int[]{1, 3}) {
+                if (!(level.getBlockEntity(lot.local(1, 1, depth)) instanceof CopperlineConduitEntity pipe)) return "";
+                for (var arm : java.util.List.of(lot.forward(), lot.forward().getOpposite())) {
+                    var port = pipe.port(ConduitDomain.ITEM, arm);
+                    if (port.insert || port.extract || pipe.hasAdditionalRoutes(ConduitDomain.ITEM, arm)) return "";
+                }
+            }
+            var filter = basin.getFilter().getFilter();
+            if (filter.isEmpty()) return "hand_mix";
+            if (filter.is(Items.DIRT)) return "hand_dirt";
+            return filter.is(AllItems.BRASS_INGOT.get()) ? "hand_brass" : "";
+        }
         if (level.getBlockEntity(lot.local(-1, 1, 2)) instanceof BasinBlockEntity basin) {
             var filter = basin.getFilter().getFilter();
             if (filter.is(Items.NETHERRACK)) return "netherrack";
@@ -37,6 +52,8 @@ final class WorkshopShipment {
 
     static Item sample(String key) {
         return switch (key) {
+            case "dirt", "hand_dirt" -> Items.DIRT;
+            case "brass", "hand_brass" -> AllItems.BRASS_INGOT.get();
             case "deepslate" -> Items.COBBLED_DEEPSLATE;
             case "netherrack" -> Items.NETHERRACK;
             case "golden_sheet" -> AllItems.GOLDEN_SHEET.get();
@@ -47,7 +64,9 @@ final class WorkshopShipment {
         };
     }
 
-    private record Probe(ConduitObservation.Window feed, ConduitObservation.Window goods) {}
+    static boolean mixing(String key) { return key.equals("dirt") || key.equals("brass"); }
+
+    private record Probe(ConduitObservation.Window feed, ConduitObservation.Window goods, MixingShipment mix) {}
     private static final Map<ServerLevel, Map<UUID, Probe>> ACTIVE = new WeakHashMap<>();
 
     static void start(ServerLevel level, WorkshopLot lot, WorkshopPlan plan, CompoundTag ticket) {
@@ -68,8 +87,14 @@ final class WorkshopShipment {
         if (input.isEmpty() || output.isEmpty()) return;
         var feed = watch(line, input.get());
         var goods = watch(line, output.get());
-        if (feed != null && goods != null) active.put(ticket.getUUID(WorkshopTrial.KEY), new Probe(feed, goods));
-        else {
+        if (feed != null && goods != null) {
+            var mix = mixing(key) ? new MixingShipment(sample(key)) : null;
+            if (mix != null) {
+                feed.onAccepted(mix::feed);
+                goods.onAccepted(mix::collect);
+            }
+            active.put(ticket.getUUID(WorkshopTrial.KEY), new Probe(feed, goods, mix));
+        } else {
             if (feed != null) feed.close();
             if (goods != null) goods.close();
         }
@@ -85,9 +110,15 @@ final class WorkshopShipment {
         return read == null ? 0 : read.sources().stream().mapToInt(ConduitObservation.Flow::accepted).sum();
     }
 
+    static boolean mixed(ServerLevel level, UUID id, Item item) {
+        var probe = ACTIVE.getOrDefault(level, Map.of()).get(id);
+        return probe != null && probe.mix != null && !probe.feed.read(level).complete() && probe.mix.produced(item);
+    }
+
     static String remaining(ServerLevel level, UUID id, String key) {
         var probe = ACTIVE.getOrDefault(level, Map.of()).get(id);
         if (probe == null) return "Shipment observation unavailable. Restart the test.";
+        if (probe.mix != null) return probe.mix.remaining(probe.goods.read(level).complete());
         int need = switch (key) {
             case "deepslate" -> 3;
             case "netherrack" -> 4;

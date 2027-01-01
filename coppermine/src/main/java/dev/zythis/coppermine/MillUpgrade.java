@@ -29,8 +29,10 @@ public final class MillUpgrade {
     public static final int FIT_PAIR = 24;
     private static final int CANCEL = 20, FINISH = 21, ALTERNATE = 22;
     private record Offer(UUID token, UUID building, UUID attempt, BlockPos stone, String dimension, long expires, WorkshopPlan target, int stage, BuildingSession.Door door) {
-        // The press uses conduits instead of the two installed funnels needed as a jig.
-        boolean offersFitting() { return stage >= 3 && target.family() != VillageBlueprint.PRESS_HOUSE; }
+        // Only workshops built around an installed pair of funnels can use them as a jig.
+        boolean offersFitting() {
+            return stage >= 3 && target.family() != VillageBlueprint.PRESS_HOUSE && target.family() != VillageBlueprint.MIX_HOUSE;
+        }
     }
     private static final Map<ServerPlayer, Offer> OFFERS = new WeakHashMap<>();
     private record Site(WorkshopLot lot, CompoundTag record, BlockEntity machine, UUID id, UUID attempt,

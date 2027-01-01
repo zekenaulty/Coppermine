@@ -113,15 +113,24 @@ public final class WorkshopPortsGameTests {
         var plan = WorkshopPlan.of(family, 3, "automatic", floorMill);
         var cells = fit(h, lot, plan);
 
-        var inlet = port(h, WorkshopBays.input(family, floorMill).at(lot));
-        var outlet = port(h, WorkshopBays.output(family, floorMill).at(lot));
-        var supply = barrel(h, inlet.getBlockPos().relative(inlet.output().getOpposite()));
-        var collection = barrel(h, outlet.getBlockPos().relative(outlet.output()));
+        boolean mix = family == VillageBlueprint.MIX_HOUSE;
+        var input = WorkshopBays.input(family, floorMill);
+        var output = WorkshopBays.output(family, floorMill);
+        var inlet = mix ? null : port(h, input.at(lot));
+        var outlet = mix ? null : port(h, output.at(lot));
+        var supply = barrel(h, mix ? lot.local(1, 1, 4) : inlet.getBlockPos().relative(inlet.output().getOpposite()));
+        var collection = barrel(h, mix ? lot.local(1, 1, 0) : outlet.getBlockPos().relative(outlet.output()));
         h.assertTrue(supply != collection && supply.isEmpty() && collection.isEmpty(), "barrel pair is not distinct and empty");
-        h.assertTrue(plan.proofs().size() == 3 && plan.proofs().contains(WorkshopBays.input(family, floorMill))
-            && plan.proofs().contains(WorkshopBays.output(family, floorMill)), "missing production or funnel requirement");
-        outlet.policy.ghosts[0] = new ItemStack(product);
-        outlet.changed();
+        if (mix) {
+            MixingOrderGameTests.configure(h, lot, plan, "dirt");
+            h.assertTrue(plan.proofs().size() == 1 && plan.proofs().getFirst().at(lot).equals(lot.local(1, 1, 2))
+                && WorkshopShipment.selection(level, lot, plan).equals("dirt"), "missing Basin or shipment route");
+        } else {
+            h.assertTrue(plan.proofs().size() == 3 && plan.proofs().contains(input)
+                && plan.proofs().contains(output), "missing production or funnel requirement");
+            outlet.policy.ghosts[0] = new ItemStack(product);
+            outlet.changed();
+        }
         var machine = WorkshopPlan.anchor(lot, family);
         var ticket = new net.minecraft.nbt.CompoundTag();
         h.startSequence()
@@ -143,13 +152,13 @@ public final class WorkshopPortsGameTests {
                 for (int i = 0; i < ingredients.length; i++) supply.setItem(i, new ItemStack(ingredients[i]));
             })
             .thenWaitUntil(() -> h.assertTrue(collection.countItem(product) >= minimum,
-                family + " inlet " + inlet.status() + ", outlet " + outlet.status() + ", got " + collection.countItem(product)))
+                family + " waiting for " + product + ", got " + collection.countItem(product)))
             // One item per pulse. Give bonus flour and any late unwanted transfers time to arrive.
             .thenIdle(40)
             .thenExecute(() -> {
                 var remaining = WorkshopTrial.remaining(level, lot, plan, ticket);
                 h.assertTrue(remaining.isEmpty(), family + " unverified " + remaining);
-                h.assertTrue(supply.isEmpty() && inlet.buffered() == 0 && outlet.buffered() == 0,
+                h.assertTrue(supply.isEmpty() && (mix ? MixingOrderGameTests.idle(h, lot) : inlet.buffered() == 0 && outlet.buffered() == 0),
                     "uncollected stock at " + family);
                 h.assertTrue(collection.countItem(product) >= minimum && collection.countItem(product) <= maximum,
                     "wrong yield at " + family);

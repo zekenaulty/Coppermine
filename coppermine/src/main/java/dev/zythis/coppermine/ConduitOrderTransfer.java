@@ -287,7 +287,7 @@ final class ConduitOrderTransfer {
             }
             var rest = ItemHandlerHelper.insertItemStacked(target.handler(), part.sample.copyWithCount(accepted), false);
             int moved = accepted - rest.getCount();
-            if (observation != null) observation.offer(receiver, n, accepted, moved);
+            if (observation != null) observation.offer(receiver, n, accepted, moved, part.sample.getItem());
             if (moved <= 0) return;
             delivered += moved;
             part.paid -= moved;

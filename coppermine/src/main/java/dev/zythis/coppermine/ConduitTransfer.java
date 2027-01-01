@@ -122,7 +122,7 @@ final class ConduitTransfer {
                     var live = l.getCapability(Capabilities.ItemHandler.BLOCK, sourcePos, face);
                     return live == null ? rest : ItemHandlerHelper.insertItemStacked(live, rest, false);
                 });
-                if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved);
+                if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved, sample);
                 if (moved < 0) break;
                 if (moved > 0 && budget == batch) advance = rank;
                 budget -= moved;

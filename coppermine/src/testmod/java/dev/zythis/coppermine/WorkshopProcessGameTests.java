@@ -205,48 +205,41 @@ public final class WorkshopProcessGameTests {
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 1000)
     public static void mixerShipsOnlyTheSelectedBrassBatch(GameTestHelper h) {
-        ship(h, VillageBlueprint.MIX_HOUSE, Direction.WEST, AllItems.BRASS_INGOT.get(), Items.COPPER_INGOT, AllItems.ZINC_INGOT.get());
-    }
-
-    private static void ship(GameTestHelper h, VillageBlueprint family, Direction facing, Item result, Item first, Item last) {
-        var shop = new Shop(h, family, 3, facing);
-        var outlet = (PrecisionExtractorEntity) shop.level.getBlockEntity(WorkshopBays.output(family).at(shop.lot));
-        var inlet = (PrecisionExtractorEntity) shop.level.getBlockEntity(WorkshopBays.input(family).at(shop.lot));
-        var supply = (BarrelBlockEntity) shop.level.getBlockEntity(inlet.getBlockPos().relative(inlet.output().getOpposite()));
-        var goods = (BarrelBlockEntity) shop.level.getBlockEntity(outlet.getBlockPos().relative(outlet.output()));
-        outlet.policy.ghosts[0] = new ItemStack(result);
-        outlet.changed();
+        var shop = new Shop(h, VillageBlueprint.MIX_HOUSE, 3, Direction.WEST);
+        var level = shop.level;
+        var lot = shop.lot;
+        MixingOrderGameTests.configure(h, lot, shop.plan, "brass");
+        var outlet = (CopperlineConduitEntity) level.getBlockEntity(lot.local(1, 1, 1));
+        var filter = outlet.port(ConduitDomain.ITEM, lot.forward()).extractFilter;
+        var supply = (BarrelBlockEntity) level.getBlockEntity(lot.local(1, 1, 4));
+        var goods = (BarrelBlockEntity) level.getBlockEntity(lot.local(1, 1, 0));
+        var brass = AllItems.BRASS_INGOT.get();
         h.startSequence().thenWaitUntil(shop::ready).thenExecute(() -> {
-            outlet.policy.ghosts[1] = new ItemStack(Items.DIRT);
-            h.assertFalse(WorkshopTrial.check(shop.level, shop.lot, shop.plan, true).isEmpty(), "mixed filter passed");
-            outlet.policy.ghosts[1] = ItemStack.EMPTY;
+            filter.items[1] = new ItemStack(Items.DIRT);
+            h.assertFalse(WorkshopTrial.check(level, lot, shop.plan, true).isEmpty(), "mixed filter passed");
+            filter.items[1] = ItemStack.EMPTY;
             shop.fuel();
+            goods.setItem(0, new ItemStack(brass, 63));
+            for (int i = 1; i < goods.getContainerSize(); i++) goods.setItem(i, new ItemStack(Items.STONE, 64));
             shop.arm();
-            outlet.policy.ghosts[0] = new ItemStack(Items.DIRT);
-            h.assertFalse(WorkshopTrial.acceptedInput(inlet, last, 1), "foreign order accepted a partial input");
-            var feed = inlet.getPersistentData().getCompound(WorkshopTrial.KEY);
-            h.assertTrue(!feed.contains("Ingredients") && !feed.contains("Stone"), "partial credit survived wrong filter");
-            outlet.policy.ghosts[0] = new ItemStack(result);
-            outlet.policy.stockLimit = 1;
-            outlet.changed();
-            supply.setItem(0, new ItemStack(first));
-        }).thenWaitUntil(() -> {
-            h.assertTrue(supply.isEmpty() && inlet.buffered() == 0, "waiting for the first ingredients");
-            h.assertTrue(VillageSchematics.completed(inlet, "intake") == 0, "an incomplete batch counted as a full delivery");
-        }).thenExecute(() -> supply.setItem(0, new ItemStack(last)))
-          .thenWaitUntil(() -> h.assertTrue(goods.countItem(result) == 1, "waiting for the first delivery"))
+            supply.setItem(0, new ItemStack(Items.COPPER_INGOT));
+        }).thenIdle(80).thenExecute(() -> {
+            h.assertTrue(supply.countItem(Items.COPPER_INGOT) == 1 && shop.basin().isEmpty()
+                && !WorkshopTrial.remaining(level, lot, shop.plan, shop.ticket).isEmpty(), "incomplete charge counted");
+            supply.setItem(1, AllItems.ZINC_INGOT.asStack());
+        }).thenWaitUntil(() -> h.assertTrue(goods.countItem(brass) == 64, "waiting for first delivery"))
           .thenExecute(() -> {
-            h.assertFalse(WorkshopTrial.remaining(shop.level, shop.lot, shop.plan, shop.ticket).isEmpty(),
-                "approved half a brass order");
-            outlet.policy.stockLimit = 0;
-            outlet.changed();
-        }).thenWaitUntil(() -> {
-            h.assertTrue(goods.countItem(result) == 2, "waiting for " + result + " via both funnels");
+            h.assertFalse(WorkshopTrial.remaining(level, lot, shop.plan, shop.ticket).isEmpty(), "credited half a delivery");
+            goods.removeItem(1, 64);
+          }).thenWaitUntil(() -> {
+            h.assertTrue(goods.countItem(brass) == 65 && shop.basin().isEmpty(), "waiting for both brass ingots");
             shop.verified();
         }).thenExecute(() -> {
-            outlet.policy.ghosts[0] = new ItemStack(Items.DIRT);
-            h.assertFalse(WorkshopTrial.remaining(shop.level, shop.lot, shop.plan, shop.ticket).isEmpty(),
-                "changing the order reused a completed delivery");
+            filter.items[0] = new ItemStack(Items.DIRT);
+            h.assertFalse(WorkshopTrial.remaining(level, lot, shop.plan, shop.ticket).isEmpty(), "credit after job change");
+            filter.items[0] = new ItemStack(brass);
+            h.assertFalse(WorkshopTrial.remaining(level, lot, shop.plan, shop.ticket).isEmpty(), "reused an invalidated test");
+            WorkshopTrial.clear(level, lot, shop.plan, shop.ticket);
         }).thenSucceed();
     }
 }

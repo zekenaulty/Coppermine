@@ -198,7 +198,7 @@ Angus waits even before the first cut. If you see **Feed funnel paused**, check 
 
 ### Make Brass Casings with a sawmill and mixer
 
-Put a [Tier III Mixing House](workshop-tiers.md#supply-the-press-from-a-mixing-house) **nine blocks behind** a Tier III Sawmill, measured from starting corner to starting corner. Face both the same way. Finish both upgrades, clear the lines and keep the water drives. Leave the inlets unfiltered. Set the saw’s output funnel to **Stripped Oak Log** and the mixer’s to **Brass Ingot**.
+Put a [Tier III Mixing House](workshop-tiers.md#supply-the-press-from-a-mixing-house) **nine blocks behind** a Tier III Sawmill, measured from starting corner to starting corner. Face both the same way. Finish both upgrades, clear the lines and keep the water drives. Leave the saw inlet unfiltered. Set its output funnel to **Stripped Oak Log**. At the mixer plaque choose **Service → Jobs → Brass Ingots**.
 
 1. Facing from the saw toward the mixer, find the three spaces between the collection barrels. Stand in the middle space. Turn left and place the Artisan facing you. Put an [Advanced Compact Water Mill](waterwheel-gearing.md#seal-the-water-in-advanced-and-industrial-mills) behind the Artisan with its shaft toward the worker. Set **64 RPM**.
 2. Put a **Project Table** where you stood and a **Coppermine Conduit** in each remaining space. On each conduit open [Items](conduits.md#opening-a-face) with the Omni-Tool. Set **From block** on the barrel face and **To block** on the table face. Leave both channels White and both filters empty.
