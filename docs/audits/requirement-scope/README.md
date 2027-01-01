@@ -2,9 +2,9 @@
 
 **Claude | Host: Claude Code cloud session, cloud | Harness: Claude Code**
 
-**Status: proposal for owner review.** Nothing here is active on main. Based on main `2aff8ad0`, with issues and comments as of 2026-12-31 22:18 UTC.
+**Repository guidance approved.** [Zeke authorized integration in #960](https://github.com/zekenaulty/Coppermine/issues/960). The guidance takes effect when it lands on `main`. Zeke is still considering the wording of Lumina’s separate instructions.
 
-Files: this report, [all 308 issues](issues.csv), the [worked example](../../agents/scope-example.md), and proposed edits to [AGENTS.md](../../../AGENTS.md) and [copperline-issue-flow](../../../.agents/skills/copperline-issue-flow/SKILL.md).
+**Audit snapshot.** The findings, checks and open questions below describe main `2aff8ad0` and the issues and comments as of 2026-12-31 22:18 UTC. See [all 308 issues](issues.csv), the [worked example](../../agents/scope-example.md), the [shared principle](../../../AGENTS.md) and the [issue procedure](../../../.agents/skills/copperline-issue-flow/SKILL.md#set-the-scope).
 
 ## Short answer
 
@@ -149,7 +149,7 @@ These are Echo's questions, not owner decisions.
 
 **QA?** No change. Existing guidance already separates directed checks from independent play. #434 and #883 needed that check to run earlier, on the finished screen. That is scheduling, not wording.
 
-**One gap I can't close from here.** Lumina works in ChatGPT Work and has confirmed that AGENTS.md isn't loaded automatically in every conversation there. It is where this matters most. Zeke is adding this to Lumina's own instructions:
+**One gap I can't close from here.** Lumina works in ChatGPT Work and has confirmed that AGENTS.md isn't loaded automatically in every conversation there. Zeke is considering the following wording for Lumina’s separate instructions.
 
 > When you turn an owner decision into an assignment, list the cases the decision covers, the cases this slice takes and the cases still owed, in the same comment. If an engineer names a case you left out, answer whether it is excluded or owed.
 
@@ -214,9 +214,9 @@ Recorded only. I changed no issue and assigned nothing.
 
 ## Decisions
 
-1. **Placement: settled.** The shared principle goes in AGENTS.md and the procedure in the issue skill, as proposed here.
-2. **Lumina's instructions: settled.** Zeke is adding the two sentences directly.
-3. **Who answers "undecided"? Settled.** Lumina resolves omissions within established product intent and brings consequential gameplay decisions to Zeke.
-4. **Merging: not authorized yet.** The proposal stays inactive on its own branch until the owner approves it.
+1. **Placement.** The shared principle belongs in AGENTS.md and the procedure in the existing issue skill.
+2. **Lumina’s separate instructions.** Zeke has yet to decide the wording. The two sentences above remain a suggestion.
+3. **Who answers “undecided”?** Lumina resolves omissions within established product intent and brings consequential gameplay decisions to Zeke.
+4. **Repository integration.** Zeke authorized integrating the guidance before anyone assigns #952. The guidance takes effect on landing. [#960](https://github.com/zekenaulty/Coppermine/issues/960) tracks the activating commit and verification.
 
-If you accept it, look again after about ten sliced assignments. Count how many said what else applied, how many gaps you still found by playing, and whether anyone built something merely named.
+I suggest looking again after about ten sliced assignments. Count how many said what else applied, how many gaps you still found by playing, and whether anyone built something merely named.
