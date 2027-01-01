@@ -323,7 +323,7 @@ The **Cover Tool** hides a conduit inside an ordinary full block. Craft it from 
 
 ## Limits
 
-Routes stay inside loaded chunks and never load them. A search visits at most 256 segments for items and fluids, and 1,024 for redstone. Rotation is not carried yet.
+Routes stay inside loaded chunks and never load them. A search visits at most 256 segments for items and fluids, and 1,024 for redstone. Items and fluids keep the last search until a conduit or a chunk along it changes. Destinations, filters and room are still checked on every pull. Rotation is not carried yet.
 
 See also [precision extraction](precision-extraction.md) for ordered batches and [FE power](fe-power.md) for generators and batteries.
 

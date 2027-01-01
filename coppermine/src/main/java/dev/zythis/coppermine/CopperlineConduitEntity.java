@@ -276,6 +276,8 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
     private int[] cogPhase;
 
     void extracted(ServerLevel server, Direction side, int interval) {
+        // The base pull that armed this turn already set the cog moving until the next one.
+        if (extraTurn) return;
         server.blockEvent(worldPosition, getBlockState().getBlock(), COG_EVENT, interval * 8 + side.ordinal());
     }
 
@@ -419,6 +421,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
 
     void hardwareChanged(ConduitHardware next) {
         hardware = next;
+        fitStages();
         portRevision++;
         // Do not wake neighbors in the middle of a payment or rebuild the live scheduling order.
         if (level instanceof ServerLevel server) server.blockEntityChanged(worldPosition);
@@ -477,7 +480,18 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
             for (var p : routes(ConduitDomain.REDSTONE, d)) if (p.active()) w |= 8;
         }
         work = w;
+        fitStages();
     }
+
+    private void fitStages() {
+        work &= ~32;
+        for (var d : Direction.values()) {
+            var schedule = port(ConduitDomain.ITEM, d).schedule;
+            if (schedule != null && schedule.fit(d, hardware)) work |= 32;
+        }
+    }
+
+    private boolean extraTurn;
 
     /** Extracting faces pull on their own schedule; redstone faces keep their network's channels current. */
     public static void serverTick(Level level, BlockPos pos, BlockState state, CopperlineConduitEntity be) {
@@ -498,10 +512,12 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         boolean items = (be.work & 1) != 0 && Math.floorMod(t, 5) == 0;
         boolean fluids = (be.work & 2) != 0 && Math.floorMod(t, ConduitPort.FLUID_INTERVAL) == 0;
         boolean energy = (be.work & 4) != 0 && Math.floorMod(t, FeNetwork.STEP) == 0;
-        if (!items && !fluids && !energy) return;
+        boolean extra = (be.work & 32) != 0;
+        if (!items && !fluids && !energy && !extra) return;
         for (var side : Direction.values()) {
             if (be.isSideClosed(side) || !sl.hasChunkAt(pos.relative(side))) continue;
             if (items && !be.fitted(side)) be.pull(sl, side, ConduitDomain.ITEM, t);
+            if (extra && !be.fitted(side)) be.extra(sl, side, t);
             if (fluids) be.pull(sl, side, ConduitDomain.FLUID, t);
             if (energy) be.pull(sl, side, ConduitDomain.ENERGY, t);
         }
@@ -526,6 +542,13 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
     private void pull(ServerLevel level, Direction side, ConduitDomain domain, long time) {
         var schedule = port(domain, side).schedule;
         if (schedule != null) schedule.pull(level, this, side, time);
+    }
+
+    private void extra(ServerLevel level, Direction side, long time) {
+        var schedule = port(ConduitDomain.ITEM, side).schedule;
+        if (schedule == null) return;
+        extraTurn = true;
+        try { schedule.extra(level, this, side, time); } finally { extraTurn = false; }
     }
 
     /** Whether a face's redstone control lets it extract now. */
@@ -591,7 +614,9 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
     }
 
     public void enableDomain(ConduitDomain domain) {
-        if (domains.add(domain)) setChanged();
+        if (!domains.add(domain)) return;
+        setChanged();
+        if (level instanceof ServerLevel sl) ConduitRedstone.invalidate(sl);
     }
 
     public EnumSet<ConduitDomain> activeDomains() {
