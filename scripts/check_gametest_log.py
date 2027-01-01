@@ -90,7 +90,9 @@ import production_benchmark as benchmark
 MIN_REQUIRED = 2907
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
-BROKEN = re.compile(r"java\.lang\.OutOfMemoryError|minecraft/ChunkMap\]: Failed to save chunk")
+# ChunkMap, MinecraftServer, IOWorker and EntityStorage each log their own failed chunk writes.
+BROKEN = re.compile(r"java\.lang\.OutOfMemoryError|/ERROR\] \[minecraft/\w+\]: "
+                    r"Failed to (?:save chunk|store chunk|store entity chunk|synchronize chunks)")
 MARKERS = (
     re.compile(r"(\d+) tests are now running at position "),
     re.compile(r"=+ (\d+) GAME TESTS COMPLETE IN "),
