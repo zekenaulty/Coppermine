@@ -101,6 +101,8 @@ public final class WorkshopFaceGameTests {
         h.assertTrue(guide.contains("down arm") && guide.contains(l.at.below().toShortString())
             && guide.contains("up face, rule 1 · send lime #6") && guide.contains("down face, rule 1 · take pink #7")
             && guide.contains("Finished metal barrel"), "ambiguous kiln directions " + guide);
+        h.assertTrue(guide.contains("down arm → Integrated Kiln " + l.at.below().toShortString()
+            + "\ndown face, rule 1 · take pink #7"), "outlet lost its neighbor on the next page");
         var shape = line.shape.getCompound("kiln");
         h.assertTrue(shape.getBoolean("down") && shape.getBoolean("down.down.0"), "legacy or remote key lost");
         line.write(line.nodes.getFirst(), null, false, true, l.state);
@@ -204,6 +206,11 @@ public final class WorkshopFaceGameTests {
             "paused settings lost or opened on reload");
         var outlet = l.collect().read(pipe);
         h.assertTrue(outlet.extractChannel == 6 && !outlet.extract, "missing parked output");
+        var parked = l.read().nodes.getFirst();
+        var detail = WorkshopActions.describeRoute(parked, parked.target().faces().get(2));
+        h.assertTrue(detail.startsWith("Take Iron Ingot from Integrated Kiln")
+            && detail.contains("stored take (off) pink #7 Iron Ingot") && detail.contains("Plan · take pink #7"),
+            "inactive filter presented as a live route " + detail);
         outlet.extractChannel = 8;
         h.assertFalse(l.read().configured(), "edit to secondary rule retained staged credit");
         outlet.extractChannel = 6;
@@ -425,8 +432,14 @@ public final class WorkshopFaceGameTests {
             && first.getString("Faces").contains("south face, rule 1")
             && second.getString("Faces").contains("down face, rule 2")
             && !second.getString("Faces").contains("south face, rule 1"), "repair rows alias the same rule");
+        String detail = second.getString("Faces");
+        h.assertTrue(first.getString("Purpose").startsWith("Take Gold Ingot from Barrel")
+            && second.getString("Purpose").equals("Send Golden Sheet to Barrel")
+            && detail.startsWith("Send Golden Sheet to Barrel (covered)")
+            && detail.contains("custom send light gray #9") && detail.contains("Plan · send orange #2")
+            && detail.contains("Connection · Take ingots"), "wrong direction at repair " + detail);
         var repair = lesson.click(REPAIR, 1, false);
-        h.assertTrue(repair.preview() != null && repair.note().contains("down face, rule 2")
+        h.assertTrue(repair.preview() != null && repair.note().equals(detail) && repair.note().contains("down face, rule 2")
             && !repair.note().contains("south face, rule 1") && send.insertChannel == 8, "wrong repair preview " + repair.note());
         b.player.setGameMode(GameType.SPECTATOR);
         h.assertTrue(lesson.click(REPAIR, 1, true).note().contains("permission") && send.insertChannel == 8,

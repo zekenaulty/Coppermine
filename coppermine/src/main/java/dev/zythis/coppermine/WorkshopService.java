@@ -314,9 +314,9 @@ final class WorkshopService {
         var data = new CompoundTag();
         var target = node.target();
         data.putString("Key", target.key() + (face == null ? "" : "." + face.key()));
-        data.putString("Purpose", target.purpose() + (face == null ? "" :
-            " · " + face.arm().getName() + " → " + face.target().getName() + " #" + (face.rule() + 1)));
-        data.putString("Destination", target.destination());
+        data.putString("Purpose", WorkshopActions.purpose(node, face));
+        data.putString("Destination", face == null ? target.destination() :
+            face.arm().getName() + " arm · " + face.target().getName() + " face, rule " + (face.rule() + 1));
         data.putString("Faces", WorkshopActions.describeRoute(node, face));
         String state = node.state();
         if (face != null && !node.missing()) {

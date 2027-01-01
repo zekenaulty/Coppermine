@@ -6,7 +6,6 @@ import static dev.zythis.coppermine.ConduitDomain.ITEM;
 import dev.zythis.coppermine.BuildingSession.Action;
 import dev.zythis.coppermine.WorkshopConnections.Node;
 import dev.zythis.coppermine.WorkshopRoutes.Face;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
@@ -116,26 +115,36 @@ final class WorkshopActions {
         return describeRoute(node, single, false);
     }
 
+    private static String neighbor(Node node, Face face) {
+        var pipe = node.pipe();
+        var at = node.target().pos().relative(face.arm());
+        if (pipe == null || !node.actual().contains(face.key()) || !pipe.getLevel().hasChunkAt(at)) return "neighbor";
+        return pipe.getLevel().getBlockState(at).getBlock().getName().getString();
+    }
+
+    // A connection can take ingredients and return products. Only name the flow of this rule.
+    static String purpose(Node node, Face face) {
+        if (face == null) return node.target().purpose();
+        var block = neighbor(node, face);
+        var port = face.settings();
+        if (!port.active()) return "Park rule at " + block;
+        String take = port.extract ? "Take" + samples(port.extractFilter) + " from " + block : "";
+        String send = port.insert ? "Send" + samples(port.insertFilter) + " to " + block : "";
+        return take.isEmpty() ? send : send.isEmpty() ? take : take + " · " + send;
+    }
+
     private static String describeRoute(Node node, Face single, boolean preserve) {
         boolean mixer = node.target().key().startsWith("mix.") || node.target().key().startsWith("saw.");
-        var text = new StringBuilder(node.target().purpose()).append(" → ").append(node.target().destination());
+        var text = new StringBuilder(purpose(node, single));
+        if (single == null) text.append(" → ").append(node.target().destination());
         var pipe = node.pipe();
         if (pipe != null && (pipe.cover() != null || pipe.facade() != null)) text.append(" (covered)");
-        Direction previous = null;
         for (var face : node.target().faces()) {
             if (single != null && face != single) continue;
-            if (previous != face.arm()) {
-                previous = face.arm();
-                var at = node.target().pos().relative(face.arm());
-                text.append("\n").append(face.arm().getName()).append(" arm → ");
-                if (pipe != null && node.actual().contains(face.key()) && pipe.getLevel().hasChunkAt(at))
-                    text.append(pipe.getLevel().getBlockState(at).getBlock().getName().getString()).append(" ");
-                text.append(at.toShortString()).append("\n");
-            } else {
-                // On a later page the preceding neighbor may be out of view.
-                text.append("\n").append(face.arm().getName()).append(" arm → ");
-            }
-            text.append(face.target().getName()).append(" face, rule ").append(face.rule() + 1).append(" · ");
+            // Repeat the neighbor on each rule. The preceding rule may be on another page.
+            text.append("\n").append(face.arm().getName()).append(" arm → ").append(neighbor(node, face))
+                .append(" ").append(node.target().pos().relative(face.arm()).toShortString()).append("\n")
+                .append(face.target().getName()).append(" face, rule ").append(face.rule() + 1).append(" · ");
             if (pipe != null) {
                 var current = face.read(pipe);
                 var registry = pipe.getLevel().registryAccess();
@@ -144,12 +153,15 @@ final class WorkshopActions {
                         text.append("keep ").append(settings(current));
                         continue;
                     }
-                    if (!current.isDefault(registry))
-                        text.append(mixer ? "now " : "custom ").append(settings(current)).append(" → ");
+                    if (single != null || !current.isDefault(registry))
+                        text.append(mixer || current.isDefault(registry) ? "now " : "custom ").append(settings(current))
+                            .append(single == null ? " → " : "\nPlan · ");
                 }
             }
             text.append(settings(face.settings()));
         }
+        if (single != null) text.append("\nConnection · ").append(node.target().purpose())
+            .append(" → ").append(node.target().destination());
         if (single == null && !node.shafts().isEmpty()) text.append("\nLink shafts ").append(node.shafts()).append(".");
         return text.toString().strip();
     }
@@ -163,7 +175,8 @@ final class WorkshopActions {
                 || !batch.equals(ConduitPrecision.OFF) || port.speed != ConduitPort.defaultSpeed(ITEM)
                 || port.control != ConduitPort.Control.WITHOUT_SIGNAL || port.signalChannel >= 0
                 || !port.roundRobin || port.selfFeed) {
-            text.append(port.extract ? "take " : " stored take ").append(channel(port.extractChannel));
+            if (!text.isEmpty()) text.append("\n");
+            text.append(port.extract ? "take " : "stored take (off) ").append(channel(port.extractChannel));
             var filter = port.extractFilter;
             if (ratio) {
                 text.append(filter.deny ? " except" : " recipe");
@@ -189,7 +202,8 @@ final class WorkshopActions {
             if (port.selfFeed) text.append(" · self feed");
         }
         if (port.insert || !port.insertFilter.isDefault() || port.insertChannel != 0 || port.priority != 0) {
-            text.append(port.insert ? " send " : " stored send ").append(channel(port.insertChannel)).append(samples(port.insertFilter));
+            if (!text.isEmpty()) text.append("\n");
+            text.append(port.insert ? "send " : "stored send (off) ").append(channel(port.insertChannel)).append(samples(port.insertFilter));
             if (port.insertFilter.matchComponents) text.append(" · match components");
             if (port.insert || port.priority != 0) text.append(" priority ").append(port.priority);
         }

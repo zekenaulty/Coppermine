@@ -49,11 +49,13 @@ The kiln fixture places a test-authored line at local (−1, 8, 6) on an east-fa
 
 ## What Service shows
 
+[The earlier review](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8289275340) caught a misleading direction. The return rule inherited the whole connection’s “Take ingots” heading. On `2eecdacb` the new heading and outlet context assertions both failed. Repair now leads with the planned action, identifies stored filters as off, and uses the same detail for review and confirmation. The server checks cover both the Take and Send rules.
+
 The disposable client replayed server menus from the two fixtures above. A temporary server hook called `WorkshopService.open` before the first paste, after the channel change and with an extra rule active, saving each returned tag. A temporary client hook passed those tags to the normal `WorkshopServiceScreen` on an isolated title screen. McBotty selected Connections or Repair and paged through the details at 1280 × 720, GUI scales 2 and 3. This checks layout and navigation. No paste, confirmation, locator or network request was driven from that client.
 
 | View | Check |
 |---|---|
-| Covered kiln, compact [first page](kiln-1.png) and [second page](kiln-2.png) | One connection lists the feed, both faces of the same kiln below and the finished barrel. |
+| Covered kiln, compact [first page](kiln-1.png) and [second page](kiln-2.png) | One connection lists the feed, both faces of the same kiln below and the finished barrel. The outlet repeats the kiln name on page two. |
 | [Port map guidance](guidance.png) | Configure block and its compact label Faces both appear. |
-| [Ordinary repair](repair.png) and [compact repair](repair-compact.png) | Repair selects rule 2 on the Down face. The wrong channel and the intended channel are both visible. |
+| [Ordinary repair](repair.png) and [compact repair](repair-compact.png) | The heading names Golden Sheet and the receiving barrel. Down face rule 2 shows light gray #9 and proposed orange #2. The [whole connection](connection.png) is labeled separately. |
 | [Extra rule](conflict.png) | The screen identifies rule 3, keeps the neighbor visible and disables the repair. |
