@@ -169,6 +169,16 @@ public final class WaterMillPlan {
                 : swap != null && starterCrank(lot, pos, state, swap.name()) ? "swap" : "blocked");
             String need = fullBill ? cell.label(false) : cell.guide(level, pos);
             var fit = upgrade == null ? null : upgrade.drives().at(lot, pos);
+            if (!fullBill && upgrade != null && !row.getString("State").equals("keep")) {
+                String issue = upgrade.drives().creditIssue(lot, pos);
+                if (!issue.isEmpty()) {
+                    row.putString("State", "blocked");
+                    row.putString("Need", issue);
+                    row.putString("Have", state.getBlock().getDescriptionId());
+                    report.add(row);
+                    continue;
+                }
+            }
             if (fit != null && !fullBill) {
                 need = fit.guide(lot);
                 if (fit.swap(level, lot)) {

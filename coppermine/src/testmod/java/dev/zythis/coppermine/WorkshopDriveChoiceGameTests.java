@@ -15,6 +15,8 @@ import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.gametest.framework.GameTest;
@@ -119,7 +121,57 @@ public final class WorkshopDriveChoiceGameTests {
             h.assertFalse(fit.swap(level, lot) || fallback.equals(selected.selection().keep(level, lot, hall())),
                 "changed part still replaceable or accepted for a stale Keep");
             h.assertTrue(WorkshopDriveChoices.quote(level, lot, hall(), "CKH") == null, "downgrade offered");
+            checkCredits(yard, remaining);
+            checkRecovery(yard);
         }).thenSucceed();
+    }
+
+    private static void checkCredits(SawmillStockGameTests.Yard yard, WorkshopDriveChoices remaining) {
+        var h = yard.h;
+        var level = yard.level;
+        var lot = yard.lot;
+        var hub = lot.local(5, 2, 2);
+        // A credited hub can go missing between quoting and a Builder resuming after reload.
+        var saved = new CompoundTag();
+        WorkshopDriveChoices.quote(level, lot, hall(), "KFC").selection().save(saved);
+        var retune = WorkshopDriveChoices.read(hall(), saved.copy(), false);
+        var retained = new CompoundTag();
+        remaining.save(retained);
+        var keepAgain = WorkshopDriveChoices.read(hall(), retained.copy(), false);
+        var position = lot.local(0, 1, 8);
+        level.removeBlock(position, false);
+        level.removeBlock(hub, false);
+        var free = row(WaterMillPlan.survey(level, lot, retune.apply(hall())), 0, 8);
+        var keepBill = WaterMillPlan.survey(level, lot, keepAgain.apply(hall()));
+        var back = row(keepBill, 5, 2);
+        var other = row(keepBill, 0, 8);
+        var tune = retune.at(lot, position);
+        h.assertTrue(!tune.installable(level, lot) && List.of(free, back, other).stream()
+            .allMatch(r -> r.getString("State").equals("blocked") && !r.contains("Item")),
+            "lost credit after reload · install=" + tune.installable(level, lot) + " free=" + free.getString("Item")
+                + " recovered=" + back.getString("Item") + " keep=" + other.getString("Item"));
+        h.assertTrue(row(keepBill, -2, 6).contains("Item"), "lost the separately ordered Artisan motor");
+    }
+
+    private static void checkRecovery(SawmillStockGameTests.Yard yard) {
+        var h = yard.h;
+        var level = yard.level;
+        var lot = yard.lot;
+        // Return the actual item that occupied the socket, including its name and gearing.
+        var socket = lot.local(-2, 1, 6);
+        var old = new ItemStack(WaterMillContent.ADVANCED_COMPACT.get());
+        old.set(DataComponents.CUSTOM_NAME, Component.literal("Grove"));
+        old.set(MillGearing.OUTPUT_RPM.get(), 128);
+        old.set(MillGearing.REVERSED.get(), true);
+        level.setBlockAndUpdate(socket, WaterMillContent.ADVANCED_COMPACT.get().defaultBlockState()
+            .setValue(BlockStateProperties.HORIZONTAL_AXIS, Direction.Axis.X));
+        var mill = (CompactWaterMillEntity) level.getBlockEntity(socket);
+        mill.applyComponentsFromItemStack(old);
+        var quoted = WorkshopDriveChoices.quote(level, lot, hall(), "KCH").selection().at(lot, socket);
+        var backPart = quoted.recovered(level, lot);
+        h.assertTrue(quoted.swap(level, lot) && backPart.getCount() == 1
+            && ItemStack.isSameItemSameComponents(old, backPart), "lost components · actual "
+                + backPart.getComponentsPatch() + " carried " + mill.collectComponents());
     }
 
     private static CompoundTag preview(SawmillStockGameTests.Yard yard) {
