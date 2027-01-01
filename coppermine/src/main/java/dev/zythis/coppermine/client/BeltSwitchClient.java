@@ -18,6 +18,7 @@ import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -58,6 +59,10 @@ public final class BeltSwitchClient {
     /** This slot is part of the bag the belt is covering. */
     public static boolean covers(AbstractContainerScreen<?> s, Slot slot) {
         return belt && s == screen && !bag.isEmpty() && slot.index >= 0 && bag.contains(slot);
+    }
+    /** The belt is showing, so a click that searches every slot by itself would reach the hidden bag. */
+    public static boolean searches(AbstractContainerScreen<?> s, ClickType type) {
+        return belt && s == screen && !bag.isEmpty() && (type == ClickType.PICKUP_ALL || type == ClickType.QUICK_MOVE);
     }
     static int width() { var font = Minecraft.getInstance().font; return font.width(name(font, false)) + font.width(name(font, true)) + 9; }
     private static String name(Font font, boolean beltSide) {

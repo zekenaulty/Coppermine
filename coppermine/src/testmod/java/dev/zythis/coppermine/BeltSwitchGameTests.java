@@ -233,6 +233,18 @@ public final class BeltSwitchGameTests {
         var bar = player.containerMenu.slots.stream().filter(s -> s.container == player.getInventory() && s.getContainerSlot() == 0).findFirst().orElseThrow();
         click(player, Gesture.FETCH, 0, bar.index, ItemStack.EMPTY);
         h.assertTrue(inBelt(player, DIRT) == 12 && player.getInventory().isEmpty(), "A hotbar stack goes to the side that is showing");
+        // So does one with the 27 main slots full, whether or not the hotbar has a gap.
+        for (boolean gap : new boolean[]{false, true}) {
+            fill(player);
+            wear(player, 2);
+            player.getInventory().setItem(0, DIRT.copyWithCount(12));
+            if (gap) player.getInventory().setItem(4, ItemStack.EMPTY);
+            int others = inBag(player, new ItemStack(Items.TUFF));
+            click(player, Gesture.FETCH, 0, bar.index, ItemStack.EMPTY);
+            h.assertTrue(inBelt(player, DIRT) == 12 && inBag(player, DIRT) == 0 && inBag(player, new ItemStack(Items.TUFF)) == others,
+                "A hotbar stack reaches the belt past a full bag, hotbar gap " + gap);
+        }
+        player.getInventory().clearContent();
         var bagSlot = BeltSwitch.bag(player.containerMenu, player).getFirst();
         player.getInventory().setItem(9, DIRT.copyWithCount(3));
         h.assertTrue(!click(player, Gesture.FETCH, 0, bagSlot.index, ItemStack.EMPTY) && inBag(player, DIRT) == 3, "The hidden bag can't be clicked");

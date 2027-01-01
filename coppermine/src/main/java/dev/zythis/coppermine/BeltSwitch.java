@@ -179,9 +179,11 @@ public final class BeltSwitch {
         var inventory = player.getInventory();
         boolean own = slot.container == inventory;
         if (!slot.isActive() || !slot.hasItem() || own && slot.getContainerSlot() >= 9) return false;
-        // A full bag would refuse output that the belt has room for, so set one stack aside while the machine delivers.
+        // A full bag would refuse what the belt has room for, so set one stack aside during the click. A hotbar stack
+        // can only go to the main slots, so an empty hotbar slot is no help to it.
         int at = MAIN - 1;
-        boolean lend = !own && inventory.getFreeSlot() < 0 && room(player, belt, slot.getItem());
+        boolean full = inventory.items.subList(own ? 9 : 0, MAIN).stream().noneMatch(ItemStack::isEmpty);
+        boolean lend = full && room(player, belt, slot.getItem());
         var held = lend ? inventory.items.set(at, ItemStack.EMPTY) : ItemStack.EMPTY;
         var before = snapshot(inventory);
         try { menu.clicked(index, 0, ClickType.QUICK_MOVE, player); }
