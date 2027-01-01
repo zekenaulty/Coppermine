@@ -48,6 +48,12 @@ public final class JeiGuidance {
         if (!path.equals(WorksCredit.PRESSING)) {
             lines.add(text("route", Component.keybind("key.ftbquests.quests"), text("book." + key))
                     .withStyle(ChatFormatting.AQUA));
+            // These cards are hidden behind earlier tasks. The task reveals the page, not the recipe.
+            if (path.equals(HydraulicCommission.GEARED) || path.equals(HydraulicCommission.HEAVY) || path.equals(GearTrain.LESSON)) {
+                lines.add(text("wheel_page").withStyle(ChatFormatting.YELLOW));
+            } else if (path.equals(Copperline.RETURN_FREIGHT)) {
+                lines.add(text("return_page").withStyle(ChatFormatting.YELLOW));
+            }
         }
     }
 

@@ -77,7 +77,7 @@ public final class IntegrationJEI implements IModPlugin {
             return player != null && player.containerMenu instanceof ProjectTableMenu table ? table.mastery() : null;
         }
         @Override public void getTooltip(ITooltipBuilder tooltip, IntegrationPlan plan, IRecipeSlotsView slots, double x, double y) {
-            if (y < 78) return;
+            if (y < 77) return;
             var known = knowledge();
             JeiHelpTooltip.add(tooltip, JeiGuidance.instructions(JeiGuidance.steps(plan, known), known != null));
             JeiHelpTooltip.add(tooltip, plan.assemblyHints());
@@ -86,7 +86,7 @@ public final class IntegrationJEI implements IModPlugin {
             var font=Minecraft.getInstance().font;
             gg.drawString(font,Component.translatable("integration.coppermine.workbench"),5,3,0xff3a3026,false);
             arrow.draw(gg,75,39);
-            int y=81;
+            int y=77;
             var lines=new java.util.ArrayList<Component>();
             if (!plan.requires().isEmpty()) {
                 var known = knowledge();
@@ -102,7 +102,7 @@ public final class IntegrationJEI implements IModPlugin {
                 if (y + font.lineHeight > getHeight()) break;
                 var label = font.width(text) <= getWidth() - 10 ? text : JeiGuidance.text("details");
                 gg.drawString(font, label, 5, y, 0xff3a3026, false);
-                y += 11;
+                y += 10;
             }
         }
     }
