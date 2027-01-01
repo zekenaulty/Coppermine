@@ -51,9 +51,11 @@ public final class WorkshopSpecialistGameTests {
             counts.merge(c.getString(c.contains("LocalKey") ? "LocalKey" : "ItemKey"), 1, Integer::sum);
         }
         h.assertTrue(counts.getOrDefault(Blocks.DEEPSLATE_BRICKS.getDescriptionId(), 0) == 6
-            && counts.getOrDefault(Blocks.DEEPSLATE_TILES.getDescriptionId(), 0) == 30
             && counts.getOrDefault(Blocks.GLOWSTONE.getDescriptionId(), 0) == 2
-            && counts.getOrDefault(Blocks.IRON_BARS.getDescriptionId(), 0) == 2, "island gable bill " + counts);
+            && counts.getOrDefault(Blocks.GLASS.getDescriptionId(), 0) == 6
+            && counts.getOrDefault(Blocks.BARREL.getDescriptionId(), 0) == 4
+            && counts.getOrDefault(SolarThermalContent.CONDUIT.get().getDescriptionId(), 0) == 7,
+            "twin gable bill " + counts);
         var pair = VillageBlueprint.DEPOT.reward.get();
         h.assertTrue(VillageCommissions.parcelLabel(pair).startsWith("2 × "), "offer hides second funnel");
         h.assertTrue(pair.is(PrecisionContent.FUNNEL_ITEM.get()) && pair.getCount() == 2, "depot must supply a complete pair");

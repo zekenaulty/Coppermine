@@ -5,6 +5,7 @@ import dev.zythis.coppermine.BuildingSession.Action;
 import dev.zythis.coppermine.DirectMillGameTests.Build;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
@@ -76,9 +77,14 @@ public final class PrivateWorkshopGameTests {
         b.h.assertTrue(problem.isEmpty(), b.family + " " + b.end + " " + problem);
     }
 
+    private static BlockPos extraPaving(Build b, WorkshopLot lot) {
+        // From II the forge floor occupies depths 0–3. Keep the marker-only tile just behind it.
+        return lot.local(-2, 0, b.family == VillageBlueprint.PRESS_HOUSE && b.end >= 2 ? 4 : 1);
+    }
+
     private static void customize(Build b, WorkshopLot lot, boolean source) {
         b.level.setBlockAndUpdate(lot.local(0, 0, 1), Blocks.COPPER_BLOCK.defaultBlockState());
-        b.level.setBlockAndUpdate(lot.local(-2, 0, 1), Blocks.RED_TERRACOTTA.defaultBlockState());
+        b.level.setBlockAndUpdate(extraPaving(b, lot), Blocks.RED_TERRACOTTA.defaultBlockState());
         var pipe = lot.local(3, 0, 1);
         b.level.setBlockAndUpdate(pipe, SolarThermalContent.CONDUIT.get().defaultBlockState());
         if (b.mill() && b.end == 5) b.configureMill(lot, 4);
@@ -124,7 +130,7 @@ public final class PrivateWorkshopGameTests {
         var auto = request(p, view, Action.DESIGN, 0);
         h.assertTrue(auto.contains("Drawing") && !auto.getList("Bill", 8).toString().contains("Red Terracotta"),
             "automatic footprint " + auto.getString("Note"));
-        var paving = b.first.local(-2, 0, 1);
+        var paving = extraPaving(b, b.first);
         b.level.setBlockAndUpdate(paving, Blocks.BARREL.defaultBlockState());
         h.assertTrue(WorkshopCapture.inspect(p, first, true).issue().contains("Exclude"), "included extra storage");
         b.level.setBlockAndUpdate(paving, Blocks.RED_TERRACOTTA.defaultBlockState());
@@ -210,8 +216,14 @@ public final class PrivateWorkshopGameTests {
             b.h.assertTrue(cell.matches(b.level, pos), "expected " + cell.sample() + " at " + cell.offset()
                 + ", found " + b.level.getBlockState(pos));
         }
-        Blueprints.refresh(b.player, plot);
         var id = b.ticket.getUUID("BuildingId");
+        if (b.family == VillageBlueprint.PRESS_HOUSE && b.end >= 2) {
+            Blueprints.refresh(b.player, plot);
+            b.h.assertTrue(Blueprints.occupied(ledger) && CompletedBuilding.find(b.level, id) == null,
+                "registered a private press before setup");
+            PressingHouseGameTests.commission(b.h, b.player, id);
+        }
+        Blueprints.refresh(b.player, plot);
         var copy = CompletedBuilding.find(b.level, id);
         b.h.assertTrue(copy != null && copy.family() == b.family && copy.stage() == b.end
             && copy.branch().equals(b.original.getString("Branch")) && copy.lot().equals(b.other)

@@ -51,7 +51,10 @@ public final class WorkshopTierGameTests {
                     }
                     for (var old : previous.oriented(face)) {
                         if (old.clearance() || tier == 2 && old.offset().equals(lot.drive(family))) continue;
-                        h.assertTrue(old.equals(cells.get(old.offset())), "would rebuild " + id + " at " + old.offset());
+                        var next = cells.get(old.offset());
+                        boolean retained = old.equals(next) || family == VillageBlueprint.PRESS_HOUSE
+                            && PressingHouseGameTests.keepsSurface(h, lot, tier, old, next);
+                        h.assertTrue(retained, "would rebuild " + id + " at " + old.offset());
                     }
                     h.assertTrue(!plan.proofs().isEmpty() && !WorkshopInstructions.steps(plan).isEmpty(), "incomplete plan " + id);
                     for (var proof : plan.proofs())
