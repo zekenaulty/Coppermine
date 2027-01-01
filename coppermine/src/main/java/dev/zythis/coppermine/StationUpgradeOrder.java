@@ -20,9 +20,6 @@ import static dev.zythis.coppermine.ConduitHardwareEdit.Verdict;
 
 /** One placed station's order. The menu owns the transaction. No queue survives closing that menu. */
 public final class StationUpgradeOrder {
-    // Leave both ends closed until the shared installation and recovery paths are ready.
-    public static boolean enabled() { return false; }
-
     public enum Operation { SURVEY, INSTALL, RECOVER, CONFIRM, STOP }
     public enum State {
         LIST, QUOTE, WORKING, BUSY, STOPPED, CHANGED, UNCHANGED, STALE, DENIED, INELIGIBLE, UNAVAILABLE,
@@ -55,7 +52,8 @@ public final class StationUpgradeOrder {
         }
 
         public boolean eligible(boolean install) {
-            return ordinary && (install ? active && tier < ConduitHardware.MAX : tier > 0);
+            // Only item extraction has stage service. Parts fitted elsewhere by older trials can still come back.
+            return ordinary && (install ? domain == ConduitDomain.ITEM && active && tier < ConduitHardware.MAX : tier > 0);
         }
     }
 
@@ -139,7 +137,7 @@ public final class StationUpgradeOrder {
 
         static void handle(Request request, IPayloadContext ctx) {
             ctx.enqueueWork(() -> {
-                if (!enabled() || !(ctx.player() instanceof ServerPlayer actor)
+                if (!(ctx.player() instanceof ServerPlayer actor)
                         || !(actor.containerMenu instanceof ProjectTableMenu menu) || menu.containerId != request.menuId)
                     return;
                 var response = menu.order.accept(actor, menu, request, StationExplorer.tracked(actor));

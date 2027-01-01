@@ -183,7 +183,7 @@ public final class ConduitHardwareEditGameTests {
         r.node.portsChanged();
         var reading = inspect(r.owner, r.node, water);
         var quote = offer(r.owner, r.owner.containerMenu, r.node, water, INSTALL, (a, m, n, k) -> k.equals(water));
-        h.assertTrue(reading.configured() && !reading.usable() && quote.verdict() == UNAVAILABLE
+        h.assertTrue(reading.configured() && !reading.usable() && quote.verdict() == INELIGIBLE
                 && quote.preview() == null && r.balance() == 1 && r.node.hardware().installed().isEmpty(), "sold a water pump");
         r.install();
         h.succeed();

@@ -84,8 +84,8 @@ import production_benchmark as benchmark
 # #638 adds five kept-route and seven extraction stage checks.
 # #971 covers Wash setup, covered connections and site identity, access, split, firing, recovery, delivery and drives.
 # #971 adds four Service and five scheduled, hopper and external Assay controls.
-# #971 adds 139 Builder construction, refusal, upgrade, raised, private and Crushing House cases.
-MIN_REQUIRED = 2884
+# #971 adds 141 Builder construction, refusal, upgrade, raised, private and Crushing House cases.
+MIN_REQUIRED = 2890
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
