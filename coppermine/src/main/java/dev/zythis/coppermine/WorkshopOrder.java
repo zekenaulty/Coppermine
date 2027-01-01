@@ -1,5 +1,6 @@
 package dev.zythis.coppermine;
 
+import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
@@ -47,8 +48,9 @@ final class WorkshopOrder {
                 if (!result.isEmpty() && !ItemStack.isSameItemSameComponents(current, result))
                     change = "Set Basin recipe to " + result.getHoverName().getString() +
                         (current.isEmpty() ? "." : " in place of " + current.getHoverName().getString() + ".");
-                if (result.is(Items.NETHERRACK) && !WorkshopHeat.below(level, at).isAtLeast(HeatLevel.KINDLED))
-                    heat = "Supply Kindled heat under the Basin for Netherrack.";
+                if ((result.is(Items.NETHERRACK) || result.is(AllItems.BRASS_INGOT.get()))
+                        && !WorkshopHeat.below(level, at).isAtLeast(HeatLevel.KINDLED))
+                    heat = "Supply Kindled heat under the Basin for " + result.getHoverName().getString() + ".";
             } else if (station instanceof ProjectTableEntity desk) {
                 table = desk;
                 input = Face.fromWorld(desk.front(), lot.forward());

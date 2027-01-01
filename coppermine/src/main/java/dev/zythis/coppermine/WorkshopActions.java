@@ -41,8 +41,12 @@ final class WorkshopActions {
             var node = selected.node;
             if (node.ready() && change.action == PASTE) return new Result("This connection is already set.");
             if (!setup.order.busy.isEmpty()) return new Result(setup.order.busy);
-            if (!confirmed && (node.state().equals("changed") || change.action == REPAIR || !setup.order.change.isEmpty()))
-                return new Result(describe(node, selected.arm) + (setup.trained() ? "" : " " + setup.order.change), change);
+            if (!confirmed && (node.state().equals("changed") || change.action == REPAIR || !setup.order.change.isEmpty())) {
+                String recipe = setup.trained() ? "" : setup.order.change;
+                if (!recipe.isEmpty() && setup.site.plan().family() == VillageBlueprint.MIX_HOUSE)
+                    recipe = "On the last paste · " + recipe;
+                return new Result(describe(node, selected.arm) + (recipe.isEmpty() ? "" : " " + recipe), change);
+            }
             nodeWrite(player, setup, selected);
         } else if (change.action == JOB || change.action == RESTORE) {
             if (!setup.trained()) return new Result("Finish the new connections individually first.");
@@ -103,6 +107,7 @@ final class WorkshopActions {
     }
 
     static String describe(Node node, Direction arm) {
+        boolean mixer = node.target().key().startsWith("mix.");
         var text = new StringBuilder(node.target().purpose()).append(" · ");
         for (var face : node.target().faces()) {
             if (arm != null && face.arm() != arm) continue;
@@ -110,15 +115,16 @@ final class WorkshopActions {
             if (node.pipe() != null) {
                 var current = node.pipe().port(ITEM, face.arm());
                 if (!current.save(node.pipe().getLevel().registryAccess()).equals(face.settings().save(node.pipe().getLevel().registryAccess())))
-                    text.append("custom ").append(settings(current)).append(" → ");
+                    text.append(mixer ? "now " : "custom ").append(settings(current, mixer)).append(" → ");
             }
-            text.append(settings(face.settings())).append(". ");
+            text.append(settings(face.settings(), mixer)).append(". ");
         }
         if (arm == null && !node.shafts().isEmpty()) text.append("Link shafts ").append(node.shafts()).append(".");
         return text.toString().strip();
     }
 
-    private static String settings(ConduitPort port) {
+    private static String settings(ConduitPort port, boolean mixer) {
+        if (mixer) return mixingSettings(port);
         var text = new StringBuilder();
         if (port.extract) text.append("take ").append(channel(port.extractChannel)).append(samples(port.extractFilter))
             .append(" ").append(ConduitPort.ITEM_RATES[port.speed]).append("/s ").append(port.control.label());
@@ -130,6 +136,48 @@ final class WorkshopActions {
         if (!port.precision().equals(ConduitPrecision.OFF)) text.append(" ").append(port.precision().mode())
             .append(" ").append(port.precision().counts()).append(" batch ").append(port.precision().amount())
             .append(" cap ").append(port.precision().cap());
+        return text.toString().strip();
+    }
+
+    private static String mixingSettings(ConduitPort port) {
+        var text = new StringBuilder();
+        var batch = port.precision();
+        boolean ratio = batch.mode() == ConduitPrecision.Mode.RECIPE_RATIO;
+        if (!port.insert && !port.extract) text.append("parked");
+        if (port.extract || !port.extractFilter.isDefault() || port.extractChannel != 0
+                || !batch.equals(ConduitPrecision.OFF) || port.speed != ConduitPort.defaultSpeed(ITEM)
+                || port.control != ConduitPort.Control.WITHOUT_SIGNAL || port.signalChannel >= 0
+                || !port.roundRobin || port.selfFeed) {
+            text.append(port.extract ? "take " : " stored take ").append(channel(port.extractChannel));
+            var filter = port.extractFilter;
+            if (ratio) {
+                text.append(filter.deny ? " except" : " recipe");
+                var parts = new java.util.ArrayList<String>();
+                for (int i = 0; i < filter.items.length; i++) {
+                    var sample = filter.items[i];
+                    if (!sample.isEmpty()) parts.add(batch.count(i) + " × " + sample.getHoverName().getString()
+                        + (filter.limit ? " (keep " + sample.getCount() + ")" : ""));
+                }
+                text.append(" ").append(parts.isEmpty() ? "no samples" : String.join(", ", parts))
+                    .append(batch.waitForBatch() ? " · Wait for all" : " · Stream parts");
+            } else {
+                text.append(samples(filter));
+                if (batch.mode() != ConduitPrecision.Mode.OFF)
+                    text.append(" ").append(batch.mode()).append(" batch ").append(batch.amount());
+            }
+            if (filter.matchComponents) text.append(" · match components");
+            if (batch.cap() > 0) text.append(" · cap ").append(batch.cap());
+            if (batch.pulse()) text.append(" · pulse");
+            text.append(" · ").append(ConduitPort.ITEM_RATES[port.speed]).append("/s ").append(port.control.label());
+            if (port.signalChannel >= 0) text.append(" on ").append(channel(port.signalChannel));
+            if (!port.roundRobin) text.append(" · round robin off");
+            if (port.selfFeed) text.append(" · self feed");
+        }
+        if (port.insert || !port.insertFilter.isDefault() || port.insertChannel != 0 || port.priority != 0) {
+            text.append(port.insert ? " send " : " stored send ").append(channel(port.insertChannel)).append(samples(port.insertFilter));
+            if (port.insertFilter.matchComponents) text.append(" · match components");
+            if (port.priority != 0) text.append(" priority ").append(port.priority);
+        }
         return text.toString().strip();
     }
 

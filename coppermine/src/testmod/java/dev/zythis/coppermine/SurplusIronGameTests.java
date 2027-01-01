@@ -70,7 +70,9 @@ public final class SurplusIronGameTests {
                 && ItemStack.matches(mix.getRollableResults().getFirst().getStack(), new ItemStack(alloy)), "alloy recipe changed");
             // Finished houses with new outlet samples. Neither sample supplies a real item.
             filter(source, IRON_NUGGET);
-            filter(destination, alloy);
+            // A custom, streamed recipe keeps the original loose andesite supply in the Basin.
+            stream(3, PressingHouseJobs.samples(ANDESITE, IRON_NUGGET));
+            stream(1, PressingHouseJobs.samples(alloy));
             basin = (BasinBlockEntity) level.getBlockEntity(destination.local(1, 1, 2));
             depot = (DepotBlockEntity) level.getBlockEntity(source.local(1, 1, 2));
             // Zinc would also make alloy. It must stay in the first slot through both batches.
@@ -82,6 +84,14 @@ public final class SurplusIronGameTests {
                 }
                 if (protectedStock) h.assertTrue(barrel(9).countItem(IRON_NUGGET) >= 1, "lost reserve");
             });
+        }
+
+        void stream(int depth, java.util.List<ItemStack> samples) {
+            var none = java.util.List.<ItemStack>of();
+            var faces = java.util.List.of(PressingHouseJobs.face(Direction.NORTH, depth, samples, 0, none),
+                PressingHouseJobs.face(Direction.SOUTH, 0, none, depth, samples));
+            PressingHouseGameTests.configure(level, new WorkshopRoutes.Target("custom",
+                destination.local(1, 1, depth), "", "", faces));
         }
 
         void ready() {
@@ -142,9 +152,8 @@ public final class SurplusIronGameTests {
             h.assertTrue(barrel(4).isEmpty() && inputs.equals(made == 2 ? Map.of() : Map.of(ANDESITE, 2 - made))
                 && basin.getOutputInventory().isEmpty(), "unexpected Basin stock " + inputs);
             h.assertTrue(barrel(0).countItem(alloy) == made && total(barrel(0)) == made, "waiting for " + made + " alloy");
-            for (var lot : new WorkshopLot[] {source, destination}) {
-                h.assertTrue(funnel(lot, 1).buffered() == 0 && funnel(lot, 3).buffered() == 0, "material in transit");
-            }
+            h.assertTrue(funnel(source, 1).buffered() == 0 && funnel(source, 3).buffered() == 0
+                && MixingOrderGameTests.idle(h, destination), "material in transit");
             protectedStock = reserve == 1;
             LogUtils.getLogger().info("Surplus iron at {} reserve {}, zinc 1, Basin andesite {}, alloy {}, player iron {}",
                 h.getTick(), reserve, 2 - made, made, player.getInventory().countItem(IRON_NUGGET));

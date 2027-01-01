@@ -6,6 +6,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.function.ObjIntConsumer;
+import net.minecraft.world.item.Item;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -78,6 +80,11 @@ final class ConduitObservation {
             counters = sources.stream().map(source -> new Counter(source, receiver, now)).toList();
         }
 
+        // Internal, synchronous recipe boundary only. The aggregate UI still reads whole ticks.
+        void onAccepted(ObjIntConsumer<Item> listener) {
+            for (var counter : counters) counter.listener = listener;
+        }
+
         /** Only report whole ticks, even if the caller runs after some conduits and before others. */
         Reading read(ServerLevel level) {
             if (level == null || owner.get() != level) return null;
@@ -124,6 +131,7 @@ final class ConduitObservation {
         final long opened;
         long last;
         Flow prior;
+        ObjIntConsumer<Item> listener;
         int pulses, signalBlocked, deferred, unavailable, empty, excluded, noRoute, limit, offered,
                 attempted, accepted, elsewhere, fullPulses, receiverExcluded, refused;
 
@@ -183,13 +191,20 @@ final class ConduitObservation {
         }
 
         void offer(ConduitRoutes.Receiver receiver, int room, int simulated, int moved) {
+            offer(receiver, room, simulated, moved, null);
+        }
+
+        void offer(ConduitRoutes.Receiver receiver, int room, int simulated, int moved, Item item) {
             for (var c : counters) {
                 if (c.receiver.matches(receiver, c.source.channel())) {
                     if (room == 0) c.receiverExcluded++;
                     else {
                         c.attempted += room;
                         if (simulated <= 0 || moved == 0) c.refused++;
-                        if (moved > 0) c.accepted += moved;
+                        if (moved > 0) {
+                            c.accepted += moved;
+                            if (c.listener != null && item != null) c.listener.accept(item, moved);
+                        }
                     }
                 } else if (moved > 0) c.elsewhere += moved;
             }

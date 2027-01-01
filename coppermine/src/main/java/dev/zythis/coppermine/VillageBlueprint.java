@@ -147,7 +147,7 @@ enum VillageBlueprint {
                 for (int x = 0; x < row.length(); x++) {
                     char symbol = row.charAt(x);
                     // The shared P legend still belongs to public works and unconverted layouts.
-                    if (this == PRESS_HOUSE && symbol == 'P') symbol = '|';
+                    if ((this == PRESS_HOUSE || this == MIX_HOUSE) && symbol == 'P') symbol = '|';
                     if (symbol != '.') cells.add(new Cell(anchor.relative(forward, z)
                         .relative(forward.getClockWise(), x).above(y - 1), symbol, VillageSchematics.rotation(forward),
                         reservesLot() && "FZRT".indexOf(symbol) >= 0));

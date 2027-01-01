@@ -54,6 +54,12 @@ public final class WorkshopTierGameTests {
                         var next = cells.get(old.offset());
                         boolean retained = old.equals(next) || family == VillageBlueprint.PRESS_HOUSE
                             && PressingHouseGameTests.keepsSurface(h, lot, tier, old, next);
+                        if (family == VillageBlueprint.MIX_HOUSE && tier == 3 && old.offset().equals(lot.local(1, 0, 2))) {
+                            var at = h.absolutePos(new BlockPos(3, 2, 3));
+                            h.getLevel().setBlockAndUpdate(at, old.sample());
+                            retained = old.symbol() == 'Z' && next != null && next.symbol() == 'Z'
+                                && next.sample().is(SolarThermalContent.HEARTH.get()) && next.matches(h.getLevel(), at);
+                        }
                         h.assertTrue(retained, "would rebuild " + id + " at " + old.offset());
                     }
                     h.assertTrue(!plan.proofs().isEmpty() && !WorkshopInstructions.steps(plan).isEmpty(), "incomplete plan " + id);

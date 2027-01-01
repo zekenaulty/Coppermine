@@ -39,6 +39,11 @@ public final class WorkshopGuidance {
                     : "Use barrels for bulk jobs. Collect pressed sheets.";
             }
         }
+        if (family == VillageBlueprint.MIX_HOUSE) {
+            if (stage == 1) return "Crank Sand, Gravel and a Clay Ball into Dirt. Heat is optional.";
+            if (stage == 2) return "Stock the rear barrel. Water power mixes whole portions. Add heat for brass.";
+            if (stage == 3) return "Finish the frontage. Supply heat and a link to a press. A connected II already works.";
+        }
         return switch (stage) {
             case 1 -> family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE
                 ? "Crouch and hold Use on the crank to blow toward the Depot." : "Turn the hand crank to run the workshop.";
@@ -47,13 +52,14 @@ public final class WorkshopGuidance {
             case 4 -> switch (family) {
                 case MILL_HOUSE -> branch.equals("crusher") ? "Crush gravel for copper and zinc." : "Mill ore for iron and flint.";
                 case PRESS_HOUSE -> "A rear Press Golem presses from its own table while the front runs.";
-                case MIX_HOUSE -> "Add a Mixer Golem for automatic mixing.";
+                case MIX_HOUSE -> "Run a separate rear mixing order while the front ships brass.";
                 case SAWMILL -> "Grow timber with a Gardener and Tree Pot.";
                 case WASH_HOUSE -> "Wash fines in a Hydraulic Washing Chamber.";
                 case BLAST_HOUSE -> "Fire batches in an Integrated Kiln.";
                 default -> throw new IllegalArgumentException("Not a workshop");
             };
             case 5 -> switch (family) {
+                case MIX_HOUSE -> "The rear Press supplies sheets for repeat Whisks. Power both workers for 2× work.";
                 case PRESS_HOUSE -> "Assembly uses rear sheets and parts per Mechanism attempt. Power both golems for 2× work.";
                 case MILL_HOUSE, WASH_HOUSE, BLAST_HOUSE -> "Recover more metal with the washer and kiln.";
                 default -> "Dock both workers for twice the work per turn.";
@@ -74,7 +80,7 @@ public final class WorkshopGuidance {
     static String completion(VillageBlueprint family, CompoundTag record) {
         int stage = record.getInt("Stage");
         String branch = record.getString("Branch");
-        String crank = stage == 1 && (family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE)
+        String crank = stage == 1 && (family == VillageBlueprint.MIX_HOUSE || family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE)
             ? benefit(family, stage, branch) + "\n" : "";
         String crew = family == VillageBlueprint.PRESS_HOUSE && stage >= 4
             ? "Order sheets at the rear Press Golem independently of front jobs and the optional Clockmaker.\n"

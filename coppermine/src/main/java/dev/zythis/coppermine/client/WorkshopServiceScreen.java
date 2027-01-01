@@ -186,7 +186,8 @@ final class WorkshopServiceScreen extends Screen {
         String stock = service.getBoolean("Stocked") ? "Stock detected" : "Check stock";
         if (service.contains("Bill"))
             stock = service.getBoolean("Blocked") ? "Check Status"
-                : service.getBoolean("Stocked") ? "Next 8 supplied" : "Check next batch";
+                : !service.getBoolean("Stocked") ? "Check next batch"
+                : service.getString("JobKey").equals("conduit") ? "Next 8 supplied" : "Next portion stocked";
         if (service.getBoolean("Busy")) stock = "Check current work";
         line(g, power + " · " + stock, 12, 41, 286, StationUi.MUTED);
         if (filed) line(g, "Commissioning complete", 12, 59, 286, StationUi.INK);

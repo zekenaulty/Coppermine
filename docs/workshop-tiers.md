@@ -7,7 +7,7 @@ Keep the first machine and build around it. Every workshop starts with a hand cr
 | Mill, ore route | Millstone | Rear wheel | Wheat Flour | Ore mill with three milling passes | Ore foundry with washing and smelting |
 | Mill, crusher route | Millstone | Rear wheel | Wheat Flour | Crushing plant with gravel and paired rolls | Roll foundry with mixed metal recovery |
 | Pressing house | Mechanical Press | Sheets, cold deepslate or heated Netherrack | Craft conduits at the Project Table | Press shop with Press Golem | Clockworks with Mechanical Assembly Golem |
-| Mixing house | Mechanical Mixer | Geared rear wheel | Dirt or Brass Ingots | Mixing shop with Mixer Golem | Whisk works with Press Golem |
+| [Mixing house](mixing-house.md) | Mechanical Mixer | Stock Dirt or Brass Ingots | Supply a press | Mixing shop with Mixer Golem | Whisk works with Press Golem |
 | Sawmill | Mechanical Saw | Side wheel | Stripped Oak Log or Oak Planks | Timber yard with Gardener and Tree Pot | Forestry hall with Artisan Golem |
 | Wash house | Encased Fan | Rear wheel | Washed Iron Grain | Wash tower with Hydraulic Washing Chamber | Assay works with kiln below |
 | Blast house | Encased Fan | Rear wheel | Glass | Kiln house with Integrated Kiln | Smeltery with washer above |
@@ -69,7 +69,7 @@ The original builder can **Rename** a site in Survival. A blank name restores it
 1. Choose **Upgrades**. Select a tier to see its benefit and unlock condition. Compare **Ore mill** and **Crushing plant** at Tier IV and both Tier V branches. **Plan and bill** shows the footprint and cost. Change height with the arrows. **How to** shows instructions. **This layer** narrows the bill. **Back** leaves your work untouched.
 2. Stand within reach of the original machine. Use **Start upgrade** on the next tier to take the project slot and project all layers. This is where you choose the mill’s branch. Its fifth tier follows that choice. Reopen **Active guide** to switch between **Guide all** and **Guide layer**.
 3. Build by hand. Keep matching parts and open spaces marked `=`. Add the missing `+` parts. Recover the `/` crank with a wrench. A stone pick also worked on the mill crank. Check any `!` obstruction and its contents before moving it. The guide never clears a block for you.
-4. Reopen **Active guide** at the building. Correct the marked parts and check the live drive. At a Pressing House, [set any new connections](#set-up-the-press) even if you upgraded without another print. When **Ready** appears, choose **Finish**. The server checks again before advancing the tier. You can leave stock in place and finish without running a recipe.
+4. Reopen **Active guide** at the building. Correct the marked parts and check the live drive. At a [Mixing House](mixing-house.md#ii--stock-a-barrel) or [Pressing House](#set-up-the-press), set any new connections even if you upgraded without another print. When **Ready** appears, choose **Finish**. The server checks again before advancing the tier. You can leave stock in place and finish without running a recipe.
 5. The building keeps its lot and identity. The upgrade pays no additional commission. The examples below show how to use the workshop when you want its products.
 
 **Back** closes the screen and keeps your guide. **Cancel** discards the guide and leaves the building, stock and lot in place. An older save in **Testing** can go straight to **Finish** once the installation is ready.
@@ -145,11 +145,13 @@ The other five starter drives run at 8 RPM. Check that a cut log travels to the 
 
 **Heating a Basin in either house.** From Tier I through V, keep an ordinary floor for a Depot, cold deepslate or dirt. For brass or the Coal Dust route to Netherrack, replace just the block directly under the Basin with a Solar Heat Receiver, Solar Hearth or Blaze Burner with a captured blaze. Leave two blocks of headroom below to feed the burner. Keep open fire away. A cold heater can stay through upgrades and Finish.
 
-Brass and the Coal Dust recipe need **Kindled** heat. At the building, open **Active guide** (or **Workshop** from Tier II) → **How to** to check the front Basin. Reopen it after changing the heat. If the ingredients sit there, feed the blaze or check the solar supply and its redstone cutoff. The mixer can still take ingredients by hand at II. The III press drawing shows a Solar Hearth. Keep a suitable cold floor for cold jobs or reuse the heater you fitted earlier. The separate lava recipe makes four Netherrack from four cobblestone, one redstone dust and 250 mB of lava without a heater. Use it manually outside the commissioned jobs.
+Brass and the Coal Dust recipe need **Kindled** heat. At the building, open **Active guide** (or **Workshop** from Tier II) → **How to** to check the front Basin. Reopen it after changing the heat. If the ingredients sit there, feed the blaze or check the solar supply and its redstone cutoff. At II the mixer takes complete portions from the rear barrel. You can still feed the Basin by hand. Both III drawings show a Solar Hearth. Keep a suitable cold floor for cold jobs or reuse the heater you fitted earlier. The separate lava recipe makes four Netherrack from four cobblestone, one redstone dust and 250 mB of lava without a heater. Use it manually outside the commissioned jobs.
 
 ## III · Ship a batch
 
 **Pressing House exception.** The new press uses [commissioned conduits](#set-up-the-press) from II. At III choose **Copperline Conduits** to send Copper Sheets to the front Project Table. [Stock its drawers](pressing-house.md#iii--make-an-order-of-conduits) and collect above the doorway. Use the two lit ridges and flue in the press drawing. The gable, two-funnel setup and fitting instructions below are for other shops.
+
+**Mixing House.** Keep the two commissioned conduits from II. Choose Dirt or Brass Ingots in **Service → Jobs**. Supply the [heater and external link](mixing-house.md#iii--feed-the-press) yourself. A heated II already connected to a press can keep supplying it. III finishes the frontage and keeps that same output. Follow the gable drawing and skip both funnels.
 
 **Need more room?** Place a [larger barrel](tiered-storage.md) at either port or use a matching upgrade kit on the barrel in place. Copper holds 45 stacks instead of 27. Keep the funnels and their filters. If the outlet fills, clear a slot and let the waiting batch through. The next upgrade keeps your barrels. Leave the crew’s Project Table in place.
 
@@ -186,7 +188,7 @@ Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate
 | --- | --- |
 | Mill | Left to right at height 1 for the floor mill or 2 for the raised mill, depth 2. Supply at right −1 → funnel → Millstone → funnel → collection at right 3. |
 | Saw | Front to back at right 1, height 1. Supply at depth 0 → funnel → saw → rear Depot → funnel → collection at depth 5. |
-| Mixer, wash, blast | Back to front at right 1, height 1. Supply at depth 4 → funnel → Depot or Basin → funnel → collection at depth 0. |
+| Wash, blast | Back to front at right 1, height 1. Supply at depth 4 → funnel → Depot → funnel → collection at depth 0. |
 
 **Ship before finishing the gable.** On the mill, these four additions already move flour. Set the filter, put one wheat in the inlet and check the collection barrel. A delivery at this point proves the line works. To earn Tier III you still need the other 52 blocks and a running drive.
 
@@ -217,7 +219,7 @@ For boards from a fresh log, collect it after stripping, change the filter and f
 
 ### Make an Order Ledger from the collection barrel
 
-The next two trials used the earlier funnel press. On the conduit layout choose **Brass Sheets** and collect from the shared sheet barrel. The original barrel coordinates and funnel settings below apply only to that earlier layout.
+This trial used the earlier funnel press. On the conduit layout choose **Brass Sheets** and collect from the shared sheet barrel. The original barrel coordinates and funnel settings below apply only to that earlier layout.
 
 After **Finish**, empty the Tier III Pressing House’s front barrel. Keep the Depot, both funnels and the drive. Leave the doorway and the space in front of the collection barrel clear.
 
@@ -230,16 +232,7 @@ The second ingot can wait inside the inlet funnel. The Artisan takes each sheet 
 
 ### Supply the press from a Mixing House
 
-This continuation uses the earlier funnel press. The current shared sheet barrel sits beside the Depot, so the four-block route below no longer reaches it.
-
-To make the two Brass Ingots on site, put the Mixing House directly behind the Pressing House. Face both the same way, with the mixer’s starting corner **nine blocks back** from the press’s. Finish both Tier III upgrades and clear the lines. Keep both water drives and the ledger setup above. Leave the press supply barrel empty.
-
-1. Set the mixer’s output funnel to **Brass Ingot** and the press’s to **Brass Sheet**. Leave both inlets unfiltered.
-2. From the right aisle, lay **four Coppermine Conduits** straight between the mixer’s front barrel and the press’s rear barrel. From the press corner they run at right 1, height 1, depths 5–8. With the Omni-Tool, open [**Items**](conduits.md#opening-a-face) at each end. Select the adjacent barrel on the map. Turn on **From block** at the mixer and **To block** at the press. Leave both on White.
-3. Fit a Blaze Burner with a captured blaze in the floor under the Basin. Dig down outside the left wall and leave two blocks of headroom under the floor.
-4. Walk up the left side and turn right behind the mixer to put **one Copper Ingot and one Zinc Ingot** in its rear barrel. Both sit in the Basin while the burner is cold. Feed it **one charcoal** from below for Kindled heat.
-
-Both Brass Ingots travel to the press. The first sheet waits in the drawer with the other ingredients. The second completes one Order Ledger.
+[Make one Order Ledger](mixing-house.md#make-one-order-ledger) with two water drives and a powered Artisan. Set **Brass Ingots** on a heated Mixing House II or III, and **Brass Sheets** on a Pressing House III. Leave a block between lots for plaque access. The link runs under the floor and serves the barrel beside the Depot.
 
 ### Send washed iron straight to the Blast House
 
@@ -247,18 +240,18 @@ Face both houses the same way. Start the Wash House **nine blocks behind** the B
 
 1. Clear out the sand and glass. Open the blast outlet funnel empty-handed. Replace Glass with **Iron Nugget** alone from JEI. Keep **Washed Iron Grain** on the wash outlet and both inlets unfiltered.
 2. From the right aisle, lay **four Coppermine Conduits** between the wash collection barrel and the blast supply barrel. From the blast corner use right 1, height 1, depths 5–8.
-3. With the Omni-Tool, open [**Items**](conduits.md#opening-a-face) at the wash end and select the barrel. Switch to **Extract filter**. Set **Allow** to **Washed Iron Grain** alone, leave **Stock** off, then enable **From block**. At the other end select the blast supply barrel and enable **To block**. Keep both on White.
+3. With the Omni-Tool, open [**Items**](conduits.md#opening-a-face) at depth 8 and select the wash collection barrel. In **Take filter**, **Allow** only **Washed Iron Grain**. Leave **Keep** off. Return to flow and enable **Take from** that barrel. At depth 5 select the blast supply barrel and enable **Send into** it. Keep both on White.
 
-Collect nuggets at the blast entrance. Other grains stay in the wash barrel. Switch **To block** off to hold the next batch there and back on to resume. The blast supply barrel still opens from the right for hand feeding. Before adding the Tier IV kiln, [route around depth 6](#keep-the-wash-feed-at-tier-iv) to free the metal barrel’s spot.
+Collect nuggets at the blast entrance. Other grains stay in the wash barrel. At depth 5 switch **Send into** the blast supply barrel off to hold the next batch at the wash outlet. Switch it back on to resume. The blast supply barrel still opens from the right for hand feeding. Before adding the Tier IV kiln, [route around depth 6](#keep-the-wash-feed-at-tier-iv) to free the metal barrel’s spot.
 
 #### Keep the wash feed at Tier IV
 
 Bring an iron pickaxe and **two extra Coppermine Conduits**. Measure from the Blast House corner as [above](#send-washed-iron-straight-to-the-blast-house).
 
-1. Switch **To block** off at depth 5. Let the front finish anything already inside. Leave the next grains in wash collection.
+1. At depth 5 select the blast supply barrel and switch **Send into** off. Let the front finish anything already inside. Leave the next grains in wash collection.
 2. Mine **only** the section at right 1, depth 6. Reuse it with the two extras one block left, at **right 0**, still one block above ground. Stand at depth 6 facing deeper into the lot. Place at 7, back up and place at 6, then back up and place at 5. Both configured ends stay put.
 3. Fit the metal barrel in the gap and the [kiln](#wash-and-blast-towers) above it. Leave the conduit faces toward that barrel off. Run the kiln once with its outlet connected. The aisle at right 2 gives access to the kiln, barrels and manual feed.
-4. Turn **To block** back on at 5. Two waiting grains should give **two nuggets at the front**. The rear barrel collects only the kiln’s output.
+4. Select the same supply barrel at depth 5 and turn **Send into** back on. Two waiting grains should give **two nuggets at the front**. The rear barrel collects only the kiln’s output.
 
 ### From gravel to iron across three lots
 
@@ -272,26 +265,26 @@ Allow **11 × 27** level blocks plus a step in front. Face into the Blast House 
 
 Finish and claim all three first. Keep the water drives, blast guards and a clear aisle at right 2 between houses. Clear the trial goods. Leave the inlet funnels unfiltered. Set the wash outlet to **Washed Iron Grain** and the blast outlet to **Iron Nugget**.
 
-Bring **13 Coppermine Conduits** and an Omni-Tool. Lay two separate runs at right 1, one block above ground. Use **Items**, White, **From block** at collection and **To block** at supply. On each **Extract filter**, allow only the item below with **Stock** off.
+Bring **13 Coppermine Conduits** and an Omni-Tool. Lay two separate runs at right 1, one block above ground. Use **Items**, White. At each collection end select the source, open **Take filter**, **Allow** only the item below and leave **Keep** off. Return to flow and enable **Take from** the source. At the other end select the supply barrel and enable **Send into** it.
 
 * [Crusher to wash](crushing-house.md#send-just-the-iron-to-a-wash-house) · **Iron Fines**, nine sections from depth **22 to 14**. Fit the tap under the trough first, then back out toward the Wash House. Reopen it from right 1, depth 26, looking back under the trough.
 * [Wash to blast](#send-washed-iron-straight-to-the-blast-house) · **Washed Iron Grain**, four sections from depth **8 to 5**. [Bypass depth **6**](#keep-the-wash-feed-at-tier-iv) for the Tier IV metal barrel.
 
-Put **one gravel** in the upper hopper. Collect **two Iron Nuggets** at the blast entrance. Copper Fines, Zinc Fines, Clay Dust and bonuses stay at the crusher. If Iron Fines wait there too, check **To block** at 14. Switch **To block** off at 5 before the next gravel to hold two grains at the wash entrance. Switch it back on to finish them.
+Put **one gravel** in the upper hopper. Collect **two Iron Nuggets** at the blast entrance. Copper Fines, Zinc Fines, Clay Dust and bonuses stay at the crusher. If Iron Fines wait there too, check **Send into** the wash supply barrel at depth 14. Switch **Send into** the blast supply barrel off at depth 5 before the next gravel to hold two grains at the wash entrance. Switch it back on to finish them.
 
 ### Keep one nugget and mix the surplus
 
 Start a **Tier III Mixing House** nine blocks in front of the **Tier III Blast House**, facing the same way. Keep both water drives and the [blast guards](#keep-the-blast-house-safe-at-every-tier). Clear the trial goods. The mixer needs no heat.
 
-1. Set the blast outlet funnel to **Iron Nugget** only and the mixer outlet to **Andesite Alloy** only. Leave both inlets unfiltered.
+1. Leave the blast inlet unfiltered and set its outlet funnel to **Iron Nugget** only. Alloy is a custom mixer setup. Empty the Basin and clear its product filter. On the conduit behind it, use ordinary transfer with Batch off. Take only Andesite and Iron Nugget from the rear and send only those into the Basin on Light Blue. On the front conduit, take and send only Andesite Alloy on Orange toward the street barrel. A job change or confirmed restore will replace these settings.
 2. From the mixer’s starting corner, lay **four Coppermine Conduits** at right 1, height 1, depths 5–8. Keep the aisle at right 2 clear. Use the Omni-Tool on **Items**, White at both ends.
-3. At depth 8 select the blast collection barrel. On **Extract filter**, **Allow** only Iron Nugget, set the sample amount to **1** and turn [**Stock**](conduits.md#filters) on. Enable **From block**. At 5 select the mixer supply barrel and enable **To block**.
+3. At depth 8 select the blast collection barrel. Open [**Take filter**](conduits.md#filters), **Allow** only Iron Nugget and set **Keep 1**. Return to flow and enable **Take from** that barrel. At depth 5 select the mixer supply barrel and enable **Send into** it.
 
 Put **two andesite** in the mixer’s rear barrel. Feed loose **Washed Iron Grain** one at a time into the blast supply barrel from the right rear. The first nugget stays at the blast entrance. The second makes **one alloy** at the mixer entrance. Take the saved nugget by hand. The third grain replaces it and the fourth makes the second alloy.
 
 ### Fit the next pair
 
-Use a Tier III or later shop with two installed Precision Funnels. A sawmill can supply a mixer, and a mill can supply a wash house. Keep the original line on water power with both funnels enabled. Open upgrades on the finished workshop’s original machine. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.
+Use a Tier III or later shop with two installed Precision Funnels. A sawmill or mill can supply a wash house. A Mixing House uses conduits and has no fitting jig. Keep the original line on water power with both funnels enabled. Open upgrades on the finished workshop’s original machine. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.
 
 | Parts for two Precision Funnels | Workshop fitting | Ordinary crafting |
 | --- | ---: | ---: |

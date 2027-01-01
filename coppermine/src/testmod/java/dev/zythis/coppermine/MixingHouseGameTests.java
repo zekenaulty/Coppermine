@@ -48,7 +48,7 @@ public final class MixingHouseGameTests {
     private static final VillageBlueprint HOUSE = VillageBlueprint.MIX_HOUSE;
     private static final int RPM = 256;
 
-    private static final class Line {
+    static final class Line {
         final GameTestHelper h;
         final ServerLevel level;
         final WorkshopLot lot;
@@ -56,6 +56,7 @@ public final class MixingHouseGameTests {
         final BasinBlockEntity basin;
         final KineticBlockEntity mixer;
         final CompoundTag ticket = new CompoundTag();
+        final UUID id = UUID.randomUUID();
         WorkshopPlan plan;
         long start;
 
@@ -64,9 +65,14 @@ public final class MixingHouseGameTests {
         }
 
         Line(GameTestHelper h, Direction facing, BlockPos ground) {
+            this(h, WorkshopLot.of(HOUSE, h.absolutePos(ground), facing));
+        }
+
+        Line(GameTestHelper h, WorkshopLot lot) {
             this.h = h;
             level = h.getLevel();
-            lot = WorkshopLot.of(HOUSE, h.absolutePos(ground), facing);
+            this.lot = lot;
+            var facing = lot.forward();
             heat = lot.local(1, 0, 2);
             var bill = new TreeMap<String, Integer>();
             for (var part : HOUSE.cells(lot.ground().above(), facing)) {
@@ -132,13 +138,19 @@ public final class MixingHouseGameTests {
                 && basin.getOutputInventory().isEmpty(), "wrong yield " + stack);
         }
 
-        PrecisionExtractorEntity port(boolean input) {
+        CopperlineConduitEntity port(boolean input) {
             var proof = input ? WorkshopBays.input(HOUSE) : WorkshopBays.output(HOUSE);
-            return (PrecisionExtractorEntity) level.getBlockEntity(proof.at(lot));
+            return (CopperlineConduitEntity) level.getBlockEntity(proof.at(lot));
         }
 
         BarrelBlockEntity barrel(boolean input) {
             return (BarrelBlockEntity) level.getBlockEntity(lot.local(1, 1, input ? 4 : 0));
+        }
+
+        // Exercise separately crafted hardware outside the new conduit pair. Do not spend it
+        // in place of the authored connections or change the registered feed and outlet.
+        BarrelBlockEntity extra(boolean feed) {
+            return (BarrelBlockEntity) level.getBlockEntity(lot.local(1, 1, feed ? 6 : -2));
         }
 
         void installPair(List<ItemStack> ports) {
@@ -146,19 +158,21 @@ public final class MixingHouseGameTests {
             builder.setGameMode(GameType.SURVIVAL);
             builder.setYRot(lot.forward().toYRot());
             for (var feed : List.of(true, false)) {
-                var floor = (feed ? WorkshopBays.input(HOUSE) : WorkshopBays.output(HOUSE)).at(lot).below();
+                var floor = lot.local(1, 0, feed ? 5 : -1);
+                level.setBlockAndUpdate(floor, Blocks.STONE_BRICKS.defaultBlockState());
+                level.setBlockAndUpdate(lot.local(1, 1, feed ? 6 : -2), Blocks.BARREL.defaultBlockState());
                 var hit = new BlockHitResult(Vec3.atCenterOf(floor).add(0, .5, 0), Direction.UP, floor, false);
                 var port = ports.get(feed ? 0 : 1);
                 builder.setItemInHand(InteractionHand.MAIN_HAND, port);
                 builder.gameMode.useItemOn(builder, level, port, InteractionHand.MAIN_HAND, hit);
-                h.assertTrue(builder.getMainHandItem().isEmpty() && port(feed) != null
-                    && port(feed).output() == lot.forward().getOpposite(), "failed to install crafted funnel");
+                h.assertTrue(builder.getMainHandItem().isEmpty()
+                    && level.getBlockEntity(floor.above()) instanceof PrecisionExtractorEntity funnel
+                    && funnel.output() == lot.forward().getOpposite(), "failed to install crafted funnel");
             }
         }
 
         void filter() {
-            port(false).policy.ghosts[0] = AllItems.BRASS_INGOT.asStack();
-            port(false).changed();
+            MixingOrderGameTests.configure(h, lot, plan, "brass");
         }
 
         void stock(int pairs) {
@@ -175,24 +189,39 @@ public final class MixingHouseGameTests {
         ServerPlayer register() {
             var builder = IntegratedKilnGameTests.actor(h, lot.local(1, 1, 0));
             builder.setGameMode(GameType.SURVIVAL);
+            register(builder);
+            return builder;
+        }
+
+        void register(ServerPlayer builder) {
             var project = new CompoundTag();
-            UUID id = UUID.randomUUID();
             Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", id);
             lot.record(builder, HOUSE, project, "");
             var record = VillageCommissions.Villages.in(level).workshop(id);
             record.putString("Branch", plan.branch());
             record.putInt("Stage", plan.stage());
-            return builder;
         }
 
-        List<ItemStack> fit(List<ItemStack> parts) {
-            var builder = register();
+        List<ItemStack> fit(List<ItemStack> parts, WorkshopLot jig) {
+            var owner = register();
+            owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
+            var view = MillUpgrade.open(owner, WorkshopPlan.anchor(lot, HOUSE));
+            h.assertTrue(!view.isEmpty() && !view.hasUUID("Fitting"), "conduits offered a funnel jig");
+            var builder = IntegratedKilnGameTests.actor(h, jig.local(2, 1, 0));
+            builder.setGameMode(GameType.SURVIVAL);
+            var project = new CompoundTag();
+            var sawId = UUID.randomUUID();
+            Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", sawId);
+            jig.record(builder, VillageBlueprint.SAWMILL, project, "");
+            var record = VillageCommissions.Villages.in(level).workshop(sawId);
+            record.putString("Branch", "automatic");
+            record.putInt("Stage", 3);
             builder.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
             var inv = builder.getInventory();
             for (int i = 0; i < parts.size(); i++) inv.setItem(9 + i, parts.get(i));
-            var view = MillUpgrade.open(builder, WorkshopPlan.anchor(lot, HOUSE));
+            view = MillUpgrade.open(builder, WorkshopPlan.anchor(jig, VillageBlueprint.SAWMILL));
             h.assertTrue(view.hasUUID("Fitting") && MillUpgrade.choose(builder,
-                new MillUpgrade.Choice(view.getUUID("Fitting"), MillUpgrade.FIT_PAIR)), "mixer fitting refused");
+                new MillUpgrade.Choice(view.getUUID("Fitting"), MillUpgrade.FIT_PAIR)), "working saw fitting refused");
             var funnel = PrecisionContent.FUNNEL_ITEM.get();
             h.assertTrue(inv.countItem(funnel) == 2 && inv.countItem(Items.COMPARATOR) == 0
                 && inv.countItem(AllItems.BRASS_SHEET.get()) == 0 && inv.countItem(AllBlocks.BRASS_FUNNEL.asItem()) == 0,
@@ -287,6 +316,93 @@ public final class MixingHouseGameTests {
         return (ProcessGolemEntity) line.level.getBlockEntity(pos);
     }
 
+    // The same sustained front load at II and III. Both use the optional heater.
+    // Compare the earned drive with the starter wheel and keep both running under load.
+    @GameTest(template = "works_lot", batch = "mixing_orders", timeoutTicks = 1800)
+    public static void paidDriveRunsTheSamePortionsAlongsideWhiskOrders(GameTestHelper h) {
+        var level = h.getLevel();
+        var standard = new Line(h, Direction.SOUTH, new BlockPos(9, 4, 6));
+        var faster = new Line(h, Direction.SOUTH, new BlockPos(18, 4, 6));
+        var shops = List.of(standard, faster);
+        var brass = AllItems.BRASS_INGOT.get();
+        var whisk = item("create:whisk");
+        for (var line : shops) {
+            level.setBlockAndUpdate(line.heat, SolarThermalContent.HEARTH.get().defaultBlockState());
+            line.grow(line == standard ? 2 : 3);
+            line.filter();
+        }
+        var hub = faster.lot.local(4, 2, 7);
+        level.setBlockAndUpdate(hub, WaterMillContent.ADVANCED_HEAVY.get().defaultBlockState()
+            .setValue(BlockStateProperties.HORIZONTAL_AXIS, Direction.Axis.Z));
+        var motor = (CompactWaterMillEntity) level.getBlockEntity(hub);
+        h.assertTrue(motor.setSelectedRpm(8), "water drive");
+        level.setBlockAndUpdate(faster.lot.local(4, 2, 6), CompoundGearboxContent.TIERS.getFirst().get()
+            .defaultBlockState().setValue(BlockStateProperties.FACING, Direction.NORTH));
+        class Demand {
+            long start, rearTicks;
+            final long[] shipped = new long[2];
+
+            void start() {
+                start = h.getTick();
+                rearTicks = 0;
+                for (var line : shops) {
+                    line.arm();
+                    line.stock(8);
+                }
+            }
+
+            void sample() {
+                for (int i = 0; i < 2; i++) {
+                    var line = shops.get(i);
+                    int want = faster.plan.stage() == 5 ? 32 : 16;
+                    if (line.barrel(false).countItem(brass) == want && shipped[i] == 0) shipped[i] = h.getTick() - start;
+                }
+                if (faster.plan.stage() == 5 && rearTicks == 0 && faster.table().countItem(whisk) == 4)
+                    rearTicks = h.getTick() - start;
+                h.assertTrue(shipped[0] > 0 && shipped[1] > 0 && (faster.plan.stage() != 5 || rearTicks > 0),
+                    "unfilled brass or Whisk order");
+            }
+
+            void verify() {
+                for (int i = 0; i < 2; i++) {
+                    var line = shops.get(i);
+                    line.finish();
+                    h.assertTrue(line.barrel(true).isEmpty() && line.basin.isEmpty() && MixingOrderGameTests.idle(h, line.lot)
+                        && WorkshopLink.total(line.barrel(false)) == (faster.plan.stage() == 5 ? 32 : 16), "lost or duplicated brass");
+                    LOGGER.info("MIX971 tier={} front_rpm={} mixer_SU={} brass=16 ticks={} concurrent_whisks_ticks={}",
+                        line.plan.stage(), line.mixer.getSpeed(), Math.abs(line.mixer.getSpeed()) * line.mixer.calculateStressApplied(),
+                        shipped[i], i == 1 ? rearTicks : 0);
+                    shipped[i] = 0;
+                }
+            }
+        }
+        var demand = new Demand();
+        h.startSequence().thenWaitUntil(() -> {
+            standard.ready();
+            var issue = WorkshopTrial.check(level, faster.lot, faster.plan, true);
+            h.assertTrue(issue.isEmpty() && Math.abs(faster.mixer.getSpeed()) == 64, issue + " geared Mixer");
+        }).thenExecute(demand::start).thenWaitUntil(demand::sample).thenExecute(() -> {
+            demand.verify();
+            faster.grow(5, 64);
+            faster.register();
+        }).thenWaitUntil(() -> {
+            for (var worker : List.of(faster.worker(true), faster.worker(false)))
+                h.assertTrue(WorkshopSpecialists.active(worker) && Math.abs(worker.getSpeed()) == 64, "no Whisk bonus");
+            h.assertTrue(Math.abs(faster.mixer.getSpeed()) == 64, "lost earned drive");
+        }).thenExecute(() -> {
+            demand.start();
+            deposit(faster.table(), Items.IRON_INGOT, 20);
+            deposit(faster.table(), AllItems.ANDESITE_ALLOY.get(), 8);
+            order(faster.worker(true), whisk, 4);
+        }).thenWaitUntil(demand::sample).thenIdle(60).thenExecute(() -> {
+            demand.verify();
+            var table = faster.table();
+            h.assertTrue(table.countItem(whisk) == 4 && faster.worker(false).batches() == 20 && faster.worker(true).batches() == 4
+                && table.countItem(Items.IRON_INGOT) + table.countItem(AllItems.IRON_SHEET.get())
+                    + table.countItem(AllItems.ANDESITE_ALLOY.get()) == 0, "unbalanced parallel Whisks");
+        }).thenSucceed();
+    }
+
     @GameTest(template = "works_lot", batch = "mixing_house", timeoutTicks = 1200)
     public static void whiskWorksAndFullRefineryFillTheSameOrder(GameTestHelper h) {
         var line = new Line(h, Direction.EAST);
@@ -378,14 +494,13 @@ public final class MixingHouseGameTests {
         var table = line.table();
         var brass = AllItems.BRASS_INGOT.get();
         h.startSequence().thenWaitUntil(line::ready).thenExecute(() -> {
+            MixingLedgerGameTests.deliverThreeBrass(h, line.lot);
             line.start = h.getTick();
             line.stock(2);
-        }).thenWaitUntil(() -> h.assertTrue(line.barrel(false).countItem(brass) == 4, "no front stock"))
+        }).thenWaitUntil(() -> h.assertTrue(line.barrel(false).countItem(brass) == 1 && table.countItem(brass) == 3,
+              "three brass did not reach the drawer"))
           .thenExecute(() -> {
-              LOGGER.info("MIX784 four_brass_ticks={}", h.getTick() - line.start);
-              var stock = line.barrel(false).removeItem(0, 3);
-              h.assertTrue(stock.is(brass) && stock.getCount() == 3 && table.depositDrawer(-1, stock, false).isEmpty(),
-                  "transfer from original outlet failed");
+              LOGGER.info("MIX971 four_brass_including_delivery_ticks={}", h.getTick() - line.start);
               deposit(table, AllItems.POLISHED_ROSE_QUARTZ.get(), 5);
               deposit(table, Items.IRON_INGOT, 5);
               deposit(table, Items.COMPARATOR, 2);
@@ -399,7 +514,7 @@ public final class MixingHouseGameTests {
           .thenIdle(150).thenExecute(() -> {
               line.ready();
               h.assertTrue(line.port(true) == in && line.port(false) == out && line.barrel(false).countItem(brass) == 3
-                  && line.barrel(true).isEmpty() && in.buffered() == 0 && out.buffered() == 0, "first shop stopped");
+                  && line.barrel(true).isEmpty() && MixingOrderGameTests.idle(h, line.lot) && line.basin.isEmpty(), "first shop stopped");
               h.assertTrue(table.countItem(product) == 2 && line.worker(false).batches() == 7
                   && table.countItem(brass) + table.countItem(AllItems.BRASS_SHEET.get())
                   + table.countItem(AllBlocks.BRASS_FUNNEL.asItem()) + table.countItem(AllItems.ELECTRON_TUBE.get())
@@ -430,18 +545,17 @@ public final class MixingHouseGameTests {
                 && OreAssayMachineGameTests.count(input, AllItems.ZINC_INGOT.get()) == 1
                 && !line.done() && line.basin.getOutputInventory().isEmpty(), "paused Hearth lost the charge");
             line.level.removeBlock(signal, false);
-        }).thenWaitUntil(() -> h.assertTrue(line.port(false).buffered() > 0, "no reserved brass"))
+        }).thenWaitUntil(() -> h.assertTrue(OreAssayMachineGameTests.count(line.basin.getOutputInventory(), brass) == 2,
+            "no reserved brass"))
           .thenIdle(60).thenExecute(() -> {
-              var held = line.port(false).buffer;
-              h.assertTrue(held.stream().allMatch(s -> s.is(brass)) && line.port(false).buffered()
-                  + OreAssayMachineGameTests.count(line.basin.getOutputInventory(), brass) == 2
+              h.assertTrue(OreAssayMachineGameTests.count(line.basin.getOutputInventory(), brass) == 2
                   && goods.countItem(brass) == 0 && !line.done(), "blocked delivery lost stock or earned credit");
               h.assertTrue(goods.removeItem(0, 64).getCount() == 64, "lost blocking stock");
           }).thenWaitUntil(() -> h.assertTrue(goods.countItem(brass) == 2, "pickup did not recover"))
           .thenIdle(100).thenExecute(() -> {
               line.finish();
               h.assertTrue(goods.countItem(brass) == 2 && goods.countItem(Items.STONE) == 64 * (goods.getContainerSize() - 1)
-                  && line.barrel(true).isEmpty() && line.port(true).buffered() == 0 && line.port(false).buffered() == 0
+                  && line.barrel(true).isEmpty() && MixingOrderGameTests.idle(h, line.lot)
                   && line.basin.getInputInventory().isEmpty() && line.basin.getOutputInventory().isEmpty()
                   && line.level.getBlockEntity(line.heat) == heater, "wrong goods after one paid batch");
           }).thenSucceed();
@@ -536,6 +650,9 @@ public final class MixingHouseGameTests {
         var outlet = line.port(false);
         var neighbor = new Line(h, Direction.NORTH, new BlockPos(4, 4, 23));
         neighbor.grow(2);
+        var jig = WorkshopLot.of(VillageBlueprint.SAWMILL, h.absolutePos(new BlockPos(18, 4, 1)), Direction.SOUTH);
+        if (fitting) WorkshopStreetGameTests.install(h, jig, VillageBlueprint.SAWMILL,
+            VillageBlueprint.DEPOT.reward.get(), Items.STRIPPED_OAK_LOG);
         var at = h.absolutePos(new BlockPos(3, 3, 4));
         var rolls = RollCrusherGameTests.kit(h, at, Direction.NORTH);
         var stop = at.above(2);
@@ -588,25 +705,26 @@ public final class MixingHouseGameTests {
             var paid = new MixingHouseSupplies(h).nextPair(line.barrel(false).removeItem(0, 3), goods.deliveredGrit, fitting);
             h.assertTrue(goods.deliveredGrit - paid.surplusGrit() == cost, "wrong grit bill");
             goods.deliveredGrit = paid.surplusGrit();
-            neighbor.installPair(fitting ? line.fit(paid.goods()) : paid.goods());
+            neighbor.installPair(fitting ? line.fit(paid.goods(), jig) : paid.goods());
             neighbor.grow(3);
-            neighbor.port(false).policy.ghosts[0] = new ItemStack(Items.DIRT);
-            neighbor.port(false).changed();
+            MixingOrderGameTests.configure(h, neighbor.lot, neighbor.plan, "dirt");
         }).thenWaitUntil(neighbor::ready).thenExecute(() -> {
             line.ready();
             line.arm();
             neighbor.arm();
             line.stock(1);
-            neighbor.barrel(true).setItem(0, new ItemStack(Items.SAND));
-            neighbor.barrel(true).setItem(1, new ItemStack(Items.GRAVEL));
-            neighbor.barrel(true).setItem(2, new ItemStack(Items.CLAY_BALL));
-        }).thenExecuteFor(160, goods::receive).thenExecute(() -> {
+            neighbor.extra(true).setItem(0, new ItemStack(Items.SAND));
+            neighbor.extra(true).setItem(1, new ItemStack(Items.GRAVEL));
+            neighbor.extra(true).setItem(2, new ItemStack(Items.CLAY_BALL));
+        }).thenExecuteFor(260, goods::receive).thenExecute(() -> {
             line.ready();
             neighbor.ready();
             line.finish();
             neighbor.finish();
-            h.assertTrue(neighbor.barrel(false).countItem(Items.DIRT) == 2 && neighbor.barrel(true).isEmpty()
-                && neighbor.port(false).policy.ghosts[0].is(Items.DIRT) && outlet.policy.ghosts[0].is(brass),
+            h.assertTrue(neighbor.extra(false).countItem(Items.DIRT) == 2 && neighbor.extra(true).isEmpty()
+                && neighbor.barrel(false).isEmpty() && neighbor.barrel(true).isEmpty()
+                && WorkshopShipment.selection(line.level, neighbor.lot, neighbor.plan).equals("dirt")
+                && WorkshopShipment.selection(line.level, line.lot, line.plan).equals("brass"),
                 "two copies did not keep their own filters and goods");
             // Each stone returns one gravel, one or two grit and at most one bone meal.
             int totalGrit = goods.deliveredGrit + cost;
