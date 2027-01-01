@@ -9,15 +9,20 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.LockCode;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** A short-lived, one-shot review, including an accessible choice for each concealed connection. */
 final class WorkshopService {
     private WorkshopService() {}
+    private static final int DELIVERY_TICKS = 200;
     private record Access(Door door, int page, InteractionHand hand) {}
     private record Offer(UUID token, UUID id, String dimension, long expiry, Access access,
                          CompoundTag stamp, Change proposal, ConduitObservation.Window observation) {}
@@ -122,20 +127,7 @@ final class WorkshopService {
         }
         service.putBoolean("CanBack", access.door != null);
         data.putBoolean("CanBack", access.door != null);
-        if (reading != null) {
-            for (var flow : reading.sources()) {
-                if (flow.accepted() > 0) service.putBoolean("Delivering", true);
-                if (flow.signalBlocked() > 0 || flow.noRoute() > 0
-                        || flow.accepted() == 0 && (flow.refused() > 0 || flow.receiverExcluded() > 0)) {
-                    service.putBoolean("Blocked", true);
-                    if (service.getString("Fault").isEmpty()) {
-                        String issue = flow.signalBlocked() > 0 ? "Check the redstone control" : "Check outlet space and filters";
-                        service.putString("Fault", issue + " from " + flow.source().conduit().toShortString());
-                        service.putString("Next", "Inspect the destination and refresh.");
-                    }
-                }
-            }
-        }
+        var watch = filed ? null : delivery(player, setup, service, reading);
         var token = UUID.randomUUID();
         data.putUUID("Session", token);
         data.putBoolean("Servicing", true);
@@ -153,22 +145,68 @@ final class WorkshopService {
                 && preview.contains(setup.order.change)) service.remove("Fault");
         service.putString("Preview", preview);
         data.put("Service", service);
-        var line = setup.line;
-        // Observe the selected product's final receiver only. Existing stock proves no delivery.
-        ConduitObservation.Window watch = null;
-        if (!filed && setup.ready() && !line.sinks.isEmpty()) {
-            var saw = sawing ? SawmillJobs.find(setup.site.plan().stage(), setup.job.key()) : null;
-            var end = line.sinks.stream().filter(e -> saw != null ? e.channel() == (saw.building() ? 4 : 3)
-                : setup.job.work().stream().noneMatch(pos ->
-                pos.equals(e.conduit().relative(e.arm())))).findFirst().orElse(null);
-            if (end != null) watch = ConduitObservation.watch(setup.level, end,
-                line.sources.stream().filter(e -> e.channel() == end.channel()).toList(), 200);
-        }
         if (!filed) OPEN.put(player, new Offer(token, setup.site.id(), service.getString("Dimension"), setup.level.getGameTime() + 6000,
             access, setup.stamp(), result.preview(), watch));
         if (player.connection != null && player.connection.getConnection().channel() != null)
             PacketDistributor.sendToPlayer(player, new MillUpgrade.Review(data));
         return data;
+    }
+
+    // The prior sample and the ability to start another are independent. Only SERVICE
+    // passes a reading, after access, job and settings have been revalidated.
+    private static ConduitObservation.Window delivery(ServerPlayer player, WorkshopSetup setup, CompoundTag service,
+                                                       ConduitObservation.Reading reading) {
+        var line = setup.line;
+        if (!setup.ready() || line.sinks.isEmpty()) return null;
+        var plan = setup.site.plan();
+        var saw = plan.family() == VillageBlueprint.SAWMILL ? SawmillJobs.find(plan.stage(), setup.job.key()) : null;
+        var end = line.sinks.stream().filter(e -> saw != null ? e.channel() == (saw.building() ? 4 : 3)
+            : !setup.job.work().contains(e.conduit().relative(e.arm()))).findFirst().orElse(null);
+        if (end == null) return null;
+        var sources = line.sources.stream().filter(e -> e.channel() == end.channel()).toList();
+        var at = end.conduit().relative(end.arm());
+        service.putString("Receiver", setup.level.getBlockState(at).getBlock().getName().getString() + " at " + at.toShortString());
+        if (!visible(player, end) || sources.stream().anyMatch(e -> !visible(player, e))) {
+            service.putBoolean("CheckAccess", true);
+            return null;
+        }
+        service.putInt("CheckLimit", DELIVERY_TICKS);
+        if (reading != null) {
+            service.putInt("CheckTicks", reading.ticks());
+            int accepted = 0;
+            for (var flow : reading.sources()) {
+                accepted += flow.accepted();
+                if (flow.signalBlocked() > 0 || flow.noRoute() > 0 || flow.refused() > 0 || flow.receiverExcluded() > 0) {
+                    service.putBoolean("DeliveryBlocked", true);
+                    service.putBoolean("Blocked", true);
+                    if (service.getString("Fault").isEmpty()) {
+                        String issue = flow.signalBlocked() > 0 ? "Check the redstone control" : "Check outlet space and filters";
+                        service.putString("Fault", issue + " from " + flow.source().conduit().toShortString());
+                        service.putString("Next", "Inspect the destination and refresh.");
+                    }
+                }
+            }
+            service.putInt("Accepted", accepted);
+            if (accepted > 0) service.putBoolean("Delivering", true);
+        }
+        var watch = ConduitObservation.watch(setup.level, end, sources, DELIVERY_TICKS);
+        service.putBoolean("Watching", watch != null);
+        return watch;
+    }
+
+    // Check both ends at opening and reporting. Never inspect the inventories to infer a delivery.
+    private static boolean visible(ServerPlayer player, ConduitObservation.Endpoint end) {
+        var at = end.conduit().relative(end.arm());
+        var level = player.serverLevel();
+        if (!level.hasChunkAt(end.conduit()) || !level.hasChunkAt(at)
+                || !Copperline.canUse(player, end.conduit(), InteractionHand.MAIN_HAND)
+                || !Copperline.canUse(player, at, InteractionHand.MAIN_HAND)) return false;
+        var entity = level.getBlockEntity(at);
+        if (entity instanceof RandomizableContainerBlockEntity bin && bin.getLootTable() != null) return false;
+        if (entity instanceof TieredStorageEntity tier && (!tier.available() || tier.protectedStock() && tier.stock() == null))
+            return false;
+        return !(entity instanceof BaseContainerBlockEntity container)
+            || container.collectComponents().getOrDefault(DataComponents.LOCK, LockCode.NO_LOCK).equals(LockCode.NO_LOCK);
     }
 
     static CompoundTag view(WorkshopSetup setup) {
