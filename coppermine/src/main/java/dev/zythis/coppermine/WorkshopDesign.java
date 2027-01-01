@@ -116,7 +116,7 @@ final class WorkshopDesign {
                 if (cell.cover() != null) lines.add(StringTag.valueOf(location(cell) + " " + cell.instruction()));
             }
             row.put("Materials", lines);
-            row.putString("Hint", "Fit utilities and machinery by hand. Set up power, water and filters here.");
+            row.putString("Hint", "A supplied Artisan can place every part. Set up power, water and filters here.");
             rows.add(row);
         }
     }
@@ -148,7 +148,7 @@ final class WorkshopDesign {
     }
 
     // Count placed items, independent of transient settings such as a candle's flame.
-    private static int units(BlockState state) {
+    static int units(BlockState state) {
         if (state.getOptionalValue(BlockStateProperties.SLAB_TYPE).orElse(null) == SlabType.DOUBLE) return 2;
         for (var count : STACKS) if (state.hasProperty(count)) return state.getValue(count);
         return 1;

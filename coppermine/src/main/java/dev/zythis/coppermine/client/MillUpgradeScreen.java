@@ -166,7 +166,7 @@ public final class MillUpgradeScreen extends Screen {
             show(layer);
             return;
         }
-        primary("Guide all", 8, 211, 61, "Project all layers. Build by hand.", () -> choose(-1));
+        primary("Guide all", 8, 211, 61, "Project all layers. Build them, or use plain paper on a stocked Artisan.", () -> choose(-1));
         button("Guide layer", 72, 211, 75, "Project just this layer.", () -> choose(layer));
         button("Cancel", 150, 211, 52, "Discard the guide. All physical work stays in place.",
             () -> choose(20)).active = active;
