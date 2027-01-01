@@ -148,6 +148,16 @@ public final class WorkshopCallbackGameTests {
                 refused, caught, left, fed);
             h.assertTrue(!supply.armed && refused == 8 && caught == 1 && left == 7 && fed == 2,
                 "stages multiplied the single feed. refused " + refused + "+" + caught + " retry " + left + "+" + fed);
+            // With the rack upright again, the same four stages move commissioned bulk until the inlet is full.
+            world.setBlockAndUpdate(metal, upright);
+            turn(world, feeder, 10);
+            int rest = supply.countItem(fines), whole = s.washer.itemPort(Direction.UP).getStackInSlot(0).getCount();
+            supply.setItem(0, new ItemStack(fines, 64));
+            supply.setItem(1, new ItemStack(fines, 64));
+            turn(world, feeder, 15);
+            int spare = supply.countItem(fines), full = s.washer.itemPort(Direction.UP).getStackInSlot(0).getCount();
+            h.assertTrue(rest == 0 && whole == 9 && spare == 73 && full == 64,
+                "complete rack lost bulk intake " + rest + "+" + whole + " then " + spare + "+" + full);
         }).thenSucceed();
     }
 }
