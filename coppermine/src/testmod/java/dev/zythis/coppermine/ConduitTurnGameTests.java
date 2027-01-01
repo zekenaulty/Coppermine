@@ -1,5 +1,6 @@
 package dev.zythis.coppermine;
 
+import java.util.List;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,6 +12,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -272,6 +275,89 @@ public final class ConduitTurnGameTests {
         long walks = ConduitRoutes.walks;
         for (int t = 5; t < 50; t += 5) line.tick(h, t);
         h.assertTrue(ConduitRoutes.walks == walks && iron(line.source) == 640, "repeated the same search");
+        h.succeed();
+    }
+
+    private static void sample(ConduitPort port, Item item) { port.insertFilter.items[0] = new ItemStack(item); }
+
+    /** One arm over a furnace serves its top and its fuel side. Only the selected face, rule or filter changes. */
+    @GameTest(template = "test_room", batch = ROUTES)
+    public static void changingOnlyTheMachineFaceRedirectsAKeptRoute(GameTestHelper h) {
+        var line = line(h, 1);
+        var level = h.getLevel();
+        var at = line.node.getBlockPos();
+        level.setBlockAndUpdate(at.below(), Blocks.FURNACE.defaultBlockState());
+        var furnace = (FurnaceBlockEntity) level.getBlockEntity(at.below());
+        line.node.port(ITEM, OUT).insert = false;
+        var top = line.node.rule(ITEM, Direction.DOWN, Direction.UP, 0);
+        var side = line.node.rule(ITEM, Direction.DOWN, Direction.NORTH, 1);
+        side.insertChannel = 0;
+        sample(top, Items.RAW_IRON);
+        sample(side, Items.COAL);
+        top.insert = true;
+        line.configure();
+        var from = List.of(new ConduitObservation.Endpoint(at, IN, IN.getOpposite(), 0, 0));
+        var toTop = ConduitObservation.watch(level, new ConduitObservation.Endpoint(at, Direction.DOWN, Direction.UP, 0, 0), from, 20);
+        var toSide = ConduitObservation.watch(level, new ConduitObservation.Endpoint(at, Direction.DOWN, Direction.NORTH, 1, 0), from, 20);
+        var stock = line.source.items;
+        h.runAfterDelay(2, () -> {
+            stock.setStackInSlot(0, new ItemStack(Items.RAW_IRON, 32));
+            line.tick(h, 0);
+            h.assertTrue(stock.getStackInSlot(0).isEmpty() && furnace.getItem(0).getCount() == 32, "missing ore");
+
+            top.insert = false;
+            side.insert = true;
+            line.configure();
+            stock.setStackInSlot(0, new ItemStack(Items.RAW_IRON, 32));
+            stock.setStackInSlot(1, new ItemStack(Items.COAL, 64));
+            line.tick(h, 5);
+            h.assertTrue(stock.getStackInSlot(0).getCount() == 32 && furnace.getItem(0).getCount() == 32
+                    && stock.getStackInSlot(1).isEmpty() && furnace.getItem(1).is(Items.COAL)
+                    && furnace.getItem(1).getCount() == 64, "the old machine face still took stock");
+
+            // Full fuel, then a filter the fuel side can never satisfy. Both leave the source alone.
+            stock.setStackInSlot(1, new ItemStack(Items.COAL, 16));
+            line.tick(h, 10);
+            sample(side, Items.RAW_IRON);
+            line.tick(h, 15);
+            h.assertTrue(stock.getStackInSlot(0).getCount() == 32 && stock.getStackInSlot(1).getCount() == 16
+                    && furnace.getItem(1).getCount() == 64, "a refusal changed stock");
+
+            side.insert = false;
+            top.insert = true;
+            line.configure();
+            line.node.setSideClosed(Direction.DOWN, true);
+            line.tick(h, 20);
+            h.assertTrue(stock.getStackInSlot(0).getCount() == 32 && furnace.getItem(0).getCount() == 32, "used a closed arm");
+            line.node.setSideClosed(Direction.DOWN, false);
+            line.tick(h, 25);
+            h.assertTrue(stock.getStackInSlot(0).isEmpty() && furnace.getItem(0).getCount() == 64, "did not resume");
+            stock.setStackInSlot(1, ItemStack.EMPTY);
+        });
+        h.runAfterDelay(4, () -> {
+            try (toTop; toSide) {
+                var a = toTop.read(level).sources().getFirst();
+                var b = toSide.read(level).sources().getFirst();
+                h.assertTrue(a.accepted() == 64 && a.elsewhere() == 64 && b.accepted() == 64 && b.elsewhere() == 64,
+                        "wrong delivery credit " + a + " " + b);
+            }
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", batch = TURNS)
+    public static void aSecondRuleBuysNoExtraTurn(GameTestHelper h) {
+        var line = line(h, 2);
+        line.rule(1).extractChannel = 0;
+        line.rule(0).extractFilter.items[0] = new ItemStack(Items.IRON_INGOT);
+        line.rule(1).extractFilter.items[0] = new ItemStack(Items.GOLD_INGOT);
+        line.configure();
+        line.fit(0, 4);
+        supply(line, 20);
+        for (int i = 20; i < 40; i++) line.source.items.setStackInSlot(i, new ItemStack(Items.GOLD_INGOT, 64));
+        for (int t = 0; t < 10; t++) line.tick(h, t);
+        int iron = iron(line.near), gold = total(line.near, Items.GOLD_INGOT);
+        h.assertTrue(iron == 320 && gold == 320, "two rules moved " + iron + " + " + gold + " of one 640 budget");
         h.succeed();
     }
 }
