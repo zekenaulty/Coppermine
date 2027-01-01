@@ -5,6 +5,8 @@ import dev.zythis.coppermine.ConduitFilter;
 import dev.zythis.coppermine.ConduitGhostPayload;
 import dev.zythis.coppermine.ConduitMenu;
 import dev.zythis.coppermine.ConduitPort;
+import dev.zythis.coppermine.ConduitPrecision;
+import dev.zythis.coppermine.ConduitPrecision.Mode;
 import dev.zythis.coppermine.CopperlineConduitBlock;
 import java.util.ArrayList;
 import java.util.List;
@@ -58,36 +60,38 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
 
     // Only an explicit choice opens the palette. The server owns navigation and filterSide.
     // An editor instance is also the lifetime of a JEI drag, even if the player navigates back.
-    public record FilterTarget(int arm, int domain, int face, int rule, int side) {
+    public record FilterTarget(int arm, int domain, int face, int rule, int side, boolean batch) {
         boolean sameRule(ConduitMenu menu) {
             return arm==menu.face && domain==menu.tab && face==menu.blockFace && rule==menu.rule;
         }
     }
     private FilterTarget editor;
-    // FILTER_SIDE toggles on the server. Don't allow a second request against the old value.
-    private int pendingSide=-1;
+    private BatchPanel batch;
 
-    public FilterTarget sampleTarget(){
-        return editor!=null && editor.sameRule(menu) && editor.side()==menu.filterSide && flow() ? editor : null;
+    private boolean batching(){return editor!=null && editor.batch();}
+    private boolean activeEditor(){
+        return editor!=null && editor.sameRule(menu) && editor.side()==menu.filterSide && flow();
     }
 
-    private void editFilter(int side){
-        if(pendingSide>=0)return;
-        if(editor!=null && editor.side()==side) {
+    public FilterTarget sampleTarget(){
+        if(!activeEditor() || batching() || editor.side()==1 && menu.precisionBusy())return null;
+        return editor;
+    }
+
+    private void editFilter(int side,boolean order){
+        if(editor!=null && editor.side()==side && batching()==order){
             editor=null;
-        } else {
-            editor=new FilterTarget(menu.face,menu.tab,menu.blockFace,menu.rule,side);
-            if(menu.filterSide!=side){
-                pendingSide=side;
-                send(ConduitMenu.FILTER_SIDE);
-            }
-            compactScene=false;
+        }else{
+            editor=new FilterTarget(menu.face,menu.tab,menu.blockFace,menu.rule,side,order);
+            // Always request the named side, even on a rapid switch before the previous reply.
+            send(side==1?ConduitMenu.EDIT_EXTRACT:ConduitMenu.EDIT_INSERT);
+            if(!order)compactScene=false;
         }
         refresh();
     }
 
     private IconButton filterButton(int x,int side){
-        return addRenderableWidget(new IconButton(leftPos+x,topPos+90,102,19,null,ignored->editFilter(side)));
+        return addRenderableWidget(new IconButton(leftPos+x,topPos+90,102,19,null,ignored->editFilter(side,false)));
     }
 
     private void select(int face){
@@ -99,8 +103,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         return wide ? List.of(new Rect2i(leftPos-164,topPos,160,238)) : List.of();
     }
 
-    private boolean mapping(){return wide || compactScene;}
-
+    private boolean mapping(){return wide || compactScene&&!batching();}
 
     public ConduitScreen(ConduitMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -116,6 +119,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     }
 
     private void send(int id) {
+        // A new path or flow selection always returns to routing, even before the next menu update.
         if(id<20 || id==ConduitMenu.INSERT || id==ConduitMenu.EXTRACT || id==ConduitMenu.FACE
                 || id>=ConduitMenu.CONFIGURE && id<=ConduitMenu.PREVIOUS_RULE || id==ConduitMenu.PASTE
                 || id==ConduitMenu.FIT || id==ConduitMenu.REMOVE){
@@ -151,14 +155,15 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         copyClip=addRenderableWidget(new IconButton(leftPos+162,topPos+3,32,18,null,ignored->send(ConduitMenu.COPY
             +dev.zythis.coppermine.ConduitClipboard.Scope.of(Screen.hasControlDown(),Screen.hasShiftDown()).ordinal())));
         pasteClip=addRenderableWidget(new IconButton(leftPos+196,topPos+3,34,18,null,ignored->send(ConduitMenu.PASTE)));
-        extract=button(84,43,151,ConduitMenu.EXTRACT,ConduitIcons.Icon.EXTRACT);
-        insert=button(84,66,151,ConduitMenu.INSERT,ConduitIcons.Icon.INSERT);
+        extract=button(80,43,155,ConduitMenu.EXTRACT,ConduitIcons.Icon.EXTRACT);
+        insert=button(80,66,155,ConduitMenu.INSERT,ConduitIcons.Icon.INSERT);
         extract.setHeight(21);insert.setHeight(21);
         extractChannel=button(237,43,55,ConduitMenu.EXTRACT_CHANNEL,ConduitIcons.Icon.ITEM);
         insertChannel=button(237,66,55,ConduitMenu.INSERT_CHANNEL,ConduitIcons.Icon.ITEM);
         extractChannel.setHeight(21);insertChannel.setHeight(21);
         takeFilter=filterButton(84,1);
         sendFilter=filterButton(190,0);
+        batch=new BatchPanel();
         speed=button(8,114,75,ConduitMenu.SPEED,ConduitIcons.Icon.RATE);
         control=button(85,114,115,ConduitMenu.CONTROL,ConduitIcons.Icon.WITHOUT_SIGNAL);
         signal=button(202,114,90,ConduitMenu.SIGNAL,ConduitIcons.Icon.DIRECT);
@@ -284,15 +289,8 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     }
 
     private void filterAction(IconButton button,int side,String name,String where){
-        boolean chosen=editor!=null&&editor.side()==side;
-        boolean waiting=pendingSide>=0;
+        boolean chosen=editor!=null&&!batching()&&editor.side()==side;
         String label=button.active?name+" filter":"Locked";
-        if(waiting){
-            button.active=false;
-            button.state(pendingSide==side?"Opening…":name+" filter",where+" · "+name+" filter",
-                "Waiting for the server to select the filter.",false);
-            return;
-        }
         button.state(chosen?"Done · "+name:label,where+" · "+name+" filter"+(chosen?" · Editing":""),
             !button.active?"This fitting only supports the other direction.":chosen?"Return to flow settings. This filter is saved.":
             "Edit what "+(side==1?"leaves":"enters")+" this neighbor. Inventory and JEI copy samples. Flow stays unchanged.",chosen);
@@ -320,7 +318,8 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             g.drawString(font,summary(p.extractFilter),111,179,StationUi.PANEL_TEXT,false);
             g.drawString(font,summary(p.insertFilter),111,192,StationUi.PANEL_TEXT,false);
         }
-        StationUi.status(g,font,Component.literal("Pick a filter to copy samples."),75,206,150,2,StationUi.PANEL_TEXT);
+        String status=menu.precisionStatus();
+        StationUi.status(g,font,Component.literal(status.isEmpty()?"Pick a filter to copy samples.":status),75,206,150,2,StationUi.PANEL_TEXT);
     }
 
     private void refresh(){
@@ -339,10 +338,13 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         boolean closed=menu.conduit.isSideClosed(menu.side());
         var level=menu.conduit.getLevel();
         boolean installed=takesItems()&&menu.conduit.fitted(menu.side());
-        if(menu.filterSide==pendingSide||!flow||installed)pendingSide=-1;
-        if(editor!=null&&(!editor.sameRule(menu)||installed&&editor.side()!=(menu.conduit.nozzle(menu.side())?0:1)))editor=null;
-        boolean sampling=sampleTarget()!=null;
-        menu.showPalette=(!flow||sampling)&&(wide||!compactScene);
+        if(editor!=null && (!editor.sameRule(menu) ||
+                installed && editor.side()!=(menu.conduit.nozzle(menu.side())?0:1)))editor=null;
+        if(batching()&&!menu.precisionAvailable())editor=null;
+        boolean sampling=activeEditor()&&!batching();
+        switchView.visible=!wide;
+        control.active=extractChannel.active=selfFeed.active=true;
+        menu.showPalette=(!flow||sampleTarget()!=null)&&(wide||!compactScene);
         String view=flow&&!sampling?"Details":"Samples";
         switchView.state(compactScene?view:"Map",compactScene?"Show "+view:"Show port map",
             compactScene?"Switch from the map to "+view+".":"Click a neighbor in the map to select its face.",compactScene);
@@ -387,7 +389,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
                 extra?"Block faces configured":inputPaused(p)?"Output on, input paused":p.active()?
                 (p.insert&&p.extract?"Both directions":p.insert?"Send only":"Take only"):"Off for "+menu.domain().label().toLowerCase(java.util.Locale.ROOT);
             faces[i].state("",FACES[i]+" · "+neighbors[i]+" · "+state,FACES[i]+" face. "+state+".\n"+
-                (faces[i].closed?"Select this face, then click Open to reopen it.":
+                (faces[i].closed?"Select this face, then click Reopen to reconnect it.":
                     faces[i].connected?"A conduit or active connection is attached.":"No active arm is attached."),i==menu.face);
         }
         for(int i=0;i<4;i++)tabs[i].state(TABS[i],i==3?"Redstone ports":TABS[i]+" ports",
@@ -402,10 +404,10 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             whenClosed+(redstone?"Read this block’s signal. Output pauses input.":"Pull "+TABS[menu.tab].toLowerCase(java.util.Locale.ROOT)+" from this neighbor."));
         direction(insert,redstone?"Send signal":("Send into "+target),port.insert,false,where,
             whenClosed+(redstone?"Send this channel’s signal and pause input.":"Deliver "+TABS[menu.tab].toLowerCase(java.util.Locale.ROOT)+" into this neighbor."));
-        extract.setWidth(energy?208:151);
-        insert.setWidth(energy?208:151);
+        extract.setWidth(energy?212:155);
+        insert.setWidth(energy?212:155);
         faceOpen.icon=closed?ConduitIcons.Icon.CLOSED:ConduitIcons.Icon.OPEN;
-        faceOpen.state(closed?"Open":"Close","Whole face: "+(closed?"closed":"open"),
+        faceOpen.state(closed?"Reopen":"Close","Whole face: "+(closed?"closed":"open"),
             (closed?"Click to reopen this face, including heat.":"Click to disconnect this face, including heat.")+
             "\nIts neighbour's facing conduit end changes too.",!closed);
         boolean transparent=menu.conduit.getBlockState().getValue(CopperlineConduitBlock.TRANSPARENT);
@@ -483,7 +485,12 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         shaft.state(coupled?"Cut shaft":"Link shaft","Shaft · "+FACES[menu.face]+" · "+(coupled?"linked · ":"cut · ")+speedLabel,
                 closed?"Reopen this arm to change its shaft.":
                 "Click to "+(coupled?"cut":"link")+" this end. Shift-click for both ends. Fit another axis for a 1:1 bevel turn. Conflicting drives can break blocks.",coupled);
+        deny.active=components.active=clear.active=true;
+        if(sampling&&menu.filterSide==1&&menu.precisionBusy()){
+            deny.active=components.active=clear.active=less.active=more.active=limit.active=false;
+        }
         refreshFitting(port,editing,closed);
+        batch.refresh(where);
         heatInfo.detail("Heat: shared automatically","Heat flows automatically across open connected faces. It has no separate insert or extract switches.\n"+
             "Closing a whole face also disconnects heat."+(menu.conduit.telemetry().isEmpty()?"":"\n\n"+menu.conduit.telemetry()));
     }
@@ -547,7 +554,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
 
     @Override protected void slotClicked(Slot slot,int index,int button,ClickType type){
         // A hotkey can still refer to the old hovered slot after closing the palette.
-        if(menu.showPalette && sampleTarget()!=null)super.slotClicked(slot,index,button,type);
+        if(slot!=null && menu.showPalette && sampleTarget()!=null)super.slotClicked(slot,index,button,type);
     }
 
     @Override public boolean mouseClicked(double x,double y,int button){
@@ -555,7 +562,11 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             int i=scene.pick(x,y);
             if(i>=0){faces[i].playDownSound(minecraft.getSoundManager());select(i);return true;}
         }
-        if(sampleTarget()!=null)for(int i=0;i<ConduitFilter.SIZE;i++)if(overGhost(i,x,y)){
+        if(activeEditor())for(int i=0;i<ConduitFilter.SIZE;i++)if(overGhost(i,x,y)){
+            if(batching()||sampleTarget()==null){
+                if(button==0)send(100+i);
+                return true;
+            }
             if(button==0||button==1)send(button==1?110+i:100+i);return true;
         }
         if(button==1){
@@ -590,9 +601,10 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         if(compactHeader)StationUi.panel(graphics,x+1,y+2,59,49);
         if(flow()&&editor==null&&(wide||!compactScene))StationUi.panel(graphics,x+68,y+158,163,74);
         if(flow()&&editor==null)StationUi.panel(graphics,x+7,y+135,100,20);
-        if(sampleTarget()!=null)StationUi.panel(graphics,x+7,y+113,101,20);
+        if(batching())StationUi.panel(graphics,x+8,y+182,284,50);
+        if(activeEditor())StationUi.panel(graphics,x+7,y+113,101,20);
         for(var slot:menu.slots)if(slot.isActive())StationUi.slot(graphics,x+slot.x,y+slot.y,flow());
-        if(sampleTarget()==null)return;
+        if(!activeEditor())return;
         var filter=menu.filter();
         for(int i=0;i<ConduitFilter.SIZE;i++){
             int sx=x+GHOST_X+i*GHOST_STEP,sy=y+GHOST_Y;
@@ -600,7 +612,9 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             if(i==menu.selected)graphics.renderOutline(sx-1,sy-1,20,20,StationUi.COPPER);
             if(takesItems()&&!filter.items[i].isEmpty()){
                 graphics.renderItem(filter.items[i],sx+1,sy+1);
-                if(stockActive(filter))graphics.renderItemDecorations(font,filter.items[i],sx+1,sy+1);
+                if(batching()&&menu.port().precision().mode()==Mode.RECIPE_RATIO)
+                    graphics.renderItemDecorations(font,filter.items[i],sx+1,sy+1,Integer.toString(menu.port().precision().count(i)));
+                else if(!batching()&&stockActive(filter))graphics.renderItemDecorations(font,filter.items[i],sx+1,sy+1);
             }else if(takesFluids()&&!filter.fluids[i].isEmpty()){
                 fluid(graphics,filter.fluids[i],sx+1,sy+1);
                 if(stockActive(filter)){
@@ -628,14 +642,20 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         int start=compactHeader?62:8;
         String header=heading();
         if(compactHeader&&menu.blockFace>=0)header=FACES[menu.face].charAt(0)+" → "+FACES[menu.blockFace]+" · "+neighbor;
+        if(menu.conduit.isSideClosed(menu.side()))header=FACES[menu.face]+" · Closed · "+neighbor;
         StationUi.line(graphics,font,Component.literal(header),start,7,159-start,StationUi.INK);
         if(flow()){
             if(editor!=null){
-                if(sampleTarget()==null){
+                if(!activeEditor()){
                     graphics.drawString(font,"Waiting for the selected filter…",9,124,StationUi.INK,false);
                     return;
                 }
                 graphics.drawCenteredString(font,sampleLabel(),58,119,StationUi.PANEL_TEXT);
+                if(batching()){
+                    batch.draw(graphics);
+                    return;
+                }
+                if(sampleTarget()==null)StationUi.status(graphics,font,Component.literal("Finish the current batch before editing Take samples."),76,167,149,4,StationUi.INK);
                 var filter=menu.filter();
                 String amount=takesItems()?(filter.items[menu.selected].isEmpty()?"Empty":"×"+filter.items[menu.selected].getCount()):
                     filter.fluids[menu.selected].isEmpty()?"Empty":fluidAmount(filter.fluids[menu.selected].getAmount());
@@ -663,7 +683,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             int i=scene.pick(mouseX,mouseY);
             if(i>=0)graphics.renderTooltip(font,faces[i].getMessage(),mouseX,mouseY);
         }
-        if(sampleTarget()==null)return;
+        if(!activeEditor())return;
         var filter=menu.filter();
         for(int i=0;i<ConduitFilter.SIZE;i++)if(overGhost(i,mouseX,mouseY)){
             if(takesItems()&&!filter.items[i].isEmpty())graphics.renderTooltip(font,filter.items[i],mouseX,mouseY);
@@ -672,6 +692,104 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
                 if(stockActive(filter))lines.add(Component.literal(filter.fluids[i].getAmount()+" mB stock level"));
                 graphics.renderComponentTooltip(font,lines,mouseX,mouseY);
             }
+        }
+    }
+
+    /** A separate view of Take. Ghost clicks select a ratio ingredient, never replace it or set a reserve. */
+    private final class BatchPanel {
+        private final IconButton open=addRenderableWidget(new IconButton(leftPos+226,topPos+90,66,19,null,
+            ignored->editFilter(1,true)));
+        private final IconButton mode=button(110,114,182,ConduitMenu.PRECISION_MODE,null);
+        private final IconButton smaller=button(183,GHOST_Y,18,ConduitMenu.AMOUNT_DOWN,ConduitIcons.Icon.MINUS);
+        private final IconButton larger=button(274,GHOST_Y,18,ConduitMenu.AMOUNT_UP,ConduitIcons.Icon.PLUS);
+        private final IconButton fewer=button(183,GHOST_Y,18,ConduitMenu.RATIO_DOWN,ConduitIcons.Icon.MINUS);
+        private final IconButton extra=button(274,GHOST_Y,18,ConduitMenu.RATIO_UP,ConduitIcons.Icon.PLUS);
+        private final IconButton cap=button(8,159,92,ConduitMenu.BATCH_CAP,null);
+        private final IconButton pulse=button(104,159,92,ConduitMenu.BATCH_PULSE,null);
+        private final IconButton wait=button(200,159,92,ConduitMenu.BATCH_WAIT,null);
+
+        void refresh(String where){
+            boolean available=menu.precisionAvailable();
+            open.visible=available;
+            takeFilter.setWidth(available?69:102);
+            sendFilter.setX(leftPos+(available?155:190));
+            sendFilter.setWidth(available?69:102);
+            var settings=menu.port().precision();
+            boolean enabled=available&&settings.mode()!=Mode.OFF;
+            boolean ratio=settings.mode()==Mode.RECIPE_RATIO;
+            boolean held=menu.precisionBusy();
+            boolean show=batching()&&activeEditor();
+            open.state(batching()?"Done":enabled?"Batch ON":"Batch",where+" · Take batches · "+label(settings),
+                batching()?"Return to flow settings.":"Set the Take order and quantity. Set aside stock separately in Take filter.",batching()||enabled);
+            if(held)extractChannel.active=selfFeed.active=false;
+            if(enabled&&settings.pulse()){
+                control.active=false;
+                control.state("Per pulse","One order per pulse","Use Batch to change this. Pick the signal source on the right.",true);
+            }
+            if(batching()){
+                switchView.visible=shaft.visible=heatInfo.visible=fitting.visible=false;
+                if(!wide)configure.visible=turnLeft.visible=turnRight.visible=false;
+            }
+            mode.visible=show;
+            cap.visible=pulse.visible=show&&enabled;
+            wait.visible=fewer.visible=extra.visible=show&&ratio;
+            smaller.visible=larger.visible=show&&enabled&&!ratio;
+            if(!show)return;
+
+            boolean sample=!menu.filter().items[menu.selected].isEmpty();
+            mode.active=cap.active=pulse.active=wait.active=!held;
+            fewer.active=!held&&sample&&settings.count(menu.selected)>1;
+            extra.active=!held&&sample&&settings.count(menu.selected)<64;
+            smaller.active=!held&&settings.amount()>1;
+            larger.active=!held&&settings.amount()<64;
+            mode.state("Take order · "+label(settings),"Take order · "+label(settings)+" · "+menu.precisionStatus(),
+                "Cycle first match, source slots, item types, recipe ratio and off. Switching off resets batch settings.",enabled);
+            smaller.state("","Reduce turn size · "+settings.amount(),"Take up to one fewer item per turn.",false);
+            larger.state("","Increase turn size · "+settings.amount(),"Take up to one more item per turn.",false);
+            fewer.state("","Reduce ingredient "+(menu.selected+1)+" · "+settings.count(menu.selected),"Use one fewer per recipe. Keep stays unchanged.",false);
+            extra.state("","Increase ingredient "+(menu.selected+1)+" · "+settings.count(menu.selected),"Use one more per recipe. Keep stays unchanged.",false);
+            String ceiling=settings.cap()==0?"No batch cap":"Batch cap "+settings.cap();
+            cap.state(ceiling,"Receiver · "+ceiling,"Maximum of each item at the receiver. Its Send filter still applies.",settings.cap()!=0);
+            pulse.state(settings.pulse()?"Per pulse":"Signal rule","Take · "+(settings.pulse()?"One order per pulse":"Use signal rule"),
+                "Per pulse starts one order on a rising edge. Signal rule uses the normal Take control.",settings.pulse());
+            wait.state(settings.waitForBatch()?"Wait for all":"Stream parts","Recipe delivery",
+                "Wait for all ingredients or send in slot order as stocked. An unfinished order holds its receiver.",settings.waitForBatch());
+        }
+
+        private String label(ConduitPrecision settings){
+            return switch(settings.mode()){
+                case OFF->"Off";
+                case FIRST_MATCH->"First match";
+                case SLOT_ROUND_ROBIN->"Rotate slots";
+                case ITEM_ROUND_ROBIN->"Rotate items";
+                case RECIPE_RATIO->"Recipe ratio";
+            };
+        }
+
+        void draw(GuiGraphics g){
+            var settings=menu.port().precision();
+            String hint=switch(settings.mode()){
+                case OFF->"Choose a Take order above. Use Take filter for samples and Keep for stock left behind.";
+                case FIRST_MATCH->"Use the first matching stack. Turn size is a maximum, subject to the transfer rate.";
+                case SLOT_ROUND_ROBIN->"Take turns by source slot. Turn size is a maximum.";
+                case ITEM_ROUND_ROBIN->"Take turns by distinct item. Extra stacks of one type share its turn.";
+                case RECIPE_RATIO->"Pick a Take sample above for its recipe count. Set Allow and Keep separately in Take filter.";
+            };
+            if(settings.mode()==Mode.RECIPE_RATIO){
+                String text=menu.filter().items[menu.selected].isEmpty()?"Pick sample":"Recipe ×"+settings.count(menu.selected);
+                g.drawString(font,text,237-font.width(text)/2,141,StationUi.INK,false);
+            }else if(settings.mode()!=Mode.OFF){
+                String text="Up to "+settings.amount();
+                g.drawString(font,text,237-font.width(text)/2,141,StationUi.INK,false);
+            }
+            String status=menu.precisionStatus();
+            if(menu.precisionBusy()){
+                status+=" · "+menu.precisionRemaining()+" left";
+                hint="Finish this order before changing the Take filter, channel or batch. Keep the original receiver connected.";
+            }
+            if(status.isEmpty())status="Ordinary transfers";
+            StationUi.line(g,font,Component.literal(status),14,188,272,StationUi.WARNING);
+            StationUi.status(g,font,Component.literal(hint),14,201,237,3,StationUi.PANEL_TEXT);
         }
     }
 
