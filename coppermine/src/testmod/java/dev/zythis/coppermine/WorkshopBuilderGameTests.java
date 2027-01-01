@@ -45,6 +45,8 @@ public final class WorkshopBuilderGameTests {
         final ProjectTableEntity drawer;
         final ArtisanGolemEntity worker;
         final WorkshopLot lot;
+        final int stage;
+        /** Null for the hand-cranked starter. */
         final WorkshopPlan plan;
         final Map<Item, Integer> bill = new LinkedHashMap<>();
         /** Things on the lot before the Builder starts. */
@@ -58,7 +60,8 @@ public final class WorkshopBuilderGameTests {
             this.h = h;
             level = h.getLevel();
             lot = WorkshopLot.of(SAWMILL, h.absolutePos(new BlockPos(11, 1, facing == Direction.SOUTH ? 8 : 16)), facing);
-            plan = WorkshopPlan.of(SAWMILL, stage, stage == 2 ? "water" : stage == 3 ? "automatic" : "timber");
+            this.stage = stage;
+            plan = stage == 1 ? null : WorkshopPlan.of(SAWMILL, stage, branch(stage));
             // Level ground around the lot. The lot itself stays empty.
             for (var at : BlockPos.betweenClosed(h.absolutePos(new BlockPos(0, 1, 0)), h.absolutePos(new BlockPos(23, 1, 23))))
                 if (!lot.bounds().isInside(at) && level.isEmptyBlock(at)) level.setBlockAndUpdate(at, Blocks.STONE.defaultBlockState());
@@ -77,6 +80,15 @@ public final class WorkshopBuilderGameTests {
             }
         }
 
+        static String branch(int stage) {
+            return stage == 1 ? "manual" : stage == 2 ? "water" : stage == 3 ? "automatic" : "timber";
+        }
+
+        static java.util.List<ConstructionPlan.Cell> cells(int stage, WorkshopLot lot) {
+            return (stage == 1 ? ConstructionPlan.preset(SAWMILL.name(), false, false) : WorkshopPlan.of(SAWMILL, stage, branch(stage)).plan())
+                .oriented(lot.forward());
+        }
+
         /** Earn the tier, print it at a Schematic Table and anchor it on bare ground. */
         void anchor() {
             var earned = WorkshopLot.of(SAWMILL, lot.ground().above(60), lot.forward());
@@ -85,15 +97,15 @@ public final class WorkshopBuilderGameTests {
             Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", source);
             earned.record(player, SAWMILL, project, "");
             var record = VillageCommissions.Villages.in(level).workshop(source);
-            record.putInt("Stage", plan.stage());
-            record.putString("Branch", plan.branch());
+            record.putInt("Stage", stage);
+            record.putString("Branch", branch(stage));
             Blueprints.learn(player, SAWMILL.name(), SAWMILL.title);
             var desk = lot.local(4, 1, -1);
             level.setBlockAndUpdate(desk, SurveyContent.TABLE.get().defaultBlockState());
             player.setPos(Vec3.atBottomCenterOf(lot.local(2, 1, -1)));
             player.getInventory().add(new ItemStack(Items.PAPER));
             player.getInventory().add(new ItemStack(Items.INK_SAC));
-            var reply = SchematicShelf.act(player, desk, "print", new WorkshopPrint(SAWMILL, plan.stage(), plan.branch()).key());
+            var reply = SchematicShelf.act(player, desk, "print", stage == 1 ? "sawmill" : new WorkshopPrint(SAWMILL, stage, branch(stage)).key());
             h.assertTrue(reply.startsWith("Personal blueprint"), reply);
             var sheet = player.getInventory().items.stream().filter(i -> i.is(VillageBoardContent.BLUEPRINT.get())).findFirst().orElseThrow();
             level.setBlockAndUpdate(lot.ground(), Blocks.DIRT.defaultBlockState());
@@ -108,10 +120,7 @@ public final class WorkshopBuilderGameTests {
 
         /** Stage the tier below and register it, then start the real upgrade guide at its machine. */
         void standing() {
-            var below = plan.stage() == 2 ? ConstructionPlan.preset(SAWMILL.name(), false, false)
-                : WorkshopPlan.of(SAWMILL, plan.stage() - 1, plan.stage() == 3 ? "water" : plan.stage() == 4 ? "automatic" : "timber").plan();
-            var cells = below.oriented(lot.forward()).stream()
-                .sorted(java.util.Comparator.comparingInt(c -> c.offset().getY())).toList();
+            var cells = cells(stage - 1, lot).stream().sorted(java.util.Comparator.comparingInt(c -> c.offset().getY())).toList();
             for (var cell : cells) {
                 var at = lot.ground().offset(cell.offset());
                 if (cell.symbol() == 'U' || cell.symbol() == 'f' || cell.clearance()) continue;
@@ -124,8 +133,8 @@ public final class WorkshopBuilderGameTests {
             var project = new CompoundTag();
             Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", id);
             lot.record(player, SAWMILL, project, "");
-            record().putInt("Stage", plan.stage() - 1);
-            record().putString("Branch", plan.stage() == 2 ? "manual" : plan.stage() == 3 ? "water" : plan.stage() == 4 ? "automatic" : "timber");
+            record().putInt("Stage", stage - 1);
+            record().putString("Branch", branch(stage - 1));
         }
 
         void upgrade() {
@@ -143,7 +152,7 @@ public final class WorkshopBuilderGameTests {
         }
 
         void survey() {
-            for (var cell : plan.oriented(lot)) {
+            for (var cell : cells(stage, lot)) {
                 var at = lot.ground().offset(cell.offset());
                 if (level.getBlockEntity(at) != null) standing.put(at, level.getBlockEntity(at));
                 if (cell.clearance() || cell.symbol() == 'f') continue;
@@ -153,6 +162,11 @@ public final class WorkshopBuilderGameTests {
                     bill.merge(cell.symbol() == 'U' ? Items.WATER_BUCKET : cell.sample().getBlock().asItem(), 1, Integer::sum);
                 }
             }
+        }
+
+        int owed() {
+            return (int) cells(stage, lot).stream().filter(c -> !c.clearance() && c.symbol() != 'f'
+                && !c.fitsWorkshop(level, lot.ground().offset(c.offset()), false)).count();
         }
 
         void stock() { bill.forEach((item, n) -> put(item, n)); }
@@ -178,23 +192,25 @@ public final class WorkshopBuilderGameTests {
 
         void built() {
             h.assertTrue(worker.buildOrder() == null && !worker.mobility.away() && worker.builder.load().isEmpty(), info());
-            String issue = plan.issue(level, lot);
-            h.assertTrue(issue.isEmpty(), issue);
+            for (var cell : cells(stage, lot)) {
+                var at = lot.ground().offset(cell.offset());
+                h.assertTrue(cell.fitsWorkshop(level, at, false), at + " needs " + cell.guide(level, at));
+            }
         }
 
         void paid(String label) {
             for (var item : bill.keySet())
                 h.assertTrue(count(item) == 0, count(item) + " spare " + item);
             h.assertTrue(count(Items.BUCKET) == bill.getOrDefault(Items.WATER_BUCKET, 0), "buckets " + count(Items.BUCKET));
-            standing.forEach((at, entity) -> h.assertTrue(level.getBlockEntity(at) == entity, "replaced working part at " + at));
+            standing.forEach((at, entity) -> h.assertTrue(level.getBlockEntity(at) == entity || stage == 2 && at.equals(lot.drive(SAWMILL)), "replaced working part at " + at));
             LOG.info("WORKSHOP_BUILDER {} tier {} already {} fixture 0 builder {} player 0 ticks {}",
-                label, plan.stage(), already, owed, level.getGameTime() - began);
+                label, stage, already, owed, level.getGameTime() - began);
         }
 
         /** Dial the mills, then paste each waiting connection. */
         int commission() {
             int clicks = 0;
-            for (var cell : plan.oriented(lot))
+            for (var cell : cells(stage, lot))
                 if (level.getBlockEntity(lot.ground().offset(cell.offset())) instanceof CompactWaterMillEntity mill && mill.selectedRpm() != 64) {
                     h.assertTrue(mill.setSelectedRpm(64), "drive refused speed");
                     clicks++;
@@ -215,7 +231,7 @@ public final class WorkshopBuilderGameTests {
 
         /** Save and load every block entity on the lot, as an unload would. */
         void reload() {
-            for (var cell : plan.oriented(lot)) {
+            for (var cell : cells(stage, lot)) {
                 var at = lot.ground().offset(cell.offset());
                 if (!(level.getBlockEntity(at) instanceof CopperlineConduitEntity || level.getBlockEntity(at) instanceof BarrelBlockEntity)) continue;
                 var old = level.getBlockEntity(at);
@@ -239,18 +255,21 @@ public final class WorkshopBuilderGameTests {
                 SawmillServiceGameTests.commission(h, player, id);
                 if (fresh) Blueprints.refresh(player, plot);
                 else choose(21);
-                h.assertTrue(record().getInt("Stage") == plan.stage(), "not registered");
+                h.assertTrue(record().getInt("Stage") == stage, "not registered");
                 job("log_boards");
+                player.setPos(Vec3.atBottomCenterOf(lot.local(2, 1, -2)));
                 barrel(0).setItem(0, new ItemStack(Items.OAK_LOG));
             }).thenWaitUntil(() -> h.assertTrue(boards() == 6, "first log delivered " + boards()))
             .thenExecute(() -> {
                 reload();
                 barrel(0).setItem(0, new ItemStack(Items.OAK_LOG));
             }).thenWaitUntil(() -> h.assertTrue(boards() == 12, "log after reload delivered " + boards()))
-            .thenExecute(() -> {
-                level.removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
-                h.succeed();
-            });
+            .thenExecute(this::finish);
+        }
+
+        void finish() {
+            level.removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
+            h.succeed();
         }
 
         // Tier III sends spare boards on to the building drawer.
@@ -262,39 +281,230 @@ public final class WorkshopBuilderGameTests {
         }
     }
 
-    private static void fresh(GameTestHelper h, String name, Direction facing, boolean mobile) {
-        var s = new Site(h, name, 5, facing, mobile);
+    private static void fresh(GameTestHelper h, int stage, Direction facing, boolean mobile) {
+        var s = new Site(h, "Saw" + stage + facing + (mobile ? "M" : "S"), stage, facing, mobile);
         s.anchor();
         s.stock();
         s.assign();
-        s.deliver(h.startSequence().thenWaitUntil(s::built).thenExecute(() -> s.paid("fresh " + facing + (mobile ? " mobile" : " station"))));
+        var sequence = h.startSequence().thenWaitUntil(s::built)
+            .thenExecute(() -> s.paid("fresh " + facing + (mobile ? " mobile" : " station")));
+        if (stage > 1) s.deliver(sequence);
+        else sequence.thenExecute(() -> h.assertTrue(s.record().getInt("Stage") == 1, "starter did not register"))
+            .thenExecute(s::finish);
     }
 
-    private static void upgrade(GameTestHelper h, String name, Direction facing, boolean mobile) {
-        var s = new Site(h, name, 5, facing, mobile);
+    private static void upgrade(GameTestHelper h, int stage, int added, Direction facing, boolean mobile) {
+        var s = new Site(h, "Up" + stage + facing + (mobile ? "M" : "S"), stage, facing, mobile);
         s.standing();
         var sequence = h.startSequence().thenIdle(40).thenExecute(() -> {
             s.upgrade();
-            h.assertTrue(s.owed == 11, "expected 11 additions, found " + s.owed);
-            s.barrel(5).setItem(20, new ItemStack(Items.DIAMOND, 2));
+            h.assertTrue(added < 0 || s.owed == added, "expected " + added + " additions, found " + s.owed);
+            if (stage > 2) s.barrel(5).setItem(20, new ItemStack(Items.DIAMOND, 2));
             s.stock();
             s.assign();
         }).thenWaitUntil(s::built).thenExecute(() -> {
-            s.paid("IV to V " + facing + (mobile ? " mobile" : " station"));
-            h.assertTrue(s.barrel(5).countItem(Items.DIAMOND) == 2 && s.record().getInt("Stage") == 4, "touched the working shop");
+            s.paid("upgrade " + facing + (mobile ? " mobile" : " station"));
+            h.assertTrue(s.count(com.simibubi.create.AllBlocks.HAND_CRANK.asItem()) == (stage == 2 ? 1 : 0), "crank credit");
+            h.assertTrue((stage == 2 || s.barrel(5).countItem(Items.DIAMOND) == 2) && s.record().getInt("Stage") == stage - 1,
+                "touched the working shop");
         });
         s.deliver(sequence);
     }
 
-    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 4000)
-    public static void stationBuildsSawmillFiveFromClearGround(GameTestHelper h) { fresh(h, "SawStation", Direction.SOUTH, false); }
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 1200)
+    public static void stationBuildsTheStarter(GameTestHelper h) { fresh(h, 1, Direction.SOUTH, false); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 3000)
+    public static void stationBuildsTierTwoFromClearGround(GameTestHelper h) { fresh(h, 2, Direction.SOUTH, false); }
 
     @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 4000)
-    public static void stationAddsSawmillFiveToAWorkingFour(GameTestHelper h) { upgrade(h, "SawUpgrade", Direction.SOUTH, false); }
+    public static void stationBuildsTierThreeFromClearGround(GameTestHelper h) { fresh(h, 3, Direction.NORTH, false); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 4000)
+    public static void stationBuildsTierFourFromClearGround(GameTestHelper h) { fresh(h, 4, Direction.SOUTH, false); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 4000)
+    public static void stationBuildsTierFiveFromClearGround(GameTestHelper h) { fresh(h, 5, Direction.SOUTH, false); }
 
     @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 30000)
-    public static void mobileBuildsSawmillFiveFromClearGround(GameTestHelper h) { fresh(h, "SawFlyer", Direction.NORTH, true); }
+    public static void mobileBuildsTierFiveFromClearGround(GameTestHelper h) { fresh(h, 5, Direction.NORTH, true); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 3000)
+    public static void stationSwapsTheCrankForTierTwo(GameTestHelper h) { upgrade(h, 2, -1, Direction.SOUTH, false); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 6000)
+    public static void mobileSwapsTheCrankForTierTwo(GameTestHelper h) { upgrade(h, 2, -1, Direction.NORTH, true); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 4000)
+    public static void stationUpgradesToTierThree(GameTestHelper h) { upgrade(h, 3, -1, Direction.NORTH, false); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 4000)
+    public static void stationUpgradesToTierFour(GameTestHelper h) { upgrade(h, 4, -1, Direction.SOUTH, false); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 4000)
+    public static void stationUpgradesToTierFive(GameTestHelper h) { upgrade(h, 5, 11, Direction.SOUTH, false); }
 
     @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 8000)
-    public static void mobileAddsSawmillFiveToAWorkingFour(GameTestHelper h) { upgrade(h, "SawVisitor", Direction.NORTH, true); }
+    public static void mobileUpgradesToTierFive(GameTestHelper h) { upgrade(h, 5, 11, Direction.NORTH, true); }
+
+    // ---- Limits ----
+
+    private static String step(Site s) {
+        String reply = s.worker.buildOrder().advance(s.player, s.worker, s.drawer);
+        return reply == null ? "" : reply;
+    }
+
+    /** Refusals keep the part in the drawer and say what to do. Work already placed stays. */
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void shortageObstructionVetoAndCancelSpendNothing(GameTestHelper h) {
+        var s = new Site(h, "SawLimits", 5, Direction.SOUTH, false);
+        s.standing();
+        s.upgrade();
+        var saw = net.minecraft.world.item.Items.DARK_OAK_PLANKS;
+        var mill = WaterMillContent.ADVANCED_COMPACT.get().asItem();
+        var artisan = ArtisanGolemContent.ITEM.get();
+        s.assign();
+        h.assertTrue(step(s).contains("supply") && step(s).contains("kinds short"), "no named shortage · " + step(s));
+
+        // A cheaper listed finish and a customized machine both stay in the drawer.
+        s.put(Items.OAK_PLANKS, 8);
+        var named = new ItemStack(artisan);
+        named.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Ada"));
+        h.assertTrue(s.drawer.depositDrawer(-1, named, false).isEmpty(), "fixture drawer");
+        for (int i = 0; i < 4; i++) step(s);
+        h.assertTrue(s.count(Items.OAK_PLANKS) == 8 && s.owed() == 11, "substituted a finish or spent a named golem");
+
+        // Another mod or a claim refuses the machine.
+        s.put(mill, 1);
+        var at = s.lot.local(-2, 1, 6);
+        int[] refused = {0};
+        java.util.function.Consumer<net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent> deny = e -> {
+            if (e.getEntity() == s.player && e.getPos().equals(at)) {
+                refused[0]++;
+                e.setCanceled(true);
+            }
+        };
+        var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+        bus.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, deny);
+        try { step(s); } finally { bus.unregister(deny); }
+        h.assertTrue(refused[0] == 1 && s.level.isEmptyBlock(at) && s.count(mill) == 1, "veto spent or kept the mill");
+
+        // Somebody's chest in the way is never touched.
+        s.level.setBlockAndUpdate(at, Blocks.CHEST.defaultBlockState());
+        h.assertTrue(step(s).contains("clear Chest at " + at.toShortString()) && s.count(mill) == 1, "obstruction · " + step(s));
+        s.level.removeBlock(at, false);
+
+        // Losing build permission or the assignment stops it. The same paper resumes.
+        s.player.getAbilities().mayBuild = false;
+        step(s);
+        h.assertTrue(s.count(mill) == 1, "built without permission");
+        s.player.getAbilities().mayBuild = true;
+        var old = s.worker.buildOrder();
+        s.worker.assignConstruction(s.player);
+        h.assertTrue(s.worker.buildOrder() == null && old.advance(s.player, s.worker, s.drawer) == null && s.count(mill) == 1, "canceled job spent");
+        s.assign();
+        var resumed = ConstructionJob.read(s.worker.buildOrder().save());
+        h.assertTrue(resumed.equals(s.worker.buildOrder()), "lost assignment on save");
+        String placed = resumed.advance(s.player, s.worker, s.drawer);
+        h.assertTrue(placed.contains("placed") && s.count(mill) == 0 && WaterMillContent.ADVANCED_COMPACT.get() == s.level.getBlockState(at).getBlock(),
+            "did not resume · " + placed);
+
+        // Help by hand counts. The Builder does not pay for it again.
+        var crew = s.lot.local(-1, 1, 6);
+        var cell = Site.cells(5, s.lot).stream().filter(c -> s.lot.ground().offset(c.offset()).equals(crew)).findFirst().orElseThrow();
+        s.level.setBlockAndUpdate(crew, cell.sample());
+        s.put(artisan, 1);
+        for (int i = 0; i < 4; i++) step(s);
+        h.assertTrue(s.count(artisan) == 1 && s.owed() == 9, "paid for assisted work · owed " + s.owed());
+
+        // Canceling the upgrade retires the job and leaves the blocks.
+        var stale = s.worker.buildOrder();
+        s.put(saw, 5);
+        h.assertTrue(MillUpgrade.cancel(s.player) && stale.advance(s.player, s.worker, s.drawer) == null
+            && s.count(saw) == 5 && s.owed() == 9 && s.record().getInt("Stage") == 4, "canceled upgrade kept building");
+        s.finish();
+    }
+
+    /** A survey copy can name a saw. Only a workshop's own drawing may have one placed. */
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void ordinaryBlueprintsAndUnassignedGuidesGetNoMachines(GameTestHelper h) {
+        var s = new Site(h, "SawOrdinary", 5, Direction.SOUTH, false);
+        var saw = com.simibubi.create.AllBlocks.MECHANICAL_SAW;
+        var ticket = new CompoundTag();
+        var palette = new net.minecraft.nbt.ListTag();
+        palette.add(net.minecraft.nbt.NbtUtils.writeBlockState(saw.getDefaultState()));
+        palette.add(net.minecraft.nbt.NbtUtils.writeBlockState(Blocks.STONE_BRICKS.defaultBlockState()));
+        ticket.put("Palette", palette);
+        ticket.putIntArray("Cells", new int[]{0, 0, 0, 1, 1, 0, 0, 0});
+        var sheet = Blueprints.print(s.player, ticket, "Saw copy", false);
+        Copperline.child(VillageCommissions.ledger(s.player), Blueprints.ISSUED).put(ticket.getUUID("Copy").toString(), ticket);
+        var at = s.lot.ground();
+        s.player.setPos(Vec3.atBottomCenterOf(s.lot.local(2, 1, -1)));
+        s.level.setBlockAndUpdate(at, Blocks.DIRT.defaultBlockState());
+        h.assertTrue(Blueprints.place(s.player, sheet, at, Direction.SOUTH), "anchor copy");
+        s.level.removeBlock(at, false);
+        s.put(saw.asItem(), 1);
+        s.put(Items.STONE_BRICKS, 1);
+        s.assign();
+        for (int i = 0; i < 4; i++) step(s);
+        h.assertTrue(s.count(saw.asItem()) == 1 && s.count(Items.STONE_BRICKS) == 0 && s.level.isEmptyBlock(at.east()), "copied a machine");
+        s.worker.assignConstruction(s.player);
+        Blueprints.recover(s.player);
+
+        // A guide that names another building or another owner's shop is refused.
+        s.standing();
+        s.upgrade();
+        s.record().putUUID("Builder", UUID.randomUUID());
+        s.player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.PAPER));
+        s.worker.assignConstruction(s.player);
+        h.assertTrue(s.worker.buildOrder() == null, "assigned another owner's workshop");
+        s.record().putUUID("Builder", s.player.getUUID());
+        s.assign();
+        s.record().putUUID("Builder", UUID.randomUUID());
+        s.stock();
+        step(s);
+        h.assertTrue(s.owed() == 11, "kept building after ownership changed");
+        s.finish();
+    }
+
+    /** The owner names a listed finish by holding it. Everything else stays as drawn. */
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 3000)
+    public static void chosenFinishReplacesOnlyItsListedPositions(GameTestHelper h) {
+        var s = new Site(h, "SawFinish", 3, Direction.SOUTH, false);
+        s.anchor();
+        int grilles = s.bill.remove(Blocks.WAXED_COPPER_GRATE.asItem());
+        s.stock();
+        s.put(Items.IRON_BARS, grilles);
+        s.player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.IRON_BARS));
+        s.assign();
+        h.startSequence().thenWaitUntil(s::built).thenExecute(() -> {
+            h.assertTrue(s.count(Items.IRON_BARS) == 0, "left the chosen grilles");
+            s.paid("fresh with iron grilles");
+            s.finish();
+        });
+    }
+
+    /** A carried bucket and its water survive a dock reload, and cancellation returns exactly one bucket. */
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 6000)
+    public static void mobileWaterTripSurvivesReloadAndCancelOnce(GameTestHelper h) {
+        var s = new Site(h, "SawWater", 2, Direction.NORTH, true);
+        s.anchor();
+        s.stock();
+        s.assign();
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(s.worker.builder.load().is(Items.WATER_BUCKET), s.info()))
+            .thenExecute(() -> {
+                var copy = new ArtisanGolemEntity(s.worker.getBlockPos(), s.worker.getBlockState());
+                copy.loadCustomOnly(s.worker.saveCustomOnly(s.level.registryAccess()), s.level.registryAccess());
+                h.assertTrue(copy.builder.load().is(Items.WATER_BUCKET) && s.worker.buildOrder().equals(copy.buildOrder())
+                    && s.count(Items.WATER_BUCKET) == 0, "lost the bucket or job in a save");
+                s.worker.assignConstruction(s.player);
+            }).thenWaitUntil(() -> h.assertTrue(!s.worker.mobility.away() && s.worker.builder.load().isEmpty(), s.info()))
+            .thenExecute(() -> {
+                h.assertTrue(s.count(Items.WATER_BUCKET) + s.count(Items.BUCKET) == 1, "duplicated or lost the bucket");
+                s.assign();
+            }).thenWaitUntil(s::built).thenExecute(() -> {
+                s.paid("fresh after canceled water trip");
+                s.finish();
+            });
+    }
 }
