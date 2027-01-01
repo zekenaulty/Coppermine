@@ -54,6 +54,8 @@ public final class WorkshopBuilderGameTests {
         final Map<Item, Integer> bill = new LinkedHashMap<>();
         /** Things on the lot before the Builder starts. */
         final Map<BlockPos, BlockEntity> standing = new HashMap<>();
+        /** Set for a private design, which has its own captured cells. */
+        java.util.List<ConstructionPlan.Cell> drawn;
         int already, owed;
         UUID id;
         CompoundTag plot;
@@ -64,12 +66,16 @@ public final class WorkshopBuilderGameTests {
         }
 
         Site(GameTestHelper h, String name, VillageBlueprint family, String route, int stage, Direction facing, boolean mobile) {
+            this(h, name, family, route, stage, facing, mobile, family == VillageBlueprint.MILL_HOUSE);
+        }
+
+        /** Older Milling Houses kept their stone one block up. Only their upgrades still use that drawing. */
+        Site(GameTestHelper h, String name, VillageBlueprint family, String route, int stage, Direction facing, boolean mobile, boolean floor) {
             this.h = h;
             this.family = family;
             this.route = route;
             level = h.getLevel();
-            lot = WorkshopLot.of(family, h.absolutePos(new BlockPos(11, 1, facing == Direction.SOUTH ? 8 : 16)), facing,
-                family == VillageBlueprint.MILL_HOUSE);
+            lot = WorkshopLot.of(family, h.absolutePos(new BlockPos(11, 1, facing == Direction.SOUTH ? 8 : 16)), facing, floor);
             this.stage = stage;
             plan = stage == 1 ? null : WorkshopPlan.of(family, stage, branch(stage), lot.floorMill());
             // Level ground around the lot. The lot itself stays empty.
@@ -95,7 +101,7 @@ public final class WorkshopBuilderGameTests {
         }
 
         java.util.List<ConstructionPlan.Cell> cells(int stage) {
-            return (stage == 1 ? ConstructionPlan.preset(family.name(), false, false, lot.floorMill())
+            return drawn != null ? drawn : (stage == 1 ? ConstructionPlan.preset(family.name(), false, false, lot.floorMill())
                 : WorkshopPlan.of(family, stage, branch(stage), lot.floorMill()).plan())
                 .oriented(lot.forward());
         }
@@ -111,12 +117,18 @@ public final class WorkshopBuilderGameTests {
             record.putInt("Stage", stage);
             record.putString("Branch", branch(stage));
             Blueprints.learn(player, family.name(), family.title);
+            print(stage == 1 ? family.name().toLowerCase(java.util.Locale.ROOT) : new WorkshopPrint(family, stage, branch(stage)).key());
+            survey();
+            h.assertTrue(already == 0, already + " positions were already built");
+        }
+
+        private void print(String key) {
             var desk = lot.local(4, 1, -1);
             level.setBlockAndUpdate(desk, SurveyContent.TABLE.get().defaultBlockState());
             player.setPos(Vec3.atBottomCenterOf(lot.local(2, 1, -1)));
             player.getInventory().add(new ItemStack(Items.PAPER));
             player.getInventory().add(new ItemStack(Items.INK_SAC));
-            var reply = SchematicShelf.act(player, desk, "print", stage == 1 ? family.name().toLowerCase(java.util.Locale.ROOT) : new WorkshopPrint(family, stage, branch(stage)).key());
+            var reply = SchematicShelf.act(player, desk, "print", key);
             h.assertTrue(reply.startsWith("Personal blueprint"), reply);
             var sheet = player.getInventory().items.stream().filter(i -> i.is(VillageBoardContent.BLUEPRINT.get())).findFirst().orElseThrow();
             level.setBlockAndUpdate(lot.ground(), Blocks.DIRT.defaultBlockState());
@@ -125,13 +137,97 @@ public final class WorkshopBuilderGameTests {
             level.removeBlock(desk, false);
             plot = Blueprints.active(VillageCommissions.ledger(player));
             id = plot.getCompound(Blueprints.PAPER).getUUID("BuildingId");
+        }
+
+        /** What a player sets by hand on finished machines: washer water, the gravel order and the metal filter. */
+        void prepare(WorkshopLot source, java.util.List<ConstructionPlan.Cell> cells) {
+            for (var cell : cells) if (level.getBlockEntity(source.ground().offset(cell.offset())) instanceof HydraulicWashingChamberEntity washer)
+                washer.tank().fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1000),
+                    net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+            if (family == VillageBlueprint.MILL_HOUSE && stage >= 4) {
+                if (route.equals("crusher")) ((MillingColumnEntity) level.getBlockEntity(source.local(5, 11, 5))).setOrder(MillingColumnEntity.GRAVEL);
+                if (stage == 5) {
+                    var chute = (PrecisionExtractorEntity) level.getBlockEntity(source.local(5, 6, 5));
+                    var metals = route.equals("crusher") ? java.util.List.of("iron", "copper", "zinc") : java.util.List.of("iron");
+                    for (int i = 0; i < metals.size(); i++)
+                        chute.policy.ghosts[i] = new ItemStack(AdvancedWorksGameTests.item("coppermine:" + metals.get(i) + "_fines"));
+                    chute.policy.amount = 8;
+                    chute.changed();
+                }
+            }
+        }
+
+        private WorkshopLot source;
+
+        /** Run a customized shop a quarter turn away and well above the lot, so its private copy is rotated. */
+        void original() {
+            var facing = lot.forward().getClockWise();
+            var trial = WorkshopLot.of(family, lot.ground().above(30), facing, lot.floorMill()).bounds().getCenter();
+            var middle = h.absolutePos(new BlockPos(11, 31, 11));
+            source = WorkshopLot.of(family, lot.ground().above(30).offset(middle.getX() - trial.getX(), 0, middle.getZ() - trial.getZ()),
+                facing, lot.floorMill());
+            var cells = (stage == 1 ? ConstructionPlan.preset(family.name(), false, false, lot.floorMill()) : plan.plan()).oriented(facing);
+            raise(source, cells);
+            prepare(source, cells);
+            // The owner's own touches: a copper step and a covered conduit in the floor.
+            level.setBlockAndUpdate(source.local(0, 0, 1), Blocks.COPPER_BLOCK.defaultBlockState());
+            var pipe = source.local(3, 0, 1);
+            level.setBlockAndUpdate(pipe, SolarThermalContent.CONDUIT.get().defaultBlockState());
+            ((CopperlineConduitEntity) level.getBlockEntity(pipe)).setFacade(Blocks.OAK_PLANKS.defaultBlockState());
+            var project = new CompoundTag();
+            id = UUID.randomUUID();
+            Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", id);
+            source.record(player, family, project, "");
+            record().putInt("Stage", stage);
+            record().putString("Branch", branch(stage));
+            Blueprints.learn(player, family.name(), family.title);
+            player.setPos(Vec3.atBottomCenterOf(source.local(2, 1, 0)));
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ToolmakingContent.OMNI_TOOL.get()));
+        }
+
+        void originalRuns() {
+            if (plan == null) return;
+            var issue = WorkshopTrial.check(level, source, plan, false);
+            h.assertTrue(issue.isEmpty(), "original " + issue);
+        }
+
+        /** Save that shop privately, print it and anchor the copy on the bare lot. */
+        void copy() {
+            var original = CompletedBuilding.find(level, id);
+            player.setPos(Vec3.atBottomCenterOf(original.machine().relative(source.forward(), -2)));
+            var door = new BuildingSession.Door(BuildingSession.Kind.MACHINE, original.machine(), level.dimension().location().toString(), "");
+            var draft = ask(BuildingSession.overview(player, door, original, 0, ""), BuildingSession.Action.DESIGN);
+            h.assertTrue(draft.contains("Drawing"), "capture " + draft.getString("Note"));
+            var saved = ask(draft, BuildingSession.Action.SAVE_DESIGN);
+            h.assertTrue(saved.getString("Note").startsWith("Saved"), saved.getString("Note"));
+            var key = SchematicShelf.catalog(player).getList("Rows", 10).stream().map(CompoundTag.class::cast)
+                .filter(r -> r.getBoolean(WorkshopDesign.KEY)).findFirst().orElseThrow().getString("Key");
+            for (var at : BlockPos.betweenClosed(source.ground().offset(-16, -1, -16), source.ground().offset(16, 18, 16)))
+                if (!level.isEmptyBlock(at)) level.setBlock(at, Blocks.AIR.defaultBlockState(), 2 | 16);
+            print(key);
+            drawn = Blueprints.cells(player, plot);
             survey();
-            h.assertTrue(already == 0, already + " positions were already built");
+            h.assertTrue(already == 0 && bill.containsKey(Items.COPPER_BLOCK) && bill.containsKey(Items.OAK_PLANKS),
+                "customized bill " + already + " " + bill);
+        }
+
+        private CompoundTag ask(CompoundTag view, BuildingSession.Action action) {
+            return BuildingSession.act(player, new BuildingSession.Request(action, view.getUUID("Session"), 0, "Ivy"));
         }
 
         /** Stage the tier below and register it, then start the real upgrade guide at its machine. */
         void standing() {
             var cells = cells(stage - 1).stream().sorted(java.util.Comparator.comparingInt(c -> c.offset().getY())).toList();
+            raise(lot, cells);
+            id = UUID.randomUUID();
+            var project = new CompoundTag();
+            Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", id);
+            lot.record(player, family, project, "");
+            record().putInt("Stage", stage - 1);
+            record().putString("Branch", branch(stage - 1));
+        }
+
+        private void raise(WorkshopLot lot, java.util.List<ConstructionPlan.Cell> cells) {
             for (var cell : cells) {
                 var at = lot.ground().offset(cell.offset());
                 if (cell.symbol() == 'U' || cell.symbol() == 'f' || cell.clearance()) continue;
@@ -140,12 +236,6 @@ public final class WorkshopBuilderGameTests {
             }
             for (var cell : cells) if (cell.symbol() == 'U')
                 level.setBlockAndUpdate(lot.ground().offset(cell.offset()), cell.sample());
-            id = UUID.randomUUID();
-            var project = new CompoundTag();
-            Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", id);
-            lot.record(player, family, project, "");
-            record().putInt("Stage", stage - 1);
-            record().putString("Branch", branch(stage - 1));
         }
 
         void upgrade() {
@@ -167,12 +257,15 @@ public final class WorkshopBuilderGameTests {
             for (var cell : cells(stage)) {
                 var at = lot.ground().offset(cell.offset());
                 if (level.getBlockEntity(at) != null) standing.put(at, level.getBlockEntity(at));
-                if (cell.clearance() || cell.symbol() == 'f' || CrushingHouse.automatic(cell.symbol())) continue;
+                var fluid = cell.sample().getFluidState();
+                boolean water = cell.sample().is(Blocks.WATER);
+                if (cell.clearance() || water && !fluid.isSource() || CrushingHouse.automatic(cell.symbol())) continue;
                 if (cell.fitsWorkshop(level, at, family == VillageBlueprint.MILL_HOUSE)) already++;
                 else {
                     owed++;
                     var sample = cell.sample();
-                    bill.merge(cell.symbol() == 'U' ? Items.WATER_BUCKET
+                    if (cell.cover() != null && !cell.cover().isAir()) bill.merge(cell.cover().getBlock().asItem(), 1, Integer::sum);
+                    bill.merge(water ? Items.WATER_BUCKET
                         : com.simibubi.create.AllBlocks.GEARBOX.has(sample) && sample.getValue(
                             net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS) != Direction.Axis.Y
                         ? com.simibubi.create.AllItems.VERTICAL_GEARBOX.get() : sample.getBlock().asItem(), 1, Integer::sum);
@@ -253,6 +346,33 @@ public final class WorkshopBuilderGameTests {
                     clicks++;
                 }
             return clicks;
+        }
+
+        void running() {
+            var issue = WorkshopTrial.check(level, lot, plan, false);
+            h.assertTrue(issue.isEmpty(), issue);
+        }
+
+        /** Paste each waiting connection with the temporary plan, then let the normal check record the tier. */
+        void register() {
+            boolean fresh = !VillageCommissions.ledger(player).contains(MillUpgrade.KEY);
+            player.setPos(Vec3.atBottomCenterOf(lot.local(2, 1, 0)));
+            if (fresh) Blueprints.refresh(player, plot);
+            if (plan.routes() != null) {
+                if (!fresh) {
+                    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
+                    MillUpgrade.open(player, WorkshopPlan.anchor(lot, family), route);
+                }
+                if (family == VillageBlueprint.MIX_HOUSE) MixingOrderGameTests.commission(h, player, id);
+                else if (family == VillageBlueprint.WASH_HOUSE) WashCommissionGameTests.commission(h, player, id, false);
+                else if (family == SAWMILL) SawmillServiceGameTests.commission(h, player, id);
+                else PressingHouseGameTests.commission(h, player, id);
+            }
+            if (fresh) Blueprints.refresh(player, plot);
+            else choose(21);
+            h.assertTrue(record().getInt("Stage") == stage && record().getString("Branch").equals(branch(stage)),
+                "not registered · " + WorkshopCommission.check(player, lot, plan, plot));
+            LOG.info("WORKSHOP_RUNNING {} {} tier {} registered", family, branch(stage), stage);
         }
 
         BarrelBlockEntity barrel(int depth) { return (BarrelBlockEntity) level.getBlockEntity(lot.local(1, 1, depth)); }
