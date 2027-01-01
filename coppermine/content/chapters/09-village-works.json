@@ -193,6 +193,7 @@
     {
       "id": "press_house",
       "title": "Pressing house",
+      "subtitle": "Sheets first, then the optional Clockmaker for Precision Mechanisms",
       "icon": "create:mechanical_press",
       "x": -3,
       "y": -3,
@@ -201,7 +202,7 @@
         "village_works.letter"
       ],
       "glance": {
-        "benefit": "Turn a copper ingot into a sheet with a hand crank."
+        "benefit": "Crank out sheets. Finish II for the optional Clockmaker."
       },
       "tasks": [
         {
@@ -218,7 +219,7 @@
         "Take this job at the board. Aim at the front left corner. Build the four-by-four shelter inside the blue line. Leave room for the violet nine-by-nine lot, two blocks left of the corner and six right. Only the shelter needs building today.",
         "Put a Depot on the floor and mount a Mechanical Press two blocks above it. Leave one empty block between them. The shaft runs across the doorway. Mount the Hand Crank on the right end as you face in.",
         "Place a copper ingot on the Depot. Hold use on the crank until the head comes down, then collect the sheet. For building stone, use a Basin instead of the Depot. Compact two stone and one gravel without heat. A Stonecutter turns the result into Deepslate Bricks or Tiles.",
-        "Return for inspection, then crouch-use a book on the press. Once the wheel turns, choose Clockmaker to build a side bench for your first Precision Mechanism."
+        "After inspection, open Upgrades at the plaque. Plan and bill previews II. Start upgrade begins the build. Finish II, then open Workshop → Clockmaker for the optional Precision Mechanism line. A plan preview cannot start it."
       ]
     },
     {
