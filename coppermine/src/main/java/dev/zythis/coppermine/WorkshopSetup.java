@@ -77,7 +77,7 @@ final class WorkshopSetup {
     final WorkshopConnections line;
     final WorkshopOrder order;
     final String structure, power;
-    final boolean bench;
+    final boolean bench, benchFault;
     final CompoundTag state;
     final ServerLevel level;
 
@@ -114,6 +114,7 @@ final class WorkshopSetup {
         structure = issue;
         String drive = structure.isEmpty() ? WorkshopTrial.check(level, lot, plan, false) : structure;
         power = drive.isEmpty() && bench ? WorkshopClockmaker.issue(level, lot) : drive;
+        benchFault = drive.isEmpty() && bench && !power.isEmpty();
         line = new WorkshopConnections(level, lot, targets, shafts, state);
         order = new WorkshopOrder(level, lot, source, job);
     }

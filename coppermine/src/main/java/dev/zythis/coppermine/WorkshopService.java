@@ -167,6 +167,7 @@ final class WorkshopService {
         data.putBoolean("Commissioned", setup.trained() || setup.state.getBoolean("Bench") && !setup.bench
             && setup.state.contains("Learned"));
         data.putBoolean("Powered", setup.power.isEmpty());
+        data.putBoolean("BenchFault", setup.benchFault);
         String shortage = line.shortage(setup.job);
         if (shortage.isEmpty()) shortage = setup.order.shortage();
         data.putBoolean("Stocked", shortage.isEmpty() && !line.nodes.isEmpty());
