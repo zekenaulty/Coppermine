@@ -6,6 +6,7 @@ import com.simibubi.create.AllItems;
 import dev.zythis.coppermine.BuildingSession.Action;
 import dev.zythis.coppermine.MixingHouseGameTests.Line;
 import dev.zythis.coppermine.WorkshopActions.Change;
+import java.util.List;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -303,12 +304,26 @@ public final class MixingOrderGameTests {
             h.assertTrue(other.basin.isEmpty() && WorkshopTrial.check(level, other.lot, other.plan, true).contains("overflow"),
                 "old items could be credited to the next test");
             var restored = feed.port(ConduitDomain.ITEM, Direction.SOUTH);
+            var repair = new Change(Action.REPAIR, 0);
+            restored.precision(new ConduitPrecision(ConduitPrecision.Mode.RECIPE_RATIO, 1, 0, false, false, List.of()));
+            var wait = WorkshopActions.run(p, shop.view(), repair, false);
+            h.assertTrue(repair.equals(wait.preview()) && wait.note().contains("Stream parts")
+                && wait.note().contains("Wait for all") && !wait.note().contains("cap 0")
+                && !restored.precision().waitForBatch(), "wait-only preview " + wait);
+            restored.precision(new ConduitPrecision(ConduitPrecision.Mode.RECIPE_RATIO, 1, 16, false, false,
+                List.of(1, 3, 1, 1, 1, 1, 1, 1, 1)));
             restored.extractChannel = 8;
             feed.port(ConduitDomain.ITEM, Direction.WEST).priority = 13;
             delivery.insertChannel = 9;
             h.assertTrue(shop.view().trained() && !shop.view().ready()
                 && WorkshopShipment.selection(level, line.lot, line.plan).isEmpty(), "damaged line became hand-fed");
+            var custom = WorkshopActions.run(p, shop.view(), repair, false).note();
+            h.assertTrue(custom.contains("3 × Gravel") && custom.contains("1 × Gravel") && custom.contains("cap 16")
+                && custom.contains("64/s") && custom.contains("Stream parts") && restored.precision().count(1) == 3,
+                "missing prior settings " + custom);
             shop.change(Action.REPAIR, 0);
+            h.assertTrue(restored.precision().cap() == 0 && restored.precision().waitForBatch()
+                && restored.precision().count(1) == 1, "precision not restored");
             h.assertTrue(restored.extractChannel == 2 && delivery.insertChannel == 9, "repair touched second connection");
             shop.change(Action.REPAIR, 3);
             line.ready();

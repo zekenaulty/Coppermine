@@ -66,6 +66,14 @@ public final class MixingLedgerGameTests {
         for (int i = 0; i < setup.line.nodes.size(); i++) {
             if (setup.line.nodes.get(i).ready()) continue;
             view = click(p, view, BuildingSession.Action.PASTE, i);
+            if (i == 0 && plan.family() == VillageBlueprint.MIX_HOUSE) {
+                var service = view.getCompound("Service");
+                String text = service.getString("Preview");
+                h.assertTrue(service.getBoolean("Confirm") && text.contains("1 × Clay Ball")
+                    && text.contains("Wait for all") && !text.contains("cap 0") && !text.contains("RECIPE_RATIO")
+                    && text.contains("On the last paste · Set Basin recipe") && !service.getString("Fault").contains("Set Basin recipe"),
+                    "cold preview " + service);
+            }
             if (view.getCompound("Service").getBoolean("Confirm"))
                 view = click(p, view, BuildingSession.Action.CONFIRM, 0);
             setup = WorkshopService.inspect(p, id);
@@ -79,10 +87,28 @@ public final class MixingLedgerGameTests {
         p.setPos(Vec3.atBottomCenterOf(plaque.relative(lot.forward().getOpposite())));
         var door = new BuildingSession.Door(BuildingSession.Kind.PLAQUE, plaque, level.dimension().location().toString(), "");
         h.assertTrue(door.valid(p, site), "unreachable plaque " + plan.family());
-        view = WorkshopService.open(p, setup, door, 0, InteractionHand.MAIN_HAND);
+        var overview = BuildingSession.overview(p, door, site, 0, "");
+        h.assertTrue(overview.contains("Service"), "plaque cannot reach Service");
+        view = click(p, overview, BuildingSession.Action.SERVICE, 0);
+        if (plan.family() == VillageBlueprint.MIX_HOUSE) {
+            var service = view.getCompound("Service");
+            h.assertTrue(service.getString("Bill").contains("1 × Clay Ball")
+                && service.getString("Next").contains("1 × Sand")
+                && service.getString("Supply").contains("Street barrel 0"), "missing cold instructions " + service);
+        }
         int index = setup.jobs.stream().map(WorkshopRoutes.Job::key).toList().indexOf(job);
         var review = click(p, view, BuildingSession.Action.JOB, index);
         h.assertTrue(review.getCompound("Service").getBoolean("Confirm"), "no job preview " + plan.family());
+        if (plan.family() == VillageBlueprint.MIX_HOUSE) {
+            String preview = review.getCompound("Service").getString("Preview");
+            h.assertTrue(preview.contains("1 × Zinc Ingot") && preview.contains("1 × Copper Ingot")
+                && preview.contains("Kindled heat") && preview.contains("Wait for all")
+                && !preview.contains("RECIPE_RATIO") && !preview.contains("cap 0"), "brass preview " + preview);
+            var cancelled = click(p, review, BuildingSession.Action.SERVICE, 0);
+            h.assertTrue(WorkshopService.inspect(p, id).job.key().equals("dirt")
+                && !cancelled.getCompound("Service").getBoolean("Confirm"), "cancel changed job");
+            review = click(p, cancelled, BuildingSession.Action.JOB, index);
+        }
         click(p, review, BuildingSession.Action.CONFIRM, 0);
         var installed = WorkshopService.inspect(p, id);
         h.assertTrue(installed.ready() && installed.job.key().equals(job), "job selection failed " + job);
@@ -147,7 +173,23 @@ public final class MixingLedgerGameTests {
 
     @GameTest(template = "works_lot", batch = "mixing_ledger", timeoutTicks = 1200)
     public static void thirdTierPrintShowsHeatButKeepsAnExistingFloor(GameTestHelper h) {
-        new DirectMillGameTests.Build(h, VillageBlueprint.MIX_HOUSE, 3).runWithDrawnHearth();
+        var mixer = VillageBlueprint.MIX_HOUSE;
+        for (int stage = 2; stage <= 5; ++stage) {
+            String branch = switch (stage) {
+                case 2 -> "water";
+                case 3 -> "automatic";
+                default -> "brass";
+            };
+            var plan = WorkshopPlan.of(mixer, stage, branch);
+            String steps = WorkshopInstructions.steps(plan).toString();
+            h.assertTrue(steps.contains("1 Clay Ball") && steps.contains("1 Zinc Ingot") && steps.contains("Service")
+                && !steps.contains("Fit 2 funnels") && !steps.contains("exit funnel"), "wrong Mixer steps " + stage);
+            if (stage == 3) h.assertTrue(steps.contains("52 extra placements") && steps.contains("Solar Hearth")
+                && WorkshopGuidance.benefit(mixer, stage, branch).contains("connected II"), "missing comparison");
+            if (stage == 5) h.assertTrue(WorkshopInstructions.maintenance(plan).toString().contains("20 Iron Ingots"),
+                "missing Whisk order");
+        }
+        new DirectMillGameTests.Build(h, mixer, 3).runWithDrawnHearth();
     }
 
     private static void order(GameTestHelper h, int tier) {

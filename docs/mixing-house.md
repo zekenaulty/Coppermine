@@ -16,7 +16,7 @@ Preview **Upgrades → 2 → Plan and bill** at the plaque. Remove the crank and
 
 One craft makes eight conduits. Bring two Andesite Alloy, Redstone Dust, a Shaft and a Fluid Pipe. Add three Copper Sheets on Easy or four on Normal. Expert takes two sheets, a Pressure Frame and a Ceramic Seal. Extreme takes two sheets, a Reinforced Frame Bank and a Thermal Regulator. Save the surplus for longer runs.
 
-1. Use the commissioning plan in air. Under **Connections**, paste once for the rear feed and once for collection. Skip ready connections. Check any proposed change before confirming. A completed plan files itself. Use **Finish** on an upgrade. A personal print checks completion automatically.
+1. Use the commissioning plan in air. Under **Connections**, paste once for the rear feed and once for collection. Skip ready connections. Check each proposed change before confirming. The last paste sets the Basin recipe and enables flow. A completed plan files itself. Use **Finish** on an upgrade. A personal print checks completion automatically.
 2. Open **Service → Jobs** at the plaque with an empty hand. Choose one product. The job sets the Basin filter and the two conduits. Stock the **rear barrel**, behind the Mixer. Collect at the **street barrel** in front.
 3. To switch, stop filling the rear barrel. Let the old portion finish and clear the Basin, then choose and confirm the new job. You can keep unrelated stock in the barrels.
 
@@ -25,7 +25,7 @@ One craft makes eight conduits. Bring two Andesite Alloy, Redstone Dust, a Shaft
 | Dirt | 1 Sand, 1 Gravel, 1 Clay Ball | No heat needed | 2 Dirt |
 | Brass Ingots | 1 Copper Ingot, 1 Zinc Ingot | Kindled | 2 Brass Ingots |
 
-**When it stops**, look in the Basin first. If empty, check the next portion in Service. A Clay block cannot replace a Clay Ball. Excess ingredients wait in the rear barrel. If metals are sitting in the Basin, check heat and speed. If finished goods are waiting there, free space at the street. Let the line resume. For changed settings use **Repair** on the affected face. Preview **Restore** only if you want the workshop defaults back. Lost a plan halfway through? Reissue it at the plaque and finish the outstanding connections.
+**When it stops**, look in the Basin first. If empty, check the next portion in Service. A Clay block cannot replace a Clay Ball. Excess ingredients wait in the rear barrel. If metals are sitting in the Basin, check heat and speed. If finished goods are waiting there, free space at the street. Let the line resume. For a changed face use **Repair → Repair face**. Compare the current quantities and **Stream parts** or **Wait for all** before confirming. Use **Status → Restore workshop defaults** only if you want the entire job reset. Lost a plan halfway through? Reissue it at the plaque and finish the outstanding connections.
 
 ## III · Feed the press
 

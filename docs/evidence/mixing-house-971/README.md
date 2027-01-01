@@ -2,7 +2,7 @@
 
 [Assignment](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8278108124) · [Upgrade comparison](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8279077674) · [Prior staged version](../mixing-house-784/README.md)
 
-Directed local checks on the #971 Mixing branch from #978 (`9de1deb2f168`). Test and player evidence have different limits. The tests place blocks, simulate local owners, stage knowledge, drives and ingredients, and issue server menu actions. Create recipes, rotating parts, local transport, paid crafts and delivery observations tick in the world. No island progression, blind discovery, human play time or installation on a player's machine was measured.
+Directed local checks on the #971 Mixing branch from #978 (`9de1deb2f168`), refreshed on #979 (`270b359f3b4b`). Test and player evidence have different limits. The tests place blocks, simulate local owners, stage knowledge, drives and ingredients, and issue server menu actions. Create recipes, rotating parts, local transport, paid crafts and delivery observations tick in the world. No island progression, blind discovery, human play time or installation on a player's machine was measured.
 
 ## Compare the bill before building
 
@@ -22,7 +22,7 @@ The [earlier design](../mixing-house-784/README.md) needed two Precision Funnels
 
 One Solar Hearth calls for six Solar Thermal Panels, one Glowstone Core, one Solar Heat Receiver and one Insulated Thermal Cell. A cold II avoids all four subassemblies. The two panel crafts and one receiver together use three Pressure Frames and three Thermal Regulators on Expert. Extreme replaces those three frames with three Reinforced Frame Banks. The direct III drawing can still use a valid ordinary floor until heat is needed.
 
-The following are modeled **raw input units / operations** for separate orders from empty stock. A craft can leave extras. Do not add rows as a shopping list. They exclude the gear proving run, labor at the site, travel, fuel and the parts already installed. These are recipe operations, not measured player time.
+The following are modeled **raw input units / operations** for separate orders from empty stock. A craft can leave extras. Do not add rows as a shopping list. They exclude the gear proving run, labor at the site, travel, fuel and the parts already installed. They count recipe operations. Player time was unmeasured.
 
 | Order | Easy | Normal | Expert | Extreme |
 | --- | ---: | ---: | ---: | ---: |
@@ -36,7 +36,16 @@ Reproduce the estimate with [the cost audit](../../../scripts/profile_costs.py) 
 
 ## Loaded deliveries
 
-Each loaded front received eight copper and eight zinc twice. Delivery times count server ticks from stocking, with both fronts running in the same fixture. These are samples, not rates guaranteed to the player.
+Each loaded front received eight copper and eight zinc twice. Delivery times count server ticks from stocking, with both fronts running in the same fixture. Times vary with the run.
+
+On the #978-based Normal run with the same machines as the Ledger table below, the wheel and Advanced Heavy drive started at 8 RPM. Only the faster train added a 2× Compound Gearbox with LOW toward that drive. The V crew received its own stock and power.
+
+| Installed front | Mixer speed and load | Ticks to 16 brass | Parallel rear output |
+| --- | --- | ---: | --- |
+| II wheel | 32 RPM, 128 SU | 545 | None |
+| III Heavy | 64 RPM, 256 SU | 429 | None |
+| II wheel again | 32 RPM, 128 SU | 539 | None |
+| V Heavy | 64 RPM, 256 SU | 423 | 4 Whisks by 357 |
 
 The first crank made two Dirt by tick 83. A separate hand-fed II kept the two metals in the cold Basin for 100 ticks. Adding heat underneath let that same portion pay. With the commissioned line, a wrong Clay block and a short charge waited. Restocking started the idle line. Drive loss, heat loss and a full barrel each held the job for correction.
 
@@ -46,9 +55,20 @@ For the optional Precision Funnel order, a player-built covered return sent thre
 
 ## What reached a player
 
-In two fresh Normal superflat clients, seed 971421, 854×480 at GUI scale 2, McBotty inspected staged south-facing V shops. The fixture supplied the initial plan and camera positions. On the first site, registration preceded Survival. [Locate](locate.png) marked the rear feed. An individual paste followed by Save and Quit and rejoining left [one connection outstanding](afterreload.png). The remaining paste filed the plan. The second site registered in Survival. The [street approach](elevation-b.png) and [Basin](inside-b.png) show the backed plaque, solid posts and aisle. Using the plaque empty-handed opened the matching workshop. Both sites consumed the held plan at 2/2.
+In the first two fresh Normal superflat clients, seed 971421, 854×480 at GUI scale 2, McBotty inspected staged south-facing V shops. The fixture supplied the initial plan and camera positions. On the first site, registration preceded Survival. [Locate](locate.png) marked the rear feed. An individual paste followed by Save and Quit and rejoining left [one connection outstanding](afterreload.png). The remaining paste filed the plan. The second site registered in Survival. The [street approach](elevation-b.png) and [Basin](inside-b.png) show the backed plaque, solid posts and aisle. Using the plaque empty-handed opened the matching workshop. Both sites consumed the held plan at 2/2.
 
-These are interim images. At this revision the [rear confirmation](portb.png) still prints unused recipe entries, and the completed plaque has no Mixer Service entry. The [menu action fixture](../../../coppermine/src/testmod/java/dev/zythis/coppermine/MixingLedgerGameTests.java) opens the server service at a verified door directly. It cannot establish that the player can find the button. Check the released Service screen separately.
+Those first two runs predate the plaque entry. The [original rear confirmation](portb.png) printed unused recipe slots. In the [menu test](../../../coppermine/src/testmod/java/dev/zythis/coppermine/MixingLedgerGameTests.java), both linked builds now enter through the owner's plaque menu for the job switch.
+
+### Check the revised controls
+
+Use a fresh south-facing V drawing with the shown heat, rear drives set to 64 RPM, empty barrels, an empty Basin and two bare conduits. The later two local clients staged those parts, a Survival owner and a camera facing the plaque. The following actions used real controls. McBotty supplied the clicks. The world hook injected only the stated faults and metal stock after setup. The player did not gather the inputs.
+
+1. Use the plaque empty-handed. Open Service and select the first outstanding connection. The [Dirt preview](coldS0.png) lists each ingredient, the wait rule and the recipe change on the last paste. Confirm only that connection. Saving and rejoining on the first of these clients led straight to [the second connection](returnC.png) at 1/2. Teaching both left 2/2 and Dirt selected.
+2. Choose Brass Ingots in Jobs. Check the [portion, heat and output](switchW0.png). Cancel left the ready Dirt job. Reopen, read through the last page and confirm. Both connections and the Basin changed together.
+3. Stage just **Stream parts** on the rear Take face. Open [Repair face](priorS0.png). Cancel left it streaming. Confirm restored **Wait for all**. Next stage three zinc, one copper, cap 16 and Stream parts. Preview [Restore workshop defaults](customW0.png). Cancel preserved all three differences. Confirm returned both quantities to one, cap to zero and Wait for all to on.
+4. Give the rear barrel exactly one copper and one zinc. Refresh Status. The [powered line](outW.png) had an empty output in the Basin and two brass at the street. A shortage on the next portion is consistent with a successful delivery.
+
+The final client used 1280×720 and 854×480 at scale 2 for the same previews. Resizing and paging before confirmation kept the same job. This checks the English display and the server state. Independent discovery, other locales and unaided Survival remain open.
 
 ## One paid Order Ledger, same press and external link
 
@@ -67,4 +87,4 @@ Run `-PgameTests=mixing_orders,mixing_ledger,mixing_house` in the disposable Gam
 
 The refit assertion starts after II has paid and settled. Stage one new copper at the rear. Open the upgrade with a book, start III, count the 52 additions and stage just the new parts. Finish. The same heater, first external conduit and both barrels remained installed, along with the copper and a learned, ready brass job. No new plan was issued. The fresh III copy check separately counts one fewer plain floor and one actual Solar Hearth.
 
-The Easy, Expert and Extreme selections used a new world each, with the requested profile selected before first server start. The registered Whisk and Mixer patterns were checked by crafting against the recipe manager. The first iron sheet was checked by recipe and yield. The player did not gather the ingredients. The paid linked jobs used real presses.
+The Easy, Expert and Extreme selections used a new world each, with the requested profile selected before first server start. Add `directworkshopmix,private_mix_house` to the selector to include the direct and private Mixer checks. The staged profile file was `world/coppermine-industrial.json` with `{"schema":1,"active":"expert","history":[]}` or its Easy or Extreme equivalent. Use only a new disposable test directory. The registered Whisk and Mixer patterns were checked by crafting against the recipe manager. The first iron sheet was checked by recipe and yield. The player did not gather the ingredients. The paid linked jobs used real presses.
