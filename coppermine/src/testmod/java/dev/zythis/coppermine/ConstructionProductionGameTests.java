@@ -4,13 +4,18 @@ import static dev.zythis.coppermine.AdvancedWorksGameTests.item;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.put;
 import static net.minecraft.world.item.Items.*;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -30,31 +35,132 @@ public final class ConstructionProductionGameTests {
         put(drawer, "minecraft:oak_planks", 1);
     }
 
+    private static Map<Item, Integer> sawmillBill(Direction facing, boolean upgrade) {
+        var previous = new HashSet<BlockPos>();
+        var bill = new LinkedHashMap<Item, Integer>();
+        for (int tier = upgrade ? 4 : 5; tier <= 5; tier++) {
+            var plan = WorkshopPlan.of(VillageBlueprint.SAWMILL, tier, "timber");
+            for (var cell : plan.plan().oriented(facing)) {
+                if (cell.clearance() || cell.symbol() == 'f') continue;
+                if (tier == 4) previous.add(cell.offset());
+                else if (!previous.contains(cell.offset())) {
+                    var part = cell.symbol() == 'U' ? WATER_BUCKET : cell.sample().getBlock().asItem();
+                    bill.merge(part, 1, Integer::sum);
+                }
+            }
+        }
+        return bill;
+    }
+
     @GameTest(template = "test_room", batch = BATCH)
     public static void priceOnlySawmillAdditions(GameTestHelper h) {
         for (var facing : Direction.Plane.HORIZONTAL) {
-            var previous = new java.util.HashSet<BlockPos>();
-            var bill = new java.util.LinkedHashMap<net.minecraft.world.item.Item, Integer>();
-            var additions = new java.util.LinkedHashMap<net.minecraft.world.item.Item, Integer>();
-            for (int tier : List.of(4, 5)) {
-                var plan = WorkshopPlan.of(VillageBlueprint.SAWMILL, tier, "timber");
-                for (var cell : plan.plan().oriented(facing)) {
-                    if (cell.clearance() || cell.symbol() == 'f') continue;
-                    if (tier == 4) {
-                        previous.add(cell.offset());
-                        continue;
-                    }
-                    var part = cell.symbol() == 'U' ? WATER_BUCKET : cell.sample().getBlock().asItem();
-                    bill.merge(part, 1, Integer::sum);
-                    if (!previous.contains(cell.offset())) additions.merge(part, 1, Integer::sum);
-                }
-            }
-            if (facing == Direction.NORTH) com.mojang.logging.LogUtils.getLogger().info("Sawmill V {} additions {}", bill, additions);
+            var bill = sawmillBill(facing, false);
+            var additions = sawmillBill(facing, true);
             h.assertTrue(bill.values().stream().mapToInt(Integer::intValue).sum() == 177
                 && additions.values().stream().mapToInt(Integer::intValue).sum() == 11,
                 "unexpected drawing " + facing + " " + bill + " additions " + additions);
         }
         h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 500)
+    public static void tableSuppliesFreshSawmillBill(GameTestHelper h) { sawmill(h, false, false, Direction.NORTH); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 500)
+    public static void refinerySuppliesFreshSawmillBill(GameTestHelper h) { sawmill(h, true, false, Direction.EAST); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 500)
+    public static void tableSuppliesSawmillAdditionBill(GameTestHelper h) { sawmill(h, false, true, Direction.SOUTH); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 500)
+    public static void refinerySuppliesSawmillAdditionBill(GameTestHelper h) { sawmill(h, true, true, Direction.WEST); }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void separateSawRemainsAnEligibleTool(GameTestHelper h) {
+        var table = WorkshopPlanningGameTests.table(h, new BlockPos(5, 3, 3));
+        var builder = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        var saw = item("create:mechanical_saw");
+        var needs = List.of(List.of(saw), List.of(item("create:shaft")));
+        var lot = site(h);
+        put(table, "create:mechanical_saw", 1);
+        put(table, "create:andesite_alloy", 1);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(builder.workRpm() != 0 && table.holdsWorkerLease(builder.workerId()), "drive"))
+            .thenExecute(() -> {
+                var blocked = ConstructionProduction.next(h.getLevel(), table, builder, 0, lot, needs);
+                h.assertTrue(blocked.step() == null && blocked.status().contains("separate saw"), blocked.status());
+                put(table, "create:mechanical_saw", 1);
+                var spare = ConstructionProduction.next(h.getLevel(), table, builder, 0, lot, needs);
+                h.assertTrue(spare.step() != null && spare.step().kind() == WorkshopPlanner.Kind.PROCESS, spare.status());
+                builder.tool.setStackInSlot(0, table.tryWithdrawMatching(s -> s.is(saw), 1));
+                var fitted = ConstructionProduction.next(h.getLevel(), table, builder, 0, lot, needs);
+                h.assertTrue(fitted.step() != null && fitted.step().recipe().equals(spare.step().recipe())
+                    && table.countItem(saw) == 1 && table.countItem(item("create:andesite_alloy")) == 1, fitted.status());
+            }).thenSucceed();
+    }
+
+    // Keep every other part in the drawer. The station must not consume the building's spruce
+    // or dark oak planks just because both also match the cogwheel recipe's ingredient tag.
+    private static void sawmill(GameTestHelper h, boolean refinery, boolean upgrade, Direction facing) {
+        var level = h.getLevel();
+        GolemWorkstation station;
+        if (refinery) {
+            var plant = AdvancedWorksGameTests.plant(h, new BlockPos(4, 3, 4), 128);
+            plant.cobbleEnabled = plant.deepslateEnabled = plant.refiningEnabled = false;
+            station = plant;
+        } else station = WorkshopPlanningGameTests.table(h, new BlockPos(5, 3, 3));
+        var drawer = station.drawer(level);
+        var builder = ArtisanGolemGameTests.artisan(h, drawer, Direction.NORTH);
+        var player = VillageBoardGameTests.viewer(level, "SawBill" + facing);
+        var at = station.workstationPos().east(2);
+        player.setPos(at.getCenter());
+        CommissionRewardGameTests.login(player);
+        level.addNewPlayer(player);
+        var lot = new ConstructionSupply.Site(player.getUUID(), UUID.randomUUID(), level.dimension().location(), at, facing);
+        var target = sawmillBill(facing, upgrade);
+        var parts = new ArrayList<List<Item>>();
+        target.forEach((part, n) -> parts.addAll(java.util.Collections.nCopies(n, List.of(part))));
+        var request = new ConstructionProduction.Request(lot, parts, (p,w,s) -> true);
+        var shaft = item("create:shaft");
+        var cog = item("create:cogwheel");
+        var kit = new LinkedHashMap<>(target);
+        if (upgrade) {
+            h.assertTrue(kit.remove(DARK_OAK_PLANKS) == 5, "expected five upgrade planks");
+            kit.put(DARK_OAK_LOG, 2);
+            if (refinery) {
+                h.assertTrue(kit.remove(GLASS) == 1, "expected one upgrade glass");
+                kit.put(SAND, 1);
+            }
+        } else {
+            h.assertTrue(kit.remove(shaft) == 2 && kit.remove(cog) == 2, "expected two shafts and two cogs");
+            kit.put(item("create:andesite_alloy"), 2);
+            kit.put(OAK_PLANKS, 2);
+        }
+        kit.forEach((part,n) -> put(drawer, BuiltInRegistries.ITEM.getKey(part).toString(), n));
+        var expected = new LinkedHashMap<>(target);
+        expected.merge(upgrade ? DARK_OAK_PLANKS : shaft, upgrade ? 3 : 4, Integer::sum);
+        String[] last = {"drive"};
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(builder.workRpm() != 0 && station.holdsWorkerLease(builder.workerId()), "drive"))
+        .thenExecute(() -> {
+            var quote = request.quote(player, builder, station);
+            if (!upgrade) {
+                h.assertTrue(quote.step() != null, quote.status());
+                h.assertTrue(quote.step().kind() == WorkshopPlanner.Kind.CRAFT,
+                    "kit saw counted as available equipment for " + quote.step().recipe());
+            }
+        }).thenWaitUntil(() -> {
+            if (h.getTick() % 10 == 0 && !builder.dispatchPaid())
+                last[0] = ConstructionMaterials.manufacture(player, builder, station, request);
+            h.assertTrue(!builder.dispatchPaid() && last[0].equals("Use the parts in the drawer"),
+                last[0] + " / " + builder.status());
+        }).thenIdle(15).thenExecute(() -> {
+            var actual = new LinkedHashMap<Item, Integer>();
+            for (var group : drawer.spendableGroups()) actual.merge(group.getKey().getItem(), group.getValue().intValue(), Integer::sum);
+            h.assertTrue(actual.equals(expected), "unexpected Sawmill drawer " + actual + " expected " + expected);
+            h.assertTrue(builder.batches() == (upgrade ? 2 : 3) && drawer.coordinator().size() == 0,
+                "unexpected station work " + builder.batches());
+            level.removePlayerImmediately(player, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+        }).thenSucceed();
     }
 
     @GameTest(template = "test_room", batch = BATCH)

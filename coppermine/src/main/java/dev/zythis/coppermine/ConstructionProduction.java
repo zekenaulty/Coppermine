@@ -1,5 +1,7 @@
 package dev.zythis.coppermine;
 
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllRecipeTypes;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -60,7 +62,8 @@ final class ConstructionProduction {
         var drawer = station.drawer(level);
         if (drawer == null || drawer.isRemoved()) return Quote.waitFor(null, 0, "Reconnect the station drawer");
         var stock = new LinkedHashMap<Item, Long>();
-        for (var e : drawer.spendableGroups()) if (e.getKey().isComponentsPatchEmpty())
+        var groups = drawer.spendableGroups();
+        for (var e : groups) if (e.getKey().isComponentsPatchEmpty())
             stock.merge(e.getKey().getItem(), e.getValue(), Long::sum);
         var pending = new LinkedHashMap<Item, Long>();
         for (var lease : station.activeWorkerLeases()) {
@@ -99,10 +102,30 @@ final class ConstructionProduction {
 
         class Crew implements WorkshopPlanner.Abilities {
             final Map<WorkshopPlanner.Producer, AbstractMechanicalGolemEntity> makers = new LinkedHashMap<>();
+            final Item saw = AllBlocks.MECHANICAL_SAW.asItem();
+            final boolean sawOwed = stock.containsKey(saw) && bill.spare().getOrDefault(saw, 0L) == 0L;
             String why = "";
+
+            // Tool selection also looks in the live drawer. Removing the installation saw
+            // from the ingredient view alone still lets the Artisan take it as equipment.
+            List<AbstractMechanicalGolemEntity> eligible(WorkshopPlanner.Producer p) {
+                if (!sawOwed) return crew;
+                boolean strip = p.kind() == WorkshopPlanner.Kind.STRIP;
+                if (!strip && (p.holder() == null || p.holder().value().getType() != AllRecipeTypes.CUTTING.getType()))
+                    return crew;
+                // The Artisan prefers a usable Omni-Tool to an unfitted saw for either operation.
+                if (groups.stream().map(Map.Entry::getKey).anyMatch(s -> OmniTool.usable(s)
+                        && (strip ? ArtisanGolemEntity.isTool(s) : ArtisanGolemEntity.isSaw(s)))) return crew;
+                return crew.stream().filter(w -> !(w instanceof ArtisanGolemEntity a)
+                    || (strip ? a.strips() : ArtisanGolemEntity.isSaw(a.fittedTool()))
+                    || a.buffer().spendableGroups().stream().map(Map.Entry::getKey)
+                        .anyMatch(s -> ArtisanGolemEntity.isSaw(s) || strip && OmniTool.usable(s) && ArtisanGolemEntity.isTool(s)))
+                    .toList();
+            }
+
             AbstractMechanicalGolemEntity maker(WorkshopPlanner.Producer p) {
                 if (makers.containsKey(p)) return makers.get(p);
-                var candidate = book.builderWorker(station, crew, builder, p, knowledge);
+                var candidate = book.builderWorker(station, eligible(p), builder, p, knowledge);
                 makers.put(p, candidate);
                 return candidate;
             }
@@ -110,7 +133,10 @@ final class ConstructionProduction {
             public boolean fires() { return station instanceof AdvancedRefineryEntity; }
             public int grid() { return AbstractMechanicalGolemEntity.gridAt(station); }
             public String blocker(WorkshopPlanner.Producer p) {
-                var message = book.fitness(p, station, crew, knowledge);
+                var eligible = eligible(p);
+                var message = book.fitness(p, station, eligible, knowledge);
+                if (eligible.size() < crew.size() && (message == null || !message.isEmpty()))
+                    return "Fit a separate saw · the drawer saw is for construction";
                 return message == null ? "Attach a qualified worker" : message.isEmpty() ? "Check worker power and orders" : message;
             }
             public List<Ingredient> fluidNeeds(WorkshopPlanner.Producer p) {
