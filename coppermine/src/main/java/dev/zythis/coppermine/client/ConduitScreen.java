@@ -100,7 +100,6 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     // Keep a reference sample for each direction in view, even while working on the other one.
     private final class FilterButton extends IconButton {
         private final int side;
-        private int first;
 
         FilterButton(int x,int side){
             super(leftPos+x,topPos+90,102,19,null,ignored->editFilter(side,false));
@@ -111,27 +110,32 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             return side==1?menu.port().extractFilter:menu.port().insertFilter;
         }
 
+        // Menu sync can change the domain, route or samples between a widget refresh and a frame.
+        private int firstSample(ConduitFilter filter){
+            for(int i=0;i<ConduitFilter.SIZE;i++)
+                if(takesItems()?!filter.items[i].isEmpty():!filter.fluids[i].isEmpty())return i;
+            return -1;
+        }
+
         String preview(){
-            first=-1;
-            if(!visible||!active)return "";
+            if(!visible||!active||!flow())return "";
             var filter=filter();
-            for(int i=0;i<ConduitFilter.SIZE;i++){
-                if(takesItems()?filter.items[i].isEmpty():filter.fluids[i].isEmpty())continue;
-                first=i;
-                var name=takesItems()?filter.items[i].getHoverName():filter.fluids[i].getHoverName();
-                return " · "+summary(filter)+" · First sample: "+name.getString();
-            }
-            return " · Empty";
+            int first=firstSample(filter);
+            if(first<0)return " · Empty";
+            var name=takesItems()?filter.items[first].getHoverName():filter.fluids[first].getHoverName();
+            return " · "+summary(filter)+" · First sample: "+name.getString();
         }
 
         @Override protected void renderWidget(GuiGraphics g,int mouseX,int mouseY,float partial){
+            if(!flow())return;
+            var filter=filter();
+            int first=active?firstSample(filter):-1;
             if(first<0){
                 super.renderWidget(g,mouseX,mouseY,partial);
                 return;
             }
             background(g);
             int x=getX()+2,y=getY()+2;
-            var filter=filter();
             if(takesItems())g.renderItem(filter.items[first],x,y);
             else fluid(g,filter.fluids[first],x,y);
             StationUi.line(g,font,Component.literal(label),x+18,y+3,getWidth()-21,StationUi.buttonInk(active,selected));
@@ -713,8 +717,11 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     }
     private static String fluidAmount(int amount){return amount%1000==0?amount/1000+"B":amount+"mB";}
     private void fluid(GuiGraphics graphics,FluidStack fluid,int x,int y){
+        if(fluid.isEmpty())return;
         var extension=IClientFluidTypeExtensions.of(fluid.getFluid());
-        var sprite=minecraft.getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(extension.getStillTexture(fluid));
+        var texture=extension.getStillTexture(fluid);
+        if(texture==null)return;
+        var sprite=minecraft.getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(texture);
         int tint=extension.getTintColor(fluid);
         graphics.blit(x,y,0,16,16,sprite,((tint>>16)&255)/255f,((tint>>8)&255)/255f,(tint&255)/255f,1f);
     }
