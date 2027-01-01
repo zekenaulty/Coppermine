@@ -17,6 +17,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -47,12 +48,33 @@ public final class BuildingPlaque extends HorizontalDirectionalBlock implements 
         builder.add(FACING, STANDING);
     }
     @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        // A frame lies flat on its wall. Without a wall it rests on a stand that reaches the ground.
+        boolean standing = state.getValue(STANDING);
+        int bottom = standing ? 0 : 1, depth = standing ? 3 : 1;
         return switch (state.getValue(FACING)) {
-            case NORTH -> box(0, 1, 13, 16, 15, 16);
-            case SOUTH -> box(0, 1, 0, 16, 15, 3);
-            case EAST -> box(0, 1, 0, 3, 15, 16);
-            default -> box(13, 1, 0, 16, 15, 16);
+            case NORTH -> box(1, bottom, 16 - depth, 15, 15, 16);
+            case SOUTH -> box(1, bottom, 0, 15, 15, depth);
+            case EAST -> box(0, bottom, 1, depth, 15, 15);
+            default -> box(16 - depth, bottom, 1, 16, 15, 15);
         };
+    }
+
+    private static boolean wall(BlockGetter level, BlockPos at, Direction front) {
+        var back = at.relative(front.getOpposite());
+        var support = level.getBlockState(back);
+        return support.isFaceSturdy(level, back, front) || support.is(BlockTags.FENCES) || support.is(BlockTags.WALLS);
+    }
+
+    private static boolean grounded(BlockGetter level, BlockPos at) {
+        return level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP);
+    }
+
+    /** The stand comes and goes with the wall behind the frame and the ground below it. */
+    @Override protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
+                                               LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        var front = state.getValue(FACING);
+        if (side != Direction.DOWN && side != front.getOpposite()) return state;
+        return state.setValue(STANDING, !wall(level, pos, front) && grounded(level, pos));
     }
 
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new Face(pos, state); }
@@ -106,9 +128,8 @@ public final class BuildingPlaque extends HorizontalDirectionalBlock implements 
             var at = back.relative(front);
             if (!level.hasChunkAt(back) || !Blueprints.access(player, at, true) || !level.getBlockState(at).isAir()
                     || sites.overlaps(Set.of(at.asLong()))) continue;
-            var support = level.getBlockState(back);
-            boolean wall = support.isFaceSturdy(level, back, front) || support.is(BlockTags.FENCES) || support.is(BlockTags.WALLS);
-            if (!wall && (height != 1 || !level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP))) continue;
+            boolean wall = wall(level, at, front);
+            if (!wall && (height != 1 || !grounded(level, at))) continue;
             if (!Blueprints.access(player, at) || !level.isEmptyBlock(at)) continue;
             var plaque = VillageBoardContent.PLAQUE.get().defaultBlockState().setValue(FACING, front).setValue(STANDING, !wall);
             var snapshot = BlockSnapshot.create(level.dimension(), level, at);
