@@ -4,6 +4,7 @@ import dev.zythis.coppermine.*;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -46,10 +47,10 @@ public final class IntegrationJEI implements IModPlugin {
             public boolean canHandle(ProjectTableMenu menu,IntegrationPlan recipe){return !menu.showingSides()&&!menu.isPinned()&&recipe.missing(menu.mastery())==0;}
             public IRecipeTransferError getHandlingError(ProjectTableMenu menu,IntegrationPlan recipe){
                 if(menu.showingSides())return helper.createUserErrorWithTooltip(Component.translatable("gui.coppermine.project_table.sides_for_jei"));
-                var msg=menu.isPinned()?Component.translatable("gui.coppermine.project_table.unpin_for_jei"):
-                        recipe.requires().stream().filter(m->!m.in(menu.mastery())).findFirst()
-                                .map(IntegrationPlan.Mastery::description).orElse(Component.translatable("integration.coppermine.workbench"));
-                return helper.createUserErrorWithTooltip(msg);
+                if(menu.isPinned())return helper.createUserErrorWithTooltip(Component.translatable("gui.coppermine.project_table.unpin_for_jei"));
+                var missing = JeiGuidance.steps(recipe, menu.mastery());
+                if (missing.isEmpty()) return helper.createUserErrorWithTooltip(Component.translatable("integration.coppermine.workbench"));
+                return new JeiHelpTooltip(JeiGuidance.instructions(missing, true));
             }
             public List<Slot> getRecipeSlots(ProjectTableMenu menu,IntegrationPlan recipe){return List.copyOf(menu.slots.subList(1,10));}
             public List<Slot> getInventorySlots(ProjectTableMenu menu,IntegrationPlan recipe){return menu.transferInventorySlots();}
@@ -71,23 +72,37 @@ public final class IntegrationJEI implements IModPlugin {
             var level=Minecraft.getInstance().level;
             if(level!=null)layout.addSlot(RecipeIngredientRole.OUTPUT,112,39).addItemStack(plan.getResultItem(level.registryAccess())).setStandardSlotBackground();
         }
+        private static Integer knowledge() {
+            var player = Minecraft.getInstance().player;
+            return player != null && player.containerMenu instanceof ProjectTableMenu table ? table.mastery() : null;
+        }
+        @Override public void getTooltip(ITooltipBuilder tooltip, IntegrationPlan plan, IRecipeSlotsView slots, double x, double y) {
+            if (y < 78) return;
+            var known = knowledge();
+            JeiHelpTooltip.add(tooltip, JeiGuidance.instructions(JeiGuidance.steps(plan, known), known != null));
+            JeiHelpTooltip.add(tooltip, plan.assemblyHints());
+        }
         public void draw(IntegrationPlan plan,IRecipeSlotsView slots,GuiGraphics gg,double mx,double my){
             var font=Minecraft.getInstance().font;
             gg.drawString(font,Component.translatable("integration.coppermine.workbench"),5,3,0xff3a3026,false);
             arrow.draw(gg,75,39);
             int y=81;
             var lines=new java.util.ArrayList<Component>();
-            for(var m:plan.requires())lines.add(m.description());
+            if (!plan.requires().isEmpty()) {
+                var known = knowledge();
+                var steps = JeiGuidance.steps(plan, known);
+                if (steps.isEmpty()) lines.add(JeiGuidance.text("ready"));
+                else {
+                    lines.add(JeiGuidance.text(known == null ? "browse" : "missing"));
+                    for (var step : steps) lines.add(JeiGuidance.name(step));
+                }
+            }
             lines.addAll(plan.assemblyHints());
-            for(var text:lines){
-                float scale=Math.min(1f,(getWidth()-10f)/Math.max(1,font.width(text)));
-                var pose=gg.pose();
-                pose.pushPose();
-                pose.translate(5,y,0);
-                pose.scale(scale,scale,1f);
-                gg.drawString(font,text,0,0,0xff42413b,false);
-                pose.popPose();
-                y+=11;
+            for (var text : lines) {
+                if (y + font.lineHeight > getHeight()) break;
+                var label = font.width(text) <= getWidth() - 10 ? text : JeiGuidance.text("details");
+                gg.drawString(font, label, 5, y, 0xff3a3026, false);
+                y += 11;
             }
         }
     }

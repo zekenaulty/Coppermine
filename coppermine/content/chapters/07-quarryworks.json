@@ -103,7 +103,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/solar_kindled",
-          "title": "Heat a Solar Heat Receiver to Kindled, then use its panel with both hands empty"
+          "title": "Stand by a Solar Heat Receiver delivering Kindled heat or use its connected panel with both hands empty"
         }
       ],
       "facts": [

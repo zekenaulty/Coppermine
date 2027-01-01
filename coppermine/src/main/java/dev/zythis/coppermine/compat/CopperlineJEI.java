@@ -11,6 +11,7 @@ import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -192,28 +193,14 @@ public final class CopperlineJEI implements IModPlugin {
         return String.format(java.util.Locale.ROOT,"%.1f",dev.zythis.coppermine.LavaWellEntity.ticksPerBucket(core,heat,rpm)/20);
     }
 
-    static List<Component> shelfLines(MiningShop.Listing l,IndustrialProfile profile){
-        var lines=new ArrayList<Component>();
-        lines.add(Component.literal(l.shelf()+" · "+profile.id()));
-        if(l.cost()==0)lines.add(Component.literal(l.requirement()));
-        else{
-            lines.add(Component.literal(l.cost()+" XP"));
-            lines.add(l.requirement()==null?line("jei.coppermine.supply_shelf.open"):line("jei.coppermine.supply_shelf.locked",l.requirement()));
-            lines.add(line("jei.coppermine.supply_shelf.how"));
-        }
-        return List.copyOf(lines);
-    }
-
     public static List<Note> shelf(){
         int count=MiningShop.listingCount();
         var out=new ArrayList<Note>(count);
         for(int i=0;i<count;i++){
             int index=i;
             var stack=MiningShop.listing(index,IndustrialProfile.NORMAL).stack();
-            out.add(new Note(List.of(),List.of(),List.of(List.of(stack)),()->{
-                var profile=IndustrialProfile.client();
-                return shelfLines(MiningShop.listing(index,profile),profile);
-            }));
+            out.add(new Note(List.of(),List.of(),List.of(List.of(stack)),
+                () -> JeiGuidance.shelf(index, IndustrialProfile.client())));
         }
         return out;
     }
@@ -318,14 +305,22 @@ public final class CopperlineJEI implements IModPlugin {
             int ox=WIDTH-4-19*note.outputs().size()+1;
             for(var o:note.outputs()){layout.addSlot(RecipeIngredientRole.OUTPUT,ox,SLOTS_Y).addItemStacks(o).setStandardSlotBackground();ox+=19;}
         }
+        @Override public void getTooltip(ITooltipBuilder tooltip, Note note, IRecipeSlotsView slots, double x, double y) {
+            if (type == SUPPLY_SHELF && y >= TEXT_Y) JeiHelpTooltip.add(tooltip, note.lines());
+        }
         public void draw(Note note,IRecipeSlotsView slots,GuiGraphics g,double mx,double my){
             var font=Minecraft.getInstance().font;
             if(!note.outputs().isEmpty()&&!(note.inputs().isEmpty()&&note.catalysts().isEmpty()))
                 arrow.draw(g,WIDTH-4-19*note.outputs().size()-28,SLOTS_Y+1);
             int y=TEXT_Y,end=TEXT_Y+lines*LINE;
-            for(var text:note.lines())for(var row:font.split(text,WIDTH-6)){
-                if(y+font.lineHeight>end+1)return;
-                g.drawString(font,row,3,y,0xff3b3932,false);y+=LINE;
+            for (var text : note.lines()) {
+                var rows = font.split(text, WIDTH - 6);
+                // Never cut off a step halfway. The shelf's hover shows every condition together.
+                if (type == SUPPLY_SHELF && y + rows.size() * LINE > end) break;
+                for (var row : rows) {
+                    if(y+font.lineHeight>end+1)return;
+                    g.drawString(font,row,3,y,0xff3b3932,false);y+=LINE;
+                }
             }
         }
     }

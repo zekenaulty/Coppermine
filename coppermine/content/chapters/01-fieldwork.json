@@ -233,7 +233,7 @@
       "title": "The other address",
       "text": [
         "What would you carry this far twice? A patch of sand could become a glassworks. A ledge above a cave could hold spare tools on the way down. Walk past one candidate before choosing the other.",
-        "Place a barrel and upright lightning rod or a Freight Station at least 96 blocks from your Project Table. Crouch-use a copper ingot on that node to record it. Mark the return route while the land still looks familiar.",
+        "Place a barrel and upright lightning rod or a Freight Station at least 96 horizontal blocks from your signed home Project Table in the same world. Crouch-use a copper ingot on that node to record it. Mark the return route while the land still looks familiar.",
         "Both inventories hold local stock until you open freight in Resonance. The node defaults to its coordinates. Stand beside it and use /coppermine name node followed by its name.",
         "After signing the far barrel, claim Ada’s Survey Compass here. Crouch-use the air to switch between postmarks, landforms, villages and vaults. A Project Table can make a replacement from a compass, two copper ingots and paper. Any ordinary compass still takes postmark rubbings."
       ],
@@ -248,7 +248,7 @@
         {
           "type": "advancement",
           "value": "coppermine:field/survey",
-          "title": "Crouch-use a copper ingot on a Freight Station or rod-topped barrel at least 96 blocks from home"
+          "title": "Crouch-use a copper ingot on a Freight Station or rod-topped barrel at least 96 horizontal blocks from home"
         }
       ],
       "hints": [
