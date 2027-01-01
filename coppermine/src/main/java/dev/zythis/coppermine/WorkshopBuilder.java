@@ -95,7 +95,7 @@ final class WorkshopBuilder {
     }
 
     /** The exact part first. Another finish needs the owner's choice or a position drawn as open to any. */
-    private static List<Item> options(ServerLevel level, BlockPos pos, ConstructionPlan.Cell cell, ConstructionJob job,
+    static List<Item> options(ServerLevel level, BlockPos pos, ConstructionPlan.Cell cell, ConstructionJob job,
                                       Set<Item> stock) {
         if (cell.needsCover(level, pos)) return List.of(cell.cover().getBlock().asItem());
         var exact = drawn(cell);
