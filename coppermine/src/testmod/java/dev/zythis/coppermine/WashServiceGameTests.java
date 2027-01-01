@@ -144,4 +144,90 @@ public final class WashServiceGameTests {
             LogUtils.getLogger().info("WASH_SERVICE blocked=0 resumed=3Fe switched=1dough locked=unknown");
         }).thenSucceed();
     }
+
+    @GameTest(template = "works_lot", batch = "wash_service", timeoutTicks = 520)
+    public static void kilnArmCannotTeachOrEraseASecondFace(GameTestHelper h) {
+        var line = new Line(h, 5, Direction.SOUTH);
+        var chamber = WashTowerGameTests.chamber(line, 64);
+        chamber.tank().fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE);
+        var site = new Site(line);
+        var level = h.getLevel();
+        var arm = Direction.DOWN;
+        var split = (CopperlineConduitEntity) level.getBlockEntity(line.lot.local(1, 4, 6));
+        var at = split.getBlockPos().relative(arm);
+        var item = ConduitDomain.ITEM;
+        var wet = split.port(item, arm);
+        h.startSequence().thenIdle(90).thenExecute(() -> {
+            site.teach(false);
+            site.job("wash_piles");
+            h.assertTrue(wet.target == Direction.UP && wet.insert && wet.insertChannel == 5,
+                "missing primary charge arm");
+            var saved = wet.save(level.registryAccess());
+            var extra = split.rule(item, arm, Direction.DOWN, 0);
+            extra.extract = true;
+            extra.extractChannel = 6;
+            extra.extractFilter.items[0] = new ItemStack(Items.IRON_INGOT);
+            split.portsChanged();
+            var second = extra.save(level.registryAccess());
+            var handler = net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK;
+            h.assertTrue(level.getCapability(handler, at, wet.target) != null
+                && level.getCapability(handler, at, extra.target) != null, "kiln must expose both faces");
+            var setup = site.view();
+            int face = 0;
+            for (var node : setup.line.nodes) {
+                if (node.pipe() == split) {
+                    face += node.target().faces().size() - 1; // the last arm is the charge
+                    h.assertTrue(node.target().faces().getLast().arm() == arm, "lost charge arm");
+                    break;
+                }
+                face += node.target().faces().size();
+            }
+            h.assertTrue(!setup.ready() && setup.trained() && setup.unsafe().contains("other rules"),
+                "unexpected dual-face plan support " + setup.unsafe());
+            var guidance = new Page(site).open();
+            h.assertFalse(guidance.getBoolean("Watching") || guidance.getBoolean("CanRestore")
+                || guidance.getBoolean("CanJob"), "unsupported route offered");
+            for (var action : java.util.List.of(REPAIR, RESTORE, JOB)) {
+                var change = new WorkshopActions.Change(action, action == JOB ? site.index("wash_dough") : face);
+                var reply = WorkshopActions.run(site.player, setup, change, true);
+                h.assertTrue(reply.note().equals(setup.unsafe()) && wet.save(level.registryAccess()).equals(saved)
+                    && extra.save(level.registryAccess()).equals(second), "changed another rule on " + action);
+            }
+            extra.extract = false;
+            split.portsChanged();
+            h.assertTrue(site.view().ready() && site.view().trained(), "lost commissioned settings");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "works_lot", batch = "wash_permission", timeoutTicks = 520)
+    public static void anotherTeamsClaimRevokesPendingWashConfirmation(GameTestHelper h) {
+        var line = new Line(h, 3, Direction.WEST);
+        var site = new Site(line, ConduitWorldGameTests.actor(h, line.lot.local(2, 1, 0)));
+        var level = h.getLevel();
+        var at = line.lot.local(1, 1, 1);
+        var owner = ConduitWorldGameTests.actor(h, at);
+        var page = new Page(site);
+        h.startSequence().thenIdle(90).thenExecute(() -> {
+            site.teach(false);
+            page.open();
+            var proposal = page.click(JOB, site.index("wash_dough"));
+            h.assertTrue(proposal.getBoolean("Confirm"), "expected a pending switch");
+            var original = site.view().stamp();
+            var manager = dev.ftb.mods.ftbchunks.api.FTBChunksAPI.api().getManager();
+            var source = level.getServer().createCommandSourceStack().withLevel(level).withSuppressedOutput();
+            var chunk = new dev.ftb.mods.ftblibrary.math.ChunkDimPos(level, at);
+            h.assertTrue(manager.getChunk(chunk) == null
+                && manager.getOrCreateData(owner).claim(source, chunk, false).isSuccess(), "claim failed");
+            try {
+                var refused = BuildingSession.act(site.player, new BuildingSession.Request(
+                    CONFIRM, page.menu.getUUID("Session"), 0, ""));
+                h.assertTrue(refused.isEmpty() && WorkshopService.inspect(site.player, site.id) == null,
+                    "stale access let another team switch jobs");
+            } finally {
+                manager.getChunk(chunk).unclaim(source, true);
+            }
+            h.assertTrue(original.equals(site.view().stamp()), "claim loss changed settings");
+            site.job("wash_dough");
+        }).thenSucceed();
+    }
 }

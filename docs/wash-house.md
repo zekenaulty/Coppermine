@@ -1,5 +1,19 @@
 # Wash House
 
+## Choose a job before you build
+
+Check the print’s bill against the work you want to skip. The counts below use the illustrated materials and include the earlier tiers. Stock, fuel, the Chamber fill and optional barrels are extra.
+
+| Shop | Installed positions | What changes |
+| --- | ---: | --- |
+| I | 59 | Turn the crank, collect the wash and learn the Chamber. |
+| II | 78 | Stock one barrel. The water wheel runs the fan and two conduits handle loading and collection. |
+| III | 140 | The second catch lets the fan keep clearing the Depot when the first catch fills. |
+| IV | 196 | Keep the front fan and stock the Chamber upstairs. Pick up a batch below it. |
+| V | 211 | Add fuel to fire the wash on site. Two extra upright barrels complete the high-recovery metal line. |
+
+## Learn the wash
+
 Start with **one Iron Fines** and an empty hand for the crank. Find the fan, the water between two dams, the Depot and the solid stop. Put the fines on the Depot. Crouch while you turn the crank so the fan blows through the water toward the stop. Collect **two Washed Iron Grain**. Crouch-use Paper or an Omni-Tool on the Depot to record the trial. The mark stays on the plate after collection. Flour is useful for dough, but it cannot earn this metal proof.
 
 The trial unlocks the **Hydraulic Washing Chamber** drawing in Machine Integration. At the Project Table, put a Depot in the center with **four Encased Fans** around it. The Fluid Tank goes in the top right and two Fluid Pipes go in the bottom corners. Leave the top left empty on Easy. Use Glass on Normal, a Ceramic Seal on Expert or a Thermal Regulator on Extreme.
@@ -37,5 +51,11 @@ Fit two optional barrels with the lids **up**, one behind the Chamber for flint 
 **One item at a time?** For a stack of metal fines, gravel or sand, check both lids, access, water, drive and the top connection. With an incomplete rack the standard V inlet takes one item per conduit pull. If a lid turns while a stack is coming out, check the top barrel before restocking.
 
 To fire the recovered fines, let the previous wash and kiln finish and choose **Rewash caught Tin and Gold Fines**. That order draws only those two items from the metal catch. Leave the nuggets there. Return to the mixed order for the next lot.
+
+**Try a paid load.** With both catches upright, select **Washed piles · five metals**. Check for water, a turning rear mill and charcoal. Put three piles of Iron Fines in the top barrel, then four piles of Copper Fines. With the Assay line working, look for **nine iron and twelve copper ingots** in the bottom barrel. Give each metal a separate slot. If copper is still in the kiln, clear space for copper even if a stack of iron has room. For dough, switch jobs after the charge clears and check the wet barrel instead.
+
+**Choose a drive.** At 256 RPM the tested shop drew 2,064 SU with the fan running. Keep fuel coming for long runs. The compact 32× Advanced Refinery finished the small order first and gave six iron and eight copper. Choose the paired catches when ore is scarce.
+
+**Read Service → Status.** Check the output coordinates. At II and III the check watches the street barrel. At IV it watches the wet barrel. At V it watches the fired barrel for metals and the wet barrel for dough. The front fan still delivers to the street barrel. Open Service or press **Refresh** just before a batch arrives. Each check covers up to 200 ticks, about ten seconds. “Accepted” counts new deliveries during that check. A fresh check can show zero after collection or beside a full barrel. For the delivery trial, follow the plaque’s separate instructions from feed through collection. If access is locked, check both ends first.
 
 If a connection changes, inspect its face in Service. Repair the affected face to keep other changes. Preview **Restore** before confirming a reset to the authored job.
