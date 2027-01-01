@@ -12,6 +12,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
@@ -27,7 +28,7 @@ import org.lwjgl.glfw.GLFW;
  * rows where the inventory label was, searches the whole storage on the server: matching slots on screen light up,
  * the scrollbar marks every row with a match, and Enter jumps to the next.
  */
-public final class TieredStorageScreen extends AbstractContainerScreen<TieredStorageMenu> {
+public final class TieredStorageScreen extends AbstractContainerScreen<TieredStorageMenu> implements BeltTabHost {
     private static final ResourceLocation BACKGROUND = ResourceLocation.withDefaultNamespace("textures/gui/container/generic_54.png");
     private static final long PENDING_MS = 600;
     private PageScrollbar scrollbar;
@@ -73,14 +74,21 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
 
     private int findRight() {
         int rows = menu.rows();
-        return imageWidth - 8 - (menu.positions() > 1 ? font.width(rowsLabel(rows, rows, rows)) + 6 : 0);
+        return imageWidth - 8 - (menu.positions() > 1 ? font.width(rowsLabel(rows, rows, rows)) + 6
+                : BeltSwitchClient.available(this) ? BeltSwitchClient.width() + 3 : 0);
+    }
+
+    /** Beside Find. A scrolling storage needs that room for its rows label, so the switch goes beside the bag there. */
+    @Override public Rect2i beltTab(int width, int height) {
+        return menu.positions() > 1 ? null
+                : new Rect2i(leftPos + imageWidth - 7 - width, topPos + 18 + menu.shownRows() * 18, width, height);
     }
 
     // The first depth arrives as a menu property after the ordinary opening packet.
     private void layoutFittings() {
         eject.visible = menu.fitted();
         int x = menu.fitted() ? 13 + font.width("×" + compact(menu.depth())) : 7;
-        if (find.getX() != leftPos + x) {
+        if (find.getX() != leftPos + x || find.getWidth() != findRight() - x) {
             find.setX(leftPos + x);
             find.setWidth(findRight() - x);
         }
