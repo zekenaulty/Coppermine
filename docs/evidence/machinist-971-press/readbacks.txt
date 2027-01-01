@@ -1,0 +1,92 @@
+Run A  fixture 6
+QC971 6 t=259 drive -1 Block{create:mechanical_press} rpm=8.0 load=128.0/256.0 net=-1374389506107
+
+Run B  fixture 7
+QC971 7 t=267 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=130 +1 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 7 t=267 +0 iron=[copper_ingotx2] depot=[] feed=[cobblestonex4,redstonex2,coal_dustx2] basin=[] heat=KINDLED catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[] artisan=8.0/Choose an output from JEI made=0 alloy=32 planks=256
+QC971 7 t=267 +0 iron=[copper_ingotx2] depot=[] feed=[cobblestonex4,redstonex2,coal_dustx2] basin=[] heat=KINDLED catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx2,cogwheelx10,large_cogwheelx10,iron_nuggetx10] foreign=[] artisan=8.0/Choose an output from JEI made=0 alloy=32 planks=256
+QC971 7 t=1612 +1345 iron=[copper_sheetx2] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx4] D2=.[] H=.[] D3=@13x1[@13x1] H=large_cogwheelx1[large_cogwheelx1] D4=.[] H=iron_nuggetx1[iron_nuggetx1] bin=[] foreign=[precision_mechanismx1] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+QC971 7 t=1732 +1465 iron=[copper_sheetx2] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx4] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+QC971 7 t=2591 +757 iron=[copper_sheetx2] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx4] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2] artisan=8.0/Craft complete · 1 requested made=1 alloy=30 planks=254
+
+Run B  fixture 11
+QC971 11 t=464 drive -1 Block{create:mechanical_press} rpm=-64.0 load=1792.0/4096.0 net=-1374389444667
+QC971 11 t=355 +1 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 11 t=969 +505 iron=[copper_sheetx4] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx8] D2=.[] H=.[] D3=.[] H=.[] D4=golden_sheetx1[golden_sheetx1] H=.[] bin=[] foreign=[dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64]
+QC971 11 t=1099 +635 iron=[copper_sheetx4] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx8] D2=.[] H=.[] D3=.[] H=.[] D4=golden_sheetx1[golden_sheetx1] H=.[] bin=[] foreign=[dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64]
+QC971 11 t=1208 +744 iron=[copper_sheetx4] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx8] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[golden_sheetx1]
+QC971 11 t=1312 +0 iron=[copper_sheetx4] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx8] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx1,cogwheelx5,large_cogwheelx5,iron_nuggetx5] foreign=[golden_sheetx1]
+QC971 11 t=2591 +757 iron=[copper_sheetx4] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx8] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[golden_sheetx1,precision_mechanismx1]
+
+Run B  fixture 12
+QC971 12 t=267 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901252549
+QC971 12 t=130 +1 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 12 t=770 +503 iron=[copper_sheetx2] depot=[] feed=[] basin=[cobblestonex4,redstonex2,coal_dustx2] heat=NONE catch=[] D2=.[] H=cogwheelx4[cogwheelx4] D3=.[] H=large_cogwheelx4[large_cogwheelx4] D4=@2x1[@2x1] H=.[] bin=[] foreign=[]
+QC971 12 t=2591 +757 iron=[copper_sheetx2] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx4] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[golden_sheetx1]
+
+Run B  fixture 2
+QC971 2 t=464 drive -1 Block{create:mechanical_press} rpm=-32.0 load=896.0/4096.0 net=2748779036613
+QC971 2 t=355 +1 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 2 t=652 +188 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] D2=@3x1[@3x1] H=cogwheelx12[cogwheelx12] D3=@1x1[@1x1] H=large_cogwheelx13[large_cogwheelx13] D4=.[] H=iron_nuggetx13[iron_nuggetx13] bin=[@3x1] foreign=[]
+QC971 2 t=770 +306 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] D2=@3x1[@3x1] H=cogwheelx12[cogwheelx12] D3=@1x1[@1x1] H=large_cogwheelx13[large_cogwheelx13] D4=.[] H=iron_nuggetx13[iron_nuggetx13] bin=[@3x1] foreign=[]
+QC971 2 t=1768 +1304 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2,cogwheelx1]
+
+Run B  fixture 8
+QC971 8 t=267 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=6322191888325
+QC971 8 t=130 +1 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] made=[] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 8 t=1791 +1524 iron=[] depot=[copper_ingotx2] feed=[] basin=[] heat=NONE catch=[cobbled_deepslatex4] made=[copperline_conduitx8] stuck=2 D2=@10x1[@10x1] H=cogwheelx3[cogwheelx3] D3=.[] H=large_cogwheelx4[large_cogwheelx4] D4=@11x1[@11x1] H=iron_nuggetx5[iron_nuggetx5] bin=[@12x1] foreign=[]
+QC971 8 t=1835 +1 iron=[] depot=[copper_ingotx2] feed=[] basin=[] heat=NONE catch=[cobbled_deepslatex4] made=[copperline_conduitx8] stuck=2 D2=@12x1[@12x1] H=cogwheelx3[cogwheelx3] D3=@10x1[@10x1] H=large_cogwheelx4[large_cogwheelx4] D4=@11x1[@11x1] H=iron_nuggetx5[iron_nuggetx5] bin=[] foreign=[]
+QC971 8 t=2356 +522 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[cobbled_deepslatex4] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx3]
+QC971 8 t=2591 +757 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[cobbled_deepslatex4] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx3]
+
+Run B  fixture 1
+QC971 1 t=464 drive -1 Block{create:mechanical_press} rpm=-64.0 load=1792.0/4096.0 net=-1099511660603
+QC971 1 t=355 +1 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 1 t=1044 +580 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] D2=@12x1[@12x1] H=cogwheelx1[cogwheelx1] D3=@14x1[@14x1] H=large_cogwheelx1[large_cogwheelx1] D4=.[] H=iron_nuggetx2[iron_nuggetx2] bin=[] foreign=[clockx1]
+QC971 1 t=1124 +660 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[clockx1,precision_mechanismx2]
+QC971 1 t=1312 +0 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx2,cogwheelx10,large_cogwheelx10,iron_nuggetx10] foreign=[clockx1,precision_mechanismx2]
+QC971 1 t=2591 +757 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[clockx1,precision_mechanismx4]
+
+Run B  fixture 13
+QC971 13 t=464 drive -1 Block{create:mechanical_press} rpm=-32.0 load=896.0/4096.0 net=6322191949765
+QC971 13 t=355 +1 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 13 t=464 +0 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx3,cogwheelx15,large_cogwheelx15,iron_nuggetx15] foreign=[]
+QC971 13 t=464 +0 iron=[copper_ingotx4] depot=[] feed=[stonex8,gravelx4] basin=[] heat=NONE catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx3,cogwheelx15,large_cogwheelx15,iron_nuggetx15] foreign=[]
+QC971 13 t=1664 +1200 iron=[copper_sheetx4] depot=[] feed=[] basin=[] heat=NONE catch=[cobbled_deepslatex4] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx3]
+
+Run C  fixture 6
+QC971 6 t=257 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=-1374389506107
+QC971 6 t=139 +1 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] made=[] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 6 t=257 +0 iron=[copper_ingotx8] depot=[] feed=[cobblestonex16,redstonex8,coal_dustx8] basin=[] heat=KINDLED catch=[] made=[] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 6 t=257 +0 iron=[copper_ingotx8] depot=[] feed=[cobblestonex16,redstonex8,coal_dustx8] basin=[] heat=KINDLED catch=[] made=[] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx2,cogwheelx10,large_cogwheelx10,iron_nuggetx10] foreign=[]
+QC971 6 t=2657 +2400 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx16] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2]
+QC971 6 t=3057 +2800 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx16] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2]
+
+Run C  fixture 7
+QC971 7 t=257 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=257 drive 1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=257 drive 2 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=257 drive 3 Block{create:deployer} rpm=-8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=257 drive 4 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=257 drive 5 Block{create:water_wheel} rpm=-8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=139 +1 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] made=[] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 7 t=257 +0 iron=[copper_ingotx8] depot=[] feed=[cobblestonex16,redstonex8,coal_dustx8] basin=[] heat=KINDLED catch=[] made=[] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 7 t=257 +0 iron=[copper_ingotx8] depot=[] feed=[cobblestonex16,redstonex8,coal_dustx8] basin=[] heat=KINDLED catch=[] made=[] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx2,cogwheelx10,large_cogwheelx10,iron_nuggetx10] foreign=[]
+QC971 7 t=2657 +2400 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx16] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx1,cogwheelx1]
+QC971 7 t=3057 +2800 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx16] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx1,cogwheelx1]
+
+Run C  fixture 8
+QC971 8 t=257 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=6322191888325
+QC971 8 t=139 +1 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 8 t=257 +0 iron=[copper_ingotx8] depot=[] feed=[cobblestonex16,redstonex8,coal_dustx8] basin=[] heat=KINDLED catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 8 t=257 +0 iron=[copper_ingotx8] depot=[] feed=[cobblestonex16,redstonex8,coal_dustx8] basin=[] heat=KINDLED catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx3,cogwheelx15,large_cogwheelx15,iron_nuggetx15] foreign=[]
+QC971 8 t=2657 +2400 iron=[copper_sheetx8] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx16] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2,iron_ingotx1]
+QC971 8 t=3057 +2800 iron=[copper_sheetx8] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx16] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2,iron_ingotx1]
+
+Run C  fixture 12
+QC971 12 t=257 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901252549
+QC971 12 t=139 +1 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 12 t=257 +0 iron=[copper_ingotx8] depot=[] feed=[stonex4] basin=[] heat=NONE catch=[] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx2,cogwheelx10,large_cogwheelx10,iron_nuggetx10] foreign=[]
+QC971 12 t=2657 +2400 iron=[copper_sheetx8] depot=[] feed=[] basin=[] heat=NONE catch=[cobbled_deepslatex2] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2]
+QC971 12 t=3057 +2800 iron=[copper_sheetx8] depot=[] feed=[] basin=[] heat=NONE catch=[cobbled_deepslatex2] D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2]

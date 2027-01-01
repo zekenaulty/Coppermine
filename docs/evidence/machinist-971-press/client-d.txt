@@ -1,0 +1,184 @@
+QC971 7 t=259 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=2, y=-60, z=15} structure= site=15 ready=false trained=false unsafe= busy= job=copper_sheet
+QC971 6 t=259 +0 iron=[copper_ingotx8] depot=[] feed=[cobblestonex16,redstonex8,coal_dustx8] basin=[] heat=KINDLED catch=[] made=[] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 6 t=259 command feed 6 2
+QC971 6 t=259 +0 iron=[copper_ingotx8] depot=[] feed=[cobblestonex16,redstonex8,coal_dustx8] basin=[] heat=KINDLED catch=[] made=[] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx2,cogwheelx10,large_cogwheelx10,iron_nuggetx10] foreign=[]
+QC971 7 t=520 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=false trained=false unsafe= busy= job=copper_sheet
+QC971 click Service
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 click Close
+QC971 7 t=885 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=false trained=false unsafe= busy= job=copper_sheet
+QC971 click Service
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 7 t=988 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy= job=copper_sheet
+QC971 click Jobs
+QC971 click Next
+QC971 click Next
+QC971 click Next
+QC971 click Next
+QC971 click Next
+QC971 click Next
+QC971 click Choose job
+QC971 click Confirm changes
+QC971 7 t=2060 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy= job=conduit
+QC971 click Close
+QC971 7 t=2084 command catch 7 1
+QC971 7 t=2084 +2084 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 7 t=2084 command bill 7
+QC971 7 t=2084 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=2084 drive 1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=2084 drive 2 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=2084 drive 3 Block{create:deployer} rpm=-8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=2084 drive 4 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=2084 drive 5 Block{create:water_wheel} rpm=-8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=2084 drive check
+QC971 7 t=2084 +0 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[]
+QC971 7 t=2084 command more 7 8
+QC971 7 t=2084 command feed 7 2
+QC971 7 t=2084 drive -1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=2084 drive 1 Block{create:mechanical_press} rpm=8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=2084 drive 2 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=2084 drive 3 Block{create:deployer} rpm=-8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=2084 drive 4 Block{create:deployer} rpm=8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=2084 drive 5 Block{create:water_wheel} rpm=-8.0 load=224.0/256.0 net=2473901191109
+QC971 7 t=2084 drive check
+QC971 7 t=2084 +0 iron=[copper_ingotx8] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx2,cogwheelx10,large_cogwheelx10,iron_nuggetx10] foreign=[]
+QC971 7 t=2084 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy= job=conduit
+QC971 6 t=2294 +2035 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[netherrackx16] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2]
+QC971 click Service
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 click Paste connection
+QC971 8 t=2498 plaque=BlockPos{x=18, y=-59, z=9} player=BlockPos{x=19, y=-60, z=11} structure= site=4 ready=true trained=true unsafe= busy= job=copper_sheet
+QC971 click Jobs
+QC971 click Next
+QC971 click Next
+QC971 click Next
+QC971 click Next
+QC971 click Choose job
+QC971 click Confirm changes
+QC971 click Close
+QC971 8 t=2778 plaque=BlockPos{x=18, y=-59, z=9} player=BlockPos{x=19, y=-60, z=11} structure= site=4 ready=true trained=true unsafe= busy= job=deepslate
+QC971 8 t=2778 command missing 8
+QC971 8 t=2778 +2778 iron=[] depot=[] feed=[stonex4] basin=[] heat=NONE catch=[]
+QC971 8 t=2878 +2878 iron=[] depot=[] feed=[stonex4] basin=[] heat=NONE catch=[]
+QC971 8 t=2878 command gravel 8
+QC971 click Service
+QC971 click Refresh
+QC971 7 t=2972 +888 iron=[] depot=[copper_ingotx4] feed=[] basin=[] heat=KINDLED catch=[] made=[dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64] stuck=4 D2=.[] H=cogwheelx3[cogwheelx3] D3=@10x1[@10x1] H=large_cogwheelx4[large_cogwheelx4] D4=@8x1[@8x1] H=iron_nuggetx5[iron_nuggetx5] bin=[] foreign=[]
+QC971 click Refresh
+QC971 8 t=3054 +3054 iron=[] depot=[] feed=[] basin=[stonex2,gravelx1] heat=NONE catch=[cobbled_deepslatex1]
+QC971 click Refresh
+QC971 7 t=3080 +996 iron=[] depot=[copper_ingotx4] feed=[] basin=[] heat=KINDLED catch=[] made=[dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64] stuck=4 D2=.[] H=cogwheelx2[cogwheelx2] D3=@10x1[@10x1] H=large_cogwheelx3[large_cogwheelx3] D4=@11x1[@11x1] H=iron_nuggetx4[iron_nuggetx4] bin=[] foreign=[]
+QC971 click Close
+QC971 8 t=3229 +3229 iron=[] depot=[] feed=[] basin=[stonex2,gravelx1] heat=NONE catch=[cobbled_deepslatex1]
+QC971 7 t=3229 +1145 iron=[] depot=[copper_ingotx3] feed=[] basin=[] heat=KINDLED catch=[] made=[dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64] stuck=5 D2=.[] H=cogwheelx1[cogwheelx1] D3=@13x1[@13x1] H=large_cogwheelx2[large_cogwheelx2] D4=@11x1[@11x1] H=iron_nuggetx3[iron_nuggetx3] bin=[] foreign=[]
+QC971 action saved screen=null
+QC971 action startd screen=net.minecraft.client.gui.screens.TitleScreen@5c2c3891
+QC971 7 t=3410 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy=Wait for the press to finish. job=conduit
+QC971 8 t=3410 plaque=BlockPos{x=18, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=4 ready=true trained=true unsafe= busy=Wait for the press to finish. job=deepslate
+QC971 7 t=3410 +0 iron=[] depot=[copper_ingotx3] feed=[] basin=[] heat=KINDLED catch=[] made=[dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64,dirtx64] stuck=5 D2=.[] H=.[] D3=@13x1[@13x1] H=large_cogwheelx1[large_cogwheelx1] D4=.[] H=iron_nuggetx1[iron_nuggetx1] bin=[] foreign=[precision_mechanismx1]
+QC971 8 t=3410 +0 iron=[] depot=[] feed=[] basin=[stonex2,gravelx1] heat=NONE catch=[cobbled_deepslatex1]
+QC971 click Service
+QC971 7 t=3541 command catch 7 0
+QC971 7 t=3541 +131 iron=[] depot=[copper_ingotx2] feed=[] basin=[] heat=KINDLED catch=[] made=[] stuck=6 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2]
+QC971 7 t=3541 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy=Wait for the press to finish. job=conduit
+QC971 8 t=3541 +131 iron=[] depot=[] feed=[] basin=[] heat=NONE catch=[cobbled_deepslatex2]
+QC971 7 t=3555 +145 iron=[] depot=[copper_ingotx2] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx8] stuck=2 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2]
+QC971 click Refresh
+QC971 click Close
+QC971 click Service
+QC971 click Jobs
+QC971 click Next
+QC971 click Choose job
+QC971 7 t=3935 +525 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2]
+QC971 click Confirm changes
+QC971 click Close
+QC971 8 t=4014 plaque=BlockPos{x=18, y=-59, z=9} player=BlockPos{x=19, y=-60, z=11} structure= site=4 ready=true trained=true unsafe= busy= job=netherrack
+QC971 8 t=4014 +0 iron=[copper_ingotx2] depot=[] feed=[cobblestonex4,redstonex2,coal_dustx2] basin=[] heat=NONE catch=[cobbled_deepslatex2]
+QC971 7 t=4014 +604 iron=[] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx2]
+QC971 7 t=4014 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=19, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy=Wait for the press to finish. job=conduit
+QC971 click Service
+QC971 click Jobs
+QC971 click Prev
+QC971 click Prev
+QC971 click Prev
+QC971 click Prev
+QC971 click Prev
+QC971 click Prev
+QC971 click Choose job
+QC971 8 t=4235 +221 iron=[copper_ingotx2] depot=[] feed=[] basin=[cobblestonex4,redstonex2,coal_dustx2] heat=NONE catch=[cobbled_deepslatex2]
+QC971 8 t=4235 command heat 8 1
+QC971 8 t=4240 +226 iron=[copper_ingotx2] depot=[] feed=[] basin=[cobblestonex4,redstonex2,coal_dustx2] heat=KINDLED catch=[cobbled_deepslatex2]
+QC971 click Confirm changes
+QC971 click Close
+QC971 7 t=4391 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy= job=copper_sheet
+QC971 7 t=4391 command more 7 2
+QC971 7 t=4391 command feed 7 1
+QC971 7 t=4391 +0 iron=[copper_ingotx2] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[golden_sheetx1,cogwheelx5,large_cogwheelx5,iron_nuggetx5] foreign=[precision_mechanismx2]
+QC971 7 t=4697 +306 iron=[copper_sheetx1] depot=[copper_ingotx1] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=@3x1[@3x1] H=cogwheelx4[cogwheelx4] D3=.[] H=large_cogwheelx4[large_cogwheelx4] D4=.[] H=iron_nuggetx4[iron_nuggetx4] bin=[] foreign=[precision_mechanismx2]
+QC971 7 t=4697 command drive 7 0
+QC971 7 t=4711 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure=8, -59, 6 · Shaft, Gearshift or Gearbox · connect east and west · Compound HIGH west site=15 ready=false trained=true unsafe=8, -59, 6 · Shaft, Gearshift or Gearbox · connect east and west · Compound HIGH west busy=Wait for the press to finish. job=copper_sheet
+QC971 click Service
+QC971 7 t=4876 +485 iron=[copper_sheetx1] depot=[copper_ingotx1] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=@6x1[@6x1] H=cogwheelx3[cogwheelx3] D3=.[] H=large_cogwheelx3[large_cogwheelx3] D4=.[] H=iron_nuggetx3[iron_nuggetx3] bin=[] foreign=[precision_mechanismx2]
+QC971 8 t=4876 +862 iron=[copper_ingotx2] depot=[] feed=[] basin=[] heat=KINDLED catch=[cobbled_deepslatex2,netherrackx4]
+QC971 7 t=4876 +485 iron=[copper_sheetx1] depot=[copper_ingotx1] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=@6x1[@6x1] H=cogwheelx3[cogwheelx3] D3=.[] H=large_cogwheelx3[large_cogwheelx3] D4=.[] H=iron_nuggetx3[iron_nuggetx3] bin=[] foreign=[precision_mechanismx2]
+QC971 7 t=4876 command shaft 7 0
+QC971 click Refresh
+QC971 click Close
+QC971 7 t=4914 command drive 7 1
+QC971 7 t=4914 +523 iron=[copper_sheetx1] depot=[copper_ingotx1] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=@6x1[@6x1] H=cogwheelx3[cogwheelx3] D3=.[] H=large_cogwheelx3[large_cogwheelx3] D4=.[] H=iron_nuggetx3[iron_nuggetx3] bin=[] foreign=[precision_mechanismx2]
+QC971 7 t=4914 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure=Refit the Clockmaker bench and its connections. site=7 ready=false trained=false unsafe=Refit the Clockmaker bench and its connections. busy=Wait for the press to finish. job=copper_sheet
+QC971 7 t=5000 +609 iron=[copper_sheetx1] depot=[copper_sheetx1] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=@6x1[@6x1] H=cogwheelx3[cogwheelx3] D3=.[] H=large_cogwheelx3[large_cogwheelx3] D4=.[] H=iron_nuggetx3[iron_nuggetx3] bin=[] foreign=[precision_mechanismx2]
+QC971 7 t=5000 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure=Refit the Clockmaker bench and its connections. site=7 ready=false trained=false unsafe=Refit the Clockmaker bench and its connections. busy=Wait for the press to finish. job=copper_sheet
+QC971 7 t=5000 command shaft 7 1
+QC971 7 t=5004 +613 iron=[copper_sheetx2] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=@6x1[@6x1] H=cogwheelx3[cogwheelx3] D3=.[] H=large_cogwheelx3[large_cogwheelx3] D4=.[] H=iron_nuggetx3[iron_nuggetx3] bin=[] foreign=[precision_mechanismx2]
+QC971 7 t=5014 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy=Wait for the press to finish. job=copper_sheet
+QC971 7 t=5014 +623 iron=[copper_sheetx2] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=@6x1[@6x1] H=cogwheelx3[cogwheelx3] D3=.[] H=large_cogwheelx3[large_cogwheelx3] D4=.[] H=iron_nuggetx3[iron_nuggetx3] bin=[] foreign=[precision_mechanismx2]
+QC971 click Service
+QC971 7 t=5167 command preset 7 golden_sheet
+QC971 7 t=5167 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=false trained=true unsafe= busy= job=copper_sheet
+QC971 click Refresh
+QC971 click Repair
+QC971 click Repair face…
+QC971 click Confirm changes
+QC971 click Restore workshop defaults…
+QC971 click Cancel
+QC971 click Repair
+QC971 click Repair face…
+QC971 click Confirm changes
+QC971 7 t=5609 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy= job=copper_sheet
+QC971 7 t=5609 +1218 iron=[copper_sheetx2] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=@13x1[@13x1] H=large_cogwheelx1[large_cogwheelx1] D4=.[] H=iron_nuggetx1[iron_nuggetx1] bin=[] foreign=[precision_mechanismx2]
+QC971 click Close
+QC971 7 t=5631 command more 7 1
+QC971 7 t=5632 +1241 iron=[copper_sheetx2,copper_ingotx1] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=@13x1[@13x1] H=large_cogwheelx1[large_cogwheelx1] D4=.[] H=iron_nuggetx1[iron_nuggetx1] bin=[] foreign=[precision_mechanismx2]
+QC971 7 t=5712 +1321 iron=[copper_sheetx2] depot=[copper_ingotx1] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx3]
+QC971 7 t=5844 +1453 iron=[copper_sheetx3] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx3]
+QC971 7 t=5844 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy=Wait for the press to finish. job=copper_sheet
+QC971 7 t=5946 command preset 7 golden_sheet
+QC971 7 t=5946 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=false trained=true unsafe= busy= job=copper_sheet
+QC971 click Service
+QC971 click Restore workshop defaults…
+QC971 click Confirm changes
+QC971 7 t=6192 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy= job=copper_sheet
+QC971 click Close
+QC971 7 t=6216 command more 7 1
+QC971 7 t=6216 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy= job=copper_sheet
+QC971 7 t=6391 +2000 iron=[copper_sheetx4] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx3]
+QC971 7 t=6491 +2100 iron=[copper_sheetx4] depot=[] feed=[] basin=[] heat=KINDLED catch=[] made=[copperline_conduitx16] stuck=0 D2=.[] H=.[] D3=.[] H=.[] D4=.[] H=.[] bin=[] foreign=[precision_mechanismx3]
+QC971 8 t=6491 +2477 iron=[copper_ingotx2] depot=[] feed=[] basin=[] heat=KINDLED catch=[cobbled_deepslatex2,netherrackx4]
+QC971 7 t=6491 plaque=BlockPos{x=4, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=15 ready=true trained=true unsafe= busy= job=copper_sheet
+QC971 8 t=6491 plaque=BlockPos{x=18, y=-59, z=9} player=BlockPos{x=5, y=-60, z=11} structure= site=4 ready=true trained=true unsafe= busy= job=netherrack
