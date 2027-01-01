@@ -1,0 +1,138 @@
+package dev.zythis.coppermine;
+
+import static dev.zythis.coppermine.BuildingSession.Action.*;
+import static dev.zythis.coppermine.ConduitDomain.ITEM;
+
+import dev.zythis.coppermine.BuildingSession.Action;
+import dev.zythis.coppermine.WorkshopConnections.Node;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+
+/** All indices refer to the last server view. A confirmation can only repeat its bound proposal. */
+final class WorkshopActions {
+    private WorkshopActions() {}
+    record Change(Action action, int index) {}
+    record Result(String note, Change preview) {
+        Result(String note) { this(note, null); }
+    }
+    private record Selection(Node node, Direction arm) {}
+
+    private static Selection select(WorkshopSetup setup, Change change) {
+        int index = change.index;
+        if (index < 0) return null;
+        for (var node : setup.line.nodes) {
+            if (change.action == PASTE && index-- == 0) return new Selection(node, null);
+            if (change.action == REPAIR) for (var face : node.target().faces())
+                if (index-- == 0) return new Selection(node, face.arm());
+        }
+        return null;
+    }
+
+    static Result run(ServerPlayer player, WorkshopSetup setup, Change change, boolean confirmed) {
+        if (change.action == SERVICE) return new Result("");
+        if (change.action == REISSUE && !setup.trained())
+            return new Result(WorkshopCommission.supply(player, setup, true));
+        if (!setup.unsafe().isEmpty()) return new Result(setup.unsafe());
+        if (!setup.allowed(player)) return new Result("Check permission at each connection.");
+        if (change.action == PASTE || change.action == REPAIR) {
+            var selected = select(setup, change);
+            if (selected == null || change.action == REPAIR && !setup.trained()) return new Result("Refresh the connection list.");
+            var node = selected.node;
+            if (node.ready() && change.action == PASTE) return new Result("This connection is already set.");
+            if (!setup.order.busy.isEmpty()) return new Result(setup.order.busy);
+            if (!confirmed && (node.state().equals("changed") || change.action == REPAIR || !setup.order.change.isEmpty()))
+                return new Result(describe(node, selected.arm) + " " + setup.order.change, change);
+            nodeWrite(player, setup, selected);
+        } else if (change.action == JOB || change.action == RESTORE) {
+            if (!setup.trained()) return new Result("Finish the new connections individually first.");
+            var target = setup;
+            if (change.action == JOB) {
+                if (change.index < 0 || change.index >= setup.jobs.size()) return new Result("Choose an installed job.");
+                var key = setup.jobs.get(change.index).key();
+                target = WorkshopSetup.read(setup.level, setup.site, key);
+                if (target == null || !target.trained()) return new Result("Check the job and its new connections.");
+                if (!target.unsafe().isEmpty()) return new Result(target.unsafe());
+                if (!target.allowed(player)) return new Result("Check the job's work stations.");
+            }
+            if (!setup.order.busy.isEmpty()) return new Result(setup.order.busy);
+            if (!target.order.busy.isEmpty()) return new Result(target.order.busy);
+            if (!confirmed) return new Result(preview(target, change.action == RESTORE), change);
+            if (!target.order.apply()) return new Result("Check the recipe selector before changing the route.");
+            for (var node : target.line.nodes)
+                if (change.action == RESTORE || !node.ready()) target.line.write(node, null, false, change.action == JOB, target.state);
+            target.remember();
+        } else return new Result("Refresh the workshop.");
+        var actual = WorkshopSetup.read(setup.level, setup.site, null);
+        if (actual == null) return new Result("Recheck installed jobs.");
+        if (actual.ready()) {
+            actual.finish(player);
+            return new Result(actual.job.product() + " · Settings checked. Plans filed at the plaque.");
+        }
+        if (!actual.trained()) WorkshopCommission.supply(player, actual, false);
+        return new Result(actual.unsafe().isEmpty() ? "Connection checked. Inspect the remaining settings." : actual.unsafe());
+    }
+
+    private static void nodeWrite(ServerPlayer player, WorkshopSetup setup, Selection selected) {
+        if (setup.trained()) {
+            setup.line.write(selected.node, selected.arm, false, false, setup.state);
+            setup.remember();
+            return;
+        }
+        // During the first lesson save the selected settings with flow off. Arm only those exact
+        // saved faces when the last connection is ready. Working alternatives are never rewritten.
+        setup.line.write(selected.node, null, true, true, setup.state);
+        setup.remember();
+        var prepared = WorkshopSetup.read(player.serverLevel(), setup.site, null);
+        if (prepared == null || !prepared.line.configured() || !prepared.unsafe().isEmpty()
+                || !prepared.order.busy.isEmpty() || !prepared.order.apply()) return;
+        var staged = prepared.state.getCompound("Staged");
+        for (var node : prepared.line.nodes)
+            if (node.actual().equals(staged.get(node.target().key())))
+                prepared.line.write(node, null, false, true, prepared.state);
+        prepared.state.put("Learned", prepared.line.shape);
+        prepared.remember();
+    }
+
+    private static String preview(WorkshopSetup target, boolean restore) {
+        var text = new StringBuilder(restore ? "Restore defaults for " : "Switch to ").append(target.job.product()).append(". ");
+        if (!target.order.change.isEmpty()) text.append(target.order.change).append(" ");
+        for (var node : target.line.nodes)
+            if (restore || !node.ready()) text.append(describe(node, null)).append(" ");
+        return text.toString().strip();
+    }
+
+    static String describe(Node node, Direction arm) {
+        var text = new StringBuilder(node.target().purpose()).append(" · ");
+        for (var face : node.target().faces()) {
+            if (arm != null && face.arm() != arm) continue;
+            text.append(face.arm().getName()).append(" ");
+            if (node.pipe() != null) {
+                var current = node.pipe().port(ITEM, face.arm());
+                if (!current.save(node.pipe().getLevel().registryAccess()).equals(face.settings().save(node.pipe().getLevel().registryAccess())))
+                    text.append(settings(current)).append(" → ");
+            }
+            text.append(settings(face.settings())).append(". ");
+        }
+        if (arm == null && !node.shafts().isEmpty()) text.append("Link shafts ").append(node.shafts()).append(".");
+        return text.toString().strip();
+    }
+
+    private static String settings(ConduitPort port) {
+        var text = new StringBuilder();
+        if (port.extract) text.append("take #").append(port.extractChannel).append(samples(port.extractFilter))
+            .append(" ").append(ConduitPort.ITEM_RATES[port.speed]).append("/s ").append(port.control.label());
+        if (port.insert) text.append(" send #").append(port.insertChannel).append(samples(port.insertFilter))
+            .append(" priority ").append(port.priority);
+        if (!port.insert && !port.extract) text.append("parked");
+        if (!port.precision().equals(ConduitPrecision.OFF)) text.append(" ").append(port.precision().mode())
+            .append(" ").append(port.precision().counts());
+        return text.toString().strip();
+    }
+
+    private static String samples(ConduitFilter filter) {
+        var names = new java.util.LinkedHashSet<String>();
+        for (ItemStack sample : filter.items) if (!sample.isEmpty()) names.add(sample.getHoverName().getString());
+        return names.isEmpty() ? " any" : (filter.deny ? " except " : " ") + String.join(", ", names);
+    }
+}

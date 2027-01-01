@@ -276,7 +276,7 @@ public final class MillUpgrade {
                 : "Specialist paused. " + problem;
             data.putBoolean("Working", problem.isEmpty());
         } else if (active) {
-            String problem = WorkshopTrial.check(level, site.lot, target, false);
+            String problem = WorkshopCommission.check(player, site.lot, target, site.ticket);
             data.putBoolean("Ready", problem.isEmpty());
             status = problem.isEmpty() ? "Ready. Choose Finish to record this tier. No sample batch needed." : problem;
         } else {
@@ -318,11 +318,12 @@ public final class MillUpgrade {
         if (choice.action == CANCEL) return site.attempt != null && cancel(player, site.ticket);
         if (choice.action == FINISH) {
             if (site.attempt == null) return false;
-            String problem = WorkshopTrial.check(level, site.lot, target, false);
+            String problem = WorkshopCommission.check(player, site.lot, target, site.ticket);
             if (!problem.isEmpty()) {
                 Copperline.say(player, problem);
                 return false;
             }
+            WorkshopCommission.file(site.ticket, site.record);
             site.record.putString("Branch", target.branch());
             site.record.putInt("Stage", target.stage());
             VillageCommissions.Villages.in(level).setDirty();
@@ -379,6 +380,7 @@ public final class MillUpgrade {
                 WorkshopTrial.clear(player.serverLevel(), lot, target, plan);
         }
         OFFERS.remove(player);
+        WorkshopCommission.cancel(player, plan);
         VillageProjects.remove(ledger, plan);
         Copperline.say(player, "Workshop guide canceled. Your lot, blocks and goods stay put. Shift + right-click the original machine with your Omni-Tool to reopen.");
         return true;

@@ -1,0 +1,204 @@
+package dev.zythis.coppermine;
+
+import static dev.zythis.coppermine.BuildingSession.Action.*;
+
+import dev.zythis.coppermine.BuildingSession.Door;
+import dev.zythis.coppermine.WorkshopActions.Change;
+import dev.zythis.coppermine.WorkshopActions.Result;
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/** A short-lived, one-shot review, including an accessible choice for each concealed connection. */
+final class WorkshopService {
+    private WorkshopService() {}
+    private record Access(Door door, int page, InteractionHand hand) {}
+    private record Offer(UUID token, UUID id, String dimension, long expiry, Access access,
+                         CompoundTag stamp, Change proposal, ConduitObservation.Window observation) {}
+    private static final Map<ServerPlayer, Offer> OPEN = new WeakHashMap<>();
+
+    static boolean owns(ServerPlayer player, UUID token) {
+        var offer = OPEN.get(player);
+        return offer != null && offer.token.equals(token);
+    }
+
+    static void dismiss(ServerPlayer player) {
+        var offer = OPEN.remove(player);
+        if (offer != null && offer.observation != null) offer.observation.close();
+    }
+
+    static WorkshopSetup inspect(ServerPlayer player, UUID id) {
+        var site = WorkshopSetup.Site.resolve(player, id);
+        return site == null ? null : WorkshopSetup.read(player.serverLevel(), site, null);
+    }
+
+    static void overview(ServerPlayer player, CompletedBuilding site, CompoundTag data) {
+        if (site.family() != VillageBlueprint.PRESS_HOUSE || !site.owns(player)) return;
+        var setup = inspect(player, site.id());
+        if (setup != null) data.put("Service", view(setup));
+    }
+
+    static CompoundTag open(ServerPlayer player, WorkshopSetup setup, Door door, int page, InteractionHand hand) {
+        if (!setup.trained()) {
+            if (setup.ready()) setup.finish(player);
+            else if (!setup.state.hasUUID("PlanSerial") && setup.structure.isEmpty())
+                WorkshopCommission.supply(player, setup, false);
+        }
+        return send(player, setup, new Access(door, page, hand), new Result(""), null);
+    }
+
+    static void paste(ServerPlayer player, WorkshopSetup setup, InteractionHand hand, int index) {
+        if (player.containerMenu != player.inventoryMenu) return;
+        BuildingSession.dismiss(player);
+        var result = WorkshopActions.run(player, setup, new Change(PASTE, index), false);
+        if (result.preview() == null) Copperline.say(player, result.note());
+        else send(player, setup, new Access(null, 0, hand), result, null);
+    }
+
+    static CompoundTag act(ServerPlayer player, BuildingSession.Request request) {
+        var empty = new CompoundTag();
+        if (!owns(player, request.token())) return empty;
+        var offer = OPEN.remove(player);
+        var level = player.serverLevel();
+        var reading = offer.observation == null ? null : offer.observation.read(level);
+        if (offer.observation != null) offer.observation.close();
+        if (player.containerMenu != player.inventoryMenu || level.getGameTime() > offer.expiry
+                || !level.dimension().location().toString().equals(offer.dimension)) return empty;
+        var setup = inspect(player, offer.id);
+        if (setup == null) return empty;
+        var access = offer.access;
+        var building = CompletedBuilding.find(level, offer.id);
+        if (access.door != null) {
+            if (building == null || !access.door.valid(player, building)) return empty;
+        } else if (!WorkshopCommission.near(player, setup.site)
+                || !WorkshopCommission.current(player, player.getItemInHand(access.hand), setup.site)) return empty;
+        if (request.action() == BACK) return access.door == null ? empty
+            : BuildingSession.overview(player, access.door, building, access.page, "");
+        if (!offer.stamp.equals(setup.stamp()))
+            return send(player, setup, access, new Result("Settings changed. Inspect again before applying."), null);
+        boolean confirm = request.action() == CONFIRM;
+        var change = confirm ? offer.proposal : new Change(request.action(), request.index());
+        if (change == null || !confirm && offer.proposal != null && request.action() != SERVICE) return empty;
+        var result = WorkshopActions.run(player, setup, change, confirm);
+        var current = inspect(player, offer.id);
+        if (current == null) return empty;
+        return send(player, current, access, result, change.action() == SERVICE ? reading : null);
+    }
+
+    private static CompoundTag send(ServerPlayer player, WorkshopSetup setup, Access access, Result result,
+                                    ConduitObservation.Reading reading) {
+        BuildingSession.dismiss(player);
+        MillUpgrade.dismiss(player);
+        var data = new CompoundTag();
+        var service = view(setup);
+        if (reading != null) {
+            for (var flow : reading.sources()) {
+                if (flow.accepted() > 0) service.putBoolean("Delivering", true);
+                if (flow.signalBlocked() > 0 || flow.noRoute() > 0 || flow.refused() > 0) {
+                    service.putBoolean("Blocked", true);
+                    if (service.getString("Fault").isEmpty()) {
+                        String issue = flow.signalBlocked() > 0 ? "Check the redstone control" : "Check outlet space and filters";
+                        service.putString("Fault", issue + " from " + flow.source().conduit().toShortString());
+                        service.putString("Next", "Inspect the destination and refresh.");
+                    }
+                }
+            }
+        }
+        var token = UUID.randomUUID();
+        data.putUUID("Session", token);
+        data.putBoolean("Servicing", true);
+        data.putBoolean("Board", access.door != null && access.door.kind() == BuildingSession.Kind.BOARD);
+        data.putString("Title", setup.site.plan().plan().title());
+        data.putString("Note", result.preview() == null ? result.note() : "");
+        service.putBoolean("Confirm", result.preview() != null);
+        service.putString("Preview", result.preview() != null ? result.note() : "");
+        data.put("Service", service);
+        var line = setup.line;
+        // Observe the selected product's final receiver only. Existing stock proves no delivery.
+        ConduitObservation.Window watch = null;
+        if (setup.ready() && !line.sinks.isEmpty()) {
+            var end = line.sinks.stream().filter(e -> setup.job.work().stream().noneMatch(pos ->
+                pos.equals(e.conduit().relative(e.arm())))).findFirst().orElse(null);
+            if (end != null) watch = ConduitObservation.watch(setup.level, end,
+                line.sources.stream().filter(e -> e.channel() == end.channel()).toList(), 200);
+        }
+        OPEN.put(player, new Offer(token, setup.site.id(), service.getString("Dimension"), setup.level.getGameTime() + 6000,
+            access, setup.stamp(), result.preview(), watch));
+        if (player.connection != null && player.connection.getConnection().channel() != null)
+            PacketDistributor.sendToPlayer(player, new MillUpgrade.Review(data));
+        return data;
+    }
+
+    static CompoundTag view(WorkshopSetup setup) {
+        var data = new CompoundTag();
+        var site = setup.site;
+        var line = setup.line;
+        var plan = site.plan();
+        data.putString("Site", site.id().toString());
+        data.putString("Family", plan.family().title);
+        data.putString("Branch", plan.branch());
+        data.putString("Dimension", setup.level.dimension().location().toString());
+        data.putString("Facing", site.lot().forward().getName());
+        data.putString("Job", setup.job.product());
+        data.putString("JobKey", setup.job.key());
+        data.putInt("Stage", plan.stage());
+        data.putBoolean("Installed", site.installed());
+        data.putBoolean("Structural", setup.structure.isEmpty());
+        data.putBoolean("Commissioned", setup.trained());
+        data.putBoolean("Powered", setup.power.isEmpty());
+        data.putBoolean("Stocked", line.stocked);
+        data.putInt("Configured", (int) line.nodes.stream().filter(WorkshopConnections.Node::ready).count());
+        data.putInt("Total", line.nodes.size());
+        var fault = setup.unsafe();
+        if (fault.isEmpty()) fault = setup.power;
+        if (fault.isEmpty()) fault = setup.order.heat;
+        if (fault.isEmpty()) fault = setup.order.change;
+        boolean pending = !line.configured();
+        boolean safe = setup.unsafe().isEmpty();
+        data.putBoolean("CanRestore", safe && setup.trained());
+        data.putBoolean("CanJob", safe && setup.trained() && setup.jobs.size() > 1);
+        data.putBoolean("CanPaste", safe && pending);
+        data.putBoolean("CanReissue", !setup.trained() && !setup.ready());
+        data.putBoolean("Blocked", !fault.isEmpty() || pending);
+        data.putString("Fault", fault);
+        data.putString("Next", !safe ? fault : pending ? "Apply one marked connection at a time."
+            : !fault.isEmpty() ? fault : !line.stocked ? "Stock the selected order." : "Refresh to check recent delivery.");
+        var targets = new ListTag();
+        var repairs = new ListTag();
+        for (var node : line.nodes) {
+            targets.add(row(node, null, safe && !node.ready()));
+            for (var face : node.target().faces()) repairs.add(row(node, face.arm(), safe && setup.trained()));
+        }
+        data.put("Targets", targets);
+        data.put("Repairs", repairs);
+        var jobs = new ListTag();
+        for (var job : setup.jobs) {
+            var row = new CompoundTag();
+            row.putString("Key", job.key());
+            row.putString("Product", job.product());
+            jobs.add(row);
+        }
+        data.put("Jobs", jobs);
+        return data;
+    }
+
+    private static CompoundTag row(WorkshopConnections.Node node, Direction arm, boolean available) {
+        var data = new CompoundTag();
+        var target = node.target();
+        data.putString("Key", target.key() + (arm == null ? "" : "." + arm.getName()));
+        data.putString("Purpose", target.purpose() + (arm == null ? "" : " · " + arm.getName()));
+        data.putString("Destination", target.destination());
+        data.putString("Faces", WorkshopActions.describe(node, arm));
+        data.putString("State", node.state());
+        data.putString("Fault", node.fault());
+        data.putLong("Pos", target.pos().asLong());
+        data.putBoolean("CanPaste", available);
+        return data;
+    }
+}

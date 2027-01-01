@@ -21,7 +21,8 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /** Only the server selects the building, its layout and the authority of the entrance used. */
 public final class BuildingSession {
-    public enum Action { BOARD, PAGE, SELECT, DIRECTORY, RENAME, PLAQUE, PREVIEW, START, MANAGE, PROJECTS, FOCUS, DESIGN, SAVE_DESIGN }
+    public enum Action { BOARD, PAGE, SELECT, DIRECTORY, RENAME, PLAQUE, PREVIEW, START, MANAGE, PROJECTS, FOCUS, DESIGN, SAVE_DESIGN,
+        SERVICE, PASTE, REISSUE, JOB, RESTORE, CONFIRM, REPAIR, BACK }
     enum Kind { MACHINE, BOARD, PLAQUE }
     record Door(Kind kind, BlockPos pos, String dimension, String village) {
         boolean valid(ServerPlayer player, CompletedBuilding site) {
@@ -88,7 +89,10 @@ public final class BuildingSession {
         return overview(player, door, site, page, issue);
     }
 
-    static void dismiss(ServerPlayer player) { SESSIONS.remove(player); }
+    static void dismiss(ServerPlayer player) {
+        SESSIONS.remove(player);
+        WorkshopService.dismiss(player);
+    }
 
     private static UUID guide(ServerPlayer player, CompletedBuilding site) {
         if (site == null) return null;
@@ -104,6 +108,7 @@ public final class BuildingSession {
     private static CompoundTag send(ServerPlayer player, Door door, int page, List<UUID> choices,
                                     CompletedBuilding site, CompoundTag data, WorkshopCapture capture) {
         MillUpgrade.dismiss(player);
+        WorkshopService.dismiss(player);
         var token = UUID.randomUUID();
         SESSIONS.put(player, new Session(door, player.level().getGameTime() + 6000, token, choices, page,
             site == null ? null : site.id(), site == null ? 0 : site.stage(), site == null ? "" : site.name(), guide(player, site), data.getBoolean("Projects"),
@@ -211,6 +216,7 @@ public final class BuildingSession {
         }
         if (site.lot() != null) {
             data.putBoolean("Active", guide(player, site) != null);
+            WorkshopService.overview(player, site, data);
             var tiers = new ListTag();
             for (int stage = 1; stage <= 5; stage++) {
                 tiers.add(option(site, stage, false));
@@ -274,6 +280,7 @@ public final class BuildingSession {
             player.closeContainer();
             return directory(player, door, 0);
         }
+        if (WorkshopService.owns(player, request.token)) return WorkshopService.act(player, request);
         var session = SESSIONS.get(player);
         if (session == null || !session.token.equals(request.token) || session.expires < level.getGameTime()
                 || player.containerMenu != player.inventoryMenu) return empty;
@@ -295,6 +302,11 @@ public final class BuildingSession {
         }
         var site = CompletedBuilding.find(level, session.building);
         if (site == null || !door.valid(player, site)) return empty;
+        if (request.action == Action.SERVICE) {
+            var setup = WorkshopService.inspect(player, site.id());
+            if (setup == null) return empty;
+            return WorkshopService.open(player, setup, door, session.page, null);
+        }
         if (request.action == Action.DIRECTORY && door.kind == Kind.BOARD) return directory(player, door, session.page);
         if (request.action == Action.PREVIEW && site.lot() != null
                 && WorkshopPlan.valid(site.family(), request.index, request.text))

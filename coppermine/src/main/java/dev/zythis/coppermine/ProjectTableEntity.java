@@ -622,6 +622,13 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         }
     }
 
+    /** Commissioning has checked the empty grid and resolved this recipe on the server. Ghosts only. */
+    void workshopPattern(java.util.List<ItemStack> samples) {
+        for (int i = 0; i < 9; i++) pattern.set(i, samples.get(i).copyWithCount(1));
+        pinned = true;
+        setChanged();
+    }
+
     public void setPinned(boolean value) {
         if (value == pinned) return;
         for (int i = 0; i < 9; i++) pattern.set(i, value ? items.get(i).copyWithCount(1) : ItemStack.EMPTY);
