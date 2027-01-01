@@ -40,7 +40,7 @@ Put the Project Table immediately left of the doorway. One conduit feeds its bac
 
 Switching from Copper Sheets? Wait for the press to finish. Sheets already in the barrel stay there. After switching, move them by hand to **Supplies** in place of fresh ingots, one sheet per ingot. Choosing a sheet job again sends new sheets back to their original barrel.
 
-Check the installed pattern before you stock the table. Easy, Expert and Extreme use two sheets per eight conduits instead of four. Expert also needs a Pressure Frame and a Ceramic Seal. Extreme adds a Frame Bank and a Thermal Regulator to the two-sheet base. All four patterns use the same two alloy and one each of the other three common parts.
+Check the installed pattern before you stock the table. Easy, Expert and Extreme use two sheets per eight conduits instead of four. Expert also needs a Pressure Frame and a Ceramic Seal. Extreme adds a Reinforced Frame Bank and a Thermal Regulator to the two-sheet base. All four patterns use the same two alloy and one each of the other three common parts.
 
 The hot example now shows a Solar Hearth under the left Basin. A cold floor still works for cold orders. Keep an earlier heater if you already have one. A bare Solar Heat Receiver needs a supply equivalent to nine clear midday panels for Kindled heat. A Solar Hearth supplies its own 10 kW. It takes six Solar Thermal Panels, a Glowstone Core, a Solar Heat Receiver and an Insulated Thermal Cell. Use a cold floor at II to start pressing sooner. Add heat earlier if you need Netherrack.
 
