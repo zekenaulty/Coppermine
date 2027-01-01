@@ -28,7 +28,6 @@ public final class ConduitTurnProcessor extends StructureProcessor {
     public @Nullable StructureBlockInfo processBlock(LevelReader level, BlockPos offset, BlockPos pos, StructureBlockInfo original,
                                                      @Nullable StructureBlockInfo current, StructurePlaceSettings settings) {
         if (current == null || current.nbt() == null || !(current.state().getBlock() instanceof CopperlineConduitBlock)) return current;
-        if (settings.getRotation() == Rotation.NONE && settings.getMirror() == Mirror.NONE && !current.nbt().contains("ShaftEnds")) return current;
         return new StructureBlockInfo(current.pos(), current.state(), turn(current.nbt(), settings.getMirror(), settings.getRotation()));
     }
 
@@ -48,6 +47,7 @@ public final class ConduitTurnProcessor extends StructureProcessor {
         var rules = out.getList("BlockFaces", net.minecraft.nbt.Tag.TAG_COMPOUND);
         for (int i = 0; i < rules.size(); i++) {
             var rule = rules.getCompound(i);
+            rule.remove(ConduitOrder.KEY);
             for (var key : new String[]{"Arm", "Target"}) {
                 var side = Direction.byName(rule.getString(key));
                 if (side != null) rule.putString(key, turn(side, mirror, rotation).getName());
@@ -62,7 +62,10 @@ public final class ConduitTurnProcessor extends StructureProcessor {
                 for (var name : faces.getAllKeys()) {
                     var face = Direction.byName(name);
                     var entry = faces.get(name);
-                    if (entry != null) moved.put(face == null ? name : turn(face, mirror, rotation).getName(), entry.copy());
+                    if (entry == null) continue;
+                    var settings = entry.copy();
+                    if (settings instanceof CompoundTag port) port.remove(ConduitOrder.KEY);
+                    moved.put(face == null ? name : turn(face, mirror, rotation).getName(), settings);
                 }
                 turned.put(domain, moved);
             }

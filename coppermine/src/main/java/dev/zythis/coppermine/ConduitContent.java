@@ -18,8 +18,10 @@ public final class ConduitContent {
 
     static void register(IEventBus bus) {
         MENUS.register(bus);
-        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+        // Ghost v2 binds a drag to its open menu, arm, domain, rule and filter direction.
+        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("2")
                 .playToServer(ConduitGhostPayload.TYPE, ConduitGhostPayload.CODEC, ConduitGhostPayload::handle)
+                .versioned("1")
                 .playToClient(ConduitTransitPayload.TYPE, ConduitTransitPayload.CODEC, ConduitTransitPayload::handle));
     }
 }
