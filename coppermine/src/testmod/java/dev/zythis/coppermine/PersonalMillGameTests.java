@@ -145,10 +145,10 @@ public final class PersonalMillGameTests {
             new BuildingSession.Request(Action.DESIGN, m.view(guest).getUUID("Session"), 0, "")).contains("Drawing"), "visitor capture");
         m.level.setBlockAndUpdate(m.source.local(2, 4, 1), Blocks.DARK_OAK_PLANKS.defaultBlockState());
         h.assertTrue(m.act(preview, Action.SAVE_DESIGN, 0).getString("Note").contains("changed")
-            && m.act(preview, Action.SAVE_DESIGN, 0).isEmpty() && MillDesign.revisions(m.owner).isEmpty(), "stale capture");
+            && m.act(preview, Action.SAVE_DESIGN, 0).isEmpty() && WorkshopDesign.revisions(m.owner).isEmpty(), "stale capture");
         var key = m.save(m.preview(false));
         h.assertTrue(!SchematicShelf.print(guest, m.table, key).startsWith("Personal blueprint")
-            && MillDesign.find(VillageCommissions.ledger(guest), key).isEmpty(), "private drawing leaked");
+            && WorkshopDesign.find(VillageCommissions.ledger(guest), key).isEmpty(), "private drawing leaked");
         var sheet = m.print(key);
         h.assertFalse(Blueprints.place(guest, sheet, m.source.ground(), Direction.SOUTH) || sheet.isEmpty(), "visitor used sheet");
         m.ledger.getCompound(Blueprints.LEARNED).remove("mill_house");
@@ -186,7 +186,7 @@ public final class PersonalMillGameTests {
             c.sample().getValue(BlockStateProperties.CANDLES) == 3 && c.properties().contains("candles")), "lost candles");
         var corner = new BlockPos(box.minX() - 1, box.minY() + 1, box.minZ() - 1);
         SurveyContent.apply(m.level, corner, "border", 1, 2, false);
-        h.assertTrue(!m.preview(true).contains("Drawing") && MillDesign.revisions(m.owner).isEmpty(), "cropped required roof");
+        h.assertTrue(!m.preview(true).contains("Drawing") && WorkshopDesign.revisions(m.owner).isEmpty(), "cropped required roof");
         h.succeed();
     }
 
@@ -239,7 +239,7 @@ public final class PersonalMillGameTests {
             h.assertTrue(problem.isEmpty(), problem);
         }).thenExecute(() -> {
             var key = m.save(m.preview(false));
-            var drawing = MillDesign.find(m.ledger, key);
+            var drawing = WorkshopDesign.find(m.ledger, key);
             h.assertTrue(drawing.getInt("LayoutVersion") == 1, "raised stone lost");
             var plan = ConstructionPlan.read(m.level, drawing);
             for (var direction : Direction.Plane.HORIZONTAL) {
@@ -264,7 +264,7 @@ public final class PersonalMillGameTests {
         }).thenExecute(() -> {
             var key = m.save(m.preview(false));
             var paper = m.print(key);
-            var saved = MillDesign.find(m.ledger, key);
+            var saved = WorkshopDesign.find(m.ledger, key);
             h.assertTrue(!saved.toString().contains("diamond") && bin.countItem(Items.DIAMOND) == 11
                 && !saved.contains("BuildingId") && !saved.contains("Builder"), "copied or spent stock or identity");
             m.site.data().putString("Branch", "crusher");

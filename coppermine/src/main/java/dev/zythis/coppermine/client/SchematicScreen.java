@@ -137,7 +137,7 @@ public final class SchematicScreen extends Screen {
                 + "Then come back here to save the survey."), x + 18, y + 65, 276, 7, StationUi.INK);
         } else {
             String label = (selection + 1) + "/" + rows.size() + (!row().getString("Lock").isEmpty() ? "  Locked"
-                : row().getBoolean("Learned") ? "  Learned" : row().getBoolean("PersonalMill") ? "  Mill" : "  Survey");
+                : row().getBoolean("Learned") ? "  Learned" : row().getBoolean("PersonalMill") ? "  Private" : "  Survey");
             g.drawString(font, label, x + 13, y + 55, StationUi.INK, false);
             StationUi.line(g, font, Component.literal(row().getString("Height")), x + 96, y + 55, 153, StationUi.MUTED);
             StationUi.paper(g, x + 10, y + LIST - 4, 292, ROWS * STEP + 7);
@@ -172,6 +172,8 @@ public final class SchematicScreen extends Screen {
         if (!rows.isEmpty()) {
             if (y >= 28 && y < 46 && x >= 38 && x < WIDTH - 38 && font.width(row().getString("Title")) > WIDTH - 76)
                 tip = row().getString("Title");
+            if (y >= 50 && y < 68 && x >= 96 && x < 249 && font.width(row().getString("Height")) > 153)
+                tip = row().getString("Height");
             if (y >= LIST && y < LIST + ROWS * STEP) {
                 int index = page * ROWS + (y - LIST) / STEP;
                 if (index < lines().size() && font.width(lines().getString(index)) > 280) tip = lines().getString(index);

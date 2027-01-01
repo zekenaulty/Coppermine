@@ -149,8 +149,8 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                 || !Blueprints.access(player, station, true)) return "Construction · check station access";
         if (level.captureBlockSnapshots) return "Construction · waiting for placement";
         var ticket = plot.getCompound(Blueprints.PAPER);
-        if (ticket.contains(MillDesign.KEY)) {
-            String lock = MillDesign.lock(player, ticket);
+        if (ticket.contains(WorkshopDesign.KEY)) {
+            String lock = WorkshopDesign.lock(player, ticket);
             if (!lock.isEmpty()) return "Construction · " + lock;
         }
         var cells = Blueprints.cells(player, plot);

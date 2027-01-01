@@ -149,8 +149,8 @@ public final class Blueprints {
             Copperline.say(player, "This copy has expired. Check your noticeboard or Schematic Table.");
             return false;
         }
-        if (ticket.contains(MillDesign.KEY)) {
-            String lock = MillDesign.lock(player, ticket);
+        if (ticket.contains(WorkshopDesign.KEY)) {
+            String lock = WorkshopDesign.lock(player, ticket);
             if (!lock.isEmpty()) {
                 Copperline.say(player, lock);
                 return false;
@@ -354,7 +354,7 @@ public final class Blueprints {
                     return;
                 }
                 var drawing = WorkshopPrint.read(ticket);
-                if (ticket.contains(MillDesign.KEY) && !MillDesign.lock(player, ticket).isEmpty()) return;
+                if (ticket.contains(WorkshopDesign.KEY) && !WorkshopDesign.lock(player, ticket).isEmpty()) return;
                 if (ticket.contains(WorkshopPrint.KEY)) {
                     if (drawing == null) return;
                     String issue = WorkshopTrial.check(level, lot, drawing.target(lot.floorMill()), false);
