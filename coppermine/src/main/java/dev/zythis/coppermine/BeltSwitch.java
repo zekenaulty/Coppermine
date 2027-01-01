@@ -184,10 +184,13 @@ public final class BeltSwitch {
         boolean lend = !own && inventory.getFreeSlot() < 0 && room(player, belt, slot.getItem());
         var held = lend ? inventory.items.set(at, ItemStack.EMPTY) : ItemStack.EMPTY;
         var before = snapshot(inventory);
-        var delivered = ItemStack.EMPTY;
         try { menu.clicked(index, 0, ClickType.QUICK_MOVE, player); }
-        finally { if (lend) delivered = inventory.items.set(at, held); }
-        if (!delivered.isEmpty()) give(player, deposit(player, belt, -1, delivered, delivered.getCount()));
+        finally {
+            if (lend) {
+                var delivered = inventory.items.set(at, held);
+                if (!delivered.isEmpty()) give(player, deposit(player, belt, -1, delivered, delivered.getCount()));
+            }
+        }
         for (int i = own ? 9 : 0; i < MAIN; i++) {
             if (lend && i == at) continue;
             var now = inventory.items.get(i);
