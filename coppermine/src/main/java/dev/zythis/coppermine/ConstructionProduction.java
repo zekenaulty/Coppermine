@@ -116,6 +116,8 @@ final class ConstructionProduction {
             public List<Ingredient> fluidNeeds(WorkshopPlanner.Producer p) {
                 if (p.fluids().isEmpty()) return List.of();
                 var worker = maker(p);
+                // A station Mixer checks its tank and reachable fluid in dispatchProcessBlocker.
+                if (worker instanceof ProcessGolemEntity) return List.of();
                 return worker == null ? null : worker.fluidNeeds(p);
             }
             public boolean mayDispatch(WorkshopPlanner.Producer p) {
@@ -156,7 +158,35 @@ final class ConstructionProduction {
         var worker = step.kind() == WorkshopPlanner.Kind.SMELT ? builder : available.maker(step.producer());
         var payment = bind(view, step.inputs());
         if (payment == null) return Quote.waitFor(part, count, need + "Recheck supplies for " + name(product));
+        if (worker != builder && !partnerPayment(worker, drawer, step, bill.spare()))
+            return Quote.waitFor(part, count, need + "Set aside named or committed inputs for " + name(product));
         return new Quote(part, count, step, worker, payment, need + "Make " + name(product));
+    }
+
+    // A partner pays its own native recipe, including broad tag choices. Simulate that choice
+    // in the same slot order and refuse to commit another cell's finish or a configured item.
+    private static boolean partnerPayment(AbstractMechanicalGolemEntity worker, ProjectTableEntity drawer,
+                                          WorkshopPlanner.Step step, Map<Item, Long> spare) {
+        if (worker instanceof ProcessGolemEntity && step.kind() != WorkshopPlanner.Kind.FABRICATE) {
+            var trial = drawer.scratch();
+            if (!trial.transformSupply(step.inputs(), List.of(), false)) return false;
+            for (var e : drawer.spendableGroups()) {
+                var sample = e.getKey();
+                long taken = drawer.physicalSupply(sample) - trial.physicalSupply(sample);
+                if (taken > 0 && (!sample.isComponentsPatchEmpty() || taken > spare.getOrDefault(sample.getItem(), 0L)))
+                    return false;
+            }
+            return true;
+        }
+        var stores = worker instanceof ArtisanGolemEntity artisan ? List.of(artisan.buffer(), drawer) : List.of(drawer);
+        var trial = GolemSupplies.reserve(stores, step.inputs());
+        if (trial == null) return false;
+        var left = new LinkedHashMap<>(spare);
+        for (int i = 0; i < step.inputs().size(); i++) {
+            var sample = trial.paid(i);
+            if (!sample.isComponentsPatchEmpty() || left.merge(sample.getItem(), -1L, Long::sum) < 0) return false;
+        }
+        return true;
     }
 
     // Bind ingredient tags to the free units in the drawing's allocation. Running the same broad

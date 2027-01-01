@@ -4,7 +4,7 @@ Directed server checks for [#781](https://github.com/zekenaulty/Coppermine/issue
 
 ## What these fixtures establish
 
-Start with main `c64c7fed` and this branch. [ConstructionProductionGameTests](../../../coppermine/src/testmod/java/dev/zythis/coppermine/ConstructionProductionGameTests.java) creates disposable powered stations in the normal test profile. The tests supply the outstanding cell choices and a revocable check directly. They call the station again after delivery to represent another pass over the drawing. Worker selection, protected drawer stock, debits, work, output and delivery run on the game server.
+Start with main `c64c7fed` and this branch. [ConstructionProductionGameTests](../../../coppermine/src/testmod/java/dev/zythis/coppermine/ConstructionProductionGameTests.java) creates disposable powered stations in isolated test profiles. The tests supply the outstanding cell choices and a revocable check directly. They call the station again after delivery to represent another pass over the drawing. Worker selection, protected drawer stock, debits, work, output and delivery run on the game server.
 
 | Check | Staged | Observed |
 | --- | --- | --- |
@@ -16,6 +16,9 @@ Start with main `c64c7fed` and this branch. [ConstructionProductionGameTests](..
 | Existing order | A single finite sheet order and five iron ingots. Pause, check the drawing, then resume | The paused row stayed paused. One Press Golem completed the same row. One sheet and four ingots remained. |
 | Two lots | The first owner needed the last oak plank. Another had a cogwheel to make | The second Artisan waited. Revoking the first claim let the second spend the plank and a shaft once. |
 | Delayed alternative | One Artisan paid for dark oak planks. A second could use spruce or dark oak. Save and read the first worker, fill the drawer, then free a slot | The pending four counted while absent. The full drawer delayed delivery. Four arrived once. The spruce log remained. A separate exact spruce quote still needed spruce. |
+| Partner ingredient selection | A named iron ingot in front of a plain one | The planner refused the debit that would take the named ingot. Removing it made the same recipe eligible. |
+| Five intermediate sheets | Ordinary Project Table with an Artisan, Press Golem, five iron ingots and two Andesite Alloy. The test presented one outstanding Whisk every ten ticks | The Press Golem ran five batches, then the Artisan ran one. One Whisk remained, with no spare sheets, ingots or alloy and no manual production order. |
+| Conversion cycle | Two ingots required, one already available | The first ingot stayed intact. Adding nine nuggets allowed one batch and left two ingots. |
 
 The rotated Sawmill V drawings have 177 non-clearance, non-flowing positions. The IV to V difference by position is 11 additions, consisting of five dark oak planks, two spruce planks, one glass, one shroomlight, one Artisan Golem and one advanced compact water mill. A drawing comparison cannot determine actual replacements in a modified lot.
 
@@ -25,11 +28,24 @@ Use an isolated development checkout with the pinned dependencies and JDK 21. Th
 
 ```sh
 bash gradlew --offline --no-daemon --project-cache-dir .gradle/copper-tests -Pcoppermine -PcopperTests runGameTestServer \
-  -PgameTests=construction_manufacturing,construction_golem,construction_supply781,threelivegolemsmakediamond,brassdemandkeepswashing,brickdemandreservesrawclay,cancelledandunpoweredorders,anorderfireswholestacks,stockorderfiresonly,differentsmeltsforoneorder,ingredientmatchinghandles,stationordersplitssheet,stationandpersonalpress,personalandstationpress,largequeuesurvivesreload
+  -PgameTests=construction_manufacturing,construction_golem,construction_supply781,threelivegolemsmakediamond,brassdemandkeepswashing,brickdemandreservesrawclay,cancelledandunpoweredorders,anorderfireswholestacks,stockorderfiresonly,differentsmeltsforoneorder,ingredientmatchinghandles,stationordersplitssheet,stationandpersonalpress,personalandstationpress,largequeuesurvivesreload,aningotordercannotfund,apersonalorderborrows,anautomaticalloytarget
 ```
 
-The local run passed 43 required tests. It included 12 manufacturing, 12 construction, seven supply, eight ingredient smelting and four order regressions. Count the three-worker test once. It requests multiple successful attempts.
+The Normal run passed 49 required tests. It included 15 manufacturing, 12 construction, seven supply, eight ingredient smelting and seven order or supply regressions. Count the three-worker test once. It requests multiple successful attempts.
+
+I repeated the 15 manufacturing checks alone with Easy, Expert and Extreme. All 15 passed on each. For those passes I started the stopped disposable GameTest world with a test-only `world/coppermine-industrial.json` containing `{"schema":1,"active":"easy","history":[]}`, substituting the selected profile ID each time. I checked the server's loaded profile in QuestBundles for each run, then restored the disposable Normal default. These runs compare the same cases under different recipe packs. They do not exhaust the different tier bills.
+
+## Placement handoff
+
+Use the validated workshop shortage after the mobile worker has returned. Match choices against both spendable items and incoming plain items. Keep an explicit finish, selected equipment, cover, drive and undecided Depot or Basin choice authoritative. Recheck the same assignment, installation, loaded cells and owner access at the point a partner or kiln can spend. A request may expire without payment. Once paid, the worker or kiln owns the product until delivery.
+
+For each station and movement mode, keep the complete-kit control and run these shortages separately.
+
+* For a fresh Sawmill V, remove the two cogwheels and two installed shafts from the starting kit. Supply the inputs for one shaft batch and two cogwheels in addition to every part still due. Account for eight shafts made, two installed and two used in cogwheels, leaving four. Track the returned bucket separately.
+* For a working IV, withhold all five dark oak planks and supply two logs. Check the original fixtures in place and account for the three spare planks after installation. On the powered Refinery also try replacing the glass with sand.
+
+Use one assignment and no calls from the test to the manufacturing method. Log orders, manual and automatic placements, commissioning steps, paid stock, work time and outputs independently. Verify the first log's receiver before checking a second log after restart. These are planned checks.
 
 ## Still to verify
 
-An actual anchored job must identify the shortage and resume after each delivery on its own. These counts do not measure a player assigning through the controls, elapsed construction time, hand placements, mobile travel, commissioning actions, finished fittings or a log reaching the correct receiver. The worker save/read check does not simulate a complete server restart. The other profiles, families, upgrades and refits remain separate obligations.
+An actual anchored job must identify the shortage and resume after each delivery on its own. These counts do not measure a player assigning through the controls, elapsed construction time, hand placements, mobile travel, commissioning actions, finished fittings or a log reaching the correct receiver. The worker save/read check does not simulate a complete server restart. Full builds on each profile and coverage of other families, upgrades and refits remain separate obligations.

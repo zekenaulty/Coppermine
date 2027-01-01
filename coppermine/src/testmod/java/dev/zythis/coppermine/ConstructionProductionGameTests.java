@@ -124,6 +124,84 @@ public final class ConstructionProductionGameTests {
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 400)
     public static void refineryPaysForShaftsAndCogOnce(GameTestHelper h) { automated(h, true); }
 
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 900)
+    public static void ordinaryTableMakesWhiskUsingAPartnerForFiveIntermediates(GameTestHelper h) {
+        var level = h.getLevel();
+        var table = WorkshopPlanningGameTests.table(h, new BlockPos(5, 3, 3));
+        var builder = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        var press = AdvancedWorksGameTests.golem(h, table, false, Direction.WEST);
+        var player = VillageBoardGameTests.viewer(level, "WorkWhisk");
+        var at = table.getBlockPos().west(2);
+        player.setPos(at.getCenter());
+        CommissionRewardGameTests.login(player);
+        level.addNewPlayer(player);
+        var lot = new ConstructionSupply.Site(player.getUUID(), UUID.randomUUID(), level.dimension().location(), at, Direction.WEST);
+        var whisk = item("create:whisk");
+        var target = new ConstructionProduction.Request(lot, List.of(List.of(whisk)), (p,w,s) -> true);
+        put(table, "minecraft:iron_ingot", 5);
+        put(table, "create:andesite_alloy", 2);
+        String[] message = {"drive"};
+        h.startSequence().thenWaitUntil(() -> {
+            if (h.getTick() % 10 == 0 && !builder.dispatchPaid()) message[0] = ConstructionMaterials.manufacture(player, builder, table, target);
+            h.assertTrue(table.countItem(whisk) == 1, message[0] + " / " + press.status() + " / " + builder.status());
+        }).thenIdle(15).thenExecute(() -> {
+            h.assertTrue(!table.hasModule(StationModule.COORDINATOR) && table.coordinator().size() == 0
+                && table.countItem(IRON_INGOT) == 0 && table.countItem(item("create:iron_sheet")) == 0
+                && table.countItem(item("create:andesite_alloy")) == 0 && table.countItem(whisk) == 1
+                && press.target().isEmpty() && press.batches() == 5 && builder.batches() == 1,
+                "whisk receipts " + press.batches() + " / " + builder.batches());
+            level.removePlayerImmediately(player, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 300)
+    public static void noUnpackingPaidCellsToBuyThemBack(GameTestHelper h) {
+        var level = h.getLevel();
+        var table = WorkshopPlanningGameTests.table(h, new BlockPos(5, 3, 3));
+        var worker = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        var player = VillageBoardGameTests.viewer(level, "NoCycle");
+        var at = table.getBlockPos().west(2);
+        player.setPos(at.getCenter());
+        var lot = new ConstructionSupply.Site(player.getUUID(), UUID.randomUUID(), level.dimension().location(), at, Direction.WEST);
+        var request = new ConstructionProduction.Request(lot, List.of(List.of(IRON_INGOT), List.of(IRON_INGOT)), (p,w,s) -> true);
+        put(table, "minecraft:iron_ingot", 1);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(worker.workRpm() != 0 && table.holdsWorkerLease(worker.workerId()), "drive"))
+            .thenExecute(() -> {
+                var message = ConstructionMaterials.manufacture(player, worker, table, request);
+                h.assertTrue(!worker.dispatchPaid() && table.countItem(IRON_INGOT) == 1 && table.countItem(IRON_NUGGET) == 0, message);
+                put(table, "minecraft:iron_nugget", 9);
+                var ready = ConstructionMaterials.manufacture(player, worker, table, request);
+                h.assertTrue(worker.pendingUnits(new ItemStack(IRON_INGOT)) == 1, ready);
+            }).thenWaitUntil(() -> h.assertTrue(table.countItem(IRON_INGOT) == 2, worker.status()))
+            .thenExecute(() -> h.assertTrue(worker.batches() == 1 && table.countItem(IRON_NUGGET) == 0, "recycled stock"))
+            .thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void partnerCannotSpendNamedStockAheadOfPlainInputs(GameTestHelper h) {
+        var level = h.getLevel();
+        var station = CoordinatorGameTests.station(h);
+        var table = station.table();
+        var builder = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        var press = AdvancedWorksGameTests.golem(h, table, false, Direction.WEST);
+        var named = new ItemStack(IRON_INGOT);
+        named.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Keep me"));
+        h.assertTrue(table.depositDrawer(-1, named.copy(), false).isEmpty(), "named fixture");
+        put(table, "minecraft:iron_ingot", 1);
+        var lot = site(h);
+        var parts = List.of(List.of(item("create:iron_sheet")));
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(station.holdsWorkerLease(builder.workerId())
+                && station.holdsWorkerLease(press.workerId()) && press.workRpm() != 0 && builder.workRpm() != 0, "drive"))
+            .thenExecute(() -> {
+                var refusal = ConstructionProduction.next(level, station, builder, 0, lot, parts);
+                h.assertTrue(refusal.step() == null && refusal.status().contains("named") && table.physicalSupply(named) == 1
+                    && table.physicalSupply(new ItemStack(IRON_INGOT)) == 1, refusal.status());
+                h.assertTrue(ItemStack.matches(named, table.tryWithdrawMatching(s -> ItemStack.matches(s, named), 1)), "named input changed");
+                var ready = ConstructionProduction.next(level, station, builder, 0, lot, parts);
+                h.assertTrue(ready.maker() == press && ready.step() != null, ready.status());
+            }).thenSucceed();
+    }
+
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 400)
     public static void existingOrderKeepsItsRecipePauseAndSingleDelivery(GameTestHelper h) {
         var level = h.getLevel();
