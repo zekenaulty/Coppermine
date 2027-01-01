@@ -10,8 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 final class ConduitSchedule {
     private final List<Channel> channels = new ArrayList<>();
     private final ConduitDomain domain;
-    // A hint about how much to search for. No route, capability or stock survives a pull.
-    private boolean repeatedSearch;
+    private final ConduitRoutes.Known routes = new ConduitRoutes.Known();
     // A fast fallback in one color can otherwise take every turn when its slower sibling isn't due.
     // Separate the coincident opportunities only where a color actually mixes polling intervals.
     private List<Channel> tens, twenties;
@@ -42,12 +41,11 @@ final class ConduitSchedule {
                     && port.roundRobin == other.roundRobin && port.extractFilter.equivalent(other.extractFilter, port.domain));
         }
 
-        int move(ServerLevel level, CopperlineConduitEntity node, Direction side, long time, int remaining, ConduitRoutes.Pull routes) {
+        int move(ServerLevel level, CopperlineConduitEntity node, Direction side, long time, int remaining, ConduitRoutes.Known routes, boolean paid) {
             boolean item = port.domain == ConduitDomain.ITEM;
-            if (item && Math.floorMod(time, port.itemInterval()) != 0) return 0;
-            // The first network signal read can emit outputs and synchronously notify neighbors.
-            if (routes != null && port.signalChannel >= 0 && (port.control == ConduitPort.Control.WITH_SIGNAL
-                    || port.control == ConduitPort.Control.WITHOUT_SIGNAL)) routes.beforeWrite();
+            // A stage never overrides a slower rate the player chose.
+            if (paid ? port.speed != ConduitPort.ITEM_RATES.length - 1
+                    : item && Math.floorMod(time, port.itemInterval()) != 0) return 0;
             boolean enabled = port.precision().pulse() ? port.order.busy() || port.order.pending : node.allows(level, port);
             if (!enabled && port.order != null) {
                 port.order.status = port.precision().pulse() ? ConduitOrder.Status.PULSE : switch (port.control) {
@@ -107,6 +105,9 @@ final class ConduitSchedule {
         int rank;
         int cursor;
         int[] service;
+        int stages;
+        // Transient. Only the last base pull can arm extra turns, so nothing accrues while idle or unloaded.
+        boolean armed;
 
         Channel(int id) { this.id = id; }
 
@@ -163,11 +164,11 @@ final class ConduitSchedule {
             return due && faster;
         }
 
-        int move(ServerLevel level, CopperlineConduitEntity node, Direction side, long time, int remaining, ConduitRoutes.Pull routes) {
+        int move(ServerLevel level, CopperlineConduitEntity node, Direction side, long time, int remaining, ConduitRoutes.Known routes, boolean paid) {
             int moved = 0, winner = -1;
             for (int i = 0; i < rules.size(); i++) {
                 var rule = rules.get(i);
-                int n = rule.move(level, node, side, time, moved == 0 ? remaining : 0, routes);
+                int n = rule.move(level, node, side, time, moved == 0 ? remaining : 0, routes, paid);
                 if (n > 0) {
                     moved = n;
                     if (rule.port.roundRobin) cursor = rule.port.cursor;
@@ -260,13 +261,11 @@ final class ConduitSchedule {
         int opportunity = shift / 4;
         int waiting = 0, peak = 0;
         boolean missedAfterDelivery = false;
-        var routes = domain != ConduitDomain.ENERGY && (queue.size() > 1 || queue.getFirst().rules.size() > 1)
-                ? new ConduitRoutes.Pull(repeatedSearch) : null;
         // Each original entry runs once. Move every successful color behind those still waiting,
         // including colors that took a partial turn after a smaller offer.
         for (int n = queue.size(); n > 0; n--) {
             var channel = queue.get(waiting);
-            int moved = channel.move(level, node, side, time, remaining, routes);
+            int moved = channel.move(level, node, side, time, remaining, routes, false);
             if (moved == 0) {
                 if (remaining < base) missedAfterDelivery = true;
                 waiting++;
@@ -279,7 +278,8 @@ final class ConduitSchedule {
             }
             if (waiting < queue.size() - 1) queue.add(queue.remove(waiting));
         }
-        if (routes != null) repeatedSearch = routes.repeated();
+        boolean more = waiting < queue.size() && (remaining == 0 || queue.size() == 1);
+        for (var channel : queue) channel.armed = more && channel.stages > 0;
         if (waiting == queue.size()) return;
         // If all contenders took something, rotate first choice of a scarce material too.
         if (!missedAfterDelivery && queue.size() - waiting > 1) queue.add(queue.remove(waiting));
@@ -290,6 +290,59 @@ final class ConduitSchedule {
             channel.remember();
         }
         if (domain == ConduitDomain.ENERGY) node.setChanged();
+    }
+
+    /** What a fitted extraction stage does. Each is one more 64-item turn per base pull, for its own channel. */
+    enum Stages { OFF, TOGETHER, SPREAD }
+
+    /** Fitted stages stay inert until the owner enables them (#638). Only the isolated trials change this. */
+    static Stages stages = Stages.OFF;
+
+    /** Refit after a hardware change without rebuilding the live order. Returns whether any channel has a stage. */
+    boolean fit(Direction side, ConduitHardware hardware) {
+        boolean any = false;
+        for (var channel : channels) {
+            channel.stages = domain != ConduitDomain.ITEM || stages == Stages.OFF ? 0
+                    : hardware.count(new ConduitHardware.Key(side, domain, channel.id));
+            if (channel.stages == 0) channel.armed = false;
+            any |= channel.stages > 0;
+        }
+        return any;
+    }
+
+    /**
+     * Extra turns due this tick. SPREAD places them between base pulls: 2, then 1 and 3, 1 to 3, 1 to 4.
+     * Competing colors always take them right after the shared pull. Polling between pulls would hand a fitted
+     * color the scarce arrivals its neighbors also need, whenever some common filler kept its turns full.
+     */
+    private int due(int count, int phase) {
+        if (stages == Stages.TOGETHER || channels.size() > 1) return phase == 0 ? count : 0;
+        if (stages == Stages.OFF || phase == 0) return 0;
+        return switch (count) {
+            case 1 -> phase == 2 ? 1 : 0;
+            case 2 -> phase == 1 || phase == 3 ? 1 : 0;
+            case 3 -> phase <= 3 ? 1 : 0;
+            case 4 -> 1;
+            default -> 0;
+        };
+    }
+
+    /**
+     * Turns bought by this arm's stages. They never touch the shared allowance or the order between colors.
+     * With competing colors they follow only a pull that used the whole allowance, and stop at the first partial
+     * turn. Alone on the arm they continue while anything moves, so a machine can refill as soon as it has room.
+     */
+    void extra(ServerLevel level, CopperlineConduitEntity node, Direction side, long time) {
+        int phase = Math.floorMod(time, 5);
+        for (var channel : channels) {
+            for (int n = channel.armed ? due(channel.stages, phase) : 0; n > 0 && channel.armed; n--) {
+                int moved = channel.move(level, node, side, time, allowance(), routes, true);
+                channel.armed &= channels.size() == 1 ? moved > 0 : moved == allowance();
+                // A write can edit this arm. Its replacement schedule owns the saved turns now.
+                if (node.isRemoved() || node.port(domain, side).schedule != this) return;
+                if (moved > 0) channel.remember();
+            }
+        }
     }
 
     /** Prefer the color with the smallest recent delivery total. Bound the gap to one batch and preserve order on ties.

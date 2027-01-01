@@ -97,7 +97,7 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
     }
 
     int offerCatch(CopperlineConduitEntity split, ConduitPort port, ConduitObservation.Pulse pulse,
-                   int batchSize, ConduitRoutes.Pull routes) {
+                   int batchSize, ConduitRoutes.Known routes) {
         if (!current()) return 0;
         int moved = WashAssay.move(this, discharge, split, port, pulse, batchSize, routes);
         if (moved > 0) inventoryChanged();

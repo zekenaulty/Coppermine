@@ -16,7 +16,7 @@ final class WashAssay {
 
     /** Negative means proceed with the ordinary (unreserved) capability. Zero holds the same head. */
     static int move(HydraulicWashingChamberEntity washer, Deque<ItemStack> queue, CopperlineConduitEntity split,
-                    ConduitPort pull, ConduitObservation.Pulse pulse, int batch, ConduitRoutes.Pull routes) {
+                    ConduitPort pull, ConduitObservation.Pulse pulse, int batch, ConduitRoutes.Known routes) {
         var head = queue.peekFirst();
         if (head == null) return -1;
         var lot = WorkshopSpecialists.assayLot(washer);
@@ -53,7 +53,7 @@ final class WashAssay {
             pulse.stock = true;
             pulse.offered += offered.getCount();
         }
-        for (var receiver : ConduitRoutes.Pull.find(routes, level, split.getBlockPos(), washer.getBlockPos(), pull)) {
+        for (var receiver : ConduitRoutes.Known.find(routes, level, split.getBlockPos(), washer.getBlockPos(), pull)) {
             if (receiver.port() != insert || receiver.distance() != 1 || receiver.face() != UP
                     || !receiver.conduit().equals(outlet) || !receiver.pos().equals(bin)) continue;
             var target = ConduitItemRouting.resolve(level, receiver);
@@ -64,7 +64,6 @@ final class WashAssay {
                 if (pulse != null) pulse.offer(receiver, room, 0, 0);
                 return 0;
             }
-            if (routes != null) routes.beforeWrite();
             // Debit before the native bin can notify its neighbors. Retain the unpaid tail in the saved FIFO.
             var portion = head.split(accepted);
             var left = ItemHandlerHelper.insertItemStacked(target.handler(), portion, false);

@@ -23,7 +23,7 @@ final class ConduitOrderTransfer {
     private final ConduitOrder order;
     private final ConduitPrecision settings;
     private final ConduitObservation.Pulse observation;
-    private final ConduitRoutes.Pull routes;
+    private final ConduitRoutes.Known routes;
     private final int budget;
     private final long revision;
     private final Object topology;
@@ -31,7 +31,7 @@ final class ConduitOrderTransfer {
     private boolean available, found;
 
     ConduitOrderTransfer(ServerLevel level, CopperlineConduitEntity node, Direction arm, ConduitPort port,
-                         ConduitObservation.Pulse observation, int budget, ConduitRoutes.Pull routes) {
+                         ConduitObservation.Pulse observation, int budget, ConduitRoutes.Known routes) {
         this.level = level;
         this.node = node;
         this.arm = arm;
@@ -69,7 +69,6 @@ final class ConduitOrderTransfer {
                 order.receiver = new ConduitObservation.Endpoint(destination.conduit(), destination.face(),
                         destination.port().target, destination.port().rule, port.extractChannel);
             }
-            if (routes != null) routes.beforeWrite();
             collect();
             if (starting) {
                 if (taken == 0) {
@@ -189,7 +188,7 @@ final class ConduitOrderTransfer {
     }
 
     private ConduitRoutes.Receiver choose(Deque<Part> parts) {
-        var receivers = ConduitRoutes.Pull.find(routes, level, pos, sourcePos, port);
+        var receivers = ConduitRoutes.Known.find(routes, level, pos, sourcePos, port);
         if (order.receiver != null) {
             order.status = Status.LOCKED;
             for (var r : receivers) {
