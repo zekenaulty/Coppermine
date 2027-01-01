@@ -222,10 +222,10 @@
   "belt_switch:0": 5,
   "belt_switch_menus:0": 1,
   "belt_recipe:0": 3,
-  "workshop_builder:0": 17,
+  "workshop_builder:0": 18,
   "workshop_catalog:0": 50,
   "workshop_catalog:1": 50,
   "workshop_catalog:2": 12,
   "workshop_delivery:0": 5,
-  "workshop_private:0": 13
+  "workshop_private:0": 15
 }

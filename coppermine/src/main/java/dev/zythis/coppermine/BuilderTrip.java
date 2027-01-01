@@ -78,7 +78,10 @@ final class BuilderTrip {
         return load.isEmpty();
     }
 
-    String dispatch(ProjectTableEntity table, BlockPos pos, ItemStack sample, int count) {
+    String dispatch(ProjectTableEntity table, BlockPos pos, ItemStack sample, int count) { return dispatch(table, pos, sample, 1, count); }
+
+    /** Never leave with less than the first position takes. */
+    String dispatch(ProjectTableEntity table, BlockPos pos, ItemStack sample, int least, int count) {
         var level = dock.getLevel();
         if (level.getGameTime() < retry) return delay;
         if (drive.fittings.getStackInSlot(0).isEmpty()) return "Refit the Spring Cell";
@@ -94,7 +97,7 @@ final class BuilderTrip {
         }
         if (exit == null) return "Clear a level path beside the dock";
         // One drawer may hold less than the total spendable quantity. Take at most one normal courier load.
-        for (int n = Math.min(16, count); n > 0 && load.isEmpty(); n--)
+        for (int n = Math.min(16, count); n >= least && load.isEmpty(); n--)
             load = table.tryWithdrawMatching(s -> ItemStack.isSameItemSameComponents(s, sample), n);
         if (load.isEmpty() || !drive.launchBuilder(exit)) {
             exit = null;
@@ -112,11 +115,11 @@ final class BuilderTrip {
         dock.setChanged();
     }
 
-    void spent(BlockPos pos) { spent(pos, ItemStack.EMPTY); }
+    void spent(BlockPos pos) { spent(pos, 1, ItemStack.EMPTY); }
 
     /** An emptied bucket or a replaced part rides home in the same custody as the load it came from. */
-    void spent(BlockPos pos, ItemStack back) {
-        load.shrink(1);
+    void spent(BlockPos pos, int count, ItemStack back) {
+        load.shrink(count);
         if (!back.isEmpty()) load = back.copy();
         if (last != null && last.distManhattan(pos) == 1 && last.getY() == pos.getY())
             heading = Direction.fromDelta(pos.getX() - last.getX(), 0, pos.getZ() - last.getZ());

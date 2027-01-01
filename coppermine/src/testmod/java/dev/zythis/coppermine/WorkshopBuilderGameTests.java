@@ -163,6 +163,50 @@ public final class WorkshopBuilderGameTests {
         }
 
         private WorkshopLot source;
+        /** Add decorations whose one block takes several items, or a bucket besides. */
+        boolean ornate;
+
+        private void ornaments(java.util.List<ConstructionPlan.Cell> cells) {
+            var drawing = new java.util.HashMap<BlockPos, ConstructionPlan.Cell>();
+            for (var cell : cells) drawing.put(source.ground().offset(cell.offset()), cell);
+            var box = net.minecraft.world.level.levelgen.structure.BoundingBox.encapsulatingPositions(drawing.keySet()).orElseThrow();
+            java.util.function.Predicate<BlockPos> free = at -> box.isInside(at) && !drawing.containsKey(at) && level.isEmptyBlock(at);
+            java.util.function.Predicate<BlockPos> firm = at -> free.test(at) || level.getBlockState(at).isCollisionShapeFullBlock(level, at);
+            // Fill an open side or floor with stone so each decoration is held.
+            java.util.function.Consumer<BlockPos> brace = at -> { if (free.test(at)) level.setBlockAndUpdate(at, Blocks.STONE.defaultBlockState()); };
+            var spots = new java.util.ArrayList<BlockPos>();
+            // The outline leaves out ground outside the foundation, so start a course above it.
+            for (var at : BlockPos.betweenClosed(box.minX(), box.minY() + 2, box.minZ(), box.maxX(), box.maxY(), box.maxZ()))
+                if (free.test(at) && firm.test(at.below())) spots.add(at.immutable());
+            var pool = spots.stream().filter(at -> Direction.Plane.HORIZONTAL.stream().map(at::relative).allMatch(firm)).findFirst().orElseThrow();
+            brace.accept(pool.below());
+            for (var side : Direction.Plane.HORIZONTAL) brace.accept(pool.relative(side));
+            level.setBlockAndUpdate(pool, Blocks.OAK_FENCE.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED, true));
+            var door = spots.stream().filter(at -> free.test(at) && free.test(at.above())).findFirst().orElseThrow();
+            brace.accept(door.below());
+            var oak = Blocks.OAK_DOOR.defaultBlockState();
+            level.setBlock(door, oak, 2);
+            level.setBlockAndUpdate(door.above(), oak.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF,
+                net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+            var candle = spots.stream().filter(free).findFirst().orElseThrow();
+            brace.accept(candle.below());
+            level.setBlockAndUpdate(candle, Blocks.CANDLE.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.CANDLES, 3));
+            level.setBlockAndUpdate(source.local(1, 0, 1), Blocks.SMOOTH_STONE_SLAB.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.SLAB_TYPE,
+                    net.minecraft.world.level.block.state.properties.SlabType.DOUBLE));
+        }
+
+        /** The survey counts one item for each block. These take more, and a door's upper half takes none. */
+        void priceOrnaments() {
+            h.assertTrue(bill.getOrDefault(Items.SMOOTH_STONE_SLAB, 0) == 1 && bill.getOrDefault(Items.CANDLE, 0) == 1
+                && bill.getOrDefault(Items.OAK_DOOR, 0) == 2 && bill.getOrDefault(Items.OAK_FENCE, 0) >= 1, "ornaments missing from " + bill);
+            bill.put(Items.SMOOTH_STONE_SLAB, 2);
+            bill.put(Items.CANDLE, 3);
+            bill.put(Items.OAK_DOOR, 1);
+            bill.merge(Items.WATER_BUCKET, 1, Integer::sum);
+        }
 
         /** Run a customized shop a quarter turn away and well above the lot, so its private copy is rotated. */
         void original() {
@@ -179,6 +223,7 @@ public final class WorkshopBuilderGameTests {
             var pipe = source.local(3, 0, 1);
             level.setBlockAndUpdate(pipe, SolarThermalContent.CONDUIT.get().defaultBlockState());
             ((CopperlineConduitEntity) level.getBlockEntity(pipe)).setFacade(Blocks.OAK_PLANKS.defaultBlockState());
+            if (ornate) ornaments(cells);
             var project = new CompoundTag();
             id = UUID.randomUUID();
             Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", id);
@@ -709,5 +754,18 @@ public final class WorkshopBuilderGameTests {
                 && ((BarrelBlockEntity) s.level.getBlockEntity(beside.local(1, 1, 5))).countItem(Items.DIAMOND) == 2, "touched the neighbor's record or stock");
             s.finish();
         });
+    }
+
+    /** Only a drawing with water is refused where water boils away. */
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void builderRefusesOnlyWetDrawingsInAHotWorld(GameTestHelper h) {
+        var nether = h.getLevel().getServer().getLevel(net.minecraft.world.level.Level.NETHER);
+        for (var family : VillageBlueprint.values()) if (family.workshop()) {
+            var starter = ConstructionPlan.preset(family.name(), true, false, true).cells();
+            h.assertTrue(WorkshopBuilder.tooHot(nether, starter) == family.needsCoolerWorld(nether), "wrong starter rule for " + family);
+            h.assertTrue(!WorkshopBuilder.tooHot(h.getLevel(), starter), "refused " + family + " at home");
+        }
+        h.assertTrue(WorkshopBuilder.tooHot(nether, WorkshopPlan.of(SAWMILL, 2, "water", false).plan().cells()), "poured a mill race in the Nether");
+        h.succeed();
     }
 }

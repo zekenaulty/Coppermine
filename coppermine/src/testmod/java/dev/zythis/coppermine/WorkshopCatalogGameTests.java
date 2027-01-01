@@ -44,6 +44,8 @@ public final class WorkshopCatalogGameTests {
             tests.add(personal(family, WorkshopPlan.specialty(family), 5, family.ordinal() % 2 == 0));
         }
         tests.add(personal(VillageBlueprint.MILL_HOUSE, "crusher", 5, true));
+        tests.add(ornate(false));
+        tests.add(ornate(true));
         for (var family : VillageBlueprint.values()) if (family.workshop() && family != VillageBlueprint.SAWMILL) tests.add(delivery(family));
         return tests;
     }
@@ -199,6 +201,46 @@ public final class WorkshopCatalogGameTests {
                 .thenIdle(60).thenExecute(() -> {
                     h.assertTrue(mill ? held.getAsInt() <= first[0] + 3 : held.getAsInt() == first[0] + yield, "wrong second batch " + held.getAsInt());
                     com.mojang.logging.LogUtils.getLogger().info("WORKSHOP_DELIVERY {} tier 3 first {} total {} {}", family, first[0], held.getAsInt(), product);
+                    s.level.removePlayerImmediately(s.player, Entity.RemovalReason.DISCARDED);
+                    h.succeed();
+                });
+            });
+    }
+
+    /** Double slabs, clustered candles, a door and a waterlogged post each cost what the printed bill says. */
+    private static TestFunction ornate(boolean mobile) {
+        return new TestFunction("workshop_private", "builder_pays_for_stacked_decorations" + (mobile ? "_mobile" : "_station"),
+            "coppermine:works_lot", mobile ? 24000 : 6000, 0, true, h -> {
+                var facing = mobile ? Direction.NORTH : Direction.SOUTH;
+                var s = new Site(h, "Ornate" + (mobile ? "M" : "S"), VillageBlueprint.MILL_HOUSE, "automatic", 3, facing, mobile);
+                s.ornate = true;
+                s.original();
+                // Refuse each of these once. The stock holds no spares, so an unreturned item would stop the build.
+                var refused = new java.util.HashSet<net.minecraft.world.level.block.state.BlockState>();
+                java.util.function.Consumer<net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent> deny = e -> {
+                    var state = e.getPlacedBlock();
+                    if (e.getEntity() == s.player && (state.is(net.minecraft.world.level.block.Blocks.SMOOTH_STONE_SLAB)
+                        || state.is(net.minecraft.world.level.block.Blocks.CANDLE) || state.is(net.minecraft.world.level.block.Blocks.OAK_DOOR)
+                        || state.is(net.minecraft.world.level.block.Blocks.OAK_FENCE) && !state.getFluidState().isEmpty())
+                        && refused.add(state)) e.setCanceled(true);
+                };
+                h.startSequence().thenWaitUntil(s::originalRuns).thenExecute(() -> {
+                    s.copy();
+                    s.priceOrnaments();
+                    // One slab short. It must ask, never make two slabs from one.
+                    s.bill.put(Items.SMOOTH_STONE_SLAB, 1);
+                    s.stock();
+                    net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, deny);
+                    s.assign();
+                }).thenWaitUntil(() -> h.assertTrue(s.worker.status().contains("1 more Smooth Stone Slab"), s.info()))
+                .thenIdle(40).thenExecute(() -> {
+                    h.assertTrue(s.count(Items.SMOOTH_STONE_SLAB) == 1, "spent a lone slab");
+                    s.put(Items.SMOOTH_STONE_SLAB, 1);
+                }).thenWaitUntil(s::built).thenExecute(() -> {
+                    net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(deny);
+                    h.assertTrue(refused.size() == 4, "refused " + refused);
+                    s.bill.put(Items.SMOOTH_STONE_SLAB, 2);
+                    s.paid("private ornaments " + facing + (mobile ? " mobile" : " station"));
                     s.level.removePlayerImmediately(s.player, Entity.RemovalReason.DISCARDED);
                     h.succeed();
                 });

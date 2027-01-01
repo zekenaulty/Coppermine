@@ -36,6 +36,8 @@ You can place parts yourself at any time. They count, and the worker skips them.
 
 Renamed, filled or customized items stay in the drawer. Supply plain parts.
 
+In a private design, a stacked block takes as many items as it holds, so a double slab takes two and three candles take three. A waterlogged block also takes a water bucket and returns the empty one. In the Nether, the worker builds any shop whose drawing has no water.
+
 ## Producing masonry
 
 | What the station can use | What happens |

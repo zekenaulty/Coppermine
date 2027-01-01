@@ -9,6 +9,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.ToIntFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.neoforged.neoforge.common.NeoForge;
@@ -94,10 +96,36 @@ final class WorkshopBuilder {
         return cell.sample().is(Blocks.WATER) && !cell.sample().getFluidState().isSource();
     }
 
+    /** A waterlogged decoration is set dry, then filled from a bucket like any other source. */
+    private static boolean pours(ServerLevel level, BlockPos pos, ConstructionPlan.Cell cell) {
+        if (cell.cover() != null || !wet(cell.sample())) return false;
+        var state = level.getBlockState(pos);
+        return state.is(cell.sample().getBlock()) && !wet(state)
+            && VillageSchematics.matches(state.setValue(BlockStateProperties.WATERLOGGED, true), cell.sample(), cell.properties());
+    }
+
+    private static boolean wet(BlockState state) { return state.getOptionalValue(BlockStateProperties.WATERLOGGED).orElse(false); }
+
+    /** Water boils away in an ultrawarm world. Dry starters can still go up there. */
+    static boolean tooHot(ServerLevel level, List<ConstructionPlan.Cell> cells) {
+        return level.dimensionType().ultraWarm() && cells.stream().anyMatch(c -> c.sample().is(Blocks.WATER) || wet(c.sample()));
+    }
+
+    /** The lower half of a door or tall plant pays for both and sets both. */
+    private static boolean upper(ConstructionPlan.Cell cell) {
+        return cell.sample().getOptionalValue(BlockStateProperties.DOUBLE_BLOCK_HALF).orElse(null) == DoubleBlockHalf.UPPER;
+    }
+
+    /** A double slab takes two items and a cluster of candles one each, as the printed bill counts them. */
+    private static int units(ServerLevel level, BlockPos pos, ConstructionPlan.Cell cell, Item item) {
+        return cell.needsCover(level, pos) || source(cell) || pours(level, pos, cell) ? 1 : WorkshopDesign.units(shape(cell, item));
+    }
+
     /** The exact part first. Another finish needs the owner's choice or a position drawn as open to any. */
     static List<Item> options(ServerLevel level, BlockPos pos, ConstructionPlan.Cell cell, ConstructionJob job,
                                       Set<Item> stock) {
         if (cell.needsCover(level, pos)) return List.of(cell.cover().getBlock().asItem());
+        if (pours(level, pos, cell)) return List.of(Items.WATER_BUCKET);
         var exact = drawn(cell);
         if (job.finish() != null && (finish(cell, job.finish()) || floor(cell, job))) return List.of(job.finish());
         if (undecided(cell, job, stock)) return List.of();
@@ -135,25 +163,34 @@ final class WorkshopBuilder {
     private record Stock(Map<Item, Long> have, Map<Item, Long> owed, Map<Item, Long> strict) {
         // A flexible position may use spare stock, never a part drawn for somewhere else. It leaves its own
         // drawn part for a stricter position when another accepted finish is on hand.
-        Item choose(List<Item> options) {
+        Item choose(List<Item> options, ToIntFunction<Item> units) {
             if (options.isEmpty()) return null;
             var exact = options.getFirst();
             long held = have.getOrDefault(exact, 0L);
-            if (held > (options.size() == 1 ? 0 : strict.getOrDefault(exact, 0L))) return exact;
+            int need = units.applyAsInt(exact);
+            if (held - (options.size() == 1 ? 0 : strict.getOrDefault(exact, 0L)) >= need) return exact;
             for (var item : options.subList(1, options.size()))
-                if (have.getOrDefault(item, 0L) > owed.getOrDefault(item, 0L)) return item;
-            return held > 0 ? exact : null;
+                if (have.getOrDefault(item, 0L) - owed.getOrDefault(item, 0L) >= units.applyAsInt(item)) return item;
+            return held >= need ? exact : null;
         }
     }
 
     private static BlockState state(ServerLevel level, BlockPos pos, ConstructionPlan.Cell cell, Item item) {
         if (source(cell)) return cell.sample();
+        if (pours(level, pos, cell)) return level.getBlockState(pos).setValue(BlockStateProperties.WATERLOGGED, true);
+        var state = shape(cell, item);
+        if (wet(state)) state = state.setValue(BlockStateProperties.WATERLOGGED, false);
+        // A lone lower half would pop off. Its upper half follows in the same placement.
+        return state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) ? state : Block.updateFromNeighbourShapes(state, level, pos);
+    }
+
+    private static BlockState shape(ConstructionPlan.Cell cell, Item item) {
         var state = cell.sample();
         if (!item.equals(drawn(cell))) {
             state = ((BlockItem) item).getBlock().defaultBlockState();
             for (var property : cell.sample().getProperties()) state = copy(cell.sample(), state, property);
         }
-        return Block.updateFromNeighbourShapes(state, level, pos);
+        return state;
     }
 
     private static <T extends Comparable<T>> BlockState copy(BlockState from, BlockState to, Property<T> property) {
@@ -197,11 +234,22 @@ final class WorkshopBuilder {
         cells.sort(Comparator.comparingInt(c -> Math.min(2, options(level, site.lot.ground().offset(c.offset()), c, job, stock.keySet()).size())));
         for (var cell : cells) {
             var pos = site.lot.ground().offset(cell.offset());
-            if (!level.hasChunkAt(pos) || cell.clearance() || running(cell) || cell.symbol() == CrushingHouse.GAP || site.done(level, pos, cell)) continue;
+            if (!level.hasChunkAt(pos) || cell.clearance() || running(cell) || upper(cell)
+                || cell.symbol() == CrushingHouse.GAP || site.done(level, pos, cell)) continue;
             var options = options(level, pos, cell, job, stock.keySet());
-            var use = options.stream().filter(i -> stock.getOrDefault(i, 0L) > 0).findFirst().orElse(null);
-            if (use != null) stock.merge(use, -1L, Long::sum);
-            else if (!options.isEmpty()) need.merge(options.getFirst(), 1, Integer::sum);
+            var use = options.stream().filter(i -> stock.getOrDefault(i, 0L) >= units(level, pos, cell, i)).findFirst().orElse(null);
+            if (use != null) stock.merge(use, (long) -units(level, pos, cell, use), Long::sum);
+            else if (!options.isEmpty()) {
+                // Count what is already on hand toward a stacked position.
+                var item = options.getFirst();
+                int held = (int) Math.max(0, stock.getOrDefault(item, 0L));
+                need.merge(item, units(level, pos, cell, item) - held, Integer::sum);
+                if (held > 0) stock.put(item, 0L);
+            }
+            if (cell.cover() == null && wet(cell.sample()) && !pours(level, pos, cell)) {
+                if (stock.getOrDefault(Items.WATER_BUCKET, 0L) > 0) stock.merge(Items.WATER_BUCKET, -1L, Long::sum);
+                else need.merge(Items.WATER_BUCKET, 1, Integer::sum);
+            }
             if (cell.cover() != null && !cell.cover().isAir() && !cell.needsCover(level, pos)) {
                 var cover = cell.cover().getBlock().asItem();
                 if (stock.getOrDefault(cover, 0L) > 0) stock.merge(cover, -1L, Long::sum);
@@ -217,7 +265,8 @@ final class WorkshopBuilder {
                           MobileGolem body, Site site) {
         var level = player.serverLevel();
         var ground = site.lot.ground();
-        if (site.cells.isEmpty() || level.dimensionType().ultraWarm()) return "Construction · check the plan at the site";
+        if (site.cells.isEmpty()) return "Construction · check the plan at the site";
+        if (tooHot(level, site.cells)) return "Construction · " + VillageBlueprint.WATER_WARNING;
         var missing = new ArrayList<ConstructionPlan.Cell>();
         var race = new HashSet<BlockPos>();
         boolean flowing = false;
@@ -240,7 +289,7 @@ final class WorkshopBuilder {
             if (cell.needsCover(level, pos)) {
                 if (cell.cover().isAir() || ConduitFacade.at(level, pos) != null)
                     return "Construction · " + cell.guide(level, pos) + " at " + pos.toShortString();
-            } else if (!site.swap(level, pos)
+            } else if (!site.swap(level, pos) && !pours(level, pos, cell)
                     && (cell.clearance() || !level.isEmptyBlock(pos) || level.getBlockEntity(pos) != null))
                 return "Construction · clear " + state.getBlock().getName().getString() + " at " + pos.toShortString()
                     + " by hand · needs " + cell.guide(level, pos);
@@ -254,7 +303,7 @@ final class WorkshopBuilder {
         // Bottom up, and water last in its layer, so the wheel never covers an open race.
         var trip = worker.builder;
         var order = Comparator.comparingInt((ConstructionPlan.Cell c) -> c.symbol() == '*' ? Integer.MAX_VALUE : c.offset().getY())
-            .thenComparingInt(c -> source(c) ? 1 : 0);
+            .thenComparingInt(c -> source(c) || pours(level, ground.offset(c.offset()), c) ? 1 : 0);
         if (job.mobile()) order = order.thenComparingInt(c -> trip.priority(ground.offset(c.offset())));
         missing.sort(order.thenComparingInt(c -> c.symbol() == 0 || c.symbol() == 'T' ? 0 : 1));
 
@@ -269,10 +318,12 @@ final class WorkshopBuilder {
             stock.have.merge(group.getKey().getItem(), group.getValue(), Long::sum);
         }
         for (var cell : missing) {
-            var options = options(level, ground.offset(cell.offset()), cell, job, stock.have.keySet());
-            if (options.isEmpty()) continue;
-            stock.owed.merge(options.getFirst(), 1L, Long::sum);
-            if (options.size() == 1) stock.strict.merge(options.getFirst(), 1L, Long::sum);
+            var pos = ground.offset(cell.offset());
+            var options = options(level, pos, cell, job, stock.have.keySet());
+            if (options.isEmpty() || upper(cell)) continue;
+            long units = units(level, pos, cell, options.getFirst());
+            stock.owed.merge(options.getFirst(), units, Long::sum);
+            if (options.size() == 1) stock.strict.merge(options.getFirst(), units, Long::sum);
         }
 
         String progress = "Construction · " + missing.size() + " left · ";
@@ -282,25 +333,27 @@ final class WorkshopBuilder {
             // A flying body needs the open sky above each course. Never build over a part still owed below.
             var owed = shortage != null ? shortage : waiting != null && !hangs(level, waiting, ground) ? waiting : null;
             if (job.mobile() && owed != null && cell.offset().getY() > owed.offset().getY()) break;
-            var choice = stock.choose(options(level, pos, cell, job, stock.have.keySet()));
+            var choice = stock.choose(options(level, pos, cell, job, stock.have.keySet()), i -> units(level, pos, cell, i));
             if (choice == null) {
                 if (shortage == null) shortage = cell;
                 if (paving == null && (job.allowed(cell, Items.STONE_BRICKS) || job.allowed(cell, Items.STONE))) paving = cell;
                 continue;
             }
-            if (body != null && !load.is(choice)) continue;
+            int units = units(level, pos, cell, choice);
+            boolean pour = source(cell) || pours(level, pos, cell);
+            if (body != null && (!load.is(choice) || load.getCount() < units)) continue;
             var stack = body != null ? load : samples.get(choice);
             boolean cover = cell.needsCover(level, pos);
             var state = cover ? level.getBlockState(pos) : state(level, pos, cell, stack.getItem());
             if (!cover && (state.isAir() || !state.canSurvive(level, pos)
                     || !level.isUnobstructed(state, pos, CollisionContext.empty())
-                    || source(cell) && !contained(level, pos, race))) {
+                    || pour && !contained(level, pos, race))) {
                 // A part that hangs from the next course waits for it. Anything else holds the courses above.
                 if (waiting == null || hangs(level, waiting, ground)) waiting = cell;
                 continue;
             }
             var back = site.swap(level, pos) ? new ItemStack(AllBlocks.HAND_CRANK.asItem())
-                : source(cell) ? new ItemStack(Items.BUCKET) : ItemStack.EMPTY;
+                : pour ? new ItemStack(Items.BUCKET) : ItemStack.EMPTY;
             if (!back.isEmpty() && body == null && !table.depositDrawer(-1, back.copy(), true).isEmpty())
                 return progress + "make drawer room for the returned " + back.getHoverName().getString();
             if (!Blueprints.access(player, pos) || !job.current(site.plot))
@@ -309,12 +362,17 @@ final class WorkshopBuilder {
                 if (!pos.closerThan(worker.getBlockPos(), CopperlineConfig.mobileRange()))
                     return progress + "move dock closer to " + pos.toShortString();
                 if (body == null) {
-                    int count = !back.isEmpty() ? 1 : (int) missing.stream()
-                        .filter(c -> c.offset().getY() == cell.offset().getY()
-                            && !site.swap(level, ground.offset(c.offset()))
-                            && choice == stock.choose(options(level, ground.offset(c.offset()), c, job, stock.have.keySet())))
-                        .limit(Math.min(16, stock.have.get(choice))).count();
-                    return trip.dispatch(table, pos, stack, count);
+                    int count = units;
+                    long most = Math.min(16, stock.have.get(choice));
+                    if (back.isEmpty()) for (var c : missing) {
+                        var at = ground.offset(c.offset());
+                        if (c == cell || c.offset().getY() != cell.offset().getY() || upper(c) || site.swap(level, at)
+                                || choice != stock.choose(options(level, at, c, job, stock.have.keySet()), i -> units(level, at, c, i))) continue;
+                        int more = units(level, at, c, choice);
+                        if (count + more > most) break;
+                        count += more;
+                    }
+                    return trip.dispatch(table, pos, stack, units, count);
                 }
                 // A returned bucket or crank rides home alone.
                 if (!back.isEmpty() && stack.getCount() != 1) continue;
@@ -324,8 +382,8 @@ final class WorkshopBuilder {
                 }
                 if (!body.buildMotion.ready(body, pos)) return "Worker out of reach";
             }
-            boolean placed = place(player, table, site, cell, pos, stack, state, back, body == null ? null : trip);
-            if (placed && missing.size() == 1 && !flowing && !source(cell)
+            boolean placed = place(player, table, site, cell, pos, stack, units, state, back, body == null ? null : trip);
+            if (placed && missing.size() == 1 && !flowing && !pour
                     && site.done(level, pos, cell)) return complete(player, site);
             if (placed) progress = "Construction · " + (missing.size() - 1) + " left · ";
             return progress + (placed ? "placed " : "cannot place ") + stack.getHoverName().getString()
@@ -345,7 +403,8 @@ final class WorkshopBuilder {
             var pos = ground.offset(shortage.offset());
             var item = options(level, pos, shortage, job, Set.of()).getFirst();
             int kinds = shortages(player, site, job, table).size() - 1;
-            return progress + "supply " + new ItemStack(item).getHoverName().getString() + " for " + pos.toShortString()
+            int units = units(level, pos, shortage, item);
+            return progress + "supply " + (units > 1 ? units - stock.have.getOrDefault(item, 0L) + " more " : "") + new ItemStack(item).getHoverName().getString() + " for " + pos.toShortString()
                 + (kinds > 0 ? " · " + kinds + " more kinds short" : "");
         }
         var pos = ground.offset(waiting.offset());
@@ -358,13 +417,13 @@ final class WorkshopBuilder {
     }
 
     private static boolean place(ServerPlayer player, ProjectTableEntity table, Site site, ConstructionPlan.Cell cell,
-                                 BlockPos pos, ItemStack sample, BlockState state, ItemStack back, BuilderTrip trip) {
+                                 BlockPos pos, ItemStack sample, int units, BlockState state, ItemStack back, BuilderTrip trip) {
         var level = player.serverLevel();
-        boolean cover = cell.needsCover(level, pos), swap = site.swap(level, pos);
+        boolean cover = cell.needsCover(level, pos), swap = site.swap(level, pos), pour = pours(level, pos, cell);
         if (cover && (!IntegrationContent.mayModify(player, pos, InteractionHand.MAIN_HAND)
                 || !ConduitFacade.allowed(cell.cover(), level, pos))) return false;
-        var paid = trip != null ? sample.copyWithCount(1)
-            : table.tryWithdrawMatching(s -> ItemStack.isSameItemSameComponents(s, sample), 1);
+        var paid = trip != null ? sample.copyWithCount(units)
+            : table.tryWithdrawMatching(s -> ItemStack.isSameItemSameComponents(s, sample), units);
         if (paid.isEmpty()) return false;
         var snapshot = BlockSnapshot.create(level.dimension(), level, pos);
         boolean keep = false;
@@ -376,7 +435,7 @@ final class WorkshopBuilder {
                             || !level.removeBlock(pos, false)) return false;
                 }
                 if (!level.setBlock(pos, state, Block.UPDATE_ALL_IMMEDIATE)) return false;
-                if (level.getBlockState(pos).is(state.getBlock())) {
+                if (!pour && level.getBlockState(pos).is(state.getBlock())) {
                     var entity = level.getBlockEntity(pos);
                     if (entity != null) {
                         entity.applyComponentsFromItemStack(paid);
@@ -384,12 +443,13 @@ final class WorkshopBuilder {
                     }
                     state.getBlock().setPlacedBy(level, pos, level.getBlockState(pos), player, paid);
                 }
-                // A conduit that still needs its cover is paid and placed. Anything else must match the drawing now.
+                // A conduit that still needs its cover, or a dry part that still needs its water, is paid and placed. Anything else must match the drawing now.
                 if (ConstructionJob.vetoed(player, snapshot, Direction.UP)
-                        || !site.done(level, pos, cell) && !cell.needsCover(level, pos)) return false;
+                        || !site.done(level, pos, cell) && !cell.needsCover(level, pos) && (pour || !pours(level, pos, cell))) return false;
             }
-            if (!cell.matches(level, pos) && !site.done(level, pos, cell) && !cell.needsCover(level, pos)) return false;
-            if (trip != null) trip.spent(pos, back);
+            if (!cell.matches(level, pos) && !site.done(level, pos, cell) && !cell.needsCover(level, pos)
+                    && (pour || !pours(level, pos, cell))) return false;
+            if (trip != null) trip.spent(pos, units, back);
             keep = true;
             var sound = state.getSoundType(level, pos, player);
             level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1) / 2, sound.getPitch() * .8f);
