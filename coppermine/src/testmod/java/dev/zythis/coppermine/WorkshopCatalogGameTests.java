@@ -44,6 +44,7 @@ public final class WorkshopCatalogGameTests {
             tests.add(personal(family, WorkshopPlan.specialty(family), 5, family.ordinal() % 2 == 0));
         }
         tests.add(personal(VillageBlueprint.MILL_HOUSE, "crusher", 5, true));
+        for (var family : VillageBlueprint.values()) if (family.workshop() && family != VillageBlueprint.SAWMILL) tests.add(delivery(family));
         return tests;
     }
 
@@ -134,6 +135,70 @@ public final class WorkshopCatalogGameTests {
                     for (var product : List.of("iron_fines", "copper_fines", "zinc_fines", "clay_dust"))
                         h.assertTrue(barrel.countItem(AdvancedWorksGameTests.item("coppermine:" + product)) == 1, "waiting for " + product);
                 }).thenExecute(() -> {
+                    s.level.removePlayerImmediately(s.player, Entity.RemovalReason.DISCARDED);
+                    h.succeed();
+                });
+            });
+    }
+
+    /** One paid batch through a tier III shop the Builder made, then another after its blocks reload. */
+    private static TestFunction delivery(VillageBlueprint family) {
+        return new TestFunction("workshop_delivery", "builder_delivers_" + family.name().toLowerCase(java.util.Locale.ROOT),
+            "coppermine:works_lot", 6000, 0, true, h -> {
+                var s = new Site(h, "D" + family.ordinal(), family, WorkshopPlan.specialty(family), 3, Direction.SOUTH, false);
+                boolean mill = family == VillageBlueprint.MILL_HOUSE;
+                var supply = switch (family) {
+                    case MILL_HOUSE -> s.lot.local(-1, 1, 2);
+                    case PRESS_HOUSE -> s.lot.local(2, 1, 2);
+                    default -> s.lot.local(1, 1, 4);
+                };
+                var goods = mill ? s.lot.local(3, 1, 2) : family == VillageBlueprint.PRESS_HOUSE ? supply : s.lot.local(1, 1, 0);
+                var batch = switch (family) {
+                    case MILL_HOUSE -> List.of(new ItemStack(Items.WHEAT));
+                    case PRESS_HOUSE -> List.of(new ItemStack(Items.COPPER_INGOT));
+                    case MIX_HOUSE -> List.of(new ItemStack(Items.SAND), new ItemStack(Items.GRAVEL), new ItemStack(Items.CLAY_BALL));
+                    case WASH_HOUSE -> List.of(new ItemStack(AdvancedWorksGameTests.item("coppermine:iron_fines_pile")));
+                    default -> List.of(new ItemStack(Items.SAND));
+                };
+                var product = switch (family) {
+                    case MILL_HOUSE -> com.simibubi.create.AllItems.WHEAT_FLOUR.get();
+                    case PRESS_HOUSE -> com.simibubi.create.AllItems.COPPER_SHEET.get();
+                    case MIX_HOUSE -> Items.DIRT;
+                    case WASH_HOUSE -> AdvancedWorksGameTests.item("coppermine:washed_iron_grain_pile");
+                    default -> Items.GLASS;
+                };
+                int yield = switch (family) { case MIX_HOUSE, WASH_HOUSE -> 2; default -> 1; };
+                Runnable feed = () -> {
+                    for (int i = 0; i < batch.size(); i++) ((Container) s.level.getBlockEntity(supply)).setItem(20 + i, batch.get(i).copy());
+                };
+                int[] first = {0};
+                java.util.function.IntSupplier held = () -> ((Container) s.level.getBlockEntity(goods)).countItem(product);
+                s.anchor();
+                s.stock();
+                s.assign();
+                h.startSequence().thenWaitUntil(s::built).thenExecute(() -> {
+                    s.paid("delivery " + s.lot.forward() + " station");
+                    s.commission();
+                }).thenWaitUntil(s::running).thenExecute(() -> {
+                    s.register();
+                    if (mill || family == VillageBlueprint.BLAST_HOUSE) {
+                        // The player's product filter on the outlet funnel.
+                        var outlet = (PrecisionExtractorEntity) s.level.getBlockEntity(mill ? s.lot.local(2, 1, 2) : s.lot.local(1, 1, 1));
+                        outlet.policy.ghosts[0] = new ItemStack(product);
+                        outlet.changed();
+                    }
+                    if (family == VillageBlueprint.WASH_HOUSE && !WorkshopService.inspect(s.player, s.id).job.key().equals("mixed_piles")) s.job("mixed_piles");
+                    feed.run();
+                }).thenWaitUntil(() -> h.assertTrue(held.getAsInt() >= yield, "first batch delivered " + held.getAsInt()))
+                .thenIdle(60).thenExecute(() -> {
+                    first[0] = held.getAsInt();
+                    h.assertTrue(mill ? first[0] <= 3 : first[0] == yield, "wrong first batch " + first[0]);
+                    s.reload();
+                    feed.run();
+                }).thenWaitUntil(() -> h.assertTrue(held.getAsInt() >= first[0] + yield, "after reload delivered " + held.getAsInt()))
+                .thenIdle(60).thenExecute(() -> {
+                    h.assertTrue(mill ? held.getAsInt() <= first[0] + 3 : held.getAsInt() == first[0] + yield, "wrong second batch " + held.getAsInt());
+                    com.mojang.logging.LogUtils.getLogger().info("WORKSHOP_DELIVERY {} tier 3 first {} total {} {}", family, first[0], held.getAsInt(), product);
                     s.level.removePlayerImmediately(s.player, Entity.RemovalReason.DISCARDED);
                     h.succeed();
                 });

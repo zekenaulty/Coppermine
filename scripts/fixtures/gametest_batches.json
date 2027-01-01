@@ -225,5 +225,6 @@
   "workshop_catalog:0": 50,
   "workshop_catalog:1": 50,
   "workshop_catalog:2": 12,
+  "workshop_delivery:0": 5,
   "workshop_private:0": 13
 }
