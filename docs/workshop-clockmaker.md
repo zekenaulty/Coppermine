@@ -19,7 +19,7 @@ Each Deployer takes an Electron Tube, Andesite Casing and Brass Hand in one colu
 
 ## Build behind the wheel
 
-Open the Pressing House overview at the plaque. Choose **Clockmaker** and follow the layers. Look into the shop from the street. The first hand is nearest the wheel. Leave the aisle beside the hands open. Put the stock barrel between the upper and lower lines. The second barrel is behind the last hand.
+Open the Pressing House overview at the plaque. Choose **Workshop → Clockmaker** and follow the layers. Look into the shop from the street. The first hand is nearest the wheel. Leave the aisle beside the hands open. Put the stock barrel between the upper and lower lines. The second barrel is behind the last hand.
 
 Use the site's commissioning plan one connection at a time. The upper line delivers parts and carries rotation. The lower line moves work between Depots. The two turns outside the hub carry power. Connect the hub last. The stock wheel turns both presses and all three hands at 8 RPM for 224 of its 256 SU. A Compact Water Mill with more capacity can run the row faster. Do not speed up the hands without checking the combined load.
 

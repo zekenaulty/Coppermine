@@ -20,7 +20,7 @@ Keep the original press. If you started with a Basin, empty it and move it and a
 
 The extra press takes a Shaft, an Andesite Casing and an iron storage block. The Basin takes five Andesite Alloy. Neither needs a Deployer. The ordinary wheel runs both heads at 8 RPM and uses 128 of 256 SU. On Normal, one craft leaves four spare conduits. Keep three for the next tier.
 
-Use the plaque to check the selected job. Apply the site's commissioning plan to each indicated conduit. Check where it sends stock before moving to the next one. Finish on the plaque. On a later upgrade check for new connections even if you built without another print.
+When the build is ready, use the commissioning plan in air. At a finished shop, open [Service](workshop-tiers.md#set-up-the-press) at the plaque with an empty hand. Check where each conduit sends stock. Use **Connections → Paste connection** once for each pending conduit. The last paste files the plan. For an active upgrade, return to **Active guide → Finish**. On a later upgrade check for new connections even if you built without another print.
 
 | Job | Stock | Collect |
 | --- | --- | --- |
