@@ -44,7 +44,7 @@ final class WorkshopInstructions {
         drive(out, family);
         if (plan.stage() >= 3) {
             add(out, "Island counts local blocks. Choose Style for the illustrated roof. A solid block fits a stair slot.");
-            if (plan.stage() == 3 && family != VillageBlueprint.PRESS_HOUSE && !mixer) {
+            if (plan.stage() == 3 && plan.routes() == null) {
                 add(out, "At 180 village reputation, finish the Public receiving depot for both Precision Funnels. An automatic shop can fit the next pair.");
                 add(out, "Rinse 64 sand or 128 cobblestone by hand with a Copper Mesh on Normal. Turn 32 Luminous Grit into eight dust, then two Glowstone.");
                 if (family == VillageBlueprint.MILL_HOUSE) {
@@ -57,7 +57,7 @@ final class WorkshopInstructions {
             }
         }
         if (plan.stage() >= 4) {
-            if (family != VillageBlueprint.PRESS_HOUSE && !mixer)
+            if (plan.routes() == null)
                 add(out, "For the next shop, keep this automatic line running. Choose Fit 2 funnels here to see the cost before paying.");
             add(out, "Use a sealed mill, or connect a shared compact mill with a Shaft or horizontal Gearbox. Count the load before connecting.");
             add(out, "To learn compact drives, turn a gauge at 256 RPM with four water wheels. Crouch-use copper on the gauge.");
@@ -76,7 +76,7 @@ final class WorkshopInstructions {
                 if (family != VillageBlueprint.PRESS_HOUSE) water(out, family, plan.floorMill());
             }
             case 3 -> {
-                if (family != VillageBlueprint.PRESS_HOUSE && !mixer) shipping(out, family);
+                if (plan.routes() == null) shipping(out, family);
             }
             case 4, 5 -> {
                 boolean top = plan.stage() == 5;
@@ -89,6 +89,7 @@ final class WorkshopInstructions {
             default -> throw new IllegalArgumentException("Unknown workshop upgrade");
         }
         if (mixer) MixingHouseOrders.append(out, plan.stage());
+        if (family == VillageBlueprint.SAWMILL) SawmillOrders.append(out, plan.stage());
         add(out, "Keep the drive running. Shift + right-click the original machine with your Omni-Tool and choose Finish.");
         return out;
     }
@@ -99,7 +100,7 @@ final class WorkshopInstructions {
         add(out, benefit(family));
         drive(out, family);
         if (family == VillageBlueprint.PRESS_HOUSE) pressing(out, plan.stage());
-        else if (family != VillageBlueprint.MIX_HOUSE) add(out, "Choose Fit 2 funnels for another workshop. Keep the original line running with both funnels enabled.");
+        else if (plan.routes() == null) add(out, "Choose Fit 2 funnels for another workshop. Keep the original line running with both funnels enabled.");
         add(out, "Keep the drive and original machine running. A stopped or incomplete workshop keeps its tier. Restore the line to regain the benefit.");
         add(out, "Check the layer map for missing parts. The repair list credits both local materials and the illustrated design.");
         add(out, "For shared power, fit a Shaft or horizontal Gearbox in a rear drive socket. Connect to a turning compact mill. Leave headroom for the load.");
@@ -107,6 +108,7 @@ final class WorkshopInstructions {
             case PRESS_HOUSE, MIX_HOUSE, SAWMILL -> {
                 add(out, "Both crew members must face and reach the same Project Table. Check both shafts, even for a single order.");
                 if (family == VillageBlueprint.MIX_HOUSE) MixingHouseOrders.append(out, plan.stage());
+                if (family == VillageBlueprint.SAWMILL) SawmillOrders.append(out, plan.stage());
                 if (family == VillageBlueprint.SAWMILL)
                     add(out, "Set the Artisan to Continuous for stock. At 256 RPM it needs 6,144 SU. Use an Industrial Compact drive or a shared mill with room.");
             }
@@ -210,6 +212,7 @@ final class WorkshopInstructions {
         };
         add(out, "Close the trough floor and all six banks first.");
         add(out, "Pour under the future hub. Water flows " + flow + ". Fit the Water Wheel on the Shaft last.");
+        if (family == VillageBlueprint.SAWMILL) return;
         if (family == VillageBlueprint.MIX_HOUSE) {
             add(out, "Collect the removed crank. Clear it from the Basin if it fell in. Check for at least 32 RPM.");
             add(out, "Line up the barrels at right 1, height 1. Stock at depth 4, Basin at 2, collect at 0. Put a conduit in each gap.");
@@ -249,21 +252,16 @@ final class WorkshopInstructions {
     private static void shipping(ListTag out, VillageBlueprint family) {
         String direction = switch (family) {
             case MILL_HOUSE -> "from left to right";
-            case SAWMILL -> "from the door toward the rear Depot";
             default -> "from the rear toward the door";
         };
         add(out, "Keep the flat roof under the gable. Aim both Precision Funnels " + direction + ".");
         add(out, "Put the supply barrel before the feed funnel and a barrel past the exit funnel.");
         add(out, "Use First match, Always and 1 per turn on both. Keep the feed filter empty.");
-        boolean choice = family == VillageBlueprint.SAWMILL;
-        if (choice) {
-            add(out, "For stripping, feed one Oak Log and filter only Stripped Oak Log. For six boards, feed one Stripped Oak Log and filter only Oak Planks.");
-        }
         var example = batch(family);
-        String product = choice ? "your chosen product" : example.product();
+        String product = example.product();
         add(out, "Open the exit funnel empty-handed. Drag only " + product + " from JEI into its filter.");
         add(out, "Optional first order");
-        add(out, "Put " + (choice ? "one matching batch" : example.ingredients()) + " in the supply barrel. Let both funnels work.");
+        add(out, "Put " + example.ingredients() + " in the supply barrel. Let both funnels work.");
         add(out, "Watch for " + product + " in the goods barrel.");
     }
 
@@ -327,7 +325,7 @@ final class WorkshopInstructions {
         if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE)
             add(out, "For heated jobs, fit a separate heater below the Project Table or the working golem. The front Basin heats only its own batch.");
         if (family == VillageBlueprint.SAWMILL && !top)
-            add(out, "From the door, put a Tree Pot right of the Gardener. Add dirt and water.");
+            add(out, "From the door, put a Tree Pot right of the Gardener. Add dirt. Water speeds growth.");
         add(out, "Optional first order");
         if (family != VillageBlueprint.SAWMILL || top)
             add(out, "Drag a JEI item to the golem's target square. Supply and collect at the table drawer.");
@@ -347,7 +345,7 @@ final class WorkshopInstructions {
             }
             case SAWMILL -> {
                 if (!top) add(out, "Plant an Oak Sapling. Watch the Gardener harvest logs into the table drawer.");
-                else add(out, "Grow another oak harvest. Set the Artisan to Oak Planks. Choose Order, Continuous, then Apply for repeat batches.");
+                else add(out, "Grow another oak harvest. Give the Artisan Birch Wood for Birch Planks. Choose Order, Continuous, then Apply for repeat batches.");
                 add(out, "Bone meal speeds growth. Emptying the tray alone won't count as a harvest.");
             }
             default -> throw new IllegalArgumentException("Not a staffed workshop");

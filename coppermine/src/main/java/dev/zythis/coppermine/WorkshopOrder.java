@@ -2,6 +2,7 @@ package dev.zythis.coppermine;
 
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
+import com.simibubi.create.content.kinetics.saw.SawBlockEntity;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
@@ -40,6 +41,15 @@ final class WorkshopOrder {
             var station = level.getBlockEntity(at);
             if (station instanceof DepotBlockEntity depot) {
                 if (!depot.getHeldItem().isEmpty()) busy = "Finish or clear the item on the Depot.";
+            } else if (station instanceof SawBlockEntity saw) {
+                if (!saw.inventory.isEmpty()) busy = "Wait for the blade to finish and the Depot to clear.";
+                if (!SawmillOrderGuide.permits(saw, SawmillJobs.find(5, job.key())))
+                    fault = "Check the saw filter. Clear it or allow every cut in this order.";
+                continue;
+            } else if (WorkshopStorage.barrel(station)) {
+                var wait = SawmillOrderGuide.returnWait(level, at);
+                if (!wait.isEmpty()) busy = wait;
+                continue;
             } else if (station instanceof BasinBlockEntity bowl) {
                 basin = bowl;
                 if (!bowl.isEmpty()) busy = "Finish or empty the Basin including its outputs.";

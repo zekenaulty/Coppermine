@@ -113,15 +113,20 @@ public final class WorkshopPortsGameTests {
         var plan = WorkshopPlan.of(family, 3, "automatic", floorMill);
         var cells = fit(h, lot, plan);
 
+        boolean saw = family == VillageBlueprint.SAWMILL;
         boolean mix = family == VillageBlueprint.MIX_HOUSE;
         var input = WorkshopBays.input(family, floorMill);
         var output = WorkshopBays.output(family, floorMill);
-        var inlet = mix ? null : port(h, input.at(lot));
-        var outlet = mix ? null : port(h, output.at(lot));
-        var supply = barrel(h, mix ? lot.local(1, 1, 4) : inlet.getBlockPos().relative(inlet.output().getOpposite()));
-        var collection = barrel(h, mix ? lot.local(1, 1, 0) : outlet.getBlockPos().relative(outlet.output()));
+        var inlet = mix || saw ? null : port(h, input.at(lot));
+        var outlet = mix || saw ? null : port(h, output.at(lot));
+        var supply = barrel(h, saw ? lot.local(1, 1, 0) : mix ? lot.local(1, 1, 4) : inlet.getBlockPos().relative(inlet.output().getOpposite()));
+        var collection = barrel(h, saw ? lot.local(1, 1, 5) : mix ? lot.local(1, 1, 0) : outlet.getBlockPos().relative(outlet.output()));
         h.assertTrue(supply != collection && supply.isEmpty() && collection.isEmpty(), "barrel pair is not distinct and empty");
-        if (mix) {
+        if (saw) {
+            SawmillOrdersGameTests.configureStrip(h, lot, plan);
+            h.assertTrue(plan.proofs().size() == 1 && plan.proofs().getFirst().at(lot).equals(lot.local(1, 1, 2))
+                && WorkshopShipment.selection(level, lot, plan).equals("log_strip"), "missing saw or shipment route");
+        } else if (mix) {
             MixingOrderGameTests.configure(h, lot, plan, "dirt");
             h.assertTrue(plan.proofs().size() == 1 && plan.proofs().getFirst().at(lot).equals(lot.local(1, 1, 2))
                 && WorkshopShipment.selection(level, lot, plan).equals("dirt"), "missing Basin or shipment route");
@@ -158,7 +163,8 @@ public final class WorkshopPortsGameTests {
             .thenExecute(() -> {
                 var remaining = WorkshopTrial.remaining(level, lot, plan, ticket);
                 h.assertTrue(remaining.isEmpty(), family + " unverified " + remaining);
-                h.assertTrue(supply.isEmpty() && (mix ? MixingOrderGameTests.idle(h, lot) : inlet.buffered() == 0 && outlet.buffered() == 0),
+                WorkshopTrial.clear(level, lot, plan, ticket);
+                h.assertTrue(supply.isEmpty() && (saw ? SawmillOrdersGameTests.idle(h, lot) : mix ? MixingOrderGameTests.idle(h, lot) : inlet.buffered() == 0 && outlet.buffered() == 0),
                     "uncollected stock at " + family);
                 h.assertTrue(collection.countItem(product) >= minimum && collection.countItem(product) <= maximum,
                     "wrong yield at " + family);

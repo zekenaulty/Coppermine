@@ -32,6 +32,8 @@ After a Create or NeoForge update run [WorkshopPressSupplyGameTests](../coppermi
 
 After changing Create, NeoForge or a profile, run `workshop_connections` and `conduit_observation`. With the dual Pressing House installed, also run `workshop_commission`. Check a switch during a stroke, a delayed hot charge, two paid table orders and delivery after a covered connection is repaired. Verify the original recipe and stock remain intact when the player walks away during confirmation.
 
+For the [commissioned Sawmill](sawmill.md), check the upward Create saw's inventory and `FilteringBehaviour`, its rear Depot and all three barrel capabilities. The saw hook sees the original input count and slot one after the cut. Verify each raw → stripped → plank recipe before changing that assumption. Run `sawmill_stock`, `sawmill_orders`, `sawmill_exotics` and `sawmill_build` after a Create or recipe change. Try a blocked Depot, a stop during a cut and an incompatible saw filter. Require the same species, paid input, actual return and destination receipt. The independently assembled Precision Funnel supplier above remains a separate design.
+
 ## Blueprint previews (#882)
 
 [BlueprintParts](../coppermine/src/main/java/dev/zythis/coppermine/client/BlueprintParts.java) draws Create 6.0.10’s baked cogwheel and crank blocks plus the separate stationary parts from `AllPartialModels` with Catnip’s `CachedBuffers`. The crank handle uses the opposite of `FACING` as in `HandCrankBlockEntity.getRenderedHandle`. The resting mixer offset is 7/16 of a block. After Create updates compare the floor mill, mixer and press guides with placed machines, checking all three crank attachments, the gears and the two heads. A wireframe or static housing alone can pass server tests.

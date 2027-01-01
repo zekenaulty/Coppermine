@@ -31,7 +31,8 @@ public final class MillUpgrade {
     private record Offer(UUID token, UUID building, UUID attempt, BlockPos stone, String dimension, long expires, WorkshopPlan target, int stage, BuildingSession.Door door) {
         // Only workshops built around an installed pair of funnels can use them as a jig.
         boolean offersFitting() {
-            return stage >= 3 && target.family() != VillageBlueprint.PRESS_HOUSE && target.family() != VillageBlueprint.MIX_HOUSE;
+            return stage >= 3 && target.family() != VillageBlueprint.PRESS_HOUSE && target.family() != VillageBlueprint.MIX_HOUSE
+                && target.family() != VillageBlueprint.SAWMILL;
         }
     }
     private static final Map<ServerPlayer, Offer> OFFERS = new WeakHashMap<>();

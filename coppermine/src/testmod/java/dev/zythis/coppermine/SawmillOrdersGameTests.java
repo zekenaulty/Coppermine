@@ -74,7 +74,7 @@ public final class SawmillOrdersGameTests {
             }
         }
         var batch = new Batch();
-        h.startSequence().thenIdle(60).thenExecute(() -> {
+        h.startSequence().thenWaitUntil(yard::powered).thenExecute(() -> {
             yard.commission();
             feed.setItem(12, new ItemStack(Items.OAK_SLAB, 4));
             feed.setItem(13, new ItemStack(Items.STRIPPED_OAK_LOG));

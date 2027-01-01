@@ -25,7 +25,7 @@ These measurements used the Sawmill-only drawing on #979, full cobble posts and 
 * With one correct cobble floor anchor, a learned personal Meeting Canopy, paper and ink, station a separate Artisan at (3,1,6) facing the supply table, 16 RPM compact drive at (4,1,6), owner beside it, no mobility equipment. Assign with paper. Supply 24 cobble first, 12 oak fences, 21 spruce slabs and four lanterns. Four oak logs became 24 boards. The table got 23, the build spent 20, leaving three and one in reserve. III finished in 814 ticks from feed. A manually linked II with the same reserve and table took 819. Five ticks do not establish a speed advantage. With eight logs before the rest of the bill, 47 arrived, 24 paid for flexible paving and 20 for beams. All 24 loose cobble survived. No change to allocation. Hand crafting five logs covers just the 20 beams, with no machine bill. A prebuilt floor avoids the paving debit.
 * IV with no initial logs, planted wet oak and the same building bill finished at +4,041 with 20 in place, nine in the drawer and one held at that instant. Supply continued. A surplus delivery by itself cannot demonstrate paid placement.
 
-## Repeated source and parallel work
+## Prototype harvest and speed controls
 
 Staged dirt and oak sapling taken from a stocked starter barrel, 1,000 mB water. Separate dry spruce with supplied sapling. No meal. First two harvests at +1,801 and +3,601 wet or +3,601 and +7,201 dry. In the shutoff run the IV oak crew accumulated four logs first, then seven including one retained. At shutoff the building drawer held 47 boards and the rear barrel seven. Six more were already waiting to ship. After the third harvest, 53 in drawer, one rear, seven logs in crew drawer and 12 untouched in an adjacent barrel. Dry spruce settled at 47 boards and one rear. Water stayed at 1,000 mB on the wet pot. Yields vary. Old trays can feed stock without increasing harvests. In a separate accelerated full-drawer case five fresh logs went to the adjacent barrel. None reached the saw.
 
@@ -56,3 +56,21 @@ Modeled raw units / recipe operations for separate orders from empty stock. A si
 | Optional Industrial Compact Water Mill | 450 / 1068 | 473 / 1101 | 503 / 1151 | 533 / 1201 |
 
 Using [profile_costs.py](../../../scripts/profile_costs.py) run `expand(producers(recipes(ROOT, mode)), item, 1)` for each row independently. Read `materials.total()` and `runs.total()`. One conduit order pays for the whole batch. Do not add rows as a combined bill. This model excludes player time, travel, fuel and existing plant.
+
+## Commissioned line on the #980 base
+
+The following are separate instrumented local runs after wiring the actual plan. For a replay use the setup above, wait for a running drive, paste the pending connections individually, then select the indicated job in Service. Tick numbers are observed samples. Starting phase and harvest rolls vary. These 22 temporary cases share the registered tests’ setup and ran outside the permanent suite.
+
+* **II and III.** Repeat the ten plus ten loads and interruptions above. Oak reached 120 locally at +4,836. Spruce reached 119 in the building drawer at +4,848, one rear plank and 1,664 stone intact. For the canopy with cobble first, a linked II and the paid III both reached the same 20 placed, three in drawer and one retained in 818 ticks. With planks first III placed 44 including 24 floor, left three in drawer, one rear and 24 cobble at +2,663. III buys a supported connection, Service controls and frontage. **No speed gain over the equipped II.**
+* **IV paid use.** Begin with an empty board drawer, the same non-wood order materials and no raw wood. Plant wet oak and select Tree Pot → Building boards. The 16 RPM Builder waited for timber, placed 17 by +2,720 and waited for crop two. At +4,170 the build had spent 20, 15 remained in the drawer and one in the rear barrel. More stock could still arrive. The Builder’s finite bill does not stop the saw.
+* **IV shutoff.** Wet oak crew drawer at the first and second harvests held five and seven logs respectively, the second including the retained one. Switch to street feed at +4,462. Exactly six of the seven rear planks then pending joined the 53 in the drawer. Third crop at +5,401. At +5,485 there were still 59 delivered, one rear, seven logs held, one sapling and one stick in crew storage, no apple, 12 neighbor logs untouched. Dry spruce switched at +8,069 and settled with 53 delivered, one rear, six logs held, one sapling and 12 untouched at +10,970. No meal. Under accelerated full-drawer pressure, six logs went instead to nearby storage. Without that storage, six waited in the tray. After making room they drained as stock, five to the saw and one retained, with no fresh harvest credit.
+* **V.** During actual oak cutting four Birch Wood became 16 Birch Planks in 29 ticks at 64 RPM or eight ticks at 256 RPM with both workers docked. With the front shaft removed, a separate Artisan looking for a substitute fetched zero from street, high or rear storage over 480 ticks. One raw or returning piece could enter the stopped blade. This does not confer a general storage lock. The Precision Funnel supplier guard does not identify these barrels. Keep independent inputs apart and check shared drawer reserves.
+
+| Front RPM | Rear Artisan RPM | First plank received | 59 delivered + one rear | 40 crafted | Ticks with occupied Depot |
+|---:|---:|---:|---:|---:|---:|
+| 8 | 64 | 169 | 1,429 | 53 | 210 |
+| 64 | 64 | 73 | 613 | 53 | 30 |
+| 64 with outlet limited to 1/s | 64 | 94 | 1,434 | 53 | 1,161 |
+| 256 | 256 | 50 | 410 | 14 | 347 |
+
+Same ten plus ten paid oak logs, socket footprint and stress as the prototype. The registered hall improves the crew time. It does not change the saw yield. The slow outlet alone erased the 64 RPM advantage. The ordinary wheel needs no expensive front upgrade for a single pot.

@@ -61,7 +61,9 @@ final class WorkshopActions {
             }
             if (!setup.order.busy.isEmpty()) return new Result(setup.order.busy);
             if (!target.order.busy.isEmpty()) return new Result(target.order.busy);
-            if (!confirmed) return new Result(preview(target, change.action == RESTORE), change);
+            if (!confirmed) return new Result(target.site.plan().family() == VillageBlueprint.SAWMILL
+                ? SawmillOrders.preview(setup, target, change.action == RESTORE)
+                : preview(target, change.action == RESTORE), change);
             if (!target.order.apply()) return new Result("Check the recipe selector before changing the route.");
             for (var node : target.line.nodes)
                 if (change.action == RESTORE || !node.ready()) target.line.write(node, null, false, change.action == JOB, target.state);
@@ -107,7 +109,7 @@ final class WorkshopActions {
     }
 
     static String describe(Node node, Direction arm) {
-        boolean mixer = node.target().key().startsWith("mix.");
+        boolean mixer = node.target().key().startsWith("mix.") || node.target().key().startsWith("saw.");
         var text = new StringBuilder(node.target().purpose()).append(" · ");
         for (var face : node.target().faces()) {
             if (arm != null && face.arm() != arm) continue;
