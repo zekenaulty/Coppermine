@@ -14,7 +14,16 @@ Belt cells answer clicks the same way on every screen (#536). With an empty curs
 
 Closing the screen returns belt items still on your cursor to the belt they came from (#542). Anything the belt has no room for goes to your inventory. Items you picked up anywhere else go to your inventory, as in Minecraft.
 
-Some screens have no lower Belt tab: a golem's own page, the companion's page, Orders, Production and Reserves. A belt opened from your hand also can't show its own supplies on Engines or Fluids, and the lower tab has no Find or filters. These are new features rather than faults, so they were left out of #536.
+Most other screens have a small **Bag / Belt** switch above your inventory while you wear a belt with storage (#955): vanilla furnaces, crafting tables, chests and workstations, the kiln, Coppermine chests, your companion's and most golems' own pages, and Create and other mods' screens that show your 27 main slots. **Belt** shows your belt's cells in place of the bag, with the same clicks as above. Scroll over them to turn pages. Shift-clicking an item in the machine or your hotbar sends what would reach your bag to the belt, even when the bag is full. Double-clicking doesn't collect matching items while **Belt** is showing. The machine still decides what it accepts. Every screen opens on **Bag**. See it in a [furnace](evidence/belt-switch/furnace.png), a [scrolling chest](evidence/belt-switch/scrolling-chest.png) and [your companion](evidence/belt-switch/companion.png).
+
+These screens have no switch:
+
+- Orders, Production and Reserves don't show your main inventory.
+- The Precision Funnel, conduits, Assembly Golem and milling outlet only use it to pick samples.
+- Your own inventory keeps its **Belt** button, and the Curios page has neither.
+- A belt in your hand doesn't count. Wear it.
+
+JEI's **+** button doesn't use belt items on screens with the **Bag / Belt** switch. A belt opened from your hand can't show its own supplies on Engines or Fluids, and the lower **Belt** tab has no Find or filters.
 
 With an empty cursor, choose **To Belt** beside **Sort** on the lower **Inventory** tab. It puts what fits from the 27 main inventory slots into your **worn** Work Belt, even when a different belt or a placed machine is open. Matching stacks fill first across all pages. A search filter only changes the view. Items that don't fit stay in their original slots. Packed workers need an individual deposit. The nine hotbar slots, selected item, gear and crafting grid stay put.
 

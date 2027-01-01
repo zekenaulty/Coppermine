@@ -42,7 +42,9 @@ final class WorkshopCursor implements INBTSerializable<Tag> {
         if (!pending.isEmpty()) return pending.save(registries);
         // Take a fresh snapshot without touching the live stack. A later save must see
         // an empty or spent cursor, even if it changed in place between two clicks.
-        if (!(owner.containerMenu instanceof StationInventoryMenu menu) || menu.getCarried().isEmpty()) return null;
+        // Other menus keep vanilla's rule, except while their cursor holds stock a worn belt has paid out (#955).
+        var menu = owner.containerMenu;
+        if (menu.getCarried().isEmpty() || !(menu instanceof StationInventoryMenu) && !BeltLoan.active(menu)) return null;
         // Vanilla saves a departing player before dropping the cursor. The arena
         // and orderly shutdown have their own return paths.
         if (!owner.isAlive() || owner.hasDisconnected() || MonsterArena.inside(owner) || MonsterArena.active(owner))

@@ -69,6 +69,7 @@ public final class BeltContent {
         bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) ->
             // #250 changes the belt menu data layout and requires the client to confirm rendered pages.
             event.registrar("2").playToServer(OpenBeltPayload.TYPE, OpenBeltPayload.CODEC, OpenBeltPayload::handle)
+                .playToServer(BeltSwitch.Click.TYPE, BeltSwitch.Click.CODEC, BeltSwitch.Click::handle)
                 .playToServer(BeltMenu.ViewPayload.TYPE, BeltMenu.ViewPayload.CODEC, BeltMenu.ViewPayload::handle)
                 .playToClient(BeltCursorInventoryPayload.TYPE, BeltCursorInventoryPayload.CODEC, BeltCursorInventoryPayload::handle));
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, BeltContent::fit);
