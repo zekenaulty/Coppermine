@@ -18,6 +18,79 @@ import net.neoforged.neoforge.gametest.*;
  */
 @GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class IntegrationSurfaceGameTests {
+    @GameTest(template = "test_room", batch = "jei_guidance", timeoutTicks = 40)
+    public static void integrationHelpShowsExactlyTheUnpaidProofs(GameTestHelper h) {
+        int plans = 0, pairs = 0;
+        var proofs = new HashSet<IntegrationPlan.Mastery>();
+        for (var holder : h.getLevel().getRecipeManager().getAllRecipesFor(IntegrationContent.PLANS.get())) {
+            var recipe = (IntegrationPlan) holder.value();
+            if (recipe.requires().isEmpty()) continue;
+            plans++;
+            if (recipe.requires().size() == 2) pairs++;
+            proofs.addAll(recipe.requires());
+            h.assertTrue(JeiGuidance.steps(recipe, null).equals(recipe.requires()), "browsing assumed a personal unlock");
+            for (int subset = 0; subset < 1 << recipe.requires().size(); subset++) {
+                int known = 0;
+                var expected = new java.util.ArrayList<IntegrationPlan.Mastery>();
+                for (int i = 0; i < recipe.requires().size(); i++) {
+                    var step = recipe.requires().get(i);
+                    if ((subset & 1 << i) != 0) known |= step.bit;
+                    else expected.add(step);
+                }
+                var missing = JeiGuidance.steps(recipe, known);
+                var help = JeiGuidance.instructions(missing, true);
+                h.assertTrue(missing.equals(expected) && help.isEmpty() == (recipe.missing(known) == 0),
+                        "wrong steps at " + holder.id() + " with mask " + known);
+                for (var step : missing) {
+                    var key = step.advancement.replace('/', '.');
+                    h.assertTrue(hasLine(help, "do." + key) && help.stream().anyMatch(line ->
+                            line.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
+                            && t.getKey().equals("jei.coppermine.guide.route")
+                            && JeiGuidance.text("book." + key).equals(t.getArgs()[1])), "no route for " + step);
+                }
+            }
+        }
+        h.assertTrue(plans == 60 && pairs == 8 && proofs.size() == 13
+                && !proofs.contains(IntegrationPlan.Mastery.CRUSHER_GRIT) && !proofs.contains(IntegrationPlan.Mastery.QUARRY_FINES),
+                "check the full set of loaded gates, dual proofs and optional runs");
+        h.succeed();
+    }
+
+    private static boolean hasLine(List<net.minecraft.network.chat.Component> lines, String key) {
+        return lines.stream().anyMatch(line -> line.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
+                && t.getKey().equals("jei.coppermine.guide." + key));
+    }
+
+    @GameTest(template = "test_room", batch = "jei_guidance", timeoutTicks = 40)
+    public static void shelfHelpSeparatesFactoryStockProofsAndProductionByProfile(GameTestHelper h) {
+        for (var mode : IndustrialProfile.values()) {
+            for (int i = 0; i < MiningShop.STOCK.size(); i++) {
+                var offer = MiningShop.STOCK.get(i);
+                var terms = offer.prices().get(mode);
+                var lines = JeiGuidance.shelf(i, mode);
+                String reason = mode + " " + offer.id();
+                h.assertTrue(hasLine(lines, "factory") == !terms.sold() && hasLine(lines, "produce") == (terms.units() > 0),
+                        "wrong production rule for " + reason);
+                if (!terms.sold()) {
+                    h.assertTrue(lines.size() == 3 && hasLine(lines, "make"), "factory-only item offers unlocks " + reason);
+                    continue;
+                }
+                h.assertTrue(hasLine(lines, "or") == (offer.unlock().size() > 1), "wrong alternatives for " + reason);
+                for (var alternative : offer.unlock()) for (var condition : alternative) {
+                    String key = condition.split(":", 2)[0];
+                    if (key.equals("fact")) key = condition.equals("fact:" + MiningShop.stockFact(offer))
+                            ? "stock" : "do." + condition.substring(5).replace('/', '.');
+                    if (key.equals("obtained")) {
+                        h.assertTrue(condition.equals("obtained:" + offer.itemId()), "needs a different item " + reason);
+                        key = "obtain";
+                    }
+                    h.assertTrue(hasLine(lines, key), "missing " + key + " for " + reason);
+                }
+            }
+        }
+        h.succeed();
+    }
+
     private static CompoundTag stack(String id,int count){var t=new CompoundTag();t.putString("id",id);t.putInt("count",count);return t;}
 
     @GameTest(template="test_room",timeoutTicks=20)

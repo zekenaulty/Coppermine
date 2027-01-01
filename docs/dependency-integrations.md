@@ -69,6 +69,14 @@ On Create upgrades, verify the timer and inventory order, both drive paths, netw
 
 Create 6.0.10 reads the block tags `create:fan_transparent` and `create:fan_processing_catalysts/blasting` independently. The Sealed Blast Grate needs both. It is a solid block with no lava fluid. Leave Create in charge of the recipe and the Depot's existing Fanworks witness. On a Create update, check hot-air reach, direction with crouch-use, Depot top-face access, bucket return and the fan marks in `StarterDriveGameTests` and the generated forge in `VillageJobGameTests`. Hot air can still ignite entities. Keep the masonry stop and hood.
 
+## JEI progression guidance (#952)
+
+With JEI 19.76.1.484, hover over the proof list on a Machine Integration recipe or over **Move Items** in the Project Table. Both use the loaded plan and the table menu’s knowledge mask. Outside that menu the recipe lists requirements without judging the viewer. The Quest Book key follows the FTB Quests binding. Close the menu before opening the book. Completing the proof unlocks the plan even if the player leaves the quest reward unclaimed.
+
+After a JEI, Create or quest update, check the category and transfer tooltips at GUI scales 2 and 3. Verify the configured gauge target, the hidden first wheel task, each half of Refinery Works and a successful transfer. Check the Supply Shelf after switching profiles and reopening the world. It reports sale terms, including personal production quotas, while the server checks the buyer’s actual progress. Factory-only listings should never promise an unlock.
+
+Run the `jei_guidance` GameTests for loaded plans and shelf conditions and `scripts/quests_test.py` for authored destinations and profile coverage. Verify card visibility and actual input in a disposable client.
+
 ## Workbench recipe transfers (#773)
 
 With JEI 19.76.1.484, the optional client mixin `StationJeiPlan` intercepts execution in `BasicRecipeTransferHandler.transferRecipeInternal` at `requireCompleteSets`, after JEI builds the operations. Both Workbench handlers require complete sets. The client sends one `station_recipe` request and uses JEI's pending result when applicable. Client and server need matching Coppermine builds. The JEI-independent payload includes a menu ticket, recipe ID and component-bearing keys, capped at 64 moves and 30 KiB. An oversized plan stays local. The server derives its own slots, checks the live inputs, then calls the existing payment and stow transaction. A missing or unrecognized recipe fails closed.

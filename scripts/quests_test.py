@@ -35,6 +35,50 @@ class Authoring(unittest.TestCase):
     def build(self):
         return quests.compile_book(self.book, self.data)
 
+    def test_jei_routes_follow_real_plans_and_visible_advancement_cards(self):
+        lang = quests.load(quests.RES.parent / "assets/coppermine/lang/en_us.json")
+        prefix = "jei.coppermine.guide."
+        labels = {k.removeprefix(prefix): v for k, v in lang.items() if k.startswith(prefix)}
+        cards = {}
+        for path in quests.CHAPTERS.glob("*.json"):
+            chapter = quests.load(path)
+            for q in chapter["quests"]:
+                if q.get("hidden"):
+                    continue
+                for task in q["tasks"]:
+                    if task["type"] == "advancement":
+                        key = task["value"].removeprefix("coppermine:").replace("/", ".")
+                        cards.setdefault(key, set()).add(chapter["title"] + " → " + q["title"])
+        for key, text in labels.items():
+            if key.startswith("book."):
+                fact = key.removeprefix("book.")
+                self.assertIn(text, cards[fact], key)
+                self.assertTrue(labels["do." + fact].strip())
+        self.assertIn("Chalk on the rim", labels["wheel_page"])
+        self.assertIn("Freight for the other address", labels["return_page"])
+        self.assertNotIn("book.works.pressing", labels)
+        self.assertIn("Press Golem", labels["do.works.pressing"])
+        for key in ("geared_line", "heavy_line"):
+            action = labels["do.hydraulics." + key]
+            self.assertIn("%s RPM", action)
+            self.assertNotIn("256", action)
+        for offer in quests.load(quests.RES / "coppermine/copperline/shop.json")["offers"]:
+            for alternative in offer.get("unlock", []):
+                for condition in alternative.split("+"):
+                    if condition.startswith("fact:") and not condition.startswith("fact:shop/offer/"):
+                        fact = condition.removeprefix("fact:").replace("/", ".")
+                        self.assertTrue(labels["do." + fact].strip(), offer["id"])
+                        if fact != "works.pressing":
+                            self.assertIn("book." + fact, labels, offer["id"])
+        for profile in quests.PROFILES:
+            plans = quests.plans(quests.RES, profile)
+            requirements = {name: req for name, (_, _, req) in plans.items() if req}
+            self.assertEqual(60, len(requirements), profile)
+            self.assertEqual(8, sum(len(req) == 2 for req in requirements.values()), profile)
+            active = {key for req in requirements.values() for key in req}
+            self.assertEqual(active, {k.removeprefix("name.") for k in labels if k.startswith("name.")}, profile)
+            self.assertEqual(13, len(active))
+
     def test_equipment_pages_are_free_and_use_runtime_maps(self):
         chapter = quests.load(quests.CHAPTERS / "08-toolmaking.json")
         chapter["quests"] = [q for q in chapter["quests"] if q["id"].endswith("_reference")]

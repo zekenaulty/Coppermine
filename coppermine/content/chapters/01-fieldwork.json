@@ -248,7 +248,7 @@
         {
           "type": "advancement",
           "value": "coppermine:field/survey",
-          "title": "Crouch-use a copper ingot on a Freight Station or rod-topped barrel at least 96 horizontal blocks from home"
+          "title": "Crouch-use a copper ingot on a rod-topped barrel or Freight Station 96+ horizontal blocks from home"
         }
       ],
       "hints": [

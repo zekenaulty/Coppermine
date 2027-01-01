@@ -97,7 +97,12 @@ public final class IntegrationJEI implements IModPlugin {
                     for (var step : steps) lines.add(JeiGuidance.name(step));
                 }
             }
-            lines.addAll(plan.assemblyHints());
+            var hints = plan.assemblyHints();
+            if (hints.stream().anyMatch(hint -> font.width(hint) > getWidth() - 10)) {
+                lines.add(JeiGuidance.text("assembly"));
+            } else {
+                lines.addAll(hints);
+            }
             for (var text : lines) {
                 if (y + font.lineHeight > getHeight()) break;
                 var label = font.width(text) <= getWidth() - 10 ? text : JeiGuidance.text("details");
