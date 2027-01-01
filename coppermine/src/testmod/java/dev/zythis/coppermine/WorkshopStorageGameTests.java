@@ -107,7 +107,7 @@ public final class WorkshopStorageGameTests {
         var exact = new ConstructionPlan.Cell(BlockPos.ZERO, (char) 0, Blocks.BARREL.defaultBlockState(), Set.of());
         var plan = WorkshopPlan.of(VillageBlueprint.SAWMILL, 3, "automatic");
         var barrels = plan.plan().cells().stream().filter(c -> c.sample().is(Blocks.BARREL)).toList();
-        h.assertTrue(barrels.size() == 2, "saw ports");
+        h.assertTrue(barrels.size() == 3, "saw ports and return buffer");
         var barrel = barrels.getFirst();
         var preset = ConstructionPlan.preset("wash_mill", false, false);
         var oriented = preset.cells().stream().filter(c -> c.sample().is(Blocks.BARREL)).findFirst().orElseThrow();

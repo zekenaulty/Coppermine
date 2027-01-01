@@ -28,6 +28,7 @@ public final class WorkshopGuidance {
     }
 
     static String benefit(VillageBlueprint family, int stage, String branch) {
+        if (family == VillageBlueprint.SAWMILL) return SawmillOrders.benefit(stage);
         if (family == VillageBlueprint.PRESS_HOUSE) {
             if (stage == 1) return "Turn the crank. Finish II for Precision Mechanisms.";
             if (stage == 2) return "Water power runs batches. Workshop → Clockmaker after II.";
@@ -80,7 +81,7 @@ public final class WorkshopGuidance {
     static String completion(VillageBlueprint family, CompoundTag record) {
         int stage = record.getInt("Stage");
         String branch = record.getString("Branch");
-        String crank = stage == 1 && (family == VillageBlueprint.MIX_HOUSE || family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE)
+        String crank = stage == 1 && (family == VillageBlueprint.SAWMILL || family == VillageBlueprint.MIX_HOUSE || family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE)
             ? benefit(family, stage, branch) + "\n" : "";
         String crew = family == VillageBlueprint.PRESS_HOUSE && stage >= 4
             ? "Order sheets at the rear Press Golem independently of front jobs and the optional Clockmaker.\n"

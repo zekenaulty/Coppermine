@@ -70,8 +70,7 @@ public final class DualCasingGameTests {
             var front = WorkshopLot.of(VillageBlueprint.SAWMILL, h.absolutePos(new BlockPos(11, 4, 5)), SOUTH);
             var back = WorkshopLot.of(VillageBlueprint.MIX_HOUSE, front.local(0, 0, 9), SOUTH);
             h.assertFalse(front.bounds().intersects(back.bounds()), "overlapping lots");
-            wood = WorkshopStreetGameTests.install(h, front, VillageBlueprint.SAWMILL,
-                VillageBlueprint.DEPOT.reward.get(), log.getItem());
+            wood = WorkshopStreetGameTests.manualSaw(h, front, log.getItem());
             metal = new MixingHouseGameTests.Line(h, back);
             metal.grow(3);
             metal.filter();
@@ -168,8 +167,12 @@ public final class DualCasingGameTests {
         }
 
         void ready() {
-            var issue = WorkshopTrial.check(level, wood.lot(), wood.plan(), true);
-            h.assertTrue(issue.isEmpty(), "waiting for saw " + issue);
+            var issue = WorkshopDrive.issue(level, wood.lot(), VillageBlueprint.SAWMILL);
+            h.assertTrue(issue.isEmpty() && wood.out().policy.matches(log)
+                && level.getBlockEntity(wood.in().getBlockPos()) == wood.in()
+                && level.getBlockEntity(wood.out().getBlockPos()) == wood.out()
+                && wood.in().buffered() == 0 && wood.out().buffered() == 0 && saw.inventory.isEmpty(),
+                "waiting for saw " + issue);
             metal.ready();
             h.assertTrue(Math.abs(worker.getSpeed()) == 64 && Math.abs(saw.getSpeed()) == 8 && Math.abs(mixer.getSpeed()) == 32
                 && table.getBlockPos().equals(worker.locateCandidateWorkstationPos()), trace());

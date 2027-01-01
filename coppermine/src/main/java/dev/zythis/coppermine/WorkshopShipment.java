@@ -3,6 +3,7 @@ package dev.zythis.coppermine;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
@@ -20,12 +21,14 @@ final class WorkshopShipment {
         for (var job : plan.routes().jobs().installed(level, lot, plan.stage())) {
             var line = new WorkshopConnections(level, lot, job.targets(), Map.of(), new CompoundTag());
             if (!line.fault.isEmpty()) continue;
-            if (line.nodes.stream().allMatch(node -> node.ready() ||
+            if (!line.nodes.stream().allMatch(node -> node.ready() ||
                     node.state().equals("pending") && node.target().faces().stream()
-                        .noneMatch(face -> face.settings().insert || face.settings().extract))
-                    && new WorkshopOrder(level, lot, plan.routes(), job).change.isEmpty()) return job.key();
+                        .noneMatch(face -> face.settings().insert || face.settings().extract))) continue;
+            var order = new WorkshopOrder(level, lot, plan.routes(), job);
+            if (plan.family() == VillageBlueprint.SAWMILL && !order.fault.isEmpty()) continue;
+            if (order.change.isEmpty()) return job.key();
         }
-        if (plan.stage() == 3) return "";
+        if (plan.stage() == 3 || plan.family() == VillageBlueprint.SAWMILL) return "";
         // A hand-fed II can probe the installed Basin by selecting its recipe before arming.
         if (plan.family() == VillageBlueprint.MIX_HOUSE) {
             if (!(level.getBlockEntity(lot.local(1, 1, 2)) instanceof BasinBlockEntity basin)) return "";
@@ -66,7 +69,10 @@ final class WorkshopShipment {
 
     static boolean mixing(String key) { return key.equals("dirt") || key.equals("brass"); }
 
-    private record Probe(ConduitObservation.Window feed, ConduitObservation.Window goods, MixingShipment mix) {}
+    private record Probe(List<ConduitObservation.Window> windows, MixingShipment mix, SawmillShipment saw) {
+        ConduitObservation.Window feed() { return windows.getFirst(); }
+        ConduitObservation.Window goods() { return windows.get(1); }
+    }
     private static final Map<ServerLevel, Map<UUID, Probe>> ACTIVE = new WeakHashMap<>();
 
     static void start(ServerLevel level, WorkshopLot lot, WorkshopPlan plan, CompoundTag ticket) {
@@ -78,10 +84,16 @@ final class WorkshopShipment {
         if (!line.fault.isEmpty()) return;
         var active = ACTIVE.computeIfAbsent(level, ignored -> new HashMap<>());
         active.values().removeIf(probe -> {
-            var read = probe.goods.read(level);
+            var read = probe.goods().read(level);
             return read != null && read.complete();
         });
         if (active.size() >= 8) return;
+        if (plan.family() == VillageBlueprint.SAWMILL) {
+            var ledger = new SawmillShipment(SawmillJobs.find(plan.stage(), key));
+            var windows = ledger.watch(line);
+            if (!windows.isEmpty()) active.put(ticket.getUUID(WorkshopTrial.KEY), new Probe(windows, null, ledger));
+            return;
+        }
         var input = line.sinks.stream().filter(e -> selected.get().work().contains(e.conduit().relative(e.arm()))).findFirst();
         var output = line.sinks.stream().filter(e -> !selected.get().work().contains(e.conduit().relative(e.arm()))).findFirst();
         if (input.isEmpty() || output.isEmpty()) return;
@@ -93,7 +105,7 @@ final class WorkshopShipment {
                 feed.onAccepted(mix::feed);
                 goods.onAccepted(mix::collect);
             }
-            active.put(ticket.getUUID(WorkshopTrial.KEY), new Probe(feed, goods, mix));
+            active.put(ticket.getUUID(WorkshopTrial.KEY), new Probe(List.of(feed, goods), mix, null));
         } else {
             if (feed != null) feed.close();
             if (goods != null) goods.close();
@@ -110,15 +122,22 @@ final class WorkshopShipment {
         return read == null ? 0 : read.sources().stream().mapToInt(ConduitObservation.Flow::accepted).sum();
     }
 
+    static boolean sawn(ServerLevel level, UUID id, Item item, long inputs, int results) {
+        var probe = ACTIVE.getOrDefault(level, Map.of()).get(id);
+        return probe != null && probe.saw != null && !probe.feed().read(level).complete()
+            && probe.saw.cut(item, inputs, results);
+    }
+
     static boolean mixed(ServerLevel level, UUID id, Item item) {
         var probe = ACTIVE.getOrDefault(level, Map.of()).get(id);
-        return probe != null && probe.mix != null && !probe.feed.read(level).complete() && probe.mix.produced(item);
+        return probe != null && probe.mix != null && !probe.feed().read(level).complete() && probe.mix.produced(item);
     }
 
     static String remaining(ServerLevel level, UUID id, String key) {
         var probe = ACTIVE.getOrDefault(level, Map.of()).get(id);
         if (probe == null) return "Shipment observation unavailable. Restart the test.";
-        if (probe.mix != null) return probe.mix.remaining(probe.goods.read(level).complete());
+        if (probe.saw != null) return probe.saw.remaining(probe.goods().read(level).complete());
+        if (probe.mix != null) return probe.mix.remaining(probe.goods().read(level).complete());
         int need = switch (key) {
             case "deepslate" -> 3;
             case "netherrack" -> 4;
@@ -126,9 +145,9 @@ final class WorkshopShipment {
                 .filter(stack -> stack.is(AllItems.COPPER_SHEET.get())).count();
             default -> 1;
         };
-        boolean charged = delivered(level, probe.feed) >= need;
-        if (charged && delivered(level, probe.goods) > 0) return "";
-        if (probe.goods.read(level).complete()) return "Shipment observation expired. Restart the test.";
+        boolean charged = delivered(level, probe.feed()) >= need;
+        if (charged && delivered(level, probe.goods()) > 0) return "";
+        if (probe.goods().read(level).complete()) return "Shipment observation expired. Restart the test.";
         return charged ? "Waiting for the selected delivery." : "Waiting for a complete charge.";
     }
 
@@ -136,9 +155,6 @@ final class WorkshopShipment {
         var active = ACTIVE.get(level);
         if (active == null) return;
         var probe = active.remove(id);
-        if (probe != null) {
-            probe.feed.close();
-            probe.goods.close();
-        }
+        if (probe != null) probe.windows.forEach(ConduitObservation.Window::close);
     }
 }

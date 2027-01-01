@@ -52,14 +52,14 @@ Pave **three blocks at each short end** of the 5×3 plot. Use planks, cobbleston
 
 ## The first three workshops
 
-Start with any resident. All seven tier I workshop jobs are optional. Milling, pressing, mixing and sawing use a 4×4 shelter. Bring 16 floor blocks, 12 post blocks for the four corners (use solid blocks for the [Mixing House](mixing-house.md)), 16 roof blocks and the equipment below. Leave the front open. The normal resident inspection covers the structure and drive alignment. Try the first batch to learn the machine. There is no ongoing production requirement.
+Start with any resident. All seven tier I workshop jobs are optional. Milling, pressing, mixing and sawing use a 4×4 shelter. Bring 16 floor blocks, 12 post blocks for the four corners (use solid blocks for the Pressing House, [Mixing House](mixing-house.md) and [Sawmill](sawmill.md)), 16 roof blocks and the equipment below. Leave the front open. The normal resident inspection covers the structure and drive alignment. Try the first batch to learn the machine. There is no ongoing production requirement.
 
 | Workshop | Assemble | Try it |
 | --- | --- | --- |
 | Milling | Set the Millstone on the floor. Fit a small Cogwheel directly behind it with the axle upright. Attach the Hand Crank on top of the cog. | Walk up to the mill, look into the opening and drop wheat. Hold use on the crank. Use the mill empty-handed to take the flour. Try gravel to begin the first assay. |
 | Pressing | Leave one empty block between a Depot and the Mechanical Press above it. Add a Hand Crank to the right end of the horizontal shaft as you face into the doorway. | Put a copper ingot on the Depot and crank until the head presses a sheet. |
 | Mixing | Leave one block between the Basin and Mechanical Mixer. Fit a small Cogwheel beside the mixer, vertical axle, and a Hand Crank underneath the cog. | Put one sand, one gravel and one clay ball in the Basin. Turn the crank to make two dirt. |
-| Sawmill | Lay a Mechanical Saw blade up with the shaft running across the entrance. Put the Hand Crank on its right and a Depot behind the saw. | Drop an oak log onto the blade, stand clear and hold use on the crank. Feed the stripped log back for planks. |
+| Sawmill | Lay a Mechanical Saw blade up with the shaft running across the entrance. Put the Hand Crank on its right and a Depot behind the saw. | Drop an oak log onto the blade, stand clear and hold use on the crank. Feed the stripped log back for six planks. At II choose [both cuts or just one](sawmill.md). |
 
 **Building help.** When an Artisan builds a starter, choose the press surface yourself. Use a Depot for sheets or a Basin for compaction. Fit a heater under the mixer first if you want one. Otherwise the Artisan can fill that square with a normal floor block. A matching machine and its contents stay in place. A [mobile builder](construction-supply.md) needs a route to the site. A blocked trip brings the floor material back to the drawer. You can still install the heater yourself. Shift + right-click the original machine with your Omni-Tool to guide upgrades by hand. See [the construction checks](evidence/784-construction/README.md).
 

@@ -165,7 +165,9 @@ public final class WorkshopDriveGameTests {
             }).thenSucceed();
     }
 
-    @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 800)
+    // Four simultaneous buyers and receivers need eight shipment windows.
+    // Keep this out of the batch that already probes the other workshops.
+    @GameTest(template = "works_lot", batch = "sawmill_build", timeoutTicks = 800)
     public static void sawDeliversTheCutToTheRearInAllRotations(GameTestHelper h) {
         saws(h, false);
     }
@@ -199,6 +201,7 @@ public final class WorkshopDriveGameTests {
         })
             .thenExecute(() -> {
                 for (var shop : shops) {
+                    SawmillOrdersGameTests.configureStrip(h, shop.lot, WorkshopPlan.of(family, 2, "water"));
                     shop.start(h, family);
                     var saw = (SawBlockEntity) shop.machine();
                     h.assertTrue(saw.getItemMovementVec().dot(Vec3.atLowerCornerOf(shop.lot().forward().getNormal())) > 0,
@@ -208,18 +211,23 @@ public final class WorkshopDriveGameTests {
                     h.assertTrue(guide.contains(hub.getSpeed() > 0 ? "positive" : "negative")
                         && guide.contains("Cut " + shop.lot.forward().getName()), guide);
                     var input = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, saw.getBlockPos(), Direction.UP);
-                    h.assertTrue(input != null && input.insertItem(0, new ItemStack(Items.OAK_LOG), false).isEmpty(),
+                    h.assertTrue(input != null && input.insertItem(0, new ItemStack(Items.OAK_LOG), true).isEmpty(),
                         "saw rejected the oak log");
+                    var feed = (net.minecraft.world.Container) h.getLevel().getBlockEntity(shop.lot.local(1, 1, 0));
+                    feed.setItem(0, new ItemStack(Items.OAK_LOG));
                 }
             }).thenWaitUntil(() -> {
                 for (var shop : shops) {
                     shop.verify(h, family);
                     var depot = (DepotBlockEntity) h.getLevel().getBlockEntity(shop.lot().local(1, 1, 3));
-                    var result = depot.getHeldItem();
-                    h.assertTrue(result.is(Items.STRIPPED_OAK_LOG) && result.getCount() == 1
+                    var goods = (net.minecraft.world.Container) h.getLevel().getBlockEntity(shop.lot.local(1, 1, 5));
+                    h.assertTrue(depot.getHeldItem().isEmpty() && goods.countItem(Items.STRIPPED_OAK_LOG) == 1
                         && VillageSchematics.completed(shop.machine(), "sawing") == 1,
-                        "waiting for a stripped log on the rear Depot facing " + shop.lot().forward());
+                        "waiting for a stripped log through the rear Depot facing " + shop.lot().forward());
                 }
+            }).thenExecute(() -> {
+                for (var shop : shops)
+                    WorkshopTrial.clear(h.getLevel(), shop.lot, WorkshopPlan.of(family, 2, "water"), shop.ticket);
             }).thenSucceed();
     }
 }
