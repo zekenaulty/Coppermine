@@ -265,8 +265,7 @@ public final class BuildingSession {
                 quote.describe(tag);
                 tag.putUUID("Estimate", estimate.token);
                 tag.putBoolean("Refit", site.stage() == stage);
-                tag.putBoolean("CanOrder", site.stage() != stage || quote.selection().fits().stream()
-                    .anyMatch(f -> !f.correct(level, lot)));
+                tag.putBoolean("CanOrder", quote.canOrder(level, lot, plan, site.stage() == stage));
                 plan = quote.selection().apply(plan);
             }
         }
@@ -283,7 +282,10 @@ public final class BuildingSession {
         var steps = plan == null ? new ListTag() : WorkshopInstructions.steps(plan);
         steps.add(0, StringTag.valueOf(WorkshopGuidance.benefit(site.family(), stage, branch)));
         if (tag.hasUUID("Estimate")) {
-            tag.putString("Status", "Review Drives before starting. Keep costs nothing. The bill credits installed parts.");
+            String problem = tag.getBoolean("Refit") ? WorkshopPlan.of(site.family(), stage, branch, lot.floorMill()).issue(level, lot) : "";
+            tag.putString("Status", !problem.isEmpty() ? "Restore the hall before refitting. " + problem
+                : tag.getBoolean("Refit") ? "Choose Drives to refit the hall. Keep leaves each working line alone."
+                : "Review Drives before starting. Keep costs nothing. The bill credits installed parts.");
             for (var fit : plan.drives().fits()) steps.add(StringTag.valueOf(fit.guide(lot)));
         }
         tag.put("Steps", steps);

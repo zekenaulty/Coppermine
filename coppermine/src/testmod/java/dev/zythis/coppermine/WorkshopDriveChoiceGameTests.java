@@ -15,6 +15,8 @@ import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -70,7 +72,9 @@ public final class WorkshopDriveChoiceGameTests {
         h.assertTrue(WorkshopDriveChoices.quote(level, null, base, "CCF") == null
             && WorkshopDriveChoices.quote(level, null, base, "CC") == null, "overload or missing line accepted");
         var entries = saved.getList(WorkshopDriveChoices.KEY, Tag.TAG_COMPOUND);
-        entries.set(2, entries.getCompound(0).copy());
+        entries.remove(2);
+        h.assertTrue(WorkshopDriveChoices.read(base, saved, true) == null, "damaged print substituted stock drive");
+        entries.add(entries.getCompound(0).copy());
         h.assertTrue(WorkshopDriveChoices.read(base, saved, true) == null, "duplicate hub accepted");
         h.succeed();
     }
@@ -98,9 +102,22 @@ public final class WorkshopDriveChoiceGameTests {
                 && artisan.getString("State").equals("add") && artisan.contains("Item"), "net bill " + survey);
             h.assertTrue(fit.swap(level, lot) && fit.recovered(level, lot).is(AllBlocks.WATER_WHEEL.asItem())
                 && plan.issue(level, lot).contains(hub.toShortString()), "missed swap accepted");
+            var outside = lot.local(6, 2, 2);
+            var previous = level.getBlockState(outside);
+            h.assertTrue(fit.installable(level, lot), "intended wheel not replaceable");
+            level.setBlockAndUpdate(outside, AllBlocks.SHAFT.getDefaultState()
+                .setValue(BlockStateProperties.AXIS, fit.line().axis(lot)));
+            h.assertFalse(fit.installable(level, lot), "new outside shaft coupled to sealed drive");
+            level.setBlockAndUpdate(outside, previous);
+            var fallback = selected.selection().keep(level, lot, hall());
+            h.assertTrue(fallback != null && fallback.fit().equals(fit), "missed wheel swap lacked Keep");
+            var remaining = selected.selection().retaining(fallback);
+            h.assertTrue(remaining.at(lot, hub) == null && remaining.at(lot, lot.local(-2, 1, 6)) != null
+                && AllBlocks.WATER_WHEEL.has(level.getBlockState(hub)), "Keep lost the Artisan or touched the wheel");
             level.setBlockAndUpdate(hub, WaterMillContent.INDUSTRIAL_COMPACT.get().defaultBlockState()
                 .setValue(BlockStateProperties.HORIZONTAL_AXIS, Direction.Axis.X));
-            h.assertFalse(fit.swap(level, lot), "changed part still replaceable");
+            h.assertFalse(fit.swap(level, lot) || fallback.equals(selected.selection().keep(level, lot, hall())),
+                "changed part still replaceable or accepted for a stale Keep");
             h.assertTrue(WorkshopDriveChoices.quote(level, lot, hall(), "CKH") == null, "downgrade offered");
         }).thenSucceed();
     }
@@ -135,7 +152,12 @@ public final class WorkshopDriveChoiceGameTests {
                 && proposed.getBoolean("CanOrder") && !proposed.getBoolean("Refit"), "missing revised bill");
             h.assertTrue(review(yard, view, "FFH").isEmpty(), "consumed estimate still accepted");
             var gardener = (CompactWaterMillEntity) yard.at(0, 8);
+            var pos = yard.lot.local(0, 1, 8);
+            var gear = WorkshopDriveChoices.quote(yard.level, yard.lot, hall(), "KFC").selection().at(yard.lot, pos);
+            h.assertTrue(gear.tune(yard.level, yard.lot) && gardener.selectedRpm() == 256
+                && gardener == yard.at(0, 8) && !gear.swap(yard.level, yard.lot), "gear needed a new part");
             gardener.setSelectedRpm(128);
+            h.assertFalse(gear.tune(yard.level, yard.lot), "stale gear overwrote a later setting");
             var changed = review(yard, proposed, "FFH");
             h.assertFalse(changed.hasUUID("Estimate"), "quote survived a different Gardener setting");
             var next = preview(yard);
@@ -160,48 +182,7 @@ public final class WorkshopDriveChoiceGameTests {
         var yard = new SawmillStockGameTests.Yard(h);
         yard.install(5);
         var level = yard.level;
-        var artisan = (ArtisanGolemEntity) yard.at(-1, 6);
-        var crew = (ProjectTableEntity) yard.at(0, 6);
-        var drawer = (ProjectTableEntity) yard.at(2, 6);
-        var rear = (BarrelBlockEntity) yard.at(1, 5);
-        var street = (BarrelBlockEntity) yard.at(1, 0);
-        var saw = (SawBlockEntity) yard.at(1, 2);
-        var outlet = (CopperlineConduitEntity) yard.at(1, 4);
-        class Load {
-            long start;
-            int rate;
-
-            void begin() {
-                yard.commission();
-                yard.choose("log_build");
-                if (slow) {
-                    outlet.port(ConduitDomain.ITEM, Direction.NORTH).speed = 0;
-                    outlet.portsChanged();
-                }
-                rate = outlet.port(ConduitDomain.ITEM, Direction.NORTH).rate();
-                artisan.commission(yard.owner);
-                artisan.select(new ItemStack(Items.OAK_PLANKS), ResourceLocation.withDefaultNamespace("oak_planks"));
-                artisan.configureProduction(ProductionSettings.CONTINUOUS);
-                AdvancedWorksGameTests.put(crew, "minecraft:oak_log", 10);
-                street.setItem(0, new ItemStack(Items.OAK_LOG, 10));
-                start = level.getGameTime();
-            }
-
-            void receipt() {
-                h.assertTrue(drawer.countItem(Items.OAK_PLANKS) == 59 && rear.countItem(Items.OAK_PLANKS) == 1
-                    && crew.countItem(Items.OAK_PLANKS) == 40 && street.isEmpty() && crew.countItem(Items.OAK_LOG) == 0
-                    && SawmillOrdersGameTests.idle(h, yard.lot), "unsettled batch, street " + street.countItem(Items.OAK_LOG)
-                        + " drawer " + drawer.countItem(Items.OAK_PLANKS) + " rear " + rear.countItem(Items.OAK_PLANKS)
-                        + " crew " + crew.countItem(Items.OAK_PLANKS) + " " + artisan.status());
-                h.assertTrue(Math.abs(saw.getSpeed()) == (sealed ? 64 : 8) && Math.abs(artisan.getSpeed()) == 64
-                    && (rate == 1) == slow && level.getEntitiesOfClass(ItemEntity.class, AABB.of(yard.lot.bounds())).isEmpty(),
-                    "wrong drive, rate or loose stock");
-                LogUtils.getLogger().info("DRIVE971 saw={} Artisan={} outlet={}/s 59+1+40 in {} ticks",
-                    saw.getSpeed(), artisan.getSpeed(), rate, level.getGameTime() - start);
-            }
-        }
-        var load = new Load();
-        h.startSequence().thenWaitUntil(yard::powered).thenExecute(() -> {
+        var sequence = h.startSequence().thenWaitUntil(yard::powered).thenExecute(() -> {
             if (!sealed) return;
             var quote = WorkshopDriveChoices.quote(level, yard.lot, hall(), "CKK");
             var fit = quote.selection().fits().getFirst();
@@ -211,7 +192,63 @@ public final class WorkshopDriveChoiceGameTests {
             level.setBlockAndUpdate(pos, fit.cell().sample());
             level.getBlockEntity(pos).applyComponentsFromItemStack(stack);
             yard.plan = quote.selection().apply(hall());
-        }).thenIdle(40).thenWaitUntil(yard::powered).thenExecute(load::begin).thenWaitUntil(load::receipt).thenSucceed();
+        }).thenIdle(40).thenWaitUntil(yard::powered).thenExecute(() -> {
+            yard.commission();
+            yard.choose("log_build");
+        });
+        load(h, sequence, yard.lot, () -> yard.owner, sealed, slow, "staged").thenSucceed();
+    }
+
+    // Fetch machines after installation and reload. Each path pays the same two ten-log loads.
+    private static GameTestSequence load(GameTestHelper h, GameTestSequence sequence, WorkshopLot lot,
+            java.util.function.Supplier<ServerPlayer> owner, boolean sealed, boolean slow, String route) {
+        var level = h.getLevel();
+        class Load {
+            long start;
+            int rate;
+
+            void begin() {
+                var crew = (ProjectTableEntity) level.getBlockEntity(lot.local(0, 1, 6));
+                var street = (BarrelBlockEntity) level.getBlockEntity(lot.local(1, 1, 0));
+                var artisan = (ArtisanGolemEntity) level.getBlockEntity(lot.local(-1, 1, 6));
+                var outlet = (CopperlineConduitEntity) level.getBlockEntity(lot.local(1, 1, 4));
+                h.assertTrue(street.isEmpty() && crew.countItem(Items.OAK_LOG) == 0
+                    && crew.countItem(Items.OAK_PLANKS) == 0, "unexpected starting stock");
+                if (slow) {
+                    outlet.port(ConduitDomain.ITEM, lot.forward().getOpposite()).speed = 0;
+                    outlet.portsChanged();
+                }
+                rate = outlet.port(ConduitDomain.ITEM, lot.forward().getOpposite()).rate();
+                artisan.commission(owner.get());
+                artisan.select(new ItemStack(Items.OAK_PLANKS), ResourceLocation.withDefaultNamespace("oak_planks"));
+                artisan.configureProduction(ProductionSettings.CONTINUOUS);
+                AdvancedWorksGameTests.put(crew, "minecraft:oak_log", 10);
+                street.setItem(0, new ItemStack(Items.OAK_LOG, 10));
+                start = level.getGameTime();
+            }
+
+            void receipt() {
+                var crew = (ProjectTableEntity) level.getBlockEntity(lot.local(0, 1, 6));
+                var drawer = (ProjectTableEntity) level.getBlockEntity(lot.local(2, 1, 6));
+                var rear = (BarrelBlockEntity) level.getBlockEntity(lot.local(1, 1, 5));
+                var street = (BarrelBlockEntity) level.getBlockEntity(lot.local(1, 1, 0));
+                var saw = (SawBlockEntity) level.getBlockEntity(lot.local(1, 1, 2));
+                var artisan = (ArtisanGolemEntity) level.getBlockEntity(lot.local(-1, 1, 6));
+                var gardener = (KineticBlockEntity) level.getBlockEntity(lot.local(0, 1, 7));
+                h.assertTrue(drawer.countItem(Items.OAK_PLANKS) == 59 && rear.countItem(Items.OAK_PLANKS) == 1
+                    && crew.countItem(Items.OAK_PLANKS) == 40 && street.isEmpty() && crew.countItem(Items.OAK_LOG) == 0
+                    && SawmillOrdersGameTests.idle(h, lot), "unsettled batch, street " + street.countItem(Items.OAK_LOG)
+                        + " drawer " + drawer.countItem(Items.OAK_PLANKS) + " rear " + rear.countItem(Items.OAK_PLANKS)
+                        + " crew " + crew.countItem(Items.OAK_PLANKS) + " " + artisan.status());
+                h.assertTrue(Math.abs(saw.getSpeed()) == (sealed ? 64 : 8) && Math.abs(artisan.getSpeed()) == 64
+                    && Math.abs(gardener.getSpeed()) == 64 && rate == (slow ? 1 : 64) && level.getEntitiesOfClass(ItemEntity.class, AABB.of(lot.bounds())).isEmpty(),
+                    "wrong drive, rate or loose stock");
+                LogUtils.getLogger().info("DRIVE971 {} saw={} Artisan={} outlet={}/s 59+1+40 in {} ticks",
+                    route, saw.getSpeed(), artisan.getSpeed(), rate, level.getGameTime() - start);
+            }
+        }
+        var load = new Load();
+        return sequence.thenExecute(load::begin).thenWaitUntil(load::receipt);
     }
 
     @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 500)
@@ -245,6 +282,8 @@ public final class WorkshopDriveChoiceGameTests {
                         "consumer speed " + fit.line().name() + " " + worker.getSpeed());
                     h.assertTrue(worker.calculateStressApplied() == fit.line().load(level, lot), "accessory omitted");
                 }
+                var keep = WorkshopDriveChoices.quote(level, lot, hall(), "KKK");
+                h.assertFalse(keep.canOrder(level, lot, hall(), true), "unchanged hall ordered its own tier");
                 var estimate = WorkshopDriveChoices.quote(level, lot, hall(), "CKH");
                 h.assertTrue(estimate != null && estimate.lines().getCompound(2).getList("Options", Tag.TAG_COMPOUND)
                     .stream().anyMatch(t -> ((CompoundTag) t).getString("Power").contains("7168 / 8192")), "wrong Artisan load");

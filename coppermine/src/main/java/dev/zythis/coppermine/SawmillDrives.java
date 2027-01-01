@@ -5,6 +5,7 @@ import static dev.zythis.coppermine.WorkshopDriveChoices.Preset;
 
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.stress.BlockStressValues;
+import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import java.util.HashSet;
 import java.util.List;
@@ -20,6 +21,15 @@ final class SawmillDrives {
     static boolean independent(ServerLevel level, WorkshopLot lot, Line line) {
         if (line.wheel() && !standardTrain(level, lot)) return false;
         var pos = line.at(lot, line.hub());
+        // Both ends of the sealed drive couple. Even an empty or one-sided wheel socket could
+        // start an unintended train when fitted, before the new network has any members to check.
+        var inside = line.wheel() ? lot.local(4, 2, 2) : line.at(lot, line.consumer());
+        var outward = Direction.getNearest(pos.getX() - inside.getX(), 0, pos.getZ() - inside.getZ());
+        var end = pos.relative(outward);
+        if (!level.hasChunkAt(end) || !level.hasChunkAt(pos)) return false;
+        var state = level.getBlockState(end);
+        if (state.getBlock() instanceof IRotate part && part.hasShaftTowards(level, end, state, outward.getOpposite()))
+            return false;
         if (!(level.getBlockEntity(pos) instanceof KineticBlockEntity source) || !source.hasNetwork()) return true;
         var network = source.getOrCreateNetwork();
         if (network.sources.keySet().stream().anyMatch(other -> other != source)) return false;

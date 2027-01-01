@@ -105,8 +105,24 @@ record WorkshopDriveChoices(List<Fit> fits, boolean direct) {
 
         boolean authorized(ServerLevel level, WorkshopLot lot) {
             var pos = at(lot);
-            return !before.isEmpty() && before.equals(prior(level, pos))
+            return !before.isEmpty() && level.hasChunkAt(pos) && level.hasChunkAt(line.at(lot, line.consumer))
+                && before.equals(prior(level, pos))
                 && permitted(level, lot, line, preset);
+        }
+
+        // A paid hub already in place owes only the explicitly selected gear. Never reconfigure a
+        // substitute, a later player setting, or an additional unit on the same network.
+        boolean tune(ServerLevel level, WorkshopLot lot) {
+            var pos = at(lot);
+            if (!level.getBlockState(pos).is(preset.block()) || !authorized(level, lot)
+                    || !(level.getBlockEntity(pos) instanceof CompactWaterMillEntity mill)) return false;
+            return mill.setSelectedRpm(preset.rpm) && mill.setReversed(line.reverse(lot)) && correct(level, lot);
+        }
+
+        boolean installable(ServerLevel level, WorkshopLot lot) {
+            var pos = at(lot);
+            if (!level.hasChunkAt(pos) || !level.hasChunkAt(line.at(lot, line.consumer))) return false;
+            return level.isEmptyBlock(pos) ? permitted(level, lot, line, preset) : swap(level, lot);
         }
 
         boolean swap(ServerLevel level, WorkshopLot lot) {
@@ -157,6 +173,12 @@ record WorkshopDriveChoices(List<Fit> fits, boolean direct) {
 
     /** The client chooses only codes from these rows. Counts, coordinates and settings never come from it. */
     record Quote(WorkshopDriveChoices selection, String codes, ListTag lines, List<String> prior) {
+        boolean canOrder(ServerLevel level, WorkshopLot lot, WorkshopPlan base, boolean refit) {
+            // A refit is only a change of drive on a standing hall. It cannot buy a second tier
+            // or authorize construction at an unrelated hole in the building.
+            return !refit || base.ready(level, lot) && selection.fits.stream().anyMatch(f -> !f.correct(level, lot));
+        }
+
         void describe(CompoundTag data) {
             data.put("Drives", lines);
             data.putString("DriveCodes", codes);
@@ -245,6 +267,34 @@ record WorkshopDriveChoices(List<Fit> fits, boolean direct) {
         return null;
     }
 
+    // Bind the alternative to the working unit the player saw. The caller checks the offer, site
+    // and owner again before dropping just this one replacement from the saved guide.
+    record Keep(Fit fit, String installed) {}
+
+    Keep keep(ServerLevel level, WorkshopLot lot, WorkshopPlan base) {
+        if (direct) return null;
+        for (var fit : fits) {
+            var pos = fit.at(lot);
+            if (!level.hasChunkAt(pos) || fit.correct(level, lot)) continue;
+            var line = fit.line;
+            var machine = line.at(lot, line.consumer);
+            if (!level.hasChunkAt(machine) || !(level.getBlockEntity(machine) instanceof KineticBlockEntity consumer)
+                    || !HydraulicCommission.running(consumer)) continue;
+            var socket = base.oriented(lot).stream().filter(cell -> lot.ground().offset(cell.offset()).equals(pos))
+                .findFirst().orElseThrow();
+            if (!socket.fitsWorkshop(level, pos, false)) continue;
+            if (line.wheel() ? !WorkshopDrive.issue(level, lot, base.family()).isEmpty()
+                    : !pos.equals(consumer.source) || !HydraulicCommission.compactPower(consumer)) continue;
+            return new Keep(fit, prior(level, pos));
+        }
+        return null;
+    }
+
+    WorkshopDriveChoices retaining(Keep choice) {
+        var remaining = fits.stream().filter(f -> !f.equals(choice.fit)).toList();
+        return remaining.isEmpty() ? NONE : new WorkshopDriveChoices(remaining, direct);
+    }
+
     WorkshopPlan apply(WorkshopPlan base) {
         if (fits.isEmpty()) return base;
         var cells = new ArrayList<>(base.plan().cells());
@@ -261,7 +311,7 @@ record WorkshopDriveChoices(List<Fit> fits, boolean direct) {
     String issue(ServerLevel level, WorkshopLot lot) {
         for (var fit : fits) {
             if (!level.hasChunkAt(fit.at(lot))) return "Load " + fit.at(lot).toShortString() + ".";
-            if (!fit.correct(level, lot)) return fit.guide(lot) + (direct ? "" : " Or choose Keep installed.");
+            if (!fit.correct(level, lot)) return fit.guide(lot);
             if (!SawmillDrives.independent(level, lot, fit.line))
                 return fit.line.name + " · check the 1:1 shafts and disconnect extra loads at " + fit.at(lot).toShortString() + ".";
         }
@@ -293,11 +343,16 @@ record WorkshopDriveChoices(List<Fit> fits, boolean direct) {
         for (int i = 0; i < entries.size(); i++) {
             var entry = entries.getCompound(i);
             var line = lines.stream().filter(l -> l.hub.asLong() == entry.getLong("Hub")).findFirst().orElse(null);
-            if (line == null || fits.stream().anyMatch(f -> f.line == line)) return null;
+            if (!entry.contains("Hub", Tag.TAG_LONG) || !entry.contains("Before", Tag.TAG_STRING)
+                    || line == null || fits.stream().anyMatch(f -> f.line == line)) return null;
             var preset = line.options.stream().filter(p -> p.code.equals(entry.getString("Preset"))).findFirst().orElse(null);
             if (preset == null || direct && !entry.getString("Before").isEmpty()) return null;
             fits.add(new Fit(line, preset, entry.getString("Before")));
         }
+        // A sealed print always draws a specific motor for each new rear line. A damaged
+        // row cannot quietly fall back to the stock unfitted axle after the player paid.
+        if (direct && lines.stream().anyMatch(l -> !l.wheel() && fits.stream().noneMatch(f -> f.line.equals(l))))
+            return null;
         return new WorkshopDriveChoices(List.copyOf(fits), direct);
     }
 }
