@@ -26,6 +26,14 @@ Starting with one mill was sensible. Only the record of the rest was missing.
 
 This is shorter than the original comment. The slice is just as narrow, and Foundry gains no permission to build a press.
 
+## A missing step inside the work
+
+[#781](https://github.com/zekenaulty/Coppermine/issues/781) asked a station to request missing materials and resolve intermediate recipes. Stone bricks were the example. The [first release](https://github.com/zekenaulty/Coppermine/issues/781#issuecomment-8179510452) showed real brick production and a repeat with finished stock. [The correction](https://github.com/zekenaulty/Coppermine/issues/781#issuecomment-8288538274) identified the missing step for other craftable parts.
+
+For an [authorized workshop](https://github.com/zekenaulty/Coppermine/issues/873#issuecomment-8288541751), start with inputs for a missing non-masonry part. Can the assigned job order it, pay once and install it without manual orders or placements? Repeat with the part already in stock. No production should be needed. On a protected lot without access, neither materials nor blocks should change.
+
+If one agent owns placement and another owns supply, a finished kit can verify the first agent's work. Keep the [combined run](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8288527217) outstanding until the assignment itself does both. The player still chooses the design and commissions the workshop.
+
 ## A bug fix
 
 [#943](https://github.com/zekenaulty/Coppermine/pull/943) let a player find an upgraded mill from a distant Noticeboard, so they could recover it. The code gave upgraded mills an exception to the 48-block limit. One added line would have been enough:

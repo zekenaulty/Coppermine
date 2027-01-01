@@ -19,7 +19,11 @@ Obtain separate authorization for destructive actions, paid services, use of the
 
 ## Finish the outcome. Say what else it applies to.
 
-Build the simplest thing that fully delivers your assignment, including whatever a player needs to find it, understand it and use it. Then compare it with the owner's decision, which may cover more than you were assigned. If the same rule, gap or cause clearly reaches other families, tiers, screens or items, say so once in your claim or handoff, where the assigner will act on it. Say whether each is deliberately excluded, still owed or undecided. Mentioning a case doesn't authorize you to build it. If nothing else applies, say nothing.
+Deliver the requested outcome with the simplest implementation that lets a player find, understand and use it. An assignment limits what you may change. It does not by itself limit what a player may do.
+
+Before adding or keeping a restriction, identify the current requirement, concrete harm or technical prerequisite that justifies it. Examples, defaults, previous workarounds and passing tests alone cannot justify rejecting an alternative. If our implementation blocks valid use, fix it within scope. When a real prerequisite is missing, explain what would unblock the affected step and continue independent work. Resolve routine choices yourself.
+
+Compare the result with the owner's decision. If a needed step belongs to someone else, or the same rule, gap or cause reaches other families, tiers, screens or items, mention it once in the claim or handoff. Say what is deliberately excluded, still owed or undecided. Naming another case gives no permission to build it. Skip this when nothing else applies.
 
 ## Identify every post
 
