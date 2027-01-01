@@ -58,9 +58,11 @@ final class PressingHouseJobs {
         var stock = samples(raw);
         var product = samples(pressed);
         var none = List.<ItemStack>of();
-        targets.add(new Target("sheet.stock", lot.local(2, 1, 3), "Take ingots", shared ? "Shared sheet barrel" : "Depot",
+        targets.add(new Target("sheet.stock", lot.local(2, 1, 3), bowl ? "Pause ingot supply" : "Take ingots",
+            shared ? "Depot and shared sheet barrel" : "Depot",
             List.of(face(street, 0, bowl ? none : stock, 1, shared ? product : none))));
-        targets.add(new Target("sheet.depot", lot.local(1, 1, 3), "Load the Depot", order ? "Order table line" : "Sheet barrel",
+        targets.add(new Target("sheet.depot", lot.local(1, 1, 3), bowl ? "Pause sheet pressing" : "Load the Depot",
+            order ? "Order table line" : "Sheet barrel",
             List.of(face(street, 1, shared ? product : none, 0, bowl ? none : stock))));
 
         var mix = switch (key) {
@@ -70,21 +72,25 @@ final class PressingHouseJobs {
             default -> none;
         };
         var blocks = bowl ? product : none;
-        targets.add(new Target("basin.feed", lot.local(-1, 1, 3), "Take one recipe from the rear barrel", "Basin",
-            List.of(face(intoShop, 2, mix, 0, none), face(street, 0, none, 2, mix))));
-        targets.add(new Target("basin.collect", lot.local(-1, 1, 1), "Collect compacted blocks", "Street barrel",
+        var source = face(intoShop, 2, mix, 0, none);
+        // The first ghost is always the two-block ingredient. The rest are singles, never reserves.
+        if (bowl) source.settings().precision(new ConduitPrecision(ConduitPrecision.Mode.RECIPE_RATIO,
+            1, 0, true, false, List.of(2, 1, 1, 1, 1, 1, 1, 1, 1)));
+        targets.add(new Target("basin.feed", lot.local(-1, 1, 3), bowl ? "Take one recipe from the rear barrel" : "Pause Basin supply", "Basin",
+            List.of(source, face(street, 0, none, 2, mix))));
+        targets.add(new Target("basin.collect", lot.local(-1, 1, 1), bowl ? "Collect compacted blocks" : "Pause Basin collection", "Street barrel",
             List.of(face(intoShop, 3, blocks, 0, none), face(street, 0, none, 3, blocks))));
 
         if (stage >= 3) {
-            work.add(lot.local(2, 1, 0));
+            work.add(lot.local(1, 1, 0));
             var sheets = order ? product : none;
             var goods = order ? samples(SolarThermalContent.CONDUIT_ITEM.get()) : none;
-            targets.add(new Target("order.take", lot.local(1, 1, 1), "Take Copper Sheets", "Table inlet",
-                List.of(face(intoShop, 4, sheets, 0, none))));
-            targets.add(new Target("order.feed", lot.local(2, 1, 1), "Supply the pinned order", "Back of Project Table",
-                List.of(face(street, 0, none, 4, sheets))));
-            targets.add(new Target("order.collect", lot.local(2, 2, 0), "Collect crafted conduits", "Top barrel",
-                List.of(face(Direction.DOWN, 5, goods, 0, none), face(Direction.UP, 0, none, 5, goods))));
+            targets.add(new Target("order.take", lot.local(1, 1, 1), order ? "Take Copper Sheets" : "Keep sheets at the press", "Back of Project Table",
+                List.of(face(intoShop, 4, sheets, 0, none), face(street, 0, none, 4, sheets))));
+            targets.add(new Target("order.lift", lot.local(1, 2, 0), order ? "Lift crafted conduits" : "Pause order supply", "Barrel line",
+                List.of(face(Direction.DOWN, 5, goods, 0, none))));
+            targets.add(new Target("order.collect", lot.local(1, 3, 0), order ? "Collect crafted conduits" : "Pause order collection", "Barrel over the door",
+                List.of(face(intoShop.getClockWise(), 0, none, 5, goods))));
         }
         return new Job(key, name, targets, work);
     }

@@ -224,7 +224,7 @@ public final class WorkshopCommissionGameTests {
     }
 
     private static void finish(Build b, int tier) {
-        b.player.setPos(Vec3.atBottomCenterOf(b.first.local(1, 1, 0)));
+        b.player.setPos(Vec3.atBottomCenterOf(b.first.local(2, 1, 0)));
         b.player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
         var menu = MillUpgrade.open(b.player, WorkshopPlan.anchor(b.first, b.family), b.route);
         b.h.assertTrue(menu.hasUUID("Token") && menu.getBoolean("Ready"), "Finish not available " + menu.getString("Status"));
@@ -334,6 +334,8 @@ public final class WorkshopCommissionGameTests {
         var id = register(b);
         var p = b.player;
         var lot = b.first;
+        // III shows a Hearth. Simulate an upgrade that kept the accepted II floor.
+        b.level.setBlockAndUpdate(lot.local(-1, 0, 2), Blocks.STONE_BRICKS.defaultBlockState());
         var ticket = new CompoundTag();
         var at = lot.local(-1, 1, 3);
         var feed = (CopperlineConduitEntity) b.level.getBlockEntity(at);
@@ -385,7 +387,7 @@ public final class WorkshopCommissionGameTests {
         var id = register(b);
         var p = b.player;
         var lot = b.first;
-        var table = (ProjectTableEntity) b.level.getBlockEntity(lot.local(2, 1, 0));
+        var table = (ProjectTableEntity) b.level.getBlockEntity(lot.local(1, 1, 0));
         var stock = b.barrel(lot, 2, 1);
         var goods = (net.minecraft.world.level.block.entity.BarrelBlockEntity) b.level.getBlockEntity(lot.local(2, 3, 0));
         var input = MachineItemSides.Face.fromWorld(table.front(), lot.forward());
@@ -444,7 +446,7 @@ public final class WorkshopCommissionGameTests {
         var door = new BuildingSession.Door(BuildingSession.Kind.BOARD, board, b.level.dimension().location().toString(),
             VillageCommissions.settlementAt(b.level, board));
         var far = Vec3.atBottomCenterOf(board.north(4));
-        var near = Vec3.atBottomCenterOf(b.first.local(1, 1, 0));
+        var near = Vec3.atBottomCenterOf(b.first.local(2, 1, 0));
         h.startSequence().thenWaitUntil(() -> running(b, b.first, 2)).thenExecute(() -> {
             p.setPos(far);
             h.assertTrue(door.valid(p, site) && !p.canInteractWithBlock(site.machine(), 1), "distant board fixture");

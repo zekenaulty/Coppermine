@@ -162,6 +162,11 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
             cells.put(at, new ConstructionPlan.Cell(at, symbol, state, Set.of()));
         }
 
+        void floor(int r, int d, char symbol, BlockState state) {
+            var at = offset(r, 0, d);
+            cells.put(at, new ConstructionPlan.Cell(at, symbol, state, Set.of(), "", List.of(), null, true));
+        }
+
         void part(int r, int y, int d, BlockState state, String label, String... properties) {
             if (state.is(WaterMillContent.ADVANCED_COMPACT.get())) {
                 // The line owns an axle, not its motor. A shared shaft must still carry real power.

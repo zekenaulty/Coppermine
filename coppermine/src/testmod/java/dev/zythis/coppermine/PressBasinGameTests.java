@@ -6,7 +6,6 @@ import static net.minecraft.world.item.Items.COBBLESTONE;
 import static net.minecraft.world.item.Items.NETHERRACK;
 import static net.minecraft.world.item.Items.REDSTONE;
 
-import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import java.util.Comparator;
@@ -19,6 +18,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -28,13 +28,18 @@ public final class PressBasinGameTests {
     @GameTest(template = "works_lot", batch = "workshop_basin", timeoutTicks = 1150)
     public static void frontDeliveryAndPaidRearCompactingNeedSeparateHeat(GameTestHelper h) {
         var level = h.getLevel();
-        var lot = WorkshopLot.of(PRESS_HOUSE, h.absolutePos(new BlockPos(12, 4, 12)), Direction.SOUTH);
-        var line = WorkshopStreetGameTests.install(h, lot, PRESS_HOUSE, VillageBlueprint.DEPOT.reward.get(), NETHERRACK);
-        var front = lot.local(1, 0, 2);
-        level.setBlockAndUpdate(front.above(), AllBlocks.BASIN.getDefaultState());
+        var shop = new PressClockworksGameTests.Shop(h, new BlockPos(12, 4, 12), Direction.SOUTH);
+        shop.grow(3);
+        var lot = shop.lot;
+        var front = lot.local(-1, 0, 2);
+        var hot = PressingHouseGameTests.job(level, lot, 3, "netherrack");
+        hot.targets().forEach(target -> PressingHouseGameTests.configure(level, target));
+        var supply = (BarrelBlockEntity) shop.at(-1, 1, 4);
+        var goods = (BarrelBlockEntity) shop.at(-1, 1, 0);
         level.setBlockAndUpdate(front.below(), Blocks.REDSTONE_BLOCK.defaultBlockState());
-        level.setBlockAndUpdate(front, SolarThermalContent.HEARTH.get().defaultBlockState());
+        h.assertTrue(level.getBlockState(front).is(SolarThermalContent.HEARTH.get()), "III heater missing");
         var basin = (BasinBlockEntity) level.getBlockEntity(front.above());
+        basin.getFilter().setFilter(new ItemStack(NETHERRACK));
         var heater = level.getBlockEntity(front);
         var coal = item("coppermine:coal_dust");
         var charge = List.of(new ItemStack(COBBLESTONE, 2), new ItemStack(REDSTONE), new ItemStack(coal));
@@ -66,15 +71,15 @@ public final class PressBasinGameTests {
         }).thenExecute(() -> {
             h.assertTrue(heater == level.getBlockEntity(front) && basin == level.getBlockEntity(front.above())
                 && WorkshopInstructions.basinHeat(level, lot, PRESS_HOUSE).contains("needs Kindled"), "cold front");
-            for (int i = 0; i < charge.size(); i++) line.supply().setItem(i, charge.get(i).copy());
+            for (int i = 0; i < charge.size(); i++) supply.setItem(i, charge.get(i).copy());
         }).thenWaitUntil(() -> {
             for (var stack : charge)
                 h.assertTrue(OreAssayMachineGameTests.count(basin.getInputInventory(), stack.getItem()) == stack.getCount(),
                     "waiting for " + stack);
         }).thenIdle(150).thenExecute(() -> {
-            h.assertTrue(line.goods().isEmpty() && basin.getOutputInventory().isEmpty(), "free result");
+            h.assertTrue(goods.isEmpty() && basin.getOutputInventory().isEmpty(), "free result");
             level.removeBlock(front.below(), false);
-        }).thenWaitUntil(() -> h.assertTrue(line.goods().countItem(NETHERRACK) == 2, "front delivery"))
+        }).thenWaitUntil(() -> h.assertTrue(goods.countItem(NETHERRACK) == 2, "front delivery"))
           .thenExecute(() -> {
               for (var stack : charge)
                   h.assertTrue(table.depositDrawer(-1, stack.copy(), false).isEmpty(), "rear input");
@@ -97,8 +102,9 @@ public final class PressBasinGameTests {
               level.removeBlock(rear.below(), false);
           }).thenWaitUntil(() -> h.assertTrue(table.countItem(NETHERRACK) == 2, "resume · " + worker.status()))
           .thenIdle(75).thenExecute(() -> {
-              h.assertTrue(worker.batches() == 1 && table.countItem(NETHERRACK) == 2 && line.goods().countItem(NETHERRACK) == 2
-                  && line.supply().isEmpty() && line.in().buffered() == 0 && line.out().buffered() == 0
+              h.assertTrue(worker.batches() == 1 && table.countItem(NETHERRACK) == 2 && goods.countItem(NETHERRACK) == 2
+                  && supply.isEmpty() && hot.targets().stream().noneMatch(target ->
+                      ((CopperlineConduitEntity) level.getBlockEntity(target.pos())).hasPrecisionWork())
                   && basin.getInputInventory().isEmpty() && basin.getOutputInventory().isEmpty()
                   && WorkshopTrial.check(level, lot, top, false).isEmpty() && WorkshopSpecialists.active(worker),
                   "charge, delivery or building changed");

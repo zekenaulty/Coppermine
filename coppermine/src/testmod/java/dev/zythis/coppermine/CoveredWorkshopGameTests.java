@@ -76,7 +76,7 @@ public final class CoveredWorkshopGameTests {
                 if (!family.workshop()) continue;
                 var lot = WorkshopLot.of(family, ground, facing);
                 var front = WorkshopPlan.of(family, 3, "automatic").oriented(lot);
-                var pier = front.stream().filter(c -> ground.offset(c.offset()).equals(lot.local(-1, 1, 0)))
+                var pier = front.stream().filter(c -> ground.offset(c.offset()).equals(lot.local(family == PRESS_HOUSE ? -2 : -1, 1, 0)))
                     .findFirst().orElseThrow();
                 h.assertTrue(pier.matches(level, ground), "street pier");
                 pipe.setFacade(Blocks.COBBLESTONE.defaultBlockState());
@@ -90,7 +90,8 @@ public final class CoveredWorkshopGameTests {
         h.assertFalse(VillageBlueprint.matches(level, VillageBlueprint.WALK.cells(ground.above(), Direction.SOUTH)
             .getFirst()), "widened unrelated starter");
         for (var c : WorkshopClockmaker.plan().cells())
-            h.assertTrue(c.matches(level, ground) == (c.symbol() == 'b' || c.sample().is(Blocks.STONE_BRICKS)),
+            h.assertTrue(c.matches(level, ground) == (c.symbol() == 'b' || c.sample().is(Blocks.STONE_BRICKS)
+                || c.sample().is(CONDUIT.get())),
                 "wrong bench role " + c);
         var floor = ConstructionPlan.preset("SAWMILL", false, false).cells().getFirst();
         pipe.setFacade(Blocks.GLASS.defaultBlockState());

@@ -30,7 +30,34 @@ public final class WorkshopPortsGameTests {
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 900)
     public static void automaticPressWaitsForSheetBeforeExtraction(GameTestHelper h) {
-        ship(h, VillageBlueprint.PRESS_HOUSE, Direction.NORTH, CopperlineGameTests.sheet(), 1, 1, Items.COPPER_INGOT);
+        var shop = new PressClockworksGameTests.Shop(h, new BlockPos(12, 2, 12), Direction.NORTH);
+        shop.grow(3);
+        var level = h.getLevel();
+        var shared = (BarrelBlockEntity) shop.at(2, 1, 2);
+        var ticket = new net.minecraft.nbt.CompoundTag();
+        var job = PressingHouseGameTests.job(level, shop.lot, 3, "copper_sheet");
+        job.targets().forEach(t -> PressingHouseGameTests.configure(level, t));
+        h.startSequence().thenWaitUntil(shop::ready).thenExecute(() -> {
+            h.assertTrue(WorkshopTrial.check(level, shop.lot, shop.plan, true).isEmpty(), "unverified sheet line");
+            WorkshopTrial.arm(level, shop.lot, shop.plan, ticket);
+            h.assertFalse(WorkshopTrial.remaining(level, shop.lot, shop.plan, ticket).isEmpty(), "credited idle line");
+            shared.setItem(0, new ItemStack(Items.COPPER_INGOT));
+        }).thenWaitUntil(() -> {
+            h.assertTrue(shared.countItem(CopperlineGameTests.sheet()) == 1, "waiting for shared return");
+            var issue = WorkshopTrial.remaining(level, shop.lot, shop.plan, ticket);
+            h.assertTrue(issue.isEmpty(), issue);
+        }).thenIdle(40).thenExecute(() -> {
+            h.assertTrue(shared.countItem(CopperlineGameTests.sheet()) == 1 && shared.countItem(Items.COPPER_INGOT) == 0
+                && VillageSchematics.completed(shop.press, "pressing") == 1
+                && VillageSchematics.completed(shop.at(-1, 3, 2), "compacting") == 0, "wrong work or recycled output");
+            WorkshopTrial.clear(level, shop.lot, shop.plan, ticket);
+            var light = shop.lot.local(-1, 5, 0);
+            level.removeBlock(light, false);
+            h.assertFalse(shop.plan.ready(level, shop.lot), "missing bay light accepted");
+            level.setBlockAndUpdate(light, Blocks.SHROOMLIGHT.defaultBlockState());
+            level.setBlockAndUpdate(shop.lot.local(-2, 5, 0), Blocks.POLISHED_ANDESITE.defaultBlockState());
+            h.assertTrue(shop.plan.ready(level, shop.lot), "local cornice refused");
+        }).thenSucceed();
     }
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 900)

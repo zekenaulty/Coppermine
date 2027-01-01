@@ -118,7 +118,7 @@ public final class DirectMillGameTests {
             other = WorkshopLot.of(family, first.ground().east(9), Direction.SOUTH, mill());
             player = VillageBoardGameTests.viewer(level, "Dir" + family.ordinal() + end + route);
             player.setGameMode(GameType.SURVIVAL);
-            player.setPos(Vec3.atBottomCenterOf(first.local(1, 1, 0)));
+            player.setPos(Vec3.atBottomCenterOf(first.local(family == VillageBlueprint.PRESS_HOUSE ? 2 : 1, 1, 0)));
             table = first.ground().north(2).above();
             level.setBlockAndUpdate(table, SurveyContent.TABLE.get().defaultBlockState());
             Blueprints.learn(player, family.name(), family.title);
@@ -142,7 +142,7 @@ public final class DirectMillGameTests {
             if (lot == other)
                 h.assertTrue(!Blueprints.place(player, sheet, first.ground(), first.forward()) && !sheet.isEmpty(),
                     "direct print overlapped its source");
-            player.setPos(Vec3.atBottomCenterOf(lot.local(1, 1, 0)));
+            player.setPos(Vec3.atBottomCenterOf(lot.local(family == VillageBlueprint.PRESS_HOUSE ? 2 : 1, 1, 0)));
             level.setBlockAndUpdate(lot.ground(), Blocks.STONE_BRICKS.defaultBlockState());
             h.assertTrue(Blueprints.place(player, sheet, lot.ground(), lot.forward()), "anchor " + key);
             return Blueprints.active(ledger()).getCompound(Blueprints.PAPER);
@@ -187,6 +187,14 @@ public final class DirectMillGameTests {
                     var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(1));
                     h.assertTrue(drops.size() == 1 && drops.getFirst().getItem().is(AllBlocks.HAND_CRANK.asItem())
                         && spent.remove(AllBlocks.HAND_CRANK.asItem()) == 1, "expected one returned crank");
+                    if (family == VillageBlueprint.PRESS_HOUSE) {
+                        // A loose crank can land on the Depot and correctly block the first paste.
+                        var crank = drops.getFirst();
+                        crank.setNoPickUpDelay();
+                        crank.playerTouch(player);
+                        h.assertTrue(crank.isRemoved() && player.getInventory().countItem(AllBlocks.HAND_CRANK.asItem()) == 1,
+                            "pick up the returned crank before commissioning");
+                    }
                     player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
                 } else h.assertTrue(kind.equals("add"), "unexpected obstruction " + row);
                 if (cell.symbol() != 'f')
@@ -266,6 +274,8 @@ public final class DirectMillGameTests {
 
         BarrelBlockEntity outlet(WorkshopLot lot) {
             if (mill()) return barrel(lot, 3, 1);
+            if (family == VillageBlueprint.PRESS_HOUSE)
+                return (BarrelBlockEntity) level.getBlockEntity(lot.local(-1, 1, 0));
             int depth = family == VillageBlueprint.SAWMILL ? 5 : 0;
             return (BarrelBlockEntity) level.getBlockEntity(lot.local(1, 1, depth));
         }
@@ -279,6 +289,9 @@ public final class DirectMillGameTests {
             if (mill() ? route.equals("crusher") : end % 2 == 0) useBuilder();
             var plot = Blueprints.active(ledger());
             h.assertTrue(Blueprints.cells(player, plot).equals(tier(end).oriented(other)), "wrong direct layout");
+            // Match the upgraded starter's cold floor for the equal-cost comparison.
+            if (family == VillageBlueprint.PRESS_HOUSE && end >= 3)
+                level.setBlockAndUpdate(other.local(-1, 0, 2), Blocks.STONE_BRICKS.defaultBlockState());
             WorkshopMillTowerGameTests.extend(h, other, tier(end));
             Blueprints.refresh(player, plot);
             h.assertTrue(site().isEmpty() && plot.contains(Blueprints.PAPER), "registered before live drive check");
@@ -328,6 +341,10 @@ public final class DirectMillGameTests {
         }
 
         void finish() {
+            if (family == VillageBlueprint.PRESS_HOUSE) {
+                Blueprints.refresh(player, Blueprints.active(ledger()));
+                PressingHouseGameTests.commission(h, player, ticket.getUUID("BuildingId"));
+            }
             Blueprints.refresh(player, Blueprints.active(ledger()));
             var copy = site();
             h.assertTrue(copy.getInt("Stage") == end, WorkshopTrial.check(level, other, tier(end), false));
@@ -365,6 +382,11 @@ public final class DirectMillGameTests {
                     String issue = WorkshopTrial.check(level, first, tier(stage), false);
                     h.assertTrue(issue.isEmpty(), issue);
                 }).thenExecute(() -> {
+                    if (family == VillageBlueprint.PRESS_HOUSE) {
+                        var review = MillUpgrade.open(player, WorkshopPlan.anchor(first, family), route);
+                        h.assertTrue(review.hasUUID("Token"), "cannot open stage " + stage);
+                        PressingHouseGameTests.commission(h, player, record.getUUID("BuildingId"));
+                    }
                     choose(21);
                     h.assertTrue(record.getInt("Stage") == stage, "staged finish " + stage);
                     checkBill(stage);

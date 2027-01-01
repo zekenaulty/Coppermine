@@ -158,15 +158,19 @@ public final class WorkshopUpgradeAccessGameTests {
             String problem = WorkshopTrial.check(level, lot, drive, true);
             h.assertTrue(problem.isEmpty(), problem);
         }).thenExecute(() -> {
-            h.assertTrue(!choose(p, at, 23) && MillUpgrade.open(p, at).getBoolean("Ready"), "retired Test or missing Finish");
+            h.assertTrue(!choose(p, at, 23) && !MillUpgrade.open(p, at).getBoolean("Ready"), "retired Test or premature Finish");
+            PressingHouseGameTests.commission(h, p, ticket.getUUID("BuildingId"));
+            h.assertTrue(MillUpgrade.open(p, at).getBoolean("Ready"), "missing Finish after setup");
             var active = ledger.getCompound(MillUpgrade.KEY);
             WorkshopTrial.arm(level, lot, drive, active); // Simulate an interrupted guide from an older save.
             var trial = active.getUUID(WorkshopTrial.KEY);
             ledger.put(MillUpgrade.KEY, active.copy());
             h.assertTrue(choose(p, at, 1) && ledger.getCompound(MillUpgrade.KEY).getUUID(WorkshopTrial.KEY).equals(trial),
                 "layer change restarted the interrupted trial");
-            depot.setHeldItem(new ItemStack(Items.COPPER_INGOT));
-        }).thenWaitUntil(() -> h.assertTrue(depot.getHeldItem().is(CopperlineGameTests.sheet()), "waiting for fresh sheet"))
+            ((net.minecraft.world.level.block.entity.BarrelBlockEntity) level.getBlockEntity(lot.local(2, 1, 2)))
+                .setItem(0, new ItemStack(Items.COPPER_INGOT));
+        }).thenWaitUntil(() -> h.assertTrue(((net.minecraft.world.level.block.entity.BarrelBlockEntity) level.getBlockEntity(lot.local(2, 1, 2)))
+            .countItem(CopperlineGameTests.sheet()) == 1 && depot.getHeldItem().isEmpty(), "waiting for fresh sheet"))
         .thenExecute(() -> {
             h.assertTrue(WorkshopTrial.remaining(level, lot, drive, ledger.getCompound(MillUpgrade.KEY)).isEmpty(),
                 "interrupted press lost its delivery");
