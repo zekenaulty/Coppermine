@@ -84,6 +84,21 @@ The following local observations used staged equipment and stock. The installed 
 * **Two lots or one.** In a separate temporary comparison, stage two north-facing II sites at (5,1,12) and (14,1,12) in a fresh `works_lot`. In another plot use one north-facing IV at (12,1,12), mill set to 256 RPM. Use the installed `wash_piles` settings and wait 110 ticks. Give each II 32 iron piles at the rear. Give IV one bucket at the Chamber and 64 piles at the top. Both II street barrels held 64 each by tick 315 after stocking (8 RPM and 16 SU per fan). IV held all 128 at the wet barrel by tick 191 with 1,000 mB left. The rear drive drew 2,048 of 4,096 SU in addition to the separate fan. Both tests checked sources and loose drops. This compares two cheap fans with a stocked tower at its earned setting. Start phases and power differ.
 * **V sorting.** A rolled 64 gravel and 64 sand yielded 24 tin fines, nine gold fines, 15 iron nuggets, 12 flint and 11 clay. A staged refeed fired 72 tin and 27 gold nuggets, with three iron ingots from an extra iron pile. Separately, the commissioned return moved a fixed two tin and one gold fine back unaided, delivered six and three nuggets, and left three iron nuggets and four spare fines untouched. See `WashAssayGameTests` for the rewash, stop and catch checks. A specialist result requires a working site. An observed arrival alone awards nothing.
 
+## Where a faster rear mill helps
+
+A separate four-plot check on the #984 base used the same paid load at 64 and 256 RPM. Compare within a tier. Both runs at IV delivered 128 wet piles. Both at V delivered 192 ingots. Each retained 1,000 mB of water. The rear mill supplied 512 SU at 64 RPM and 2,048 SU at 256 RPM. These figures exclude the 16 SU front fan.
+
+| Stage | Rear RPM | First wet stack in Chamber | Cumulative count and tick at the receiving barrel |
+| --- | ---: | ---: | --- |
+| IV | 64 | 152 | 64 at 163, 128 at 183 |
+| IV | 256 | 152 | 64 at 163, 128 at 183 |
+| V | 64 | 17 | 64 at 25, 128 at 45, 192 at 65 |
+| V | 256 | 5 | 64 at 25, 128 at 45, 192 at 65 |
+
+**Replay.** In a fresh `works_lot` per row, use the east-facing `WashOrderGameTests.Line` and `WashTowerGameTests.chamber` at the indicated tier and gearing. Fill once. At V fit both upright catches. Use `WashCommissionGameTests.Site` to teach the installed connections after 90 ticks and select `wash_piles`. Verify a ready, empty site. Leave all four V extracts at their ordinary settings. To give each plot the same phase, wait until `floorMod(gameTime + lot.local(1, 6, 6).asLong(), 20) == 19`. At that point put 64 iron fines piles in the top barrel and, at V, eight charcoal in the fuel barrel. No clock, machine or conduit was advanced by the fixture.
+
+All four intakes emptied on tick 1. Sample the Chamber’s down port and the IV wet or V fired barrel each tick. Check the source, Chamber, kiln, front barrel, loose drops, water, drive and final count again 41 ticks after delivery. Both V runs consumed three charcoal. The full V load washed 12 ticks sooner at 256 RPM but both washes caught the same charge turn. IV’s processing rate stays fixed. The [Chamber calculation](../../../coppermine/src/main/java/dev/zythis/coppermine/HydraulicWashingChamberEntity.java) applies the RPM bonus only to working specialists. These results concern one cold load on default connections. The sustained comparison below used different supply and shipping conditions.
+
 ## Five ticks, scheduled turns and recovery
 
 [The earlier hopper](../wash-house-784/README.md#integrated-upper-feed) at [f3739694](https://github.com/zekenaulty/Coppermine/commit/f37396946ae6c901315744702e04b8a7d7e2d61f) won in three ticks on 525 burn ticks. [The first conduit run failed that comparison](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8284806384). Under the [revised decision](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8286184659), `historicalEqualTimeWin` still evaluates the same predicate. The required assertions now cover the reference deadline and every eligible transfer of the commissioned line.
