@@ -73,6 +73,8 @@ The **Heat: Shared** badge explains automatic heat sharing and shows the availab
 
 Choose **Take filter** for what leaves the neighbor or **Send filter** for what goes into it. This opens samples without switching flow. Check the direction, selected face or rule and slot number before clicking an inventory item or dragging a sample from JEI. A sample costs nothing. **Done** returns to the routing controls. Changing flow, face, tab or rule ends sample editing and preserves both filters.
 
+The filter buttons show the first sample in each direction. On a shared barrel, open **Take filter**, select the copper ingot already in the row and click iron in your inventory to replace it. The copper sheet on **Send filter** stays put. Check the highlighted slot before copying another sample. It advances after an inventory click.
+
 ## Sending a packet into the world
 
 Use a **nozzle** where an item needs to float in a stream or pass through a fan current. Use an **intake** where the product stops. A chute, depot, belt or working crushing wheel gap can already take items directly. Give those blocks ordinary ports. A full machine never selects a nozzle as a fallback.
@@ -173,7 +175,7 @@ On an ordinary **Items** connection, choose **Batch** next to the filters. It co
 **Copy** and **Paste** at the top of the port screen move settings between conduits on your Omni-Tool (#231). Each Omni-Tool holds one copy, shown in its tooltip, so several tools can carry different setups.
 
 - **Copy** takes the selected face's settings for the open tab. Hold **Shift** for every kind on that face, **Ctrl** for that kind on every face, or both for the whole conduit. The button's tooltip names what it will copy.
-- **Paste** puts a one-face copy onto the selected face, turned to match it, so a rule for the top of a furnace beside the north face becomes a rule for the top of a furnace beside the east face. A copy of every face pastes face for face. The tooltip says how many settings will change.
+- **Paste** previews the destination faces and kinds. **Back** or Escape cancels. **Apply both directions** replaces the settings for both Take and Send together, even if you opened it from one filter. A one-face copy turns to match the selected face, so a rule for the top of a furnace beside the north face becomes a rule for the top of a furnace beside the east face. A copy of every face pastes face for face. The tooltip says how many settings will change.
 - Copied: insert and extract, channels, redstone control and signal, priority, round robin, self-feed, rate, invert and strong output, filters with their samples, and block-face rules. Sample filters are free, so copying them costs nothing.
 - Never copied: items, signals, round-robin positions, covers, casing, open or closed faces, remote links and which domains a conduit carries. A paste never changes which networks exist.
 - Settings outside the copy stay as they were. Block-face rules paste only where you may use the block beside the face, as when you edit them, and the message says how many were left out. Anyone who may use a conduit may copy or paste on it.

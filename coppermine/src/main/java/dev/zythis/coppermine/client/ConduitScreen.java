@@ -1,5 +1,6 @@
 package dev.zythis.coppermine.client;
 
+import dev.zythis.coppermine.ConduitClipboard;
 import dev.zythis.coppermine.ConduitDomain;
 import dev.zythis.coppermine.ConduitFilter;
 import dev.zythis.coppermine.ConduitGhostPayload;
@@ -43,8 +44,9 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     private final FaceButton[] faces = new FaceButton[6];
     private final IconButton[] tabs = new IconButton[4];
     private IconButton insert, insertChannel, faceOpen, extract, extractChannel, speed, control, signal,
-        priorityDown, priorityUp, roundRobin, selfFeed, invert, strong, takeFilter, sendFilter, deny, components,
+        priorityDown, priorityUp, roundRobin, selfFeed, invert, strong, deny, components,
         limit, clear, less, more, networkView, shaft;
+    private FilterButton takeFilter, sendFilter;
     private InfoBadge heatInfo, paletteInfo;
     private String neighbor = "";
     private boolean compactHeader, wide, compactScene = true;
@@ -67,6 +69,10 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     }
     private FilterTarget editor;
     private BatchPanel batch;
+    private IconButton applyPaste, cancelPaste;
+    private ConduitClipboard.Clip pendingPaste;
+    private int pasteArm;
+    private String pasteScope = "";
 
     private boolean batching(){return editor!=null && editor.batch();}
     private boolean activeEditor(){
@@ -79,6 +85,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     }
 
     private void editFilter(int side,boolean order){
+        pendingPaste=null;
         if(editor!=null && editor.side()==side && batching()==order){
             editor=null;
         }else{
@@ -90,8 +97,45 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         refresh();
     }
 
-    private IconButton filterButton(int x,int side){
-        return addRenderableWidget(new IconButton(leftPos+x,topPos+90,102,19,null,ignored->editFilter(side,false)));
+    // Keep a reference sample for each direction in view, even while working on the other one.
+    private final class FilterButton extends IconButton {
+        private final int side;
+        private int first;
+
+        FilterButton(int x,int side){
+            super(leftPos+x,topPos+90,102,19,null,ignored->editFilter(side,false));
+            this.side=side;
+        }
+
+        private ConduitFilter filter(){
+            return side==1?menu.port().extractFilter:menu.port().insertFilter;
+        }
+
+        String preview(){
+            first=-1;
+            if(!visible||!active)return "";
+            var filter=filter();
+            for(int i=0;i<ConduitFilter.SIZE;i++){
+                if(takesItems()?filter.items[i].isEmpty():filter.fluids[i].isEmpty())continue;
+                first=i;
+                var name=takesItems()?filter.items[i].getHoverName():filter.fluids[i].getHoverName();
+                return " · "+summary(filter)+" · First sample: "+name.getString();
+            }
+            return " · Empty";
+        }
+
+        @Override protected void renderWidget(GuiGraphics g,int mouseX,int mouseY,float partial){
+            if(first<0){
+                super.renderWidget(g,mouseX,mouseY,partial);
+                return;
+            }
+            background(g);
+            int x=getX()+2,y=getY()+2;
+            var filter=filter();
+            if(takesItems())g.renderItem(filter.items[first],x,y);
+            else fluid(g,filter.fluids[first],x,y);
+            StationUi.line(g,font,Component.literal(label),x+18,y+3,getWidth()-21,StationUi.buttonInk(active,selected));
+        }
     }
 
     private void select(int face){
@@ -119,6 +163,10 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     }
 
     private void send(int id) {
+        if(pendingPaste!=null){
+            pendingPaste=null;
+            refresh();
+        }
         // A new path or flow selection always returns to routing, even before the next menu update.
         if(id<20 || id==ConduitMenu.INSERT || id==ConduitMenu.EXTRACT || id==ConduitMenu.FACE
                 || id>=ConduitMenu.CONFIGURE && id<=ConduitMenu.PREVIOUS_RULE || id==ConduitMenu.PASTE
@@ -153,16 +201,27 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         networkView=button(232,3,60,ConduitMenu.NETWORK_VIEW,ConduitIcons.Icon.COPPER_CASING);
         // The clipboard (#231): Shift widens a copy to every kind, Ctrl to every face.
         copyClip=addRenderableWidget(new IconButton(leftPos+162,topPos+3,32,18,null,ignored->send(ConduitMenu.COPY
-            +dev.zythis.coppermine.ConduitClipboard.Scope.of(Screen.hasControlDown(),Screen.hasShiftDown()).ordinal())));
-        pasteClip=addRenderableWidget(new IconButton(leftPos+196,topPos+3,34,18,null,ignored->send(ConduitMenu.PASTE)));
+            +ConduitClipboard.Scope.of(Screen.hasControlDown(),Screen.hasShiftDown()).ordinal())));
+        pasteClip=addRenderableWidget(new IconButton(leftPos+196,topPos+3,34,18,null,ignored->{
+            pendingPaste=heldClip();
+            pasteArm=menu.face;
+            editor=null;
+            refresh();
+        }));
+        cancelPaste=addRenderableWidget(new IconButton(leftPos+80,topPos+66,66,21,null,ignored->cancelPaste()));
+        cancelPaste.state("Back","Cancel paste","Leave both directions unchanged.",false);
+        applyPaste=addRenderableWidget(new IconButton(leftPos+148,topPos+66,144,21,null,ignored->{
+            if(pendingPaste!=null && pasteArm==menu.face && pendingPaste.equals(heldClip()))send(ConduitMenu.PASTE);
+            else cancelPaste();
+        }));
         extract=button(80,43,155,ConduitMenu.EXTRACT,ConduitIcons.Icon.EXTRACT);
         insert=button(80,66,155,ConduitMenu.INSERT,ConduitIcons.Icon.INSERT);
         extract.setHeight(21);insert.setHeight(21);
         extractChannel=button(237,43,55,ConduitMenu.EXTRACT_CHANNEL,ConduitIcons.Icon.ITEM);
         insertChannel=button(237,66,55,ConduitMenu.INSERT_CHANNEL,ConduitIcons.Icon.ITEM);
         extractChannel.setHeight(21);insertChannel.setHeight(21);
-        takeFilter=filterButton(84,1);
-        sendFilter=filterButton(190,0);
+        takeFilter=addRenderableWidget(new FilterButton(80,1));
+        sendFilter=addRenderableWidget(new FilterButton(190,0));
         batch=new BatchPanel();
         speed=button(8,114,75,ConduitMenu.SPEED,ConduitIcons.Icon.RATE);
         control=button(85,114,115,ConduitMenu.CONTROL,ConduitIcons.Icon.WITHOUT_SIGNAL);
@@ -217,18 +276,36 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
 
     @Override protected void containerTick(){super.containerTick();refresh();}
 
+    private ConduitClipboard.Clip heldClip(){
+        return minecraft.player==null?null:ConduitClipboard.clip(ConduitClipboard.tool(minecraft.player));
+    }
+
+    private void cancelPaste(){
+        pendingPaste=null;
+        refresh();
+    }
+
+    @Override public boolean keyPressed(int key,int scan,int modifiers){
+        if(key==org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE && pendingPaste!=null){
+            cancelPaste();
+            return true;
+        }
+        return super.keyPressed(key,scan,modifiers);
+    }
+
     /** Copy names the scope its modifiers pick; Paste previews what would change. The server checks both again. */
     private void clipboard(){
         var player=Minecraft.getInstance().player;
-        var tool=player==null?ItemStack.EMPTY:dev.zythis.coppermine.ConduitClipboard.tool(player);
-        var scope=dev.zythis.coppermine.ConduitClipboard.Scope.of(Screen.hasControlDown(),Screen.hasShiftDown());
+        var tool=player==null?ItemStack.EMPTY:ConduitClipboard.tool(player);
+        var scope=ConduitClipboard.Scope.of(Screen.hasControlDown(),Screen.hasShiftDown());
         String kind=menu.domain().label().toLowerCase(java.util.Locale.ROOT);
         copyClip.active=!tool.isEmpty();
-        copyClip.state("Copy","Copy "+dev.zythis.coppermine.ConduitClipboard.describe(scope,menu.side(),menu.domain()),
-            (tool.isEmpty()?"Hold an Omni-Tool to copy.\n":"")+"Click: this face's "+kind+". Shift: this face, every kind.\n"
+        copyClip.state("Copy","Copy "+ConduitClipboard.describe(scope,menu.side(),menu.domain()),
+            (tool.isEmpty()?"Hold an Omni-Tool to copy.\n":"")+"Both directions. Click: this face's "+kind+". Shift: this face, every kind.\n"
             +"Ctrl: every face's "+kind+". Ctrl+Shift: the whole conduit.\nThe settings go on your Omni-Tool. Items, signals, "
             +"covers, casing and open or closed faces are never copied.",false);
-        var clip=dev.zythis.coppermine.ConduitClipboard.clip(tool);
+        var clip=ConduitClipboard.clip(tool);
+        if(pendingPaste!=null && (pasteArm!=menu.face || !pendingPaste.equals(clip)))pendingPaste=null;
         pasteClip.active=clip!=null;
         if(clip==null){
             pasteClip.state("Paste","Paste conduit settings",tool.isEmpty()?"Hold an Omni-Tool with settings copied."
@@ -237,16 +314,20 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         }
         var level=menu.conduit.getLevel();
         if(level==null)return;
-        var preview=dev.zythis.coppermine.ConduitClipboard.paste(menu.conduit,clip,menu.side(),face->{
+        var preview=ConduitClipboard.paste(menu.conduit,clip,menu.side(),face->{
             var at=menu.pos.relative(face);
-            return !level.isEmptyBlock(at)&&!(level.getBlockState(at).getBlock() instanceof CopperlineConduitBlock);
+            return level.hasChunkAt(at)&&!level.isEmptyBlock(at)&&!(level.getBlockState(at).getBlock() instanceof CopperlineConduitBlock);
         },level.registryAccess(),false);
         int changed=preview.changed();
-        pasteClip.state("Paste","Paste "+dev.zythis.coppermine.ConduitClipboard.describe(clip)+" onto "
-            +dev.zythis.coppermine.ConduitClipboard.target(clip,menu.side()),
-            (changed==0?"It already matches.":changed+" port setting"+(changed==1?"":"s")+" change; "+preview.unchanged()+" already match.")
-            +(preview.skippedRules()>0?"\n"+preview.skippedRules()+" block-face rule"+(preview.skippedRules()==1?"":"s")+" have no block here and are left out.":"")
-            +"\nOnly port settings change. Rules for a block you may not use are left out.",false);
+        pasteScope=(clip.scope().oneFace()?FACES[menu.face]:"All faces")+" · "+
+            (clip.scope().oneDomain()?clip.domain().label():"All kinds")+" · Both directions";
+        String description="Paste "+ConduitClipboard.describe(clip)+" onto "+ConduitClipboard.target(clip,menu.side());
+        String details="Includes both directions and block-face rules.\n"
+            +(changed==0?"No changes predicted.":changed+" port setting"+(changed==1?" changes.":"s change.")+" "+preview.unchanged()+" already match.")
+            +(preview.skippedRules()>0?"\n"+preview.skippedRules()+" skipped. Check busy orders, fittings and available blocks.":"")
+            +"\nRules for a block you may not use are left out.";
+        pasteClip.state("Paste","Preview paste · "+pasteScope,description+". "+details,false);
+        applyPaste.state("Apply both directions",description+" · Both directions",details,true);
     }
 
     private static String enabled(boolean value){return value?"on":"off";}
@@ -288,12 +369,12 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         return action+" · "+(menu.blockFace<0?FACES[menu.face]:"R"+(menu.rule+1))+" #"+(menu.selected+1);
     }
 
-    private void filterAction(IconButton button,int side,String name,String where){
+    private void filterAction(FilterButton button,int side,String name,String where){
         boolean chosen=editor!=null&&!batching()&&editor.side()==side;
         String label=button.active?name+" filter":"Locked";
-        button.state(chosen?"Done · "+name:label,where+" · "+name+" filter"+(chosen?" · Editing":""),
+        button.state(chosen?"Done · "+name:label,where+" · "+name+" filter"+(chosen?" · Editing":"")+button.preview(),
             !button.active?"This fitting only supports the other direction.":chosen?"Return to flow settings. This filter is saved.":
-            "Edit what "+(side==1?"leaves":"enters")+" this neighbor. Inventory and JEI copy samples. Flow stays unchanged.",chosen);
+            "Edit what "+(side==1?"leaves":"enters")+" this neighbor. Inventory and JEI copy only to this filter. Flow stays unchanged.",chosen);
     }
 
     private String summary(ConduitFilter filter){
@@ -491,6 +572,10 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         }
         refreshFitting(port,editing,closed);
         batch.refresh(where);
+        // Preview the actual Omni-Tool scope instead of implying that a settings paste edits one filter.
+        applyPaste.visible=cancelPaste.visible=pendingPaste!=null;
+        extract.visible=insert.visible=pendingPaste==null;
+        if(pendingPaste!=null)insertChannel.visible=extractChannel.visible=false;
         heatInfo.detail("Heat: shared automatically","Heat flows automatically across open connected faces. It has no separate insert or extract switches.\n"+
             "Closing a whole face also disconnects heat."+(menu.conduit.telemetry().isEmpty()?"":"\n\n"+menu.conduit.telemetry()));
     }
@@ -644,6 +729,10 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         if(compactHeader&&menu.blockFace>=0)header=FACES[menu.face].charAt(0)+" → "+FACES[menu.blockFace]+" · "+neighbor;
         if(menu.conduit.isSideClosed(menu.side()))header=FACES[menu.face]+" · Closed · "+neighbor;
         StationUi.line(graphics,font,Component.literal(header),start,7,159-start,StationUi.INK);
+        if(pendingPaste!=null){
+            StationUi.panel(graphics,80,43,212,21);
+            graphics.drawCenteredString(font,pasteScope,186,49,StationUi.WARNING);
+        }
         if(flow()){
             if(editor!=null){
                 if(!activeEditor()){
@@ -697,7 +786,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
 
     /** A separate view of Take. Ghost clicks select a ratio ingredient, never replace it or set a reserve. */
     private final class BatchPanel {
-        private final IconButton open=addRenderableWidget(new IconButton(leftPos+226,topPos+90,66,19,null,
+        private final IconButton open=addRenderableWidget(new IconButton(leftPos+244,topPos+90,48,19,null,
             ignored->editFilter(1,true)));
         private final IconButton mode=button(110,114,182,ConduitMenu.PRECISION_MODE,null);
         private final IconButton smaller=button(183,GHOST_Y,18,ConduitMenu.AMOUNT_DOWN,ConduitIcons.Icon.MINUS);
@@ -711,9 +800,9 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         void refresh(String where){
             boolean available=menu.precisionAvailable();
             open.visible=available;
-            takeFilter.setWidth(available?69:102);
-            sendFilter.setX(leftPos+(available?155:190));
-            sendFilter.setWidth(available?69:102);
+            takeFilter.setWidth(available?80:102);
+            sendFilter.setX(leftPos+(available?162:190));
+            sendFilter.setWidth(available?80:102);
             var settings=menu.port().precision();
             boolean enabled=available&&settings.mode()!=Mode.OFF;
             boolean ratio=settings.mode()==Mode.RECIPE_RATIO;
