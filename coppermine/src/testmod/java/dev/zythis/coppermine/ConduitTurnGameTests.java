@@ -19,7 +19,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import static dev.zythis.coppermine.ConduitDomain.ITEM;
 
-/** Trial service for fitted stages (#638), and the routes kept between pulls. Production leaves stages off. */
+/** The spread trial for fitted stages (#638), the production setting, and the routes kept between pulls. */
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class ConduitTurnGameTests {
@@ -27,7 +27,7 @@ public final class ConduitTurnGameTests {
     private static final Direction IN = Direction.WEST, OUT = Direction.SOUTH;
 
     @BeforeBatch(batch = TURNS) public static void enable(ServerLevel level) { ConduitSchedule.stages = ConduitSchedule.Stages.SPREAD; }
-    @AfterBatch(batch = TURNS) public static void disable(ServerLevel level) { ConduitSchedule.stages = ConduitSchedule.Stages.OFF; }
+    @AfterBatch(batch = TURNS) public static void disable(ServerLevel level) { ConduitSchedule.stages = ConduitSchedule.Stages.TOGETHER; }
 
     private record Line(CopperlineConduitEntity node, CopperlineConduitEntity end, ConduitTestEndpoint source,
                         ConduitTestEndpoint near, ConduitTestEndpoint far) {
@@ -218,12 +218,57 @@ public final class ConduitTurnGameTests {
     }
 
     @GameTest(template = "test_room", batch = ROUTES)
-    public static void fittedStagesAreInertByDefault(GameTestHelper h) {
+    public static void fittedStagesEnlargeTheSamePullByDefault(GameTestHelper h) {
         var line = line(h, 1);
         line.fit(0, 4);
         supply(line, 20);
-        for (int t = 0; t < 10; t++) line.tick(h, t);
-        h.assertTrue(ConduitSchedule.stages == ConduitSchedule.Stages.OFF && iron(line.near) == 128, "production rate changed");
+        for (int t = 0; t < 10; t++) {
+            line.tick(h, t);
+            h.assertTrue(iron(line.near) == (t / 5 + 1) * 320, "tick " + t + " delivered " + iron(line.near));
+        }
+        h.assertTrue(ConduitSchedule.stages == ConduitSchedule.Stages.TOGETHER && iron(line.source) == 640, "production setting changed");
+        h.succeed();
+    }
+
+    /** The world's own ticks, with a reload midway. */
+    @GameTest(template = "test_room", batch = ROUTES)
+    public static void fittedStagesWorkInTheRunningWorldAndAfterReload(GameTestHelper h) {
+        var line = line(h, 1);
+        line.fit(0, 4);
+        supply(line, 64);
+        int[] before = new int[1];
+        h.startSequence().thenIdle(10).thenExecute(() -> {
+            h.assertTrue(iron(line.near) == 640, "delivered " + iron(line.near));
+            var pos = line.node.getBlockPos();
+            ConduitPrecisionGameTests.reload(h.getLevel(), pos);
+            before[0] = iron(line.near);
+        }).thenIdle(20).thenExecute(() -> {
+            int moved = iron(line.near) - before[0];
+            h.assertTrue(moved >= 960 && moved <= 1280 && iron(line.near) + iron(line.source) == 64 * 64, "after reload " + moved);
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = ROUTES)
+    public static void fittedStagesKeepRatiosWholeAndPulsesSingle(GameTestHelper h) {
+        var line = line(h, 1);
+        line.fit(0, 4);
+        var rule = line.rule(0);
+        rule.extractFilter.items[0] = new ItemStack(Items.IRON_INGOT);
+        rule.extractFilter.items[1] = new ItemStack(Items.FLINT);
+        for (boolean pulse : new boolean[]{false, true}) {
+            h.assertTrue(rule.precision(new ConduitPrecision(ConduitPrecision.Mode.RECIPE_RATIO, 1, 0, true, pulse,
+                    List.of(8, 1, 1, 1, 1, 1, 1, 1, 1))), "configure");
+            line.configure();
+            for (int i = 0; i < 64; i++) line.near.items.setStackInSlot(i, ItemStack.EMPTY);
+            line.source.items.setStackInSlot(0, new ItemStack(Items.IRON_INGOT, 60));
+            line.source.items.setStackInSlot(1, new ItemStack(Items.FLINT, 64));
+            if (pulse) line.rule(0).order.pending = true;
+            for (int t = 0; t < 100; t++) line.tick(h, t);
+            int orders = total(line.near, Items.FLINT);
+            h.assertTrue(orders == (pulse ? 1 : 7) && iron(line.near) == orders * 8 && iron(line.source) == 60 - orders * 8
+                    && total(line.source, Items.FLINT) == 64 - orders && !line.node.hasPrecisionWork(),
+                    (pulse ? "pulse" : "steady") + " order delivered " + iron(line.near) + "/" + orders);
+        }
         h.succeed();
     }
 

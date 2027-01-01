@@ -76,7 +76,7 @@ final class ConduitSchedule {
                 return moved;
             }
             return switch (port.domain) {
-                case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes);
+                case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes, paid);
                 case FLUID -> ConduitTransfer.fluids(level, node, side, port,
                         Math.min(remaining, port.rate() * ConduitPort.FLUID_INTERVAL), routes);
                 case ENERGY -> ConduitTransfer.energy(level, node, side, port);
@@ -295,8 +295,8 @@ final class ConduitSchedule {
     /** What a fitted extraction stage does. Each is one more 64-item turn per base pull, for its own channel. */
     enum Stages { OFF, TOGETHER, SPREAD }
 
-    /** Fitted stages stay inert until the owner enables them (#638). Only the isolated trials change this. */
-    static Stages stages = Stages.OFF;
+    /** The owner chose larger pulls over faster polling (#638). Only the isolated trials change this. */
+    static Stages stages = Stages.TOGETHER;
 
     /** Refit after a hardware change without rebuilding the live order. Returns whether any channel has a stage. */
     boolean fit(Direction side, ConduitHardware hardware) {
