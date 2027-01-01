@@ -29,9 +29,9 @@ public final class WorkshopGuidance {
 
     static String benefit(VillageBlueprint family, int stage, String branch) {
         if (family == VillageBlueprint.PRESS_HOUSE) {
-            if (stage == 1) return "For Precision Mechanisms, finish II then add Clockmaker.";
-            if (stage == 2) return "Water runs batches. Workshop → Clockmaker after II.";
-            if (stage == 3) return "Feed Copper Sheets straight to the Project Table to craft conduits.";
+            if (stage == 1) return "Turn the crank. Finish II for Precision Mechanisms.";
+            if (stage == 2) return "Water power runs batches. Workshop → Clockmaker after II.";
+            if (stage == 3) return "Use barrels for bulk jobs. Feed a Project Table to craft conduits.";
         }
         return switch (stage) {
             case 1 -> family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE
