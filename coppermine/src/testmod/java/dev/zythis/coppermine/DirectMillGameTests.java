@@ -187,8 +187,8 @@ public final class DirectMillGameTests {
                     var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(1));
                     h.assertTrue(drops.size() == 1 && drops.getFirst().getItem().is(AllBlocks.HAND_CRANK.asItem())
                         && spent.remove(AllBlocks.HAND_CRANK.asItem()) == 1, "expected one returned crank");
-                    if (family == VillageBlueprint.PRESS_HOUSE) {
-                        // A loose crank can land on the Depot and correctly block the first paste.
+                    if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE) {
+                        // A loose crank on the Depot or in the Basin correctly blocks the first paste.
                         var crank = drops.getFirst();
                         crank.setNoPickUpDelay();
                         crank.playerTouch(player);
@@ -280,6 +280,13 @@ public final class DirectMillGameTests {
             return (BarrelBlockEntity) level.getBlockEntity(lot.local(1, 1, depth));
         }
 
+        private boolean drawnHearth;
+
+        void runWithDrawnHearth() {
+            drawnHearth = true;
+            run();
+        }
+
         void direct() {
             original = record.copy();
             if (end >= 3) outlet(first).setItem(20, new ItemStack(Items.DIAMOND, 2));
@@ -290,9 +297,21 @@ public final class DirectMillGameTests {
             var plot = Blueprints.active(ledger());
             h.assertTrue(Blueprints.cells(player, plot).equals(tier(end).oriented(other)), "wrong direct layout");
             // Match the upgraded starter's cold floor for the equal-cost comparison.
-            if ((family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE) && end >= 3)
+            if (!drawnHearth && (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE) && end >= 3)
                 level.setBlockAndUpdate(other.local(family == VillageBlueprint.MIX_HOUSE ? 1 : -1, 0, 2), Blocks.STONE_BRICKS.defaultBlockState());
             WorkshopMillTowerGameTests.extend(h, other, tier(end));
+            if (drawnHearth) {
+                // The shelf quotes a minimum floor. Compare the as-drawn copy with a real cold refit
+                // after checking that refit's full bill and before counting every installed copy part.
+                var heater = SolarThermalContent.HEARTH.get();
+                h.assertTrue(family == VillageBlueprint.MIX_HOUSE && end == 3
+                    && level.getBlockState(first.local(1, 0, 2)).is(Blocks.STONE_BRICKS)
+                    && level.getBlockState(other.local(1, 0, 2)).is(heater)
+                    && !spent.containsKey(heater.asItem()) && spent.values().stream().mapToInt(i -> i).sum() == 120,
+                    "III must keep an old floor and illustrate one Hearth on a clear site");
+                spent.merge(Items.STONE_BRICKS, -1, Integer::sum);
+                spent.put(heater.asItem(), 1);
+            }
             Blueprints.refresh(player, plot);
             h.assertTrue(site().isEmpty() && plot.contains(Blueprints.PAPER), "registered before live drive check");
             if (mill() && end == 5) configureMill(other, 4);

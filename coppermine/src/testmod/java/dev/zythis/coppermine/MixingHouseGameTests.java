@@ -234,7 +234,6 @@ public final class MixingHouseGameTests {
     @GameTest(template = "works_lot", batch = "mixing_house", timeoutTicks = 1500)
     public static void firstBrassKeepsTheColdStarterAndBothPorts(GameTestHelper h) {
         var line = new Line(h, Direction.SOUTH);
-        new MixingHouseSupplies(h).firstMixer();
         var crank = (HandCrankBlockEntity) line.level.getBlockEntity(line.lot.drive(HOUSE));
         line.charge(Items.SAND);
         line.charge(Items.GRAVEL);

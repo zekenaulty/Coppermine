@@ -79,7 +79,7 @@ import production_benchmark as benchmark
 # #965 covers nine native precision cases and a shared-barrel press run.
 # #971 checks four workshop connection and recipe cases.
 # #971 adds six returned commissioning plan cases after Pressing House activation.
-MIN_REQUIRED = 2692
+MIN_REQUIRED = 2694
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

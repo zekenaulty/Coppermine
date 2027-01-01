@@ -26,7 +26,11 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Two III houses. Construction, ingredients and Craft 1 are staged. No brass or preprogrammed ports. */
+/**
+ * Compare heated II and III with the same Press. Construction, ingredients and Craft 1 are staged.
+ * Each Ledger observes two workshops. Use a separate batch from the load and neighboring-lot tests
+ * to stay inside the normal observation budget. No brass or preprogrammed ports.
+ */
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class MixingLedgerGameTests {
@@ -69,6 +73,7 @@ public final class MixingLedgerGameTests {
             ++pastes;
         }
         h.assertTrue(p.getMainHandItem().isEmpty() && setup.ready() && setup.trained(), "incomplete plan");
+        h.assertTrue(pastes == (plan.family() == VillageBlueprint.MIX_HOUSE ? 2 : 7), "wrong connection count");
         var site = CompletedBuilding.find(level, id);
         var plaque = BlockPos.of(record.getLong(BuildingPlaque.KEY));
         p.setPos(Vec3.atBottomCenterOf(plaque.relative(lot.forward().getOpposite())));
@@ -130,16 +135,37 @@ public final class MixingLedgerGameTests {
         owner.closeContainer();
     }
 
-    @GameTest(template = "works_lot", batch = "mixing_orders", timeoutTicks = 1600)
+    @GameTest(template = "works_lot", batch = "mixing_ledger", timeoutTicks = 1600)
     public static void twoMetalsPayForOneLedgerThroughTheFloor(GameTestHelper h) {
+        order(h, 3);
+    }
+
+    @GameTest(template = "works_lot", batch = "mixing_ledger", timeoutTicks = 1600)
+    public static void heatedSecondTierAlreadySuppliesTheSameLedger(GameTestHelper h) {
+        order(h, 2);
+    }
+
+    @GameTest(template = "works_lot", batch = "mixing_ledger", timeoutTicks = 1200)
+    public static void thirdTierPrintShowsHeatButKeepsAnExistingFloor(GameTestHelper h) {
+        new DirectMillGameTests.Build(h, VillageBlueprint.MIX_HOUSE, 3).runWithDrawnHearth();
+    }
+
+    private static void order(GameTestHelper h, int tier) {
         var level = h.getLevel();
         var press = WorkshopLot.of(VillageBlueprint.PRESS_HOUSE, h.absolutePos(new BlockPos(12, 3, 4)), Direction.SOUTH);
         var mix = WorkshopLot.of(VillageBlueprint.MIX_HOUSE, press.local(0, 0, 10), press.forward());
         h.assertFalse(press.bounds().intersects(mix.bounds()), "overlapping lots");
         var pressPlan = WorkshopPlan.of(VillageBlueprint.PRESS_HOUSE, 3, "automatic");
-        var mixPlan = WorkshopPlan.of(VillageBlueprint.MIX_HOUSE, 3, "automatic");
+        var mixPlan = WorkshopPlan.of(VillageBlueprint.MIX_HOUSE, tier, tier == 2 ? "water" : "automatic");
         WorkshopPortsGameTests.fit(h, press, pressPlan);
         WorkshopPortsGameTests.fit(h, mix, mixPlan);
+        var heat = mix.local(1, 0, 2);
+        var hearth = SolarThermalContent.HEARTH.get();
+        if (tier == 2) {
+            h.assertTrue(level.getBlockState(heat).is(Blocks.STONE_BRICKS), "II should start cold");
+            level.setBlockAndUpdate(heat, hearth.defaultBlockState());
+        }
+        h.assertTrue(level.getBlockState(heat).is(hearth), "missing heat");
         var player = VillageBoardGameTests.viewer(level, "MixBuilder");
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         var mixTicket = new CompoundTag();
@@ -204,7 +230,7 @@ public final class MixingLedgerGameTests {
         }).thenWaitUntil(() -> h.assertTrue(table.countItem(target.getItem()) == 1, "no ledger · " + worker.status()
             + " · supply " + WorkshopLink.total(supply) + " brass " + WorkshopLink.total(brass) + " shared "
             + WorkshopLink.total(shared) + " Depot " + depot.getHeldItem() + " sheets " + table.countItem(AllItems.BRASS_SHEET.get())))
-        .thenExecute(() -> LogUtils.getLogger().info("MIX971 ledger tick={}", h.getTick()))
+        .thenExecute(() -> LogUtils.getLogger().info("MIX971 ledger mix_tier={} tick={}", tier, h.getTick()))
         .thenIdle(120).thenExecute(() -> {
             for (var lot : List.of(press, mix)) {
                 var plan = lot == mix ? mixPlan : pressPlan;
@@ -217,6 +243,42 @@ public final class MixingLedgerGameTests {
                 && parts.stream().allMatch(p -> table.countItem(p.getItem()) == 0) && table.countItem(AllItems.BRASS_SHEET.get()) == 0
                 && worker.batches() == 1 && worker.remainingCrafts() == 0 && worker.pendingUnits(target) == 0 && table.countItem(target.getItem()) == 1,
                 "unbalanced paid order");
+            if (tier == 2) refit(h, player, mix);
         }).thenSucceed();
+    }
+
+    // The early connection and the heater are already doing paid work. Account for exactly
+    // the extra 52 parts in a real upgrade and keep the learned job and waiting stock.
+    private static void refit(GameTestHelper h, ServerPlayer player, WorkshopLot lot) {
+        var level = h.getLevel();
+        var family = VillageBlueprint.MIX_HOUSE;
+        var original = WorkshopPlan.anchor(lot, family);
+        var record = VillageCommissions.Villages.in(level).workshopAt(original, family);
+        var site = CompletedBuilding.idOf(record);
+        var outlet = barrel(h, lot, 1, 0);
+        var supply = barrel(h, lot, 1, 4);
+        var heater = level.getBlockEntity(lot.local(1, 0, 2));
+        var link = level.getBlockEntity(lot.local(1, 0, 0));
+        supply.setItem(0, new ItemStack(Items.COPPER_INGOT));
+        player.setPos(Vec3.atBottomCenterOf(lot.local(2, 1, 2)));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
+        var upgrade = WorkshopPlan.of(family, 3, "automatic");
+        var rows = WaterMillPlan.survey(level, lot, upgrade);
+        h.assertTrue(rows.stream().map(CompoundTag.class::cast).filter(r -> r.getString("State").equals("add")).count() == 52
+            && rows.stream().map(CompoundTag.class::cast).noneMatch(r -> r.getString("State").equals("blocked")), "wrong III additions");
+        var menu = MillUpgrade.open(player, original, "automatic");
+        h.assertTrue(menu.hasUUID("Token") && MillUpgrade.choose(player, new MillUpgrade.Choice(menu.getUUID("Token"), -1)),
+            "start III with a connected II");
+        WorkshopMillTowerGameTests.extend(h, lot, upgrade);
+        menu = MillUpgrade.open(player, original, "automatic");
+        h.assertTrue(menu.hasUUID("Token") && MillUpgrade.choose(player, new MillUpgrade.Choice(menu.getUUID("Token"), 21))
+            && record.getInt("Stage") == 3, "finish III with no new connections");
+        var after = WorkshopService.inspect(player, site);
+        h.assertTrue(after != null && after.ready() && after.trained() && after.job.key().equals("brass")
+            && player.getInventory().countItem(VillageBoardContent.BLUEPRINT.get()) == 0
+            && heater != null && level.getBlockEntity(lot.local(1, 0, 2)) == heater
+            && link != null && level.getBlockEntity(lot.local(1, 0, 0)) == link
+            && outlet == barrel(h, lot, 1, 0) && supply == barrel(h, lot, 1, 4)
+            && supply.countItem(Items.COPPER_INGOT) == 1, "refit lost plan, connection, heater or stock");
     }
 }

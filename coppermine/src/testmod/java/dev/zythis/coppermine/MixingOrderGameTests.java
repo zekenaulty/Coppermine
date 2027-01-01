@@ -1,6 +1,7 @@
 package dev.zythis.coppermine;
 
 import com.mojang.logging.LogUtils;
+import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import dev.zythis.coppermine.BuildingSession.Action;
 import dev.zythis.coppermine.MixingHouseGameTests.Line;
@@ -83,6 +84,7 @@ public final class MixingOrderGameTests {
 
     @GameTest(template = "works_lot", batch = "mixing_orders", timeoutTicks = 1500)
     public static void portionWaitsForClayThenRestartsAfterAnIdleBarrel(GameTestHelper h) {
+        new MixingHouseSupplies(h).firstMixer();
         var line = new Line(h, Direction.WEST);
         line.grow(2);
         var shop = new Shop(line, line.register());
@@ -97,6 +99,11 @@ public final class MixingOrderGameTests {
             }).thenIdle(100).thenExecute(() -> {
                 h.assertTrue(line.basin.isEmpty() && goods.isEmpty() && WorkshopLink.total(stock) == 13,
                     "an incomplete portion left the barrel");
+                var setup = shop.view();
+                var bill = MixingOrderGuide.bill(line.lot, setup.job);
+                h.assertTrue(bill.contains("1 × Sand") && bill.contains("1 × Gravel") && bill.contains("1 × Clay Ball")
+                    && bill.contains("2 × Dirt") && bill.contains(line.barrel(true).getBlockPos().toShortString())
+                    && setup.line.shortage(setup.job).contains("1 × Clay Ball"), "wrong cold bill " + bill);
                 stock.setItem(3, new ItemStack(Items.CLAY_BALL, 2));
             }).thenWaitUntil(() -> h.assertTrue(goods.countItem(Items.DIRT) == 4, "waiting for two cold portions"))
             .thenIdle(100).thenExecute(() -> {
@@ -137,6 +144,11 @@ public final class MixingOrderGameTests {
                 h.assertTrue(OreAssayMachineGameTests.count(input, Items.COPPER_INGOT) == 1
                     && OreAssayMachineGameTests.count(input, AllItems.ZINC_INGOT.get()) == 1
                     && line.barrel(true).isEmpty() && line.basin.getOutputInventory().isEmpty(), "cold metals leaked");
+                var setup = shop.view();
+                var bill = MixingOrderGuide.bill(line.lot, setup.job);
+                h.assertTrue(bill.contains("1 × Copper Ingot") && bill.contains("1 × Zinc Ingot")
+                    && bill.contains("2 × Brass Ingot") && setup.order.heat.contains("Kindled")
+                    && MixingOrderGuide.read(setup).supply().contains("Ingredients in Basin"), "wrong hot bill " + bill);
                 var change = new Change(Action.JOB, 0);
                 var reply = WorkshopActions.run(shop.owner(), shop.view(), change, false);
                 h.assertTrue(reply.preview() == null && reply.note().contains("Basin")
@@ -150,6 +162,9 @@ public final class MixingOrderGameTests {
             }).thenWaitUntil(() -> h.assertTrue(OreAssayMachineGameTests.count(line.basin.getOutputInventory(), brass) == 2,
                 "brass did not wait at the blocked exit"))
             .thenIdle(60).thenExecute(() -> {
+                var guide = MixingOrderGuide.read(shop.view());
+                h.assertTrue(guide.exit().contains("street barrel") && guide.supply().contains("Basin output 2")
+                    && shop.view().order.heat.isEmpty(), "exit or heat feedback " + guide);
                 for (int depth : new int[]{1, 3}) {
                     var pipe = level.getBlockEntity(line.lot.local(1, 1, depth));
                     pipe.loadWithComponents(pipe.saveWithFullMetadata(level.registryAccess()), level.registryAccess());
@@ -160,6 +175,8 @@ public final class MixingOrderGameTests {
             .thenIdle(100).thenExecute(() -> {
                 h.assertTrue(line.basin.isEmpty() && line.barrel(true).isEmpty() && goods.countItem(brass) == 2
                     && goods.countItem(Items.STONE) == 64 * (goods.getContainerSize() - 1), "wrong final hot balance");
+                var guide = MixingOrderGuide.read(shop.view());
+                h.assertTrue(guide.exit().isEmpty() && guide.supply().contains("Street barrel 2"), "stale exit fault");
                 shop.change(Action.JOB, 0);
                 h.assertTrue(shop.view().ready() && shop.view().job.key().equals("dirt"), "clean switch failed");
             }).thenSucceed();
@@ -188,7 +205,11 @@ public final class MixingOrderGameTests {
             stock.setItem(0, new ItemStack(Items.SAND));
             stock.setItem(1, new ItemStack(Items.GRAVEL));
             stock.setItem(2, new ItemStack(Items.CLAY_BALL));
-        }).thenWaitUntil(() -> h.assertTrue(goods.countItem(Items.DIRT) == 2 && other.done(), "two independent mixes"))
+        }).thenWaitUntil(() -> {
+            var reason = WorkshopTrial.remaining(other.level, other.lot, other.plan, other.ticket);
+            h.assertTrue(goods.countItem(Items.DIRT) == 2 && reason.isEmpty(), "two independent mixes · hand "
+                + goods.countItem(Items.DIRT) + " routed " + other.barrel(false).countItem(Items.DIRT) + " · " + reason);
+        })
           .thenExecute(() -> {
               other.finish();
               h.assertFalse(first.done(), "borrowed the other lot's receipt");
@@ -247,6 +268,15 @@ public final class MixingOrderGameTests {
             h.assertFalse(WorkshopCommission.current(p, plan, neighbor.view().site)
                 || neighbor.view().line.nodes.getFirst().ready(), "pasted across lots");
             p.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(line.lot.local(0, 1, 2)));
+            // A returned crank can fall into the Basin while removing the hand drive.
+            var input = line.basin.getInputInventory();
+            h.assertTrue(input.insertItem(0, AllBlocks.HAND_CRANK.asStack(), false).isEmpty(), "stage returned crank");
+            var refused = WorkshopActions.run(p, shop.view(), new Change(Action.PASTE, 0), false);
+            h.assertTrue(refused.preview() == null && refused.note().contains("Basin")
+                && !shop.view().line.nodes.getFirst().ready(), "occupied Basin allowed commissioning");
+            var crank = input.extractItem(0, 1, false);
+            h.assertTrue(crank.is(AllBlocks.HAND_CRANK.asItem()) && p.getInventory().add(crank)
+                && p.getInventory().countItem(AllBlocks.HAND_CRANK.asItem()) == 1, "lost the returned crank");
             shop.change(Action.PASTE, 0);
             var halfway = shop.view();
             h.assertTrue(!halfway.trained() && halfway.line.nodes.getFirst().ready() && !arm.extract

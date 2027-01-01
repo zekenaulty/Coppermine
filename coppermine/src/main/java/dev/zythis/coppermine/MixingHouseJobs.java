@@ -37,7 +37,8 @@ final class MixingHouseJobs {
         var feed = face(rear, 2, ingredients, 0, none);
         // Both recipes use one of each. A short barrel keeps the whole next portion.
         feed.settings().precision(new ConduitPrecision(ConduitPrecision.Mode.RECIPE_RATIO, 1, 0, true, false, List.of()));
-        var take = new Target("mix.feed", lot.local(1, 1, 3), "Take one portion from the rear barrel", "Basin",
+        var take = new Target("mix.feed", lot.local(1, 1, 3),
+            key.equals("brass") ? "Rear · 1 Copper Ingot + 1 Zinc Ingot" : "Rear · 1 Sand + 1 Gravel + 1 Clay Ball", "Basin",
             List.of(feed, face(front, 0, none, 2, ingredients)));
         var product = List.of(basinProduct(key));
         var collect = new Target("mix.collect", lot.local(1, 1, 1), "Collect finished batches", "Street barrel",
