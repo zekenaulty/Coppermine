@@ -94,7 +94,7 @@ public final class ArmorBenefitGameTests {
     }
 
     @GameTest(template="test_room",batch="armor_investment")
-    public static void armorLedgerIsSeparateFromAccessoriesPistolsAndTools(GameTestHelper h){
+    public static void accessoriesPassTheOldLimitWithoutChangingPistolsOrTools(GameTestHelper h){
         for(var item:List.of(EquipmentContent.ANKLET.get(),EquipmentContent.LENS.get(),EquipmentContent.HARNESS.get())){
             var gear=new ItemStack(item);
             var data=EquipmentProgress.data(gear);data.putInt("Units",31);EquipmentProgress.write(gear,data);
@@ -102,9 +102,10 @@ public final class ArmorBenefitGameTests {
             var input=new ItemStack(Items.COPPER_INGOT,10);
             var plan=ToolmakingMenu.quote(gear,input,null,true,true,true);
             var out=plan.result();
-            h.assertTrue(plan.materialUse()==1&&EquipmentProgress.units(out)==32&&!EquipmentProgress.data(out).contains("ArmorCredits")
-                &&Metalwork.bonus(out).legacy()==31&&Metalwork.bonus(out).durability()==24
-                &&EquipmentProgress.plan(out,input,true).status()==ToolmakingMenu.AT_MAX,item+" accessory limit");
+            h.assertTrue(plan.materialUse()==8&&EquipmentProgress.units(out)==35&&EquipmentProgress.data(out).getInt("Units")==31
+                &&Metalwork.bonus(out).legacy()==31&&Metalwork.bonus(out).durability()==71
+                &&Metalwork.paid(out,Items.COPPER_INGOT)==4&&EquipmentProgress.plan(out,input,true).materialUse()==3,
+                item+" stopped at the old limit or lost its original credits");
         }
         var offer=new ItemStack(Items.COPPER_BLOCK,64);
         var pistol=ToolmakingMenu.quote(new ItemStack(FlintlockContent.PISTOL.get()),offer,null,true,true,true).result();

@@ -53,7 +53,7 @@ public final class ToolmakingClient {
         private int shownSequence,renderedRevision;
         private boolean shownReady,shownShift;
         // Reserve the two rows of corner shortcuts as well as the tooltip border.
-        private static final int FIREARM_HISTORY_MARGIN=44;
+        private static final int HISTORY_MARGIN=44;
         private Slot historySlot;
         private int historyPage,historyPages;
 
@@ -172,7 +172,7 @@ public final class ToolmakingClient {
         @Override public void setTooltipForNextRenderPass(Tooltip tip,ClientTooltipPositioner position,boolean focused){
             // Native button help can flip above the screen on a 240-high GUI. Keep its side,
             // delay and keyboard behavior, leaving room for the icons in the upper left.
-            if(apply!=null&&tip==apply.getTooltip()&&menu.workpiece().getItem() instanceof EquipmentContent.Armor){
+            if(apply!=null&&tip==apply.getTooltip()&&EquipmentProgress.is(menu.workpiece())){
                 super.setTooltipForNextRenderPass(tip,(w,h,x,y,tw,th)->{
                     var p=position.positionTooltip(w,h,x,y,tw,th);
                     int bottom=Math.max(6,h-th-6);
@@ -320,7 +320,7 @@ public final class ToolmakingClient {
 
         // Apply also requires a valid single preview. A batch may need less room for change.
         private boolean unavailable(boolean bulk){
-            return menu.preview(bulk).isEmpty()||menu.preview().isEmpty()&&menu.workpiece().getItem() instanceof EquipmentContent.Armor;
+            return menu.preview(bulk).isEmpty()||menu.preview().isEmpty()&&EquipmentProgress.is(menu.workpiece());
         }
 
         private List<Component> quoteLines(){
@@ -388,11 +388,11 @@ public final class ToolmakingClient {
                 int room=Math.max(1,Math.max(slotX,width-slotX-16)-16);
                 int rows=0;
                 for(var line:lines)rows+=Math.max(1,font.split(line,room).size());
-                boolean firearm=PistolProgression.is(shown);
-                if((rows+2)*(font.lineHeight+1)+(firearm?FIREARM_HISTORY_MARGIN:12)>height){
+                boolean paged=PistolProgression.is(shown)||shown.getItem() instanceof EquipmentContent.GearItem;
+                if((rows+2)*(font.lineHeight+1)+(paged?HISTORY_MARGIN:12)>height){
                     lines.clear();
                     lines.add(shown.getHoverName());
-                    if(firearm){
+                    if(paged){
                         var starts=new ArrayList<Integer>();
                         EquipmentGuide.history(shown,lines,starts::add);
                         pageHistory(lines,starts,room);
@@ -416,7 +416,7 @@ public final class ToolmakingClient {
         // Only the Equipment history can own the wheel, and only while its pages are visible.
         private void pageHistory(List<Component> lines,List<Integer> starts,int room){
             if(starts.size()<2)return;
-            int available=(height-FIREARM_HISTORY_MARGIN)/(font.lineHeight+1)-(menu.equippedMode()?2:0);
+            int available=(height-HISTORY_MARGIN)/(font.lineHeight+1)-(menu.equippedMode()?2:0);
             int[] rows=new int[lines.size()+1];
             for(int i=0;i<lines.size();i++)rows[i+1]=rows[i]+Math.max(1,font.split(lines.get(i),room).size());
             if(rows[lines.size()]<=available)return;

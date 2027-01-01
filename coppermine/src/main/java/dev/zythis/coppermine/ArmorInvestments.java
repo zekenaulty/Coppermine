@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-/** The per-material credit ledger shared by armor (#740) and both firearms (#899), kept in each item's own progress data.
+/** The per-material credit ledger shared by armor (#740), firearms (#899) and accessories (#954), kept in each item's own progress data.
  * The old Units/MetalBonuses/MetalOffsets ledger (CopperInvestments/MetalBonuses/MetalOffsets on a firearm) stays
  * frozen. Investments (Metals on a firearm) includes every payment.
  * New stat credits are runs of zero-based payment positions [start,end) per material. A core-only
