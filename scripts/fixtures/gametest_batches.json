@@ -179,6 +179,7 @@
   "wilds_search_shutdown:0": 1,
   "wilds_search_stale_unload:0": 1,
   "workshop_basin:0": 2,
+  "workshop_commission:0": 10,
   "workshop_connections:0": 4,
   "workshop_directory:0": 4,
   "workshop_drives:0": 33,
