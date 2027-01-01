@@ -114,6 +114,7 @@ final class WorkshopPlanGuide {
             String sign = status.text.substring(0, 1);
             mc.font.drawInBatch(sign, -mc.font.width(sign) / 2f, -4, c, false, pose.last().pose(),
                 buffers, Font.DisplayMode.SEE_THROUGH, 0xd0102832, LightTexture.FULL_BRIGHT);
+            buffers.endLastBatch();
             pose.popPose();
         }
         pose.popPose();
@@ -125,22 +126,23 @@ final class WorkshopPlanGuide {
         var plan = held(mc);
         if (plan == null) return false;
         var row = focus(mc, plan);
-        int width = Math.min(g.guiWidth() - 12, 328);
-        int left = (g.guiWidth() - width) / 2;
+        // Leave room at the right for the pack's minimap, even at 320×240.
+        int width = Math.min(g.guiWidth() - 92, 328);
+        int left = Math.min((g.guiWidth() - width) / 2, g.guiWidth() - width - 86);
         int top = Math.min(g.guiHeight() / 2 - 55, 94);
-        g.fill(left, top, left + width, top + 47, 0xe0102832);
+        g.fill(left, top, left + width, top + 48, 0xe0102832);
         String heading = plan.getString("Family") + " " + plan.getInt("Stage") + " · " +
             plan.getInt("Configured") + "/" + plan.getInt("Total") + " · " + plan.getString("Job");
         String route = row == null ? plan.getString("Next") :
             state(row) + " · " + row.getString("Purpose") + " → " + row.getString("Destination");
-        String next = "Shift · outstanding   Use in air · service";
+        String next = "Shift · pending   Use in air · Service";
         if (row != null) {
             var pos = BlockPos.of(row.getLong("Pos"));
             boolean aimed = mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK
                 && pos.equals(hit.getBlockPos());
-            String action = locator != null ? "Marker only · Return to Service"
-                : aimed && row.getBoolean("CanPaste") ? "Use here · Shift for pending"
-                : "Use in air · Service · Shift for pending";
+            String action = locator != null ? "Marker · Back to Service"
+                : aimed && row.getBoolean("CanPaste") ? "Use here · Shift pending"
+                : "Use in air · Shift pending";
             next = pos.toShortString() + " · " + action;
         }
         StationUi.line(g, mc.font, Component.literal(heading), left + 6, top + 4, width - 12, StationUi.PANEL_TEXT);

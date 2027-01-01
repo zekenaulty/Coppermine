@@ -35,9 +35,9 @@ final class WorkshopServiceScreen extends Screen {
         this.ticket = ticket;
         service = ticket.getCompound("Service");
         confirm = service.getBoolean("Confirm");
-        overview = ticket.getBoolean("Board") || service.getBoolean("CanBack");
+        overview = service.getBoolean("CanBack");
         // Filing consumes the held plan. Its access token cannot authorize another action.
-        filed = service.contains("CanBack") && !overview && service.getBoolean("Commissioned");
+        filed = !overview && service.getBoolean("Commissioned") && !service.getBoolean("CanReissue");
         view = !confirm && !service.getBoolean("Commissioned") && !rows(View.TARGETS).isEmpty()
             ? View.TARGETS : View.LINE;
         row = first(view);
@@ -104,7 +104,8 @@ final class WorkshopServiceScreen extends Screen {
             return;
         }
         if (filed) {
-            describe("Plan filed", "Use the plaque empty-handed. Open Service to choose a job or repair a connection.");
+            describe("Plan filed", service.getString("Next"),
+                service.getBoolean("Installed") ? "Use the plaque empty-handed. Open Service to choose a job or repair a connection." : "");
             button("Close", 246, 204, 56, this::onClose);
             return;
         }
@@ -116,7 +117,7 @@ final class WorkshopServiceScreen extends Screen {
         }
         if (view == View.LINE) {
             String physical = service.getBoolean("Structural") ? "Built" : "Check structure";
-            String line = service.getBoolean("Blocked") ? "Blocked" : service.getBoolean("Delivering") ? "Delivering" : "No delivery observed";
+            String line = service.getBoolean("Blocked") ? "Blocked" : service.getBoolean("Delivering") ? "Delivery observed" : "No delivery observed";
             describe(physical + " · " + line, service.getString("Fault"), service.getString("Next"),
                 service.getBoolean("Commissioned") ? "Setup recorded. Inspect connections or repair an individual face."
                     : "Paste one connection at a time. Use Connections for covered conduits.",
@@ -174,8 +175,9 @@ final class WorkshopServiceScreen extends Screen {
         line(g, service.getString("Family") + " · Tier " + service.getInt("Stage"), 12, 11, 209, StationUi.PANEL_TEXT);
         line(g, service.getInt("Configured") + "/" + service.getInt("Total") + " set", 229, 11, 72, StationUi.WARNING);
         line(g, "Job · " + service.getString("Job"), 12, 29, 286, StationUi.INK);
-        String power = service.getBoolean("Powered") ? "Powered" : "Power needed";
-        String stock = service.getBoolean("Stocked") ? "Stocked" : "Check stock";
+        String power = !service.getBoolean("Structural") ? "Check structure"
+            : service.getBoolean("Powered") ? "Powered" : "Power needed";
+        String stock = service.getBoolean("Stocked") ? "Stock detected" : "Check stock";
         line(g, power + " · " + stock, 12, 41, 286, StationUi.MUTED);
         if (filed) line(g, "Commissioning complete", 12, 59, 286, StationUi.INK);
         if (confirm) line(g, detail.size() > LINES ? "Read every page to enable confirmation." : "Check the affected settings before confirming.", 12, 59, 286, StationUi.INK);

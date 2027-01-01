@@ -79,20 +79,20 @@ public final class CopperlineTooltips {
     private static void workshopRoute(ItemStack stack, List<Component> lines) {
         String item = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         String step = switch (item) {
-            case "create:precision_mechanism" -> "Try the optional Clockmaker.";
+            case "create:precision_mechanism" -> "One optional route to this part.";
             case "create:mechanical_arm" -> "Need a Precision Mechanism?";
-            case "coppermine:mechanical_assembly_golem" -> "A Mechanical Arm needs a Precision Mechanism.";
-            case "coppermine:artisan_golem" -> "The Assembly Golem needs a Mechanical Arm.";
+            case "coppermine:mechanical_assembly_golem" -> "Arm → needs Precision Mechanism.";
+            case "coppermine:artisan_golem" -> "Assembly Golem needs an Arm.";
             default -> null;
         };
         if (step == null) return;
-        lines.add(Component.literal("Pressing House II · Clockmaker · Shift").withStyle(ChatFormatting.GOLD));
+        lines.add(Component.literal(Screen.hasShiftDown() ? "Pressing House II" : "Pressing House II · Shift").withStyle(ChatFormatting.GOLD));
         if (!Screen.hasShiftDown()) return;
         lines.add(Component.literal(step).withStyle(ChatFormatting.GRAY));
-        lines.add(Component.literal("Finish II, then open Workshop → Clockmaker.").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.literal("One attempt uses a Golden Sheet and five").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.literal("each of Cogwheel, Large Cogwheel and Iron Nugget.").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.literal("You may get salvage instead.").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.literal("Finish II → Workshop → Clockmaker.").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.literal("Try 1 Golden Sheet and 5 each of").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.literal("both cog sizes and Iron Nuggets.").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.literal("Salvage is possible.").withStyle(ChatFormatting.GRAY));
     }
 
     private static void hint(List<Component> lines,String key){
