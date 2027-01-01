@@ -1,0 +1,254 @@
+[
+  {
+    "file": "1-locked.png",
+    "tick": 924,
+    "gui_scale": 2.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "62a955638b11a7cc77fe3335be8f00b94fdbf1907f07b61b30cdb325aba293dd"
+  },
+  {
+    "file": "1-ledger-before.png",
+    "tick": 2051,
+    "gui_scale": 2.0,
+    "screen": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+    "sha256": "2f9a703952b6d621a951689edaf51521ba6bd7f403ef53289239a9ca69c30465"
+  },
+  {
+    "file": "1-chalk.png",
+    "tick": 2196,
+    "gui_scale": 2.0,
+    "screen": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+    "sha256": "0ea9370f5f7cbb6c370736deccd61d6aa50dfd118213b4e750c1243aca013ec7"
+  },
+  {
+    "file": "1-rim-read.png",
+    "tick": 2310,
+    "gui_scale": 2.0,
+    "screen": null,
+    "sha256": "d36e68454b0c2a373d2f8fa3ee23d9dd098b50c51e2eb1809d7c4fcd9340e6f1"
+  },
+  {
+    "file": "1-ledger-after.png",
+    "tick": 2360,
+    "gui_scale": 2.0,
+    "screen": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+    "sha256": "321f869723a7c26e45192e18966385cdd5b46d6cf1d3a3c4545987f73d6bb3e2"
+  },
+  {
+    "file": "1-dial.png",
+    "tick": 2665,
+    "gui_scale": 2.0,
+    "screen": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+    "sha256": "3e5d00398bc9119351f5bd388d6f5a5920d035be9d8c47be8eb085ba2adc7bcf"
+  },
+  {
+    "file": "1-reading.png",
+    "tick": 2776,
+    "gui_scale": 2.0,
+    "screen": null,
+    "sha256": "4c9cd77a04c783558703b27099cebed4eee04f0e2133927027b855bcf7d90685"
+  },
+  {
+    "file": "2-fresh-lock.png",
+    "tick": 551,
+    "gui_scale": 2.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "e6a5db6f589da9ebd0c2be6eb042b320648733f49f8532131d43bd513085483a"
+  },
+  {
+    "file": "2-fresh-read.png",
+    "tick": 903,
+    "gui_scale": 2.0,
+    "screen": null,
+    "sha256": "b47c4f4b3f7e6739b582eba3f70ff3f28da4ca86227a2e61a290b8439968c221"
+  },
+  {
+    "file": "2-fresh-water-after.png",
+    "tick": 1135,
+    "gui_scale": 2.0,
+    "screen": "dev.zythis.coppermine.client.ProjectTableScreen",
+    "sha256": "058190d2d8962b7e4272db0459ad07f2a9625409946edbbb1322ec35e288bd86"
+  },
+  {
+    "file": "2-ref-neither.png",
+    "tick": 1524,
+    "gui_scale": 2.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "23aa82686dcca39605ae5cd36d8b9362101bcbceef01105a490023e98a507a49"
+  },
+  {
+    "file": "2-ref-mill.png",
+    "tick": 2608,
+    "gui_scale": 2.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "2917357c05f06b51832364a55ba851766686927d055b2f0ce439cb2a462289fd"
+  },
+  {
+    "file": "2-ref-rolls.png",
+    "tick": 666,
+    "gui_scale": 2.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "fb66b8de6e52ee379753b4bc7abfd13f0e10f9e17eadd7bd4f63e1a4423a4c7f"
+  },
+  {
+    "file": "2-ref-both-after.png",
+    "tick": 2996,
+    "gui_scale": 2.0,
+    "screen": "dev.zythis.coppermine.client.ProjectTableScreen",
+    "sha256": "a12fa9f19a82232b7cc253389fb9f89e93c6cfbd6b5241f14d08d47391984654"
+  },
+  {
+    "file": "2-ref-reverse-retry-after.png",
+    "tick": 1443,
+    "gui_scale": 2.0,
+    "screen": "dev.zythis.coppermine.client.ProjectTableScreen",
+    "sha256": "f999e5d3f67123f187dcfd0a0ece5e4ff01e72136846a313c439e7004aa5c671"
+  },
+  {
+    "file": "2-sheet-note.png",
+    "tick": 3316,
+    "gui_scale": 2.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "118ac4ccc942fe3216f485f7d909b7c587f45b184ae8606d1630e51ba242fb3e"
+  },
+  {
+    "file": "2-sheet-denied.png",
+    "tick": 3388,
+    "gui_scale": 2.0,
+    "screen": null,
+    "sha256": "151b00560a9d69c72d78f1f13d78436e920a8cac218845e31efd018002a9d084"
+  },
+  {
+    "file": "2-sheet-retry.png",
+    "tick": 4204,
+    "gui_scale": 2.0,
+    "screen": null,
+    "sha256": "80751665531f76882a1aa95f380772588a80a7d38d60772d431615121b9c71f7"
+  },
+  {
+    "file": "2-kiln-lock.png",
+    "tick": 1730,
+    "gui_scale": 2.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "02bf5f34c9981b620c6a685e1be48da7e89580f1256f072c4c456438559c129b"
+  },
+  {
+    "file": "2-kiln-transfer.png",
+    "tick": 2552,
+    "gui_scale": 2.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "9b6feb45889d857ae844399f0f82e6f96f361ce1aa150943528217137c39d2ad"
+  },
+  {
+    "file": "2-expert-conduit.png",
+    "tick": 3212,
+    "gui_scale": 2.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "e934d9b6e46c67321cbb7e62631ea3c4159059c658409dafed9751025129b3c3"
+  },
+  {
+    "file": "2-extreme-drill.png",
+    "tick": 3548,
+    "gui_scale": 2.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "69661f7dad4fd5cf416d6c8f8f303a33bafaeb49e7e92d848de6526fcb7b6ce3"
+  },
+  {
+    "file": "2-easy-drill.png",
+    "tick": 3881,
+    "gui_scale": 2.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "7fe5798937cbb805119320496474bfd63a2b8ba080d7f4d0c82b50d25c3a48ff"
+  },
+  {
+    "file": "3-kiln-retry-after.png",
+    "tick": 4588,
+    "gui_scale": 3.0,
+    "screen": "dev.zythis.coppermine.client.ProjectTableScreen",
+    "sha256": "64c8681be99e7f2715120f7ec9f4764d62719e3d48c29be0120e1530dd851120"
+  },
+  {
+    "file": "3-small-water.png",
+    "tick": 569,
+    "gui_scale": 3.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "9eb2a92c6abed9aca2f1040ea3fe00e7186a4d88e5767bafaada9dd1b440c7a5"
+  },
+  {
+    "file": "3-small-fans-tip.png",
+    "tick": 1402,
+    "gui_scale": 3.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "d9f483fcdd4df9f27a8b6095679881c197cc11cb9c5912974e844f77cbbcd6e5"
+  },
+  {
+    "file": "3-small-expert-drill.png",
+    "tick": 1958,
+    "gui_scale": 3.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "d8444e1732759aea1f7e598bbc56f91bb045ec3e29f5739755692c6371148278"
+  },
+  {
+    "file": "3-small-sheet.png",
+    "tick": 1637,
+    "gui_scale": 3.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "23c7e6cfdcedaeecccb0c55b6f64c8f8e34f30a3d528ce076f108a671654ab2d"
+  },
+  {
+    "file": "4-final-lock.png",
+    "tick": 649,
+    "gui_scale": 3.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "0453ca0a176157881278c54d2380152fdad7ae1faa7ae78b80c9d226d34602bd"
+  },
+  {
+    "file": "4-final-read.png",
+    "tick": 1671,
+    "gui_scale": 3.0,
+    "screen": null,
+    "sha256": "48b9d45591cce4fd8998d54ed449a6877b948980ecea29f2c20787f887b443aa"
+  },
+  {
+    "file": "4-final-move-after.png",
+    "tick": 1942,
+    "gui_scale": 3.0,
+    "screen": "dev.zythis.coppermine.client.ProjectTableScreen",
+    "sha256": "39ed9ef10566cda57007c0dfc14b725d1a07b96a91f29066cbb50e7909f997e4"
+  },
+  {
+    "file": "4-final-heater-panel.png",
+    "tick": 1015,
+    "gui_scale": 3.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "f4d64e9a21b26da5ae4eb13ebd1b16d95a9e82173fd82ce63354a762fc908caf"
+  },
+  {
+    "file": "4-final-heater-tip.png",
+    "tick": 976,
+    "gui_scale": 3.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "2afe869f354a262a0819f441ee6176a18a3f034fe810f77ed8c5deaea4319906"
+  },
+  {
+    "file": "4-final-gearbox.png",
+    "tick": 1227,
+    "gui_scale": 3.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "2d7a69126d595f1efa7b34d53892c41f45e16a5d6c537a7f09ff3efdaa04b072"
+  },
+  {
+    "file": "4-final-refinery-tip.png",
+    "tick": 1489,
+    "gui_scale": 3.0,
+    "screen": "mezz.jei.gui.recipes.RecipesGui",
+    "sha256": "7824c7eb841eebc31505fa29e8f772b91a3b329300d3274847c37977685c5ae3"
+  },
+  {
+    "file": "4-final-dial.png",
+    "tick": 2481,
+    "gui_scale": 3.0,
+    "screen": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+    "sha256": "fa80a8be61f13513c2833bae8bddaefa9e2c4ed12b4376fb65eada0ca970ce1b"
+  }
+]

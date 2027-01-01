@@ -1,0 +1,1854 @@
+[
+  {
+    "build": 1,
+    "label": "water-start",
+    "values": {
+      "hydraulics/geared_line": [
+        "Test failed"
+      ],
+      "hydraulics/first_turn": [
+        "Test failed"
+      ],
+      "hydraulics/gear_train": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 1,
+    "label": "stress",
+    "values": [
+      [
+        "data get block 9 85 4 Speed",
+        [
+          "9, 85, 4 has the following block data: 256.0f"
+        ]
+      ],
+      [
+        "data get entity @s Inventory",
+        [
+          "Dev has the following entity data: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 1b, id: \"minecraft:paper\"}, {count: 2, Slot: 2b, id: \"create:shaft\"}, {count: 1, Slot: 3b, id: \"create:andesite_casing\"}, {count: 1, Slot: 4b, id: \"create:gearbox\"}, {count: 4, Slot: 5b, id: \"create:water_wheel\"}, {count: 1, Slot: 6b, id: \"coppermine:five_stage_gear_train\"}, {count: 1, Slot: 7b, id: \"coppermine:compact_water_mill\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [id omitted]}}, id: \"coppermine:work_belt\"}]"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 1,
+    "label": "refused",
+    "values": [
+      {
+        "menu_slot": 0,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 1,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 2,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 3,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 4,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 5,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 6,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 7,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 8,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 9,
+        "item": "",
+        "count": 0
+      }
+    ]
+  },
+  {
+    "build": 1,
+    "label": "rim",
+    "values": {
+      "hydraulics/first_turn": [
+        "Test passed, count: 1"
+      ],
+      "hydraulics/geared_line": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 1,
+    "label": "reading",
+    "values": {
+      "hydraulics/geared_line": [
+        "Test passed, count: 1"
+      ],
+      "hydraulics/gear_train": [
+        "Test passed, count: 1"
+      ],
+      "hydraulics/heavy_line": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 1,
+    "label": "unchanged-after-direct",
+    "values": [
+      {
+        "menu_slot": 0,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 1,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 2,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 3,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 4,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 5,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 6,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 7,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 8,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 9,
+        "item": "",
+        "count": 0
+      }
+    ]
+  },
+  {
+    "build": 2,
+    "label": "water-retry",
+    "values": {
+      "state": "enabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:compact_water_mill"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "water-retry",
+    "values": [
+      {
+        "menu_slot": 0,
+        "item": "coppermine:compact_water_mill",
+        "count": 1
+      },
+      {
+        "menu_slot": 1,
+        "item": "create:shaft",
+        "count": 1
+      },
+      {
+        "menu_slot": 2,
+        "item": "create:water_wheel",
+        "count": 1
+      },
+      {
+        "menu_slot": 3,
+        "item": "create:shaft",
+        "count": 1
+      },
+      {
+        "menu_slot": 4,
+        "item": "create:water_wheel",
+        "count": 1
+      },
+      {
+        "menu_slot": 5,
+        "item": "coppermine:five_stage_gear_train",
+        "count": 1
+      },
+      {
+        "menu_slot": 6,
+        "item": "create:water_wheel",
+        "count": 1
+      },
+      {
+        "menu_slot": 7,
+        "item": "create:andesite_casing",
+        "count": 1
+      },
+      {
+        "menu_slot": 8,
+        "item": "create:water_wheel",
+        "count": 1
+      },
+      {
+        "menu_slot": 9,
+        "item": "create:gearbox",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "build": 2,
+    "label": "water-paid-grid",
+    "values": [
+      [
+        "data get block 12 85 6 Items",
+        [
+          "12, 85, 6 has the following block data: [{count: 1, Slot: 0b, id: \"create:shaft\"}, {count: 1, Slot: 1b, id: \"create:water_wheel\"}, {count: 1, Slot: 2b, id: \"create:shaft\"}, {count: 1, Slot: 3b, id: \"create:water_wheel\"}, {count: 1, Slot: 4b, id: \"coppermine:five_stage_gear_train\"}, {count: 1, Slot: 5b, id: \"create:water_wheel\"}, {count: 1, Slot: 6b, id: \"create:andesite_casing\"}, {count: 1, Slot: 7b, id: \"create:water_wheel\"}, {count: 1, Slot: 8b, id: \"create:gearbox\"}]"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "fresh-lock",
+    "values": {
+      "state": "disabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:compact_water_mill"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "fresh-refused",
+    "values": [
+      {
+        "menu_slot": 0,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 1,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 2,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 3,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 4,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 5,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 6,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 7,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 8,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 9,
+        "item": "",
+        "count": 0
+      }
+    ]
+  },
+  {
+    "build": 2,
+    "label": "fresh-reading",
+    "values": {
+      "hydraulics/geared_line": [
+        "Test passed, count: 1"
+      ],
+      "hydraulics/gear_train": [
+        "Test passed, count: 1"
+      ],
+      "hydraulics/heavy_line": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "fresh-water",
+    "values": {
+      "state": "enabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:compact_water_mill"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "fresh-water",
+    "values": [
+      {
+        "menu_slot": 0,
+        "item": "coppermine:compact_water_mill",
+        "count": 1
+      },
+      {
+        "menu_slot": 1,
+        "item": "create:shaft",
+        "count": 1
+      },
+      {
+        "menu_slot": 2,
+        "item": "create:water_wheel",
+        "count": 1
+      },
+      {
+        "menu_slot": 3,
+        "item": "create:shaft",
+        "count": 1
+      },
+      {
+        "menu_slot": 4,
+        "item": "create:water_wheel",
+        "count": 1
+      },
+      {
+        "menu_slot": 5,
+        "item": "coppermine:five_stage_gear_train",
+        "count": 1
+      },
+      {
+        "menu_slot": 6,
+        "item": "create:water_wheel",
+        "count": 1
+      },
+      {
+        "menu_slot": 7,
+        "item": "create:andesite_casing",
+        "count": 1
+      },
+      {
+        "menu_slot": 8,
+        "item": "create:water_wheel",
+        "count": 1
+      },
+      {
+        "menu_slot": 9,
+        "item": "create:gearbox",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "build": 2,
+    "label": "fresh-grid",
+    "values": [
+      [
+        "data get block 12 85 6 Items",
+        [
+          "12, 85, 6 has the following block data: [{count: 1, Slot: 0b, id: \"create:shaft\"}, {count: 1, Slot: 1b, id: \"create:water_wheel\"}, {count: 1, Slot: 2b, id: \"create:shaft\"}, {count: 1, Slot: 3b, id: \"create:water_wheel\"}, {count: 1, Slot: 4b, id: \"coppermine:five_stage_gear_train\"}, {count: 1, Slot: 5b, id: \"create:water_wheel\"}, {count: 1, Slot: 6b, id: \"create:andesite_casing\"}, {count: 1, Slot: 7b, id: \"create:water_wheel\"}, {count: 1, Slot: 8b, id: \"create:gearbox\"}]"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "ref-start",
+    "values": {
+      "quarry/mill_trial": [
+        "Test failed"
+      ],
+      "quarry/roll_trial": [
+        "Test failed"
+      ],
+      "quarry/crusher_grit": [
+        "Test failed"
+      ],
+      "quarry/quarry_fines": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "mechanical",
+    "values": [
+      [
+        "data get block 7 86 2 Speed",
+        [
+          "7, 86, 2 has the following block data: 16.0f"
+        ]
+      ],
+      [
+        "data get block 17 86 2 Speed",
+        [
+          "17, 86, 2 has the following block data: -16.0f"
+        ]
+      ],
+      [
+        "data get block 19 86 2 Speed",
+        [
+          "19, 86, 2 has the following block data: 16.0f"
+        ]
+      ],
+      [
+        "execute if block 18 86 2 create:crushing_wheel_controller[facing=down]",
+        [
+          "Test passed"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "refinery_works-initial",
+    "values": {
+      "mode": "survival",
+      "xp_total": 36,
+      "carried": [
+        [
+          0,
+          "minecraft:paper",
+          1
+        ],
+        [
+          1,
+          "minecraft:sand",
+          1
+        ],
+        [
+          2,
+          "coppermine:cobble_crucible",
+          2
+        ],
+        [
+          3,
+          "coppermine:deepslate_crucible_core",
+          1
+        ],
+        [
+          4,
+          "create:gearbox",
+          1
+        ],
+        [
+          5,
+          "coppermine:paired_roll_crusher",
+          1
+        ],
+        [
+          6,
+          "coppermine:quarry_refinery",
+          1
+        ],
+        [
+          7,
+          "coppermine:refinery_works",
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "ref-neither",
+    "values": {
+      "state": "disabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:refinery_works"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "crush-batch",
+    "values": [
+      [
+        "data get block 17 86 2 NeoForgeData",
+        [
+          "17, 86, 2 has the following block data: {CopperlineQuarryWitness: 1b}"
+        ]
+      ],
+      [
+        "data get block 19 86 2 NeoForgeData",
+        [
+          "19, 86, 2 has the following block data: {CopperlineQuarryWitness: 1b}"
+        ]
+      ],
+      [
+        "data get block 18 85 2 HeldItem",
+        [
+          "18, 85, 2 has the following block data: {PrevPos: 0.5f, Item: {count: 1, id: \"coppermine:iron_fines\"}, Angle: 266, Pos: 0.5f, PrevOffset: 0.07962963f, InSegment: 0, InDirection: 0, Offset: 0.07962963f}"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "mill-only",
+    "values": {
+      "quarry/mill_trial": [
+        "Test passed, count: 1"
+      ],
+      "quarry/roll_trial": [
+        "Test failed"
+      ],
+      "quarry/crusher_grit": [
+        "Test failed"
+      ],
+      "quarry/quarry_fines": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "ref-mill",
+    "values": {
+      "state": "disabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:refinery_works"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "both",
+    "values": {
+      "quarry/mill_trial": [
+        "Test passed, count: 1"
+      ],
+      "quarry/roll_trial": [
+        "Test passed, count: 1"
+      ],
+      "quarry/crusher_grit": [
+        "Test failed"
+      ],
+      "quarry/quarry_fines": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "ref-both",
+    "values": {
+      "state": "enabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:refinery_works"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "ref-both",
+    "values": [
+      {
+        "menu_slot": 0,
+        "item": "coppermine:refinery_works",
+        "count": 1
+      },
+      {
+        "menu_slot": 1,
+        "item": "coppermine:cobble_crucible",
+        "count": 1
+      },
+      {
+        "menu_slot": 2,
+        "item": "coppermine:deepslate_crucible_core",
+        "count": 1
+      },
+      {
+        "menu_slot": 3,
+        "item": "coppermine:cobble_crucible",
+        "count": 1
+      },
+      {
+        "menu_slot": 4,
+        "item": "create:gearbox",
+        "count": 1
+      },
+      {
+        "menu_slot": 5,
+        "item": "coppermine:paired_roll_crusher",
+        "count": 1
+      },
+      {
+        "menu_slot": 6,
+        "item": "coppermine:quarry_refinery",
+        "count": 1
+      },
+      {
+        "menu_slot": 7,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 8,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 9,
+        "item": "",
+        "count": 0
+      }
+    ]
+  },
+  {
+    "build": 2,
+    "label": "ref-grid",
+    "values": [
+      [
+        "data get block 12 85 6 Items",
+        [
+          "12, 85, 6 has the following block data: [{count: 1, Slot: 0b, id: \"coppermine:cobble_crucible\"}, {count: 1, Slot: 1b, id: \"coppermine:deepslate_crucible_core\"}, {count: 1, Slot: 2b, id: \"coppermine:cobble_crucible\"}, {count: 1, Slot: 3b, id: \"create:gearbox\"}, {count: 1, Slot: 4b, id: \"coppermine:paired_roll_crusher\"}, {count: 1, Slot: 5b, id: \"coppermine:quarry_refinery\"}]"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "mill-output",
+    "values": [
+      [
+        "data get block 7 86 2 NeoForgeData",
+        [
+          "7, 86, 2 has the following block data: {VillageProduction: {Dimension: \"minecraft:overworld\", Stamp: [id omitted], Position: 1924145356886L, grinding: 1L}, CopperlineQuarryWitness: 1b}"
+        ]
+      ],
+      [
+        "data get block 7 86 2 OutputInventory",
+        [
+          "7, 86, 2 has the following block data: {Size: 9, Items: [{count: 1, Slot: 0, id: \"minecraft:gravel\"}]}"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "sheet-start",
+    "values": {
+      "works/pressing": [
+        "Test failed"
+      ],
+      "resonance/pressed": [
+        "Test failed"
+      ],
+      "shop/offer/copper_sheet": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "sheet-note",
+    "values": {
+      "recipe": "",
+      "category": "coppermine:supply_shelf",
+      "outputs": [
+        "create:copper_sheet"
+      ],
+      "bounds": {
+        "x": 235,
+        "y": 91,
+        "width": 170,
+        "height": 110
+      }
+    }
+  },
+  {
+    "build": 2,
+    "label": "denied",
+    "values": [
+      [
+        "coppermine shop buy copper_sheet",
+        [
+          "Press one item in your or a teammate's press, or order it from a golem."
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "placement2",
+    "values": [
+      [
+        "data get block 11 87 1 NeoForgeData",
+        [
+          "11, 87, 1 has the following block data: {CopperlineOperator: [id omitted]}"
+        ]
+      ],
+      [
+        "data get block 11 87 1 Speed",
+        [
+          "11, 87, 1 has the following block data: 16.0f"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "press-result",
+    "values": [
+      [
+        "data get block 11 85 1 HeldItem",
+        [
+          "11, 85, 1 has the following block data: {PrevPos: 0.5f, Item: {count: 1, id: \"create:copper_sheet\"}, Locked: 1b, Angle: 229, Pos: 0.5f, PrevOffset: 0.16203703f, InSegment: 0, InDirection: 4, Offset: 0.16203703f}"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "sheet-actual",
+    "values": {
+      "works/pressing": [
+        "Test passed, count: 1"
+      ],
+      "resonance/pressed": [
+        "Test passed, count: 1"
+      ],
+      "shop/offer/copper_sheet": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "before-order",
+    "values": {
+      "mode": "survival",
+      "xp_total": 84,
+      "carried": [
+        [
+          2,
+          "create:copper_sheet",
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "sheet-buy",
+    "values": [
+      [
+        "coppermine shop buy copper_sheet",
+        [
+          "Received 1 × Copper Sheet for 8 XP. You have 351 XP left."
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "after-order",
+    "values": {
+      "mode": "survival",
+      "xp_total": 76,
+      "carried": [
+        [
+          2,
+          "create:copper_sheet",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "sheet-final",
+    "values": {
+      "works/pressing": [
+        "Test passed, count: 1"
+      ],
+      "shop/offer/copper_sheet": [
+        "Test passed, count: 1"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "ref-start",
+    "values": {
+      "quarry/mill_trial": [
+        "Test failed"
+      ],
+      "quarry/roll_trial": [
+        "Test failed"
+      ],
+      "quarry/crusher_grit": [
+        "Test failed"
+      ],
+      "quarry/quarry_fines": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "mechanical",
+    "values": [
+      [
+        "data get block 7 86 2 Speed",
+        [
+          "7, 86, 2 has the following block data: 16.0f"
+        ]
+      ],
+      [
+        "data get block 17 86 2 Speed",
+        [
+          "17, 86, 2 has the following block data: -16.0f"
+        ]
+      ],
+      [
+        "data get block 19 86 2 Speed",
+        [
+          "19, 86, 2 has the following block data: 16.0f"
+        ]
+      ],
+      [
+        "execute if block 18 86 2 create:crushing_wheel_controller[facing=down]",
+        [
+          "Test passed"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "refinery_works-initial",
+    "values": {
+      "mode": "survival",
+      "xp_total": 0,
+      "carried": [
+        [
+          0,
+          "minecraft:paper",
+          1
+        ],
+        [
+          1,
+          "minecraft:sand",
+          1
+        ],
+        [
+          2,
+          "coppermine:cobble_crucible",
+          2
+        ],
+        [
+          3,
+          "coppermine:deepslate_crucible_core",
+          1
+        ],
+        [
+          4,
+          "create:gearbox",
+          1
+        ],
+        [
+          5,
+          "coppermine:paired_roll_crusher",
+          1
+        ],
+        [
+          6,
+          "coppermine:quarry_refinery",
+          1
+        ],
+        [
+          7,
+          "coppermine:refinery_works",
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "rolls-first-produced",
+    "values": [
+      [
+        "data get block 17 86 2 NeoForgeData",
+        [
+          "17, 86, 2 has the following block data: {CopperlineQuarryWitness: 1b}"
+        ]
+      ],
+      [
+        "data get block 19 86 2 NeoForgeData",
+        [
+          "19, 86, 2 has the following block data: {CopperlineQuarryWitness: 1b}"
+        ]
+      ],
+      [
+        "data get block 18 85 2 HeldItem",
+        [
+          "18, 85, 2 has the following block data: {PrevPos: 0.5f, Item: {count: 1, id: \"coppermine:iron_fines\"}, Angle: 153, Pos: 0.5f, PrevOffset: -0.025f, InSegment: 0, InDirection: 0, Offset: -0.025f}"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "rolls-only",
+    "values": {
+      "quarry/mill_trial": [
+        "Test failed"
+      ],
+      "quarry/roll_trial": [
+        "Test passed, count: 1"
+      ],
+      "quarry/crusher_grit": [
+        "Test failed"
+      ],
+      "quarry/quarry_fines": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "ref-rolls",
+    "values": {
+      "state": "disabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:refinery_works"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "untouched",
+    "values": [
+      [
+        "data get block 12 85 6 Items",
+        [
+          "12, 85, 6 has the following block data: []"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "mill-last",
+    "values": [
+      [
+        "data get block 7 86 2 OutputInventory",
+        [
+          "7, 86, 2 has the following block data: {Size: 9, Items: [{count: 1, Slot: 0, id: \"minecraft:gravel\"}]}"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "both-second",
+    "values": {
+      "quarry/mill_trial": [
+        "Test passed, count: 1"
+      ],
+      "quarry/roll_trial": [
+        "Test passed, count: 1"
+      ],
+      "quarry/crusher_grit": [
+        "Test failed"
+      ],
+      "quarry/quarry_fines": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "ref-reverse-retry",
+    "values": {
+      "state": "enabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:refinery_works"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "ref-reverse-retry",
+    "values": [
+      {
+        "menu_slot": 0,
+        "item": "coppermine:refinery_works",
+        "count": 1
+      },
+      {
+        "menu_slot": 1,
+        "item": "coppermine:cobble_crucible",
+        "count": 1
+      },
+      {
+        "menu_slot": 2,
+        "item": "coppermine:deepslate_crucible_core",
+        "count": 1
+      },
+      {
+        "menu_slot": 3,
+        "item": "coppermine:cobble_crucible",
+        "count": 1
+      },
+      {
+        "menu_slot": 4,
+        "item": "create:gearbox",
+        "count": 1
+      },
+      {
+        "menu_slot": 5,
+        "item": "coppermine:paired_roll_crusher",
+        "count": 1
+      },
+      {
+        "menu_slot": 6,
+        "item": "coppermine:quarry_refinery",
+        "count": 1
+      },
+      {
+        "menu_slot": 7,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 8,
+        "item": "",
+        "count": 0
+      },
+      {
+        "menu_slot": 9,
+        "item": "",
+        "count": 0
+      }
+    ]
+  },
+  {
+    "build": 2,
+    "label": "reverse-grid",
+    "values": [
+      [
+        "data get block 12 85 6 Items",
+        [
+          "12, 85, 6 has the following block data: [{count: 1, Slot: 0b, id: \"coppermine:cobble_crucible\"}, {count: 1, Slot: 1b, id: \"coppermine:deepslate_crucible_core\"}, {count: 1, Slot: 2b, id: \"coppermine:cobble_crucible\"}, {count: 1, Slot: 3b, id: \"create:gearbox\"}, {count: 1, Slot: 4b, id: \"coppermine:paired_roll_crusher\"}, {count: 1, Slot: 5b, id: \"coppermine:quarry_refinery\"}]"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "integrated_kiln-initial",
+    "values": {
+      "mode": "survival",
+      "xp_total": 32,
+      "carried": [
+        [
+          0,
+          "minecraft:paper",
+          1
+        ],
+        [
+          1,
+          "minecraft:chest",
+          3
+        ],
+        [
+          2,
+          "minecraft:hopper",
+          3
+        ],
+        [
+          3,
+          "minecraft:furnace",
+          1
+        ],
+        [
+          4,
+          "minecraft:copper_ingot",
+          2
+        ],
+        [
+          5,
+          "coppermine:integrated_kiln",
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "kiln-before",
+    "values": {
+      "field/kiln": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "kiln-lock",
+    "values": {
+      "state": "disabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:integrated_kiln"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "kiln-after",
+    "values": [
+      [
+        "data get block 9 86 6 NeoForgeData",
+        [
+          "9, 86, 6 has the following block data: {CopperlineOperator: [id omitted]}"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "kiln-earned",
+    "values": {
+      "field/kiln": [
+        "Test passed, count: 1"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "kiln-stone",
+    "values": [
+      [
+        "data get block 9 85 6 Items",
+        [
+          "9, 85, 6 has the following block data: [{count: 1, Slot: 0b, id: \"minecraft:stone\"}]"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "kiln-transfer",
+    "values": {
+      "state": "disabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:integrated_kiln"
+      ]
+    }
+  },
+  {
+    "build": 2,
+    "label": "kiln-grid",
+    "values": [
+      [
+        "data get block 12 85 6 Items",
+        [
+          "12, 85, 6 has the following block data: []"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "switch",
+    "values": [
+      [
+        "coppermine difficulty set expert",
+        [
+          "Queued expert for this world. Recipes and shop stay on normal until the server restarts or you reopen the world. /reload keeps the current profile."
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "mode",
+    "values": "Industry • expert — Specialized production lines and restricted replacements"
+  },
+  {
+    "build": 2,
+    "label": "expert-drill",
+    "values": {
+      "recipe": "",
+      "category": "coppermine:supply_shelf",
+      "outputs": [
+        "create:mechanical_drill"
+      ],
+      "bounds": {
+        "x": 235,
+        "y": 91,
+        "width": 170,
+        "height": 110
+      }
+    }
+  },
+  {
+    "build": 2,
+    "label": "expert-conduit",
+    "values": {
+      "recipe": "",
+      "category": "coppermine:supply_shelf",
+      "outputs": [
+        "coppermine:copperline_conduit"
+      ],
+      "bounds": {
+        "x": 235,
+        "y": 91,
+        "width": 170,
+        "height": 110
+      }
+    }
+  },
+  {
+    "build": 2,
+    "label": "expert-real",
+    "values": [
+      [
+        "coppermine shop buy drill",
+        [
+          "Made on expert · 0/1. Craft personally or use a paid golem order."
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "switch",
+    "values": [
+      [
+        "coppermine difficulty set extreme",
+        [
+          "Queued extreme for this world. Recipes and shop stay on expert until the server restarts or you reopen the world. /reload keeps the current profile."
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "mode",
+    "values": "Industry • extreme — Factory-scale assemblies and volume-based shop access"
+  },
+  {
+    "build": 2,
+    "label": "extreme-drill",
+    "values": {
+      "recipe": "",
+      "category": "coppermine:supply_shelf",
+      "outputs": [
+        "create:mechanical_drill"
+      ],
+      "bounds": {
+        "x": 235,
+        "y": 91,
+        "width": 170,
+        "height": 110
+      }
+    }
+  },
+  {
+    "build": 2,
+    "label": "extreme-real",
+    "values": [
+      [
+        "coppermine shop buy drill",
+        [
+          "Factory only on extreme. Check JEI for production routes."
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "switch",
+    "values": [
+      [
+        "coppermine difficulty set easy",
+        [
+          "Queued easy for this world. Recipes and shop stay on extreme until the server restarts or you reopen the world. /reload keeps the current profile."
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 2,
+    "label": "mode",
+    "values": "Industry • easy — Direct assemblies and replacement parts"
+  },
+  {
+    "build": 2,
+    "label": "easy-drill",
+    "values": {
+      "recipe": "",
+      "category": "coppermine:supply_shelf",
+      "outputs": [
+        "create:mechanical_drill"
+      ],
+      "bounds": {
+        "x": 235,
+        "y": 91,
+        "width": 170,
+        "height": 110
+      }
+    }
+  },
+  {
+    "build": 3,
+    "label": "switch",
+    "values": [
+      [
+        "coppermine difficulty set normal",
+        [
+          "Queued normal for this world. Recipes and shop stay on easy until the server restarts or you reopen the world. /reload keeps the current profile."
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 3,
+    "label": "mode",
+    "values": "Industry • normal — Working machines and an XP shop for proven parts"
+  },
+  {
+    "build": 3,
+    "label": "kiln-after-return",
+    "values": {
+      "field/kiln": [
+        "Test passed, count: 1"
+      ]
+    }
+  },
+  {
+    "build": 3,
+    "label": "integrated_kiln-initial",
+    "values": {
+      "mode": "survival",
+      "xp_total": 48,
+      "carried": [
+        [
+          0,
+          "minecraft:paper",
+          1
+        ],
+        [
+          1,
+          "minecraft:chest",
+          3
+        ],
+        [
+          2,
+          "minecraft:hopper",
+          3
+        ],
+        [
+          3,
+          "minecraft:furnace",
+          1
+        ],
+        [
+          4,
+          "minecraft:copper_ingot",
+          2
+        ],
+        [
+          5,
+          "coppermine:integrated_kiln",
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "build": 3,
+    "label": "kiln-retry",
+    "values": {
+      "state": "enabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:integrated_kiln"
+      ]
+    }
+  },
+  {
+    "build": 3,
+    "label": "kiln-retry",
+    "values": [
+      {
+        "menu_slot": 0,
+        "item": "coppermine:integrated_kiln",
+        "count": 1
+      },
+      {
+        "menu_slot": 1,
+        "item": "minecraft:chest",
+        "count": 1
+      },
+      {
+        "menu_slot": 2,
+        "item": "minecraft:hopper",
+        "count": 1
+      },
+      {
+        "menu_slot": 3,
+        "item": "minecraft:chest",
+        "count": 1
+      },
+      {
+        "menu_slot": 4,
+        "item": "minecraft:hopper",
+        "count": 1
+      },
+      {
+        "menu_slot": 5,
+        "item": "minecraft:furnace",
+        "count": 1
+      },
+      {
+        "menu_slot": 6,
+        "item": "minecraft:hopper",
+        "count": 1
+      },
+      {
+        "menu_slot": 7,
+        "item": "minecraft:copper_ingot",
+        "count": 1
+      },
+      {
+        "menu_slot": 8,
+        "item": "minecraft:chest",
+        "count": 1
+      },
+      {
+        "menu_slot": 9,
+        "item": "minecraft:copper_ingot",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "build": 3,
+    "label": "kiln-paid-grid",
+    "values": [
+      [
+        "data get block 12 85 6 Items",
+        [
+          "12, 85, 6 has the following block data: [{count: 1, Slot: 0b, id: \"minecraft:chest\"}, {count: 1, Slot: 1b, id: \"minecraft:hopper\"}, {count: 1, Slot: 2b, id: \"minecraft:chest\"}, {count: 1, Slot: 3b, id: \"minecraft:hopper\"}, {count: 1, Slot: 4b, id: \"minecraft:furnace\"}, {count: 1, Slot: 5b, id: \"minecraft:hopper\"}, {count: 1, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 7b, id: \"minecraft:chest\"}, {count: 1, Slot: 8b, id: \"minecraft:copper_ingot\"}]"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 3,
+    "label": "ref-start",
+    "values": {
+      "quarry/mill_trial": [
+        "Test failed"
+      ],
+      "quarry/roll_trial": [
+        "Test failed"
+      ],
+      "quarry/crusher_grit": [
+        "Test failed"
+      ],
+      "quarry/quarry_fines": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 3,
+    "label": "mechanical",
+    "values": [
+      [
+        "data get block 7 86 2 Speed",
+        [
+          "7, 86, 2 has the following block data: 16.0f"
+        ]
+      ],
+      [
+        "data get block 17 86 2 Speed",
+        [
+          "17, 86, 2 has the following block data: -16.0f"
+        ]
+      ],
+      [
+        "data get block 19 86 2 Speed",
+        [
+          "19, 86, 2 has the following block data: 16.0f"
+        ]
+      ],
+      [
+        "execute if block 18 86 2 create:crushing_wheel_controller[facing=down]",
+        [
+          "Test passed"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 3,
+    "label": "small-scale",
+    "values": "Industry • normal — Working machines and an XP shop for proven parts"
+  },
+  {
+    "build": 3,
+    "label": "small-water",
+    "values": {
+      "state": "disabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:compact_water_mill"
+      ]
+    }
+  },
+  {
+    "build": 3,
+    "label": "small-heater",
+    "values": {
+      "state": "disabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:electric_kiln_heater"
+      ]
+    }
+  },
+  {
+    "build": 3,
+    "label": "small-works",
+    "values": {
+      "state": "disabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:refinery_works"
+      ]
+    }
+  },
+  {
+    "build": 3,
+    "label": "small-fans",
+    "values": {
+      "state": "disabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:advanced_refinery"
+      ]
+    }
+  },
+  {
+    "build": 3,
+    "label": "small-sheet",
+    "values": {
+      "recipe": "",
+      "category": "coppermine:supply_shelf",
+      "outputs": [
+        "create:copper_sheet"
+      ],
+      "bounds": {
+        "x": 128,
+        "y": 95,
+        "width": 170,
+        "height": 110
+      }
+    }
+  },
+  {
+    "build": 3,
+    "label": "switch",
+    "values": [
+      [
+        "coppermine difficulty set expert",
+        [
+          "Queued expert for this world. Recipes and shop stay on normal until the server restarts or you reopen the world. /reload keeps the current profile."
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 3,
+    "label": "mode",
+    "values": "Industry • expert — Specialized production lines and restricted replacements"
+  },
+  {
+    "build": 3,
+    "label": "small-expert-drill",
+    "values": {
+      "recipe": "",
+      "category": "coppermine:supply_shelf",
+      "outputs": [
+        "create:mechanical_drill"
+      ],
+      "bounds": {
+        "x": 128,
+        "y": 95,
+        "width": 170,
+        "height": 110
+      }
+    }
+  },
+  {
+    "build": 3,
+    "label": "small-gearbox",
+    "values": {
+      "recipe": "",
+      "category": "coppermine:supply_shelf",
+      "outputs": [
+        "coppermine:compound_gearbox"
+      ],
+      "bounds": {
+        "x": 128,
+        "y": 95,
+        "width": 170,
+        "height": 110
+      }
+    }
+  },
+  {
+    "build": 4,
+    "label": "last-profile",
+    "values": "Industry • normal — Working machines and an XP shop for proven parts"
+  },
+  {
+    "build": 4,
+    "label": "last-before",
+    "values": {
+      "hydraulics/first_turn": [
+        "Test failed"
+      ],
+      "hydraulics/geared_line": [
+        "Test failed"
+      ],
+      "hydraulics/gear_train": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 4,
+    "label": "final-lock",
+    "values": {
+      "state": "disabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:compact_water_mill"
+      ]
+    }
+  },
+  {
+    "build": 4,
+    "label": "last-refusal",
+    "values": [
+      [
+        "data get block 12 85 6 Items",
+        [
+          "12, 85, 6 has the following block data: []"
+        ]
+      ]
+    ]
+  },
+  {
+    "build": 4,
+    "label": "final-heater",
+    "values": {
+      "state": "disabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:electric_kiln_heater"
+      ]
+    }
+  },
+  {
+    "build": 4,
+    "label": "final-gearbox",
+    "values": {
+      "recipe": "",
+      "category": "coppermine:supply_shelf",
+      "outputs": [
+        "coppermine:compound_gearbox"
+      ],
+      "bounds": {
+        "x": 128,
+        "y": 95,
+        "width": 170,
+        "height": 110
+      }
+    }
+  },
+  {
+    "build": 4,
+    "label": "final-refinery",
+    "values": {
+      "state": "disabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:refinery_works"
+      ]
+    }
+  },
+  {
+    "build": 4,
+    "label": "last-reading",
+    "values": {
+      "hydraulics/first_turn": [
+        "Test passed, count: 1"
+      ],
+      "hydraulics/geared_line": [
+        "Test passed, count: 1"
+      ],
+      "hydraulics/gear_train": [
+        "Test passed, count: 1"
+      ],
+      "hydraulics/heavy_line": [
+        "Test failed"
+      ]
+    }
+  },
+  {
+    "build": 4,
+    "label": "final-move",
+    "values": {
+      "state": "enabled",
+      "category": "coppermine:integration",
+      "outputs": [
+        "coppermine:compact_water_mill"
+      ]
+    }
+  },
+  {
+    "build": 4,
+    "label": "final-move",
+    "values": [
+      {
+        "menu_slot": 0,
+        "item": "coppermine:compact_water_mill",
+        "count": 1
+      },
+      {
+        "menu_slot": 1,
+        "item": "create:shaft",
+        "count": 1
+      },
+      {
+        "menu_slot": 2,
+        "item": "create:water_wheel",
+        "count": 1
+      },
+      {
+        "menu_slot": 3,
+        "item": "create:shaft",
+        "count": 1
+      },
+      {
+        "menu_slot": 4,
+        "item": "create:water_wheel",
+        "count": 1
+      },
+      {
+        "menu_slot": 5,
+        "item": "coppermine:five_stage_gear_train",
+        "count": 1
+      },
+      {
+        "menu_slot": 6,
+        "item": "create:water_wheel",
+        "count": 1
+      },
+      {
+        "menu_slot": 7,
+        "item": "create:andesite_casing",
+        "count": 1
+      },
+      {
+        "menu_slot": 8,
+        "item": "create:water_wheel",
+        "count": 1
+      },
+      {
+        "menu_slot": 9,
+        "item": "create:gearbox",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "build": 4,
+    "label": "last-grid",
+    "values": [
+      [
+        "data get block 12 85 6 Items",
+        [
+          "12, 85, 6 has the following block data: [{count: 1, Slot: 0b, id: \"create:shaft\"}, {count: 1, Slot: 1b, id: \"create:water_wheel\"}, {count: 1, Slot: 2b, id: \"create:shaft\"}, {count: 1, Slot: 3b, id: \"create:water_wheel\"}, {count: 1, Slot: 4b, id: \"coppermine:five_stage_gear_train\"}, {count: 1, Slot: 5b, id: \"create:water_wheel\"}, {count: 1, Slot: 6b, id: \"create:andesite_casing\"}, {count: 1, Slot: 7b, id: \"create:water_wheel\"}, {count: 1, Slot: 8b, id: \"create:gearbox\"}]"
+        ]
+      ]
+    ]
+  }
+]

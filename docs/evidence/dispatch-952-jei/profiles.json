@@ -1,0 +1,3839 @@
+{
+  "easy": {
+    "plans": {
+      "advanced_compact_water_mill": [
+        "geared_line"
+      ],
+      "advanced_heavy_water_mill": [
+        "heavy_line"
+      ],
+      "advanced_refinery": [
+        "fan_wash",
+        "fan_blast"
+      ],
+      "artisan_golem": [
+        "golemwork"
+      ],
+      "compact_water_mill": [
+        "geared_line"
+      ],
+      "compound_gearbox": [
+        "gear_train"
+      ],
+      "compound_gearbox_2": [
+        "gear_train"
+      ],
+      "compound_gearbox_2_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_3": [
+        "gear_train"
+      ],
+      "compound_gearbox_3_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_4": [
+        "gear_train"
+      ],
+      "compound_gearbox_4_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_5": [
+        "gear_train"
+      ],
+      "compound_gearbox_5_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_5_from_train": [
+        "gear_train"
+      ],
+      "compound_gearbox_6": [
+        "gear_train"
+      ],
+      "compound_gearbox_6_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_6_from_train": [
+        "gear_train"
+      ],
+      "compound_gearbox_from_stage": [
+        "gear_train"
+      ],
+      "concentrated_fuel_generator": [
+        "kiln",
+        "press"
+      ],
+      "concentrated_glowstone_core_generator": [
+        "solar_array"
+      ],
+      "concentrated_solar_generator": [
+        "solar_array"
+      ],
+      "concentrated_solar_hearth": [
+        "solar_array"
+      ],
+      "concentrated_solar_panel": [
+        "solar_array"
+      ],
+      "drive_cog_core": [
+        "heavy_line"
+      ],
+      "electric_kiln_heater": [
+        "kiln",
+        "fan_blast"
+      ],
+      "freight_station": [
+        "return_freight"
+      ],
+      "gardener_golem": [
+        "kiln"
+      ],
+      "heavy_water_mill": [
+        "heavy_line"
+      ],
+      "hydraulic_washing_chamber": [
+        "fan_wash"
+      ],
+      "industrial_battery": [
+        "solar_array"
+      ],
+      "industrial_compact_water_mill": [
+        "geared_line"
+      ],
+      "industrial_foundry": [
+        "kiln"
+      ],
+      "industrial_heavy_water_mill": [
+        "heavy_line"
+      ],
+      "industrial_thermal_cell": [
+        "solar_array"
+      ],
+      "integrated_kiln": [
+        "kiln"
+      ],
+      "kiln_liner": [
+        "kiln"
+      ],
+      "lava_well": [
+        "kiln"
+      ],
+      "master_battery": [
+        "solar_array"
+      ],
+      "master_fuel_generator": [
+        "kiln",
+        "press"
+      ],
+      "master_glowstone_core_generator": [
+        "solar_array"
+      ],
+      "master_solar_generator": [
+        "solar_array"
+      ],
+      "master_solar_hearth": [
+        "solar_array"
+      ],
+      "master_solar_panel": [
+        "solar_array"
+      ],
+      "master_thermal_cell": [
+        "solar_array"
+      ],
+      "milling_column": [
+        "quarry_mill"
+      ],
+      "mixer_golem": [
+        "golemwork"
+      ],
+      "paired_roll_crusher": [
+        "quarry_rolls"
+      ],
+      "press_golem": [
+        "golemwork"
+      ],
+      "quarry_refinery": [
+        "quarry_mill",
+        "quarry_rolls"
+      ],
+      "radiant_fuel_generator": [
+        "kiln",
+        "press"
+      ],
+      "radiant_glowstone_core_generator": [
+        "solar_array"
+      ],
+      "radiant_solar_generator": [
+        "solar_array"
+      ],
+      "radiant_solar_hearth": [
+        "solar_array"
+      ],
+      "radiant_solar_panel": [
+        "solar_array"
+      ],
+      "refinery_works": [
+        "quarry_mill",
+        "quarry_rolls"
+      ],
+      "reinforced_battery": [
+        "solar_array"
+      ],
+      "reinforced_thermal_cell": [
+        "solar_array"
+      ],
+      "survey_compass": [
+        "survey"
+      ],
+      "thermal_exchanger": [
+        "kiln",
+        "fan_blast"
+      ]
+    },
+    "planCounts": {
+      "geared_line": 3,
+      "heavy_line": 4,
+      "fan_wash": 2,
+      "fan_blast": 3,
+      "golemwork": 3,
+      "gear_train": 14,
+      "kiln": 10,
+      "press": 3,
+      "solar_array": 18,
+      "return_freight": 1,
+      "quarry_mill": 3,
+      "quarry_rolls": 3,
+      "survey": 1
+    },
+    "shelfCounts": {
+      "open": 9,
+      "gated": 93
+    },
+    "stock": {
+      "supper": {
+        "kind": "open",
+        "xp": 4,
+        "units": 0,
+        "alternatives": []
+      },
+      "torches": {
+        "kind": "open",
+        "xp": 6,
+        "units": 0,
+        "alternatives": []
+      },
+      "water_bucket": {
+        "kind": "open",
+        "xp": 32,
+        "units": 0,
+        "alternatives": []
+      },
+      "mess_tin": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "fact:field/first_supper"
+        ]
+      },
+      "oak_sapling": {
+        "kind": "open",
+        "xp": 4,
+        "units": 0,
+        "alternatives": []
+      },
+      "wheat_seeds": {
+        "kind": "open",
+        "xp": 2,
+        "units": 0,
+        "alternatives": []
+      },
+      "dirt": {
+        "kind": "open",
+        "xp": 2,
+        "units": 0,
+        "alternatives": []
+      },
+      "bone_meal": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "harvest:2"
+        ]
+      },
+      "flax_seeds": {
+        "kind": "gated",
+        "xp": 8,
+        "units": 0,
+        "alternatives": [
+          "fact:village/garden"
+        ]
+      },
+      "crop_pot": {
+        "kind": "gated",
+        "xp": 40,
+        "units": 0,
+        "alternatives": [
+          "fact:village/garden"
+        ]
+      },
+      "tree_pot": {
+        "kind": "gated",
+        "xp": 48,
+        "units": 0,
+        "alternatives": [
+          "fact:village/garden"
+        ]
+      },
+      "cobble": {
+        "kind": "open",
+        "xp": 24,
+        "units": 0,
+        "alternatives": []
+      },
+      "andesite": {
+        "kind": "open",
+        "xp": 12,
+        "units": 0,
+        "alternatives": []
+      },
+      "deepslate": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "mining:3"
+        ]
+      },
+      "netherrack": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "mining:4",
+          "fact:quarry/fitted_crucible_core"
+        ]
+      },
+      "obsidian": {
+        "kind": "gated",
+        "xp": 40,
+        "units": 0,
+        "alternatives": [
+          "mining:6",
+          "fact:quarry/fitted_crucible_core"
+        ]
+      },
+      "shaft": {
+        "kind": "gated",
+        "xp": 10,
+        "units": 0,
+        "alternatives": [
+          "building:2"
+        ]
+      },
+      "cogwheel": {
+        "kind": "gated",
+        "xp": 10,
+        "units": 0,
+        "alternatives": [
+          "building:2"
+        ]
+      },
+      "large_cogwheel": {
+        "kind": "gated",
+        "xp": 13,
+        "units": 0,
+        "alternatives": [
+          "building:2"
+        ]
+      },
+      "casing": {
+        "kind": "gated",
+        "xp": 15,
+        "units": 0,
+        "alternatives": [
+          "building:3+obtained:create:andesite_casing"
+        ]
+      },
+      "copper_casing": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:copper_casing"
+        ]
+      },
+      "brass_casing": {
+        "kind": "gated",
+        "xp": 20,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:brass_casing"
+        ]
+      },
+      "tool_drive_bearing": {
+        "kind": "gated",
+        "xp": 44,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:tool_drive_bearing"
+        ]
+      },
+      "alloy": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "building:3"
+        ]
+      },
+      "gearbox": {
+        "kind": "gated",
+        "xp": 20,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/geared_line"
+        ]
+      },
+      "compound_gearbox": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox"
+        ]
+      },
+      "compound_gearbox_2": {
+        "kind": "gated",
+        "xp": 44,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox_2"
+        ]
+      },
+      "compound_gearbox_3": {
+        "kind": "gated",
+        "xp": 29,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox_3"
+        ]
+      },
+      "compound_gearbox_4": {
+        "kind": "gated",
+        "xp": 72,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox_4"
+        ]
+      },
+      "compound_gearbox_5": {
+        "kind": "gated",
+        "xp": 43,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox_5"
+        ]
+      },
+      "compound_gearbox_6": {
+        "kind": "gated",
+        "xp": 99,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox_6"
+        ]
+      },
+      "omni_gearbox": {
+        "kind": "gated",
+        "xp": 39,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/geared_line+obtained:coppermine:omni_gearbox"
+        ]
+      },
+      "mill_gear_stage": {
+        "kind": "gated",
+        "xp": 14,
+        "units": 0,
+        "alternatives": [
+          "building:2+obtained:coppermine:mill_gear_stage"
+        ]
+      },
+      "five_stage_gear_train": {
+        "kind": "gated",
+        "xp": 68,
+        "units": 0,
+        "alternatives": [
+          "building:2+obtained:coppermine:five_stage_gear_train"
+        ]
+      },
+      "six_stage_gear_train": {
+        "kind": "gated",
+        "xp": 41,
+        "units": 0,
+        "alternatives": [
+          "building:2+obtained:coppermine:six_stage_gear_train"
+        ]
+      },
+      "fluid_pipe": {
+        "kind": "gated",
+        "xp": 36,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_lava_well"
+        ]
+      },
+      "conduit": {
+        "kind": "gated",
+        "xp": 32,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/solar_kindled+obtained:coppermine:copperline_conduit"
+        ]
+      },
+      "chute": {
+        "kind": "gated",
+        "xp": 45,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/mill_trial"
+        ]
+      },
+      "andesite_funnel": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "building:3"
+        ]
+      },
+      "basin": {
+        "kind": "gated",
+        "xp": 32,
+        "units": 0,
+        "alternatives": [
+          "fact:resonance/pressed"
+        ]
+      },
+      "depot": {
+        "kind": "gated",
+        "xp": 13,
+        "units": 0,
+        "alternatives": [
+          "fact:resonance/pressed"
+        ]
+      },
+      "deepslate_core": {
+        "kind": "gated",
+        "xp": 58,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/fitted_crucible_core"
+        ]
+      },
+      "nether_core": {
+        "kind": "gated",
+        "xp": 71,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/fitted_crucible_core"
+        ]
+      },
+      "obsidian_core": {
+        "kind": "gated",
+        "xp": 116,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/fitted_crucible_core+fact:assay/first_fired_carbon"
+        ]
+      },
+      "survey_cord": {
+        "kind": "gated",
+        "xp": 10,
+        "units": 0,
+        "alternatives": [
+          "fact:field/origin"
+        ]
+      },
+      "fiber_mesh": {
+        "kind": "gated",
+        "xp": 13,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/first_hand_sift"
+        ]
+      },
+      "drawer": {
+        "kind": "gated",
+        "xp": 20,
+        "units": 0,
+        "alternatives": [
+          "building:4"
+        ]
+      },
+      "work_belt": {
+        "kind": "gated",
+        "xp": 39,
+        "units": 0,
+        "alternatives": [
+          "fact:village/canopy"
+        ]
+      },
+      "belt_terminal": {
+        "kind": "gated",
+        "xp": 52,
+        "units": 0,
+        "alternatives": [
+          "fact:village/canopy"
+        ]
+      },
+      "water_wheel": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/first_turn"
+        ]
+      },
+      "large_water_wheel": {
+        "kind": "gated",
+        "xp": 26,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/first_turn"
+        ]
+      },
+      "compact_mill": {
+        "kind": "gated",
+        "xp": 116,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/compact_mill"
+        ]
+      },
+      "heavy_mill": {
+        "kind": "gated",
+        "xp": 160,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/heavy_mill"
+        ]
+      },
+      "advanced_compact_water_mill": {
+        "kind": "gated",
+        "xp": 544,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:advanced_compact_water_mill"
+        ]
+      },
+      "advanced_heavy_water_mill": {
+        "kind": "gated",
+        "xp": 698,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:advanced_heavy_water_mill"
+        ]
+      },
+      "industrial_compact_water_mill": {
+        "kind": "gated",
+        "xp": 2260,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:industrial_compact_water_mill"
+        ]
+      },
+      "industrial_heavy_water_mill": {
+        "kind": "gated",
+        "xp": 2848,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:industrial_heavy_water_mill"
+        ]
+      },
+      "crucible": {
+        "kind": "gated",
+        "xp": 23,
+        "units": 0,
+        "alternatives": [
+          "fact:field/first_lava"
+        ]
+      },
+      "cobble_crucible": {
+        "kind": "gated",
+        "xp": 77,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_cobble_crucible"
+        ]
+      },
+      "lava_well": {
+        "kind": "gated",
+        "xp": 180,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_lava_well"
+        ]
+      },
+      "drill": {
+        "kind": "gated",
+        "xp": 39,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/mill_trial"
+        ]
+      },
+      "saw": {
+        "kind": "gated",
+        "xp": 39,
+        "units": 0,
+        "alternatives": [
+          "harvest:3",
+          "building:4"
+        ]
+      },
+      "crushing_wheels": {
+        "kind": "gated",
+        "xp": 128,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/roll_trial+obtained:create:crushing_wheel"
+        ]
+      },
+      "kiln": {
+        "kind": "gated",
+        "xp": 103,
+        "units": 0,
+        "alternatives": [
+          "fact:integration/made_kiln"
+        ]
+      },
+      "milling_column": {
+        "kind": "gated",
+        "xp": 109,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_column"
+        ]
+      },
+      "washing_chamber": {
+        "kind": "gated",
+        "xp": 128,
+        "units": 0,
+        "alternatives": [
+          "fact:fanworks/made_chamber"
+        ]
+      },
+      "roll_crusher": {
+        "kind": "gated",
+        "xp": 154,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_crusher"
+        ]
+      },
+      "quarry_refinery": {
+        "kind": "gated",
+        "xp": 205,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_refinery"
+        ]
+      },
+      "advanced_refinery": {
+        "kind": "gated",
+        "xp": 717,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_advanced_refinery"
+        ]
+      },
+      "refinery_works": {
+        "kind": "gated",
+        "xp": 308,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_refinery_works"
+        ]
+      },
+      "solar_panel": {
+        "kind": "gated",
+        "xp": 40,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/solar_kindled+obtained:coppermine:solar_thermal_panel"
+        ]
+      },
+      "solar_receiver": {
+        "kind": "gated",
+        "xp": 77,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/solar_kindled+obtained:coppermine:solar_heat_receiver"
+        ]
+      },
+      "thermal_cell": {
+        "kind": "gated",
+        "xp": 90,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_thermal_cell"
+        ]
+      },
+      "thermal_exchanger": {
+        "kind": "gated",
+        "xp": 96,
+        "units": 0,
+        "alternatives": [
+          "fact:fanworks/made_exchanger"
+        ]
+      },
+      "freight_station": {
+        "kind": "gated",
+        "xp": 52,
+        "units": 0,
+        "alternatives": [
+          "fact:integration/made_station"
+        ]
+      },
+      "assembly_golem": {
+        "kind": "gated",
+        "xp": 192,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_assembly_golem"
+        ]
+      },
+      "gardener_golem": {
+        "kind": "gated",
+        "xp": 192,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_gardener_golem"
+        ]
+      },
+      "mixer_golem": {
+        "kind": "gated",
+        "xp": 256,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_mixer_golem"
+        ]
+      },
+      "press_golem": {
+        "kind": "gated",
+        "xp": 256,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_press_golem"
+        ]
+      },
+      "artisan_golem": {
+        "kind": "gated",
+        "xp": 615,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_artisan_golem"
+        ]
+      },
+      "emerald": {
+        "kind": "open",
+        "xp": 52,
+        "units": 0,
+        "alternatives": []
+      },
+      "copper_ingot": {
+        "kind": "gated",
+        "xp": 5,
+        "units": 0,
+        "alternatives": [
+          "obtained:minecraft:copper_ingot"
+        ]
+      },
+      "copper_sheet": {
+        "kind": "gated",
+        "xp": 7,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:copper_sheet+fact:works/pressing",
+          "fact:shop/offer/copper_sheet"
+        ]
+      },
+      "iron_ingot": {
+        "kind": "gated",
+        "xp": 7,
+        "units": 0,
+        "alternatives": [
+          "obtained:minecraft:iron_ingot"
+        ]
+      },
+      "iron_sheet": {
+        "kind": "gated",
+        "xp": 8,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:iron_sheet+fact:works/pressing",
+          "fact:shop/offer/iron_sheet"
+        ]
+      },
+      "zinc_ingot": {
+        "kind": "gated",
+        "xp": 5,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:zinc_ingot"
+        ]
+      },
+      "zinc_sheet": {
+        "kind": "gated",
+        "xp": 7,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:zinc_sheet+fact:works/pressing",
+          "fact:shop/offer/zinc_sheet"
+        ]
+      },
+      "tin_ingot": {
+        "kind": "gated",
+        "xp": 7,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:tin_ingot"
+        ]
+      },
+      "tin_sheet": {
+        "kind": "gated",
+        "xp": 8,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:tin_sheet+fact:works/pressing",
+          "fact:shop/offer/tin_sheet"
+        ]
+      },
+      "bronze_ingot": {
+        "kind": "gated",
+        "xp": 7,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:bronze_ingot"
+        ]
+      },
+      "bronze_sheet": {
+        "kind": "gated",
+        "xp": 8,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:bronze_sheet+fact:works/pressing",
+          "fact:shop/offer/bronze_sheet"
+        ]
+      },
+      "brass_ingot": {
+        "kind": "gated",
+        "xp": 7,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:brass_ingot"
+        ]
+      },
+      "brass_sheet": {
+        "kind": "gated",
+        "xp": 8,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:brass_sheet+fact:works/pressing",
+          "fact:shop/offer/brass_sheet"
+        ]
+      },
+      "gold_ingot": {
+        "kind": "gated",
+        "xp": 20,
+        "units": 0,
+        "alternatives": [
+          "obtained:minecraft:gold_ingot"
+        ]
+      },
+      "gold_sheet": {
+        "kind": "gated",
+        "xp": 24,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:golden_sheet+fact:works/pressing",
+          "fact:shop/offer/gold_sheet"
+        ]
+      },
+      "rose_gold_ingot": {
+        "kind": "gated",
+        "xp": 18,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:rose_gold_ingot"
+        ]
+      },
+      "rose_gold_sheet": {
+        "kind": "gated",
+        "xp": 23,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:rose_gold_sheet+fact:works/pressing",
+          "fact:shop/offer/rose_gold_sheet"
+        ]
+      },
+      "steel_ingot": {
+        "kind": "gated",
+        "xp": 20,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:steel_ingot"
+        ]
+      },
+      "steel_sheet": {
+        "kind": "gated",
+        "xp": 24,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:steel_sheet+fact:works/pressing",
+          "fact:shop/offer/steel_sheet"
+        ]
+      },
+      "netherite_ingot": {
+        "kind": "gated",
+        "xp": 96,
+        "units": 0,
+        "alternatives": [
+          "obtained:minecraft:netherite_ingot"
+        ]
+      },
+      "netherite_sheet": {
+        "kind": "gated",
+        "xp": 120,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:netherite_sheet+fact:works/pressing",
+          "fact:shop/offer/netherite_sheet"
+        ]
+      },
+      "diamond": {
+        "kind": "gated",
+        "xp": 39,
+        "units": 0,
+        "alternatives": [
+          "obtained:minecraft:diamond"
+        ]
+      }
+    }
+  },
+  "normal": {
+    "plans": {
+      "advanced_compact_water_mill": [
+        "geared_line"
+      ],
+      "advanced_heavy_water_mill": [
+        "heavy_line"
+      ],
+      "advanced_refinery": [
+        "fan_wash",
+        "fan_blast"
+      ],
+      "artisan_golem": [
+        "golemwork"
+      ],
+      "compact_water_mill": [
+        "geared_line"
+      ],
+      "compound_gearbox": [
+        "gear_train"
+      ],
+      "compound_gearbox_2": [
+        "gear_train"
+      ],
+      "compound_gearbox_2_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_3": [
+        "gear_train"
+      ],
+      "compound_gearbox_3_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_4": [
+        "gear_train"
+      ],
+      "compound_gearbox_4_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_5": [
+        "gear_train"
+      ],
+      "compound_gearbox_5_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_5_from_train": [
+        "gear_train"
+      ],
+      "compound_gearbox_6": [
+        "gear_train"
+      ],
+      "compound_gearbox_6_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_6_from_train": [
+        "gear_train"
+      ],
+      "compound_gearbox_from_stage": [
+        "gear_train"
+      ],
+      "concentrated_fuel_generator": [
+        "kiln",
+        "press"
+      ],
+      "concentrated_glowstone_core_generator": [
+        "solar_array"
+      ],
+      "concentrated_solar_generator": [
+        "solar_array"
+      ],
+      "concentrated_solar_hearth": [
+        "solar_array"
+      ],
+      "concentrated_solar_panel": [
+        "solar_array"
+      ],
+      "drive_cog_core": [
+        "heavy_line"
+      ],
+      "electric_kiln_heater": [
+        "kiln",
+        "fan_blast"
+      ],
+      "freight_station": [
+        "return_freight"
+      ],
+      "gardener_golem": [
+        "kiln"
+      ],
+      "heavy_water_mill": [
+        "heavy_line"
+      ],
+      "hydraulic_washing_chamber": [
+        "fan_wash"
+      ],
+      "industrial_battery": [
+        "solar_array"
+      ],
+      "industrial_compact_water_mill": [
+        "geared_line"
+      ],
+      "industrial_foundry": [
+        "kiln"
+      ],
+      "industrial_heavy_water_mill": [
+        "heavy_line"
+      ],
+      "industrial_thermal_cell": [
+        "solar_array"
+      ],
+      "integrated_kiln": [
+        "kiln"
+      ],
+      "kiln_liner": [
+        "kiln"
+      ],
+      "lava_well": [
+        "kiln"
+      ],
+      "master_battery": [
+        "solar_array"
+      ],
+      "master_fuel_generator": [
+        "kiln",
+        "press"
+      ],
+      "master_glowstone_core_generator": [
+        "solar_array"
+      ],
+      "master_solar_generator": [
+        "solar_array"
+      ],
+      "master_solar_hearth": [
+        "solar_array"
+      ],
+      "master_solar_panel": [
+        "solar_array"
+      ],
+      "master_thermal_cell": [
+        "solar_array"
+      ],
+      "milling_column": [
+        "quarry_mill"
+      ],
+      "mixer_golem": [
+        "golemwork"
+      ],
+      "paired_roll_crusher": [
+        "quarry_rolls"
+      ],
+      "press_golem": [
+        "golemwork"
+      ],
+      "quarry_refinery": [
+        "quarry_mill",
+        "quarry_rolls"
+      ],
+      "radiant_fuel_generator": [
+        "kiln",
+        "press"
+      ],
+      "radiant_glowstone_core_generator": [
+        "solar_array"
+      ],
+      "radiant_solar_generator": [
+        "solar_array"
+      ],
+      "radiant_solar_hearth": [
+        "solar_array"
+      ],
+      "radiant_solar_panel": [
+        "solar_array"
+      ],
+      "refinery_works": [
+        "quarry_mill",
+        "quarry_rolls"
+      ],
+      "reinforced_battery": [
+        "solar_array"
+      ],
+      "reinforced_thermal_cell": [
+        "solar_array"
+      ],
+      "survey_compass": [
+        "survey"
+      ],
+      "thermal_exchanger": [
+        "kiln",
+        "fan_blast"
+      ]
+    },
+    "planCounts": {
+      "geared_line": 3,
+      "heavy_line": 4,
+      "fan_wash": 2,
+      "fan_blast": 3,
+      "golemwork": 3,
+      "gear_train": 14,
+      "kiln": 10,
+      "press": 3,
+      "solar_array": 18,
+      "return_freight": 1,
+      "quarry_mill": 3,
+      "quarry_rolls": 3,
+      "survey": 1
+    },
+    "shelfCounts": {
+      "open": 9,
+      "gated": 93
+    },
+    "stock": {
+      "supper": {
+        "kind": "open",
+        "xp": 4,
+        "units": 0,
+        "alternatives": []
+      },
+      "torches": {
+        "kind": "open",
+        "xp": 6,
+        "units": 0,
+        "alternatives": []
+      },
+      "water_bucket": {
+        "kind": "open",
+        "xp": 32,
+        "units": 0,
+        "alternatives": []
+      },
+      "mess_tin": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "fact:field/first_supper"
+        ]
+      },
+      "oak_sapling": {
+        "kind": "open",
+        "xp": 4,
+        "units": 0,
+        "alternatives": []
+      },
+      "wheat_seeds": {
+        "kind": "open",
+        "xp": 2,
+        "units": 0,
+        "alternatives": []
+      },
+      "dirt": {
+        "kind": "open",
+        "xp": 2,
+        "units": 0,
+        "alternatives": []
+      },
+      "bone_meal": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "harvest:2"
+        ]
+      },
+      "flax_seeds": {
+        "kind": "gated",
+        "xp": 8,
+        "units": 0,
+        "alternatives": [
+          "fact:village/garden"
+        ]
+      },
+      "crop_pot": {
+        "kind": "gated",
+        "xp": 40,
+        "units": 0,
+        "alternatives": [
+          "fact:village/garden"
+        ]
+      },
+      "tree_pot": {
+        "kind": "gated",
+        "xp": 48,
+        "units": 0,
+        "alternatives": [
+          "fact:village/garden"
+        ]
+      },
+      "cobble": {
+        "kind": "open",
+        "xp": 24,
+        "units": 0,
+        "alternatives": []
+      },
+      "andesite": {
+        "kind": "open",
+        "xp": 12,
+        "units": 0,
+        "alternatives": []
+      },
+      "deepslate": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "mining:3"
+        ]
+      },
+      "netherrack": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "mining:4",
+          "fact:quarry/fitted_crucible_core"
+        ]
+      },
+      "obsidian": {
+        "kind": "gated",
+        "xp": 40,
+        "units": 0,
+        "alternatives": [
+          "mining:6",
+          "fact:quarry/fitted_crucible_core"
+        ]
+      },
+      "shaft": {
+        "kind": "gated",
+        "xp": 12,
+        "units": 0,
+        "alternatives": [
+          "building:2"
+        ]
+      },
+      "cogwheel": {
+        "kind": "gated",
+        "xp": 12,
+        "units": 0,
+        "alternatives": [
+          "building:2"
+        ]
+      },
+      "large_cogwheel": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "building:2"
+        ]
+      },
+      "casing": {
+        "kind": "gated",
+        "xp": 18,
+        "units": 0,
+        "alternatives": [
+          "building:3+obtained:create:andesite_casing"
+        ]
+      },
+      "copper_casing": {
+        "kind": "gated",
+        "xp": 20,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:copper_casing"
+        ]
+      },
+      "brass_casing": {
+        "kind": "gated",
+        "xp": 24,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:brass_casing"
+        ]
+      },
+      "tool_drive_bearing": {
+        "kind": "gated",
+        "xp": 55,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:tool_drive_bearing"
+        ]
+      },
+      "alloy": {
+        "kind": "gated",
+        "xp": 20,
+        "units": 0,
+        "alternatives": [
+          "building:3"
+        ]
+      },
+      "gearbox": {
+        "kind": "gated",
+        "xp": 24,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/geared_line"
+        ]
+      },
+      "compound_gearbox": {
+        "kind": "gated",
+        "xp": 19,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox"
+        ]
+      },
+      "compound_gearbox_2": {
+        "kind": "gated",
+        "xp": 55,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox_2"
+        ]
+      },
+      "compound_gearbox_3": {
+        "kind": "gated",
+        "xp": 36,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox_3"
+        ]
+      },
+      "compound_gearbox_4": {
+        "kind": "gated",
+        "xp": 89,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox_4"
+        ]
+      },
+      "compound_gearbox_5": {
+        "kind": "gated",
+        "xp": 53,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox_5"
+        ]
+      },
+      "compound_gearbox_6": {
+        "kind": "gated",
+        "xp": 123,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox_6"
+        ]
+      },
+      "omni_gearbox": {
+        "kind": "gated",
+        "xp": 48,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/geared_line+obtained:coppermine:omni_gearbox"
+        ]
+      },
+      "mill_gear_stage": {
+        "kind": "gated",
+        "xp": 17,
+        "units": 0,
+        "alternatives": [
+          "building:2+obtained:coppermine:mill_gear_stage"
+        ]
+      },
+      "five_stage_gear_train": {
+        "kind": "gated",
+        "xp": 85,
+        "units": 0,
+        "alternatives": [
+          "building:2+obtained:coppermine:five_stage_gear_train"
+        ]
+      },
+      "six_stage_gear_train": {
+        "kind": "gated",
+        "xp": 51,
+        "units": 0,
+        "alternatives": [
+          "building:2+obtained:coppermine:six_stage_gear_train"
+        ]
+      },
+      "fluid_pipe": {
+        "kind": "gated",
+        "xp": 44,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_lava_well"
+        ]
+      },
+      "conduit": {
+        "kind": "gated",
+        "xp": 56,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/solar_kindled+obtained:coppermine:copperline_conduit"
+        ]
+      },
+      "chute": {
+        "kind": "gated",
+        "xp": 56,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/mill_trial"
+        ]
+      },
+      "andesite_funnel": {
+        "kind": "gated",
+        "xp": 20,
+        "units": 0,
+        "alternatives": [
+          "building:3"
+        ]
+      },
+      "basin": {
+        "kind": "gated",
+        "xp": 40,
+        "units": 0,
+        "alternatives": [
+          "fact:resonance/pressed"
+        ]
+      },
+      "depot": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "fact:resonance/pressed"
+        ]
+      },
+      "deepslate_core": {
+        "kind": "gated",
+        "xp": 72,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/fitted_crucible_core"
+        ]
+      },
+      "nether_core": {
+        "kind": "gated",
+        "xp": 88,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/fitted_crucible_core"
+        ]
+      },
+      "obsidian_core": {
+        "kind": "gated",
+        "xp": 144,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/fitted_crucible_core+fact:assay/first_fired_carbon"
+        ]
+      },
+      "survey_cord": {
+        "kind": "gated",
+        "xp": 12,
+        "units": 0,
+        "alternatives": [
+          "fact:field/origin"
+        ]
+      },
+      "fiber_mesh": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/first_hand_sift"
+        ]
+      },
+      "drawer": {
+        "kind": "gated",
+        "xp": 24,
+        "units": 0,
+        "alternatives": [
+          "building:4"
+        ]
+      },
+      "work_belt": {
+        "kind": "gated",
+        "xp": 48,
+        "units": 0,
+        "alternatives": [
+          "fact:village/canopy"
+        ]
+      },
+      "belt_terminal": {
+        "kind": "gated",
+        "xp": 64,
+        "units": 0,
+        "alternatives": [
+          "fact:village/canopy"
+        ]
+      },
+      "water_wheel": {
+        "kind": "gated",
+        "xp": 20,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/first_turn"
+        ]
+      },
+      "large_water_wheel": {
+        "kind": "gated",
+        "xp": 32,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/first_turn"
+        ]
+      },
+      "compact_mill": {
+        "kind": "gated",
+        "xp": 144,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/compact_mill"
+        ]
+      },
+      "heavy_mill": {
+        "kind": "gated",
+        "xp": 200,
+        "units": 0,
+        "alternatives": [
+          "fact:hydraulics/heavy_mill"
+        ]
+      },
+      "advanced_compact_water_mill": {
+        "kind": "gated",
+        "xp": 680,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:advanced_compact_water_mill"
+        ]
+      },
+      "advanced_heavy_water_mill": {
+        "kind": "gated",
+        "xp": 872,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:advanced_heavy_water_mill"
+        ]
+      },
+      "industrial_compact_water_mill": {
+        "kind": "gated",
+        "xp": 2824,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:industrial_compact_water_mill"
+        ]
+      },
+      "industrial_heavy_water_mill": {
+        "kind": "gated",
+        "xp": 3560,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:industrial_heavy_water_mill"
+        ]
+      },
+      "crucible": {
+        "kind": "gated",
+        "xp": 28,
+        "units": 0,
+        "alternatives": [
+          "fact:field/first_lava"
+        ]
+      },
+      "cobble_crucible": {
+        "kind": "gated",
+        "xp": 96,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_cobble_crucible"
+        ]
+      },
+      "lava_well": {
+        "kind": "gated",
+        "xp": 224,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_lava_well"
+        ]
+      },
+      "drill": {
+        "kind": "gated",
+        "xp": 48,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/mill_trial"
+        ]
+      },
+      "saw": {
+        "kind": "gated",
+        "xp": 48,
+        "units": 0,
+        "alternatives": [
+          "harvest:3",
+          "building:4"
+        ]
+      },
+      "crushing_wheels": {
+        "kind": "gated",
+        "xp": 160,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/roll_trial+obtained:create:crushing_wheel"
+        ]
+      },
+      "kiln": {
+        "kind": "gated",
+        "xp": 128,
+        "units": 0,
+        "alternatives": [
+          "fact:integration/made_kiln"
+        ]
+      },
+      "milling_column": {
+        "kind": "gated",
+        "xp": 136,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_column"
+        ]
+      },
+      "washing_chamber": {
+        "kind": "gated",
+        "xp": 160,
+        "units": 0,
+        "alternatives": [
+          "fact:fanworks/made_chamber"
+        ]
+      },
+      "roll_crusher": {
+        "kind": "gated",
+        "xp": 192,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_crusher"
+        ]
+      },
+      "quarry_refinery": {
+        "kind": "gated",
+        "xp": 256,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_refinery"
+        ]
+      },
+      "advanced_refinery": {
+        "kind": "gated",
+        "xp": 896,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_advanced_refinery"
+        ]
+      },
+      "refinery_works": {
+        "kind": "gated",
+        "xp": 384,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_refinery_works"
+        ]
+      },
+      "solar_panel": {
+        "kind": "gated",
+        "xp": 64,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/solar_kindled+obtained:coppermine:solar_thermal_panel"
+        ]
+      },
+      "solar_receiver": {
+        "kind": "gated",
+        "xp": 96,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/solar_kindled+obtained:coppermine:solar_heat_receiver"
+        ]
+      },
+      "thermal_cell": {
+        "kind": "gated",
+        "xp": 112,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_thermal_cell"
+        ]
+      },
+      "thermal_exchanger": {
+        "kind": "gated",
+        "xp": 120,
+        "units": 0,
+        "alternatives": [
+          "fact:fanworks/made_exchanger"
+        ]
+      },
+      "freight_station": {
+        "kind": "gated",
+        "xp": 64,
+        "units": 0,
+        "alternatives": [
+          "fact:integration/made_station"
+        ]
+      },
+      "assembly_golem": {
+        "kind": "gated",
+        "xp": 240,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_assembly_golem"
+        ]
+      },
+      "gardener_golem": {
+        "kind": "gated",
+        "xp": 240,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_gardener_golem"
+        ]
+      },
+      "mixer_golem": {
+        "kind": "gated",
+        "xp": 320,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_mixer_golem"
+        ]
+      },
+      "press_golem": {
+        "kind": "gated",
+        "xp": 320,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_press_golem"
+        ]
+      },
+      "artisan_golem": {
+        "kind": "gated",
+        "xp": 768,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/made_artisan_golem"
+        ]
+      },
+      "emerald": {
+        "kind": "open",
+        "xp": 64,
+        "units": 0,
+        "alternatives": []
+      },
+      "copper_ingot": {
+        "kind": "gated",
+        "xp": 6,
+        "units": 0,
+        "alternatives": [
+          "obtained:minecraft:copper_ingot"
+        ]
+      },
+      "copper_sheet": {
+        "kind": "gated",
+        "xp": 8,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:copper_sheet+fact:works/pressing",
+          "fact:shop/offer/copper_sheet"
+        ]
+      },
+      "iron_ingot": {
+        "kind": "gated",
+        "xp": 8,
+        "units": 0,
+        "alternatives": [
+          "obtained:minecraft:iron_ingot"
+        ]
+      },
+      "iron_sheet": {
+        "kind": "gated",
+        "xp": 10,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:iron_sheet+fact:works/pressing",
+          "fact:shop/offer/iron_sheet"
+        ]
+      },
+      "zinc_ingot": {
+        "kind": "gated",
+        "xp": 6,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:zinc_ingot"
+        ]
+      },
+      "zinc_sheet": {
+        "kind": "gated",
+        "xp": 8,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:zinc_sheet+fact:works/pressing",
+          "fact:shop/offer/zinc_sheet"
+        ]
+      },
+      "tin_ingot": {
+        "kind": "gated",
+        "xp": 8,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:tin_ingot"
+        ]
+      },
+      "tin_sheet": {
+        "kind": "gated",
+        "xp": 10,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:tin_sheet+fact:works/pressing",
+          "fact:shop/offer/tin_sheet"
+        ]
+      },
+      "bronze_ingot": {
+        "kind": "gated",
+        "xp": 8,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:bronze_ingot"
+        ]
+      },
+      "bronze_sheet": {
+        "kind": "gated",
+        "xp": 10,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:bronze_sheet+fact:works/pressing",
+          "fact:shop/offer/bronze_sheet"
+        ]
+      },
+      "brass_ingot": {
+        "kind": "gated",
+        "xp": 8,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:brass_ingot"
+        ]
+      },
+      "brass_sheet": {
+        "kind": "gated",
+        "xp": 10,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:brass_sheet+fact:works/pressing",
+          "fact:shop/offer/brass_sheet"
+        ]
+      },
+      "gold_ingot": {
+        "kind": "gated",
+        "xp": 24,
+        "units": 0,
+        "alternatives": [
+          "obtained:minecraft:gold_ingot"
+        ]
+      },
+      "gold_sheet": {
+        "kind": "gated",
+        "xp": 30,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:golden_sheet+fact:works/pressing",
+          "fact:shop/offer/gold_sheet"
+        ]
+      },
+      "rose_gold_ingot": {
+        "kind": "gated",
+        "xp": 22,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:rose_gold_ingot"
+        ]
+      },
+      "rose_gold_sheet": {
+        "kind": "gated",
+        "xp": 28,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:rose_gold_sheet+fact:works/pressing",
+          "fact:shop/offer/rose_gold_sheet"
+        ]
+      },
+      "steel_ingot": {
+        "kind": "gated",
+        "xp": 24,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:steel_ingot"
+        ]
+      },
+      "steel_sheet": {
+        "kind": "gated",
+        "xp": 30,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:steel_sheet+fact:works/pressing",
+          "fact:shop/offer/steel_sheet"
+        ]
+      },
+      "netherite_ingot": {
+        "kind": "gated",
+        "xp": 120,
+        "units": 0,
+        "alternatives": [
+          "obtained:minecraft:netherite_ingot"
+        ]
+      },
+      "netherite_sheet": {
+        "kind": "gated",
+        "xp": 150,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:netherite_sheet+fact:works/pressing",
+          "fact:shop/offer/netherite_sheet"
+        ]
+      },
+      "diamond": {
+        "kind": "gated",
+        "xp": 48,
+        "units": 0,
+        "alternatives": [
+          "obtained:minecraft:diamond"
+        ]
+      }
+    }
+  },
+  "expert": {
+    "plans": {
+      "advanced_compact_water_mill": [
+        "geared_line"
+      ],
+      "advanced_heavy_water_mill": [
+        "heavy_line"
+      ],
+      "advanced_refinery": [
+        "fan_wash",
+        "fan_blast"
+      ],
+      "artisan_golem": [
+        "golemwork"
+      ],
+      "compact_water_mill": [
+        "geared_line"
+      ],
+      "compound_gearbox": [
+        "gear_train"
+      ],
+      "compound_gearbox_2": [
+        "gear_train"
+      ],
+      "compound_gearbox_2_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_3": [
+        "gear_train"
+      ],
+      "compound_gearbox_3_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_4": [
+        "gear_train"
+      ],
+      "compound_gearbox_4_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_5": [
+        "gear_train"
+      ],
+      "compound_gearbox_5_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_5_from_train": [
+        "gear_train"
+      ],
+      "compound_gearbox_6": [
+        "gear_train"
+      ],
+      "compound_gearbox_6_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_6_from_train": [
+        "gear_train"
+      ],
+      "compound_gearbox_from_stage": [
+        "gear_train"
+      ],
+      "concentrated_fuel_generator": [
+        "kiln",
+        "press"
+      ],
+      "concentrated_glowstone_core_generator": [
+        "solar_array"
+      ],
+      "concentrated_solar_generator": [
+        "solar_array"
+      ],
+      "concentrated_solar_hearth": [
+        "solar_array"
+      ],
+      "concentrated_solar_panel": [
+        "solar_array"
+      ],
+      "drive_cog_core": [
+        "heavy_line"
+      ],
+      "electric_kiln_heater": [
+        "kiln",
+        "fan_blast"
+      ],
+      "freight_station": [
+        "return_freight"
+      ],
+      "gardener_golem": [
+        "kiln"
+      ],
+      "heavy_water_mill": [
+        "heavy_line"
+      ],
+      "hydraulic_washing_chamber": [
+        "fan_wash"
+      ],
+      "industrial_battery": [
+        "solar_array"
+      ],
+      "industrial_compact_water_mill": [
+        "geared_line"
+      ],
+      "industrial_foundry": [
+        "kiln"
+      ],
+      "industrial_heavy_water_mill": [
+        "heavy_line"
+      ],
+      "industrial_thermal_cell": [
+        "solar_array"
+      ],
+      "integrated_kiln": [
+        "kiln"
+      ],
+      "kiln_liner": [
+        "kiln"
+      ],
+      "lava_well": [
+        "kiln"
+      ],
+      "master_battery": [
+        "solar_array"
+      ],
+      "master_fuel_generator": [
+        "kiln",
+        "press"
+      ],
+      "master_glowstone_core_generator": [
+        "solar_array"
+      ],
+      "master_solar_generator": [
+        "solar_array"
+      ],
+      "master_solar_hearth": [
+        "solar_array"
+      ],
+      "master_solar_panel": [
+        "solar_array"
+      ],
+      "master_thermal_cell": [
+        "solar_array"
+      ],
+      "milling_column": [
+        "quarry_mill"
+      ],
+      "mixer_golem": [
+        "golemwork"
+      ],
+      "paired_roll_crusher": [
+        "quarry_rolls"
+      ],
+      "press_golem": [
+        "golemwork"
+      ],
+      "quarry_refinery": [
+        "quarry_mill",
+        "quarry_rolls"
+      ],
+      "radiant_fuel_generator": [
+        "kiln",
+        "press"
+      ],
+      "radiant_glowstone_core_generator": [
+        "solar_array"
+      ],
+      "radiant_solar_generator": [
+        "solar_array"
+      ],
+      "radiant_solar_hearth": [
+        "solar_array"
+      ],
+      "radiant_solar_panel": [
+        "solar_array"
+      ],
+      "refinery_works": [
+        "quarry_mill",
+        "quarry_rolls"
+      ],
+      "reinforced_battery": [
+        "solar_array"
+      ],
+      "reinforced_thermal_cell": [
+        "solar_array"
+      ],
+      "survey_compass": [
+        "survey"
+      ],
+      "thermal_exchanger": [
+        "kiln",
+        "fan_blast"
+      ]
+    },
+    "planCounts": {
+      "geared_line": 3,
+      "heavy_line": 4,
+      "fan_wash": 2,
+      "fan_blast": 3,
+      "golemwork": 3,
+      "gear_train": 14,
+      "kiln": 10,
+      "press": 3,
+      "solar_array": 18,
+      "return_freight": 1,
+      "quarry_mill": 3,
+      "quarry_rolls": 3,
+      "survey": 1
+    },
+    "shelfCounts": {
+      "open": 9,
+      "gated": 19,
+      "quota": 20,
+      "factory": 54
+    },
+    "stock": {
+      "supper": {
+        "kind": "open",
+        "xp": 4,
+        "units": 0,
+        "alternatives": []
+      },
+      "torches": {
+        "kind": "open",
+        "xp": 6,
+        "units": 0,
+        "alternatives": []
+      },
+      "water_bucket": {
+        "kind": "open",
+        "xp": 32,
+        "units": 0,
+        "alternatives": []
+      },
+      "mess_tin": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "fact:field/first_supper"
+        ]
+      },
+      "oak_sapling": {
+        "kind": "open",
+        "xp": 4,
+        "units": 0,
+        "alternatives": []
+      },
+      "wheat_seeds": {
+        "kind": "open",
+        "xp": 2,
+        "units": 0,
+        "alternatives": []
+      },
+      "dirt": {
+        "kind": "open",
+        "xp": 2,
+        "units": 0,
+        "alternatives": []
+      },
+      "bone_meal": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "harvest:2"
+        ]
+      },
+      "flax_seeds": {
+        "kind": "gated",
+        "xp": 8,
+        "units": 0,
+        "alternatives": [
+          "fact:village/garden"
+        ]
+      },
+      "crop_pot": {
+        "kind": "gated",
+        "xp": 40,
+        "units": 0,
+        "alternatives": [
+          "fact:village/garden"
+        ]
+      },
+      "tree_pot": {
+        "kind": "gated",
+        "xp": 48,
+        "units": 0,
+        "alternatives": [
+          "fact:village/garden"
+        ]
+      },
+      "cobble": {
+        "kind": "open",
+        "xp": 24,
+        "units": 0,
+        "alternatives": []
+      },
+      "andesite": {
+        "kind": "open",
+        "xp": 12,
+        "units": 0,
+        "alternatives": []
+      },
+      "deepslate": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "mining:3"
+        ]
+      },
+      "netherrack": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "mining:4",
+          "fact:quarry/fitted_crucible_core"
+        ]
+      },
+      "obsidian": {
+        "kind": "gated",
+        "xp": 40,
+        "units": 0,
+        "alternatives": [
+          "mining:6",
+          "fact:quarry/fitted_crucible_core"
+        ]
+      },
+      "shaft": {
+        "kind": "quota",
+        "xp": 18,
+        "units": 16,
+        "alternatives": [
+          "building:2"
+        ]
+      },
+      "cogwheel": {
+        "kind": "quota",
+        "xp": 18,
+        "units": 16,
+        "alternatives": [
+          "building:2"
+        ]
+      },
+      "large_cogwheel": {
+        "kind": "quota",
+        "xp": 24,
+        "units": 16,
+        "alternatives": [
+          "building:2"
+        ]
+      },
+      "casing": {
+        "kind": "quota",
+        "xp": 27,
+        "units": 8,
+        "alternatives": [
+          "building:3+obtained:create:andesite_casing"
+        ]
+      },
+      "copper_casing": {
+        "kind": "quota",
+        "xp": 30,
+        "units": 8,
+        "alternatives": [
+          "obtained:create:copper_casing"
+        ]
+      },
+      "brass_casing": {
+        "kind": "quota",
+        "xp": 36,
+        "units": 8,
+        "alternatives": [
+          "obtained:create:brass_casing"
+        ]
+      },
+      "tool_drive_bearing": {
+        "kind": "quota",
+        "xp": 83,
+        "units": 2,
+        "alternatives": [
+          "obtained:coppermine:tool_drive_bearing"
+        ]
+      },
+      "alloy": {
+        "kind": "quota",
+        "xp": 30,
+        "units": 16,
+        "alternatives": [
+          "building:3"
+        ]
+      },
+      "gearbox": {
+        "kind": "quota",
+        "xp": 36,
+        "units": 2,
+        "alternatives": [
+          "fact:hydraulics/geared_line"
+        ]
+      },
+      "compound_gearbox": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "compound_gearbox_2": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "compound_gearbox_3": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "compound_gearbox_4": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "compound_gearbox_5": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "compound_gearbox_6": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "omni_gearbox": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "mill_gear_stage": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "five_stage_gear_train": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "six_stage_gear_train": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "fluid_pipe": {
+        "kind": "quota",
+        "xp": 66,
+        "units": 16,
+        "alternatives": [
+          "fact:quarry/made_lava_well"
+        ]
+      },
+      "conduit": {
+        "kind": "quota",
+        "xp": 102,
+        "units": 64,
+        "alternatives": [
+          "fact:quarry/solar_kindled+obtained:coppermine:copperline_conduit"
+        ]
+      },
+      "chute": {
+        "kind": "quota",
+        "xp": 84,
+        "units": 16,
+        "alternatives": [
+          "fact:quarry/mill_trial"
+        ]
+      },
+      "andesite_funnel": {
+        "kind": "quota",
+        "xp": 30,
+        "units": 16,
+        "alternatives": [
+          "building:3"
+        ]
+      },
+      "basin": {
+        "kind": "quota",
+        "xp": 60,
+        "units": 2,
+        "alternatives": [
+          "fact:resonance/pressed"
+        ]
+      },
+      "depot": {
+        "kind": "quota",
+        "xp": 24,
+        "units": 2,
+        "alternatives": [
+          "fact:resonance/pressed"
+        ]
+      },
+      "deepslate_core": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "nether_core": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "obsidian_core": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "survey_cord": {
+        "kind": "gated",
+        "xp": 18,
+        "units": 0,
+        "alternatives": [
+          "fact:field/origin"
+        ]
+      },
+      "fiber_mesh": {
+        "kind": "gated",
+        "xp": 24,
+        "units": 0,
+        "alternatives": [
+          "fact:quarry/first_hand_sift"
+        ]
+      },
+      "drawer": {
+        "kind": "gated",
+        "xp": 36,
+        "units": 0,
+        "alternatives": [
+          "building:4"
+        ]
+      },
+      "work_belt": {
+        "kind": "gated",
+        "xp": 72,
+        "units": 0,
+        "alternatives": [
+          "fact:village/canopy"
+        ]
+      },
+      "belt_terminal": {
+        "kind": "gated",
+        "xp": 96,
+        "units": 0,
+        "alternatives": [
+          "fact:village/canopy"
+        ]
+      },
+      "water_wheel": {
+        "kind": "quota",
+        "xp": 30,
+        "units": 1,
+        "alternatives": [
+          "fact:hydraulics/first_turn"
+        ]
+      },
+      "large_water_wheel": {
+        "kind": "quota",
+        "xp": 48,
+        "units": 1,
+        "alternatives": [
+          "fact:hydraulics/first_turn"
+        ]
+      },
+      "compact_mill": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "heavy_mill": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "advanced_compact_water_mill": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "advanced_heavy_water_mill": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "industrial_compact_water_mill": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "industrial_heavy_water_mill": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "crucible": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "cobble_crucible": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "lava_well": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "drill": {
+        "kind": "quota",
+        "xp": 72,
+        "units": 1,
+        "alternatives": [
+          "fact:quarry/mill_trial"
+        ]
+      },
+      "saw": {
+        "kind": "quota",
+        "xp": 72,
+        "units": 1,
+        "alternatives": [
+          "harvest:3",
+          "building:4"
+        ]
+      },
+      "crushing_wheels": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "kiln": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "milling_column": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "washing_chamber": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "roll_crusher": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "quarry_refinery": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "advanced_refinery": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "refinery_works": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "solar_panel": {
+        "kind": "quota",
+        "xp": 129,
+        "units": 24,
+        "alternatives": [
+          "fact:quarry/solar_kindled+obtained:coppermine:solar_thermal_panel"
+        ]
+      },
+      "solar_receiver": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "thermal_cell": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "thermal_exchanger": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "freight_station": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "assembly_golem": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "gardener_golem": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "mixer_golem": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "press_golem": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "artisan_golem": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "emerald": {
+        "kind": "open",
+        "xp": 96,
+        "units": 0,
+        "alternatives": []
+      },
+      "copper_ingot": {
+        "kind": "gated",
+        "xp": 9,
+        "units": 0,
+        "alternatives": [
+          "obtained:minecraft:copper_ingot"
+        ]
+      },
+      "copper_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "iron_ingot": {
+        "kind": "gated",
+        "xp": 12,
+        "units": 0,
+        "alternatives": [
+          "obtained:minecraft:iron_ingot"
+        ]
+      },
+      "iron_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "zinc_ingot": {
+        "kind": "gated",
+        "xp": 9,
+        "units": 0,
+        "alternatives": [
+          "obtained:create:zinc_ingot"
+        ]
+      },
+      "zinc_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "tin_ingot": {
+        "kind": "gated",
+        "xp": 12,
+        "units": 0,
+        "alternatives": [
+          "obtained:coppermine:tin_ingot"
+        ]
+      },
+      "tin_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "bronze_ingot": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "bronze_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "brass_ingot": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "brass_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "gold_ingot": {
+        "kind": "gated",
+        "xp": 36,
+        "units": 0,
+        "alternatives": [
+          "obtained:minecraft:gold_ingot"
+        ]
+      },
+      "gold_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "rose_gold_ingot": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "rose_gold_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "steel_ingot": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "steel_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "netherite_ingot": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "netherite_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "diamond": {
+        "kind": "gated",
+        "xp": 72,
+        "units": 0,
+        "alternatives": [
+          "obtained:minecraft:diamond"
+        ]
+      }
+    }
+  },
+  "extreme": {
+    "plans": {
+      "advanced_compact_water_mill": [
+        "geared_line"
+      ],
+      "advanced_heavy_water_mill": [
+        "heavy_line"
+      ],
+      "advanced_refinery": [
+        "fan_wash",
+        "fan_blast"
+      ],
+      "artisan_golem": [
+        "golemwork"
+      ],
+      "compact_water_mill": [
+        "geared_line"
+      ],
+      "compound_gearbox": [
+        "gear_train"
+      ],
+      "compound_gearbox_2": [
+        "gear_train"
+      ],
+      "compound_gearbox_2_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_3": [
+        "gear_train"
+      ],
+      "compound_gearbox_3_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_4": [
+        "gear_train"
+      ],
+      "compound_gearbox_4_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_5": [
+        "gear_train"
+      ],
+      "compound_gearbox_5_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_5_from_train": [
+        "gear_train"
+      ],
+      "compound_gearbox_6": [
+        "gear_train"
+      ],
+      "compound_gearbox_6_from_stage": [
+        "gear_train"
+      ],
+      "compound_gearbox_6_from_train": [
+        "gear_train"
+      ],
+      "compound_gearbox_from_stage": [
+        "gear_train"
+      ],
+      "concentrated_fuel_generator": [
+        "kiln",
+        "press"
+      ],
+      "concentrated_glowstone_core_generator": [
+        "solar_array"
+      ],
+      "concentrated_solar_generator": [
+        "solar_array"
+      ],
+      "concentrated_solar_hearth": [
+        "solar_array"
+      ],
+      "concentrated_solar_panel": [
+        "solar_array"
+      ],
+      "drive_cog_core": [
+        "heavy_line"
+      ],
+      "electric_kiln_heater": [
+        "kiln",
+        "fan_blast"
+      ],
+      "freight_station": [
+        "return_freight"
+      ],
+      "gardener_golem": [
+        "kiln"
+      ],
+      "heavy_water_mill": [
+        "heavy_line"
+      ],
+      "hydraulic_washing_chamber": [
+        "fan_wash"
+      ],
+      "industrial_battery": [
+        "solar_array"
+      ],
+      "industrial_compact_water_mill": [
+        "geared_line"
+      ],
+      "industrial_foundry": [
+        "kiln"
+      ],
+      "industrial_heavy_water_mill": [
+        "heavy_line"
+      ],
+      "industrial_thermal_cell": [
+        "solar_array"
+      ],
+      "integrated_kiln": [
+        "kiln"
+      ],
+      "kiln_liner": [
+        "kiln"
+      ],
+      "lava_well": [
+        "kiln"
+      ],
+      "master_battery": [
+        "solar_array"
+      ],
+      "master_fuel_generator": [
+        "kiln",
+        "press"
+      ],
+      "master_glowstone_core_generator": [
+        "solar_array"
+      ],
+      "master_solar_generator": [
+        "solar_array"
+      ],
+      "master_solar_hearth": [
+        "solar_array"
+      ],
+      "master_solar_panel": [
+        "solar_array"
+      ],
+      "master_thermal_cell": [
+        "solar_array"
+      ],
+      "milling_column": [
+        "quarry_mill"
+      ],
+      "mixer_golem": [
+        "golemwork"
+      ],
+      "paired_roll_crusher": [
+        "quarry_rolls"
+      ],
+      "press_golem": [
+        "golemwork"
+      ],
+      "quarry_refinery": [
+        "quarry_mill",
+        "quarry_rolls"
+      ],
+      "radiant_fuel_generator": [
+        "kiln",
+        "press"
+      ],
+      "radiant_glowstone_core_generator": [
+        "solar_array"
+      ],
+      "radiant_solar_generator": [
+        "solar_array"
+      ],
+      "radiant_solar_hearth": [
+        "solar_array"
+      ],
+      "radiant_solar_panel": [
+        "solar_array"
+      ],
+      "refinery_works": [
+        "quarry_mill",
+        "quarry_rolls"
+      ],
+      "reinforced_battery": [
+        "solar_array"
+      ],
+      "reinforced_thermal_cell": [
+        "solar_array"
+      ],
+      "survey_compass": [
+        "survey"
+      ],
+      "thermal_exchanger": [
+        "kiln",
+        "fan_blast"
+      ]
+    },
+    "planCounts": {
+      "geared_line": 3,
+      "heavy_line": 4,
+      "fan_wash": 2,
+      "fan_blast": 3,
+      "golemwork": 3,
+      "gear_train": 14,
+      "kiln": 10,
+      "press": 3,
+      "solar_array": 18,
+      "return_freight": 1,
+      "quarry_mill": 3,
+      "quarry_rolls": 3,
+      "survey": 1
+    },
+    "shelfCounts": {
+      "open": 8,
+      "gated": 8,
+      "quota": 18,
+      "factory": 68
+    },
+    "stock": {
+      "supper": {
+        "kind": "open",
+        "xp": 4,
+        "units": 0,
+        "alternatives": []
+      },
+      "torches": {
+        "kind": "open",
+        "xp": 6,
+        "units": 0,
+        "alternatives": []
+      },
+      "water_bucket": {
+        "kind": "open",
+        "xp": 32,
+        "units": 0,
+        "alternatives": []
+      },
+      "mess_tin": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "fact:field/first_supper"
+        ]
+      },
+      "oak_sapling": {
+        "kind": "open",
+        "xp": 4,
+        "units": 0,
+        "alternatives": []
+      },
+      "wheat_seeds": {
+        "kind": "open",
+        "xp": 2,
+        "units": 0,
+        "alternatives": []
+      },
+      "dirt": {
+        "kind": "open",
+        "xp": 2,
+        "units": 0,
+        "alternatives": []
+      },
+      "bone_meal": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "harvest:2"
+        ]
+      },
+      "flax_seeds": {
+        "kind": "gated",
+        "xp": 8,
+        "units": 0,
+        "alternatives": [
+          "fact:village/garden"
+        ]
+      },
+      "crop_pot": {
+        "kind": "gated",
+        "xp": 40,
+        "units": 0,
+        "alternatives": [
+          "fact:village/garden"
+        ]
+      },
+      "tree_pot": {
+        "kind": "gated",
+        "xp": 48,
+        "units": 0,
+        "alternatives": [
+          "fact:village/garden"
+        ]
+      },
+      "cobble": {
+        "kind": "open",
+        "xp": 24,
+        "units": 0,
+        "alternatives": []
+      },
+      "andesite": {
+        "kind": "open",
+        "xp": 12,
+        "units": 0,
+        "alternatives": []
+      },
+      "deepslate": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "mining:3"
+        ]
+      },
+      "netherrack": {
+        "kind": "gated",
+        "xp": 16,
+        "units": 0,
+        "alternatives": [
+          "mining:4",
+          "fact:quarry/fitted_crucible_core"
+        ]
+      },
+      "obsidian": {
+        "kind": "gated",
+        "xp": 40,
+        "units": 0,
+        "alternatives": [
+          "mining:6",
+          "fact:quarry/fitted_crucible_core"
+        ]
+      },
+      "shaft": {
+        "kind": "quota",
+        "xp": 24,
+        "units": 128,
+        "alternatives": [
+          "building:2"
+        ]
+      },
+      "cogwheel": {
+        "kind": "quota",
+        "xp": 24,
+        "units": 128,
+        "alternatives": [
+          "building:2"
+        ]
+      },
+      "large_cogwheel": {
+        "kind": "quota",
+        "xp": 32,
+        "units": 128,
+        "alternatives": [
+          "building:2"
+        ]
+      },
+      "casing": {
+        "kind": "quota",
+        "xp": 36,
+        "units": 256,
+        "alternatives": [
+          "building:3+obtained:create:andesite_casing"
+        ]
+      },
+      "copper_casing": {
+        "kind": "quota",
+        "xp": 40,
+        "units": 256,
+        "alternatives": [
+          "obtained:create:copper_casing"
+        ]
+      },
+      "brass_casing": {
+        "kind": "quota",
+        "xp": 48,
+        "units": 256,
+        "alternatives": [
+          "obtained:create:brass_casing"
+        ]
+      },
+      "tool_drive_bearing": {
+        "kind": "quota",
+        "xp": 110,
+        "units": 16,
+        "alternatives": [
+          "obtained:coppermine:tool_drive_bearing"
+        ]
+      },
+      "alloy": {
+        "kind": "quota",
+        "xp": 40,
+        "units": 128,
+        "alternatives": [
+          "building:3"
+        ]
+      },
+      "gearbox": {
+        "kind": "quota",
+        "xp": 48,
+        "units": 16,
+        "alternatives": [
+          "fact:hydraulics/geared_line"
+        ]
+      },
+      "compound_gearbox": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "compound_gearbox_2": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "compound_gearbox_3": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "compound_gearbox_4": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "compound_gearbox_5": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "compound_gearbox_6": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "omni_gearbox": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "mill_gear_stage": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "five_stage_gear_train": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "six_stage_gear_train": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "fluid_pipe": {
+        "kind": "quota",
+        "xp": 88,
+        "units": 128,
+        "alternatives": [
+          "fact:quarry/made_lava_well"
+        ]
+      },
+      "conduit": {
+        "kind": "quota",
+        "xp": 330,
+        "units": 512,
+        "alternatives": [
+          "fact:quarry/solar_kindled+obtained:coppermine:copperline_conduit"
+        ]
+      },
+      "chute": {
+        "kind": "quota",
+        "xp": 112,
+        "units": 128,
+        "alternatives": [
+          "fact:quarry/mill_trial"
+        ]
+      },
+      "andesite_funnel": {
+        "kind": "quota",
+        "xp": 40,
+        "units": 128,
+        "alternatives": [
+          "building:3"
+        ]
+      },
+      "basin": {
+        "kind": "quota",
+        "xp": 80,
+        "units": 16,
+        "alternatives": [
+          "fact:resonance/pressed"
+        ]
+      },
+      "depot": {
+        "kind": "quota",
+        "xp": 32,
+        "units": 16,
+        "alternatives": [
+          "fact:resonance/pressed"
+        ]
+      },
+      "deepslate_core": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "nether_core": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "obsidian_core": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "survey_cord": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "fiber_mesh": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "drawer": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "work_belt": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "belt_terminal": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "water_wheel": {
+        "kind": "quota",
+        "xp": 40,
+        "units": 8,
+        "alternatives": [
+          "fact:hydraulics/first_turn"
+        ]
+      },
+      "large_water_wheel": {
+        "kind": "quota",
+        "xp": 64,
+        "units": 8,
+        "alternatives": [
+          "fact:hydraulics/first_turn"
+        ]
+      },
+      "compact_mill": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "heavy_mill": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "advanced_compact_water_mill": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "advanced_heavy_water_mill": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "industrial_compact_water_mill": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "industrial_heavy_water_mill": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "crucible": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "cobble_crucible": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "lava_well": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "drill": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "saw": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "crushing_wheels": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "kiln": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "milling_column": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "washing_chamber": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "roll_crusher": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "quarry_refinery": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "advanced_refinery": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "refinery_works": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "solar_panel": {
+        "kind": "quota",
+        "xp": 346,
+        "units": 192,
+        "alternatives": [
+          "fact:quarry/solar_kindled+obtained:coppermine:solar_thermal_panel"
+        ]
+      },
+      "solar_receiver": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "thermal_cell": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "thermal_exchanger": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "freight_station": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "assembly_golem": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "gardener_golem": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "mixer_golem": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "press_golem": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "artisan_golem": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "emerald": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "copper_ingot": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "copper_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "iron_ingot": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "iron_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "zinc_ingot": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "zinc_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "tin_ingot": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "tin_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "bronze_ingot": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "bronze_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "brass_ingot": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "brass_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "gold_ingot": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "gold_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "rose_gold_ingot": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "rose_gold_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "steel_ingot": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "steel_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "netherite_ingot": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "netherite_sheet": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      },
+      "diamond": {
+        "kind": "factory",
+        "xp": 0,
+        "units": 0,
+        "alternatives": []
+      }
+    }
+  }
+}
