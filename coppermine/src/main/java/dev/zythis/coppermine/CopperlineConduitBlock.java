@@ -344,7 +344,13 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
      * A gap is a clicked face whose connection is closed on either half. Everything else is the permanent center.
      */
     static Region region(Level level, BlockPos pos, CopperlineConduitEntity be, Vec3 hit, Direction clicked) {
+        // A neighbor can change a tick before the stored arms follow. Sort by what is connected now.
         var state = level.getBlockState(pos);
+        if (state.getBlock() instanceof CopperlineConduitBlock block) state = block.computeArms(level, pos, state);
+        return region(level, pos, be, state, hit, clicked);
+    }
+
+    static Region region(Level level, BlockPos pos, CopperlineConduitEntity be, BlockState state, Vec3 hit, Direction clicked) {
         // A cover hides the arms, so its faces stand for them.
         if (be.facade() != null) {
             if (connected(state, clicked)) return new Region(Part.ARM, clicked);

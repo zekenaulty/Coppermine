@@ -167,6 +167,11 @@ public final class ConduitVisualizationGameTests {
         settle(h);
         h.assertTrue(!first.isSideClosed(Direction.EAST) && !second.isSideClosed(Direction.WEST)
                 && !first.transparent() && second.transparent(), "opening the face changed a casing");
+        // The seam belongs to the two halves that were rejoined, never to a conduit placed there later.
+        h.getLevel().removeBlock(at, false);
+        first = conduit(h, new BlockPos(3, 2, 3));
+        settle(h);
+        h.assertTrue(first.transparent() && second.transparent(), "a replacement kept the old half's seam");
         player.setItemInHand(InteractionHand.MAIN_HAND, omni);
         player.setShiftKeyDown(false);
         player.gameMode.useItemOn(player, h.getLevel(), omni, InteractionHand.MAIN_HAND, hub);

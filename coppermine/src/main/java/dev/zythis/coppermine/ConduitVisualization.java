@@ -141,7 +141,9 @@ public final class ConduitVisualization {
         return level.hasChunkAt(next) && level.getBlockEntity(next) instanceof CopperlineConduitEntity neighbour
                 && !neighbour.isSideClosed(direction.getOpposite())
                 // Only a choice made after the halves were rejoined crosses the seam.
+                // Both halves carry the same mark, so a replaced conduit takes the network's casing as usual.
                 && (conduit.transparent() == neighbour.transparent()
+                    || conduit.displaySeam(direction) != neighbour.displaySeam(direction.getOpposite())
                     || Math.max(conduit.displayRevision(), neighbour.displayRevision())
                     > Math.max(conduit.displaySeam(direction), neighbour.displaySeam(direction.getOpposite()))) ? neighbour : null;
     }

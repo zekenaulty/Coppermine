@@ -32,11 +32,11 @@ final class ConduitTransfer {
 
     /** Moves up to the face's batch of items, each slot to the first receiver in turn that takes it. */
     static void items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
-        items(l, be, side, port, null, port.itemBatch(), null);
+        items(l, be, side, port, null, port.itemBatch(), null, false);
     }
 
     static int items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port,
-                     ConduitObservation.Pulse pulse, int batch, ConduitRoutes.Known routes) {
+                     ConduitObservation.Pulse pulse, int batch, ConduitRoutes.Known routes, boolean stage) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
         var face = port.target;
@@ -122,7 +122,7 @@ final class ConduitTransfer {
                 }
                 // Only the registered Wash V top stock leg has a conditional stack allowance.
                 var feed = side == Direction.UP && face == Direction.DOWN
-                    ? WashFeed.check(l, be, port, t.receiver(), offered) : null;
+                    ? WashFeed.check(l, be, port, t.receiver(), offered, stage) : null;
                 if (feed != null) {
                     accepted = Math.min(accepted, feed.limit());
                     if (accepted == 0) break pull;

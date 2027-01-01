@@ -428,7 +428,7 @@ public final class ConduitReconnectGameTests {
                 var origin = Vec3.atLowerCornerOf(pos);
                 var hit = shape.clip(origin.add(from), origin.add(from.subtract(Vec3.atLowerCornerOf(face.getNormal()).scale(2))), pos);
                 if (hit == null) continue;
-                var region = CopperlineConduitBlock.region(level, pos, node, hit.getLocation(), hit.getDirection());
+                var region = CopperlineConduitBlock.region(level, pos, node, state, hit.getLocation(), hit.getDirection());
                 var spot = hit.getLocation().subtract(origin);
                 String where = "mask " + mask + " at " + spot + " gave " + region;
                 h.assertTrue(region.part() != CopperlineConduitBlock.Part.GAP, where);

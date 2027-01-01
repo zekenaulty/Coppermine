@@ -76,7 +76,7 @@ final class ConduitSchedule {
                 return moved;
             }
             return switch (port.domain) {
-                case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes);
+                case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes, paid);
                 case FLUID -> ConduitTransfer.fluids(level, node, side, port,
                         Math.min(remaining, port.rate() * ConduitPort.FLUID_INTERVAL), routes);
                 case ENERGY -> ConduitTransfer.energy(level, node, side, port);
