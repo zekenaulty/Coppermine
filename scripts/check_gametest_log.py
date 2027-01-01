@@ -90,6 +90,7 @@ import production_benchmark as benchmark
 MIN_REQUIRED = 2907
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
+BROKEN = re.compile(r"java\.lang\.OutOfMemoryError|minecraft/ChunkMap\]: Failed to save chunk")
 MARKERS = (
     re.compile(r"(\d+) tests are now running at position "),
     re.compile(r"=+ (\d+) GAME TESTS COMPLETE IN "),
@@ -102,6 +103,9 @@ def check(lines):
     sizes = {}
     reports = []
     for line in lines:
+        # Any logger can report it, and the server can still print its passing summary first.
+        if BROKEN.search(line):
+            raise ValueError(f"Server ran out of memory or lost a chunk: {line.strip()}")
         prefix, marker, message = line.partition("]: ")
         if not marker:
             continue

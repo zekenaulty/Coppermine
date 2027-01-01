@@ -48,6 +48,17 @@ class GameTestEvidence(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check(lines)
 
+    def test_broken_server_is_rejected_even_after_its_passing_summary(self):
+        # Real lines from PR run 53205121369, which printed its full pass 45 seconds earlier.
+        for line in ("[22:14:58] [Server thread/ERROR] [minecraft/ChunkMap]: Failed to save chunk [651909, -434670]",
+                     "java.util.concurrent.CompletionException: java.lang.OutOfMemoryError: Java heap space",
+                     "Caused by: java.lang.OutOfMemoryError: Java heap space"):
+            with self.assertRaisesRegex(ValueError, "out of memory or lost a chunk"):
+                check(run_lines() + [line])
+        # Gradle's own flags and deliberate fixture faults are not failures.
+        self.assertEqual(check(["java -XX:+HeapDumpOnOutOfMemoryError"] + run_lines()
+                               + ["java.lang.IllegalStateException: Fixture AFTER_UNCLAIM failure"]), MIN_REQUIRED)
+
     def test_unchanged_total_cannot_hide_a_missing_or_smaller_batch(self):
         for replacement in ([batch("other:0", 11)],
                             [batch("conduit_world:0", 10), batch("other:0", 1)],
