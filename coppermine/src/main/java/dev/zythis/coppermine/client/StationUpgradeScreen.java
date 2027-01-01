@@ -319,7 +319,7 @@ final class StationUpgradeScreen extends Screen {
     }
 
     private static Component status(Row row) {
-        return text(!row.ordinary() ? "host" : row.unknown() ? "signal" : row.active()
+        return text(!row.ordinary() ? "host" : row.active() && row.domain() != ConduitDomain.ITEM ? "items_only" : row.unknown() ? "signal" : row.active()
                 ? row.eligible(true) ? "active" : "max" : row.tier() > 0 ? "dormant" : "inactive");
     }
 

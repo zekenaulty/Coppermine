@@ -40,9 +40,9 @@ public final class StationUpgradeOrderGameTests {
         var energy = groups.get(2);
         long chosen = Long.MIN_VALUE | 3L;
         h.assertTrue(energy.domain() == ConduitDomain.ENERGY && energy.fitted() == 62 && energy.active() == 2
-                && energy.dormant() == 59 && energy.excluded() == 61 && energy.eligible() == 1
-                && energy.mask() == Long.MIN_VALUE && energy.selected(chosen) == 1,
-                "unknown counted dormant, excluded key selected or high bit dropped");
+                && energy.dormant() == 59 && energy.excluded() == 62 && energy.eligible() == 0
+                && energy.mask() == 0 && energy.selected(chosen) == 0,
+                "unknown counted dormant, or a power stage was offered");
         var returns = mixed.groups(false).get(2);
         h.assertTrue(returns.eligible() == 61 && returns.excluded() == 1 && returns.selected(chosen) == 2
                 && returns.dormant() == 59 && !mixed.complete(), "recovery or coverage changed in totals");
