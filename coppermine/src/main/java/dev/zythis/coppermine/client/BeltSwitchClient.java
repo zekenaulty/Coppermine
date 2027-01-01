@@ -90,14 +90,20 @@ public final class BeltSwitchClient {
     static void opened(ScreenEvent.Init.Post event) {
         hidden.clear(); // A resize rebuilds the widgets.
         bar = null;
-        if (event.getScreen() == screen) return;
+        swallow = -1;
+        if (event.getScreen() == screen || !(event.getScreen() instanceof AbstractContainerScreen<?>) && stillOpen()) return;
         // Every screen starts on the bag.
         screen = event.getScreen() instanceof AbstractContainerScreen<?> s && !(s instanceof CreativeModeInventoryScreen) ? s : null;
-        bag = List.of(); belt = false; page = 0; swallow = -1; tab = null;
+        bag = List.of(); belt = false; page = 0; tab = null;
+    }
+    /** A JEI recipe page covers the machine without closing it, so the player comes back to the side they left. */
+    private static boolean stillOpen() {
+        var player = Minecraft.getInstance().player;
+        return screen != null && player != null && player.containerMenu == screen.getMenu();
     }
     @SubscribeEvent
     static void closed(ScreenEvent.Closing event) {
-        if (event.getScreen() != screen) return;
+        if (event.getScreen() != screen || stillOpen()) return;
         screen = null; bag = List.of(); belt = false; tab = null; bar = null; hidden.clear();
         seenBelt = ItemStack.EMPTY; seenData = null; view = BeltSwitch.View.NONE;
     }

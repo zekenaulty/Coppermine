@@ -80,8 +80,9 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
 
     /** Beside Find. A scrolling storage needs that room for its rows label, so the switch goes beside the bag there. */
     @Override public Rect2i beltTab(int width, int height) {
-        return menu.positions() > 1 ? null
-                : new Rect2i(leftPos + imageWidth - 7 - width, topPos + 18 + menu.shownRows() * 18, width, height);
+        int y = topPos + 18 + menu.shownRows() * 18;
+        return menu.positions() > 1 ? new Rect2i(leftPos + imageWidth + 1, y + 48, width, height)
+                : new Rect2i(leftPos + imageWidth - 7 - width, y, width, height);
     }
 
     // The first depth arrives as a menu property after the ordinary opening packet.
