@@ -292,6 +292,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                     || block == Blocks.POLISHED_BLACKSTONE_BRICKS || block == Blocks.END_STONE_BRICKS
                     || block == Blocks.CUT_SANDSTONE || block == Blocks.TERRACOTTA);
             case 'P' -> state.is(BlockTags.FENCES) || state.is(BlockTags.WALLS);
+            case '|' -> block == Blocks.COBBLESTONE || block == Blocks.STONE_BRICKS || state.is(BlockTags.PLANKS);
             case 'L' -> block == Blocks.LANTERN || block == Blocks.SOUL_LANTERN;
             case '*' -> block == Blocks.LANTERN;
             case '#' -> state.is(BlockTags.PLANKS);
