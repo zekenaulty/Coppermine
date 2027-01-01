@@ -5,6 +5,7 @@ import static dev.zythis.coppermine.ConduitDomain.ITEM;
 import static dev.zythis.coppermine.WorkshopRoutes.*;
 import static net.minecraft.core.Direction.*;
 
+import com.simibubi.create.AllItems;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -294,7 +295,8 @@ public final class WorkshopFaceGameTests {
         }
     }
 
-    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 460)
+    // Four actual press cycles, including two full stops before changing the job or repairing it.
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 1200)
     public static void splitStockLessonReissueJobRepairAndRestore(GameTestHelper h) {
         var b = new DirectMillGameTests.Build(h, VillageBlueprint.PRESS_HOUSE, 2);
         var base = b.tier(2);
@@ -333,12 +335,40 @@ public final class WorkshopFaceGameTests {
         var take = pipe.port(ITEM, NORTH);
         var send = pipe.rule(ITEM, NORTH, DOWN, 1);
         h.assertTrue(take.extract && send.insert && take.extractFilter.items[0].is(Items.COPPER_INGOT), "not armed together");
-        var preview = lesson.click(JOB, 1, false);
-        h.assertTrue(preview.preview() != null && preview.note().contains("down face, rule 2")
-            && take.extractFilter.items[0].is(Items.COPPER_INGOT), "unbound switch " + preview.note());
-        lesson.click(JOB, 1, true);
-        h.assertTrue(lesson.read().ready() && take.extractFilter.items[0].is(Items.GOLD_INGOT)
-            && send.insertFilter.items[0].is(com.simibubi.create.AllItems.GOLDEN_SHEET.get()), "wrong stock after switch");
+        // Exercise remembered routes before and after changing the filters. The
+        // previous ingredient remains available throughout repair and restore.
+        var store = b.barrel(b.first, 2, 1);
+        store.setItem(0, new ItemStack(Items.COPPER_INGOT, 2));
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(store.countItem(AllItems.COPPER_SHEET.get()) == 2
+            && store.countItem(Items.COPPER_INGOT) == 0 && lesson.read().order.busy.isEmpty(), "missing copper delivery"))
+        .thenExecute(() -> {
+            var preview = lesson.click(JOB, 1, false);
+            h.assertTrue(preview.preview() != null && preview.note().contains("down face, rule 2")
+                && take.extractFilter.items[0].is(Items.COPPER_INGOT), "unbound switch " + preview.note());
+            lesson.click(JOB, 1, true);
+            h.assertTrue(lesson.read().ready() && take.extractFilter.items[0].is(Items.GOLD_INGOT)
+                && send.insertFilter.items[0].is(AllItems.GOLDEN_SHEET.get()), "wrong stock after switch");
+            store.setItem(8, new ItemStack(Items.GOLD_INGOT));
+            store.setItem(9, new ItemStack(Items.COPPER_INGOT, 3));
+        }).thenWaitUntil(() -> h.assertTrue(store.countItem(AllItems.GOLDEN_SHEET.get()) == 1
+            && lesson.read().order.busy.isEmpty(), "new job failed to deliver"))
+        .thenExecute(() -> {
+            checkRepair(h, lesson, pipe);
+            h.assertTrue(store.countItem(Items.COPPER_INGOT) == 3 && store.countItem(Items.GOLD_INGOT) == 0,
+                "used the previous job's stock");
+            store.setItem(8, new ItemStack(Items.GOLD_INGOT));
+        }).thenWaitUntil(() -> h.assertTrue(store.countItem(AllItems.GOLDEN_SHEET.get()) == 2,
+            "refitted second rule did not deliver"))
+        .thenExecuteAfter(40, () -> h.assertTrue(store.countItem(Items.GOLD_INGOT) == 0
+            && store.countItem(Items.COPPER_INGOT) == 3 && store.countItem(AllItems.COPPER_SHEET.get()) == 2
+            && store.countItem(AllItems.GOLDEN_SHEET.get()) == 2, "stock changed after delivery")).thenSucceed();
+    }
+
+    private static void checkRepair(GameTestHelper h, Lesson lesson, CopperlineConduitEntity pipe) {
+        var b = lesson.build();
+        var registry = b.level.registryAccess();
+        var take = pipe.port(ITEM, NORTH);
+        var send = pipe.rule(ITEM, NORTH, DOWN, 1);
         take.speed = 6;
         send.insertChannel = 8;
         pipe.portsChanged();
@@ -373,10 +403,6 @@ public final class WorkshopFaceGameTests {
         lesson.click(RESTORE, 0, true);
         h.assertTrue(lesson.read().ready() && take.speed != 6 && send.insert && extra.priority == 18
             && pipe.facade() != null, "restore did not respect the covered connection");
-        var store = b.barrel(b.first, 2, 1);
-        store.setItem(0, new ItemStack(Items.GOLD_INGOT));
-        h.succeedWhen(() -> h.assertTrue(store.countItem(com.simibubi.create.AllItems.GOLDEN_SHEET.get()) == 1
-            && store.countItem(Items.GOLD_INGOT) == 0, "refitted second rule did not deliver"));
     }
 
     @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 340)
