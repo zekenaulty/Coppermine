@@ -12,8 +12,9 @@ public final class StationJeiOrders {
 
     static void handle(StationRecipeRequest request, ServerPlayer player, IPayloadContext ctx) {
         boolean success = apply(request, player);
-        if (request.replyId() != -1) ctx.reply(new PacketRecipeTransferResult(request.replyId(), success));
+        if (request.replyId() != -1) reply(request.replyId(), success, ctx);
     }
+    static void reply(int id, boolean success, IPayloadContext ctx) { ctx.reply(new PacketRecipeTransferResult(id, success)); }
 
     static boolean apply(StationRecipeRequest request, ServerPlayer player) {
         if (!(player.containerMenu instanceof ProjectTableMenu menu)) return false;

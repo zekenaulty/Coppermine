@@ -198,5 +198,6 @@
   "courier_pickup:0": 12,
   "batch_custody:0": 14,
   "belt_switch:0": 5,
-  "belt_switch_menus:0": 1
+  "belt_switch_menus:0": 1,
+  "belt_recipe:0": 3
 }
