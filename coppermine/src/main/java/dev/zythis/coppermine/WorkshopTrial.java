@@ -128,18 +128,29 @@ final class WorkshopTrial {
         if (starting && plan.routes() != null && plan.stage() <= 3) {
             var job = WorkshopShipment.selection(level, lot, plan);
             if (job.isEmpty()) return "Set a complete delivery route for the test.";
-            int basin = f == VillageBlueprint.MIX_HOUSE ? 1 : -1;
-            var bowl = level.getBlockEntity(lot.local(basin, 1, 2));
-            if (!empty(bowl)) return "Empty the Basin before testing.";
-            if (WorkshopShipment.mixing(job)) {
-                // Create's isEmpty() omits the spout overflow. Inspect it only when arming
-                // this diagnostic. Never read inventory in the conduit observation callback.
-                if (!(bowl instanceof BasinBlockEntity mixerBasin) || !mixerBasin.isEmpty()
-                        || !bowl.saveCustomOnly(level.registryAccess()).getList("Overflow", 10).isEmpty())
-                    return "Let the Basin and its overflow empty before testing.";
-                for (int depth : new int[]{1, 3}) {
-                    if (level.getBlockEntity(lot.local(1, 1, depth)) instanceof CopperlineConduitEntity pipe
-                            && pipe.hasPrecisionWork()) return "Finish the partial conduit delivery before testing.";
+            if (f == VillageBlueprint.SAWMILL) {
+                var wait = SawmillOrderGuide.returnWait(level, lot.local(1, 3, 3));
+                if (!wait.isEmpty()) return wait;
+                for (var jobSpec : plan.routes().jobs().installed(level, lot, plan.stage())) {
+                    if (!jobSpec.key().equals(job)) continue;
+                    for (var target : jobSpec.targets())
+                        if (level.getBlockEntity(target.pos()) instanceof CopperlineConduitEntity pipe
+                                && pipe.hasPrecisionWork()) return "Finish the partial conduit delivery before testing.";
+                }
+            } else {
+                int basin = f == VillageBlueprint.MIX_HOUSE ? 1 : -1;
+                var bowl = level.getBlockEntity(lot.local(basin, 1, 2));
+                if (!empty(bowl)) return "Empty the Basin before testing.";
+                if (WorkshopShipment.mixing(job)) {
+                    // Create's isEmpty() omits the spout overflow. Inspect it only when arming
+                    // this diagnostic. Never read inventory in the conduit observation callback.
+                    if (!(bowl instanceof BasinBlockEntity mixerBasin) || !mixerBasin.isEmpty()
+                            || !bowl.saveCustomOnly(level.registryAccess()).getList("Overflow", 10).isEmpty())
+                        return "Let the Basin and its overflow empty before testing.";
+                    for (int depth : new int[]{1, 3}) {
+                        if (level.getBlockEntity(lot.local(1, 1, depth)) instanceof CopperlineConduitEntity pipe
+                                && pipe.hasPrecisionWork()) return "Finish the partial conduit delivery before testing.";
+                    }
                 }
             }
         } else if (starting && plan.stage() == 3) {
@@ -180,7 +191,8 @@ final class WorkshopTrial {
                         || kiln.sideMode(Direction.DOWN) != MachineItemSides.Mode.OUTPUT
                         || kiln.sideMode(lot.forward().getClockWise()) != MachineItemSides.Mode.FUEL))
                 return "Set kiln intake above, fuel at right, output below.";
-            if (starting && plan.stage() <= 3 && !empty(be)) return "Clear the processing station and both funnel buffers.";
+            if (starting && plan.stage() <= 3 && !empty(be)) return f == VillageBlueprint.SAWMILL
+                ? "Let the blade and its output clear." : "Clear the processing station and both funnel buffers.";
         }
         if (starting && plan.stage() <= 3 && (f == VillageBlueprint.PRESS_HOUSE || f == VillageBlueprint.SAWMILL)) {
             var surface = level.getBlockEntity(lot.local(1, 1, f == VillageBlueprint.SAWMILL ? 3 : 2));
@@ -214,8 +226,11 @@ final class WorkshopTrial {
             var job = WorkshopShipment.selection(level, lot, plan);
             ticket.putString(WorkshopShipment.JOB, job);
             if (WorkshopShipment.mixing(job)) WorkshopShipment.start(level, lot, plan, ticket);
-        } else if (plan.stage() == 3 && plan.family() == VillageBlueprint.SAWMILL)
-            alternate = exitFilter(level, lot, plan.family()) == Items.OAK_PLANKS;
+        } else if (plan.stage() <= 3 && plan.family() == VillageBlueprint.SAWMILL && plan.routes() != null) {
+            ticket.putString(WorkshopShipment.JOB, WorkshopShipment.selection(level, lot, plan));
+            mark(level.getBlockEntity(lot.local(1, 1, 3)), id);
+            WorkshopShipment.start(level, lot, plan, ticket);
+        }
         for (var proof : plan.proofs()) {
             var be = level.getBlockEntity(proof.at(lot));
             var tag = new CompoundTag();
@@ -245,6 +260,8 @@ final class WorkshopTrial {
     private static boolean sameDrive(ServerLevel level, WorkshopLot lot, WorkshopPlan plan, UUID id) {
         var machine = level.getBlockEntity(WorkshopPlan.anchor(lot, plan.family()));
         if (!marked(machine, id) || !marked(level.getBlockEntity(wheel(lot, plan.family())), id)) return false;
+        if (plan.family() == VillageBlueprint.SAWMILL && plan.stage() <= 3 && plan.routes() != null)
+            return marked(level.getBlockEntity(lot.local(1, 1, 3)), id);
         if (plan.family() == VillageBlueprint.PRESS_HOUSE && plan.stage() <= 3) {
             if (plan.routes() != null) {
                 for (var proof : plan.proofs()) {
@@ -290,7 +307,8 @@ final class WorkshopTrial {
             && (!tag.contains(WorkshopShipment.JOB) || tag.getString(WorkshopShipment.JOB).equals("hand_mix"))
             && (output == AllItems.BRASS_INGOT.get() || output == Items.DIRT);
         var job = tag.getString(WorkshopShipment.JOB);
-        if (plan.stage() <= 3 && !activity.equals("intake") && !handMix && !WorkshopShipment.mixing(job)
+        boolean sawing = plan.stage() <= 3 && plan.family() == VillageBlueprint.SAWMILL && tag.contains(WorkshopShipment.JOB);
+        if (!sawing && plan.stage() <= 3 && !activity.equals("intake") && !handMix && !WorkshopShipment.mixing(job)
                 && output != (tag.contains(WorkshopShipment.JOB) ? WorkshopShipment.sample(tag.getString(WorkshopShipment.JOB))
                     : product(plan.family(), tag.getBoolean(ALTERNATE)))) return;
         var lot = WorkshopLot.of(plan.family(), BlockPos.of(tag.getLong("Ground")), facing, plan.floorMill());
@@ -321,6 +339,8 @@ final class WorkshopTrial {
                 }
             }
         }
+        if (sawing && (!(machine instanceof SawBlockEntity saw) || !job.equals(WorkshopShipment.selection(level, lot, plan))
+                || !WorkshopShipment.sawn(level, id, output, units, saw.inventory.getStackInSlot(1).getCount()))) return;
         if (WorkshopShipment.mixing(job) && !WorkshopShipment.mixed(level, id,
                 job.equals(WorkshopShipment.selection(level, lot, plan)) ? output : null)) return;
         tag.putBoolean("Done", true);
@@ -385,10 +405,11 @@ final class WorkshopTrial {
                 if (WorkshopShipment.mixing(job)) WorkshopShipment.stop(level, id);
                 return "Job changed. Start a new test.";
             }
-            if (WorkshopShipment.mixing(job)) {
+            if (WorkshopShipment.mixing(job) || plan.family() == VillageBlueprint.SAWMILL) {
                 var outstanding = WorkshopShipment.remaining(level, id, job);
                 if (!outstanding.isEmpty()) return outstanding;
-                return done(level.getBlockEntity(lot.local(1, 1, 2)), id) ? "" : "Basin changed. Start a new test.";
+                if (done(level.getBlockEntity(lot.local(1, 1, 2)), id)) return "";
+                return plan.family() == VillageBlueprint.SAWMILL ? "Saw changed. Start a new test." : "Basin changed. Start a new test.";
             }
             boolean basin = !plan.routes().basinProduct().apply(job).isEmpty();
             var proof = plan.family() == VillageBlueprint.MIX_HOUSE ? lot.local(1, 1, 2) : lot.local(basin ? -1 : 1, 3, 2);
@@ -431,6 +452,7 @@ final class WorkshopTrial {
         if (ticket.contains(WorkshopShipment.JOB)) {
             WorkshopShipment.stop(level, id);
             ticket.remove(WorkshopShipment.JOB);
+            if (plan.family() == VillageBlueprint.SAWMILL) clearMark(level, lot.local(1, 1, 3), id);
             if (plan.family() == VillageBlueprint.PRESS_HOUSE) clearMark(level, lot.local(-1, 1, 2), id);
         }
         clearMark(level, WorkshopPlan.anchor(lot, plan.family()), id);

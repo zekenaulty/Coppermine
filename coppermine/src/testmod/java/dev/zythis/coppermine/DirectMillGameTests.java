@@ -118,7 +118,7 @@ public final class DirectMillGameTests {
             other = WorkshopLot.of(family, first.ground().east(9), Direction.SOUTH, mill());
             player = VillageBoardGameTests.viewer(level, "Dir" + family.ordinal() + end + route);
             player.setGameMode(GameType.SURVIVAL);
-            player.setPos(Vec3.atBottomCenterOf(first.local(family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE ? 2 : 1, 1, 0)));
+            player.setPos(Vec3.atBottomCenterOf(first.local(family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE || family == VillageBlueprint.SAWMILL ? 2 : 1, 1, 0)));
             table = first.ground().north(2).above();
             level.setBlockAndUpdate(table, SurveyContent.TABLE.get().defaultBlockState());
             Blueprints.learn(player, family.name(), family.title);
@@ -142,7 +142,7 @@ public final class DirectMillGameTests {
             if (lot == other)
                 h.assertTrue(!Blueprints.place(player, sheet, first.ground(), first.forward()) && !sheet.isEmpty(),
                     "direct print overlapped its source");
-            player.setPos(Vec3.atBottomCenterOf(lot.local(family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE ? 2 : 1, 1, 0)));
+            player.setPos(Vec3.atBottomCenterOf(lot.local(family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE || family == VillageBlueprint.SAWMILL ? 2 : 1, 1, 0)));
             level.setBlockAndUpdate(lot.ground(), Blocks.STONE_BRICKS.defaultBlockState());
             h.assertTrue(Blueprints.place(player, sheet, lot.ground(), lot.forward()), "anchor " + key);
             return Blueprints.active(ledger()).getCompound(Blueprints.PAPER);
@@ -187,7 +187,7 @@ public final class DirectMillGameTests {
                     var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(1));
                     h.assertTrue(drops.size() == 1 && drops.getFirst().getItem().is(AllBlocks.HAND_CRANK.asItem())
                         && spent.remove(AllBlocks.HAND_CRANK.asItem()) == 1, "expected one returned crank");
-                    if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE) {
+                    if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE || family == VillageBlueprint.SAWMILL) {
                         // A loose crank on the Depot or in the Basin correctly blocks the first paste.
                         var crank = drops.getFirst();
                         crank.setNoPickUpDelay();
@@ -361,6 +361,7 @@ public final class DirectMillGameTests {
 
         void commission(java.util.UUID id) {
             if (family == VillageBlueprint.MIX_HOUSE) MixingOrderGameTests.commission(h, player, id);
+            else if (family == VillageBlueprint.SAWMILL) SawmillServiceGameTests.commission(h, player, id);
             else PressingHouseGameTests.commission(h, player, id);
         }
 

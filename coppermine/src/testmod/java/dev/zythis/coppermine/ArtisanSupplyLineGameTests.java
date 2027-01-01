@@ -49,8 +49,7 @@ public final class ArtisanSupplyLineGameTests {
             this.h = h;
             level = h.getLevel();
             var lot = WorkshopLot.of(VillageBlueprint.SAWMILL, h.absolutePos(new BlockPos(11,1,7)), SOUTH);
-            line = WorkshopStreetGameTests.install(h, lot, VillageBlueprint.SAWMILL,
-                    VillageBlueprint.DEPOT.reward.get(), planks ? Items.OAK_PLANKS : Items.STRIPPED_OAK_LOG);
+            line = WorkshopStreetGameTests.manualSaw(h, lot, planks ? Items.OAK_PLANKS : Items.STRIPPED_OAK_LOG);
             saw = (SawBlockEntity)level.getBlockEntity(lot.local(1,1,2));
             depot = (DepotBlockEntity)level.getBlockEntity(lot.local(1,1,3));
             var pipe = line.goods().getBlockPos().south();

@@ -8,7 +8,7 @@ Keep the first machine and build around it. Every workshop starts with a hand cr
 | Mill, crusher route | Millstone | Rear wheel | Wheat Flour | Crushing plant with gravel and paired rolls | Roll foundry with mixed metal recovery |
 | Pressing house | Mechanical Press | Sheets, cold deepslate or heated Netherrack | Craft conduits at the Project Table | Press shop with Press Golem | Clockworks with Mechanical Assembly Golem |
 | [Mixing house](mixing-house.md) | Mechanical Mixer | Stock Dirt or Brass Ingots | Supply a press | Mixing shop with Mixer Golem | Whisk works with Press Golem |
-| Sawmill | Mechanical Saw | Side wheel | Stripped Oak Log or Oak Planks | Timber yard with Gardener and Tree Pot | Forestry hall with Artisan Golem |
+| [Sawmill](sawmill.md) | Mechanical Saw | Side wheel, stripped stock or planks | Building drawer for surplus planks | Timber yard with Gardener and Tree Pot | Forestry hall with Artisan Golem |
 | Wash house | Encased Fan | Rear wheel | Washed Iron Grain | Wash tower with Hydraulic Washing Chamber | Assay works with kiln below |
 | Blast house | Encased Fan | Rear wheel | Glass | Kiln house with Integrated Kiln | Smeltery with washer above |
 
@@ -153,7 +153,9 @@ Brass and the Coal Dust recipe need **Kindled** heat. At the building, open **Ac
 
 **Mixing House.** Keep the two commissioned conduits from II. Choose Dirt or Brass Ingots in **Service → Jobs**. Supply the [heater and external link](mixing-house.md#iii--feed-the-press) yourself. A heated II already connected to a press can keep supplying it. III finishes the frontage and keeps that same output. Follow the gable drawing and skip both funnels.
 
-**Need more room?** Place a [larger barrel](tiered-storage.md) at either port or use a matching upgrade kit on the barrel in place. Copper holds 45 stacks instead of 27. Keep the funnels and their filters. If the outlet fills, clear a slot and let the waiting batch through. The next upgrade keeps your barrels. Leave the crew’s Project Table in place.
+**Sawmill.** Keep the street, high and rear barrels and all four conduits from II. Add one conduit and a Project Table behind the outlet. Choose **Logs → Building boards** in **Service → Jobs**. Leave a plank per kind at the rear and send the rest to the building drawer. See [the paid canopy and flexible floor](sawmill.md). Follow the gable drawing and skip both funnels.
+
+**Need more room?** Place a [larger barrel](tiered-storage.md) at either port or use a matching upgrade kit on the barrel in place. Copper holds 45 stacks instead of 27. Keep the installed conduits or funnels and their filters. If the outlet fills, clear a slot and let the waiting batch through. The next upgrade keeps your barrels. Leave the crew’s Project Table in place.
 
 Keep the flat roof under the new lit gable. Run two rows of bottom stairs up each slope, rising toward the ridge. Put lights behind the two street-facing grille positions. At a mill you can fill both with solid oak planks or fit iron bars or copper grilles. Solid blocks also work in place of the stair courses. **Island** counts local materials by default. Choose **Style** to see the illustrated design. Switch back and forth without changing the building. Hover over a square to see **Also fits** for local materials. For example, oak can replace the spruce posts and dark oak planks. Use glowstone in place of shroomlights, polished andesite and stone bricks for the prismarine roof, and ordinary fired bricks for red nether bricks or waxed cut copper. The plan accepts either material at each marked spot. Machinery, blades, dams and guards have their own requirements.
 
@@ -187,7 +189,6 @@ Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate
 | Line | Route through the workshop |
 | --- | --- |
 | Mill | Left to right at height 1 for the floor mill or 2 for the raised mill, depth 2. Supply at right −1 → funnel → Millstone → funnel → collection at right 3. |
-| Saw | Front to back at right 1, height 1. Supply at depth 0 → funnel → saw → rear Depot → funnel → collection at depth 5. |
 | Wash, blast | Back to front at right 1, height 1. Supply at depth 4 → funnel → Depot → funnel → collection at depth 0. |
 
 **Ship before finishing the gable.** On the mill, these four additions already move flour. Set the filter, put one wheat in the inlet and check the collection barrel. A delivery at this point proves the line works. To earn Tier III you still need the other 52 blocks and a running drive.
@@ -208,8 +209,6 @@ For the press rows, choose the job through **Service** from II onward. Collect s
 | Press over Basin with Kindled heat | 2 cobblestone, 1 redstone dust and 1 Coal Dust | Netherrack | 2 blocks |
 | Mixer | 1 sand, 1 gravel, 1 clay ball | Dirt | 2 dirt |
 | Mixer with Kindled heat | 1 copper ingot and 1 zinc ingot | Brass Ingot | 2 ingots |
-| Saw, first pass | 1 oak log | Stripped Oak Log | 1 stripped log |
-| Saw, second pass | 1 stripped oak log | Oak Planks | 6 boards |
 | Wash | 1 Iron Fines | Washed Iron Grain | 2 grains |
 | Blast | 1 sand | Glass | 1 glass |
 
@@ -284,7 +283,7 @@ Put **two andesite** in the mixer’s rear barrel. Feed loose **Washed Iron Grai
 
 ### Fit the next pair
 
-Use a Tier III or later shop with two installed Precision Funnels. A sawmill or mill can supply a wash house. A Mixing House uses conduits and has no fitting jig. Keep the original line on water power with both funnels enabled. Open upgrades on the finished workshop’s original machine. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.
+Use a Tier III or later shop with two installed Precision Funnels. A mill can supply a wash house. Pressing Houses, Mixing Houses and Sawmills use conduits and have no fitting jig. Keep the original line on water power with both funnels enabled. Open upgrades on the finished workshop’s original machine. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.
 
 | Parts for two Precision Funnels | Workshop fitting | Ordinary crafting |
 | --- | ---: | ---: |
@@ -388,4 +387,4 @@ Build a Project Table at `(0,1,6)`. Face the first worker toward it from `(0,1,7
 
 Wait for each worker to deliver. If a job stalls, check the shaft, the chosen recipe and the drawer's [stock and reserves](workshop-production.md). Return to the original workshop machine with your Omni-Tool to finish.
 
-For six boards per log, keep using the front saw in two passes. The rear Artisan makes four boards per log unattended. See [the sawmill supply and throughput trials](evidence/sawmill-784/README.md).
+For six boards per log, choose **Logs → Planks** and let the high barrel return stripped logs for the second cut. The rear Artisan makes four boards per log. Give it separate stock to avoid competing for the same logs. See [the Sawmill orders](sawmill.md).

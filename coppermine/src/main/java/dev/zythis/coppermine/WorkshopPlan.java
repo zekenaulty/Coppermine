@@ -135,6 +135,8 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
             PressingHouseLayout.add(b, key.stage);
         } else if (family == VillageBlueprint.MIX_HOUSE) {
             MixingHouseLayout.add(b, key.stage);
+        } else if (family == VillageBlueprint.SAWMILL) {
+            SawmillLayout.add(b, key.stage);
         } else if (key.stage >= 3) {
             WorkshopBays.ports(b, family, key.floorMill);
             WorkshopArchitecture.front(b, family);

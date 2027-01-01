@@ -210,18 +210,18 @@ public final class MixingHouseGameTests {
             var builder = IntegratedKilnGameTests.actor(h, jig.local(2, 1, 0));
             builder.setGameMode(GameType.SURVIVAL);
             var project = new CompoundTag();
-            var sawId = UUID.randomUUID();
-            Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", sawId);
-            jig.record(builder, VillageBlueprint.SAWMILL, project, "");
-            var record = VillageCommissions.Villages.in(level).workshop(sawId);
+            var blastId = UUID.randomUUID();
+            Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", blastId);
+            jig.record(builder, VillageBlueprint.BLAST_HOUSE, project, "");
+            var record = VillageCommissions.Villages.in(level).workshop(blastId);
             record.putString("Branch", "automatic");
             record.putInt("Stage", 3);
             builder.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
             var inv = builder.getInventory();
             for (int i = 0; i < parts.size(); i++) inv.setItem(9 + i, parts.get(i));
-            view = MillUpgrade.open(builder, WorkshopPlan.anchor(jig, VillageBlueprint.SAWMILL));
+            view = MillUpgrade.open(builder, WorkshopPlan.anchor(jig, VillageBlueprint.BLAST_HOUSE));
             h.assertTrue(view.hasUUID("Fitting") && MillUpgrade.choose(builder,
-                new MillUpgrade.Choice(view.getUUID("Fitting"), MillUpgrade.FIT_PAIR)), "working saw fitting refused");
+                new MillUpgrade.Choice(view.getUUID("Fitting"), MillUpgrade.FIT_PAIR)), "working blast fitting refused");
             var funnel = PrecisionContent.FUNNEL_ITEM.get();
             h.assertTrue(inv.countItem(funnel) == 2 && inv.countItem(Items.COMPARATOR) == 0
                 && inv.countItem(AllItems.BRASS_SHEET.get()) == 0 && inv.countItem(AllBlocks.BRASS_FUNNEL.asItem()) == 0,
@@ -650,9 +650,9 @@ public final class MixingHouseGameTests {
         var outlet = line.port(false);
         var neighbor = new Line(h, Direction.NORTH, new BlockPos(4, 4, 23));
         neighbor.grow(2);
-        var jig = WorkshopLot.of(VillageBlueprint.SAWMILL, h.absolutePos(new BlockPos(18, 4, 1)), Direction.SOUTH);
-        if (fitting) WorkshopStreetGameTests.install(h, jig, VillageBlueprint.SAWMILL,
-            VillageBlueprint.DEPOT.reward.get(), Items.STRIPPED_OAK_LOG);
+        var jig = WorkshopLot.of(VillageBlueprint.BLAST_HOUSE, h.absolutePos(new BlockPos(18, 4, 1)), Direction.SOUTH);
+        if (fitting) WorkshopStreetGameTests.install(h, jig, VillageBlueprint.BLAST_HOUSE,
+            VillageBlueprint.DEPOT.reward.get(), Items.GLASS);
         var at = h.absolutePos(new BlockPos(3, 3, 4));
         var rolls = RollCrusherGameTests.kit(h, at, Direction.NORTH);
         var stop = at.above(2);

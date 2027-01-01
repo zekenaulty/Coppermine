@@ -16,6 +16,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
@@ -43,7 +44,7 @@ public final class SawmillStockGameTests {
     private static final Logger LOG = LogUtils.getLogger();
     private static final VillageBlueprint FAMILY = VillageBlueprint.SAWMILL;
 
-    private static final class Yard {
+    static final class Yard {
         final GameTestHelper h;
         final ServerLevel level;
         final WorkshopLot lot;
@@ -98,6 +99,47 @@ public final class SawmillStockGameTests {
                 }
             }
             LOG.info("SAWMILL install {} {}", stage, bill);
+        }
+
+        ServerPlayer owner;
+        UUID building;
+
+        WorkshopSetup inspect() { return WorkshopService.inspect(owner, building); }
+
+        void powered() {
+            var wait = WorkshopTrial.check(level, lot, plan, false);
+            h.assertTrue(wait.isEmpty(), wait);
+        }
+
+        void commission() {
+            if (owner == null) {
+                owner = IntegratedKilnGameTests.actor(h, lot.local(2, 1, 0));
+                owner.setGameMode(GameType.SURVIVAL);
+                building = UUID.randomUUID();
+                var project = new CompoundTag();
+                Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", building);
+                lot.record(owner, FAMILY, project, "");
+            }
+            var record = VillageCommissions.Villages.in(level).workshop(building);
+            record.putString("Branch", plan.branch());
+            record.putInt("Stage", plan.stage());
+            var setup = inspect();
+            h.assertTrue(setup != null && setup.unsafe().isEmpty(), "cannot commission " + plan.stage() + " " + (setup == null ? "no setup" : setup.unsafe()));
+            if (!setup.ready()) WorkshopCommission.supply(owner, setup, false);
+            PressingHouseGameTests.commission(h, owner, building);
+            h.assertTrue(owner.getInventory().items.stream().noneMatch(s -> WorkshopCommission.current(owner, s, setup.site)),
+                "carried a filed plan");
+        }
+
+        void choose(String key) {
+            var before = inspect();
+            int index = before.jobs.stream().map(WorkshopRoutes.Job::key).toList().indexOf(key);
+            var change = new WorkshopActions.Change(BuildingSession.Action.JOB, index);
+            var preview = WorkshopActions.run(owner, before, change, false);
+            h.assertTrue(change.equals(preview.preview()), preview.note());
+            var confirmed = WorkshopActions.run(owner, inspect(), change, true);
+            var after = inspect();
+            h.assertTrue(after.ready() && after.job.key().equals(key), confirmed.note());
         }
 
         void ready() {
@@ -294,7 +336,7 @@ public final class SawmillStockGameTests {
         class Line {
             long start;
             ItemStack stripped;
-            PrecisionExtractorEntity exit;
+            CopperlineConduitEntity exit;
             BarrelBlockEntity supply;
             BarrelBlockEntity receipt;
             ItemStack boards = ItemStack.EMPTY;
@@ -322,45 +364,33 @@ public final class SawmillStockGameTests {
                 }
             }
 
-            void filter(Item item) {
-                exit.policy.ghosts[0] = new ItemStack(item);
-                exit.changed();
-            }
-
             void automate() {
-                yard.install(3);
-                exit = (PrecisionExtractorEntity) yard.at(1, 4);
+                yard.commission();
+                exit = (CopperlineConduitEntity) yard.at(1, 4);
                 supply = (BarrelBlockEntity) yard.at(1, 0);
                 receipt = (BarrelBlockEntity) yard.at(1, 5);
-                filter(Items.STRIPPED_OAK_LOG);
                 h.assertTrue(saw == yard.at(1, 2) && depot == yard.at(1, 3), "original station replaced");
             }
 
             void block() {
-                yard.verify();
-                var cut = take(receipt, Items.STRIPPED_OAK_LOG);
-                h.assertTrue(receipt.isEmpty() && supply.isEmpty() && stock.isEmpty(), "extra log");
-                LOG.info("SAWMILL automatic stripping ticks {}", level.getGameTime() - start);
+                h.assertTrue(receipt.isEmpty() && supply.isEmpty(), "extra stock");
                 for (int i = 0; i < receipt.getContainerSize(); i++) receipt.setItem(i, new ItemStack(Items.STONE, 64));
-                filter(Items.OAK_PLANKS);
-                supply.setItem(0, cut);
+                yard.arm();
+                supply.setItem(0, stock.split(1));
                 start = level.getGameTime();
             }
 
             void stalled() {
-                h.assertTrue(exit.buffered() == 1 && exit.buffer.getFirst().is(Items.OAK_PLANKS)
-                    && depot.getHeldItem().is(Items.OAK_PLANKS) && depot.getHeldItem().getCount() == 5,
-                    "waiting for reserved boards · " + exit.status());
-                h.assertTrue(receipt.countItem(Items.STONE) == 27 * 64 && receipt.countItem(Items.OAK_PLANKS) == 0,
-                    "overwrote full barrel");
-                LOG.info("SAWMILL blocked tick {} buffered {} depot {}", level.getGameTime() - start,
-                    exit.buffered(), depot.getHeldItem());
+                h.assertTrue(depot.getHeldItem().is(Items.OAK_PLANKS) && depot.getHeldItem().getCount() == 6,
+                    "waiting for six boards on catch");
+                h.assertTrue(receipt.countItem(Items.STONE) == 27 * 64 && receipt.countItem(Items.OAK_PLANKS) == 0
+                    && !WorkshopTrial.remaining(level, yard.lot, yard.plan, yard.ticket).isEmpty(),
+                    "overwrote full barrel or credited undelivered boards");
             }
 
             void finish() {
-                var inlet = (PrecisionExtractorEntity) yard.at(1, 1);
-                h.assertTrue(saw.inventory.isEmpty() && depot.getHeldItem().isEmpty() && inlet.buffered() == 0
-                    && supply.isEmpty() && exit.buffered() == 0 && receipt.countItem(Items.STONE) == 26 * 64,
+                h.assertTrue(saw.inventory.isEmpty() && depot.getHeldItem().isEmpty() && supply.isEmpty()
+                    && receipt.countItem(Items.STONE) == 26 * 64 && stock.isEmpty(),
                     "undelivered or displaced stock");
                 h.assertTrue(level.getEntitiesOfClass(ItemEntity.class, AABB.of(yard.lot.bounds())).isEmpty(), "loose stock");
                 int delivered = receipt.countItem(Items.OAK_PLANKS);
@@ -375,14 +405,22 @@ public final class SawmillStockGameTests {
         }).thenExecute(() -> line.feed(stock.split(1)))
             .thenWaitUntil(() -> line.collect(Items.STRIPPED_OAK_LOG))
             .thenExecute(() -> line.feed(line.stripped)).thenWaitUntil(() -> line.collect(Items.OAK_PLANKS))
-            .thenExecute(() -> yard.install(2)).thenWaitUntil(yard::ready).thenExecute(yard::arm)
-            .thenExecute(() -> line.feed(stock.split(1))).thenWaitUntil(() -> line.collect(Items.STRIPPED_OAK_LOG))
-            .thenExecute(yard::verify).thenExecute(() -> line.feed(line.stripped))
-            .thenWaitUntil(() -> line.collect(Items.OAK_PLANKS)).thenExecute(line::automate)
-            .thenWaitUntil(yard::ready).thenExecute(yard::arm).thenExecute(() -> {
-                line.start = level.getGameTime();
-                line.supply.setItem(0, stock.split(1));
-            }).thenWaitUntil(() -> h.assertTrue(line.receipt.countItem(Items.STRIPPED_OAK_LOG) == 1, "no shipment"))
+            .thenExecute(() -> yard.install(2)).thenWaitUntil(yard::powered).thenExecute(line::automate).thenWaitUntil(yard::ready)
+            .thenExecute(yard::arm).thenExecute(() -> line.supply.setItem(0, stock.split(1)))
+            .thenWaitUntil(() -> h.assertTrue(line.receipt.countItem(Items.STRIPPED_OAK_LOG) == 1, "no shipment"))
+            .thenExecute(() -> {
+                yard.verify();
+                line.stripped = take(line.receipt, Items.STRIPPED_OAK_LOG);
+                yard.choose("log_boards");
+                line.feed(line.stripped);
+            }).thenWaitUntil(() -> h.assertTrue(line.receipt.countItem(Items.OAK_PLANKS) == 6, "missing second batch"))
+            .thenExecute(() -> {
+                line.boards.grow(line.receipt.removeItem(0, 64).getCount());
+                yard.install(3);
+            }).thenWaitUntil(yard::powered).thenExecute(() -> {
+                yard.commission();
+                h.assertTrue(yard.inspect().job.key().equals("log_boards"), "upgrade changed order");
+            }).thenWaitUntil(yard::ready)
             .thenExecute(line::block).thenWaitUntil(line::stalled).thenExecute(() -> {
                 var registries = level.registryAccess();
                 line.exit.loadWithComponents(line.exit.saveWithFullMetadata(registries), registries);
@@ -392,6 +430,7 @@ public final class SawmillStockGameTests {
                 line.start = level.getGameTime();
             }).thenWaitUntil(() -> h.assertTrue(line.receipt.countItem(Items.OAK_PLANKS) == 6, "missing boards"))
             .thenExecute(() -> {
+                yard.verify();
                 line.finish();
                 LOG.info("SAWMILL restarted 6 boards after {} ticks", level.getGameTime() - line.start);
             }).thenIdle(32).thenExecute(() -> {
@@ -472,9 +511,10 @@ public final class SawmillStockGameTests {
             }
         }
         var forest = new Forest();
-        h.startSequence().thenWaitUntil(yard::ready).thenExecute(forest::plant)
+        h.startSequence().thenWaitUntil(yard::powered).thenExecute(yard::commission)
+            .thenWaitUntil(yard::ready).thenExecute(forest::plant)
             .thenWaitUntil(() -> h.assertTrue(gardener.harvests() == 1, "missing first harvest"))
-            .thenExecute(forest::upgrade).thenWaitUntil(yard::ready).thenExecute(forest::pause)
+            .thenExecute(forest::upgrade).thenWaitUntil(yard::powered).thenExecute(yard::commission).thenWaitUntil(yard::ready).thenExecute(forest::pause)
             .thenIdle(40).thenExecute(forest::restart).thenWaitUntil(() ->
                 h.assertTrue(table.countItem(Items.OAK_PLANKS) == forest.first * 4, "missing first batch"))
             .thenWaitUntil(() -> h.assertTrue(gardener.harvests() == 2 && forest.artisan.batches() == 2,
@@ -497,23 +537,24 @@ public final class SawmillStockGameTests {
         yard.install(3);
         var opposite = SawmillCut.forOrder(expected == SawmillCut.STRIP);
         var supply = (BarrelBlockEntity) yard.at(1, 0);
-        var exit = (PrecisionExtractorEntity) yard.at(1, 4);
+        var exit = (CopperlineConduitEntity) yard.at(1, 4);
         var receipt = (BarrelBlockEntity) yard.at(1, 5);
-        exit.policy.ghosts[0] = new ItemStack(expected.output());
-        exit.changed();
-        h.startSequence().thenWaitUntil(yard::ready).thenExecute(() -> {
-            exit.policy.ghosts[1] = new ItemStack(opposite.output());
-            exit.changed();
+        h.startSequence().thenWaitUntil(yard::powered).thenExecute(() -> {
+            yard.commission();
+            if (expected == SawmillCut.BOARDS) yard.choose("log_boards");
+        }).thenWaitUntil(yard::ready).thenExecute(() -> {
+            var filter = exit.port(ConduitDomain.ITEM, Direction.NORTH).extractFilter;
+            filter.items[8] = new ItemStack(opposite.output());
+            exit.portsChanged();
             h.assertFalse(WorkshopTrial.check(yard.level, yard.lot, yard.plan, true).isEmpty(), "mixed filter accepted");
-            exit.policy.ghosts[1] = ItemStack.EMPTY;
-            exit.changed();
+            filter.items[8] = ItemStack.EMPTY;
+            exit.portsChanged();
             yard.arm();
             h.assertTrue(SawmillCut.forFilter(expected.output()) == expected
-                && SawmillCut.forFilter(Items.AIR) == null && SawmillCut.forFilter(Items.BIRCH_PLANKS) == null,
+                && SawmillCut.forFilter(Items.AIR) == null && SawmillCut.forFilter(Items.BIRCH_PLANKS) == SawmillCut.BOARDS,
                 "invalid filter");
-            exit.policy.ghosts[0] = new ItemStack(opposite.output());
-            exit.changed();
-            supply.setItem(0, new ItemStack(opposite.input()));
+            yard.choose(opposite == SawmillCut.BOARDS ? "log_boards" : "log_strip");
+            supply.setItem(0, new ItemStack(Items.OAK_LOG));
         }).thenWaitUntil(() -> h.assertTrue(receipt.countItem(opposite.output()) == (opposite == SawmillCut.STRIP ? 1 : 6),
             "opposite job never shipped")).thenExecute(() -> {
             var actual = receipt.removeItem(0, 64);
@@ -524,18 +565,13 @@ public final class SawmillStockGameTests {
                 "receipt used the wrong feed or result");
             h.assertFalse(WorkshopTrial.remaining(yard.level, yard.lot, yard.plan, yard.ticket).isEmpty(),
                 "filter replaced the order");
-            var registries = yard.level.registryAccess();
-            exit.loadWithComponents(exit.saveWithFullMetadata(registries), registries);
-            h.assertTrue(WorkshopTrial.acceptedOutput(exit, expected.output())
-                && !WorkshopTrial.acceptedOutput(exit, opposite.output()), "order lost across interruption");
-            exit.policy.ghosts[0] = new ItemStack(expected.output());
-            exit.changed();
-            for (var proof : yard.plan.proofs()) {
-                var machine = yard.level.getBlockEntity(proof.at(yard.lot));
-                h.assertFalse(machine.getPersistentData().getCompound(WorkshopTrial.KEY).getBoolean("Done"),
-                    "substituted " + proof.activity());
-            }
-            supply.setItem(0, new ItemStack(expected.input()));
+            WorkshopStorageGameTests.reload(exit);
+            String original = expected == SawmillCut.BOARDS ? "log_boards" : "log_strip";
+            h.assertTrue(yard.ticket.getString(WorkshopShipment.JOB).equals(original), "lost armed order");
+            yard.choose(original);
+            h.assertFalse(WorkshopTrial.remaining(yard.level, yard.lot, yard.plan, yard.ticket).isEmpty(),
+                "opposite shipment earned credit");
+            supply.setItem(0, new ItemStack(Items.OAK_LOG));
         }).thenWaitUntil(() -> h.assertTrue(receipt.countItem(expected.output()) == (expected == SawmillCut.STRIP ? 1 : 6),
             "original job never shipped")).thenExecute(() -> {
                 yard.verify();
@@ -551,27 +587,29 @@ public final class SawmillStockGameTests {
         yard.install(3);
         var feed = WorkshopStorageGameTests.upgrade(h, yard.lot.local(1, 1, 0));
         var goods = WorkshopStorageGameTests.upgrade(h, yard.lot.local(1, 1, 5));
-        var exit = (PrecisionExtractorEntity) yard.at(1, 4);
-        exit.policy.ghosts[0] = new ItemStack(Items.STRIPPED_OAK_LOG);
-        exit.changed();
+        var exit = (CopperlineConduitEntity) yard.at(1, 4);
+        var high = WorkshopStorageGameTests.upgrade(h, yard.lot.local(1, 3, 3));
+        var depot = (DepotBlockEntity) yard.at(1, 3);
         for (int i = 0; i < 45; i++) goods.setItem(i, new ItemStack(Items.STONE, 64));
-        h.startSequence().thenWaitUntil(yard::ready).thenExecute(() -> {
+        h.startSequence().thenWaitUntil(yard::powered).thenExecute(yard::commission).thenWaitUntil(yard::ready).thenExecute(() -> {
             yard.arm();
             feed.setItem(44, new ItemStack(Items.OAK_LOG));
-        }).thenWaitUntil(() -> h.assertTrue(exit.buffered() == 1 && feed.isEmpty(), "blocked cut"))
+        }).thenWaitUntil(() -> h.assertTrue(depot.getHeldItem().is(Items.STRIPPED_OAK_LOG) && feed.isEmpty(), "blocked cut"))
           .thenExecute(() -> {
               WorkshopStorageGameTests.reload(feed);
               WorkshopStorageGameTests.reload(goods);
               WorkshopStorageGameTests.reload(exit);
           }).thenExecuteAfter(32, () -> {
-              h.assertTrue(exit.buffered() == 1 && goods.countItem(Items.STONE) == 45 * 64
+              h.assertTrue(depot.getHeldItem().is(Items.STRIPPED_OAK_LOG) && goods.countItem(Items.STONE) == 45 * 64
                   && !WorkshopTrial.remaining(yard.level, yard.lot, yard.plan, yard.ticket).isEmpty(), "credited before receipt");
               h.assertTrue(goods.removeItem(34, 64).getCount() == 64, "drain one slot");
-          }).thenWaitUntil(yard::verify).thenExecute(() -> yard.install(4))
-          .thenWaitUntil(yard::ready).thenExecute(() -> yard.install(5))
+          }).thenWaitUntil(yard::verify).thenExecute(() -> yard.install(4)).thenWaitUntil(yard::powered).thenExecute(yard::commission)
+          .thenWaitUntil(yard::ready).thenExecute(() -> yard.install(5)).thenWaitUntil(yard::powered).thenExecute(yard::commission)
           .thenWaitUntil(yard::ready).thenExecuteAfter(30, () -> {
               h.assertTrue(yard.at(1, 0) == feed && yard.at(1, 5) == goods && yard.at(1, 4) == exit
-                  && exit.policy.ghosts[0].is(Items.STRIPPED_OAK_LOG) && feed.isEmpty() && exit.buffered() == 0
+                  && yard.level.getBlockEntity(yard.lot.local(1, 3, 3)) == high
+                  && exit.port(ConduitDomain.ITEM, Direction.NORTH).extractFilter.test(new ItemStack(Items.STRIPPED_OAK_LOG))
+                  && feed.isEmpty() && depot.getHeldItem().isEmpty()
                   && goods.getItem(34).is(Items.STRIPPED_OAK_LOG) && goods.countItem(Items.STRIPPED_OAK_LOG) == 1
                   && goods.countItem(Items.STONE) == 44 * 64, "lost stock, port or settings");
           }).thenSucceed();
