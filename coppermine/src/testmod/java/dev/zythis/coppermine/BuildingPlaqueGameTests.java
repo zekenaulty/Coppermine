@@ -330,6 +330,13 @@ public final class BuildingPlaqueGameTests {
         level.setBlockAndUpdate(step.west(4), Blocks.STONE.defaultBlockState());
         h.assertTrue(BuildingPlaque.install(p, site) && face(site).equals(step.west(4).above())
             && level.getBlockState(face(site)).getValue(BuildingPlaque.STANDING), "failed to use opposite step");
+        var behind = face(site).relative(level.getBlockState(face(site)).getValue(BuildingPlaque.FACING).getOpposite());
+        level.setBlockAndUpdate(behind, Blocks.STONE_BRICKS.defaultBlockState());
+        h.assertTrue(!level.getBlockState(face(site)).getValue(BuildingPlaque.STANDING)
+            && BuildingPlaque.bound(level, face(site), site), "kept its stand against a new wall or lost its building");
+        level.removeBlock(behind, false);
+        h.assertTrue(level.getBlockState(face(site)).getValue(BuildingPlaque.STANDING)
+            && BuildingPlaque.bound(level, face(site), site), "lost its stand or its building with the wall");
         for (var facing : Direction.Plane.HORIZONTAL) for (boolean standing : new boolean[] {false, true}) {
             var outline = VillageBoardContent.PLAQUE.get().defaultBlockState().setValue(BuildingPlaque.FACING, facing)
                 .setValue(BuildingPlaque.STANDING, standing).getShape(level, BlockPos.ZERO).bounds();

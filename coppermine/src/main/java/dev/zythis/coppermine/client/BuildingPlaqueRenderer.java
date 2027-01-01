@@ -34,7 +34,7 @@ public final class BuildingPlaqueRenderer implements BlockEntityRenderer<Buildin
         pose.pushPose();
         pose.translate(.5, .5, .5);
         pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
-        pose.translate(0, 0, -.465);
+        pose.translate(0, 0, -.455);
         pose.scale(.0105f, -.0105f, .0105f);
         int color = switch (status) {
             case "Running", "Complete", "Furnished" -> 0xff9cffcf;
