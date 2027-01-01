@@ -204,7 +204,7 @@ final class WorkshopService {
             data.putString("Bill", press.bill());
             data.putString("Supply", press.detail());
         }
-        String shortage = batch ? press.next() : line.shortage(setup.job);
+        String shortage = batch ? press.next() : mixing ? MixingOrderGuide.shortage(setup) : line.shortage(setup.job);
         if (!batch && shortage.isEmpty()) shortage = setup.order.shortage();
         if (mixing && !shortage.isEmpty()) shortage = "Next portion · " + shortage;
         data.putBoolean("Stocked", shortage.isEmpty() && !line.nodes.isEmpty() && (!batch || !press.detail().isEmpty()));

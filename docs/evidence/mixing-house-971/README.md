@@ -70,6 +70,12 @@ Use a fresh south-facing V drawing with the shown heat, rear drives set to 64 RP
 
 The final client used 1280×720 and 854×480 at scale 2 for the same previews. Resizing and paging before confirmation kept the same job. This checks the English display and the server state. Independent discovery, other locales and unaided Survival remain open.
 
+### Check a larger street barrel
+
+In the [outlet regression](../../../coppermine/src/testmod/java/dev/zythis/coppermine/MixingOrderGameTests.java), stage a west-facing III with a Solar Hearth. Upgrade the street barrel to copper, fill all 45 slots with 64 stone each and supply a single brass portion. Before the correction, Service asked for another copper and showed no counts. Afterward the menu leads with **Free space in the street barrel** and shows two brass in the Basin and zero at the street. Inspection leaves the barrel’s saved data intact. Take out one stack of stone. Two brass arrive, 44 stacks of stone remain and the Basin clears.
+
+The separate fitted-storage check adds one matrix and **stages** another 64 brass after production. The readout counts all 66, with the same stock revision and saved contents. Applying a lock hides the count. A separate unopened rear loot table stayed unopened during inspection. These are server checks. The client frames above use ordinary barrels.
+
 ## One paid Order Ledger, same press and external link
 
 Build the [two lots](../../mixing-house.md#make-one-order-ledger). The comparison stages a Hearth under the II Basin or uses III as drawn. Both Mixer jobs, the Press job and the ten covered conduit line start with no intermediate stock. Use two pastes for the Mixer, seven for the Press, then select Brass Ingots and Brass Sheets. The four external arm settings come from the server conduit menu. The test supplies one copper and one zinc, a book, a tube and a mechanism. It orders one Ledger directly on the worker. Two ingots reach the Press and two sheets reach the drawer. Both shipment probes finish. The paid craft settles once with empty work surfaces, no loose items, no direct pickup and no second craft through 120 more ticks. A receipt proves the observed sequence, with no identity guarantee against intervening manual substitution.

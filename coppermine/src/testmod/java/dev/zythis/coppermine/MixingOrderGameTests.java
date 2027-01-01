@@ -7,13 +7,19 @@ import dev.zythis.coppermine.BuildingSession.Action;
 import dev.zythis.coppermine.MixingHouseGameTests.Line;
 import dev.zythis.coppermine.WorkshopActions.Change;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.LockCode;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -183,10 +189,70 @@ public final class MixingOrderGameTests {
             }).thenSucceed();
     }
 
+    @GameTest(template = "works_lot", batch = "mixing_orders", timeoutTicks = 1200)
+    public static void upgradedMixerExitReportsBackPressureBeforeRestocking(GameTestHelper h) {
+        var line = new Line(h, Direction.WEST);
+        var level = h.getLevel();
+        level.setBlockAndUpdate(line.heat, SolarThermalContent.HEARTH.get().defaultBlockState());
+        line.grow(3);
+        var shop = new Shop(line, line.register());
+        var access = level.registryAccess();
+        var brass = AllItems.BRASS_INGOT.get();
+        var goods = WorkshopStorageGameTests.upgrade(h, line.lot.local(1, 1, 0));
+        h.assertTrue(goods.getContainerSize() == 45, "expected copper barrel");
+        for (int slot = 0; slot < goods.getContainerSize(); slot++) goods.setItem(slot, new ItemStack(Items.STONE, 64));
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(shop.view().power.isEmpty(), "waiting for water"))
+            .thenExecute(() -> {
+                shop.teach();
+                shop.change(Action.JOB, 1);
+                var rear = line.barrel(true);
+                rear.setLootTable(BuiltInLootTables.SIMPLE_DUNGEON);
+                h.assertTrue(MixingOrderGuide.shortage(shop.view()).contains("access") && rear.getLootTable() != null,
+                    "inspection unpacked rear loot");
+                rear.setLootTable(null);
+                line.stock(1);
+            }).thenWaitUntil(() -> h.assertTrue(OreAssayMachineGameTests.count(line.basin.getOutputInventory(), brass) == 2,
+                "brass missing from blocked Basin"))
+            .thenIdle(30).thenExecute(() -> {
+                var before = goods.saveWithFullMetadata(access);
+                var door = new BuildingSession.Door(BuildingSession.Kind.PLAQUE,
+                    BlockPos.of(shop.view().site.record().getLong(BuildingPlaque.KEY)),
+                    level.dimension().location().toString(), "");
+                var status = WorkshopService.open(shop.owner(), shop.view(), door, 0, null).getCompound("Service");
+                WorkshopService.dismiss(shop.owner());
+                h.assertTrue(status.getString("Next").contains("Free space in the street barrel")
+                    && status.getString("Supply").contains("Basin output 2 · Street barrel 0"),
+                    "wrong copper exit " + status.getString("Next") + " / " + status.getString("Supply"));
+                h.assertTrue(goods.saveWithFullMetadata(access).equals(before) && line.barrel(true).isEmpty()
+                    && OreAssayMachineGameTests.count(line.basin.getOutputInventory(), brass) == 2,
+                    "inspection changed stock");
+                h.assertTrue(goods.removeItem(0, 64).getCount() == 64, "no blocker");
+            }).thenWaitUntil(() -> h.assertTrue(goods.countItem(brass) == 2, "blocked after making room"))
+            .thenIdle(50).thenExecute(() -> {
+                var guide = MixingOrderGuide.read(shop.view());
+                h.assertTrue(guide.exit().isEmpty() && guide.supply().contains("Basin output 0 · Street barrel 2")
+                    && goods.countItem(Items.STONE) == 44 * 64 && line.basin.isEmpty(), "wrong copper recovery");
+                // A fitted slot can contain more than one visible stack. Never unpack it for a reading.
+                h.assertTrue(goods.fit(new ItemStack(ProjectTableContent.MATRICES.get(0).get())) == 1
+                    && goods.getContainerSize() == 0 && goods.stock().insert(new ItemStack(brass, 64), false).isEmpty(),
+                    "protected fixture");
+                var before = goods.saveWithFullMetadata(access);
+                long revision = goods.stock().revision();
+                h.assertTrue(MixingOrderGuide.read(shop.view()).supply().contains("Street barrel 66")
+                    && goods.stock().revision() == revision && before.equals(goods.saveWithFullMetadata(access)),
+                    "protected count or stock mutation");
+                goods.applyComponents(DataComponentMap.EMPTY, DataComponentPatch.builder()
+                    .set(DataComponents.LOCK, new LockCode("Service key")).build());
+                var hidden = MixingOrderGuide.read(shop.view());
+                h.assertTrue(hidden.supply().isEmpty() && hidden.exit().contains("access")
+                    && goods.stock().revision() == revision, "locked stock exposed");
+            }).thenSucceed();
+    }
+
     @GameTest(template = "works_lot", batch = "mixing_orders", timeoutTicks = 2200)
     public static void adjacentMixerCannotLendAChargeOrAnOldDelivery(GameTestHelper h) {
-        var first = new Line(h, Direction.SOUTH, new net.minecraft.core.BlockPos(9, 4, 6));
-        var other = new Line(h, Direction.SOUTH, new net.minecraft.core.BlockPos(18, 4, 6));
+        var first = new Line(h, Direction.SOUTH, new BlockPos(9, 4, 6));
+        var other = new Line(h, Direction.SOUTH, new BlockPos(18, 4, 6));
         for (var line : java.util.List.of(first, other)) {
             line.grow(3);
             configure(h, line.lot, line.plan, "dirt");
@@ -237,8 +303,8 @@ public final class MixingOrderGameTests {
     @GameTest(template = "works_lot", batch = "mixing_orders", timeoutTicks = 1400)
     public static void replacedPlanRepairsOnlyTheChosenMixer(GameTestHelper h) {
         var level = h.getLevel();
-        var line = new Line(h, Direction.SOUTH, new net.minecraft.core.BlockPos(9, 4, 6));
-        var other = new Line(h, Direction.SOUTH, new net.minecraft.core.BlockPos(18, 4, 6));
+        var line = new Line(h, Direction.SOUTH, new BlockPos(9, 4, 6));
+        var other = new Line(h, Direction.SOUTH, new BlockPos(18, 4, 6));
         var p = VillageBoardGameTests.viewer(level, "MixRecovery");
         p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         for (var lot : java.util.List.of(line, other)) {

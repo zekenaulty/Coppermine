@@ -14,7 +14,7 @@ You can also make brass here. Put **Kindled heat** in the floor directly under t
 
 Preview **Upgrades → 2 → Plan and bill** at the plaque. Remove the crank and pick it up. If it falls into the Basin, take it out before setup. The drawing adds eight waterway blocks, one water source, one Water Wheel, one Shaft, one Gearbox, two large and three small Cogwheels, two barrels and two Copperline Conduits. You now have 68 installed pieces. The two gear pairs raise 8 RPM to the Mixer’s **32 RPM** minimum. The Mixer uses 128 of the wheel’s 256 SU.
 
-One craft makes eight conduits. Bring two Andesite Alloy, Redstone Dust, a Shaft and a Fluid Pipe. Add three Copper Sheets on Easy or four on Normal. Expert takes two sheets, a Pressure Frame and a Ceramic Seal. Extreme takes two sheets, a Reinforced Frame Bank and a Thermal Regulator. Save the surplus for longer runs.
+One craft makes eight conduits. Bring two Andesite Alloy, Redstone Dust, a Shaft and a Fluid Pipe. Add two Copper Sheets on Easy or four on Normal. Expert takes two sheets, a Pressure Frame and a Ceramic Seal. Extreme takes two sheets, a Reinforced Frame Bank and a Thermal Regulator. Save the surplus for longer runs.
 
 1. Use the commissioning plan in air. Under **Connections**, paste once for the rear feed and once for collection. Skip ready connections. Check each proposed change before confirming. The last paste sets the Basin recipe and enables flow. A completed plan files itself. Use **Finish** on an upgrade. A personal print checks completion automatically.
 2. Open **Service → Jobs** at the plaque with an empty hand. Choose one product. The job sets the Basin filter and the two conduits. Stock the **rear barrel**, behind the Mixer. Collect at the **street barrel** in front.
