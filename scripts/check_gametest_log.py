@@ -71,7 +71,8 @@ import production_benchmark as benchmark
 # #873 checks private revisions, original sites, utilities, payment and live drive validation.
 # #950 checks the workshop directory and remote access limits.
 # #873 checks 24 additional standard drawings and cross-family locks.
-MIN_REQUIRED = 2602
+# #873 checks all six private workshop starters and 26 earned drawings.
+MIN_REQUIRED = 2634
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

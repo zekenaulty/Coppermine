@@ -40,7 +40,7 @@ public final class BuildingSession {
     }
 
     private record Session(Door door, long expires, UUID token, List<UUID> choices, int page, UUID building,
-                           int stage, String name, UUID guide, boolean projects, int layout, MillCapture capture) {}
+                           int stage, String name, UUID guide, boolean projects, int layout, WorkshopCapture capture) {}
     private static final Map<ServerPlayer, Session> SESSIONS = new WeakHashMap<>();
     private static final int PAGE_SIZE = 5;
     public static final int NAME_LIMIT = 24;
@@ -102,7 +102,7 @@ public final class BuildingSession {
     }
 
     private static CompoundTag send(ServerPlayer player, Door door, int page, List<UUID> choices,
-                                    CompletedBuilding site, CompoundTag data, MillCapture capture) {
+                                    CompletedBuilding site, CompoundTag data, WorkshopCapture capture) {
         MillUpgrade.dismiss(player);
         var token = UUID.randomUUID();
         SESSIONS.put(player, new Session(door, player.level().getGameTime() + 6000, token, choices, page,
@@ -203,7 +203,7 @@ public final class BuildingSession {
         data.putString("EditIssue", editIssue(player, site));
         data.putString("Issue", upgradeIssue(player, site));
         data.putString("Note", note);
-        data.putBoolean("Mill", site.family() == VillageBlueprint.MILL_HOUSE && site.lot() != null && site.owns(player));
+        data.putBoolean("CanDesign", site.lot() != null && site.owns(player));
         var level = player.serverLevel();
         if (site.data().contains(BuildingPlaque.KEY, Tag.TAG_LONG)) {
             var at = BlockPos.of(site.data().getLong(BuildingPlaque.KEY));
@@ -304,15 +304,15 @@ public final class BuildingSession {
                 || !session.name.equals(site.name()) || !Objects.equals(session.guide, guide(player, site)))
             return overview(player, door, site, session.page, "Site changed. Check it and try again.");
         if (request.action == Action.DESIGN || request.action == Action.SAVE_DESIGN) {
-            if (site.family() != VillageBlueprint.MILL_HOUSE || site.lot() == null || !site.owns(player)) return empty;
+            if (site.lot() == null || !site.owns(player)) return empty;
             boolean save = request.action == Action.SAVE_DESIGN;
             if (save && session.capture == null) return empty;
             boolean markers = save ? session.capture.markers() : request.index == 1;
-            var current = MillCapture.inspect(player, site, markers);
+            var current = WorkshopCapture.inspect(player, site, markers);
             if (!current.issue().isEmpty()) return overview(player, door, site, session.page, current.issue());
             if (save) {
-                String result = current.equals(session.capture) ? MillDesign.save(player, request.text, current.drawing())
-                    : "Mill or shelf changed. Preview again before saving.";
+                String result = current.equals(session.capture) ? WorkshopDesign.save(player, request.text, current.drawing())
+                    : "Workshop or shelf changed. Preview again before saving.";
                 return overview(player, door, site, session.page, result);
             }
             var preview = current.preview(player);

@@ -115,7 +115,7 @@ public final class WaterMillPlan {
         if (level.dimensionType().ultraWarm()) return false;
         for (var cell : target(lot.floorMill()).oriented(lot.forward())) {
             var pos = lot.ground().offset(cell.offset());
-            if (!level.hasChunkAt(pos) || !cell.fitsMill(level, pos)) return false;
+            if (!level.hasChunkAt(pos) || !cell.fitsWorkshop(level, pos, true)) return false;
         }
         return true;
     }
@@ -163,8 +163,8 @@ public final class WaterMillPlan {
             row.putInt("Y", offset.getY());
             row.putInt("Z", offset.getZ());
             row.putString("State", (fullBill ? cell.clearance()
-                : upgrade != null && upgrade.family() == VillageBlueprint.MILL_HOUSE
-                ? cell.fitsMill(level, pos) : cell.matches(level, pos)) ? "keep" : state.isAir() ? "add"
+                : upgrade != null ? cell.fitsWorkshop(level, pos, upgrade.family() == VillageBlueprint.MILL_HOUSE)
+                : cell.matches(level, pos)) ? "keep" : state.isAir() ? "add"
                 : swap != null && starterCrank(lot, pos, state, swap.name()) ? "swap" : "blocked");
             String need = fullBill ? cell.label(false) : cell.guide(level, pos);
             // The survey identifies the obstruction, not what the conduit carries.

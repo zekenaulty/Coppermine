@@ -34,7 +34,7 @@ final class VillageProjects {
         }
 
         String title() {
-            if (data.getCompound(Blueprints.PAPER).contains(MillDesign.KEY))
+            if (data.getCompound(Blueprints.PAPER).contains(WorkshopDesign.KEY))
                 return data.getCompound(Blueprints.PAPER).getString("Title");
             var drawing = WorkshopPrint.read(data.getCompound(Blueprints.PAPER));
             if (drawing != null) return drawing.title();

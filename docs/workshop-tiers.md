@@ -34,6 +34,8 @@ Throughout this guide, stand in the street looking into the building. Read coord
 
 **Shift + right-click the original machine with your Omni-Tool in Smart mode** for the same Overview. On a Millstone the click also reads the water and gravel lessons. A plain book still opens the plan directly. You keep it. A written guide cannot open upgrades. Use Wrench mode or hold Ctrl for deliberate wrench work. Shift with the wrench can dismantle a machine.
 
+To reuse a completed workshop, choose **Save as Personal Design** on its Overview within reach of your machine. Check the layers, bill and hand fittings. Use Survey Markers for an adjusted footprint. [Save a private revision and print it](village-works.md#personal-blueprints) for a new site with its own materials and power.
+
 At any **Village Noticeboard**, choose **Buildings** to find your personal Milling House, Pressing House, Mixing House, Sawmill, Wash House or Blast House anywhere in this dimension, starting at Tier I. For a commissioned workshop, use a board in its village. Other personal buildings appear when you are less than 48 blocks away.
 
 Check the coordinates if two sites share a name, then choose **View**. A distant or sleeping machine can show **Unknown**. You can still read the full bill. Visit the machine to check installed parts and make changes.

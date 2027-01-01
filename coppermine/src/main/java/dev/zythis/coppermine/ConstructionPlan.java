@@ -91,8 +91,8 @@ public record ConstructionPlan(String title, List<Cell> cells) {
             return VillageSchematics.matches(level.getBlockState(pos), sample, properties);
         }
 
-        public boolean fitsMill(Level level, BlockPos pos) {
-            return MillCapture.fits(level, pos, this);
+        public boolean fitsWorkshop(Level level, BlockPos pos, boolean mill) {
+            return WorkshopCapture.fits(level, pos, this, mill);
         }
 
         public boolean needsCover(Level level, BlockPos pos) {
@@ -152,7 +152,7 @@ public record ConstructionPlan(String title, List<Cell> cells) {
             var upgrade = WorkshopPlan.read(design);
             return upgrade == null ? null : upgrade.plan();
         }
-        if (design.contains(MillDesign.KEY)) return MillDesign.read(level, design);
+        if (design.contains(WorkshopDesign.KEY)) return WorkshopDesign.read(level, design);
         if (design.contains(WorkshopPrint.KEY)) {
             var drawing = WorkshopPrint.read(design);
             return drawing == null ? null : drawing.target().plan();

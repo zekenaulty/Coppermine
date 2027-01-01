@@ -1,7 +1,5 @@
 package dev.zythis.coppermine;
 
-import static dev.zythis.coppermine.VillageBlueprint.MILL_HOUSE;
-
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -27,18 +25,20 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /** A quote is local to one building session. Re-read the loaded site on save. */
-record MillCapture(boolean markers, CompoundTag drawing, CompoundTag revisions, String issue) {
-    private static MillCapture fail(String issue) {
-        return new MillCapture(false, new CompoundTag(), new CompoundTag(), issue);
+record WorkshopCapture(boolean markers, CompoundTag drawing, CompoundTag revisions, String issue) {
+    private static WorkshopCapture fail(String issue) {
+        return new WorkshopCapture(false, new CompoundTag(), new CompoundTag(), issue);
     }
 
     // The minimum remains one solid support at each authored position. A dry decorative cube
     // may stand in for a post, floor, roof or solid trim, never a gap, light, fitting or drive.
-    static boolean fits(Level level, BlockPos pos, ConstructionPlan.Cell cell) {
+    static boolean fits(Level level, BlockPos pos, ConstructionPlan.Cell cell, boolean mill) {
         if (cell.matches(level, pos)) return true;
         if ("FPR".indexOf(cell.symbol()) < 0 && !(cell.architectural() && cell.symbol() == 0
                 && cell.sample().isCollisionShapeFullBlock(level, pos))) return false;
-        var material = VillageBlueprint.materialAt(level, pos, cell.architectural());
+        // Other workshops accept covers only through the authored match above. Preserve
+        // existing mill drawings that use a decorative facade as a structural finish.
+        var material = mill ? VillageBlueprint.materialAt(level, pos, cell.architectural()) : level.getBlockState(pos);
         return decoration(material) && material.getFluidState().isEmpty()
             && material.isCollisionShapeFullBlock(level, pos) && material.isFaceSturdy(level, pos, Direction.UP);
     }
@@ -48,35 +48,37 @@ record MillCapture(boolean markers, CompoundTag drawing, CompoundTag revisions, 
             && s.getBlock().asItem() instanceof BlockItem && s.getDestroySpeed(EmptyBlockGetter.INSTANCE, BlockPos.ZERO) >= 0;
     }
 
-    static MillCapture inspect(ServerPlayer player, CompletedBuilding site, boolean markers) {
+    static WorkshopCapture inspect(ServerPlayer player, CompletedBuilding site, boolean markers) {
         var level = player.serverLevel();
         var lot = site.lot();
-        if (site.family() != MILL_HOUSE || lot == null || !site.owns(player) || !VillageCommissions.mayBuild(player)
+        var family = site.family();
+        if (lot == null || !site.owns(player) || !VillageCommissions.mayBuild(player)
                 || !player.canInteractWithBlock(site.machine(), 1) || !MillUpgrade.matchesLot(site.data(), lot)
-                || !Blueprints.sameWorld(player, site.data()) || !WorkshopPlan.valid(MILL_HOUSE, site.stage(), site.branch())
+                || !Blueprints.sameWorld(player, site.data()) || !WorkshopPlan.valid(family, site.stage(), site.branch())
                 || !site.loaded(level) || !site.id().equals(CompletedBuilding.idOf(MillUpgrade.registered(level, site.machine())))
                 || lot.accessible(player, false) == null)
-            return fail("Visit your own completed mill. Check access and load the entire lot.");
+            return fail("Visit your own completed workshop. Check access and load the entire lot.");
         var drawing = new CompoundTag();
         var shape = new CompoundTag();
-        drawing.put(MillDesign.KEY, shape);
-        drawing.putString("Design", WorkshopPrint.MILL_DESIGN);
+        drawing.put(WorkshopDesign.KEY, shape);
+        var print = new WorkshopPrint(family, site.stage(), site.branch());
+        drawing.putString("Design", print.design());
         drawing.putInt("LayoutVersion", lot.version());
-        var base = ConstructionPlan.preset(WorkshopPrint.MILL_DESIGN, false, false, lot.floorMill());
+        shape.putString("Source", site.stage() == 1 ? print.design() : print.key());
+        var base = ConstructionPlan.preset(print.design(), false, false, lot.floorMill());
         if (site.stage() > 1) {
-            var print = new WorkshopPrint(MILL_HOUSE, site.stage(), site.branch());
             drawing.putString(WorkshopPrint.KEY, print.key());
             var target = print.target(lot.floorMill());
             String problem = WorkshopTrial.check(level, lot, target, false);
             if (!problem.isEmpty()) return fail(problem);
             base = target.plan();
         }
-        String lock = MillDesign.lock(player, drawing);
+        String lock = WorkshopDesign.lock(player, drawing);
         if (!lock.isEmpty()) return fail(lock);
         var required = new HashMap<BlockPos, ConstructionPlan.Cell>();
         for (var cell : base.oriented(lot.forward())) {
             var pos = lot.ground().offset(cell.offset());
-            if (!fits(level, pos, cell)) return fail("Check " + pos.toShortString() + " · " + cell.guide(level, pos));
+            if (!fits(level, pos, cell, family == VillageBlueprint.MILL_HOUSE)) return fail("Check " + pos.toShortString() + " · " + cell.guide(level, pos));
             required.put(pos, cell);
         }
         var box = markers ? frame(player, lot) : BoundingBox.encapsulatingPositions(required.keySet()).orElseThrow();
@@ -128,7 +130,7 @@ record MillCapture(boolean markers, CompoundTag drawing, CompoundTag revisions, 
         }
         shape.put("Palette", palette);
         shape.putIntArray("Cells", cells);
-        return new MillCapture(markers, drawing, MillDesign.revisions(player), "");
+        return new WorkshopCapture(markers, drawing, WorkshopDesign.revisions(player), "");
     }
 
     private static int index(IdentityHashMap<BlockState, Integer> indices, ListTag palette, BlockState state) {
@@ -143,7 +145,7 @@ record MillCapture(boolean markers, CompoundTag drawing, CompoundTag revisions, 
         if (state.isAir()) return Blocks.AIR.defaultBlockState();
         if (state.is(Blocks.WATER)) return state;
         var result = state.getBlock().defaultBlockState();
-        var props = MillDesign.properties(state);
+        var props = WorkshopDesign.properties(state);
         for (var property : state.getProperties())
             if (props.contains(property.getName())) result = copy(result, state, property);
         return result;
@@ -155,12 +157,12 @@ record MillCapture(boolean markers, CompoundTag drawing, CompoundTag revisions, 
 
     CompoundTag preview(ServerPlayer player) {
         var tag = new CompoundTag();
-        var plan = MillDesign.read(player.level(), drawing);
+        var plan = WorkshopDesign.read(player.level(), drawing);
         tag.put("Drawing", drawing);
-        tag.putString("Type", MillDesign.description(drawing));
+        tag.putString("Type", WorkshopDesign.description(drawing));
         tag.putBoolean("Markers", markers);
         tag.put("Revisions", revisions);
-        tag.put("Bill", MillDesign.bill(plan, drawing));
+        tag.put("Bill", WorkshopDesign.bill(plan));
         var manual = new ArrayList<Integer>();
         for (int i = 0; i < plan.cells().size(); i++) {
             var cell = plan.cells().get(i);

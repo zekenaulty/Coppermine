@@ -15,7 +15,7 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** The same relative drawing as the printed hologram, with the street at the bottom. */
-final class MillDesignScreen extends Screen {
+final class WorkshopDesignScreen extends Screen {
     private static final int W = 312, H = 232, ROWS = 8;
     private final CompoundTag data;
     private final List<String> bill = new ArrayList<>(), fittings = new ArrayList<>();
@@ -26,7 +26,7 @@ final class MillDesignScreen extends Screen {
     private int left, top, layer, highest, page;
     private boolean byHand;
 
-    MillDesignScreen(CompoundTag data) {
+    WorkshopDesignScreen(CompoundTag data) {
         super(Component.literal("Personal design"));
         this.data = data;
         cells = ConstructionPlan.read(Minecraft.getInstance().level, data.getCompound("Drawing")).cells();
@@ -67,7 +67,7 @@ final class MillDesignScreen extends Screen {
         var marker = button(data.getBoolean("Markers") ? "Auto frame" : "Use markers", 9, 177, 106,
             () -> send(BuildingSession.Action.DESIGN));
         marker.setTooltip(Tooltip.create(Component.literal("Link Survey Markers just outside the drawing at ground +1. "
-            + "Use Down 1 and auto height or set the height. Keep the mill inside the frame and the frame inside the lot.")));
+            + "Use Down 1 and auto height or set the height. Keep the workshop inside the frame and the frame inside the lot.")));
         String draft = name == null ? data.getString("Draft") : name.getValue();
         name = new EditBox(font, left + 128, top + 177, 174, 18, Component.literal("Design name"));
         name.setMaxLength(BuildingSession.NAME_LIMIT);
