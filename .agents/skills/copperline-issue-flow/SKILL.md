@@ -20,19 +20,19 @@ Apply the [standard engineering authorization](../../../AGENTS.md#standard-engin
 
 ## Set the scope
 
-Find the owner's decision behind the assignment. It may cover more cases than your slice. Then sort what you find:
+Find the current owner decision behind the assignment, including corrections on linked issues. Trace who does each step from the player's starting point to the promised result. Check whether a limit came from that decision, the division of work or the current implementation.
 
 | What you found | What to do |
 | --- | --- |
-| Without it, the assigned outcome doesn't work, or a player couldn't find, understand or use it | Build it. It is part of the assignment. |
-| The same rule, gap or cause reaches a case outside your slice | Mention it as deliberately excluded, still owed or undecided. Don't build it. If the answer would change what you're building, ask one question now. |
+| The assigned outcome requires it, including what a player needs to find, understand or use it | Implement it within your authority. If another assignment owns a required step, coordinate the handoff and keep that step open. |
+| The same rule, gap or cause reaches a case outside your slice | Leave that case with its owner. Mention it as deliberately excluded, still owed or undecided. Ask only if a real unresolved decision changes the work. Continue independent work. |
 | It would be a nice improvement | Leave it out. |
 
 [#834](https://github.com/zekenaulty/Coppermine/issues/834#issuecomment-8243544345) shows the middle row working. The agent asked whether a conduit repair should cover machines too, and the owner said yes before the PR opened.
 
 **Fixing a defect.** Keep the report, its cause and other places with the same cause separate. The cause can be the wording. A lock that works correctly is still broken for a player who can't tell how to open it. Fix the cause where it lives. [#260](https://github.com/zekenaulty/Coppermine/issues/260) repaired shared storage routing and not one adapter. Look for the same cause elsewhere in proportion to the risk. Code that looks alike but differs for a reason isn't another occurrence.
 
-**Writing or splitting an assignment.** In one comment, give the owner's decision, the cases it covers, the cases this slice takes and the cases still owed. Don't restate a broad decision in the words of its first slice. The next agent will copy the shorter version. See the [worked example](../../../docs/agents/scope-example.md).
+**Writing or splitting an assignment.** In one comment, give the owner's decision, the cases it covers, what this assignment takes and what remains. Include missing steps within a case. Name who owns them or say they are unassigned. Link any decision that supersedes earlier instructions. A demonstration with supplies already made can prove installation while leaving production untested. See the [worked examples](../../../docs/agents/scope-example.md).
 
 ## Open the pull request
 
@@ -61,7 +61,7 @@ Before merging, confirm all of these:
   - `mergeable` is `MERGEABLE`;
   - `closingIssuesReferences` is empty.
 - CI passed on that exact head, and its log has the required-tests line.
-- Review the final diff against acceptance criteria and the owner's decision behind them, including changes since any earlier automated review. Ask whether this could pass every test and still leave that decision unfinished. For player-facing work, read only what the game shows. If a player who doesn't know the code couldn't tell what to do next, it isn't finished. Every finding has a reply and is resolved.
+- Review the final diff, including changes since earlier reviews, against the owner's decision and acceptance criteria. Could all tests pass while a required step is still missing? Check [what the fixture supplied and which alternatives were refused](../copperline-verify/SKILL.md#check-what-the-test-proves). For player-facing work, check whether the game itself tells a new player what to do next. Every finding has a reply and is resolved.
 - Main hasn't moved since that CI run. If it has, merge main into the branch, push, then repeat CI and review on the resulting head.
 - No new owner comment on the issue changes the scope.
 

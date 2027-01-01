@@ -55,4 +55,4 @@ python scripts/dungeon_library.py check
 
 - **GameTests:** the `Dungeon*GameTests` classes, `UnderworksCourtGameTests`, `SurveyGameTests` and `ExpeditionGameTests`, through [copperline-verify](../copperline-verify/SKILL.md). The filter matches method and batch names, so check the batch lines.
 - **Offline checks.** The [authoring verifier](../../../scripts/verify_authoring.py) includes dungeon and shared authoring regressions alongside the library check. It requires prepared client resources.
-- **What tests don't measure.** Pathfinding, combat balance, lighting and how a room reads. A studio trial isn't human approval. Ask the owner to walk the room via [copperline-playtest](../copperline-playtest/SKILL.md).
+- **In the room.** Use [copperline-playtest](../copperline-playtest/SKILL.md) for repeatable client checks such as reaching the exit and seeing the indicators. Ask the owner about remaining judgment calls such as combat feel or how the room reads.
