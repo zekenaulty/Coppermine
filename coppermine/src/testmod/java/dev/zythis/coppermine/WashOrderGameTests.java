@@ -1,0 +1,115 @@
+package dev.zythis.coppermine;
+
+import static dev.zythis.coppermine.VillageBlueprint.WASH_HOUSE;
+import static dev.zythis.coppermine.WashHouseJobs.item;
+
+import com.mojang.logging.LogUtils;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Construction and stock are staged. Only the real fan and installed ports can move or wash this stock. */
+@GameTestHolder("coppermine")
+@PrefixGameTestTemplate(false)
+public final class WashOrderGameTests {
+    static final class Line {
+        final GameTestHelper h;
+        final WorkshopLot lot;
+        final WorkshopPlan plan;
+        final BarrelBlockEntity source, street, side, relief;
+        final DepotBlockEntity plate;
+
+        Line(GameTestHelper h, int tier, Direction forward) {
+            this.h = h;
+            lot = WorkshopLot.of(WASH_HOUSE, h.absolutePos(new BlockPos(12, 1, 12)), forward);
+            plan = WorkshopPlan.of(WASH_HOUSE, tier, tier == 2 ? "water" : tier == 3 ? "automatic" : "assay");
+            WorkshopPortsGameTests.fit(h, lot, plan);
+            source = bin(1, 1, 4);
+            street = bin(1, 1, 0);
+            side = bin(0, 1, 1);
+            relief = tier >= 3 ? bin(0, 2, 1) : null;
+            plate = (DepotBlockEntity) h.getLevel().getBlockEntity(lot.local(1, 1, 2));
+        }
+
+        BarrelBlockEntity bin(int r, int y, int d) {
+            return (BarrelBlockEntity) h.getLevel().getBlockEntity(lot.local(r, y, d));
+        }
+
+        void preset(String key) {
+            var job = plan.routes().jobs().installed(h.getLevel(), lot, plan.stage()).stream()
+                .filter(j -> j.key().equals(key)).findFirst().orElseThrow();
+            for (var target : job.targets()) PressingHouseGameTests.configure(h.getLevel(), target);
+        }
+
+        void safe() {
+            h.assertTrue(WorkshopFanDrive.safe(h.getLevel(), lot, WASH_HOUSE), "water, drive, stop or airflow");
+            h.assertTrue(h.getLevel().getEntitiesOfClass(ItemEntity.class, AABB.of(lot.bounds())).isEmpty(), "loose goods");
+        }
+    }
+
+    @GameTest(template = "works_lot", batch = "wash_orders", timeoutTicks = 1900)
+    public static void mixedWashKeepsRawAndWetGoodsApartWithOneBinFull(GameTestHelper h) {
+        var line = new Line(h, 3, Direction.EAST);
+        line.preset("mixed_piles");
+        var metal = item("iron_fines_pile");
+        var wet = item("washed_iron_grain_pile");
+        var zinc = item("zinc_fines_pile");
+        var grains = item("washed_zinc_grain_pile");
+        var reject = item("tin_fines");
+        var spare = line.relief;
+        for (int i = 0; i < 27; i++) line.side.setItem(i, new ItemStack(Items.STONE, 64));
+        h.onEachTick(() -> {
+            for (Item stock : List.of(metal, zinc, Items.GRAVEL, Items.SAND, Items.STICK))
+                h.assertTrue(line.street.countItem(stock) == 0 && spare.countItem(stock) == 0, "raw bypass " + stock);
+        });
+        h.startSequence().thenIdle(90).thenExecute(() -> {
+            line.safe();
+            line.source.setItem(0, new ItemStack(Items.GRAVEL, 32));
+            line.source.setItem(1, new ItemStack(Items.SAND, 32));
+            line.source.setItem(2, new ItemStack(zinc, 16));
+            line.source.setItem(3, new ItemStack(Items.STICK));
+            line.source.setItem(4, new ItemStack(reject, 3));
+            line.source.setItem(5, new ItemStack(metal, 4));
+        }).thenWaitUntil(() -> h.assertTrue(line.street.countItem(wet) == 8 && line.street.countItem(grains) == 32,
+            "missing wet output, plate " + line.plate.getHeldItem())).thenIdle(60).thenExecute(() -> {
+            line.safe();
+            h.assertTrue(line.source.countItem(Items.STICK) == 1 && line.source.countItem(reject) == 3
+                && line.side.countItem(Items.STONE) == 1728 && line.plate.getHeldItem().isEmpty(), "altered stock or stalled plate");
+            for (var stack : WashHouseJobs.find("mixed_piles").sides())
+                h.assertTrue(line.street.countItem(stack.getItem()) == 0, "caught at street " + stack);
+            LogUtils.getLogger().info("WASH971 mixed 32 Zn + 8 Fe. Relief flint={} clay={} tin={} gold={} iron={} powder={}",
+                spare.countItem(Items.FLINT), spare.countItem(Items.CLAY_BALL), spare.countItem(reject),
+                spare.countItem(item("gold_fines")), spare.countItem(Items.IRON_NUGGET), spare.countItem(Items.GUNPOWDER));
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "works_lot", batch = "wash_orders", timeoutTicks = 900)
+    public static void flourUsesTheSameStationWithoutMovingAnyMetal(GameTestHelper h) {
+        var line = new Line(h, 2, Direction.NORTH);
+        line.preset("wash_dough");
+        var ore = item("iron_fines");
+        h.startSequence().thenIdle(90).thenExecute(() -> {
+            line.safe();
+            line.source.setItem(0, new ItemStack(ore, 4));
+            line.source.setItem(1, AllItems.WHEAT_FLOUR.asStack(5));
+        }).thenWaitUntil(() -> h.assertTrue(line.street.countItem(AllItems.DOUGH.get()) == 5, "dough missing"))
+            .thenIdle(60).thenExecute(() -> {
+                line.safe();
+                h.assertTrue(line.source.countItem(ore) == 4 && line.street.countItem(AllItems.DOUGH.get()) == 5
+                    && line.source.countItem(AllItems.WHEAT_FLOUR.get()) == 0 && line.side.isEmpty(), "wrong wash");
+            }).thenSucceed();
+    }
+}
