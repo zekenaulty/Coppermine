@@ -19,7 +19,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 
-/** Inspects installed primary arms. Neither a decorative cable nor a paste counter proves a route. */
+/** Inspects authored item rules at their physical addresses. Neither a decorative cable nor a paste counter proves a route. */
 final class WorkshopConnections {
     record Node(Target target, CopperlineConduitEntity pipe, Set<Direction> shafts,
                 String state, String fault, CompoundTag actual) {
@@ -32,6 +32,7 @@ final class WorkshopConnections {
     final List<ConduitObservation.Endpoint> sources = new ArrayList<>();
     final List<ConduitObservation.Endpoint> sinks = new ArrayList<>();
     private final Map<BlockPos, Node> byPos = new HashMap<>();
+    private final Map<ConduitObservation.Endpoint, ConduitPort> settings = new HashMap<>();
     private final CompoundTag staged, learned;
     final CompoundTag shape = new CompoundTag();
     final CompoundTag snapshot = new CompoundTag();
@@ -56,7 +57,13 @@ final class WorkshopConnections {
             var ends = shafts.getOrDefault(target.key(), Set.of());
             var identity = new CompoundTag();
             identity.putLong("At", target.pos().asLong());
-            for (var face : target.faces()) identity.putBoolean(face.arm().getName(), true);
+            for (var face : target.faces()) {
+                if (identity.contains(face.key())) {
+                    fault = "Duplicate workshop rule on " + face.arm().getName() + " at " + target.pos().toShortString();
+                    return;
+                }
+                identity.putBoolean(face.key(), true);
+            }
             for (var arm : ends) identity.putBoolean("shaft_" + arm.getName(), true);
             shape.put(target.key(), identity);
             var node = inspect(lot, target, ends);
@@ -94,24 +101,35 @@ final class WorkshopConnections {
             var arm = face.arm();
             var expected = face.settings();
             parked &= !expected.extract && !expected.insert;
-            var port = pipe.port(ITEM, arm);
             var at = pos.relative(arm);
-            if (!seen.add(arm) || !lot.bounds().isInside(at) || !level.hasChunkAt(at)
-                    || pipe.isSideClosed(arm) || pipe.fitted(arm) || pipe.hasAdditionalRoutes(ITEM, arm)) {
-                problem = "Check the " + arm.getName() + " arm and its other rules";
+            if (!lot.bounds().isInside(at) || !level.hasChunkAt(at) || pipe.isSideClosed(arm) || pipe.fitted(arm)) {
+                problem = "Check the " + arm.getName() + " arm";
                 continue;
             }
-            var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, at, port.target);
-            if ((expected.extract || expected.insert) && handler == null)
-                problem = "Restore the " + arm.getName() + " inventory connection";
+            if (seen.add(arm)) for (var other : pipe.routes(ITEM, arm)) {
+                if (other.active() && target.faces().stream().noneMatch(f -> f.matches(arm, other))) {
+                    problem = "Check the " + arm.getName() + " arm and its other rules. Separate the extra "
+                        + other.target.getName() + " rule " + (other.rule + 1) + " in Configure block (Faces)";
+                }
+            }
+            var port = face.read(pipe);
+            if (expected.active() && !compatible(level, at, face))
+                problem = "Check " + arm.getName() + " neighbor at " + at.toShortString() + " · "
+                    + face.target().getName() + " rule " + (face.rule() + 1) + " in Configure block (Faces)";
             var now = port.save(level.registryAccess());
-            actual.put(arm.getName(), now);
+            actual.put(face.key(), now);
             if (!equivalent(port, expected)) correct = false;
             if (!port.isDefault(level.registryAccess()) && !now.equals(expected.save(level.registryAccess()))) changed = true;
             if (expected.extract) {
-                sources.add(new ConduitObservation.Endpoint(pos, arm, port.target, 0, expected.extractChannel));
+                var source = face.endpoint(pos, expected.extractChannel);
+                sources.add(source);
+                settings.put(source, expected);
             }
-            if (expected.insert) sinks.add(new ConduitObservation.Endpoint(pos, arm, port.target, 0, expected.insertChannel));
+            if (expected.insert) {
+                var sink = face.endpoint(pos, expected.insertChannel);
+                sinks.add(sink);
+                settings.put(sink, expected);
+            }
         }
         if (!problem.isEmpty()) return new Node(target, pipe, shafts, "missing", problem + " at " + pos.toShortString(), actual);
         // A pending paste only arms its own saved settings. A replacement or edit breaks the match.
@@ -120,6 +138,22 @@ final class WorkshopConnections {
         if (actual.equals(staged.get(target.key()))) correct = true;
         else if (correct) staged.remove(target.key());
         return new Node(target, pipe, shafts, correct ? "ready" : changed ? "changed" : "pending", "", actual);
+    }
+
+    private static boolean compatible(ServerLevel level, BlockPos at, Face face) {
+        var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, at, face.target());
+        if (handler == null) return false;
+        // Even a disabled kiln side can expose a handler. Test its role and allowed input
+        // without simulating extraction or requiring a free slot in a running machine.
+        if (!(level.getBlockEntity(at) instanceof IntegratedKilnEntity kiln)) return true;
+        var mode = kiln.sideMode(face.target());
+        var port = face.settings();
+        if (port.extract && mode != MachineItemSides.Mode.OUTPUT) return false;
+        if (!port.insert) return true;
+        if (mode != MachineItemSides.Mode.INTAKE && mode != MachineItemSides.Mode.FUEL) return false;
+        if (!port.insertFilter.deny) for (var sample : port.insertFilter.items)
+            if (!sample.isEmpty() && !handler.isItemValid(0, sample)) return false;
+        return true;
     }
 
     /** A working rate or priority can differ. Counts, reserve, exact samples and safe exits cannot. */
@@ -161,25 +195,20 @@ final class WorkshopConnections {
             for (var sink : sinks) {
                 if (source.channel() != sink.channel() || !connected.contains(sink.conduit())
                         || source.conduit().relative(source.arm()).equals(sink.conduit().relative(sink.arm()))
-                        && !settings(source).selfFeed) continue;
-                if (!overlap(settings(source).extractFilter, settings(sink).insertFilter)) continue;
+                        && !settings.get(source).selfFeed) continue;
+                if (!overlap(settings.get(source).extractFilter, settings.get(sink).insertFilter)) continue;
                 reached.add(sink);
                 found = true;
             }
             if (!found) return "Reconnect " + byPos.get(source.conduit()).target().purpose() + " to its destination.";
             for (var receiver : ConduitRoutes.receivers(level, source.conduit(), ITEM, source.channel())) {
                 var other = byPos.get(receiver.conduit());
-                if (other != null && other.target().faces().stream().anyMatch(f -> f.arm() == receiver.face())) continue;
-                if (overlap(settings(source).extractFilter, receiver.port().insertFilter))
+                if (other != null && other.target().faces().stream().anyMatch(f -> f.matches(receiver.face(), receiver.port()))) continue;
+                if (overlap(settings.get(source).extractFilter, receiver.port().insertFilter))
                     return "Another destination shares the channel at " + receiver.pos().toShortString() + ". Separate the routes.";
             }
         }
         return reached.containsAll(sinks) ? "" : "Reconnect the isolated receiving conduit.";
-    }
-
-    private ConduitPort settings(ConduitObservation.Endpoint endpoint) {
-        return byPos.get(endpoint.conduit()).target().faces().stream().filter(f -> f.arm() == endpoint.arm())
-            .findFirst().orElseThrow().settings();
     }
 
     private static boolean overlap(ConduitFilter a, ConduitFilter b) {
@@ -199,8 +228,7 @@ final class WorkshopConnections {
             if (!port.extract || job.work().contains(at)) continue;
             var node = byPos.get(target.pos());
             if (node == null || node.missing()) return "Check the supply at " + at.toShortString();
-            var arm = node.pipe().port(ITEM, face.arm());
-            var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, at, arm.target);
+            var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, at, face.target());
             if (handler == null) return "Check the supply at " + at.toShortString();
             var filter = port.extractFilter;
             boolean ratio = port.precision().mode() == ConduitPrecision.Mode.RECIPE_RATIO;
@@ -233,7 +261,7 @@ final class WorkshopConnections {
         return true;
     }
 
-    void write(Node node, Direction single, boolean prepare, boolean preserve, CompoundTag state) {
+    void write(Node node, Face single, boolean prepare, boolean preserve, CompoundTag state) {
         var pipe = node.pipe();
         if (single == null) for (var arm : node.shafts()) if (!pipe.shaftOpen(arm)) pipe.toggleShaft(arm, false);
         var saved = node.actual().copy();
@@ -243,10 +271,10 @@ final class WorkshopConnections {
             saved.putInt("Shaft", mask);
         }
         for (var face : node.target().faces()) {
-            if (single != null && single != face.arm()) continue;
-            var port = pipe.port(ITEM, face.arm());
+            if (single != null && single != face) continue;
             var expected = face.settings();
-            if (preserve && equivalent(port, expected)) continue;
+            if (preserve && equivalent(face.read(pipe), expected)) continue;
+            var port = pipe.rule(ITEM, face.arm(), face.target(), face.rule());
             var tag = expected.save(level.registryAccess());
             if (prepare) {
                 tag.putBoolean("Extract", false);
@@ -255,7 +283,7 @@ final class WorkshopConnections {
             int cursor = port.cursor;
             port.load(tag, level.registryAccess());
             port.cursor = cursor;
-            saved.put(face.arm().getName(), port.save(level.registryAccess()));
+            saved.put(face.key(), port.save(level.registryAccess()));
         }
         if (prepare) Copperline.child(state, "Staged").put(node.target().key(), saved);
         else state.getCompound("Staged").remove(node.target().key());

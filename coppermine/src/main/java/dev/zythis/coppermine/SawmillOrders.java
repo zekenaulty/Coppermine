@@ -29,13 +29,12 @@ final class SawmillOrders {
             var original = before.line.nodes.get(i).target().faces();
             boolean heading = false;
             for (var face : node.target().faces()) {
-                var arm = face.arm();
-                var port = node.pipe().port(ConduitDomain.ITEM, arm);
+                var port = face.read(node.pipe());
                 if (!restore && WorkshopConnections.equivalent(port, face.settings())) continue;
                 var now = port.save(registry);
                 if (now.equals(face.settings().save(registry))) continue;
-                if (original.stream().noneMatch(old -> old.arm() == arm && now.equals(old.settings().save(registry)))) {
-                    text.append("\n").append(WorkshopActions.describe(node, arm));
+                if (original.stream().noneMatch(old -> old.key().equals(face.key()) && now.equals(old.settings().save(registry)))) {
+                    text.append("\n").append(WorkshopActions.describeRoute(node, face));
                 } else if (!heading) {
                     text.append("\n").append(node.target().purpose()).append(" · ").append(node.target().destination());
                     heading = true;

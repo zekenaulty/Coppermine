@@ -45,6 +45,37 @@ final class WorkshopRoutes {
         }
     }
 
-    /** A fresh set of primary ITEM settings, never a live port or its in-flight state. */
-    record Face(Direction arm, ConduitPort settings) {}
+    /** The arm chooses a neighbor. Target and rule select one port on that neighbor.
+     * Use world directions resolved from the lot, and zero-based rule numbers. */
+    record Face(Direction arm, Direction target, int rule, ConduitPort settings) {
+        Face(Direction arm, ConduitPort settings) {
+            this(arm, settings.target == null ? arm.getOpposite() : settings.target, settings.rule, settings);
+        }
+
+        Face {
+            if (arm == null || target == null || rule < 0 || rule >= 16 || settings.domain != ConduitDomain.ITEM
+                    || settings.target != null && (settings.target != target || settings.rule != rule))
+                throw new IllegalArgumentException("Invalid workshop item rule");
+        }
+
+        // Retain the installed primary names. Include remote faces and secondary rules even when parked.
+        String key() {
+            return target == arm.getOpposite() && rule == 0 ? arm.getName()
+                : arm.getName() + "." + target.getName() + "." + rule;
+        }
+
+        boolean matches(Direction direction, ConduitPort port) {
+            return arm == direction && target == port.target && rule == port.rule;
+        }
+
+        // Looking at an unconfigured rule must not allocate a live route in the block entity.
+        ConduitPort read(CopperlineConduitEntity pipe) {
+            for (var port : pipe.routes(ConduitDomain.ITEM, arm)) if (matches(arm, port)) return port;
+            return new ConduitPort(ConduitDomain.ITEM, target, rule, false);
+        }
+
+        ConduitObservation.Endpoint endpoint(BlockPos pos, int channel) {
+            return new ConduitObservation.Endpoint(pos, arm, target, rule, channel);
+        }
+    }
 }

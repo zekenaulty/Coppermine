@@ -5,6 +5,7 @@ import static dev.zythis.coppermine.ConduitDomain.ITEM;
 
 import dev.zythis.coppermine.BuildingSession.Action;
 import dev.zythis.coppermine.WorkshopConnections.Node;
+import dev.zythis.coppermine.WorkshopRoutes.Face;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -16,7 +17,7 @@ final class WorkshopActions {
     record Result(String note, Change preview) {
         Result(String note) { this(note, null); }
     }
-    private record Selection(Node node, Direction arm) {}
+    private record Selection(Node node, Face face) {}
 
     private static Selection select(WorkshopSetup setup, Change change) {
         int index = change.index;
@@ -24,7 +25,7 @@ final class WorkshopActions {
         for (var node : setup.line.nodes) {
             if (change.action == PASTE && index-- == 0) return new Selection(node, null);
             if (change.action == REPAIR) for (var face : node.target().faces())
-                if (index-- == 0) return new Selection(node, face.arm());
+                if (index-- == 0) return new Selection(node, face);
         }
         return null;
     }
@@ -45,7 +46,7 @@ final class WorkshopActions {
                 String recipe = setup.trained() ? "" : setup.order.change;
                 if (!recipe.isEmpty() && setup.site.plan().family() == VillageBlueprint.MIX_HOUSE)
                     recipe = "On the last paste · " + recipe;
-                return new Result(describe(node, selected.arm) + (recipe.isEmpty() ? "" : " " + recipe), change);
+                return new Result(describeRoute(node, selected.face) + (recipe.isEmpty() ? "" : " " + recipe), change);
             }
             nodeWrite(player, setup, selected);
         } else if (change.action == JOB || change.action == RESTORE) {
@@ -81,7 +82,7 @@ final class WorkshopActions {
 
     private static void nodeWrite(ServerPlayer player, WorkshopSetup setup, Selection selected) {
         if (setup.trained()) {
-            setup.line.write(selected.node, selected.arm, false, false, setup.state);
+            setup.line.write(selected.node, selected.face, false, false, setup.state);
             setup.remember();
             return;
         }
@@ -104,24 +105,30 @@ final class WorkshopActions {
         var text = new StringBuilder(restore ? "Restore defaults for " : "Switch to ").append(target.job.product()).append(". ");
         if (!target.order.change.isEmpty()) text.append(target.order.change).append(" ");
         for (var node : target.line.nodes)
-            if (restore || !node.ready()) text.append(describe(node, null)).append(" ");
+            if (restore || !node.ready()) text.append(describeRoute(node, null)).append(" ");
         return text.toString().strip();
     }
 
     static String describe(Node node, Direction arm) {
+        return describeRoute(node, arm == null ? null : node.target().faces().stream()
+            .filter(f -> f.arm() == arm).findFirst().orElseThrow());
+    }
+
+    static String describeRoute(Node node, Face single) {
         boolean mixer = node.target().key().startsWith("mix.") || node.target().key().startsWith("saw.");
         var text = new StringBuilder(node.target().purpose()).append(" · ");
         for (var face : node.target().faces()) {
-            if (arm != null && face.arm() != arm) continue;
-            text.append(face.arm().getName()).append(" ");
+            if (single != null && face != single) continue;
+            text.append(face.arm().getName()).append(" arm → ")
+                .append(face.target().getName()).append(" face, rule ").append(face.rule() + 1).append(" · ");
             if (node.pipe() != null) {
-                var current = node.pipe().port(ITEM, face.arm());
+                var current = face.read(node.pipe());
                 if (!current.save(node.pipe().getLevel().registryAccess()).equals(face.settings().save(node.pipe().getLevel().registryAccess())))
                     text.append(mixer ? "now " : "custom ").append(settings(current, mixer)).append(" → ");
             }
             text.append(settings(face.settings(), mixer)).append(". ");
         }
-        if (arm == null && !node.shafts().isEmpty()) text.append("Link shafts ").append(node.shafts()).append(".");
+        if (single == null && !node.shafts().isEmpty()) text.append("Link shafts ").append(node.shafts()).append(".");
         return text.toString().strip();
     }
 
