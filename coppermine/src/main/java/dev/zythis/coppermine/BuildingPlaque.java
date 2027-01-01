@@ -47,11 +47,14 @@ public final class BuildingPlaque extends HorizontalDirectionalBlock implements 
         builder.add(FACING, STANDING);
     }
     @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        // A frame lies flat on its wall. Without a wall it rests on a stand that reaches the ground.
+        boolean standing = state.getValue(STANDING);
+        int bottom = standing ? 0 : 1, depth = standing ? 3 : 1;
         return switch (state.getValue(FACING)) {
-            case NORTH -> box(0, 1, 13, 16, 15, 16);
-            case SOUTH -> box(0, 1, 0, 16, 15, 3);
-            case EAST -> box(0, 1, 0, 3, 15, 16);
-            default -> box(13, 1, 0, 16, 15, 16);
+            case NORTH -> box(1, bottom, 16 - depth, 15, 15, 16);
+            case SOUTH -> box(1, bottom, 0, 15, 15, depth);
+            case EAST -> box(0, bottom, 1, depth, 15, 15);
+            default -> box(16 - depth, bottom, 1, 16, 15, 15);
         };
     }
 

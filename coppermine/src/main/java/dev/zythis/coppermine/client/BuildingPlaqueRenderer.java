@@ -34,7 +34,7 @@ public final class BuildingPlaqueRenderer implements BlockEntityRenderer<Buildin
         pose.pushPose();
         pose.translate(.5, .5, .5);
         pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
-        pose.translate(0, 0, -.309);
+        pose.translate(0, 0, -.465);
         pose.scale(.0105f, -.0105f, .0105f);
         int color = switch (status) {
             case "Running", "Complete", "Furnished" -> 0xff9cffcf;
@@ -55,7 +55,7 @@ public final class BuildingPlaqueRenderer implements BlockEntityRenderer<Buildin
         int width = font.width(line);
         pose.pushPose();
         pose.translate(0, y, 0);
-        float scale = Math.min(1.3f, 79f / Math.max(1, width));
+        float scale = Math.min(1.3f, 67f / Math.max(1, width));
         pose.scale(scale, scale, scale);
         font.drawInBatch(line, -width / 2f, 0, color, true, pose.last().pose(), buffers, Font.DisplayMode.NORMAL, 0, light);
         pose.popPose();

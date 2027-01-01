@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,standing=false": {
       "model": "coppermine:block/building_plaque"
     },
-    "facing=east": {
+    "facing=east,standing=false": {
       "model": "coppermine:block/building_plaque",
       "y": 90
     },
-    "facing=south": {
+    "facing=south,standing=false": {
       "model": "coppermine:block/building_plaque",
       "y": 180
     },
-    "facing=west": {
+    "facing=west,standing=false": {
       "model": "coppermine:block/building_plaque",
+      "y": 270
+    },
+    "facing=north,standing=true": {
+      "model": "coppermine:block/building_plaque_standing"
+    },
+    "facing=east,standing=true": {
+      "model": "coppermine:block/building_plaque_standing",
+      "y": 90
+    },
+    "facing=south,standing=true": {
+      "model": "coppermine:block/building_plaque_standing",
+      "y": 180
+    },
+    "facing=west,standing=true": {
+      "model": "coppermine:block/building_plaque_standing",
       "y": 270
     }
   }
