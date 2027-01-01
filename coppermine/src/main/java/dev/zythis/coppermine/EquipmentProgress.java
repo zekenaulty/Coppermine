@@ -13,7 +13,9 @@ import net.minecraft.world.item.component.CustomData;
 
 /** Develops the same item. Every operation preserves components owned by Minecraft and other mods. */
 public final class EquipmentProgress {
-    public static final int MAX_RANK=12, MAX_INVESTMENTS=32;
+    public static final int MAX_RANK=12;
+    /** Bounds only the legacy Units, MetalBonuses and MetalOffsets fields. */
+    public static final int MAX_INVESTMENTS=32;
     private static final long MAX_PRACTICE=1000000L;
     private static final String[] STAGES={"Mark I","Mark II","Mark III","Mark IV","Mark V"};
     private EquipmentProgress(){}
@@ -30,7 +32,7 @@ public final class EquipmentProgress {
     static int originalUnits(CompoundTag data){return Math.clamp(data.getInt("Units"),0,MAX_INVESTMENTS);}
     public static int units(ItemStack stack){
         var data=data(stack);
-        return originalUnits(data)+(stack.getItem() instanceof EquipmentContent.Armor?ArmorInvestments.total(data):0);
+        return originalUnits(data)+ArmorInvestments.total(data);
     }
     public static long explorationExperience(ItemStack stack){return Math.clamp(data(stack).getLong("Travel"),0,MAX_PRACTICE);}
     public static long defenseExperience(ItemStack stack){return Math.clamp(data(stack).getLong("Protection"),0,MAX_PRACTICE);}
@@ -125,7 +127,7 @@ public final class EquipmentProgress {
             var id=net.minecraft.resources.ResourceLocation.tryParse(key);if(id==null)continue;
             var material=OmniMaterial.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id));
             if(material==null||material.core().isEmpty())continue;var core=material.core().get();
-            if(gear.getItem() instanceof EquipmentContent.Armor&&!ArmorInvestments.reachable(core))continue;
+            if(!ArmorInvestments.reachable(core))continue;
             if(core.tier()>data.getInt("CoreTier")&&investments.getInt(key)>=core.units()&&rank(gear)>=core.tier()*2){
                 data.putString("Core",key);data.putInt("CoreTier",core.tier());changed=true;
             }
@@ -163,8 +165,9 @@ public final class EquipmentProgress {
         String core=coreMaterial(gear).material().replace('_',' ');
         if(core.isEmpty())core="copper";
         lines.add(Component.literal("Core: "+Character.toUpperCase(core.charAt(0))+core.substring(1)
-                +" · "+(gear.getItem() instanceof EquipmentContent.Armor?units(gear)+" stat investments"
-                    :units(gear)+"/"+MAX_INVESTMENTS+" metal investments")));
+                +" · "+units(gear)+" stat investments"));
+        if(gear.getItem() instanceof EquipmentContent.GearItem)
+            lines.add(Component.literal("Per metal · Durability or core progress"));
         lines.add(Component.literal("Fittings "+usedSlots(gear)+"/"+slots(gear)+" · a new slot every 3 ranks"));
         for(var fitting:compatibleFittings(gear)){
             var item=(EquipmentContent.Fitting)fitting.getItem();int count=fitted(gear,item.kind());

@@ -1,0 +1,28 @@
+ACC_QA bench-old-harness-equipped opening Block{coppermine:project_table}[facing=north] BlockPos{x=8, y=-60, z=-7} survival=SURVIVAL piece=1 coppermine:rotor_harness max=526 wear=57 charge=913 data={Id:[I;721584,-798996784,-1347868292,-942947475],Units:32}
+ACC_QA bench-old-harness-equipped station CHEST gear=1 coppermine:rotor_harness max=526 wear=57 charge=913 data={Id:[I;721584,-798996784,-1347868292,-942947475],Units:32} offer=1 minecraft:iron_block status=29
+ACC_QA bench-old-harness-equipped bulk=false cost=1 change=8 result=1 coppermine:rotor_harness max=556 wear=57 charge=913 data={ArmorCredits:{"minecraft:iron_ingot":[I;0,1]},Id:[I;721584,-798996784,-1347868292,-942947475],Investments:{"minecraft:iron_ingot":1},Units:32}
+ACC_QA bench-old-harness-equipped bulk=true cost=1 change=1 result=1 coppermine:rotor_harness max=615 wear=57 charge=913 data={ArmorCredits:{"minecraft:iron_ingot":[I;0,4]},Id:[I;721584,-798996784,-1347868292,-942947475],Investments:{"minecraft:iron_ingot":4},Units:32}
+ACC_QA checkh equipped chest=1 coppermine:rotor_harness max=615 wear=57 charge=913 data={ArmorCredits:{"minecraft:iron_ingot":[I;0,4]},Id:[I;721584,-798996784,-1347868292,-942947475],Investments:{"minecraft:iron_ingot":4},Units:32}
+ACC_QA checkh carried=- inv iron=11 copper=0
+
+ACC_QA bench-refinery-anklet opening Block{coppermine:advanced_refinery}[active=false,facing=north] BlockPos{x=8, y=-60, z=-7} survival=SURVIVAL piece=1 coppermine:spring_anklet max=300 wear=0 charge=0 data={Id:[I;573253409,1205093876,-1994616084,1105529480]}
+ACC_QA bench-refinery-anklet station PLACED gear=1 coppermine:spring_anklet max=300 wear=0 charge=0 data={Id:[I;573253409,1205093876,-1994616084,1105529480]} offer=1 minecraft:iron_block status=29
+ACC_QA bench-refinery-anklet bulk=false cost=1 change=8 result=1 coppermine:spring_anklet max=330 wear=0 charge=0 data={ArmorCredits:{"minecraft:iron_ingot":[I;0,1]},Id:[I;573253409,1205093876,-1994616084,1105529480],Investments:{"minecraft:iron_ingot":1}}
+ACC_QA bench-refinery-anklet bulk=true cost=1 change=1 result=1 coppermine:spring_anklet max=389 wear=0 charge=0 data={ArmorCredits:{"minecraft:iron_ingot":[I;0,4]},Id:[I;573253409,1205093876,-1994616084,1105529480],Investments:{"minecraft:iron_ingot":4}}
+ACC_QA checka carried=1 coppermine:spring_anklet max=330 wear=0 charge=0 data={ArmorCredits:{"minecraft:iron_ingot":[I;0,1]},Id:[I;573253409,1205093876,-1994616084,1105529480],Investments:{"minecraft:iron_ingot":1}} inv iron=19 copper=0
+
+ACC_QA bench-lens-core-worn opening Block{coppermine:project_table}[facing=north] BlockPos{x=8, y=-60, z=-7} survival=SURVIVAL piece=1 coppermine:survey_lens max=380 wear=379 charge=0 data={Id:[I;135430742,667896676,-1145345769,-1681899660]}
+ACC_QA bench-lens-core-worn station PLACED gear=1 coppermine:survey_lens max=380 wear=379 charge=0 data={Id:[I;135430742,667896676,-1145345769,-1681899660]} offer=1 minecraft:iron_block status=29
+ACC_QA bench-lens-core-worn bulk=false cost=1 change=8 result=1 coppermine:survey_lens max=380 wear=379 charge=0 data={Id:[I;135430742,667896676,-1145345769,-1681899660],Investments:{"minecraft:iron_ingot":1}}
+ACC_QA bench-lens-core-worn bulk=true cost=1 change=1 result=1 coppermine:survey_lens max=380 wear=379 charge=0 data={Id:[I;135430742,667896676,-1145345769,-1681899660],Investments:{"minecraft:iron_ingot":4}}
+ACC_QA checkl bag 1 coppermine:survey_lens max=380 wear=379 charge=0 data={Id:[I;135430742,667896676,-1145345769,-1681899660],Investments:{"minecraft:iron_ingot":4}}
+ACC_QA checkl carried=- inv iron=20 copper=0
+
+ACC_QA checkl2 station PLACED gear=1 coppermine:survey_lens max=380 wear=379 charge=0 data={Id:[I;135430742,667896676,-1145345769,-1681899660],Investments:{"minecraft:iron_ingot":4}} offer=20 minecraft:iron_ingot status=11
+ACC_QA checkl2 bulk=false cost=0 change=0 result=-
+ACC_QA checkl2 bulk=true cost=0 change=0 result=-
+
+ACC_QA checkend equipped chest=1 coppermine:rotor_harness max=615 wear=57 charge=913 data={ArmorCredits:{"minecraft:iron_ingot":[I;0,4]},Id:[I;721584,-798996784,-1347868292,-942947475],Investments:{"minecraft:iron_ingot":4},Units:32}
+ACC_QA checkend bag 1 coppermine:spring_anklet max=330 wear=0 charge=0 data={ArmorCredits:{"minecraft:iron_ingot":[I;0,1]},Id:[I;573253409,1205093876,-1994616084,1105529480],Investments:{"minecraft:iron_ingot":1}}
+ACC_QA checkend bag 1 coppermine:survey_lens max=380 wear=379 charge=0 data={Id:[I;135430742,667896676,-1145345769,-1681899660],Investments:{"minecraft:iron_ingot":4}}
+ACC_QA checkend carried=- inv iron=20 copper=0

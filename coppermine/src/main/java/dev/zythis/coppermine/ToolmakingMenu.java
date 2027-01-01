@@ -58,7 +58,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     static final int QUOTE_UNITS=1<<24;
     // Flat-price, non-decaying server configs can give millions of useful steps per compressed
     // stack. Bound work per click, never the piece or the metal. Subsequent clicks resume exactly.
-    // Firearms share the armor ledger, so they share this bound too.
+    // Firearms and accessories share the armor ledger, so they share this bound too.
     static final int ARMOR_BATCH=256;
     public static final int PISTOL_LOWER_CORE=32,PISTOL_NO_SLOT=33,PISTOL_NO_SLOT_CORE=34,PISTOL_NOT_CORE=35,PISTOL_NOT_TREATMENT=36;
     private ProjectTableEntity table;
