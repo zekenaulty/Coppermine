@@ -51,7 +51,13 @@ public final class ConduitRedstone {
         final long[] firstStation = new long[16];
     }
 
-    private static final Map<Level, Map<BlockPos, Net>> NETS = new WeakHashMap<>();
+    /**
+     * Everything derived from one arrangement of conduits. An invalidation drops it whole, so kept item and fluid
+     * searches live here and not on their arms. An idle arm then holds nothing from an older arrangement.
+     */
+    private record Topology(Map<BlockPos, Net> nets, Map<ConduitRoutes.Known, ConduitRoutes.Walks> routes) {}
+
+    private static final Map<Level, Topology> NETS = new WeakHashMap<>();
 
     private ConduitRedstone() {}
 
@@ -61,10 +67,23 @@ public final class ConduitRedstone {
 
     // The map is replaced on conduit edits, closures, pair changes and unloads.
     // Only compare its identity across a synchronous callback. Never retain it across ticks.
-    static Object topology(ServerLevel level) { return networks(level); }
+    static Object topology(ServerLevel level) { return current(level); }
+
+    /** An arm's kept searches for the current arrangement only. Do not hold the result past this call chain. */
+    static ConduitRoutes.Walks routes(ServerLevel level, ConduitRoutes.Known arm) {
+        return current(level).routes.computeIfAbsent(arm, k -> new ConduitRoutes.Walks());
+    }
+
+    static boolean keepsRoutes(ServerLevel level, ConduitRoutes.Known arm) {
+        return current(level).routes.containsKey(arm);
+    }
+
+    private static Topology current(ServerLevel level) {
+        return NETS.computeIfAbsent(level, k -> new Topology(new HashMap<>(), new HashMap<>()));
+    }
 
     private static Map<BlockPos, Net> networks(ServerLevel level) {
-        return NETS.computeIfAbsent(level, k -> new HashMap<>());
+        return current(level).nets;
     }
 
     private static Net net(ServerLevel l, BlockPos pos) {

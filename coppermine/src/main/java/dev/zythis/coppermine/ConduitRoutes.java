@@ -45,7 +45,9 @@ final class ConduitRoutes {
      * compared here, so a gap that unloads and returns cannot leave a stale route. Addresses only: resolve
      * handlers, filters, stock and room again on every attempt.
      */
-    static final class Known {
+    static final class Walks {
+        private Walk plain, selfFed;
+
         private record Walk(Map<Integer, List<Receiver>> byChannel, Map<Long, Boolean> chunks) {
             boolean current(ServerLevel level) {
                 for (var e : chunks.entrySet())
@@ -53,10 +55,10 @@ final class ConduitRoutes {
                 return true;
             }
         }
+    }
 
-        private Object topology;
-        private Walk plain, selfFed;
-
+    /** Names one arm's searches. Holds none of them: the current topology does. */
+    static final class Known {
         static List<Receiver> find(Known known, ServerLevel level, BlockPos start, BlockPos source, ConduitPort port) {
             var skip = port.selfFeed ? new BlockPos[0] : new BlockPos[]{source};
             boolean fluid = port.domain == ConduitDomain.FLUID;
@@ -64,18 +66,14 @@ final class ConduitRoutes {
             boolean trace = fluid || ConduitTraffic.collect(level, start);
             if (known == null || trace && !fluid)
                 return receivers(level, start, port.domain, port.extractChannel, trace, skip);
-            var now = ConduitRedstone.topology(level);
-            if (known.topology != now) {
-                known.plain = known.selfFed = null;
-                known.topology = now;
-            }
-            var walk = port.selfFeed ? known.selfFed : known.plain;
+            var kept = ConduitRedstone.routes(level, known);
+            var walk = port.selfFeed ? kept.selfFed : kept.plain;
             if (walk == null || !walk.current(level)) {
-                walk = new Walk(new HashMap<>(), new HashMap<>());
+                walk = new Walks.Walk(new HashMap<>(), new HashMap<>());
                 for (var r : receivers(level, start, port.domain, -1, fluid, walk.chunks, skip))
                     walk.byChannel.computeIfAbsent(r.port().insertChannel, k -> new ArrayList<>()).add(r);
-                if (port.selfFeed) known.selfFed = walk;
-                else known.plain = walk;
+                if (port.selfFeed) kept.selfFed = walk;
+                else kept.plain = walk;
             }
             return walk.byChannel.getOrDefault(port.extractChannel, List.of());
         }

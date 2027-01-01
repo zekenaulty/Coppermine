@@ -360,4 +360,28 @@ public final class ConduitTurnGameTests {
         h.assertTrue(iron == 320 && gold == 320, "two rules moved " + iron + " + " + gold + " of one 640 budget");
         h.succeed();
     }
+
+    @GameTest(template = "test_room", batch = ROUTES)
+    public static void anUnrelatedEditReleasesAnIdleArmsSearch(GameTestHelper h) {
+        var line = line(h, 1);
+        var level = h.getLevel();
+        var port = line.rule(0);
+        var pos = line.node.getBlockPos();
+        var arm = new ConduitRoutes.Known();
+        ConduitRoutes.Known.find(arm, level, pos, pos.west(), port);
+        long walks = ConduitRoutes.walks;
+        ConduitRoutes.Known.find(arm, level, pos, pos.west(), port);
+        h.assertTrue(ConduitRoutes.walks == walks && ConduitRedstone.keepsRoutes(level, arm), "searched again while unchanged");
+
+        // A separate conduit, never part of this line. The idle arm must not wait for stock to let go.
+        var apart = h.absolutePos(new BlockPos(5, 4, 5));
+        level.setBlockAndUpdate(apart, SolarThermalContent.CONDUIT.get().defaultBlockState());
+        ((CopperlineConduitEntity) level.getBlockEntity(apart)).setSideClosed(Direction.UP, true);
+        h.assertTrue(!ConduitRedstone.keepsRoutes(level, arm), "an idle arm kept a retired search");
+
+        supply(line, 1);
+        line.tick(h, 0);
+        h.assertTrue(iron(line.near) == 64 && iron(line.source) == 0, "missed the next stocked pull");
+        h.succeed();
+    }
 }
