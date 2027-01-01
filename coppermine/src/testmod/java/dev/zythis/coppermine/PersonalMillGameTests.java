@@ -191,7 +191,7 @@ public final class PersonalMillGameTests {
     }
 
     @GameTest(template = "works_lot", batch = "personal_mills")
-    public static void personalMillBuilderPaysOnlyForEligibleShell(GameTestHelper h) {
+    public static void personalMillBuilderPaysOnlyForDrawnParts(GameTestHelper h) {
         var m = new Mill(h, 1);
         var pipe = m.source.local(3, 0, 1);
         m.level.setBlockAndUpdate(pipe, SolarThermalContent.CONDUIT.get().defaultBlockState());
@@ -214,15 +214,19 @@ public final class PersonalMillGameTests {
         AdvancedWorksGameTests.put(drawer, "minecraft:stone_bricks", 15);
         AdvancedWorksGameTests.put(drawer, "minecraft:oak_planks", 1);
         AdvancedWorksGameTests.put(drawer, "create:millstone", 1);
-        for (int i = 0; i < 16; i++) job.advance(m.owner, worker, drawer);
+        AdvancedWorksGameTests.put(drawer, "minecraft:dispenser", 1);
+        for (int i = 0; i < 17; i++) job.advance(m.owner, worker, drawer);
+        // The drawn stone is fitted. The cover waits for its conduit and an undrawn part is refused.
         h.assertTrue(drawer.physicalSupply(new ItemStack(Items.STONE_BRICKS)) == 1
+            && drawer.physicalSupply(new ItemStack(AllBlocks.MILLSTONE.asItem())) == 0
             && drawer.physicalSupply(new ItemStack(Items.OAK_PLANKS)) == 1 && m.level.isEmptyBlock(pos)
-            && drawer.physicalSupply(new ItemStack(AllBlocks.MILLSTONE.asItem())) == 1, "Builder overreach");
+            && drawer.physicalSupply(new ItemStack(Items.DISPENSER)) == 1, "wrong parts paid");
         m.level.setBlockAndUpdate(pos, SolarThermalContent.CONDUIT.get().defaultBlockState());
-        var conduit = (CopperlineConduitEntity) m.level.getBlockEntity(pos);
+        var conduit = m.level.getBlockEntity(pos);
         h.assertFalse(utility.matches(m.level, pos), "bare utility counted as covered");
-        h.assertTrue(job.advance(m.owner, worker, drawer).contains("Cover Tool"), "told Builder to remove the pipe");
-        conduit.setFacade(Blocks.OAK_PLANKS.defaultBlockState());
+        job.advance(m.owner, worker, drawer);
+        h.assertTrue(m.level.getBlockEntity(pos) == conduit && drawer.physicalSupply(new ItemStack(Items.OAK_PLANKS)) == 0,
+            "cover replaced the conduit or went unpaid");
         h.assertTrue(utility.matches(m.level, pos), "cover fitting");
         h.succeed();
     }

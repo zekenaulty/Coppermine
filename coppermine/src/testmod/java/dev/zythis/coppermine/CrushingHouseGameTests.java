@@ -212,7 +212,7 @@ public final class CrushingHouseGameTests {
     }
 
     @GameTest(template = "works_lot", batch = BATCH)
-    public static void crushingHouseReprintAndArtisanSpendOnlySupportedStock(GameTestHelper h) {
+    public static void crushingHouseReprintAndArtisanSpendOnlyDrawnStock(GameTestHelper h) {
         var level = h.getLevel();
         var player = VillageBoardGameTests.viewer(level, "WheelPrinter");
         var at = h.absolutePos(new BlockPos(9, 2, 6));
@@ -239,15 +239,17 @@ public final class CrushingHouseGameTests {
         put(table, "minecraft:oak_fence", 22);
         put(table, "minecraft:spruce_slab", 29);
         put(table, "minecraft:hopper", 2);
+        put(table, "minecraft:dispenser", 1);
         var job = ConstructionJob.assign(player, worker, table);
         String status = "";
         for (int i = 0; i < 90; i++) status = job.advance(player, worker, table);
         for (var c : WHEEL_HOUSE.cells(at.above(), Direction.EAST))
-            h.assertTrue("FPRT".indexOf(c.symbol()) >= 0 ? VillageBlueprint.matches(level, c) : level.isEmptyBlock(c.pos()),
+            h.assertTrue(("FPRT".indexOf(c.symbol()) >= 0 || level.getBlockState(c.pos()).is(Blocks.HOPPER)) ? VillageBlueprint.matches(level, c) : level.isEmptyBlock(c.pos()),
                 "wrong automatic placement at " + c + " " + level.getBlockState(c.pos()) + " " + status);
-        h.assertTrue(table.physicalSupply(new ItemStack(Items.HOPPER)) == 2
-            && !Blueprints.active(VillageCommissions.ledger(player)).isEmpty(), "automatic machinery or early completion");
-        // The reprint's empty feed still needs hand placement after the Artisan finishes.
+        h.assertTrue(table.physicalSupply(new ItemStack(Items.HOPPER)) == 1 && table.physicalSupply(new ItemStack(Items.DISPENSER)) == 1
+            && !Blueprints.active(VillageCommissions.ledger(player)).isEmpty(), "spent a spare or undrawn part, or finished early");
+        level.removeBlock(WorkshopLot.of(WHEEL_HOUSE, at, Direction.EAST).local(2, 4, 2), false);
+        // Someone building the feed by hand still gets each step in order.
         var gap = WorkshopLot.of(WHEEL_HOUSE, at, Direction.EAST).local(2, 3, 2);
         java.util.function.Supplier<String> hint = () -> CrushingHouse.automaticGuide(CrushingHouse.GAP, level, gap, Direction.EAST);
         String normal = CrushingHouse.material(CrushingHouse.GAP);

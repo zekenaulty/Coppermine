@@ -220,5 +220,10 @@
   "batch_custody:0": 14,
   "belt_switch:0": 5,
   "belt_switch_menus:0": 1,
-  "belt_recipe:0": 3
+  "belt_recipe:0": 3,
+  "workshop_builder:0": 16,
+  "workshop_catalog:0": 50,
+  "workshop_catalog:1": 50,
+  "workshop_catalog:2": 10,
+  "workshop_private:0": 13
 }

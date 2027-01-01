@@ -39,7 +39,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 final class WorkshopBuilder {
     private WorkshopBuilder() {}
 
-    /** Families whose every tier has been built by a Builder in tests. Others keep the older shell limits. */
+    /** Every drawing that reserves its own lot. Homes, gardens and surveys keep the older shell limits. */
     static boolean covers(VillageBlueprint family) { return family.reservesLot(); }
 
     /** One authorized drawing on its lot. An upgrade keeps the work already standing there. */
@@ -131,15 +131,18 @@ final class WorkshopBuilder {
             || c.symbol() == 'Z' && !ConstructionJob.safe(drawn(c)) && ConstructionJob.safe(choice));
     }
 
-    /** Plain spendable parts, and how many of each the rest of the drawing names exactly. */
-    private record Stock(Map<Item, Long> have, Map<Item, Long> owed) {
-        // A flexible position may use spare stock, never a part drawn for somewhere else.
+    /** Plain spendable parts, how many of each the drawing names, and how many go where nothing else in stock fits. */
+    private record Stock(Map<Item, Long> have, Map<Item, Long> owed, Map<Item, Long> strict) {
+        // A flexible position may use spare stock, never a part drawn for somewhere else. It leaves its own
+        // drawn part for a stricter position when another accepted finish is on hand.
         Item choose(List<Item> options) {
-            for (int i = 0; i < options.size(); i++) {
-                var item = options.get(i);
-                if (have.getOrDefault(item, 0L) > (i == 0 ? 0 : owed.getOrDefault(item, 0L))) return item;
-            }
-            return null;
+            if (options.isEmpty()) return null;
+            var exact = options.getFirst();
+            long held = have.getOrDefault(exact, 0L);
+            if (held > (options.size() == 1 ? 0 : strict.getOrDefault(exact, 0L))) return exact;
+            for (var item : options.subList(1, options.size()))
+                if (have.getOrDefault(item, 0L) > owed.getOrDefault(item, 0L)) return item;
+            return held > 0 ? exact : null;
         }
     }
 
@@ -189,7 +192,10 @@ final class WorkshopBuilder {
         for (var group : table.spendableGroups())
             if (group.getKey().isComponentsPatchEmpty()) stock.merge(group.getKey().getItem(), group.getValue(), Long::sum);
         var need = new LinkedHashMap<Item, Integer>();
-        for (var cell : site.cells) {
+        // Positions with one acceptable part take theirs first, as the worker does.
+        var cells = new ArrayList<>(site.cells);
+        cells.sort(Comparator.comparingInt(c -> Math.min(2, options(level, site.lot.ground().offset(c.offset()), c, job, stock.keySet()).size())));
+        for (var cell : cells) {
             var pos = site.lot.ground().offset(cell.offset());
             if (!level.hasChunkAt(pos) || cell.clearance() || running(cell) || cell.symbol() == CrushingHouse.GAP || site.done(level, pos, cell)) continue;
             var options = options(level, pos, cell, job, stock.keySet());
@@ -255,7 +261,7 @@ final class WorkshopBuilder {
         // Count the load in hand with the drawer, so a trip picks the same part the station would.
         var load = body == null ? ItemStack.EMPTY : trip.load();
         var samples = new LinkedHashMap<Item, ItemStack>();
-        var stock = new Stock(new LinkedHashMap<>(), new LinkedHashMap<>());
+        var stock = new Stock(new LinkedHashMap<>(), new LinkedHashMap<>(), new LinkedHashMap<>());
         if (!load.isEmpty()) stock.have.put(load.getItem(), (long) load.getCount());
         for (var group : table.spendableGroups()) {
             if (!group.getKey().isComponentsPatchEmpty()) continue;
@@ -263,8 +269,10 @@ final class WorkshopBuilder {
             stock.have.merge(group.getKey().getItem(), group.getValue(), Long::sum);
         }
         for (var cell : missing) {
-            var exact = options(level, ground.offset(cell.offset()), cell, job, Set.of());
-            if (!exact.isEmpty()) stock.owed.merge(exact.getFirst(), 1L, Long::sum);
+            var options = options(level, ground.offset(cell.offset()), cell, job, stock.have.keySet());
+            if (options.isEmpty()) continue;
+            stock.owed.merge(options.getFirst(), 1L, Long::sum);
+            if (options.size() == 1) stock.strict.merge(options.getFirst(), 1L, Long::sum);
         }
 
         String progress = "Construction · " + missing.size() + " left · ";

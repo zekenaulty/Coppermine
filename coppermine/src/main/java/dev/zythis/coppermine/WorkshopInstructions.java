@@ -40,7 +40,7 @@ final class WorkshopInstructions {
             add(out, crusher ? "Crushing plant gives iron, copper, zinc and Clay Dust. Budget a crusher and one more drive socket."
                 : "Ore mill gives iron and flint with three passes and two drive sockets. Choose Crushing plant for copper and zinc.");
         if (family == VillageBlueprint.SAWMILL && plan.stage() == 3) SawmillOrders.compare(out);
-        add(out, "Use Start upgrade, then Active guide for all layers or one. Build by hand, facing in from the door.");
+        add(out, "Use Start upgrade, then Active guide for all layers or one. Build it, or use plain paper on a stocked, powered Artisan.");
         add(out, "Keep a working drive. Finish checks the build and power. Recipes below are optional examples.");
         drive(out, family);
         if (plan.stage() >= 3) {
