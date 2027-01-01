@@ -378,4 +378,66 @@ public final class WorkshopFaceGameTests {
         h.succeedWhen(() -> h.assertTrue(store.countItem(com.simibubi.create.AllItems.GOLDEN_SHEET.get()) == 1
             && store.countItem(Items.GOLD_INGOT) == 0, "refitted second rule did not deliver"));
     }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 340)
+    public static void paidSecondRuleHoldsChangesUntilDelivery(GameTestHelper h) {
+        var b = new DirectMillGameTests.Build(h, VillageBlueprint.PRESS_HOUSE, 2);
+        var base = b.tier(2);
+        b.install(b.first, base);
+        var at = b.first.local(-1, 8, 6);
+        var other = b.other.local(-1, 8, 6);
+        for (var pos : List.of(at, other))
+            b.level.setBlockAndUpdate(pos, SolarThermalContent.CONDUIT.get().defaultBlockState());
+        for (var pos : List.of(at.north(), at.south()))
+            b.level.setBlockAndUpdate(pos, Blocks.BARREL.defaultBlockState());
+        var stock = (BarrelBlockEntity) b.level.getBlockEntity(at.north());
+        var goods = (BarrelBlockEntity) b.level.getBlockEntity(at.south());
+        var neighbor = (CopperlineConduitEntity) b.level.getBlockEntity(other);
+        neighbor.rule(ITEM, NORTH, DOWN, 1).priority = 11;
+        var parts = List.of(new ItemStack(Items.COPPER_INGOT), new ItemStack(Items.IRON_INGOT));
+        var input = PressingHouseJobs.face(NORTH, 10, parts, 0, List.of()).settings();
+        input.precision(new ConduitPrecision(ConduitPrecision.Mode.RECIPE_RATIO, 1, 0, true, false,
+            List.of(2, 1, 1, 1, 1, 1, 1, 1, 1)));
+        var take = new Face(NORTH, DOWN, 1, input);
+        var send = new Face(SOUTH, UP, 1, PressingHouseJobs.face(SOUTH, 0, List.of(), 10, parts).settings());
+        var bin = new Target("pair", at, "Send a pair and a single", "Receiver", List.of(take, send));
+        var source = new Source((level, lot, stage) -> List.of(
+            new Job("pair", "Pair and single", List.of(bin), List.of()),
+            new Job("reverse", "Reverse order", List.of(new Target(bin.key(), at, "Reverse", "Stock",
+                List.of(route(NORTH, DOWN, 1, false, 9, Items.IRON_INGOT),
+                    route(SOUTH, UP, 1, true, 9, Items.IRON_INGOT)))), List.of())));
+        var plan = new WorkshopPlan(base.family(), base.stage(), base.branch(), base.plan(), base.proofs(), false, source);
+        var lesson = new Lesson(b, new WorkshopSetup.Site(UUID.randomUUID(), b.first, plan, new CompoundTag(), UUID.randomUUID()));
+        h.startSequence().thenExecuteAfter(30, () -> {
+            var result = lesson.click(PASTE, 0, false);
+            h.assertTrue(lesson.read().ready(), "paired setup " + result.note());
+            for (int i = 1; i < goods.getContainerSize(); i++) goods.setItem(i, new ItemStack(Items.STONE, 64));
+            stock.setItem(0, new ItemStack(Items.COPPER_INGOT, 2));
+            stock.setItem(1, new ItemStack(Items.IRON_INGOT));
+        }).thenWaitUntil(() -> h.assertTrue(stock.isEmpty() && goods.countItem(Items.COPPER_INGOT) == 2,
+            "no partial shipment")).thenExecute(() -> {
+            ConduitPrecisionGameTests.reload(b.level, at);
+            var pipe = (CopperlineConduitEntity) b.level.getBlockEntity(at);
+            var held = take.read(pipe).order;
+            h.assertTrue(held.remaining() == 1 && held.parts.getFirst().paid == 1
+                && send.endpoint(at, 10).equals(held.receiver), "paid balance or receiver lost");
+            var registry = b.level.registryAccess();
+            var before = pipe.saveWithoutMetadata(registry);
+            for (var action : List.of(REPAIR, RESTORE, JOB)) {
+                var reply = lesson.click(action, 1, false);
+                h.assertTrue(reply.preview() == null && reply.note().contains("partial conduit")
+                    && lesson.click(action, 1, true).note().contains("partial conduit")
+                    && before.equals(pipe.saveWithoutMetadata(registry)), "partial shipment changed by " + action);
+            }
+            goods.removeItem(7, 64);
+        }).thenWaitUntil(() -> h.assertTrue(goods.countItem(Items.IRON_INGOT) == 1, "paid tail did not arrive"))
+          .thenExecute(() -> {
+            h.assertTrue(!lesson.read().line.busy && lesson.click(JOB, 1, false).preview() != null,
+                "job still blocked after delivery");
+            lesson.click(JOB, 1, true);
+            h.assertTrue(lesson.read().job.key().equals("reverse") && lesson.read().ready()
+                && goods.getItem(7).is(Items.IRON_INGOT) && goods.countItem(Items.COPPER_INGOT) == 2 && goods.countItem(Items.STONE) == 25 * 64
+                && stock.isEmpty() && take.read(neighbor).priority == 11, "custody or adjacent lot changed");
+        }).thenSucceed();
+    }
 }
