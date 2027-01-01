@@ -45,6 +45,9 @@ public final class WorkshopBuilderGameTests {
         final ProjectTableEntity drawer;
         final ArtisanGolemEntity worker;
         final WorkshopLot lot;
+        final VillageBlueprint family;
+        /** The fork taken from tier IV. */
+        final String route;
         final int stage;
         /** Null for the hand-cranked starter. */
         final WorkshopPlan plan;
@@ -57,11 +60,18 @@ public final class WorkshopBuilderGameTests {
         long began;
 
         Site(GameTestHelper h, String name, int stage, Direction facing, boolean mobile) {
+            this(h, name, SAWMILL, WorkshopPlan.specialty(SAWMILL), stage, facing, mobile);
+        }
+
+        Site(GameTestHelper h, String name, VillageBlueprint family, String route, int stage, Direction facing, boolean mobile) {
             this.h = h;
+            this.family = family;
+            this.route = route;
             level = h.getLevel();
-            lot = WorkshopLot.of(SAWMILL, h.absolutePos(new BlockPos(11, 1, facing == Direction.SOUTH ? 8 : 16)), facing);
+            lot = WorkshopLot.of(family, h.absolutePos(new BlockPos(11, 1, facing == Direction.SOUTH ? 8 : 16)), facing,
+                family == VillageBlueprint.MILL_HOUSE);
             this.stage = stage;
-            plan = stage == 1 ? null : WorkshopPlan.of(SAWMILL, stage, branch(stage));
+            plan = stage == 1 ? null : WorkshopPlan.of(family, stage, branch(stage), lot.floorMill());
             // Level ground around the lot. The lot itself stays empty.
             for (var at : BlockPos.betweenClosed(h.absolutePos(new BlockPos(0, 1, 0)), h.absolutePos(new BlockPos(23, 1, 23))))
                 if (!lot.bounds().isInside(at) && level.isEmptyBlock(at)) level.setBlockAndUpdate(at, Blocks.STONE.defaultBlockState());
@@ -80,32 +90,33 @@ public final class WorkshopBuilderGameTests {
             }
         }
 
-        static String branch(int stage) {
-            return stage == 1 ? "manual" : stage == 2 ? "water" : stage == 3 ? "automatic" : "timber";
+        String branch(int stage) {
+            return stage == 1 ? "manual" : stage == 2 ? "water" : stage == 3 ? "automatic" : route;
         }
 
-        static java.util.List<ConstructionPlan.Cell> cells(int stage, WorkshopLot lot) {
-            return (stage == 1 ? ConstructionPlan.preset(SAWMILL.name(), false, false) : WorkshopPlan.of(SAWMILL, stage, branch(stage)).plan())
+        java.util.List<ConstructionPlan.Cell> cells(int stage) {
+            return (stage == 1 ? ConstructionPlan.preset(family.name(), false, false, lot.floorMill())
+                : WorkshopPlan.of(family, stage, branch(stage), lot.floorMill()).plan())
                 .oriented(lot.forward());
         }
 
         /** Earn the tier, print it at a Schematic Table and anchor it on bare ground. */
         void anchor() {
-            var earned = WorkshopLot.of(SAWMILL, lot.ground().above(60), lot.forward());
+            var earned = WorkshopLot.of(family, lot.ground().above(60), lot.forward());
             var project = new CompoundTag();
             var source = UUID.randomUUID();
             Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", source);
-            earned.record(player, SAWMILL, project, "");
+            earned.record(player, family, project, "");
             var record = VillageCommissions.Villages.in(level).workshop(source);
             record.putInt("Stage", stage);
             record.putString("Branch", branch(stage));
-            Blueprints.learn(player, SAWMILL.name(), SAWMILL.title);
+            Blueprints.learn(player, family.name(), family.title);
             var desk = lot.local(4, 1, -1);
             level.setBlockAndUpdate(desk, SurveyContent.TABLE.get().defaultBlockState());
             player.setPos(Vec3.atBottomCenterOf(lot.local(2, 1, -1)));
             player.getInventory().add(new ItemStack(Items.PAPER));
             player.getInventory().add(new ItemStack(Items.INK_SAC));
-            var reply = SchematicShelf.act(player, desk, "print", stage == 1 ? "sawmill" : new WorkshopPrint(SAWMILL, stage, branch(stage)).key());
+            var reply = SchematicShelf.act(player, desk, "print", stage == 1 ? family.name().toLowerCase(java.util.Locale.ROOT) : new WorkshopPrint(family, stage, branch(stage)).key());
             h.assertTrue(reply.startsWith("Personal blueprint"), reply);
             var sheet = player.getInventory().items.stream().filter(i -> i.is(VillageBoardContent.BLUEPRINT.get())).findFirst().orElseThrow();
             level.setBlockAndUpdate(lot.ground(), Blocks.DIRT.defaultBlockState());
@@ -120,7 +131,7 @@ public final class WorkshopBuilderGameTests {
 
         /** Stage the tier below and register it, then start the real upgrade guide at its machine. */
         void standing() {
-            var cells = cells(stage - 1, lot).stream().sorted(java.util.Comparator.comparingInt(c -> c.offset().getY())).toList();
+            var cells = cells(stage - 1).stream().sorted(java.util.Comparator.comparingInt(c -> c.offset().getY())).toList();
             for (var cell : cells) {
                 var at = lot.ground().offset(cell.offset());
                 if (cell.symbol() == 'U' || cell.symbol() == 'f' || cell.clearance()) continue;
@@ -132,7 +143,7 @@ public final class WorkshopBuilderGameTests {
             id = UUID.randomUUID();
             var project = new CompoundTag();
             Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", id);
-            lot.record(player, SAWMILL, project, "");
+            lot.record(player, family, project, "");
             record().putInt("Stage", stage - 1);
             record().putString("Branch", branch(stage - 1));
         }
@@ -146,30 +157,39 @@ public final class WorkshopBuilderGameTests {
 
         void choose(int action) {
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
-            var menu = MillUpgrade.open(player, WorkshopPlan.anchor(lot, SAWMILL));
+            var menu = stage > 3 ? MillUpgrade.open(player, WorkshopPlan.anchor(lot, family), route)
+                : MillUpgrade.open(player, WorkshopPlan.anchor(lot, family));
             h.assertTrue(menu.hasUUID("Token") && MillUpgrade.choose(player, new MillUpgrade.Choice(menu.getUUID("Token"), action)),
                 "upgrade action " + action + " · " + menu.getString("Status"));
         }
 
         void survey() {
-            for (var cell : cells(stage, lot)) {
+            for (var cell : cells(stage)) {
                 var at = lot.ground().offset(cell.offset());
                 if (level.getBlockEntity(at) != null) standing.put(at, level.getBlockEntity(at));
-                if (cell.clearance() || cell.symbol() == 'f') continue;
-                if (cell.fitsWorkshop(level, at, false)) already++;
+                if (cell.clearance() || cell.symbol() == 'f' || CrushingHouse.automatic(cell.symbol())) continue;
+                if (cell.fitsWorkshop(level, at, family == VillageBlueprint.MILL_HOUSE)) already++;
                 else {
                     owed++;
-                    bill.merge(cell.symbol() == 'U' ? Items.WATER_BUCKET : cell.sample().getBlock().asItem(), 1, Integer::sum);
+                    var sample = cell.sample();
+                    bill.merge(cell.symbol() == 'U' ? Items.WATER_BUCKET
+                        : com.simibubi.create.AllBlocks.GEARBOX.has(sample) && sample.getValue(
+                            net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS) != Direction.Axis.Y
+                        ? com.simibubi.create.AllItems.VERTICAL_GEARBOX.get() : sample.getBlock().asItem(), 1, Integer::sum);
                 }
             }
         }
 
         int owed() {
-            return (int) cells(stage, lot).stream().filter(c -> !c.clearance() && c.symbol() != 'f'
+            return (int) cells(stage).stream().filter(c -> !c.clearance() && c.symbol() != 'f'
                 && !c.fitsWorkshop(level, lot.ground().offset(c.offset()), false)).count();
         }
 
-        void stock() { bill.forEach((item, n) -> put(item, n)); }
+        void stock() {
+            // The larger shops have more kinds of part than a plain table holds.
+            if (bill.size() > 20) h.assertTrue(drawer.installDrawer(new ItemStack(ProjectTableContent.BARREL_DRAWER.get())), "fit drawer");
+            bill.forEach((item, n) -> put(item, n));
+        }
 
         void put(Item item, int count) {
             for (int n = count; n > 0; n -= new ItemStack(item).getMaxStackSize())
@@ -188,13 +208,30 @@ public final class WorkshopBuilderGameTests {
 
         CompoundTag record() { return VillageCommissions.Villages.in(level).workshop(id); }
 
-        String info() { return worker.status() + " · load " + worker.builder.load(); }
+        String info() {
+            return worker.status() + " · load " + worker.builder.load() + " · ground " + lot.ground().toShortString()
+                + (level.getGameTime() - began > 4000 ? "\n" + String.join("\n", trail) : "");
+        }
+
+        /** The last few distinct reports, for a failure message. */
+        private final java.util.ArrayDeque<String> trail = new java.util.ArrayDeque<>();
+
+        private void note() {
+            if (!worker.mobility.away() && trail.isEmpty()) return;
+            var body = level.getEntitiesOfClass(MobileGolem.class, new net.minecraft.world.phys.AABB(lot.ground()).inflate(40), worker.mobility::owns)
+                .stream().findFirst().orElse(null);
+            String now = worker.status() + (body == null ? "" : " @" + body.blockPosition().subtract(lot.ground()).toShortString());
+            if (trail.peekLast() != null && trail.peekLast().endsWith(now)) return;
+            trail.add((level.getGameTime() - began) + " " + now);
+            if (trail.size() > 14) trail.removeFirst();
+        }
 
         void built() {
+            note();
             h.assertTrue(worker.buildOrder() == null && !worker.mobility.away() && worker.builder.load().isEmpty(), info());
-            for (var cell : cells(stage, lot)) {
+            for (var cell : cells(stage)) {
                 var at = lot.ground().offset(cell.offset());
-                h.assertTrue(cell.fitsWorkshop(level, at, false), at + " needs " + cell.guide(level, at));
+                h.assertTrue(cell.fitsWorkshop(level, at, family == VillageBlueprint.MILL_HOUSE), at + " needs " + cell.guide(level, at));
             }
         }
 
@@ -202,15 +239,15 @@ public final class WorkshopBuilderGameTests {
             for (var item : bill.keySet())
                 h.assertTrue(count(item) == 0, count(item) + " spare " + item);
             h.assertTrue(count(Items.BUCKET) == bill.getOrDefault(Items.WATER_BUCKET, 0), "buckets " + count(Items.BUCKET));
-            standing.forEach((at, entity) -> h.assertTrue(level.getBlockEntity(at) == entity || stage == 2 && at.equals(lot.drive(SAWMILL)), "replaced working part at " + at));
-            LOG.info("WORKSHOP_BUILDER {} tier {} already {} fixture 0 builder {} player 0 ticks {}",
-                label, stage, already, owed, level.getGameTime() - began);
+            standing.forEach((at, entity) -> h.assertTrue(level.getBlockEntity(at) == entity || stage == 2 && at.equals(lot.drive(family)), "replaced working part at " + at));
+            LOG.info("WORKSHOP_BUILDER {} {} {} tier {} already {} fixture 0 builder {} player 0 ticks {}",
+                family, branch(stage), label, stage, already, owed, level.getGameTime() - began);
         }
 
         /** Dial the mills, then paste each waiting connection. */
         int commission() {
             int clicks = 0;
-            for (var cell : cells(stage, lot))
+            for (var cell : cells(stage))
                 if (level.getBlockEntity(lot.ground().offset(cell.offset())) instanceof CompactWaterMillEntity mill && mill.selectedRpm() != 64) {
                     h.assertTrue(mill.setSelectedRpm(64), "drive refused speed");
                     clicks++;
@@ -231,7 +268,7 @@ public final class WorkshopBuilderGameTests {
 
         /** Save and load every block entity on the lot, as an unload would. */
         void reload() {
-            for (var cell : cells(stage, lot)) {
+            for (var cell : cells(stage)) {
                 var at = lot.ground().offset(cell.offset());
                 if (!(level.getBlockEntity(at) instanceof CopperlineConduitEntity || level.getBlockEntity(at) instanceof BarrelBlockEntity)) continue;
                 var old = level.getBlockEntity(at);
@@ -411,7 +448,7 @@ public final class WorkshopBuilderGameTests {
 
         // Help by hand counts. The Builder does not pay for it again.
         var crew = s.lot.local(-1, 1, 6);
-        var cell = Site.cells(5, s.lot).stream().filter(c -> s.lot.ground().offset(c.offset()).equals(crew)).findFirst().orElseThrow();
+        var cell = s.cells(5).stream().filter(c -> s.lot.ground().offset(c.offset()).equals(crew)).findFirst().orElseThrow();
         s.level.setBlockAndUpdate(crew, cell.sample());
         s.put(artisan, 1);
         for (int i = 0; i < 4; i++) step(s);

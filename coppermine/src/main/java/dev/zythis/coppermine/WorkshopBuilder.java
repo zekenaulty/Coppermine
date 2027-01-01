@@ -40,7 +40,7 @@ final class WorkshopBuilder {
     private WorkshopBuilder() {}
 
     /** Families whose every tier has been built by a Builder in tests. Others keep the older shell limits. */
-    static boolean covers(VillageBlueprint family) { return family == VillageBlueprint.SAWMILL; }
+    static boolean covers(VillageBlueprint family) { return family.reservesLot(); }
 
     /** One authorized drawing on its lot. An upgrade keeps the work already standing there. */
     record Site(CompoundTag plot, CompoundTag ticket, WorkshopLot lot, VillageBlueprint family, WorkshopPlan upgrade,
@@ -99,22 +99,36 @@ final class WorkshopBuilder {
                                       Set<Item> stock) {
         if (cell.needsCover(level, pos)) return List.of(cell.cover().getBlock().asItem());
         var exact = drawn(cell);
-        if (job.finish() != null && finish(cell, job.finish())) return List.of(job.finish());
+        if (job.finish() != null && (finish(cell, job.finish()) || floor(cell, job))) return List.of(job.finish());
+        if (undecided(cell, job, stock)) return List.of();
         if (cell.symbol() == 0 || source(cell) || cell.symbol() == 'b') return List.of(exact);
         var result = new ArrayList<Item>();
         if (!ConstructionJob.safe(exact) || job.allowed(cell, exact)) result.add(exact);
-        for (var item : stock) if (!item.equals(exact) && job.allowed(cell, item)) result.add(item);
+        // A drawn heater is never quietly left out for a floor block.
+        if (ConstructionJob.safe(exact)) for (var item : stock) if (!item.equals(exact) && job.allowed(cell, item)) result.add(item);
         return result;
     }
 
     /** A listed finish or an upgraded barrel the owner picked. Drives keep their own validated choice. */
     private static boolean finish(ConstructionPlan.Cell cell, Item choice) {
         return choice instanceof BlockItem item && cell.drive() == null
-            && !(cell.sample().getBlock() instanceof CompactWaterMillBlock) && cell.alternatives().contains(item.getBlock());
+            && !(cell.sample().getBlock() instanceof CompactWaterMillBlock)
+            && (cell.alternatives().contains(item.getBlock()) || cell.symbol() == 'Q' && AllBlocks.BASIN.has(item.getBlock().defaultBlockState()));
+    }
+
+    /** Sheets or compacting is the owner's call. With a Basin on hand, ask instead of assuming the Depot. */
+    private static boolean undecided(ConstructionPlan.Cell cell, ConstructionJob job, Set<Item> stock) {
+        return cell.symbol() == 'Q' && !drawn(cell).equals(job.finish()) && stock.contains(AllBlocks.BASIN.asItem());
+    }
+
+    /** A cold shop can have a chosen floor block where the drawing shows a heater. */
+    private static boolean floor(ConstructionPlan.Cell cell, ConstructionJob job) {
+        return cell.symbol() == 'Z' && !ConstructionJob.safe(drawn(cell)) && job.allowed(cell, job.finish());
     }
 
     static boolean offers(Site site, Item choice) {
-        return site.cells.stream().anyMatch(c -> finish(c, choice));
+        return site.cells.stream().anyMatch(c -> finish(c, choice) || c.symbol() == 'Q' && drawn(c).equals(choice)
+            || c.symbol() == 'Z' && !ConstructionJob.safe(drawn(c)) && ConstructionJob.safe(choice));
     }
 
     /** Plain spendable parts, and how many of each the rest of the drawing names exactly. */
@@ -143,7 +157,15 @@ final class WorkshopBuilder {
         return to.hasProperty(property) ? to.setValue(property, from.getValue(property)) : to;
     }
 
-    /** Never pour a source that can escape. Both race cells need a floor and solid banks first. */
+    /** Whether running water stops here, as vanilla decides it. A Depot or fan holds water without a full face. */
+    private static boolean dams(ServerLevel level, BlockPos pos) {
+        var state = level.getBlockState(pos);
+        return state.getBlock() instanceof net.minecraft.world.level.block.LiquidBlockContainer box
+            ? !box.canPlaceLiquid(null, level, pos, state, net.minecraft.world.level.material.Fluids.FLOWING_WATER)
+            : state.blocksMotion();
+    }
+
+    /** Never pour a source that can escape. Each race cell needs a floor and banks first. */
     private static boolean contained(ServerLevel level, BlockPos pos, Set<BlockPos> race) {
         var seen = new HashSet<BlockPos>();
         var queue = new java.util.ArrayDeque<BlockPos>(List.of(pos));
@@ -154,8 +176,7 @@ final class WorkshopBuilder {
                 if (side == Direction.UP) continue;
                 var next = at.relative(side);
                 if (race.contains(next)) queue.add(next);
-                else if (!level.hasChunkAt(next)
-                    || !level.getBlockState(next).isFaceSturdy(level, next, side.getOpposite())) return false;
+                else if (!level.hasChunkAt(next) || !dams(level, next)) return false;
             }
         }
         return true;
@@ -170,7 +191,7 @@ final class WorkshopBuilder {
         var need = new LinkedHashMap<Item, Integer>();
         for (var cell : site.cells) {
             var pos = site.lot.ground().offset(cell.offset());
-            if (!level.hasChunkAt(pos) || cell.clearance() || running(cell) || site.done(level, pos, cell)) continue;
+            if (!level.hasChunkAt(pos) || cell.clearance() || running(cell) || cell.symbol() == CrushingHouse.GAP || site.done(level, pos, cell)) continue;
             var options = options(level, pos, cell, job, stock.keySet());
             var use = options.stream().filter(i -> stock.getOrDefault(i, 0L) > 0).findFirst().orElse(null);
             if (use != null) stock.merge(use, -1L, Long::sum);
@@ -201,6 +222,11 @@ final class WorkshopBuilder {
             if (source(cell) || running(cell)) race.add(pos);
             if (site.done(level, pos, cell)) continue;
             var state = level.getBlockState(pos);
+            // Create forms the wheel gap itself once both wheels stand.
+            if (cell.symbol() == CrushingHouse.GAP && (state.isAir() || state.is(cell.sample().getBlock()))) {
+                flowing = true;
+                continue;
+            }
             if (running(cell) && (state.isAir() || state.is(Blocks.WATER) && !state.getFluidState().isSource())) {
                 flowing = true; // Fills from the source beside it.
                 continue;
@@ -214,7 +240,7 @@ final class WorkshopBuilder {
                     + " by hand · needs " + cell.guide(level, pos);
             missing.add(cell);
         }
-        if (missing.isEmpty()) return flowing ? "Construction · waiting for the water to settle" : complete(player, site);
+        if (missing.isEmpty()) return flowing ? "Construction · waiting for water or wheels to settle" : complete(player, site);
         var table = ws.drawer(level);
         if (table == null) return "Construction · reconnect the drawer";
         if (body == null && ws == table && job.masonry()) table.coordinator().beforePaving(player, job);
@@ -246,7 +272,7 @@ final class WorkshopBuilder {
         for (var cell : missing) {
             var pos = ground.offset(cell.offset());
             // A flying body needs the open sky above each course. Never build over a part still owed below.
-            var owed = shortage != null ? shortage : waiting;
+            var owed = shortage != null ? shortage : waiting != null && !hangs(level, waiting, ground) ? waiting : null;
             if (job.mobile() && owed != null && cell.offset().getY() > owed.offset().getY()) break;
             var choice = stock.choose(options(level, pos, cell, job, stock.have.keySet()));
             if (choice == null) {
@@ -261,7 +287,8 @@ final class WorkshopBuilder {
             if (!cover && (state.isAir() || !state.canSurvive(level, pos)
                     || !level.isUnobstructed(state, pos, CollisionContext.empty())
                     || source(cell) && !contained(level, pos, race))) {
-                if (waiting == null) waiting = cell;
+                // A part that hangs from the next course waits for it. Anything else holds the courses above.
+                if (waiting == null || hangs(level, waiting, ground)) waiting = cell;
                 continue;
             }
             var back = site.swap(level, pos) ? new ItemStack(AllBlocks.HAND_CRANK.asItem())
@@ -304,6 +331,8 @@ final class WorkshopBuilder {
             return progress + ConstructionMaterials.supply(player, worker, ws, place,
                 job.allowed(paving, Items.STONE_BRICKS) ? Items.STONE_BRICKS : Items.STONE, item -> job.allowed(requested, item));
         }
+        if (shortage != null && undecided(shortage, job, stock.have.keySet()))
+            return progress + "choose a Depot for sheets or a Basin for compacting · hold it in your offhand and assign again";
         if (shortage != null) {
             var pos = ground.offset(shortage.offset());
             var item = options(level, pos, shortage, job, Set.of()).getFirst();
@@ -313,6 +342,11 @@ final class WorkshopBuilder {
         }
         var pos = ground.offset(waiting.offset());
         return progress + "make room for " + waiting.guide(level, pos) + " at " + pos.toShortString();
+    }
+
+    private static boolean hangs(ServerLevel level, ConstructionPlan.Cell cell, BlockPos ground) {
+        var pos = ground.offset(cell.offset());
+        return !source(cell) && level.isEmptyBlock(pos) && level.isEmptyBlock(pos.above()) && !cell.sample().canSurvive(level, pos);
     }
 
     private static boolean place(ServerPlayer player, ProjectTableEntity table, Site site, ConstructionPlan.Cell cell,

@@ -126,10 +126,12 @@ public final class WorkshopShaftGameTests {
         var ready = new CompoundTag();
         h.startSequence().thenWaitUntil(() -> h.assertTrue(WorkshopFanDrive.safe(level, lot, family), "fan not blowing"))
             .thenExecute(() -> {
-                // An upgrade guide has no paper construction contract. Neither stationary nor mobile builders own it.
-                worker.assignConstruction(owner);
-                h.assertTrue(!worker.hasPersonalOrder() && saved.equals(guide)
-                    && ConstructionJob.assign(owner, worker, table) == null, "builder took the manual guide");
+                // A finished drive needs no Builder. Assigning one spends nothing and keeps the geared-down shaft.
+                var job = ConstructionJob.assign(owner, worker, table);
+                h.assertTrue(job != null, "refused the owner's upgrade");
+                job.advance(owner, worker, table);
+                h.assertTrue(table.physicalSupply(new ItemStack(com.simibubi.create.AllBlocks.SHAFT.asItem())) == 1
+                    && level.getBlockEntity(position) == installed && site.getInt("Stage") == 1, "builder charged for a finished drive");
                 var why = WorkshopCommission.check(owner, lot, WorkshopPlan.of(family, 2, "water"), guide);
                 h.assertTrue(why.contains("commissioning plan"), "expected service before Finish " + why);
                 var setup = WorkshopService.inspect(owner, id);

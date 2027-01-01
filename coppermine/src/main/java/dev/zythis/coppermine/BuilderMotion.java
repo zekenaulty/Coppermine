@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -33,7 +32,9 @@ final class BuilderMotion {
 
     private static boolean free(Level level, BlockPos p) {
         return level.hasChunkAt(p) && level.getWorldBorder().isWithinBounds(p) && !level.isOutsideBuildHeight(p)
-                && level.getBlockState(p).getCollisionShape(level, p).isEmpty() && level.getFluidState(p).isEmpty();
+                && level.getBlockState(p).getCollisionShape(level, p).isEmpty() && level.getFluidState(p).isEmpty()
+                // A fence or wall reaches half a block into the cell above it.
+                && level.getBlockState(p.below()).getCollisionShape(level, p.below()).max(Direction.Axis.Y) <= 1;
     }
 
     private static boolean visible(MobileGolem body, Vec3 eyes, BlockPos goal) {
@@ -140,17 +141,22 @@ final class BuilderMotion {
     private boolean route(MobileGolem body, BlockPos goal, boolean rotor) {
         var level = body.level();
         // Flight can end a fraction below a waypoint. Tiny velocities are clipped by
-        // living-entity travel. Finish that rise with collision before choosing a course.
+        // living-entity travel. Finish that rise, if it is clear, before choosing a course.
         if (body.builderFlying()) {
             double rise = Math.ceil(body.getY()) - body.getY();
-            if (rise > 0 && rise < FLIGHT_TOLERANCE) body.move(MoverType.SELF, new Vec3(0, rise, 0));
+            // Entity.move ignores a step this small, which would leave the feet caught on the next block's rim.
+            if (rise > 0 && rise < FLIGHT_TOLERANCE && level.noCollision(body, body.getBoundingBox().move(0, rise, 0)))
+                body.setPos(body.getX(), Math.ceil(body.getY()), body.getZ());
         }
         var start = body.blockPosition();
         var queue = new PriorityQueue<>(Comparator.comparingInt(Node::estimate).thenComparingInt(Node::cost));
         var costs = new HashMap<BlockPos, Integer>();
-        queue.add(new Node(start, null, 0, 0));
-        costs.put(start, 0);
-        while (!queue.isEmpty() && costs.size() < 1536) {
+        var first = new Node(start, null, 0, 0);
+        // Resting on a pipe or slab, the feet share its cell. Lift clear before going anywhere else.
+        if (rotor && !free(level, start) && free(level, start.above())) first = new Node(start.above(), first, 0, 0);
+        queue.add(first);
+        costs.put(first.pos(), 0);
+        while (!queue.isEmpty() && costs.size() < 4096) {
             var node = queue.remove();
             var p = node.pos();
             if (node.cost() > costs.get(p)) continue;
@@ -181,7 +187,7 @@ final class BuilderMotion {
                 int cost = node.cost() + (rotor && !walkable(level, next) ? 12 : 10);
                 if (cost >= costs.getOrDefault(next, Integer.MAX_VALUE)) continue;
                 costs.put(next, cost);
-                queue.add(new Node(next, node, cost, cost + 10 * next.distManhattan(goal)));
+                queue.add(new Node(next, node, cost, cost + (rotor ? 12 : 10) * next.distManhattan(goal)));
             }
         }
         return false;

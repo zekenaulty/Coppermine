@@ -350,9 +350,13 @@ public final class DirectMillGameTests {
             h.assertTrue(floors() == count && drawer.physicalSupply(stock) == 0 && site().isEmpty(), "paid twice or finished early");
             var machine = level.getBlockState(WorkshopPlan.anchor(first, family)).getBlock().asItem();
             AdvancedWorksGameTests.put(drawer, BuiltInRegistries.ITEM.getKey(machine).toString(), 1);
+            // A part this drawing never names stays put. The drawn machine is placed once and paid for once.
+            AdvancedWorksGameTests.put(drawer, "minecraft:dispenser", 1);
             restored.advance(player, worker, drawer);
-            h.assertTrue(drawer.physicalSupply(new ItemStack(machine)) == 1
-                && level.isEmptyBlock(WorkshopPlan.anchor(other, family)), "automatic machinery placement");
+            restored.advance(player, worker, drawer);
+            h.assertTrue(drawer.physicalSupply(new ItemStack(machine)) == 0 && drawer.physicalSupply(new ItemStack(Items.DISPENSER)) == 1
+                && level.getBlockState(WorkshopPlan.anchor(other, family)).is(net.minecraft.world.level.block.Block.byItem(machine))
+                && site().isEmpty(), "paid machinery placement");
         }
 
         long floors() {
