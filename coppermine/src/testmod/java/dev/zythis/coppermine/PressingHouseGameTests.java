@@ -169,13 +169,25 @@ public final class PressingHouseGameTests {
             h.assertTrue(table.isPinned(), "pattern missing");
             h.assertTrue(table.sideMode(shop.lot.forward()) == ProjectTableEntity.PortMode.INPUT
                 && table.sideMode(Direction.UP) == ProjectTableEntity.PortMode.CRAFTED_OUTPUT, "check table input and crafted output");
+            stock.setItem(0, AllItems.COPPER_SHEET.asStack().copyWithCount(4));
+            var both = PressOrderGuide.read(site.inspect());
+            h.assertTrue(both.next().contains("4 Copper Ingots") && both.next().contains("table")
+                && both.detail().contains("Missing") && stock.countItem(AllItems.COPPER_SHEET.get()) == 4,
+                "returned sheets must stay put and cannot hide either shortage " + both);
+            stock.setItem(0, new ItemStack(Items.COPPER_INGOT, 4));
+            var drawer = PressOrderGuide.read(site.inspect());
+            h.assertTrue(drawer.next().contains("table") && !drawer.next().contains("Ingot"), "drawer only " + drawer);
+            stock.setItem(0, ItemStack.EMPTY);
             for (var stack : charge)
                 h.assertTrue(table.depositDrawer(-1, stack.copy(), false).isEmpty(), "drawer refused payment");
+            var feed = PressOrderGuide.read(site.inspect());
+            h.assertTrue(feed.next().contains("4 Copper Ingots") && !feed.detail().contains("Missing"), "feed only " + feed);
             for (int slot = 0; slot < output.getContainerSize(); ++slot)
                 output.setItem(slot, new ItemStack(Items.DIRT, 64));
             stock.setItem(0, new ItemStack(Items.COPPER_INGOT, 8));
         }).thenWaitUntil(() -> {
             // An empty feed can mean all eight ingots are still waiting on the Depot.
+            h.assertTrue(PressOrderGuide.read(site.inspect()).next().isEmpty(), "asked for more during a paid batch");
             h.assertTrue(ProjectAutoCraft.peek(table).is(conduit), "waiting for a payable order behind the full receiver");
         }).thenIdle(160).thenExecute(() -> {
               h.assertTrue(output.countItem(conduit) == 0 && output.countItem(Items.DIRT) == 27 * 64,

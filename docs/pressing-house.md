@@ -20,7 +20,7 @@ Keep the original press. If you started with a Basin, empty it and move it and a
 
 The extra press takes a Shaft, an Andesite Casing and an iron storage block. The Basin takes five Andesite Alloy. Neither needs a Deployer. The ordinary wheel runs both heads at 8 RPM and uses 128 of 256 SU. On Normal, one craft leaves four spare conduits. Keep three for the next tier.
 
-When the build is ready, use the commissioning plan in air. At a finished shop, open [Service](workshop-tiers.md#set-up-the-press) at the plaque with an empty hand. Check where each conduit sends stock. Use **Connections → Paste connection** once for each pending conduit. The last paste files the plan. For an active upgrade, return to **Active guide → Finish**. On a later upgrade check for new connections even if you built without another print.
+When the build is ready, use the commissioning plan in air. At a finished shop, open [Service](workshop-tiers.md#set-up-the-press) at the plaque with an empty hand. Check where each conduit sends stock. Use **Connections → Paste connection** once for each pending conduit. The last paste files the plan. A new personal print completes automatically once the build passes. For an active upgrade, return to **Active guide → Finish**. On a later upgrade check for new connections even if you built without another print.
 
 | Job | Stock | Collect |
 | --- | --- | --- |
@@ -32,14 +32,20 @@ Choose the product before stocking. The Basin needs the actual result selected. 
 
 ## III · Make an order of conduits
 
-Put the Project Table immediately left of the doorway. One conduit feeds its back from the Depot. Two above the table deliver crafted goods to the barrel over the entrance. Keep the doorway clear. Choose the conduit order. Keep the crafting grid clear for the pattern. On Normal, stock four Copper Ingots beside the Depot. Supply two Andesite Alloy, one Redstone Dust, one Shaft and one Fluid Pipe in the table drawers. Collect eight conduits in the top barrel. Choosing a sheet job again sends sheets back to their original barrel.
+Put the Project Table immediately left of the doorway. One conduit feeds its back from the Depot. Two above the table deliver crafted goods to the barrel over the entrance. Keep the doorway clear. Once the connections are set, choose **Service → Jobs → Copperline Conduits**. Read the bill and confirm once.
 
-Check the installed pattern before you stock the table. Easy, Expert and Extreme use two sheets per eight conduits instead of four. Expert also needs a Pressure Frame and a Ceramic Seal. Extreme adds a Frame Bank and a Thermal Regulator to the two-sheet base. All four patterns use the same two alloy and one each of the other three common parts.
+- **Barrel beside the Depot** · On Normal, supply four Copper Ingots. The press sends the sheets straight to the front table.
+- **Front Project Table → Supplies** · Add two Andesite Alloy, one Redstone Dust, one Shaft and one Fluid Pipe on Normal. Leave the crafting grid clear.
+- **Barrel over the door** · Collect eight Coppermine Conduits. Refresh Service to check what the next eight need. An empty input after delivery is normal.
+
+Switching from Copper Sheets? Wait for the press to finish. Sheets already in the barrel stay there. After switching, move them by hand to **Supplies** in place of fresh ingots, one sheet per ingot. Choosing a sheet job again sends new sheets back to their original barrel.
+
+Check the installed pattern before you stock the table. Easy, Expert and Extreme use two sheets per eight conduits instead of four. Expert also needs a Pressure Frame and a Ceramic Seal. Extreme adds a Reinforced Frame Bank and a Thermal Regulator to the two-sheet base. All four patterns use the same two alloy and one each of the other three common parts.
 
 The hot example now shows a Solar Hearth under the left Basin. A cold floor still works for cold orders. Keep an earlier heater if you already have one. A bare Solar Heat Receiver needs a supply equivalent to nine clear midday panels for Kindled heat. A Solar Hearth supplies its own 10 kW. It takes six Solar Thermal Panels, a Glowstone Core, a Solar Heat Receiver and an Insulated Thermal Cell. Use a cold floor at II to start pressing sooner. Add heat earlier if you need Netherrack.
 
 ## Optional bench and later crew
 
-[Clockmaker](workshop-clockmaker.md) occupies the right rear from II onward. The other rear bay is for staff. At IV a Press Golem can make Golden Sheets from the Project Table stock. At V the Mechanical Assembly Golem can use those sheets and parts without a handoff between the two workers. Leave the front line available for independent orders. A heater at the front does not heat a separate crew table.
+[Clockmaker](workshop-clockmaker.md) occupies the right rear from II onward. The other rear bay is for staff. At IV a Press Golem can make Golden Sheets from the Project Table stock. At V the Mechanical Assembly Golem can use those sheets and parts without a handoff between the two workers. Power both docks at the same rear table for twice the work per turn in a working Tier V shop. Each Precision Mechanism attempt can still return salvage. The front job and optional bench run independently. A heater at the front does not heat a separate crew table.
 
 Work runs while the site ticks. No stock, no power or a full receiver can all stop a correctly built shop.
