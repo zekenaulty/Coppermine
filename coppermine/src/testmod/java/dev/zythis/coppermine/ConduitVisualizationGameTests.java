@@ -166,7 +166,7 @@ public final class ConduitVisualizationGameTests {
         player.gameMode.useItemOn(player, h.getLevel(), wrench, InteractionHand.MAIN_HAND, east);
         settle(h);
         h.assertTrue(!first.isSideClosed(Direction.EAST) && !second.isSideClosed(Direction.WEST)
-                && !first.transparent() && !second.transparent(), "opening the face did not rejoin the latest display preference");
+                && !first.transparent() && second.transparent(), "opening the face changed a casing");
         player.setItemInHand(InteractionHand.MAIN_HAND, omni);
         player.setShiftKeyDown(false);
         player.gameMode.useItemOn(player, h.getLevel(), omni, InteractionHand.MAIN_HAND, hub);

@@ -20,7 +20,8 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /**
  * A saved display preference, propagated only when a network changes. Open conduit links share the latest
- * explicit preference; machines never bridge two conduit networks. Work is bounded per tick, not by a
+ * explicit preference, except across a reopened link whose halves looked different. Each half keeps its casing
+ * there until a later explicit choice. Machines never bridge two conduit networks. Work is bounded per tick, not by a
  * silently truncated network size. Unloaded chunks reconcile on load rather than being forced open.
  */
 @EventBusSubscriber(modid = "coppermine")
@@ -124,11 +125,25 @@ public final class ConduitVisualization {
         return work;
     }
 
+    /** Reopening a face must not repaint either half. Remember the halves' choices as settled on this link. */
+    static void join(ServerLevel level, CopperlineConduitEntity conduit, CopperlineConduitEntity other, Direction side) {
+        if (conduit.transparent() == other.transparent()) return;
+        var order = Revisions.of(level);
+        order.observe(conduit.displayRevision());
+        order.observe(other.displayRevision());
+        conduit.displaySeam(side, order.value);
+        other.displaySeam(side.getOpposite(), order.value);
+    }
+
     private static CopperlineConduitEntity neighbour(ServerLevel level, CopperlineConduitEntity conduit, Direction direction) {
         if (conduit.isSideClosed(direction)) return null;
         var next = conduit.getBlockPos().relative(direction);
         return level.hasChunkAt(next) && level.getBlockEntity(next) instanceof CopperlineConduitEntity neighbour
-                && !neighbour.isSideClosed(direction.getOpposite()) ? neighbour : null;
+                && !neighbour.isSideClosed(direction.getOpposite())
+                // Only a choice made after the halves were rejoined crosses the seam.
+                && (conduit.transparent() == neighbour.transparent()
+                    || Math.max(conduit.displayRevision(), neighbour.displayRevision())
+                    > Math.max(conduit.displaySeam(direction), neighbour.displaySeam(direction.getOpposite()))) ? neighbour : null;
     }
 
     @SubscribeEvent static void tick(LevelTickEvent.Post event) {

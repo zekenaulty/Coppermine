@@ -165,9 +165,16 @@ public final class ConduitReconnectGameTests {
         reload(h, left, right);
         shiftClick(h, player, omni, right, B_CAP_EYE, B_CAP, Direction.WEST);
         expectLink(h, left, Direction.EAST, true, "old split");
-        for (var local : List.of(A, B))
-            h.assertTrue(at(h, local).transparent() == selected && at(h, local).displayRevision() == revision,
-                    "reopening chose a new casing instead of retaining the last choice");
+        h.assertTrue(at(h, A).transparent() == selected && at(h, A).displayRevision() == revision && at(h, B).transparent() != selected,
+                "reopening changed a casing");
+        reload(h, left, right);
+        h.assertTrue(at(h, A).transparent() == selected && at(h, B).transparent() != selected, "a reload repainted one half");
+        // The next deliberate choice covers the whole run again.
+        shiftClick(h, player, omni, left, HUB_EYE, HUB, Direction.SOUTH);
+        h.assertTrue(at(h, A.west()).transparent() != selected && at(h, B.east()).transparent() != selected
+                && at(h, A).transparent() == at(h, B).transparent(), "a new choice stopped at the old gap");
+        shiftClick(h, player, omni, right, HUB_EYE, HUB, Direction.SOUTH);
+        h.assertTrue(at(h, A.west()).transparent() == selected && at(h, B.east()).transparent() == selected, "the far half lost control");
         h.succeed();
     }
 
@@ -273,7 +280,7 @@ public final class ConduitReconnectGameTests {
     }
 
     @GameTest(template = "test_room", batch = "conduit_reconnect")
-    public static void closedFaceWithNothingToConnectKeepsTheCasingGesture(GameTestHelper h) {
+    public static void closedFaceBesideNothingKeepsCasingButAnUnloadedGapDoesNot(GameTestHelper h) {
         place(h, A.west());
         var a = place(h, A);
         var pos = a.getBlockPos();
@@ -301,8 +308,8 @@ public final class ConduitReconnectGameTests {
         for (var kind : TOOLS) {
             boolean clear = last.transparent();
             shiftClick(h, player, kind.get(), edge, new Vec3(.98, .8, 1.8), new Vec3(.65, .5, .6), Direction.EAST);
-            h.assertTrue(last.isSideClosed(Direction.EAST) && last.transparent() != clear && !level.hasChunkAt(edge.east())
-                    && level.getChunkSource().getChunkNow(chunk.x + 1, chunk.z) == null, "unloaded boundary was opened or loaded");
+            h.assertTrue(last.isSideClosed(Direction.EAST) && last.transparent() == clear && !level.hasChunkAt(edge.east())
+                    && level.getChunkSource().getChunkNow(chunk.x + 1, chunk.z) == null, "an unloaded gap was opened, loaded or changed the casing");
         }
         level.setBlock(edge, Blocks.AIR.defaultBlockState(), quiet);
         h.succeed();
@@ -356,6 +363,90 @@ public final class ConduitReconnectGameTests {
                 h.assertTrue(drops.stream().mapToInt(e -> e.getItem().getCount()).sum() == 1, "the broken segment was not recoverable");
                 drops.forEach(ItemEntity::discard);
             }).thenSucceed();
+    }
+
+    /** The boundary is where the arm would stop after retracting, not the edge of the wide body. */
+    @GameTest(template = "test_room", batch = "conduit_reconnect")
+    public static void onlyThePartThatStaysChangesTheCasing(GameTestHelper h) {
+        var a = place(h, A);
+        place(h, B);
+        place(h, A.west());
+        settle(h);
+        var pos = a.getBlockPos();
+        var player = player(h, pos);
+        for (var kind : TOOLS) for (boolean east : new boolean[]{true, false}) {
+            int sign = east ? 1 : -1;
+            var side = east ? Direction.EAST : Direction.WEST;
+            boolean clear = a.transparent();
+            // 2.2 pixels from the center is body that stays. 2.6 is arm.
+            double stays = .5 + sign * 2.2 / 16, goes = .5 + sign * 2.6 / 16;
+            shiftClick(h, player, kind.get(), pos, new Vec3(stays, .7, 2.2), new Vec3(stays, .5, .766), Direction.SOUTH);
+            expectLink(h, pos, side, true, "inner body");
+            h.assertTrue(a.transparent() != clear, "the permanent body did not change the casing");
+            shiftClick(h, player, kind.get(), pos, new Vec3(goes, .7, 2.2), new Vec3(goes, .5, .766), Direction.SOUTH);
+            expectLink(h, pos, side, false, "inner arm");
+            h.assertTrue(a.transparent() != clear, "disconnecting changed the casing");
+            // Every spot on the exposed end, in turn.
+            for (double y = .3; y < .75; y += .1) for (double z = .45; z < .75; z += .1) {
+                shiftClick(h, player, kind.get(), pos, new Vec3(.5 + sign * .7, .9, 2), new Vec3(.5 + sign * .15, y, z), side);
+                expectLink(h, pos, side, true, "exposed end at " + y + ", " + z);
+                h.assertTrue(a.transparent() != clear && a.transparent() == at(h, A.relative(side)).transparent(), "a gap changed the casing");
+                CopperlineConduitBlock.toggleFace(h.getLevel(), pos, side);
+                settle(h);
+            }
+            CopperlineConduitBlock.toggleFace(h.getLevel(), pos, side);
+            settle(h);
+            // Without crouching, a wrench works arms and gaps but never the casing or a hidden face.
+            click(h, player, AllItems.WRENCH.asStack(), false, aim(h, player, pos, HUB_EYE, HUB, Direction.SOUTH));
+            h.assertTrue(a.transparent() != clear && !a.isSideClosed(Direction.SOUTH), "a plain wrench changed the center");
+        }
+        h.succeed();
+    }
+
+    /** Checks every arm combination against the outline that remains once the chosen arm is gone. */
+    @GameTest(template = "test_room", batch = "conduit_reconnect")
+    public static void everyOutlineSortsIntoArmsAndCenter(GameTestHelper h) {
+        var level = h.getLevel();
+        var node = place(h, A);
+        var pos = node.getBlockPos();
+        var block = SolarThermalContent.CONDUIT.get();
+        int quiet = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+        var base = block.defaultBlockState();
+        for (int mask = 0; mask < 64; mask++) {
+            var state = base;
+            for (var side : Direction.values()) if ((mask >> side.ordinal() & 1) != 0)
+                state = state.setValue(CopperlineConduitBlock.ARM_BY_DIR.get(side), CopperlineConduitBlock.Link.CONDUIT);
+            level.setBlock(pos, state, quiet);
+            var shape = state.getShape(level, pos);
+            for (var face : Direction.values()) for (int i = 1; i < 32; i++) for (int j = 1; j < 32; j++) {
+                double u = i / 32d, v = j / 32d;
+                var from = switch (face.getAxis()) {
+                    case X -> new Vec3(.5 + face.getStepX(), u, v);
+                    case Y -> new Vec3(u, .5 + face.getStepY(), v);
+                    case Z -> new Vec3(u, v, .5 + face.getStepZ());
+                };
+                var origin = Vec3.atLowerCornerOf(pos);
+                var hit = shape.clip(origin.add(from), origin.add(from.subtract(Vec3.atLowerCornerOf(face.getNormal()).scale(2))), pos);
+                if (hit == null) continue;
+                var region = CopperlineConduitBlock.region(level, pos, node, hit.getLocation(), hit.getDirection());
+                var spot = hit.getLocation().subtract(origin);
+                String where = "mask " + mask + " at " + spot + " gave " + region;
+                h.assertTrue(region.part() != CopperlineConduitBlock.Part.GAP, where);
+                if (region.part() == CopperlineConduitBlock.Part.ARM) {
+                    h.assertTrue((mask >> region.side().ordinal() & 1) != 0, where);
+                    var rest = state.setValue(CopperlineConduitBlock.ARM_BY_DIR.get(region.side()), CopperlineConduitBlock.Link.NONE)
+                            .getShape(level, pos);
+                    h.assertTrue(rest.toAabbs().stream().noneMatch(box -> box.inflate(-1e-4).contains(spot)), where + " but that spot stays");
+                } else for (var side : Direction.values()) if ((mask >> side.ordinal() & 1) != 0) {
+                    var rest = state.setValue(CopperlineConduitBlock.ARM_BY_DIR.get(side), CopperlineConduitBlock.Link.NONE).getShape(level, pos);
+                    double along = (spot.x - .5) * side.getStepX() + (spot.y - .5) * side.getStepY() + (spot.z - .5) * side.getStepZ();
+                    double reach = side.getAxisDirection() == Direction.AxisDirection.POSITIVE ? rest.max(side.getAxis()) - .5
+                            : .5 - rest.min(side.getAxis());
+                    h.assertTrue(along <= reach + 1e-4, where + " but it leaves with " + side);
+                }
+            }
+        }
+        h.succeed();
     }
 
     private static void expectMachine(GameTestHelper h, CopperlineConduitEntity node, boolean open, boolean clear, String when) {
