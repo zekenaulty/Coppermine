@@ -20,7 +20,6 @@ import net.minecraft.server.level.ServerPlayer;
 record WorkshopPrint(VillageBlueprint family, int tier, String branch) {
     // Keep the field and mill keys used by outstanding copies.
     static final String KEY = "MillDrawing";
-    static final String MILL_DESIGN = "mill_house";
     static final List<WorkshopPrint> OPTIONS = options();
 
     private static List<WorkshopPrint> options() {
@@ -54,8 +53,8 @@ record WorkshopPrint(VillageBlueprint family, int tier, String branch) {
         if (option == null || !option.design().equals(ticket.getString("Design")) || ticket.contains("Job")
                 || ticket.contains("Palette") || ticket.contains(MillUpgrade.KEY)) return null;
         // Only a saved personal mill can reproduce the older raised Millstone.
-        if (ticket.contains(MillDesign.KEY))
-            return option.family == MILL_HOUSE && WorkshopLot.knownLayout(MILL_HOUSE, ticket) ? option : null;
+        if (ticket.contains(WorkshopDesign.KEY))
+            return WorkshopLot.knownLayout(option.family, ticket) ? option : null;
         return ticket.getInt("LayoutVersion") == option.version() ? option : null;
     }
 

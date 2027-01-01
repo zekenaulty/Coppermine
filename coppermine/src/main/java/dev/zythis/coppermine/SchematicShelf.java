@@ -126,10 +126,10 @@ public final class SchematicShelf {
             if (!lock.isEmpty()) return lock;
         }
         var design = drawing == null ? design(ledger, key) : drawing.drawing();
-        if (key.startsWith(MillDesign.PREFIX)) {
-            design = MillDesign.find(ledger, key);
+        if (key.startsWith(WorkshopDesign.PREFIX)) {
+            design = WorkshopDesign.find(ledger, key);
             if (design.isEmpty()) return "That revision changed. Check your designs and print again.";
-            String lock = MillDesign.lock(player, design);
+            String lock = WorkshopDesign.lock(player, design);
             if (!lock.isEmpty()) return lock;
         }
         if (design.isEmpty()) return "You haven't learned or surveyed this design.";
@@ -195,7 +195,7 @@ public final class SchematicShelf {
                 }
             }
         }
-        MillDesign.catalog(player, rows);
+        WorkshopDesign.catalog(player, rows);
         result.put("Rows", rows);
         return result;
     }
