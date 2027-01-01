@@ -23,7 +23,7 @@ These screens have no switch:
 - Your own inventory keeps its **Belt** button, and the Curios page has neither.
 - A belt in your hand doesn't count. Wear it.
 
-JEI's **+** button doesn't use belt items on screens with the **Bag / Belt** switch. A belt opened from your hand can't show its own supplies on Engines or Fluids, and the lower **Belt** tab has no Find or filters.
+On crafting tables, furnaces and other screens where JEI itself provides the **+** button, it uses your bag first, then any page of the worn belt, whichever side is showing. Shift-click it to fill as many sets as both hold. Mods that handle **+** themselves still use only the bag, and so does the 2×2 grid in your own inventory. A belt opened from your hand can't show its own supplies on Engines or Fluids, and the lower **Belt** tab has no Find or filters.
 
 With an empty cursor, choose **To Belt** beside **Sort** on the lower **Inventory** tab. It puts what fits from the 27 main inventory slots into your **worn** Work Belt, even when a different belt or a placed machine is open. Matching stacks fill first across all pages. A search filter only changes the view. Items that don't fit stay in their original slots. Packed workers need an individual deposit. The nine hotbar slots, selected item, gear and crafting grid stay put.
 

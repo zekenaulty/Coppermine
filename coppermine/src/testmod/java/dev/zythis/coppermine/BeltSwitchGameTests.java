@@ -345,4 +345,104 @@ public final class BeltSwitchGameTests {
         golem.discard();
         h.succeed();
     }
+
+    private static final ItemStack PLANK = new ItemStack(Items.OAK_PLANKS), STICK = new ItemStack(Items.STICK);
+    /** What JEI sends for these recipe slots on the open menu, through the real packet format. */
+    private static BeltRecipeTransfer recipe(ServerPlayer player, int firstGrid, int gridSize, boolean maximum, BeltRecipeTransfer.Need... needs) {
+        var menu = player.containerMenu;
+        var grid = java.util.stream.IntStream.range(firstGrid, firstGrid + gridSize).boxed().toList();
+        var bag = menu.slots.stream().filter(s -> s.container == player.getInventory() && s.getContainerSlot() < 36).map(s -> s.index).toList();
+        return sent(player, new BeltRecipeTransfer(menu.containerId, grid, bag, List.of(needs), maximum, true, -1));
+    }
+    private static BeltRecipeTransfer sent(ServerPlayer player, BeltRecipeTransfer request) {
+        if (!request.fits(player.registryAccess())) throw new IllegalStateException("Too large to send");
+        var buf = new RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), player.registryAccess());
+        BeltRecipeTransfer.CODEC.encode(buf, request);
+        return BeltRecipeTransfer.CODEC.decode(buf);
+    }
+    private static BeltRecipeTransfer.Need need(int to, ItemStack key) { return new BeltRecipeTransfer.Need(to, 1, key.copyWithCount(1)); }
+    private static int inGrid(ServerPlayer player, ItemStack key) {
+        return player.containerMenu.slots.stream().filter(s -> s.container != player.getInventory() && s.index > 0 && ItemStack.isSameItemSameComponents(s.getItem(), key))
+            .mapToInt(s -> s.getItem().getCount()).sum();
+    }
+
+    /** A ladder-shaped plan: planks in 1 and 2, sticks in 5, from the grid, then the bag, then the belt. */
+    @GameTest(template = "test_room", batch = "belt_recipe", timeoutTicks = 200)
+    public static void beltRecipeFillsTheGrid(GameTestHelper h) {
+        var player = player(h);
+        open(h, player, "minecraft:crafting_table");
+        var menu = player.containerMenu;
+        var belt = wear(player, 2);
+        stock(player, belt, 40, PLANK, 100);
+        stock(player, belt, 3, STICK, 10);
+        player.getInventory().setItem(12, PLANK.copyWithCount(1));
+        menu.getSlot(9).set(DIRT.copyWithCount(5));
+        h.assertTrue(recipe(player, 1, 9, false, need(1, PLANK), need(2, PLANK), need(5, STICK)).apply(player), "One set");
+        h.assertTrue(menu.getSlot(1).getItem().getCount() == 1 && menu.getSlot(2).getItem().getCount() == 1 && menu.getSlot(5).getItem().is(Items.STICK), "Grid filled");
+        h.assertTrue(inBag(player, PLANK) == 0 && inBelt(player, PLANK) == 99 && inBelt(player, STICK) == 9, "The bag pays first, then the belt");
+        h.assertTrue(inBag(player, DIRT) == 5 && inBelt(player, DIRT) == 0 && inGrid(player, DIRT) == 0, "The old grid returns to the bag");
+
+        h.assertTrue(recipe(player, 1, 9, true, need(1, PLANK), need(2, PLANK), need(5, STICK)).apply(player), "As many as possible");
+        h.assertTrue(inGrid(player, PLANK) == 20 && inGrid(player, STICK) == 10 && inBelt(player, STICK) == 0 && inBelt(player, PLANK) == 81, "Ten sets, limited by sticks");
+
+        // A full bag sends a displaced grid to the belt.
+        menu.slots.subList(1, 10).forEach(s -> s.set(ItemStack.EMPTY));
+        player.getInventory().clearContent();
+        fill(player);
+        menu.getSlot(4).set(DIRT.copyWithCount(7));
+        h.assertTrue(recipe(player, 1, 9, true, need(1, PLANK)).apply(player), "Full bag");
+        h.assertTrue(inGrid(player, PLANK) == 64 && inBelt(player, PLANK) == 17 && inBelt(player, DIRT) == 7 && inBag(player, new ItemStack(Items.TUFF)) == 36 * 64, "Nothing is dropped");
+        menu.slots.subList(1, 10).forEach(s -> s.set(ItemStack.EMPTY));
+        clear(player);
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "belt_recipe", timeoutTicks = 200)
+    public static void beltRecipeFillsAFurnace(GameTestHelper h) {
+        var player = player(h);
+        open(h, player, "minecraft:furnace");
+        stock(player, wear(player, 2), 30, ORE, 200);
+        h.assertTrue(recipe(player, 0, 1, true, need(0, ORE)).apply(player), "Ore");
+        var furnace = (FurnaceBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(STATION));
+        h.assertTrue(furnace.getItem(0).getCount() == 64 && inBelt(player, ORE) == 136, "A full stack of input");
+        h.assertTrue(!recipe(player, 1, 1, false, need(1, ORE)).apply(player) && inBelt(player, ORE) == 136, "Ore is no fuel");
+        clear(player);
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "belt_recipe", timeoutTicks = 200)
+    public static void beltRecipeRefusalsMoveNothing(GameTestHelper h) {
+        var player = player(h);
+        open(h, player, "minecraft:crafting_table");
+        var menu = player.containerMenu;
+        var belt = wear(player, 1);
+        stock(player, belt, 0, PLANK, 10);
+        player.getInventory().setItem(9, STICK.copyWithCount(1));
+        menu.getSlot(9).set(DIRT.copyWithCount(5));
+        var good = recipe(player, 1, 9, false, need(1, PLANK));
+        var bag = good.inventory();
+        var all = java.util.stream.IntStream.rangeClosed(0, 9).boxed().toList();
+        int first = bag.getFirst();
+        var requests = new java.util.LinkedHashMap<String, BeltRecipeTransfer>();
+        requests.put("Too few sticks", recipe(player, 1, 9, false, need(1, PLANK), need(2, STICK), need(3, STICK)));
+        requests.put("Another menu", new BeltRecipeTransfer(menu.containerId + 1, good.grid(), bag, good.needs(), false, true, -1));
+        requests.put("Result slot as the target", new BeltRecipeTransfer(menu.containerId, all, bag, List.of(need(0, PLANK)), false, true, -1));
+        requests.put("Bag slot as the grid", new BeltRecipeTransfer(menu.containerId, List.of(first), bag.subList(1, bag.size()), List.of(need(first, PLANK)), false, true, -1));
+        requests.put("Slot used twice", new BeltRecipeTransfer(menu.containerId, good.grid(), List.of(1), good.needs(), false, true, -1));
+        requests.put("Target outside the grid", recipe(player, 1, 9, false, need(0, PLANK)));
+        requests.put("Target filled twice", recipe(player, 1, 9, false, need(1, PLANK), need(1, PLANK)));
+        requests.put("Slot out of range", new BeltRecipeTransfer(menu.containerId, List.of(1, 500), bag, good.needs(), false, true, -1));
+        requests.put("More than a stack", recipe(player, 1, 9, false, new BeltRecipeTransfer.Need(1, 65, PLANK.copyWithCount(1))));
+        requests.forEach((what, request) -> {
+            h.assertTrue(!request.apply(player), what + " should be refused");
+            h.assertTrue(inBelt(player, PLANK) == 10 && inBag(player, STICK) == 1 && inGrid(player, DIRT) == 5 && inGrid(player, PLANK) == 0, what + " moved something");
+        });
+        wear(player, ItemStack.EMPTY);
+        h.assertTrue(!good.apply(player) && inGrid(player, DIRT) == 5, "No belt");
+        wear(player, belt);
+        h.assertTrue(good.apply(player) && inBelt(player, PLANK) == 9 && inBag(player, DIRT) == 5, "The same request works with the belt");
+        menu.slots.subList(1, 10).forEach(s -> s.set(ItemStack.EMPTY));
+        clear(player);
+        h.succeed();
+    }
 }
