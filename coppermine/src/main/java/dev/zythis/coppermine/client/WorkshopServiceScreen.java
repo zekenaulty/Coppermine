@@ -120,6 +120,7 @@ final class WorkshopServiceScreen extends Screen {
             String physical = service.getBoolean("Structural") ? "Built" : "Check structure";
             String line = service.getBoolean("Blocked") ? "Blocked" : service.getBoolean("Delivering") ? "Delivery observed" : "No delivery observed";
             describe(physical + " · " + line, service.getString("Fault"), service.getString("Next"),
+                service.getString("Supply"), service.getString("Bill"),
                 service.getBoolean("Commissioned") ? "Setup recorded. Inspect connections or repair an individual face."
                     : "Open Connections to reach covered conduits.",
                 "Facing " + service.getString("Facing") + " · " + (service.getBoolean("Installed") ? "Installed" : "Project"));
@@ -134,9 +135,12 @@ final class WorkshopServiceScreen extends Screen {
             button("Next", 110, 177, 44, () -> select(view, row + 1)).active = row + 1 < options.size();
             if (view == View.JOBS) {
                 boolean selected = entry.getString("Key").equals(service.getString("JobKey"));
+                String action = !service.getBoolean("Commissioned")
+                    ? "Set each pending connection before choosing a job."
+                    : selected || !service.getBoolean("CanJob") ? service.getString("Next")
+                    : "Review the route and settings before switching.";
                 describe(selected ? "Current job" : "Proposed job", entry.getString("Product"),
-                    service.getString("Fault"), selected || !service.getBoolean("CanJob")
-                        ? service.getString("Next") : "Review the route and settings before switching.");
+                    service.getString("Fault"), action, selected ? service.getString("Supply") : "", entry.getString("Bill"));
                 button(selected ? "Selected" : "Choose job", 161, 177, 141, () -> send(Action.JOB))
                     .active = !selected && service.getBoolean("CanJob");
             } else {
@@ -175,11 +179,14 @@ final class WorkshopServiceScreen extends Screen {
         super.render(g, x, y, delta);
         line(g, service.getString("Family") + " · Tier " + service.getInt("Stage"), 12, 11, 209, StationUi.PANEL_TEXT);
         line(g, service.getInt("Configured") + "/" + service.getInt("Total") + " set", 229, 11, 72, StationUi.WARNING);
-        line(g, "Job · " + service.getString("Job"), 12, 29, 286, StationUi.INK);
+        line(g, "Active job · " + service.getString("Job"), 12, 29, 286, StationUi.INK);
         String power = !service.getBoolean("Structural") ? "Check structure"
             : service.getBoolean("BenchFault") ? "Press running · Check Clockmaker"
             : service.getBoolean("Powered") ? "Line powered" : "Check main drive";
         String stock = service.getBoolean("Stocked") ? "Stock detected" : "Check stock";
+        if (service.contains("Bill"))
+            stock = service.getBoolean("Blocked") ? "Check Status"
+                : service.getBoolean("Stocked") ? "Next 8 supplied" : "Check next batch";
         line(g, power + " · " + stock, 12, 41, 286, StationUi.MUTED);
         if (filed) line(g, "Commissioning complete", 12, 59, 286, StationUi.INK);
         if (confirm) line(g, detail.size() > LINES ? "Read every page to enable confirmation." : "Check the affected settings before confirming.", 12, 59, 286, StationUi.INK);

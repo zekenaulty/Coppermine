@@ -131,10 +131,16 @@ public final class WorkshopCommissionGameTests {
             teach(b, id);
             var menu = open(b, id);
             for (int i : new int[]{1, 2, 3, 4, 5, 6, 0}) {
+                var jobs = menu.getCompound("Service").getList("Jobs", net.minecraft.nbt.Tag.TAG_COMPOUND);
+                String bill = jobs.getCompound(i).getString("Bill");
+                h.assertTrue(bill.isEmpty() == (i != 6), "bill on wrong job " + i);
                 var preview = click(b.player, menu, JOB, i);
                 h.assertTrue(preview.getCompound("Service").getBoolean("Confirm"), "proposal " + i + " " + preview.getString("Note"));
                 menu = click(b.player, preview, CONFIRM, 0);
                 var check = inspect(b, id);
+                h.assertTrue(menu.getCompound("Service").getString("Bill").equals(bill)
+                    && (i != 6 || preview.getCompound("Service").getString("Preview").contains(bill)),
+                    "job, confirmation and active bill disagree");
                 h.assertTrue(check.ready() && check.job.key().equals(check.jobs.get(i).key()), "switch " + i + " " + menu.getString("Note"));
             }
         }).thenSucceed();
@@ -186,6 +192,8 @@ public final class WorkshopCommissionGameTests {
             var view = WorkshopService.open(p, resumed, null, 0, InteractionHand.MAIN_HAND);
             h.assertTrue(view.getCompound("Service").getInt("Configured") == 1, "lost partial setup");
             for (int i = 1; i < 4; i++) view = click(p, view, PASTE, i);
+            h.assertTrue(view.getCompound("Service").getString("Next").contains("automatically"),
+                "direct print sent to manual Finish " + view.getCompound("Service").getString("Next"));
             Blueprints.refresh(p, saved);
             h.assertTrue(p.getMainHandItem().isEmpty() && inspect(b, id).site.installed(), "carried plan survived " + p.getMainHandItem() + " " + saved.getString("MillIssue") + view.getString("Note"));
             b.finish();

@@ -138,6 +138,7 @@ final class WorkshopInstructions {
         return switch (family) {
             case MILL_HOUSE, WASH_HOUSE, BLAST_HOUSE ->
                 "Working Tier V towers recover three grains per fine or three washed piles per pile. More RPM speeds up the washer. The kiln can fire washed metal in batches.";
+            case PRESS_HOUSE -> "Dock and power both golems at the same rear table for twice the work per turn. Assembly uses its sheets and parts. Attempts can return salvage.";
             default -> "Tier V shares the crew's tools. Both workers must be docked for twice the work per turn. Orders still need their ingredients and heat.";
         };
     }
@@ -226,15 +227,17 @@ final class WorkshopInstructions {
             add(out, "Remove the crank. Keep the Depot on the right. Move any starter Basin and its heater to the left and restore the Depot floor.");
             add(out, "Run the wheel through two small cogs. Continue the shaft through both heads. Leave one air gap above each work surface.");
         }
-        add(out, "Choose the job at the plaque. Follow the plans one connection at a time. Use the plaque for hidden connections.");
+        add(out, "Set pending connections individually at the plaque, including buried ones. Then choose one front job in Service → Jobs.");
         add(out, "For sheets, stock matching ingots beside the Depot. Collect in that same barrel.");
         add(out, "For blocks, stock the rear barrel on the left. Collect at the street. Check the Basin filter before filling.");
         add(out, "For Cobbled Deepslate use 2 Stone and 1 Gravel. For 2 Netherrack use 2 Cobblestone, 1 Redstone Dust and 1 Coal Dust.");
         add(out, "Only Netherrack needs Kindled heat here. Use a Solar Hearth, powered Solar Heat Receiver or fueled Blaze Burner under the Basin.");
         if (stage >= 3) {
-            add(out, "For 8 conduits check the pinned order. Put 4 Copper Ingots by the Depot on Normal or 2 on other profiles.");
-            add(out, "Put the other ingredients in the front Project Table drawers. Leave the grid clear. Collect in the top barrel.");
+            add(out, "For 8 conduits, check Jobs for the bill. The Depot barrel takes 4 Copper Ingots on Normal or 2 on other profiles.");
+            add(out, "Put other parts in the front Project Table under Supplies. Leave the grid clear. Collect 8 in the barrel over the door.");
+            add(out, "Only ingots feed from that barrel. To reuse Copper Sheets left there, move them by hand to Supplies instead of adding ingots.");
         }
+        if (stage >= 4) add(out, "Order sheets at the rear Press Golem. It uses its own Project Table even while a different front job runs.");
         add(out, "Empty the working line before changing orders. Check power and room for results. Repair individual connections at the plaque.");
         add(out, "Optional Clockmaker at the right rear. For two attempts stock 2 Golden Sheets and 10 each of small cogs, large cogs and Iron Nuggets.");
         add(out, "Collect mechanisms and salvage at the far end. The bench runs independently of crew orders.");

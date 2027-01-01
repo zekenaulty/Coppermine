@@ -46,7 +46,7 @@ public final class WorkshopGuidance {
             case 3 -> "Feed and collect goods through barrels.";
             case 4 -> switch (family) {
                 case MILL_HOUSE -> branch.equals("crusher") ? "Crush gravel for copper and zinc." : "Mill ore for iron and flint.";
-                case PRESS_HOUSE -> "Add a Press Golem for automated pressing.";
+                case PRESS_HOUSE -> "A rear Press Golem presses from its own table while the front runs.";
                 case MIX_HOUSE -> "Add a Mixer Golem for automatic mixing.";
                 case SAWMILL -> "Grow timber with a Gardener and Tree Pot.";
                 case WASH_HOUSE -> "Wash fines in a Hydraulic Washing Chamber.";
@@ -54,6 +54,7 @@ public final class WorkshopGuidance {
                 default -> throw new IllegalArgumentException("Not a workshop");
             };
             case 5 -> switch (family) {
+                case PRESS_HOUSE -> "Assembly takes rear sheets and parts. Power both golems for 2× work. Salvage possible.";
                 case MILL_HOUSE, WASH_HOUSE, BLAST_HOUSE -> "Recover more metal with the washer and kiln.";
                 default -> "Dock both workers for twice the work per turn.";
             };
@@ -75,7 +76,11 @@ public final class WorkshopGuidance {
         String branch = record.getString("Branch");
         String crank = stage == 1 && (family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE)
             ? benefit(family, stage, branch) + "\n" : "";
-        return title(family, stage, branch) + " · Tier " + TIERS.get(stage) + " complete\n" + crank
+        String crew = family == VillageBlueprint.PRESS_HOUSE && stage >= 4
+            ? "Order sheets at the rear Press Golem independently of front jobs and the optional Clockmaker.\n"
+                + (stage == 5 ? "Mechanical Assembly can attempt Precision Mechanisms from that drawer.\n" : "")
+            : "";
+        return title(family, stage, branch) + " · Tier " + TIERS.get(stage) + " complete\n" + crank + crew
             + next(family, stage, branch) + "\nShift + right-click the original " + machine(family)
             + " with your Omni-Tool for " + (stage == 5 ? "upkeep." : "upgrades.")
             + "\n" + CompletedBuilding.entrance();
