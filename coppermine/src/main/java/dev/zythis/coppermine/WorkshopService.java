@@ -102,11 +102,19 @@ final class WorkshopService {
         BuildingSession.dismiss(player);
         MillUpgrade.dismiss(player);
         var data = new CompoundTag();
-        var service = view(setup);
+        var service = view(setup, true);
+        // Restocking the old job would prolong a refused switch.
+        if (PressOrderGuide.applies(setup) && !setup.order.busy.isEmpty() && setup.order.busy.equals(result.note())) {
+            service.putBoolean("Busy", true);
+            service.putString("Next", "Retry the change before adding more stock.");
+        }
         boolean filed = access.door == null && !WorkshopCommission.current(player, player.getItemInHand(access.hand), setup.site);
         if (filed) {
             for (var key : java.util.List.of("CanPaste", "CanReissue", "CanRestore", "CanJob")) service.putBoolean(key, false);
-            service.putString("Next", setup.site.installed() ? "Return to the plaque for service." : "Finish the build at this site.");
+            service.putString("Next", setup.site.installed() ? "Return to the plaque for service."
+                : setup.site.plan().family() == VillageBlueprint.PRESS_HOUSE && setup.site.record().contains(Blueprints.PAPER)
+                    ? "The build is checked automatically. Once complete, open Service at the plaque to choose a job."
+                    : "Finish the build at this site.");
         }
         service.putBoolean("CanBack", access.door != null);
         data.putBoolean("CanBack", access.door != null);
@@ -131,7 +139,12 @@ final class WorkshopService {
         data.putString("Title", setup.site.plan().plan().title());
         data.putString("Note", result.preview() == null ? result.note() : "");
         service.putBoolean("Confirm", result.preview() != null);
-        service.putString("Preview", result.preview() != null ? result.note() : "");
+        String preview = result.preview() != null ? result.note() : "";
+        if (result.preview() != null && result.preview().action() == JOB) {
+            var row = service.getList("Jobs", net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(result.preview().index());
+            if (row.contains("Bill")) preview = row.getString("Bill") + "\n" + preview;
+        }
+        service.putString("Preview", preview);
         data.put("Service", service);
         var line = setup.line;
         // Observe the selected product's final receiver only. Existing stock proves no delivery.
@@ -150,6 +163,11 @@ final class WorkshopService {
     }
 
     static CompoundTag view(WorkshopSetup setup) {
+        return view(setup, false);
+    }
+
+    // The held drawing needs only the short next step. Full bills and readings belong in the live menu.
+    private static CompoundTag view(WorkshopSetup setup, boolean menu) {
         var data = new CompoundTag();
         var site = setup.site;
         var line = setup.line;
@@ -168,9 +186,16 @@ final class WorkshopService {
             && setup.state.contains("Learned"));
         data.putBoolean("Powered", setup.power.isEmpty());
         data.putBoolean("BenchFault", setup.benchFault);
-        String shortage = line.shortage(setup.job);
-        if (shortage.isEmpty()) shortage = setup.order.shortage();
-        data.putBoolean("Stocked", shortage.isEmpty() && !line.nodes.isEmpty());
+        boolean pressJobs = PressOrderGuide.applies(setup);
+        boolean batch = pressJobs && setup.job.key().equals("conduit");
+        var press = pressJobs && (menu || batch) ? PressOrderGuide.read(setup) : null;
+        if (menu && batch) {
+            data.putString("Bill", press.bill());
+            data.putString("Supply", press.detail());
+        }
+        String shortage = batch ? press.next() : line.shortage(setup.job);
+        if (!batch && shortage.isEmpty()) shortage = setup.order.shortage();
+        data.putBoolean("Stocked", shortage.isEmpty() && !line.nodes.isEmpty() && (!batch || !press.detail().isEmpty()));
         data.putInt("Configured", (int) line.nodes.stream().filter(WorkshopConnections.Node::ready).count());
         data.putInt("Total", line.nodes.size());
         var fault = setup.unsafe();
@@ -185,7 +210,9 @@ final class WorkshopService {
         data.putBoolean("CanReissue", !setup.trained() && !setup.ready());
         data.putBoolean("Blocked", !fault.isEmpty() || pending);
         data.putString("Fault", fault);
-        data.putString("Next", !safe ? fault : pending ? "Apply one marked connection at a time."
+        String connections = batch && setup.trained() ? "Check changed connections in Repair before stocking."
+            : "Apply one marked connection at a time.";
+        data.putString("Next", !safe ? fault : pending ? connections
             : !fault.isEmpty() ? fault : !shortage.isEmpty() ? shortage : "Refresh to check recent delivery.");
         var targets = new ListTag();
         var repairs = new ListTag();
@@ -200,6 +227,7 @@ final class WorkshopService {
             var row = new CompoundTag();
             row.putString("Key", job.key());
             row.putString("Product", job.product());
+            if (menu && press != null && job.key().equals("conduit")) row.putString("Bill", press.bill());
             jobs.add(row);
         }
         data.put("Jobs", jobs);

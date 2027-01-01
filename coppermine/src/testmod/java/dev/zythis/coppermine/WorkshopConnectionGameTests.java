@@ -75,6 +75,12 @@ public final class WorkshopConnectionGameTests {
                 var ghosts = WorkshopOrder.samples(level, recipe);
                 h.assertTrue(ghosts.size() == 9 && recipe.matches(net.minecraft.world.item.crafting.CraftingInput.of(3, 3, ghosts), level),
                     profile.id() + " pattern does not match");
+                var parts = PressOrderGuide.parts(ghosts);
+                h.assertTrue(parts.size() == (profile == IndustrialProfile.EASY || profile == IndustrialProfile.NORMAL ? 5 : 7)
+                    && parts.stream().allMatch(s -> s.getCount() == ghosts.stream()
+                        .filter(g -> ItemStack.isSameItemSameComponents(s, g)).count())
+                    && ghosts.stream().allMatch(g -> g.isEmpty() || g.getCount() == 1),
+                    profile.id() + " grouped bill changed quantities or pattern");
                 h.assertTrue(ghosts.stream().filter(s -> s.is(com.simibubi.create.AllItems.COPPER_SHEET.get())).count()
                     == (profile == IndustrialProfile.NORMAL ? 4 : 2), profile.id() + " sheet bill");
             }
