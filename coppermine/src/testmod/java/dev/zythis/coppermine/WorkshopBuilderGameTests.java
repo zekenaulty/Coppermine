@@ -71,11 +71,16 @@ public final class WorkshopBuilderGameTests {
 
         /** Older Milling Houses kept their stone one block up. Only their upgrades still use that drawing. */
         Site(GameTestHelper h, String name, VillageBlueprint family, String route, int stage, Direction facing, boolean mobile, boolean floor) {
+            this(h, name, family, route, stage, facing, mobile, floor, new BlockPos(11, 1, facing == Direction.SOUTH ? 8 : 16), new BlockPos(18, 2, 10));
+        }
+
+        Site(GameTestHelper h, String name, VillageBlueprint family, String route, int stage, Direction facing, boolean mobile, boolean floor,
+             BlockPos corner, BlockPos station) {
             this.h = h;
             this.family = family;
             this.route = route;
             level = h.getLevel();
-            lot = WorkshopLot.of(family, h.absolutePos(new BlockPos(11, 1, facing == Direction.SOUTH ? 8 : 16)), facing, floor);
+            lot = WorkshopLot.of(family, h.absolutePos(corner), facing, floor);
             this.stage = stage;
             plan = stage == 1 ? null : WorkshopPlan.of(family, stage, branch(stage), lot.floorMill());
             // Level ground around the lot. The lot itself stays empty.
@@ -86,7 +91,7 @@ public final class WorkshopBuilderGameTests {
             player.setPos(Vec3.atBottomCenterOf(lot.local(2, 1, -2)));
             CommissionRewardGameTests.login(player);
             level.addNewPlayer(player);
-            drawer = WorkshopPlanningGameTests.table(h, new BlockPos(18, 2, 10));
+            drawer = WorkshopPlanningGameTests.table(h, station);
             worker = ArtisanGolemGameTests.artisan(h, drawer, Direction.NORTH);
             if (mobile) {
                 var cell = new ItemStack(EquipmentContent.CELL.get());
@@ -663,5 +668,46 @@ public final class WorkshopBuilderGameTests {
                 s.paid("fresh after canceled water trip");
                 s.finish();
             });
+    }
+
+    /** Two shops share a wall line. Upgrading one leaves the other's blocks, stock and record alone. */
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 4000)
+    public static void upgradingOneLotLeavesItsNeighborAlone(GameTestHelper h) {
+        var s = new Site(h, "SawPair", SAWMILL, WorkshopPlan.specialty(SAWMILL), 5, Direction.SOUTH, false, false, new BlockPos(9, 1, 8), new BlockPos(17, 2, 2));
+        var beside = WorkshopLot.of(SAWMILL, s.lot.ground().east(9), Direction.SOUTH, false);
+        for (var at : BlockPos.betweenClosed(beside.ground().offset(-6, 0, 0), beside.ground().offset(2, 8, 8)))
+            if (beside.bounds().isInside(at)) s.level.removeBlock(at, false);
+        s.raise(beside, s.cells(4));
+        var project = new CompoundTag();
+        var other = UUID.randomUUID();
+        Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", other);
+        beside.record(s.player, SAWMILL, project, "");
+        var record = VillageCommissions.Villages.in(s.level).workshop(other);
+        record.putInt("Stage", 4);
+        record.putString("Branch", s.branch(4));
+        s.standing();
+        var states = new HashMap<BlockPos, net.minecraft.world.level.block.state.BlockState>();
+        var machines = new HashMap<BlockPos, BlockEntity>();
+        var saved = new CompoundTag[1];
+        h.startSequence().thenIdle(40).thenExecute(() -> {
+            ((BarrelBlockEntity) s.level.getBlockEntity(beside.local(1, 1, 5))).setItem(20, new ItemStack(Items.DIAMOND, 2));
+            for (var cell : s.cells(4)) {
+                var at = beside.ground().offset(cell.offset());
+                states.put(at, s.level.getBlockState(at));
+                if (s.level.getBlockEntity(at) != null) machines.put(at, s.level.getBlockEntity(at));
+            }
+            s.upgrade();
+            s.stock();
+            s.assign();
+            saved[0] = record.copy();
+        }).thenWaitUntil(s::built).thenExecute(() -> {
+            s.paid("upgrade beside another shop");
+            h.assertTrue(s.owed == 11, "counted the neighbor's parts " + s.owed);
+            states.forEach((at, state) -> h.assertTrue(s.level.getBlockState(at).is(state.getBlock()), "changed the neighbor at " + at));
+            machines.forEach((at, entity) -> h.assertTrue(s.level.getBlockEntity(at) == entity, "replaced the neighbor's machine at " + at));
+            h.assertTrue(VillageCommissions.Villages.in(s.level).workshop(other).equals(saved[0])
+                && ((BarrelBlockEntity) s.level.getBlockEntity(beside.local(1, 1, 5))).countItem(Items.DIAMOND) == 2, "touched the neighbor's record or stock");
+            s.finish();
+        });
     }
 }
