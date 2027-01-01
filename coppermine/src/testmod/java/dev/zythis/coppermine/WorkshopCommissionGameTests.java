@@ -91,6 +91,8 @@ public final class WorkshopCommissionGameTests {
         var arm = pipe.port(ITEM, Direction.NORTH);
         var other = pipe.port(ITEM, Direction.UP);
         other.priority = 13;
+        var watch = new CompoundTag();
+        var pad = (com.simibubi.create.content.logistics.depot.DepotBlockEntity) b.level.getBlockEntity(lot.local(1, 1, 2));
         h.startSequence().thenExecuteAfter(30, () -> {
             inspect(b, id);
             var view = open(b, id);
@@ -120,16 +122,38 @@ public final class WorkshopCommissionGameTests {
             click(p, reset, CONFIRM, 0);
             h.assertTrue(inspect(b, id).ready() && other.priority == 13 && exit.priority == 0, "scoped restore");
             stock.setItem(0, new ItemStack(Items.COPPER_INGOT, 2));
-        }).thenWaitUntil(() -> h.assertTrue(stock.countItem(AllItems.COPPER_SHEET.get()) == 2, "restored route did not deliver")).thenSucceed();
+        }).thenWaitUntil(() -> h.assertTrue(stock.countItem(AllItems.COPPER_SHEET.get()) == 2, "restored route did not deliver"))
+        .thenExecuteAfter(30, () -> {
+            // Leave room for one of two staged sheets. The next refused pull must not hide the first arrival.
+            for (int i = 0; i < stock.getContainerSize(); i++) {
+                if (stock.getItem(i).isEmpty()) stock.setItem(i, new ItemStack(Items.DIRT, 64));
+                else stock.getItem(i).setCount(63);
+            }
+            watch.merge(open(b, id));
+        }).thenExecuteAfter(2, () -> pad.setHeldItem(AllItems.COPPER_SHEET.asStack(2)))
+        .thenExecuteAfter(65, () -> {
+            var result = click(p, watch, SERVICE, 0).getCompound("Service");
+            h.assertTrue(result.getInt("Accepted") == 1 && result.getBoolean("DeliveryBlocked")
+                && result.getBoolean("Delivering") && result.getBoolean("Blocked")
+                && stock.countItem(AllItems.COPPER_SHEET.get()) == 64 && pad.getHeldItem().getCount() == 1,
+                "arrival and blockage must survive the same refresh");
+        }).thenSucceed();
     }
 
     @GameTest(template = "works_lot", batch = "workshop_commission", timeoutTicks = 600)
     public static void switchInstalledJob(GameTestHelper h) {
         var b = new Build(h, PRESS_HOUSE, 3);
         var id = register(b);
+        var sample = new CompoundTag();
         h.startSequence().thenExecuteAfter(30, () -> {
             teach(b, id);
             var menu = open(b, id);
+            var first = menu.getCompound("Service");
+            h.assertTrue(first.getBoolean("Watching") && !first.contains("CheckTicks") && !first.contains("Accepted")
+                && first.getString("Receiver").endsWith(b.first.local(2, 1, 2).toShortString()), "invented delivery on open");
+            menu = click(b.player, menu, SERVICE, 0);
+            var now = menu.getCompound("Service");
+            h.assertTrue(now.contains("CheckTicks") && now.getInt("CheckTicks") == 0, "same-tick refresh");
             var table = (ProjectTableEntity) b.level.getBlockEntity(b.first.local(1, 1, 0));
             table.setItem(0, new ItemStack(Items.STICK));
             menu = click(b.player, menu, JOB, 6);
@@ -146,11 +170,35 @@ public final class WorkshopCommissionGameTests {
                 h.assertTrue(preview.getCompound("Service").getBoolean("Confirm"), "proposal " + i + " " + preview.getString("Note"));
                 menu = click(b.player, preview, CONFIRM, 0);
                 var check = inspect(b, id);
+                var service = menu.getCompound("Service");
+                h.assertTrue(service.getBoolean("Watching") && !service.contains("CheckTicks") && !service.contains("Accepted")
+                    && service.getString("Receiver").endsWith((i == 6 ? b.first.local(2, 3, 0)
+                        : i >= 4 ? b.first.local(-1, 1, 0) : b.first.local(2, 1, 2)).toShortString()),
+                    "reading or wrong receiver carried over after switch " + i);
                 h.assertTrue(menu.getCompound("Service").getString("Bill").equals(bill)
                     && (i != 6 || preview.getCompound("Service").getString("Preview").contains(bill)),
                     "job, confirmation and active bill disagree");
                 h.assertTrue(check.ready() && check.job.key().equals(check.jobs.get(i).key()), "switch " + i + " " + menu.getString("Note"));
             }
+            sample.merge(menu);
+        }).thenExecuteAfter(12, () -> {
+            var next = click(b.player, sample, SERVICE, 0);
+            var partial = next.getCompound("Service");
+            h.assertTrue(partial.getInt("CheckTicks") == 11 && partial.getInt("CheckLimit") == 200
+                && partial.getInt("Accepted") == 0, "wrong partial sample");
+            sample.merge(next);
+        }).thenExecuteAfter(210, () -> {
+            var next = click(b.player, sample, SERVICE, 0);
+            var full = next.getCompound("Service");
+            h.assertTrue(full.getInt("CheckTicks") == 200 && full.getInt("Accepted") == 0 && full.getBoolean("Watching"),
+                "late refresh extended the sample or stopped checking");
+            var stock = b.barrel(b.first, 2, 1);
+            var data = stock.saveCustomOnly(b.level.registryAccess());
+            new net.minecraft.world.LockCode("private").addToTag(data);
+            stock.loadCustomOnly(data, b.level.registryAccess());
+            var locked = click(b.player, next, SERVICE, 0).getCompound("Service");
+            h.assertTrue(locked.getBoolean("CheckAccess") && !locked.getBoolean("Watching")
+                && !locked.contains("CheckTicks") && !locked.contains("Accepted"), "reported across a lock");
         }).thenSucceed();
     }
 
@@ -339,7 +387,8 @@ public final class WorkshopCommissionGameTests {
         }).thenExecute(() -> {
             WorkshopTrial.clear(b.level, lot, b.tier(3), probe);
             var reading = click(p, menu, SERVICE, 0).getCompound("Service");
-            h.assertTrue(reading.getBoolean("Delivering") && !reading.getBoolean("Blocked"), "delivery status " + reading.getString("Fault"));
+            h.assertTrue(reading.getBoolean("Delivering") && reading.getInt("Accepted") == 1
+                && reading.getInt("CheckTicks") > 0 && !reading.getBoolean("Blocked"), "delivery status " + reading.getString("Fault"));
             h.assertTrue(supply.isEmpty() && b.barrel(lot, 2, 1).countItem(AllItems.COPPER_SHEET.get()) == 1, "stock accounting");
         }).thenSucceed();
     }

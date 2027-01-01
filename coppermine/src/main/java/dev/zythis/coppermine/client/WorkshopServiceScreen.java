@@ -93,6 +93,47 @@ final class WorkshopServiceScreen extends Screen {
         }
     }
 
+    private String deliveryTitle() {
+        if (!service.contains("CheckTicks"))
+            return service.getBoolean("Watching") ? "No reading yet" : "Check unavailable";
+        if (service.getBoolean("DeliveryBlocked"))
+            return service.getBoolean("Delivering") ? "Accepted + blocked" : "Blocked during check";
+        if (service.getInt("CheckTicks") == 0) return "Too early to tell";
+        return service.getBoolean("Delivering") ? "Output accepted" : "No arrival in check";
+    }
+
+    private String delivery() {
+        String output = service.contains("Receiver") ? "Output · " + service.getString("Receiver") + "\n" : "";
+        if (service.getBoolean("CheckAccess")) return output + "Check access at both ends, then Refresh.";
+        if (!service.contains("CheckLimit")) return "Check setup and connections before testing delivery.";
+        int limit = service.getInt("CheckLimit");
+        String result = "";
+        if (service.contains("CheckTicks")) {
+            int ticks = service.getInt("CheckTicks");
+            int accepted = service.getInt("Accepted");
+            result = ticks == 0 ? "No full game tick elapsed.\n"
+                : (ticks == limit ? "Full check" : "Partial check") + " · " + ticks + "/" + limit + " ticks · "
+                    + accepted + " accepted\n";
+        }
+        return output + result + (service.getBoolean("Watching")
+            ? "Wait, then Refresh. Each check covers only the first " + limit + " ticks (~" + limit / 20
+                + " s) after opening or Refresh."
+            : "New check unavailable. Try Refresh later.");
+    }
+
+    @Override public Component getNarrationMessage() {
+        if (detail == null || confirm || filed || view != View.LINE) return super.getNarrationMessage();
+        var text = new StringBuilder(getTitle().getString()).append(". ").append(service.getString("Job"))
+            .append(". ").append(heading);
+        int pages = (detail.size() + LINES - 1) / LINES;
+        if (pages > 1) text.append(". Page ").append(page + 1).append(" of ").append(pages);
+        for (int i = page * LINES; i < Math.min((page + 1) * LINES, detail.size()); i++) {
+            text.append(' ');
+            detail.get(i).accept((index, style, codepoint) -> { text.appendCodePoint(codepoint); return true; });
+        }
+        return Component.literal(text.toString());
+    }
+
     @Override protected void init() {
         left = (width - W) / 2;
         top = (height - H) / 2;
@@ -118,8 +159,9 @@ final class WorkshopServiceScreen extends Screen {
         }
         if (view == View.LINE) {
             String physical = service.getBoolean("Structural") ? "Built" : "Check structure";
-            String line = service.getBoolean("Blocked") ? "Blocked" : service.getBoolean("Delivering") ? "Delivery observed" : "No delivery observed";
-            describe(physical + " · " + line, service.getString("Fault"), service.getString("Next"),
+            String next = service.getString("Next");
+            describe(physical + " · " + deliveryTitle(), service.getString("Fault"), delivery(),
+                next.equals("Refresh to check recent delivery.") ? "" : next,
                 service.getString("Supply"), service.getString("Bill"),
                 service.getBoolean("Commissioned") ? "Setup recorded. Inspect connections or repair an individual face."
                     : "Open Connections to reach covered conduits.",
