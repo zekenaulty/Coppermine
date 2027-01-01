@@ -390,6 +390,13 @@ public final class DirectMillGameTests {
                     choose(21);
                     h.assertTrue(record.getInt("Stage") == stage, "staged finish " + stage);
                     checkBill(stage);
+                    if (family == VillageBlueprint.PRESS_HOUSE && stage >= 3) {
+                        var view = MillUpgrade.open(player, WorkshopPlan.anchor(first, family), route);
+                        h.assertTrue(view.contains("Bench") && !view.contains("Fitting") && !view.contains("Parts"),
+                            "installed press offered funnel fitting at " + stage);
+                        if (stage < 5) h.assertFalse(MillUpgrade.choose(player,
+                            new MillUpgrade.Choice(view.getUUID("Token"), MillUpgrade.FIT_PAIR)), "fit pair with upgrade token");
+                    }
                 });
             }
             sequence.thenExecute(this::direct).thenWaitUntil(() -> {

@@ -291,7 +291,7 @@ Put **two andesite** in the mixer’s rear barrel. Feed loose **Washed Iron Grai
 
 ### Fit the next pair
 
-Start with whichever job you want. A sawmill can supply a press, and a mill can supply a wash house. Keep the original line on water power with both funnels enabled. Open upgrades on the finished workshop’s original machine. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.
+Use a Tier III or later shop with two installed Precision Funnels. A sawmill can supply a mixer, and a mill can supply a wash house. Keep the original line on water power with both funnels enabled. Open upgrades on the finished workshop’s original machine. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.
 
 | Parts for two Precision Funnels | Workshop fitting | Ordinary crafting |
 | --- | ---: | ---: |
@@ -300,7 +300,7 @@ Start with whichever job you want. A sawmill can supply a press, and a mill can 
 | Comparators | 2 | 2 |
 | Additional Electron Tubes | 0 | 4 |
 
-**Earlier funnel press trial.** On the former Tier III layout, keep **Brass Sheet** as the only outlet sample and leave the inlet unfiltered. Feed two Brass Ingots into the rear barrel. **Shift-click both sheets out of the front barrel.** The guide can’t spend them there. Open upgrades on the press. On the **Tier 4 Press shop** preview, choose **How to → Fit 2 funnels**. You can keep shipping Brass Sheets without starting the upgrade.
+**Pressing House.** Its conduits cannot serve as funnel templates. Choose **Brass Sheets** and collect the sheets from the barrel beside the Depot. Bring them to a workshop with an installed funnel pair to use the fitting discount.
 
 The installed ports act as templates. Their filters, contents and both barrels stay in place. You can use this option again at IV and V. If redstone pauses a port, enable it first. You can always use the ordinary recipe away from a village.
 

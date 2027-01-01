@@ -28,7 +28,10 @@ public final class MillUpgrade {
     static final String KEY = "MillUpgrade";
     public static final int FIT_PAIR = 24;
     private static final int CANCEL = 20, FINISH = 21, ALTERNATE = 22;
-    private record Offer(UUID token, UUID building, UUID attempt, BlockPos stone, String dimension, long expires, WorkshopPlan target, int stage, BuildingSession.Door door) {}
+    private record Offer(UUID token, UUID building, UUID attempt, BlockPos stone, String dimension, long expires, WorkshopPlan target, int stage, BuildingSession.Door door) {
+        // The press uses conduits instead of the two installed funnels needed as a jig.
+        boolean offersFitting() { return stage >= 3 && target.family() != VillageBlueprint.PRESS_HOUSE; }
+    }
     private static final Map<ServerPlayer, Offer> OFFERS = new WeakHashMap<>();
     private record Site(WorkshopLot lot, CompoundTag record, BlockEntity machine, UUID id, UUID attempt,
                         WorkshopPlan target, CompoundTag ticket) {
@@ -232,7 +235,7 @@ public final class MillUpgrade {
                 return new CompoundTag();
             return data;
         }
-        if (offer.stage >= 3) {
+        if (offer.offersFitting()) {
             data.putUUID("Fitting", offer.token);
             data.putString("Parts", WorkshopFitting.BILL);
         }
@@ -300,7 +303,7 @@ public final class MillUpgrade {
         var level = player.serverLevel();
         var target = site.target;
         if (choice.action == FIT_PAIR) {
-            if (offer.stage < 3 || player.containerMenu != player.inventoryMenu) return false;
+            if (!offer.offersFitting() || player.containerMenu != player.inventoryMenu) return false;
             // Use the original line as the jig. Extra rear machinery can remain under construction.
             String issue = WorkshopTrial.fittingIssue(level, site.lot, target.family());
             if (!issue.isEmpty()) {
