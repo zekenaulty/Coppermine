@@ -36,7 +36,7 @@ final class WorkshopConnections {
     final CompoundTag shape = new CompoundTag();
     final CompoundTag snapshot = new CompoundTag();
     String fault = "";
-    boolean busy, stocked;
+    boolean busy;
 
     WorkshopConnections(ServerLevel level, WorkshopLot lot, List<Target> targets,
                         Map<String, Set<Direction>> shafts, CompoundTag state) {
@@ -110,11 +110,6 @@ final class WorkshopConnections {
             if (!port.isDefault(level.registryAccess()) && !now.equals(expected.save(level.registryAccess()))) changed = true;
             if (expected.extract) {
                 sources.add(new ConduitObservation.Endpoint(pos, arm, port.target, 0, expected.extractChannel));
-                if (handler != null && !stocked)
-                    for (int slot = 0; slot < Math.min(256, handler.getSlots()); slot++) {
-                        var stack = handler.getStackInSlot(slot);
-                        if (!stack.isEmpty() && expected.extractFilter.test(stack)) { stocked = true; break; }
-                    }
             }
             if (expected.insert) sinks.add(new ConduitObservation.Endpoint(pos, arm, port.target, 0, expected.insertChannel));
         }
@@ -194,6 +189,34 @@ final class WorkshopConnections {
         }
         if (!b.deny && !b.emptyItems()) return overlap(b, a);
         return true;
+    }
+
+    /** Read only this product's supplies. A return on the Depot or goods in another bay are not stock. */
+    String shortage(Job job) {
+        for (var target : job.targets()) for (var face : target.faces()) {
+            var port = face.settings();
+            var at = target.pos().relative(face.arm());
+            if (!port.extract || job.work().contains(at)) continue;
+            var node = byPos.get(target.pos());
+            if (node == null || node.missing()) return "Check the supply at " + at.toShortString();
+            var arm = node.pipe().port(ITEM, face.arm());
+            var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, at, arm.target);
+            if (handler == null) return "Check the supply at " + at.toShortString();
+            var filter = port.extractFilter;
+            boolean ratio = port.precision().mode() == ConduitPrecision.Mode.RECIPE_RATIO;
+            boolean supplied = false;
+            for (int i = 0; i < filter.items.length; i++) {
+                var sample = filter.items[i];
+                if (sample.isEmpty()) continue;
+                int need = ratio ? port.precision().count(i) : 1;
+                int have = filter.held(handler, sample) - Math.max(0, filter.level(sample));
+                if (have >= need) supplied = true;
+                else if (ratio) return "Supply " + (need - Math.max(0, have)) + " × "
+                    + sample.getHoverName().getString() + " above reserve at " + at.toShortString();
+            }
+            if (!supplied) return "Stock " + job.product() + " ingredients at " + at.toShortString();
+        }
+        return "";
     }
 
     boolean configured() { return fault.isEmpty() && nodes.stream().allMatch(Node::ready); }

@@ -112,7 +112,8 @@ final class WorkshopSetup {
             }
         } else if (state.getBoolean("Bench")) issue = "Refit the Clockmaker bench and its connections.";
         structure = issue;
-        power = structure.isEmpty() ? WorkshopTrial.check(level, lot, plan, false) : structure;
+        String drive = structure.isEmpty() ? WorkshopTrial.check(level, lot, plan, false) : structure;
+        power = drive.isEmpty() && bench ? WorkshopClockmaker.issue(level, lot) : drive;
         line = new WorkshopConnections(level, lot, targets, shafts, state);
         order = new WorkshopOrder(level, lot, source, job);
     }

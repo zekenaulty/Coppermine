@@ -42,7 +42,7 @@ final class WorkshopActions {
             if (node.ready() && change.action == PASTE) return new Result("This connection is already set.");
             if (!setup.order.busy.isEmpty()) return new Result(setup.order.busy);
             if (!confirmed && (node.state().equals("changed") || change.action == REPAIR || !setup.order.change.isEmpty()))
-                return new Result(describe(node, selected.arm) + " " + setup.order.change, change);
+                return new Result(describe(node, selected.arm) + (setup.trained() ? "" : " " + setup.order.change), change);
             nodeWrite(player, setup, selected);
         } else if (change.action == JOB || change.action == RESTORE) {
             if (!setup.trained()) return new Result("Finish the new connections individually first.");

@@ -138,6 +138,19 @@ public final class WorkshopConnectionGameTests {
         h.assertTrue(other.priority == 14 && line.read().configured(), "unrelated face changed");
         port.extractFilter.items[0] = new ItemStack(Items.IRON_INGOT);
         h.assertFalse(line.read().configured(), "wrong product accepted");
+
+        var mix = line.take.extractFilter;
+        mix.items[1] = new ItemStack(Items.STONE);
+        mix.limit = true;
+        line.take.precision(new ConduitPrecision(ConduitPrecision.Mode.RECIPE_RATIO, 1, 0, true, false,
+            List.of(2, 1, 1, 1, 1, 1, 1, 1, 1)));
+        var live = line.read();
+        var job = new Job("test", "paired stock", live.nodes.stream().map(WorkshopConnections.Node::target).toList(), List.of());
+        line.stock.setItem(0, new ItemStack(Items.COPPER_INGOT, 3));
+        line.stock.setItem(1, new ItemStack(Items.STONE));
+        h.assertFalse(live.shortage(job).isEmpty(), "used the reserved stone");
+        line.stock.setItem(1, new ItemStack(Items.STONE, 2));
+        h.assertTrue(live.shortage(job).isEmpty() && line.stock.countItem(Items.STONE) == 2, "stock check spent a charge");
         h.succeed();
     }
 }

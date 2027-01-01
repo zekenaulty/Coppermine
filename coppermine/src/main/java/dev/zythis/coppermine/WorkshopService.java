@@ -113,7 +113,8 @@ final class WorkshopService {
         if (reading != null) {
             for (var flow : reading.sources()) {
                 if (flow.accepted() > 0) service.putBoolean("Delivering", true);
-                if (flow.signalBlocked() > 0 || flow.noRoute() > 0 || flow.refused() > 0) {
+                if (flow.signalBlocked() > 0 || flow.noRoute() > 0
+                        || flow.accepted() == 0 && (flow.refused() > 0 || flow.receiverExcluded() > 0)) {
                     service.putBoolean("Blocked", true);
                     if (service.getString("Fault").isEmpty()) {
                         String issue = flow.signalBlocked() > 0 ? "Check the redstone control" : "Check outlet space and filters";
@@ -166,7 +167,9 @@ final class WorkshopService {
         data.putBoolean("Commissioned", setup.trained() || setup.state.getBoolean("Bench") && !setup.bench
             && setup.state.contains("Learned"));
         data.putBoolean("Powered", setup.power.isEmpty());
-        data.putBoolean("Stocked", line.stocked);
+        String shortage = line.shortage(setup.job);
+        if (shortage.isEmpty()) shortage = setup.order.shortage();
+        data.putBoolean("Stocked", shortage.isEmpty() && !line.nodes.isEmpty());
         data.putInt("Configured", (int) line.nodes.stream().filter(WorkshopConnections.Node::ready).count());
         data.putInt("Total", line.nodes.size());
         var fault = setup.unsafe();
@@ -182,7 +185,7 @@ final class WorkshopService {
         data.putBoolean("Blocked", !fault.isEmpty() || pending);
         data.putString("Fault", fault);
         data.putString("Next", !safe ? fault : pending ? "Apply one marked connection at a time."
-            : !fault.isEmpty() ? fault : !line.stocked ? "Stock the selected order." : "Refresh to check recent delivery.");
+            : !fault.isEmpty() ? fault : !shortage.isEmpty() ? shortage : "Refresh to check recent delivery.");
         var targets = new ListTag();
         var repairs = new ListTag();
         for (var node : line.nodes) {

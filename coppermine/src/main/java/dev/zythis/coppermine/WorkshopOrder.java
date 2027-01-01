@@ -122,6 +122,17 @@ final class WorkshopOrder {
             .orElse(false);
     }
 
+    String shortage() {
+        if (table == null || pattern.isEmpty()) return "";
+        for (var item : pattern) {
+            if (item.isEmpty() || item.is(com.simibubi.create.AllItems.COPPER_SHEET.get())) continue;
+            long count = pattern.stream().filter(stack -> ItemStack.isSameItemSameComponents(item, stack)).count();
+            long missing = count - table.availableSupply(item);
+            if (missing > 0) return "Stock " + missing + " × " + item.getHoverName().getString() + " at the Project Table.";
+        }
+        return "";
+    }
+
     boolean apply() {
         if (change.isEmpty()) return true;
         if (!result.isEmpty()) return basin.getFilter().setFilter(result.copy());
