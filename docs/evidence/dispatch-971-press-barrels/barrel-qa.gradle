@@ -1,0 +1,3 @@
+gradle.projectsEvaluated {
+    gradle.rootProject.sourceSets.main.java.srcDir(new File(System.getenv("H"),'barrel-qa'))
+}
