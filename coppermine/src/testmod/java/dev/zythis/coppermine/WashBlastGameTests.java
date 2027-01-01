@@ -8,6 +8,7 @@ import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.ClickType;
@@ -133,13 +134,32 @@ public final class WashBlastGameTests {
             player.closeContainer();
         }
 
+        // Keep the hand free for tools and leave any earned items in place.
+        int stage(ItemStack stack) {
+            var inventory = player.getInventory();
+            for (int i = 0; i < inventory.items.size(); i++) {
+                if (i == inventory.selected || !inventory.getItem(i).isEmpty()) continue;
+                inventory.setItem(i, stack);
+                return i;
+            }
+            throw new GameTestAssertException("no spare inventory slot for " + stack);
+        }
+
+        void quickMoveSample(Item item) {
+            var inventory = player.getInventory();
+            int slot = stage(new ItemStack(item));
+            var menu = player.containerMenu;
+            int index = menu.slots.stream().filter(s -> s.container == inventory && s.getContainerSlot() == slot)
+                .findFirst().orElseThrow().index;
+            menu.clicked(index, 0, ClickType.QUICK_MOVE, player);
+            h.assertTrue(inventory.getItem(slot).isEmpty(), item + " not transferred");
+        }
+
         void handFeed() {
             // One extra, separately staged loose grain for the manual control.
-            h.assertTrue(player.getInventory().getItem(9).isEmpty(), "manual sample slot occupied");
-            player.getInventory().setItem(9, new ItemStack(iron));
             open(5, 4, ItemStack.EMPTY);
             h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getContainer() == barrel(4), "blast feed blocked");
-            player.containerMenu.clicked(27, 0, ClickType.QUICK_MOVE, player);
+            quickMoveSample(iron);
             h.assertTrue(player.getInventory().countItem(iron) == 0 && barrel(4).countItem(iron) == 1, "hand feed failed");
             player.closeContainer();
         }

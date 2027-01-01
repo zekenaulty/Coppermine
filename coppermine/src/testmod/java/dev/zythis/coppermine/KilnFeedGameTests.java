@@ -11,7 +11,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.ChestMenu;
-import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.HopperMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -63,25 +62,33 @@ public final class KilnFeedGameTests {
             var socket = line.blast.local(1, 1, 6);
             var pipe = SolarThermalContent.CONDUIT_ITEM.get();
             var inventory = player.getInventory();
-            h.assertTrue(inventory.getItem(1).isEmpty() && inventory.countItem(pipe) == 0, "unexpected conduit stock");
-            inventory.setItem(1, new ItemStack(pipe, 2));
+            // The original four placements can earn a Building dividend in the first spare slot.
+            int initial = inventory.countItem(pipe);
+            h.assertTrue(initial == 0, "expected zero conduits before staging, got " + initial);
+            var earlier = inventory.getItem(1).copy();
+            int spares = line.stage(new ItemStack(pipe, 2));
             line.aim(line.blast.local(2, 1, 6), socket, new ItemStack(Items.IRON_PICKAXE));
             h.assertTrue(player.gameMode.destroyBlock(socket) && line.level.isEmptyBlock(socket), "cannot clear barrel socket");
             var drops = line.level.getEntitiesOfClass(ItemEntity.class, new AABB(socket));
-            h.assertTrue(drops.size() == 1 && drops.getFirst().getItem().is(pipe), "missing conduit drop");
+            h.assertTrue(drops.size() == 1 && drops.getFirst().getItem().is(pipe)
+                && drops.getFirst().getItem().getCount() == 1, "expected one conduit drop");
             var drop = drops.getFirst();
             // Collect the single construction drop immediately so the spill check stays active.
             drop.setNoPickUpDelay();
             drop.playerTouch(player);
-            h.assertTrue(inventory.countItem(pipe) == 3, "expected two spares and one recovered conduit");
+            h.assertTrue(drop.isRemoved() && inventory.countItem(pipe) == 3, "expected two spares and one recovered conduit");
 
-            var parts = inventory.removeItem(1, 3);
+            var parts = inventory.removeItem(spares, 3);
+            h.assertTrue(parts.getCount() == 3 && parts.is(pipe) && inventory.countItem(pipe) == 0,
+                "expected the three detour conduits together");
+            h.assertTrue(ItemStack.matches(earlier, inventory.getItem(1)), "reward lost");
             for (int d = 7; d >= 5; d--) {
                 var at = line.blast.local(0, 1, d);
                 line.use(line.blast.local(0, 1, d - 1), at.below(), parts);
                 h.assertTrue(line.level.getBlockState(at).is(SolarThermalContent.CONDUIT.get())
                     && parts.getCount() == d - 5, "failed to place detour at " + d);
             }
+            h.assertTrue(inventory.countItem(pipe) == 0, "unused detour conduits");
             line.use(6, socket.below(), new ItemStack(Items.BARREL));
             h.assertTrue(line.level.getBlockState(socket).is(Blocks.BARREL) && player.getMainHandItem().isEmpty(),
                 "metal barrel no longer fits");
@@ -129,16 +136,11 @@ public final class KilnFeedGameTests {
             // A different product makes any crossover with the original iron line visible.
             line.use(8, line.blast.local(1, 4, 6), ItemStack.EMPTY);
             h.assertTrue(player.containerMenu instanceof HopperMenu, "charge hopper blocked");
-            h.assertTrue(player.getInventory().getItem(9).isEmpty(), "sample slot occupied");
-            player.getInventory().setItem(9, new ItemStack(Items.SAND));
-            player.containerMenu.clicked(5, 0, ClickType.QUICK_MOVE, player);
-            h.assertTrue(player.getInventory().getItem(9).isEmpty(), "sand not transferred");
+            line.quickMoveSample(Items.SAND);
             player.closeContainer();
             line.use(8, line.blast.local(2, 4, 6), ItemStack.EMPTY);
             h.assertTrue(player.containerMenu instanceof ChestMenu, "fuel barrel blocked");
-            player.getInventory().setItem(9, new ItemStack(Items.CHARCOAL));
-            player.containerMenu.clicked(27, 0, ClickType.QUICK_MOVE, player);
-            h.assertTrue(player.getInventory().getItem(9).isEmpty(), "charcoal not transferred");
+            line.quickMoveSample(Items.CHARCOAL);
             player.closeContainer();
         }
 
