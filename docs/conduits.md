@@ -43,13 +43,23 @@ An Ender Cog joins shafts at a 1:1 ratio. Connect a powered shaft to one cog and
 
 Use an **Omni Tool** on a conduit, in any mode. The port screen opens on the face under the crosshair. Aim at an arm to pick that side. Aiming at the core picks the face you are looking at.
 
-**Crouch-use an arm** with the Omni Tool or Create Wrench to close that face. The arm retracts and the face stops carrying everything, including heat. Between two conduits both ends close together.
+**Crouch-use** a conduit with the Omni Tool or Create Wrench. What you aim at decides what happens.
 
-**Gap in an older run?** If you can still target both ends, keep the same tool, aim at the flat end facing the gap and crouch-use it once. Either end works. This also reopens a closed face toward a compatible machine, shaft or fitting. You need access to both blocks. Check that any live drives agree on speed and direction first. Create can break a block if you join opposing drives.
+| Aim at | Result |
+| --- | --- |
+| The part of an arm that would retract | Disconnects that face. It stops carrying everything, including heat. Between two conduits both ends close together. |
+| The exposed end facing a gap | Reconnects. It never changes the casing. |
+| The center that stays when an arm retracts | Switches the connected network between copper and clear casing. It never connects or disconnects anything. |
 
-Only the targeted connection reopens. The click leaves your casing choice alone. If you changed casing on one half while the run was split, the joined network uses the most recent choice. For a face with nothing to connect to, use the Omni Tool normally, select the closed face and click **Reopen**, or use a Create Wrench on that side of the hub without crouching.
+On a straight run the center is a short section in the middle of the block. Everything past it is arm.
 
-**Crouch-use the central hub** with the Omni Tool or Create Wrench to switch the connected network between copper and clear casing. Aiming at an arm keeps the face-control gesture, and a closed end that has something to connect to reconnects first. You can also change the casing with the **Copper / Clear** control at the top of the port screen.
+An end counts as a gap when its connection is closed and there is a conduit, compatible machine, shaft or fitting to rejoin. Either end works and you need access to both blocks. If the block beyond isn't loaded, move closer first. Check that any live drives agree on speed and direction. Create can break a block if you join opposing drives.
+
+If you changed the casing on one half while the run was split, each half keeps its own look after you reconnect. The next casing change applies to the whole network. For a closed face with nothing beside it, use the Omni Tool normally, select the face and click **Reopen**, or use a Create Wrench on that side without crouching.
+
+On a covered conduit each side of the cover stands for its arm. Change the casing with the **Copper / Clear** control at the top of the port screen.
+
+Without crouching, the Create Wrench works arms and gaps the same way and leaves the casing alone.
 
 An empty hand does nothing to a conduit. Engineer's Goggles show each face's ports and the heat network's reading. Opening the screen also reads the heat network.
 
@@ -142,7 +152,13 @@ Existing setups with several fast rules on one arm may now move less stock. Keep
 
 ### Extraction hardware
 
-The #638 recovery tests use ordinary conduits and plain Mill Gear Stages. This is a server-side trial. The controls and higher rates are not enabled by this change. A stage belongs to one physical arm and transport. Item and fluid colors each have their own positions, numbered 0–15. FE has one uncolored position. Editing a label, changing a route or disconnecting the machine leaves the investment on the original arm. A stage with no usable rule is dormant. Copying settings leaves both installations alone.
+A plain **Mill Gear Stage** fitted to an item arm makes each pull bigger. At the top rate of 64 items every 5 ticks, each stage adds up to 64 more items to the same pull, for its own color. An arm takes up to four per color, so one color can move 320 items per pull. Pulls don't come more often. Stages do nothing at slower rates.
+
+With several colors on one arm, the normal shared pull goes first. Extra turns follow only when that pull used its whole 64 items. Split the colors over separate arms if one still waits too long. Recipe ratios stay whole and a pulse still sends one order.
+
+To fit stages, open a placed station's **Item sides**, explore the connected branch and choose **Gear stages**. Pick rows, **Preview** the cost and **Confirm**. Parts come from your inventory. **Recover** in the same screen returns them. Check **Supply** first, because a better filter split is free. Only item extraction accepts stages. Fluid and FE arms have no stage service, so the station won't sell you one there.
+
+A stage belongs to one physical arm and color, numbered 0–15. Editing a label, changing a route or disconnecting the machine leaves it on the original arm. A stage with no usable rule is dormant and can still be recovered. Copying settings leaves both installations alone.
 
 Existing worlds start with no stages. A full block entity save records them separately from the rules. Replacing or mining a conduit releases the parts once as loose items under normal block drop rules. Changing its appearance, inspecting loot or unloading the chunk does not refund anything. Remote Conduits can travel on Create contraptions and are ineligible for installation. A station that manages a conduit never owns its parts.
 
