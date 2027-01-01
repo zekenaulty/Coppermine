@@ -1,0 +1,50 @@
+--- a/coppermine/src/testmod/java/dev/zythis/coppermine/PressingHouseGameTests.java
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/PressingHouseGameTests.java
+@@ -161,7 +161,19 @@
+         var table = (ProjectTableEntity) shop.at(1, 1, 0);
+         var conduit = SolarThermalContent.CONDUIT_ITEM.get();
+-        var charge = List.of(AllItems.ANDESITE_ALLOY.asStack().copyWithCount(4),
+-            new ItemStack(Items.REDSTONE, 2), AllBlocks.SHAFT.asStack().copyWithCount(2),
+-            AllBlocks.FLUID_PIPE.asStack().copyWithCount(2));
++        var profile = IndustrialProfile.active(h.getLevel().getServer());
++        h.assertTrue(profile.id().equals(System.getenv("PRESS_QA_PROFILE")), "Wrong industrial profile " + profile);
++        int ingots = profile == IndustrialProfile.NORMAL ? 8 : 4;
++        var charge = new java.util.ArrayList<ItemStack>();
++        charge.add(AllItems.ANDESITE_ALLOY.asStack().copyWithCount(4));
++        charge.add(new ItemStack(Items.REDSTONE, 2));
++        charge.add(AllBlocks.SHAFT.asStack().copyWithCount(2));
++        charge.add(AllBlocks.FLUID_PIPE.asStack().copyWithCount(2));
++        for (var id : switch (profile) {
++            case EXPERT -> List.of("pressure_frame", "ceramic_seal");
++            case EXTREME -> List.of("frame_bank", "thermal_regulator");
++            default -> List.<String>of();
++        }) charge.add(new ItemStack(BuiltInRegistries.ITEM.get(Copperline.id(id)), 2));
++        System.out.println("PRESSQA " + profile.id() + " ingots=" + ingots + " drawer=" + charge
++            + " installed=" + WorkshopOrder.installedPattern(h.getLevel()));
+         h.startSequence().thenWaitUntil(shop::ready).thenExecute(() -> {
+             commission(h, site.owner(), site.id());
+@@ -174,7 +186,7 @@
+             for (int slot = 0; slot < output.getContainerSize(); ++slot)
+                 output.setItem(slot, new ItemStack(Items.DIRT, 64));
+-            stock.setItem(0, new ItemStack(Items.COPPER_INGOT, 8));
++            stock.setItem(0, new ItemStack(Items.COPPER_INGOT, ingots));
+         }).thenWaitUntil(() -> {
+-            // An empty feed can mean all eight ingots are still waiting on the Depot.
++            // An empty feed can mean all ingots are still waiting on the Depot.
+             h.assertTrue(ProjectAutoCraft.peek(table).is(conduit), "waiting for a payable order behind the full receiver");
+         }).thenIdle(160).thenExecute(() -> {
+@@ -195,8 +207,14 @@
+               h.assertTrue(busy.isEmpty(), busy);
+           }).thenExecute(() -> {
++              h.assertTrue(stock.isEmpty() && ((DepotBlockEntity) shop.at(1, 1, 2)).getHeldItem().isEmpty()
++                  && table.occupiedDrawerGroups() == 0 && table.bufferedCraft().isEmpty(), "unspent stock or extra output");
++              System.out.println("PRESSQA " + profile.id() + " delivered=" + output.countItem(conduit)
++                  + " dirt=" + output.countItem(Items.DIRT) + " elapsed=" + h.getTick());
+               site.choose(h, "iron_sheet");
+               stock.setItem(0, new ItemStack(Items.IRON_INGOT));
+           }).thenWaitUntil(() -> h.assertTrue(stock.countItem(AllItems.IRON_SHEET.get()) == 1
+               && output.countItem(conduit) == 16, "sheet did not return to the same barrel"))
++          .thenExecute(() -> System.out.println("PRESSQA " + profile.id() + " shared return=" + stock.getItem(0)
++              + " iron sheets=" + stock.countItem(AllItems.IRON_SHEET.get())))
+           .thenSucceed();
+     }

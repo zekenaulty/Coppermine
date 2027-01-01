@@ -63,3 +63,35 @@ WorkshopConnectionGameTests checks installed recipe definitions across all four 
 **Result** · [62/62 focused](focused.txt) followed by [72/72 combined](combined.txt) including the ten native conduit checks. These runs overlap. The Press contribution is thirteen additional cases counting the ten transferred from Deep. The four workshop connection cases stay with Deep.
 
 During direct-copy checks the removed crank could land on the Depot. The shop correctly refused the first paste. The subsequent attempt to place the next tier masked the cause with a passage error. With the fixture picking up and accounting for that crank before setup, four direct stages and twelve temporary repeats of the V path passed together. Those twelve local repeats are excluded from registration, totals and the combined run.
+
+## Four industrial profiles on the server
+
+The [profile readbacks](profiles.txt) cover four scenarios on each of four fresh GameTest worlds with the same combined Java sources as the 72-case run above. Each world actually loaded its own profile. The local exception exercises combined APIs and per-world recipe packs ahead of integration. CI normally runs on Normal. No extra registered tests or production changes. These are staged server checks. Only Normal has a separate client run.
+
+| Profile | Copper Ingots | Extra drawer parts for both orders | Conduits | Test tick at final stock check |
+| --- | ---: | --- | ---: | ---: |
+| Easy | 4 | None | 16 | 1,058 |
+| Expert | 4 | 2 Pressure Frames and 2 Ceramic Seals | 16 | 1,058 |
+| Extreme | 4 | 2 Frame Banks and 2 Thermal Regulators | 16 | 1,057 |
+| Normal | 8 | None | 16 | 2,017 |
+
+All four also consumed 4 Andesite Alloy, 2 Redstone Dust, 2 Shafts and 2 Fluid Pipes. These bills come from the guide, independently of the pattern read from the installed recipe. The press made the sheets. The table waited behind 27 full stacks for 160 ticks after the first payable craft. Opening one slot yielded both orders. The remaining 1,664 Dirt stayed put. The check waited for the press to finish and found no raw stock, held item, spare sheets, drawer groups or buffered craft. Switching to Iron Sheets then returned one sheet to the shared barrel and left all sixteen conduits above the door. The tick counts include the deliberate blockage and check for an idle press.
+
+In each profile the other three cases passed unchanged. The II stress case drove both heads, waited for Gravel and then for heat, and produced the selected cold and hot blocks. The III case repaired one wrong channel without touching its neighbor's priority and verified a heated shipment. The bench delivered two paid rolls past a full catch and left no unused kits in the hands, on the Depots or in stock. Random salvage counts as a delivered roll. A roll need not be a usable mechanism.
+
+### Replay a profile
+
+Use this evidence commit in a throwaway checkout with a fresh GameTest directory. It already contains the hardware. Apply the two Java overlays from the combined replay above. Apply [the test-only patch](profile-fixture.patch) once. This changes only the payment fixture, assertions and diagnostic prints for the table case. The original run overlaid that test class from a separate source directory. Select one profile per new world. The following shell example refuses to overwrite a world. Use a fresh disposable directory for each subsequent run.
+
+```sh
+git apply docs/evidence/machinist-971-press/profile-fixture.patch
+export PRESS_QA_PROFILE=expert  # easy, expert, extreme or normal
+world=runs/coppermine-gametest/world
+mkdir -p runs/coppermine-gametest
+mkdir "$world" || exit 1
+printf '{"schema":1,"active":"normal","pending":"%s","history":[]}\n' "$PRESS_QA_PROFILE" >"$world/coppermine-industrial.json"
+bash gradlew --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -PcopperTests \
+  -PgameTests=pressingordercrafts,bothinstalledpressesdeliver,twoclockmakerrollsfromstock,heatedreceiptandindividualfilterrepair runGameTestServer
+```
+
+Verify the activated profile in the journal, the three `PRESSQA` lines including the actual pattern, and `All 4 required tests passed`. Remove the disposable fixture from consideration for any ordinary run. The extra assertion expects the selected profile in the environment.
