@@ -23,6 +23,33 @@ final class ConstructionMaterials {
         return stack.is(item) && stack.isComponentsPatchEmpty();
     }
 
+    /** One request from the validated shortage path. The worker owns paid outputs until drawer delivery. */
+    static String manufacture(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws, Site site,
+                              List<List<Item>> parts) {
+        var level = player.serverLevel();
+        if (!site.player().equals(player.getUUID()) || !site.dimension().equals(level.dimension().location())
+                || worker.getLevel() != level || worker.mobility.away() || worker.dispatchPaid()
+                || !ws.holdsWorkerLease(worker.workerId()) || !ws.workstationPos().equals(worker.locateCandidateWorkstationPos())
+                || worker.isPausedByRedstone() || worker.isOverStressed() || worker.workRpm() == 0
+                || !Blueprints.access(player, worker.getBlockPos(), true) || !Blueprints.access(player, ws.workstationPos(), true))
+            return "Check worker, station access and power";
+        var request = ConstructionProduction.next(level, ws, worker, IntegrationPlan.Mastery.earned(player), site, parts);
+        var step = request.step();
+        if (step == null) return request.status();
+        if (step.kind() == WorkshopPlanner.Kind.SMELT) {
+            ws.requestIngredientSmelting(worker.workerId(), step.demand());
+            return request.status() + " · check refinery heat and power";
+        }
+        if (request.maker() != worker) return request.status() + " · waiting for partner";
+        if (step.kind() != WorkshopPlanner.Kind.CRAFT || step.producer().outputs().size() != 1)
+            return request.status() + " · check processing equipment";
+        var table = ws.drawer(level);
+        var tx = GolemSupplies.reservePlain(List.of(table), request.payment());
+        if (tx == null || !tx.returnContainers() || !tx.commit()) return request.status() + " · check inputs and return space";
+        worker.startMasonry(ws, step.producer());
+        return request.status();
+    }
+
     static String supply(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws, Site site, Item target,
                          Predicate<Item> finished) {
         var level = player.serverLevel();

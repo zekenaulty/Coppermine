@@ -286,6 +286,23 @@ public final class WorkshopCoordinator {
     }
     /** The workers attached to this station right now, for the read-only request plan (#165). */
     List<AbstractMechanicalGolemEntity> crew(GolemWorkstation ws){return attached(ws);}
+
+    /** A Builder cannot claim its own posted order. Include that one Artisan in its own bill,
+     * otherwise keep the ordinary attached worker, specialty, power and personal-order checks. */
+    AbstractMechanicalGolemEntity builderWorker(GolemWorkstation ws, List<AbstractMechanicalGolemEntity> crew,
+            ArtisanGolemEntity builder, WorkshopPlanner.Producer p, int knowledge) {
+        var task = new Task(p.id(), p, p.holder(), p.kind(), p.inputs());
+        AbstractMechanicalGolemEntity best = null;
+        for (var w : crew) {
+            if (w.mobility.away() || w.dispatchPaid() || w.stationJob() != null || w.isPausedByRedstone()
+                    || w.workRpm() == 0 || w.isOverStressed()) continue;
+            if (w != builder && (!w.dispatchReadiness().equals("Ready") || !w.preparing().isEmpty())) continue;
+            if (!requirements(w, task, ws, knowledge).isEmpty()) continue;
+            if (best == null || rank(w, task) < rank(best, task)
+                    || w == builder && rank(w, task) == rank(best, task)) best = w;
+        }
+        return best;
+    }
     /**
      * Whether this crew could run an operation: null when no worker's role covers it, "" when one is fit to run it
      * now, otherwise the first missing requirement (a tool, heat, a grid size, a lesson). The request plan uses the
