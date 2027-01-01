@@ -85,8 +85,9 @@ import production_benchmark as benchmark
 # #971 covers Wash setup, covered connections and site identity, access, split, firing, recovery, delivery and drives.
 # #971 adds four Service and five scheduled, hopper and external Assay controls.
 # #834 and #638 add two Omni Tool region and two running extraction stage cases.
+# #971 checks eight workshop cases with multiple machine faces or rules per arm.
 # #971 adds 147 Builder construction, delivery, refusal, upgrade, raised, private and Crushing House cases.
-MIN_REQUIRED = 2896
+MIN_REQUIRED = 2904
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

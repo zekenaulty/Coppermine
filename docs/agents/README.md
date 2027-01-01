@@ -2,7 +2,7 @@
 
 Claude Code and Codex use the same repository guidance. See the [December 25 handoff audit](antigravity-retirement.md) for prior assignments and recovery notes.
 
-Use the [standard engineering authorization](../../AGENTS.md#standard-engineering-authorization) for assigned work. Carry forward any narrower instructions. See [recipe and machine balancing](../../AGENTS.md#balance-recipes-and-machines) for tuning decisions.
+Use the [standard engineering authorization](../../AGENTS.md#standard-engineering-authorization) for assigned work. Carry forward explicit limits that still apply to this assignment. Check later decisions before reusing an earlier restriction. A pilot or workaround alone sets no rule for the player. See [recipe and machine balancing](../../AGENTS.md#balance-recipes-and-machines) for tuning decisions.
 
 See the [scope example](scope-example.md) for turning an owner decision into an assignment without losing the rest of it.
 
@@ -24,7 +24,7 @@ For structured content start with [copperline-author](../../.agents/skills/coppe
 | [`docs/agents/identity.md`](identity.md) | The identity line that starts every GitHub post | Everyone |
 | `docs/`, `scripts/`, `coppermine/` | Project knowledge. Skills link here and don't copy it. | Everyone |
 
-A skill holds the procedure: what to run, in what order, what to check and what to avoid. The feature docs hold the facts. A skill links to a doc instead of restating it, so the two can't drift apart.
+Skills describe procedures. Feature docs describe behavior at a particular revision. Check the current decision on the issue before treating that behavior as a requirement. Link to the relevant document from the skill to avoid maintaining two copies.
 
 ## Change a skill
 

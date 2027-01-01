@@ -45,7 +45,7 @@ final class WorkshopOrder {
                     busy = "Collect the wash and side products from the Depot before switching.";
             } else if (source == WashHouseJobs.SOURCE && station instanceof HydraulicWashingChamberEntity washer) {
                 if (washer.washPending()) busy = "Finish the Chamber load and collect any waiting products.";
-            } else if (source == WashHouseJobs.SOURCE && station instanceof IntegratedKilnEntity kiln) {
+            } else if (station instanceof IntegratedKilnEntity kiln) {
                 if (WashOrderGuide.occupied(kiln)) busy = "Let the kiln finish and clear the fired metal.";
             } else if (station instanceof SawBlockEntity saw) {
                 if (!saw.inventory.isEmpty()) busy = "Wait for the blade to finish and the Depot to clear.";

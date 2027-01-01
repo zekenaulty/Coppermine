@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scope": "coppermine",
+  "id": "trace-workshop-arm-face-and-rule",
+  "kind": "technical",
+  "status": "accepted",
+  "recorded_on": "2027-01-01",
+  "title": "Trace each workshop rule to its machine face and actual receiver",
+  "trigger": "Workshop commissioning, refits, covered conduit routes, extra rules or a kiln outlet displacing a heat source",
+  "guidance": "Try the existing neighbor before moving a machine. The arm selects its neighbor. A second rule can address another face of that same block. Carry the conduit position, arm, machine face and rule through inspection, setup and repair. Include the channel when observing delivery. A kiln intake can expose a handler while refusing Take. Check the sided role and prove the paid input, blocked output, free slot and delivery credit. Reorder two rules on one arm and check that an old indexed repair cannot apply to its new occupant.",
+  "evidence": [
+    {
+      "kind": "user_instruction",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/965#issuecomment-8286565499"
+    },
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8287041738",
+      "revision": "451c0b15aa5f",
+      "note": "A staged GameTest fired one paid iron ingot and waited for the intended receiver."
+    },
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/main/java/dev/zythis/coppermine/ConduitObservation.java",
+      "revision": "60ed23fbe1c6"
+    }
+  ],
+  "recheck": "Revisit when the conduit address model, kiln sided handlers, menu row selection or shipment observations change. Recheck each installed family against its own jobs and cutoffs.",
+  "tags": [
+    "conduit",
+    "workshop",
+    "commissioning",
+    "kiln",
+    "face",
+    "rule",
+    "repair",
+    "routing"
+  ]
+}
