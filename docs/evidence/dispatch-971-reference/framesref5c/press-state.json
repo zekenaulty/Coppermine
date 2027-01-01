@@ -1,0 +1,54 @@
+{
+  "inventory": [
+    {
+      "empty": false,
+      "id": "coppermine:omni_tool",
+      "count": 1,
+      "damage": 0,
+      "max_damage": 180,
+      "slot": 0
+    },
+    {
+      "empty": false,
+      "id": "minecraft:copper_ingot",
+      "count": 17,
+      "damage": 0,
+      "max_damage": 0,
+      "slot": 1
+    },
+    {
+      "empty": false,
+      "id": "create:copper_sheet",
+      "count": 4,
+      "damage": 0,
+      "max_damage": 0,
+      "slot": 2
+    },
+    {
+      "empty": false,
+      "id": "minecraft:iron_ingot",
+      "count": 7,
+      "damage": 0,
+      "max_damage": 0,
+      "slot": 3
+    },
+    {
+      "empty": false,
+      "id": "minecraft:water_bucket",
+      "count": 1,
+      "damage": 0,
+      "max_damage": 0,
+      "slot": 4
+    }
+  ],
+  "server": [
+    "Gamerule sendCommandFeedback is now set to: true",
+    "6, 81, 7 has the following block data: {item: {north: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, InsertChannel: 1b, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Extract: 1b, Insert: 1b, Cursor: 1}}}",
+    "5, 81, 7 has the following block data: {item: {north: {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, ExtractChannel: 1b, ExtractFilter: {Items: [{count: 1, Slot: 0b, id: \"create:copper_sheet\"}]}, Extract: 1b, Insert: 1b, Cursor: 1}}}",
+    "6, 81, 6 has the following block data: [{count: 2, Slot: 1b, id: \"create:copper_sheet\"}, {count: 5, Slot: 2b, id: \"minecraft:iron_ingot\"}]",
+    "Found no elements matching HeldItem",
+    "5, 83, 6 has the following block data: -16.0f",
+    "-1, 81, 0 has the following block data: [{count: 4, Slot: 0b, id: \"create:copper_sheet\"}, {count: 17, Slot: 1b, id: \"minecraft:copper_ingot\"}]",
+    "1, 81, 0 has the following block data: [{count: 7, Slot: 0b, id: \"minecraft:iron_ingot\"}]"
+  ]
+}
