@@ -32,6 +32,8 @@ public final class ConduitJEI implements IModPlugin {
     private static final class Ghosts implements IGhostIngredientHandler<ConduitScreen> {
         @Override
         public <I> List<Target<I>> getTargetsTyped(ConduitScreen s, ITypedIngredient<I> ingredient, boolean doStart) {
+            var target = s.sampleTarget();
+            if (target == null) return List.of();
             ItemStack item = ingredient.getItemStack().orElse(ItemStack.EMPTY);
             FluidStack fluid = ingredient.getIngredient(NeoForgeTypes.FLUID_STACK).orElse(FluidStack.EMPTY);
             if (s.takesFluids() && fluid.isEmpty() && !item.isEmpty()) fluid = FluidUtil.getFluidContained(item).orElse(FluidStack.EMPTY);
@@ -46,7 +48,7 @@ public final class ConduitJEI implements IModPlugin {
                     @Override public Rect2i getArea() {
                         return new Rect2i(s.guiLeft() + ConduitScreen.GHOST_X + slot * ConduitScreen.GHOST_STEP, s.guiTop() + ConduitScreen.GHOST_Y, 18, 18);
                     }
-                    @Override public void accept(I ignored) { s.acceptJei(slot, sendItem, sendFluid); }
+                    @Override public void accept(I ignored) { s.acceptJei(target, slot, sendItem, sendFluid); }
                 });
             }
             return targets;
