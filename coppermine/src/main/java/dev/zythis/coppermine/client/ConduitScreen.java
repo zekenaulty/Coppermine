@@ -439,7 +439,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     public boolean takesFluids(){return menu.conduit!=null&&menu.domain()==ConduitDomain.FLUID;}
     public void acceptJei(int slot,ItemStack item,FluidStack fluid){
         if(menu.conduit==null||minecraft==null||minecraft.screen!=this)return;
-        PacketDistributor.sendToServer(new ConduitGhostPayload(menu.pos,slot,item.isEmpty()?ItemStack.EMPTY:item.copyWithCount(1),
+        PacketDistributor.sendToServer(ConduitGhostPayload.forMenu(menu,slot,item.isEmpty()?ItemStack.EMPTY:item.copyWithCount(1),
             fluid.isEmpty()?FluidStack.EMPTY:fluid.copyWithAmount(ConduitFilter.BUCKET)));
     }
 

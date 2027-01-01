@@ -102,7 +102,8 @@ final class ConduitWorld {
         var level = owner.serverLevel();
         var pos = be.getBlockPos();
         if (be.getLevel() != level || be.isRemoved() || be.isSideClosed(face) || be.fittings.containsKey(face)
-                || be.hasAdditionalRoutes(ConduitDomain.ITEM, face) || be.shaftOpen(face)) return false;
+                || be.hasAdditionalRoutes(ConduitDomain.ITEM, face) || be.port(ConduitDomain.ITEM, face).order != null
+                || be.shaftOpen(face)) return false;
         var rear = face.getOpposite();
         if (be.nozzle(rear) || eject && be.fitted(rear)) return false;
         var access = ConduitWorldAccess.grant(owner, pos, face, eject);

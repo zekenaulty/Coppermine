@@ -45,7 +45,27 @@ Each conduit face has its own item port. Use an Omni Tool on the face and switch
 
 Once a second, each extracting face moves up to a stack from the inventory beside it, to the inserting faces of its channel, taking them in turn. Channels, filters with stock levels, priority, round robin, self-feed, rate and redstone control are described in [Coppermine Conduits](conduits.md). By default a redstone signal on the conduit pauses its extracting faces.
 
-Use a Precision Funnel or Precision Chute when the source must send counted ingredients together, or complete orders, rather than whatever the filter allows.
+## Counted orders on an ordinary conduit
+
+An ordinary **Items** rule can do the counting at the source, on any arm with no world fitting. Precision starts off. The following settings describe the server rules. The dedicated conduit screen controls are a separate part of the workshop update.
+
+* **First match**, **Slot round robin** and **Item round robin** use an amount of 1–64 per turn. Slot visits stacks in order. Item gives each distinct type and component combination a turn. The face still shares its normal rate across all rules and channels.
+* For **Recipe ratio**, edit the **extraction** filter. Allow Coal Dust in the first slot and Flint in the second. Set the recipe counts to **8** and **1**. Use exact samples. Leave **Stock** off unless you want to keep a reserve at the source. Enable insertion for both ingredients at the receiver on the same channel.
+* With **Full batch**, seven spare dust and one flint stay put. The eighth dust allows collection. Large orders can take several turns to collect. Delivery starts only once the conduit has collected everything. A receiver may accept the ingredients separately. With **Stream**, eight dust can go ahead while the conduit waits for flint. The next eight wait their turn.
+* **Cap** limits each matching item at the receiving inventory. For a Basin, try 16. **One batch per pulse** uses the selected redstone signal in place of the usual run condition. A sustained signal starts only one order. One more pulse can wait.
+
+Each order stays with one receiving rule, even through a save and reload. If it stalls, check that face, its channel and filter, its free space and cap, then check for ingredients above reserve. Restore the route and resume extraction to finish before changing the order. Copying settings leaves goods behind. Breaking the source conduit drops only the goods it still holds.
+
+### One barrel for ingots and sheets
+
+Place a barrel beside the Depot under a powered Mechanical Press. Put two connected conduits along the same side, one touching each block. On both faces touching the blocks, enable insertion and extraction on white. Use **First match** with one item per turn. Set just the two extraction Allow lists.
+
+| Take from | Allow |
+| --- | --- |
+| Barrel | Iron Ingot, Copper Ingot, Gold Ingot |
+| Depot | Iron Sheet, Copper Sheet, Golden Sheet |
+
+Leave room for three different sheets in the barrel. With no space, a finished sheet can sit on the Depot until you clear a slot. To export only gold, add a separate extraction rule on the barrel for Golden Sheet on orange and enable orange insertion at the outside store.
 
 ## Verification
 
@@ -53,6 +73,6 @@ See the [acceptance notes and screenshots](evidence/precision-extraction.md). Th
 
 ## Sharing a crowded station connection
 
-Coppermine Conduits carry heat, items, fluids, FE and redstone on the same segments. A face set to **extract** pulls whatever its extract filter allows from a neighboring drawer. For counted batches, put a Precision Funnel or Precision Chute at the source instead and use its samples, counts and Complete Order policy. Set the destination conduit face to **insert**. The destination station's configured item side must accept insertion. A Create Wrench closes a face for all domains.
+Coppermine Conduits carry heat, items, fluids, FE and redstone on the same segments. A face set to **extract** pulls whatever its extract filter allows from a neighboring drawer. For counted batches, use a counted item rule or feed the network with a Precision Funnel or Precision Chute. Set the destination conduit face to **insert**. The destination station's configured item side must accept insertion. A Create Wrench closes a face for all domains.
 
 A refinery with an installed hearth can keep its heat connection on a side and use the freed bottom for its extraction or shaft connection. Top-dropped items still enter its shared drawer. The same segments carry FE ([FE power](fe-power.md)). ROTATION remains an extension point.

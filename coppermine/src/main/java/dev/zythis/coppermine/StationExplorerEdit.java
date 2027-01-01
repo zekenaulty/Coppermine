@@ -270,6 +270,7 @@ public final class StationExplorerEdit {
         if (!valid) return Verdict.DENIED;
         var target = resolve(player, menu, view, a.node, a.rule, view.expires, tracked);
         if (target.refusal != null) return target.refusal;
+        if (a.field == Field.FROM && target.port.precisionBusy()) return Verdict.DENIED;
         switch (a.field) {
             case ROUTING -> {
                 // As for clipboard routing, never reconfigure a world nozzle's feed here.

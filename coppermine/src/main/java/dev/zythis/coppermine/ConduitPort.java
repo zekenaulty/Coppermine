@@ -41,6 +41,27 @@ public final class ConduitPort {
     public int speed;
     public boolean invert, strong;
     public final ConduitFilter insertFilter = new ConduitFilter(), extractFilter = new ConduitFilter();
+    private ConduitPrecision precision = ConduitPrecision.OFF;
+    ConduitOrder order;
+
+    public ConduitPrecision precision() { return precision; }
+    public boolean precisionBusy() { return order != null && order.busy(); }
+
+    public boolean precision(ConduitPrecision settings) {
+        if (domain != ConduitDomain.ITEM || settings == null || precisionBusy()) return false;
+        if (settings.mode() == ConduitPrecision.Mode.OFF) settings = ConduitPrecision.OFF;
+        if (!precision.equals(settings)) {
+            var next = settings == ConduitPrecision.OFF ? null : new ConduitOrder();
+            if (next != null && order != null && settings.pulse() && precision.pulse()) {
+                next.high = order.high;
+                next.pending = order.pending;
+            }
+            precision = settings;
+            order = next;
+        }
+        return true;
+    }
+
     /** Round-robin position among the receivers. Saved, but not part of the settings. */
     public int cursor;
     // Traffic state stays on the destination when copying settings. Only the primary holds a schedule.
@@ -81,7 +102,10 @@ public final class ConduitPort {
     }
 
     public void reset() {
+        if (precisionBusy()) return;
         // Energy flows to every machine it touches, as before ports existed. Items, fluids and redstone start off.
+        precision = ConduitPrecision.OFF;
+        order = null;
         insert = primary && domain == ConduitDomain.ENERGY;
         extract = false;
         insertChannel = extractChannel = rule;
@@ -163,6 +187,7 @@ public final class ConduitPort {
 
     public CompoundTag save(HolderLookup.Provider r) {
         var tag = new CompoundTag();
+        if (order != null) tag.put("Precision", precision.save());
         tag.putBoolean("Insert", insert);
         tag.putBoolean("Extract", extract);
         if (insertChannel != 0) tag.putByte("InsertChannel", (byte) insertChannel);
@@ -181,9 +206,14 @@ public final class ConduitPort {
     }
 
     public void load(CompoundTag tag, HolderLookup.Provider r) {
+        if (precisionBusy()) return;
         reset();
         if (tag.contains("Insert")) insert = tag.getBoolean("Insert");
         extract = tag.getBoolean("Extract");
+        if (domain == ConduitDomain.ITEM && tag.contains("Precision")) {
+            try { precision(ConduitPrecision.load(tag.getCompound("Precision"))); }
+            catch (IllegalArgumentException badOrder) { extract = false; }
+        }
         insertChannel = tag.getByte("InsertChannel") & 15;
         extractChannel = tag.getByte("ExtractChannel") & 15;
         if (tag.contains("Control")) {
@@ -198,6 +228,14 @@ public final class ConduitPort {
         strong = tag.getBoolean("Strong");
         insertFilter.load(tag.getCompound("InsertFilter"), r);
         extractFilter.load(tag.getCompound("ExtractFilter"), r);
+    }
+
+    /** Only the owning block entity may replace traffic, and only from its own save. */
+    void restore(CompoundTag tag, HolderLookup.Provider r, boolean packet) {
+        order = null;
+        load(tag, r);
+        readTurns(tag);
+        if (!packet && order != null) order.read(tag, r);
     }
 
     public boolean isDefault(HolderLookup.Provider r) {
