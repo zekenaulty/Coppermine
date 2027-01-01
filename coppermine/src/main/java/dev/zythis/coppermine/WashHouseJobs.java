@@ -17,9 +17,12 @@ final class WashHouseJobs {
     private WashHouseJobs() {}
 
     static final WorkshopRoutes.Source SOURCE = new WorkshopRoutes.Source((level, lot, stage) ->
-        orders().stream().map(order -> front(level, lot, stage, order)).toList());
+        orders().stream()
+            .filter(order -> !order.rewash() || stage == 5 && WashTower.upright(level, lot, false))
+            .map(order -> front(level, lot, stage, order)).toList());
 
     record Order(String key, String name, List<ItemStack> feed, List<ItemStack> goods, List<ItemStack> sides) {
+        boolean rewash() { return key.equals("wash_recovery"); }
         boolean dough() { return key.equals("wash_dough"); }
         boolean piles() { return key.endsWith("_piles"); }
         boolean mixed() { return key.startsWith("mixed_"); }
@@ -33,6 +36,9 @@ final class WashHouseJobs {
 
     private static List<Order> orders() {
         return List.of(metals(false, false), metals(true, false), metals(false, true), metals(true, true),
+            new Order("wash_recovery", "Rewash caught Tin and Gold Fines",
+                PressingHouseJobs.samples(item("tin_fines"), item("gold_fines")),
+                PressingHouseJobs.samples(item("washed_tin_grain"), item("washed_gold_grain")), List.of()),
             new Order("wash_dough", "Dough from Wheat Flour", List.of(AllItems.WHEAT_FLOUR.asStack()),
                 List.of(AllItems.DOUGH.asStack()), List.of()));
     }
@@ -83,6 +89,10 @@ final class WashHouseJobs {
                 face(side, 0, none, 3, sides))));
         targets.add(new Target("wash.feed", lot.local(1, 1, 3), "Take from rear barrel", "Wet Depot",
             List.of(face(back, 2, order.feed, 0, none), face(street, 0, none, 2, order.feed))));
-        return new Job(order.key, order.name, targets, List.of(lot.local(1, 1, 2)));
+        var work = new ArrayList<net.minecraft.core.BlockPos>();
+        work.add(lot.local(1, 1, 2));
+        if (stage >= 4) work.add(lot.local(1, 5, 6));
+        if (stage == 5) work.add(lot.local(1, 3, 6));
+        return new Job(order.key, order.name, targets, work);
     }
 }

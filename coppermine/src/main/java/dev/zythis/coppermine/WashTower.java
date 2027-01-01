@@ -36,6 +36,7 @@ final class WashTower {
         b.part(2, 4, 7, barrel, "Spare catch below the rear rack");
         b.part(2, 4, 5, barrel, "Spare catch below the side rack");
         if (firing) {
+            b.part(2, 6, 6, pipe, "Return caught fines only on the rewash order");
             b.part(1, 3, 6, IntegrationContent.KILN.get().defaultBlockState(), "Integrated Kiln");
             b.part(2, 3, 6, pipe, "Supply charcoal from the right");
             b.part(2, 3, 5, barrel, "Charcoal barrel");
@@ -50,6 +51,19 @@ final class WashTower {
         }
     }
 
+    /** The split needs an open side by the ladder. Give each optional catch a dry service approach. */
+    static void access(WorkshopPlan.Builder b) {
+        b.symbol(0, 4, 6, 'A', Blocks.AIR.defaultBlockState());
+        b.symbol(3, 7, 6, 'A', Blocks.AIR.defaultBlockState());
+        for (int y = 1; y <= 6; y++) {
+            b.part(3, y, 6, Blocks.LADDER.defaultBlockState().setValue(HORIZONTAL_FACING, Direction.NORTH),
+                "Climb the flue to reach the metal catch", "facing");
+        }
+        for (int r = -1; r <= 3; r++) b.symbol(r, 0, 8, 'b', Blocks.COBBLESTONE.defaultBlockState());
+        for (int r = 2; r <= 3; r++) b.symbol(r, 0, 6, 'b', Blocks.COBBLESTONE.defaultBlockState());
+        b.symbol(2, 0, 7, 'b', Blocks.COBBLESTONE.defaultBlockState());
+    }
+
     static boolean upright(ServerLevel level, WorkshopLot lot, boolean rear) {
         var at = rear ? lot.local(1, 5, 7) : lot.local(2, 5, 6);
         if (!level.hasChunkAt(at)) return false;
@@ -59,6 +73,7 @@ final class WashTower {
 
     static List<ItemStack> fired(WashHouseJobs.Order order) {
         if (order.dough()) return List.of();
+        if (order.rewash()) return PressingHouseJobs.samples(item("tin_nugget"), Items.GOLD_NUGGET);
         var result = new ArrayList<>(order.piles()
             ? PressingHouseJobs.samples(Items.IRON_INGOT, Items.COPPER_INGOT, AllItems.ZINC_INGOT.get())
             : PressingHouseJobs.samples(Items.IRON_NUGGET, AllItems.COPPER_NUGGET.get(), AllItems.ZINC_NUGGET.get()));
@@ -104,6 +119,23 @@ final class WashTower {
         targets.add(new Target("wash.charge", lot.local(1, 4, 6), "Separate Chamber output",
             fire ? "Washed metal to kiln" : "Bulk wet goods barrel", split));
         targets.add(new Target("wash.bulk", lot.local(1, 6, 6), "Feed top stock", "Chamber intake",
-            List.of(face(Direction.UP, 4, order.feed(), 0, none), face(Direction.DOWN, 0, none, 4, order.feed()))));
+            List.of(face(Direction.UP, 4, order.rewash() ? none : order.feed(), 0, none),
+                face(Direction.DOWN, 0, none, 4, order.feed()))));
+        if (stage == 5) targets.add(new Target("wash.return", lot.local(2, 6, 6),
+            order.rewash() ? "Return only Tin and Gold Fines" : "Park the return", "Chamber intake",
+            List.of(face(Direction.DOWN, 4, order.rewash() ? order.feed() : none, 0, none))));
+    }
+
+    record Outlet(ConduitPort pull, ConduitPort insert) {}
+
+    static Outlet outletFaces(ServerLevel level, WorkshopLot lot, WashHouseJobs.Order order, String key) {
+        var targets = new ArrayList<Target>();
+        targets(level, lot, 5, order, targets);
+        return new Outlet(up(targets, "wash.charge"), up(targets, key));
+    }
+
+    private static ConduitPort up(List<Target> targets, String key) {
+        return targets.stream().filter(target -> target.key().equals(key)).findFirst().orElseThrow()
+            .faces().stream().filter(f -> f.arm() == Direction.UP).findFirst().orElseThrow().settings();
     }
 }

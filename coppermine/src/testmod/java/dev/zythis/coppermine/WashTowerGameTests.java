@@ -59,4 +59,68 @@ public final class WashTowerGameTests {
                     && washer.itemPort(Direction.DOWN).getStackInSlot(0).isEmpty(), "unexpected remainder");
             }).thenSucceed();
     }
+
+    static void stop(Line line, int r, int y, Direction face, boolean stop) {
+        var node = (CopperlineConduitEntity) line.h.getLevel().getBlockEntity(line.lot.local(r, y, 6));
+        node.port(ConduitDomain.ITEM, face).control = stop ? ConduitPort.Control.NEVER : ConduitPort.Control.WITHOUT_SIGNAL;
+        node.portsChanged();
+    }
+
+    static void rack(Line line, int r, int depth) {
+        line.h.getLevel().setBlockAndUpdate(line.lot.local(r, 5, depth),
+            net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.BarrelBlock.FACING, Direction.UP));
+    }
+
+    /** The hardware by itself has no specialist credit. Two ordinary grains, no third grain. */
+    @GameTest(template = "works_lot", batch = "wash_bulk", timeoutTicks = 1600)
+    public static void returnFuelChargeAndFiredCollectionEachNeedTheirOwnRoute(GameTestHelper h) {
+        var line = new Line(h, 5, Direction.WEST);
+        var washer = chamber(line, 64);
+        var lot = line.lot;
+        var kiln = (IntegratedKilnEntity) h.getLevel().getBlockEntity(lot.local(1, 3, 6));
+        var front = lot.forward().getOpposite();
+        rack(line, 2, 6);
+        rack(line, 1, 7);
+        var metals = line.bin(2, 5, 6);
+        var fuel = line.bin(2, 3, 5);
+        var product = line.bin(1, 1, 6);
+        var grain = item("washed_gold_grain");
+        var gold = item("gold_fines");
+        var lower = washer.itemPort(Direction.DOWN);
+        line.preset("wash_recovery");
+        stop(line, 2, 6, Direction.DOWN, true);
+        stop(line, 1, 4, Direction.UP, true);
+        stop(line, 2, 3, front, true);
+        stop(line, 1, 2, Direction.UP, true);
+        h.startSequence().thenIdle(80).thenExecute(() -> {
+            line.safe();
+            h.assertTrue(line.plan.ready(h.getLevel(), lot), line.plan.issue(h.getLevel(), lot));
+            washer.tank().fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE);
+            metals.setItem(0, new ItemStack(Items.IRON_NUGGET, 3));
+            metals.setItem(1, new ItemStack(gold));
+            fuel.setItem(0, new ItemStack(Items.CHARCOAL));
+        }).thenIdle(60).thenExecute(() -> {
+            h.assertTrue(metals.countItem(gold) == 1 && fuel.countItem(Items.CHARCOAL) == 1, "closed route ran");
+            stop(line, 2, 6, Direction.DOWN, false);
+        }).thenWaitUntil(() -> h.assertTrue(lower.getStackInSlot(0).is(grain), "no rewash " + washer.workingStack()))
+            .thenIdle(40).thenExecute(() -> {
+                h.assertTrue(lower.getStackInSlot(0).getCount() == 2 && kiln.isEmpty(), "charge bypass or bonus");
+                stop(line, 1, 4, Direction.UP, false);
+            }).thenWaitUntil(() -> h.assertTrue(kiln.countItem(grain) == 2, "charge did not arrive"))
+            .thenIdle(60).thenExecute(() -> {
+                h.assertTrue(fuel.countItem(Items.CHARCOAL) == 1 && kiln.countItem(grain) == 2, "fuel bypass");
+                stop(line, 2, 3, front, false);
+            }).thenWaitUntil(() -> h.assertTrue(kiln.countItem(Items.GOLD_NUGGET) == 2, "kiln did not finish"))
+            .thenIdle(40).thenExecute(() -> {
+                h.assertTrue(product.isEmpty() && fuel.isEmpty(), "collection bypass");
+                stop(line, 1, 2, Direction.UP, false);
+            }).thenWaitUntil(() -> h.assertTrue(product.countItem(Items.GOLD_NUGGET) == 2, "collection stalled"))
+            .thenIdle(60).thenExecute(() -> {
+                line.safe();
+                h.assertTrue(product.countItem(Items.GOLD_NUGGET) == 2 && metals.countItem(gold) == 0
+                    && metals.countItem(Items.IRON_NUGGET) == 3 && kiln.isEmpty() && lower.getStackInSlot(0).isEmpty(),
+                    "unpaid or missing stock");
+            }).thenSucceed();
+    }
 }
