@@ -179,7 +179,7 @@ final class WorkshopServiceScreen extends Screen {
         super.render(g, x, y, delta);
         line(g, service.getString("Family") + " · Tier " + service.getInt("Stage"), 12, 11, 209, StationUi.PANEL_TEXT);
         line(g, service.getInt("Configured") + "/" + service.getInt("Total") + " set", 229, 11, 72, StationUi.WARNING);
-        line(g, "Active job · " + service.getString("Job"), 12, 29, 286, StationUi.INK);
+        line(g, (service.getBoolean("Commissioned") ? "Active job · " : "Setup · ") + service.getString("Job"), 12, 29, 286, StationUi.INK);
         String power = !service.getBoolean("Structural") ? "Check structure"
             : service.getBoolean("BenchFault") ? "Press running · Check Clockmaker"
             : service.getBoolean("Powered") ? "Line powered" : "Check main drive";

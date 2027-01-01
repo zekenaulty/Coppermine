@@ -54,7 +54,7 @@ public final class WorkshopGuidance {
                 default -> throw new IllegalArgumentException("Not a workshop");
             };
             case 5 -> switch (family) {
-                case PRESS_HOUSE -> "Assembly takes rear sheets and parts. Power both golems for 2× work. Salvage possible.";
+                case PRESS_HOUSE -> "Assembly uses rear sheets and parts per Mechanism attempt. Power both golems for 2× work.";
                 case MILL_HOUSE, WASH_HOUSE, BLAST_HOUSE -> "Recover more metal with the washer and kiln.";
                 default -> "Dock both workers for twice the work per turn.";
             };

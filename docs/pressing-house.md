@@ -36,7 +36,7 @@ Put the Project Table immediately left of the doorway. One conduit feeds its bac
 
 - **Barrel beside the Depot** · On Normal, supply four Copper Ingots. The press sends the sheets straight to the front table.
 - **Front Project Table → Supplies** · Add two Andesite Alloy, one Redstone Dust, one Shaft and one Fluid Pipe on Normal. Leave the crafting grid clear.
-- **Barrel over the door** · Collect eight conduits. Refresh Service to check what the next eight need. An empty input after delivery is normal.
+- **Barrel over the door** · Collect eight Coppermine Conduits. Refresh Service to check what the next eight need. An empty input after delivery is normal.
 
 Switching from Copper Sheets? Wait for the press to finish. Sheets already in the barrel stay there. After switching, move them by hand to **Supplies** in place of fresh ingots, one sheet per ingot. Choosing a sheet job again sends new sheets back to their original barrel.
 

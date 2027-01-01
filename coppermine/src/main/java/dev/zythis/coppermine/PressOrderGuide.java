@@ -49,7 +49,8 @@ record PressOrderGuide(String bill, String next, String detail) {
         int count = parts.stream().filter(s -> s.is(sheet.getItem())).mapToInt(ItemStack::getCount).sum();
         if (count == 0) return new PressOrderGuide("Check the active conduit recipe.", "", "");
         var supplies = parts.stream().filter(s -> !s.is(sheet.getItem())).toList();
-        String bill = "For 8 conduits → barrel over the door " + high.toShortString()
+        String bill = "8 × " + new ItemStack(SolarThermalContent.CONDUIT_ITEM.get()).getHoverName().getString()
+            + " → barrel over the door " + high.toShortString()
             + "\nBarrel by Depot " + stock.toShortString() + " · " + part(count, ingot)
             + "\nFront Project Table " + desk.toShortString() + " · Supplies\n"
             + lines(supplies.stream().map(s -> part(s.getCount(), s)).toList())
@@ -80,9 +81,9 @@ record PressOrderGuide(String bill, String next, String detail) {
         }
         String next = copper > 0 ? "Next 8 need " + copper + (copper == 1 ? " Copper Ingot by Depot" : " Copper Ingots by Depot")
             + (missing.isEmpty() ? "." : " + table parts.") : missing.isEmpty() ? "" : "Next 8 need front table supplies.";
-        String detail = "Depot barrel · " + ingots + " ingots" + (working > 0 ? " · " + working + " on Depot" : "")
-            + (retained > 0 ? "\n" + retained + " Copper Sheets stay in the barrel." : "")
-            + "\nFront table · " + sheets + " available sheets"
+        String detail = "Depot barrel · " + part(ingots, ingot) + (working > 0 ? " · " + working + " on Depot" : "")
+            + (retained > 0 ? "\n" + part(retained, sheet) + " left in the barrel" : "")
+            + "\nFront table · " + part(sheets, sheet) + " available"
             + (missing.isEmpty() ? " · Other parts stocked" : "\nMissing from Supplies\n" + lines(missing));
         return new PressOrderGuide(bill, next, detail);
     }
