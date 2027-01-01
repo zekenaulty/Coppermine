@@ -17,6 +17,10 @@ Obtain separate authorization for destructive actions, paid services, use of the
 - On resumption compare the issue, PR head, diff and test revisions with current main. Recover useful commits and check for superseding work before starting over. Respect the owner's scope, including research and review gates.
 - For blind work, seal the independent verdict before opening code, earlier results or lesson content. For other work, ask what earlier decision, correction or lesson might change what you do here. Check the issue thread and [work learning](.agents/skills/copperline-work-learning/SKILL.md). Run `python3 scripts/work_learning.py status` and search only for lessons that could change your decision.
 
+## Finish the outcome. Say what else it applies to.
+
+Build the simplest thing that fully delivers your assignment, including whatever a player needs to find it, understand it and use it. Then compare it with the owner's decision, which may cover more than you were assigned. If the same rule, gap or cause clearly reaches other families, tiers, screens or items, say so once in your claim or handoff, where the assigner will act on it. Say whether each is deliberately excluded, still owed or undecided. Mentioning a case doesn't authorize you to build it. If nothing else applies, say nothing.
+
 ## Identify every post
 
 Several agents post through one GitHub account. Start every GitHub post with one bold identity line naming the agent, host, harness and model, with the reasoning or effort level and local or cloud execution where known. This covers issue and PR descriptions, claims, checkpoints, reviews, inline comments, CI reports, merge and closing notes, and handoffs. Repeat it in every post, even in the same thread. Write "unknown" or "not exposed" instead of guessing, and leave out secrets and account details. Keep existing attribution and issue references. The [identity guide](docs/agents/identity.md) has the format and examples.

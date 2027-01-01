@@ -1,6 +1,6 @@
 ---
 name: copperline-issue-flow
-description: Takes a Coppermine GitHub issue from claim to close. Covers the signed claim and branch, a PR body that doesn't auto-close the issue, reading CI on the exact head, answering automated review threads, the checks before a squash merge with --match-head-commit, posting build and scenario evidence on the source issue, correcting earlier claims, and closing only when the acceptance criteria pass. Use when starting, merging, handing off or closing work on an issue, or when posting results to GitHub.
+description: Takes a Coppermine GitHub issue from claim to close. Covers writing or splitting an assignment, telling the assigned slice from the owner's wider decision, setting the scope of a bug fix, the signed claim and branch, a PR body that doesn't auto-close the issue, reading CI on the exact head, answering automated review threads, the checks before a squash merge with --match-head-commit, posting build and scenario evidence on the source issue, correcting earlier claims, and closing only when the acceptance criteria pass. Use when assigning, starting, merging, handing off or closing work on an issue, or when posting results to GitHub.
 ---
 
 # Work a Coppermine issue
@@ -18,11 +18,28 @@ Apply the [standard engineering authorization](../../../AGENTS.md#standard-engin
 3. Branch from current main: `git fetch origin main`, then `git switch -c <agent>/issue-N-<slug> origin/main`. Use your checkout's name for the GitHub remote if it isn't `origin`.
 4. Post a signed claim with the branch name, the plan and any slices. Push the branch, so the claim points at something.
 
+## Set the scope
+
+Find the owner's decision behind the assignment. It may cover more cases than your slice. Then sort what you find:
+
+| What you found | What to do |
+| --- | --- |
+| Without it, the assigned outcome doesn't work, or a player couldn't find, understand or use it | Build it. It is part of the assignment. |
+| The same rule, gap or cause reaches a case outside your slice | Mention it as deliberately excluded, still owed or undecided. Don't build it. If the answer would change what you're building, ask one question now. |
+| It would be a nice improvement | Leave it out. |
+
+[#834](https://github.com/zekenaulty/Coppermine/issues/834#issuecomment-8243544345) shows the middle row working. The agent asked whether a conduit repair should cover machines too, and the owner said yes before the PR opened.
+
+**Fixing a defect.** Keep the report, its cause and other places with the same cause separate. The cause can be the wording. A lock that works correctly is still broken for a player who can't tell how to open it. Fix the cause where it lives. [#260](https://github.com/zekenaulty/Coppermine/issues/260) repaired shared storage routing and not one adapter. Look for the same cause elsewhere in proportion to the risk. Code that looks alike but differs for a reason isn't another occurrence.
+
+**Writing or splitting an assignment.** In one comment, give the owner's decision, the cases it covers, the cases this slice takes and the cases still owed. Don't restate a broad decision in the words of its first slice. The next agent will copy the shorter version. See the [worked example](../../../docs/agents/scope-example.md).
+
 ## Open the pull request
 
 - Write the title as the change. End it with the issue number, for example `(#222)`.
 - Start the body with your identity line. Say **"For #N"**. Never write Closes, Fixes or Resolves, which close the issue on merge before anyone has checked acceptance. Confirm that `gh pr view PR --json closingIssuesReferences` lists none.
 - Give the evidence: what you compiled locally, what CI will run, any local run with its reason (see [copperline-verify](../copperline-verify/SKILL.md)), and what stays unverified.
+- If the owner's decision covers more than this PR, say what is still owed and link where it is tracked.
 
 ## Read CI and review
 
@@ -44,7 +61,7 @@ Before merging, confirm all of these:
   - `mergeable` is `MERGEABLE`;
   - `closingIssuesReferences` is empty.
 - CI passed on that exact head, and its log has the required-tests line.
-- Review the final diff against acceptance criteria, including changes since any earlier automated review. Every finding has a reply and is resolved.
+- Review the final diff against acceptance criteria and the owner's decision behind them, including changes since any earlier automated review. Ask whether this could pass every test and still leave that decision unfinished. For player-facing work, read only what the game shows. If a player who doesn't know the code couldn't tell what to do next, it isn't finished. Every finding has a reply and is resolved.
 - Main hasn't moved since that CI run. If it has, merge main into the branch, push, then repeat CI and review on the resulting head.
 - No new owner comment on the issue changes the scope.
 
