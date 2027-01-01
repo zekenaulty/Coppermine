@@ -22,7 +22,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 /** Only the server selects the building, its layout and the authority of the entrance used. */
 public final class BuildingSession {
     public enum Action { BOARD, PAGE, SELECT, DIRECTORY, RENAME, PLAQUE, PREVIEW, START, MANAGE, PROJECTS, FOCUS, DESIGN, SAVE_DESIGN,
-        SERVICE, PASTE, REISSUE, JOB, RESTORE, CONFIRM, REPAIR, BACK }
+        SERVICE, PASTE, REISSUE, JOB, RESTORE, CONFIRM, REPAIR, BACK, DRIVES }
     enum Kind { MACHINE, BOARD, PLAQUE }
     record Door(Kind kind, BlockPos pos, String dimension, String village) {
         boolean valid(ServerPlayer player, CompletedBuilding site) {
@@ -43,6 +43,8 @@ public final class BuildingSession {
     private record Session(Door door, long expires, UUID token, List<UUID> choices, int page, UUID building,
                            int stage, String name, UUID guide, boolean projects, int layout, WorkshopCapture capture) {}
     private static final Map<ServerPlayer, Session> SESSIONS = new WeakHashMap<>();
+    private record Estimate(UUID session, UUID token, WorkshopPlan base, WorkshopDriveChoices.Quote quote) {}
+    private static final Map<ServerPlayer, Estimate> ESTIMATES = new WeakHashMap<>();
     private static final int PAGE_SIZE = 5;
     public static final int NAME_LIMIT = 24;
 
@@ -90,6 +92,7 @@ public final class BuildingSession {
     }
 
     static void dismiss(ServerPlayer player) {
+        ESTIMATES.remove(player);
         SESSIONS.remove(player);
         WorkshopService.dismiss(player);
     }
@@ -110,6 +113,7 @@ public final class BuildingSession {
         MillUpgrade.dismiss(player);
         WorkshopService.dismiss(player);
         var token = UUID.randomUUID();
+        ESTIMATES.remove(player);
         SESSIONS.put(player, new Session(door, player.level().getGameTime() + 6000, token, choices, page,
             site == null ? null : site.id(), site == null ? 0 : site.stage(), site == null ? "" : site.name(), guide(player, site), data.getBoolean("Projects"),
             site == null ? 0 : site.data().getInt("LayoutVersion"), capture));
@@ -243,15 +247,30 @@ public final class BuildingSession {
     }
 
     // A preview has no Offer, payment or guide token. The normal upgrade code is entered only on Start or Manage.
-    private static CompoundTag preview(ServerPlayer player, UUID token, CompletedBuilding site, int stage, String branch) {
+    private static CompoundTag preview(ServerPlayer player, UUID token, CompletedBuilding site, int stage, String branch, String codes) {
         var level = player.serverLevel();
         var lot = site.lot();
         var plan = stage == 1 ? null : WorkshopPlan.of(site.family(), stage, branch, lot.floorMill());
-        var cells = plan == null ? ConstructionPlan.preset(site.family().name(), false, false, lot.floorMill()) : plan.plan();
         boolean fullBill = !site.machine().closerThan(player.blockPosition(), 48) || !site.loaded(level);
         var tag = new CompoundTag();
         tag.putBoolean("ReadOnly", true);
         tag.putBoolean("Preview", true);
+        ESTIMATES.remove(player);
+        if (!fullBill && WorkshopDriveChoices.supported(plan) && site.stage() >= 4 && site.branch().equals(branch)
+                && guide(player, site) == null && upgradeIssue(player, site).isEmpty()) {
+            var quote = WorkshopDriveChoices.quote(level, lot, plan, codes);
+            if (quote != null) {
+                var estimate = new Estimate(token, UUID.randomUUID(), plan, quote);
+                ESTIMATES.put(player, estimate);
+                quote.describe(tag);
+                tag.putUUID("Estimate", estimate.token);
+                tag.putBoolean("Refit", site.stage() == stage);
+                tag.putBoolean("CanOrder", site.stage() != stage || quote.selection().fits().stream()
+                    .anyMatch(f -> !f.correct(level, lot)));
+                plan = quote.selection().apply(plan);
+            }
+        }
+        var cells = plan == null ? ConstructionPlan.preset(site.family().name(), false, false, lot.floorMill()) : plan.plan();
         tag.putBoolean("FullBill", fullBill);
         tag.putUUID("PreviewSession", token);
         tag.putInt("Height", lot.height());
@@ -263,6 +282,10 @@ public final class BuildingSession {
         tag.put("Cells", WaterMillPlan.survey(level, lot, cells, plan, fullBill));
         var steps = plan == null ? new ListTag() : WorkshopInstructions.steps(plan);
         steps.add(0, StringTag.valueOf(WorkshopGuidance.benefit(site.family(), stage, branch)));
+        if (tag.hasUUID("Estimate")) {
+            tag.putString("Status", "Review Drives before starting. Keep costs nothing. The bill credits installed parts.");
+            for (var fit : plan.drives().fits()) steps.add(StringTag.valueOf(fit.guide(lot)));
+        }
         tag.put("Steps", steps);
         if (player.connection != null && player.connection.getConnection().channel() != null)
             PacketDistributor.sendToPlayer(player, new MillUpgrade.Review(tag));
@@ -282,7 +305,11 @@ public final class BuildingSession {
         }
         if (WorkshopService.owns(player, request.token)) return WorkshopService.act(player, request);
         var session = SESSIONS.get(player);
-        if (session == null || !session.token.equals(request.token) || session.expires < level.getGameTime()
+        var estimate = ESTIMATES.get(player);
+        boolean drives = request.action == Action.DRIVES;
+        if (session == null || session.expires < level.getGameTime()
+                || (drives ? estimate == null || !session.token.equals(estimate.session) || !estimate.token.equals(request.token)
+                           : !session.token.equals(request.token))
                 || player.containerMenu != player.inventoryMenu) return empty;
         var door = session.door;
         if (session.building == null) {
@@ -311,7 +338,19 @@ public final class BuildingSession {
         if (request.action == Action.DIRECTORY && door.kind == Kind.BOARD) return directory(player, door, session.page);
         if (request.action == Action.PREVIEW && site.lot() != null
                 && WorkshopPlan.valid(site.family(), request.index, request.text))
-            return preview(player, session.token, site, request.index, request.text);
+            return preview(player, session.token, site, request.index, request.text, "");
+        if (drives) {
+            ESTIMATES.remove(player);
+            var plan = estimate.base;
+            if (site.stage() != session.stage || !site.branch().equals(plan.branch()) || !site.name().equals(session.name)
+                    || session.layout != site.data().getInt("LayoutVersion") || guide(player, site) != null
+                    || !upgradeIssue(player, site).isEmpty())
+                return overview(player, door, site, session.page, "Check access and open the site again.");
+            var live = WorkshopDriveChoices.quote(level, site.lot(), plan, estimate.quote.codes());
+            if (!estimate.quote.equals(live))
+                return overview(player, door, site, session.page, "Drives changed. Review the new bill before starting.");
+            return preview(player, session.token, site, plan.stage(), plan.branch(), request.text);
+        }
         SESSIONS.remove(player);
         if (session.stage != site.stage() || session.layout != site.data().getInt("LayoutVersion")
                 || !session.name.equals(site.name()) || !Objects.equals(session.guide, guide(player, site)))

@@ -1,0 +1,27 @@
+# Sawmill drives · engineering checks for #971
+
+Directed tests in a disposable world. Keep this evidence away from the independent Survival trial.
+
+## Reproduce
+
+Use the repository's prepared JDK 21 and pack cache in a disposable checkout.
+
+```sh
+bash gradlew --offline -Pcoppermine -PcopperTests -PgameTests=workshop_drive_choices runGameTestServer
+```
+
+Look for the three `DRIVE971` receipts. The signed saw speed depends on the lot bearing. The times below use absolute RPM and server ticks.
+
+## Equal inputs, independent lines
+
+The controls stage the physical V shop, commission real ports, select Logs → Building boards and run the native cut, return, second cut and extraction. Each starts with ten oak logs in the street barrel and ten in the crew drawer. The Artisan has a separate planks order. Both rear mills stay at 64 RPM. Only the last control changes the collection rule to one item per second.
+
+| Saw drive | Collection | Ticks to settled receipt in the focused suite | Repeat in the wider suite |
+| --- | ---: | ---: | ---: |
+| Water Wheel, 8 RPM | 64/s | 1,431 | 1,438 |
+| Advanced Compact, 64 RPM | 64/s | 609 | 614 |
+| Advanced Compact, 64 RPM | 1/s | 1,423 | 1,428 |
+
+All three delivered 59 planks into building supply, held one in the rear barrel and crafted 40 in the crew drawer. Both lots of logs were consumed. The test requires an empty saw, Depot and return buffer and no loose items. The faster blade roughly doubled delivery here. At a slow outlet it gave no useful advantage. Transfer phase affects the ticks. These measurements are neither client frame times nor a general rate guarantee.
+
+The orientation check stages four separate sealed shops and reads actual machine speeds and stress before and after a block-entity save and load. A Spring Cell adds 4 SU/RPM. The Artisan at 256 RPM therefore needs 7,168 SU against 8,192 supplied by Advanced Heavy. The standard Advanced Compact supplies 4,096. The tests check the three hubs separately, including orientation of the saw, exact material rows and credit, stronger replacements, stale previews, and invalid order codes. These staged controls do not prove Builder installation, automatic manufacture, a process restart or unaided discovery.

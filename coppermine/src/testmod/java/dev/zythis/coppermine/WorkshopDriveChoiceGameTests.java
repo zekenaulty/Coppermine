@@ -1,0 +1,262 @@
+package dev.zythis.coppermine;
+
+import com.mojang.logging.LogUtils;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.kinetics.saw.SawBlockEntity;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import java.util.Comparator;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder("coppermine")
+@PrefixGameTestTemplate(false)
+public final class WorkshopDriveChoiceGameTests {
+    private static WorkshopPlan hall() { return WorkshopPlan.of(VillageBlueprint.SAWMILL, 5, "timber"); }
+
+    private static CompoundTag row(Iterable<Tag> cells, int right, int depth) {
+        for (var t : cells) {
+            var c = (CompoundTag) t;
+            if (c.getInt("X") == right && c.getInt("Y") == (right == 5 ? 2 : 1) && c.getInt("Z") == depth) return c;
+        }
+        throw new AssertionError("missing drive row " + right + "/" + depth);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices")
+    public static void strictDrawingIsLocalAndRotates(GameTestHelper h) {
+        var base = hall();
+        var level = h.getLevel();
+        var quote = WorkshopDriveChoices.quote(level, null, base, "CFH");
+        var drawing = quote.selection().apply(base);
+        var saved = new CompoundTag();
+        quote.selection().save(saved);
+        var decoded = WorkshopDriveChoices.read(base, saved.copy(), true);
+        h.assertTrue(quote.selection().equals(decoded), "print settings did not round trip");
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            var lot = WorkshopLot.of(VillageBlueprint.SAWMILL, BlockPos.ZERO, facing);
+            var original = base.oriented(lot);
+            var cells = drawing.oriented(lot);
+            var rows = WaterMillPlan.survey(level, lot, drawing.plan(), drawing, true);
+            for (var fit : decoded.fits()) {
+                var hub = fit.at(lot);
+                var part = cells.stream().filter(c -> c.offset().equals(hub)).findFirst().orElseThrow();
+                h.assertTrue(part.sample().is(fit.preset().block()) && part.alternatives().isEmpty()
+                    && part.sample().getValue(BlockStateProperties.HORIZONTAL_AXIS) == fit.line().axis(lot), "wrong part " + part);
+                var bill = row(rows, -fit.line().hub().getX(), fit.line().hub().getZ());
+                h.assertTrue(bill.getString("ItemKey").equals(part.sample().getBlock().getDescriptionId()), "wrong price " + bill);
+                var stack = fit.prepared(lot, new ItemStack(part.sample().getBlock()));
+                h.assertTrue(CompactWaterMillEntity.carriedRpm(stack) == fit.preset().rpm
+                    && CompactWaterMillEntity.carriedReverse(stack) == (fit.line().wheel()
+                    && (facing == Direction.NORTH || facing == Direction.EAST)), "unsafe preset " + facing);
+            }
+            h.assertTrue(original == hall().oriented(lot) && original.stream().anyMatch(c -> c.symbol() == 'w')
+                && cells.stream().noneMatch(c -> c.symbol() == 'w' || c.symbol() == 'U'), "print polluted other sites");
+        }
+        h.assertTrue(WorkshopDriveChoices.quote(level, null, base, "CCF") == null
+            && WorkshopDriveChoices.quote(level, null, base, "CC") == null, "overload or missing line accepted");
+        var entries = saved.getList(WorkshopDriveChoices.KEY, Tag.TAG_COMPOUND);
+        entries.set(2, entries.getCompound(0).copy());
+        h.assertTrue(WorkshopDriveChoices.read(base, saved, true) == null, "duplicate hub accepted");
+        h.succeed();
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 500)
+    public static void netBillAndStaleHub(GameTestHelper h) {
+        var yard = new SawmillStockGameTests.Yard(h);
+        yard.install(4);
+        var level = yard.level;
+        var lot = yard.lot;
+        var hub = lot.local(5, 2, 2);
+        h.startSequence().thenWaitUntil(yard::powered).thenExecute(() -> {
+            var keep = WorkshopDriveChoices.quote(level, lot, hall(), "");
+            h.assertTrue(keep.codes().equals("KKC"), "default spent on a working hub");
+            var selected = WorkshopDriveChoices.quote(level, lot, hall(), "CKH");
+            h.assertTrue(selected != null, "missing earned option");
+            var fit = selected.selection().at(lot, hub);
+            var plan = selected.selection().apply(hall());
+            var survey = WaterMillPlan.survey(level, lot, plan);
+            var saw = row(survey, 5, 2);
+            var gardener = row(survey, 0, 8);
+            var artisan = row(survey, -2, 6);
+            h.assertTrue(saw.getString("State").equals("swap") && saw.contains("Item")
+                && gardener.getString("State").equals("keep") && !gardener.contains("Item")
+                && artisan.getString("State").equals("add") && artisan.contains("Item"), "net bill " + survey);
+            h.assertTrue(fit.swap(level, lot) && fit.recovered(level, lot).is(AllBlocks.WATER_WHEEL.asItem())
+                && plan.issue(level, lot).contains(hub.toShortString()), "missed swap accepted");
+            level.setBlockAndUpdate(hub, WaterMillContent.INDUSTRIAL_COMPACT.get().defaultBlockState()
+                .setValue(BlockStateProperties.HORIZONTAL_AXIS, Direction.Axis.X));
+            h.assertFalse(fit.swap(level, lot), "changed part still replaceable");
+            h.assertTrue(WorkshopDriveChoices.quote(level, lot, hall(), "CKH") == null, "downgrade offered");
+        }).thenSucceed();
+    }
+
+    private static CompoundTag preview(SawmillStockGameTests.Yard yard) {
+        var site = CompletedBuilding.find(yard.level, yard.building);
+        var p = yard.owner;
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ToolmakingContent.OMNI_TOOL.get()));
+        p.setPos(Vec3.atBottomCenterOf(site.ground().above().north()));
+        var door = new BuildingSession.Door(BuildingSession.Kind.MACHINE, site.machine(),
+            yard.level.dimension().location().toString(), "");
+        var view = BuildingSession.overview(p, door, site, 0, "");
+        return BuildingSession.act(p, new BuildingSession.Request(BuildingSession.Action.PREVIEW,
+            view.getUUID("Session"), 5, "timber"));
+    }
+
+    private static CompoundTag review(SawmillStockGameTests.Yard yard, CompoundTag preview, String codes) {
+        return BuildingSession.act(yard.owner, new BuildingSession.Request(BuildingSession.Action.DRIVES,
+            preview.getUUID("Estimate"), 0, codes));
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 600)
+    public static void previewsRecheckTheDoorAndEachLine(GameTestHelper h) {
+        var yard = new SawmillStockGameTests.Yard(h);
+        yard.install(4);
+        h.startSequence().thenWaitUntil(yard::powered).thenExecute(() -> {
+            yard.commission();
+            var view = preview(yard);
+            h.assertTrue(view.hasUUID("Estimate") && view.getString("DriveCodes").equals("KKC"), "no drive quote");
+            var proposed = review(yard, view, "CKH");
+            h.assertTrue(proposed.hasUUID("Estimate") && proposed.getString("DriveCodes").equals("CKH")
+                && proposed.getBoolean("CanOrder") && !proposed.getBoolean("Refit"), "missing revised bill");
+            h.assertTrue(review(yard, view, "FFH").isEmpty(), "consumed estimate still accepted");
+            var gardener = (CompactWaterMillEntity) yard.at(0, 8);
+            gardener.setSelectedRpm(128);
+            var changed = review(yard, proposed, "FFH");
+            h.assertFalse(changed.hasUUID("Estimate"), "quote survived a different Gardener setting");
+            var next = preview(yard);
+            yard.owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            h.assertTrue(review(yard, next, "FFH").isEmpty(), "lost door authority");
+            h.assertTrue(gardener.selectedRpm() == 128 && VillageProjects.upgrade(VillageCommissions.ledger(yard.owner),
+                yard.building).isEmpty(), "preview altered the build");
+        }).thenSucceed();
+    }
+
+    // Physical controls, with machinery staged. Exercise real orders, recipes, extraction and receipt.
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 2400)
+    public static void wheelAndCrew(GameTestHelper h) { deliver(h, false, false); }
+
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 2400)
+    public static void sealedAndCrew(GameTestHelper h) { deliver(h, true, false); }
+
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 2400)
+    public static void sealedAndSlowExit(GameTestHelper h) { deliver(h, true, true); }
+
+    private static void deliver(GameTestHelper h, boolean sealed, boolean slow) {
+        var yard = new SawmillStockGameTests.Yard(h);
+        yard.install(5);
+        var level = yard.level;
+        var artisan = (ArtisanGolemEntity) yard.at(-1, 6);
+        var crew = (ProjectTableEntity) yard.at(0, 6);
+        var drawer = (ProjectTableEntity) yard.at(2, 6);
+        var rear = (BarrelBlockEntity) yard.at(1, 5);
+        var street = (BarrelBlockEntity) yard.at(1, 0);
+        var saw = (SawBlockEntity) yard.at(1, 2);
+        var outlet = (CopperlineConduitEntity) yard.at(1, 4);
+        class Load {
+            long start;
+            int rate;
+
+            void begin() {
+                yard.commission();
+                yard.choose("log_build");
+                if (slow) {
+                    outlet.port(ConduitDomain.ITEM, Direction.NORTH).speed = 0;
+                    outlet.portsChanged();
+                }
+                rate = outlet.port(ConduitDomain.ITEM, Direction.NORTH).rate();
+                artisan.commission(yard.owner);
+                artisan.select(new ItemStack(Items.OAK_PLANKS), ResourceLocation.withDefaultNamespace("oak_planks"));
+                artisan.configureProduction(ProductionSettings.CONTINUOUS);
+                AdvancedWorksGameTests.put(crew, "minecraft:oak_log", 10);
+                street.setItem(0, new ItemStack(Items.OAK_LOG, 10));
+                start = level.getGameTime();
+            }
+
+            void receipt() {
+                h.assertTrue(drawer.countItem(Items.OAK_PLANKS) == 59 && rear.countItem(Items.OAK_PLANKS) == 1
+                    && crew.countItem(Items.OAK_PLANKS) == 40 && street.isEmpty() && crew.countItem(Items.OAK_LOG) == 0
+                    && SawmillOrdersGameTests.idle(h, yard.lot), "unsettled batch, street " + street.countItem(Items.OAK_LOG)
+                        + " drawer " + drawer.countItem(Items.OAK_PLANKS) + " rear " + rear.countItem(Items.OAK_PLANKS)
+                        + " crew " + crew.countItem(Items.OAK_PLANKS) + " " + artisan.status());
+                h.assertTrue(Math.abs(saw.getSpeed()) == (sealed ? 64 : 8) && Math.abs(artisan.getSpeed()) == 64
+                    && (rate == 1) == slow && level.getEntitiesOfClass(ItemEntity.class, AABB.of(yard.lot.bounds())).isEmpty(),
+                    "wrong drive, rate or loose stock");
+                LogUtils.getLogger().info("DRIVE971 saw={} Artisan={} outlet={}/s 59+1+40 in {} ticks",
+                    saw.getSpeed(), artisan.getSpeed(), rate, level.getGameTime() - start);
+            }
+        }
+        var load = new Load();
+        h.startSequence().thenWaitUntil(yard::powered).thenExecute(() -> {
+            if (!sealed) return;
+            var quote = WorkshopDriveChoices.quote(level, yard.lot, hall(), "CKK");
+            var fit = quote.selection().fits().getFirst();
+            var pos = fit.at(yard.lot);
+            var stack = fit.prepared(yard.lot, new ItemStack(fit.preset().block()));
+            level.removeBlock(pos, false);
+            level.setBlockAndUpdate(pos, fit.cell().sample());
+            level.getBlockEntity(pos).applyComponentsFromItemStack(stack);
+            yard.plan = quote.selection().apply(hall());
+        }).thenIdle(40).thenWaitUntil(yard::powered).thenExecute(load::begin).thenWaitUntil(load::receipt).thenSucceed();
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 500)
+    public static void independentSealedHubsKeepWorkingAfterReload(GameTestHelper h) {
+        var level = h.getLevel();
+        var quote = WorkshopDriveChoices.quote(level, null, hall(), "CCH");
+        var selected = quote.selection().apply(hall());
+        var lots = List.of(lot(h, 7, 2, Direction.SOUTH), lot(h, 15, 10, Direction.NORTH),
+            lot(h, 1, 16, Direction.EAST), lot(h, 21, 20, Direction.WEST));
+        for (var lot : lots) {
+            for (var cell : selected.oriented(lot).stream().sorted(Comparator.comparingInt(c -> c.offset().getY())).toList()) {
+                var pos = lot.ground().offset(cell.offset());
+                if (cell.matches(level, pos)) continue;
+                h.assertTrue(level.isEmptyBlock(pos), "unexpected overlap " + pos);
+                level.setBlockAndUpdate(pos, cell.sample());
+                var fit = selected.drives().at(lot, pos);
+                if (fit != null) level.getBlockEntity(pos).applyComponentsFromItemStack(
+                    fit.prepared(lot, new ItemStack(fit.preset().block())));
+            }
+            var worker = (ArtisanGolemEntity) level.getBlockEntity(lot.local(-1, 1, 6));
+            worker.mobility.fittings.setStackInSlot(0, new ItemStack(EquipmentContent.CELL.get()));
+        }
+        Runnable check = () -> {
+            for (var lot : lots) {
+                var problem = WorkshopTrial.check(level, lot, selected, false);
+                h.assertTrue(problem.isEmpty(), lot.forward() + " " + problem);
+                h.assertTrue(hall().ready(level, lot), "ordinary V validation forgot the sealed drive");
+                for (var fit : selected.drives().fits()) {
+                    var worker = (KineticBlockEntity) level.getBlockEntity(fit.line().at(lot, fit.line().consumer()));
+                    h.assertTrue(Math.abs(worker.getSpeed()) == fit.preset().rpm && !worker.isOverStressed(),
+                        "consumer speed " + fit.line().name() + " " + worker.getSpeed());
+                    h.assertTrue(worker.calculateStressApplied() == fit.line().load(level, lot), "accessory omitted");
+                }
+                var estimate = WorkshopDriveChoices.quote(level, lot, hall(), "CKH");
+                h.assertTrue(estimate != null && estimate.lines().getCompound(2).getList("Options", Tag.TAG_COMPOUND)
+                    .stream().anyMatch(t -> ((CompoundTag) t).getString("Power").contains("7168 / 8192")), "wrong Artisan load");
+            }
+        };
+        h.startSequence().thenWaitUntil(check).thenExecute(() -> {
+            for (var lot : lots) for (var fit : selected.drives().fits())
+                WorkshopStorageGameTests.reload(level.getBlockEntity(fit.at(lot)));
+        }).thenIdle(24).thenWaitUntil(check).thenSucceed();
+    }
+
+    private static WorkshopLot lot(GameTestHelper h, int x, int z, Direction bearing) {
+        return WorkshopLot.of(VillageBlueprint.SAWMILL, h.absolutePos(new BlockPos(x, 1, z)), bearing);
+    }
+}

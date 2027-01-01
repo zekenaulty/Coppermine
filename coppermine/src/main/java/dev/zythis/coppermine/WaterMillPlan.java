@@ -168,6 +168,17 @@ public final class WaterMillPlan {
                 : cell.matches(level, pos)) ? "keep" : state.isAir() ? "add"
                 : swap != null && starterCrank(lot, pos, state, swap.name()) ? "swap" : "blocked");
             String need = fullBill ? cell.label(false) : cell.guide(level, pos);
+            var fit = upgrade == null ? null : upgrade.drives().at(lot, pos);
+            if (fit != null && !fullBill) {
+                need = fit.guide(lot);
+                if (fit.swap(level, lot)) {
+                    row.putString("State", "swap");
+                    need += " Recover the old " + state.getBlock().getName().getString() + ".";
+                } else if (state.is(fit.preset().block()) && !fit.correct(level, lot)) {
+                    row.putString("State", "blocked");
+                    need += " Set the existing mill. No new part.";
+                }
+            }
             // The survey identifies the obstruction, not what the conduit carries.
             if (kiln && cell.sample().is(Blocks.BARREL) && offset.equals(new BlockPos(-1, 1, 6))
                     && state.is(SolarThermalContent.CONDUIT.get()))

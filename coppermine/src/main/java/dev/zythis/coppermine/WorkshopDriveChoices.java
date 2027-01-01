@@ -1,0 +1,303 @@
+package dev.zythis.coppermine;
+
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.api.stress.BlockStressValues;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+/** A choice belongs to one drawing. Keep never gives a worker authority to remove a block. */
+record WorkshopDriveChoices(List<Fit> fits, boolean direct) {
+    static final String KEY = "DriveFits";
+    static final WorkshopDriveChoices NONE = new WorkshopDriveChoices(List.of(), false);
+
+    enum Preset {
+        CRUISE("C", WaterMillTier.ADVANCED_COMPACT, 64),
+        FAST("F", WaterMillTier.ADVANCED_COMPACT, 256),
+        HEAVY("H", WaterMillTier.ADVANCED_HEAVY, 256);
+
+        final String code;
+        final WaterMillTier tier;
+        final int rpm;
+
+        Preset(String code, WaterMillTier tier, int rpm) {
+            this.code = code;
+            this.tier = tier;
+            this.rpm = rpm;
+        }
+
+        Block block() {
+            return tier == WaterMillTier.ADVANCED_HEAVY ? WaterMillContent.ADVANCED_HEAVY.get()
+                : WaterMillContent.ADVANCED_COMPACT.get();
+        }
+
+        boolean supports(double stress) {
+            return rpm <= CompactWaterMillEntity.outputRpm(tier.large)
+                && rpm * stress <= CompactWaterMillEntity.ratedCapacity(tier);
+        }
+    }
+
+    record Line(String name, BlockPos hub, Direction.Axis axis, BlockPos consumer, Block stock,
+                double stress, List<Preset> options, String limit) {
+        BlockPos at(WorkshopLot lot, BlockPos offset) {
+            return lot.local(-offset.getX(), offset.getY(), offset.getZ());
+        }
+        boolean wheel() { return stock == AllBlocks.WATER_WHEEL.get(); }
+        Direction.Axis axis(WorkshopLot lot) {
+            return (axis == Direction.Axis.X ? lot.forward().getCounterClockWise() : lot.forward()).getAxis();
+        }
+        boolean reverse(WorkshopLot lot) {
+            return wheel() && lot.forward().getCounterClockWise().getAxisDirection() == Direction.AxisDirection.NEGATIVE;
+        }
+        double load(ServerLevel level, WorkshopLot lot) {
+            if (lot != null && level.getBlockEntity(at(lot, consumer)) instanceof AbstractMechanicalGolemEntity worker)
+                return stress + worker.mobility.stress();
+            return stress;
+        }
+    }
+
+    // Save the exact prior hub separately from the requested fit. A changed part is never implicit swap stock.
+    static String prior(ServerLevel level, BlockPos pos) {
+        var state = level.getBlockState(pos);
+        if (state.isAir()) return "";
+        String key = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+        if (AllBlocks.WATER_WHEEL.has(state)) return key + "/" + state.getValue(BlockStateProperties.FACING).getName();
+        if (state.getBlock() instanceof CompactWaterMillBlock)
+            key += "/" + state.getValue(BlockStateProperties.HORIZONTAL_AXIS).getName();
+        return level.getBlockEntity(pos) instanceof CompactWaterMillEntity mill
+            ? key + "/" + mill.selectedRpm() + "/" + mill.reversed() : key;
+    }
+
+    record Fit(Line line, Preset preset, String before) {
+        BlockPos at(WorkshopLot lot) { return line.at(lot, line.hub); }
+
+        String label() { return line.name + " · " + preset.block().getName().getString() + " · " + preset.rpm + " RPM"; }
+
+        String guide(WorkshopLot lot) {
+            return label() + " at " + at(lot).toShortString() + " · axle " + line.axis(lot)
+                + (line.reverse(lot) ? ", reverse" : ", normal") + ". Preset before coupling. Sealed, no water needed.";
+        }
+
+        ConstructionPlan.Cell cell() {
+            var block = preset.block().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_AXIS, line.axis);
+            return new ConstructionPlan.Cell(line.hub, (char) 0, block, Set.of("axis"), label());
+        }
+
+        boolean correct(ServerLevel level, WorkshopLot lot) {
+            var pos = at(lot);
+            return level.getBlockState(pos).is(preset.block())
+                && level.getBlockState(pos).getValue(BlockStateProperties.HORIZONTAL_AXIS) == line.axis(lot)
+                && level.getBlockEntity(pos) instanceof CompactWaterMillEntity mill
+                && mill.selectedRpm() == preset.rpm && mill.reversed() == line.reverse(lot);
+        }
+
+        boolean authorized(ServerLevel level, WorkshopLot lot) {
+            var pos = at(lot);
+            return !before.isEmpty() && before.equals(prior(level, pos))
+                && permitted(level, lot, line, preset);
+        }
+
+        boolean swap(ServerLevel level, WorkshopLot lot) {
+            return !level.getBlockState(at(lot)).is(preset.block()) && authorized(level, lot);
+        }
+
+        ItemStack prepared(WorkshopLot lot, ItemStack part) {
+            var result = part.copyWithCount(1);
+            result.set(MillGearing.OUTPUT_RPM.get(), preset.rpm);
+            result.set(MillGearing.REVERSED.get(), line.reverse(lot));
+            return result;
+        }
+
+        ItemStack recovered(ServerLevel level, WorkshopLot lot) {
+            var pos = at(lot);
+            var result = new ItemStack(level.getBlockState(pos).getBlock());
+            if (level.getBlockEntity(pos) instanceof CompactWaterMillEntity mill) {
+                if (mill.selectedRpm() != mill.maximumRpm()) result.set(MillGearing.OUTPUT_RPM.get(), mill.selectedRpm());
+                if (mill.reversed()) result.set(MillGearing.REVERSED.get(), true);
+            }
+            return result;
+        }
+    }
+
+    static List<Line> lines(WorkshopPlan plan) {
+        return plan != null && plan.family() == VillageBlueprint.SAWMILL && plan.stage() == 5
+            ? SawmillDrives.lines() : List.of();
+    }
+
+    static boolean supported(WorkshopPlan plan) { return !lines(plan).isEmpty(); }
+
+    // Replacing a shared axle, dynamo or stronger drive would destroy a player choice beyond this order.
+    private static boolean permitted(ServerLevel level, WorkshopLot lot, Line line, Preset preset) {
+        if (!line.options.contains(preset) || !preset.supports(line.load(level, lot))) return false;
+        if (lot == null) return true;
+        if (!SawmillDrives.independent(level, lot, line)) return false;
+        var pos = line.at(lot, line.hub);
+        var state = level.getBlockState(pos);
+        if (state.isAir()) return true;
+        if (line.wheel() && AllBlocks.WATER_WHEEL.has(state))
+            return state.getValue(BlockStateProperties.FACING).getAxis() == line.axis(lot);
+        return state.getBlock() instanceof CompactWaterMillBlock mill && !mill.dynamo
+            && state.getValue(BlockStateProperties.HORIZONTAL_AXIS) == line.axis(lot)
+            && level.getBlockEntity(pos) instanceof CompactWaterMillEntity
+            && (state.is(preset.block()) || CompactWaterMillEntity.ratedCapacity(mill.tier)
+                < CompactWaterMillEntity.ratedCapacity(preset.tier));
+    }
+
+    /** The client chooses only codes from these rows. Counts, coordinates and settings never come from it. */
+    record Quote(WorkshopDriveChoices selection, String codes, ListTag lines, List<String> prior) {
+        void describe(CompoundTag data) {
+            data.put("Drives", lines);
+            data.putString("DriveCodes", codes);
+        }
+    }
+
+    static Quote quote(ServerLevel level, WorkshopLot lot, WorkshopPlan plan, String requested) {
+        var lines = lines(plan);
+        if (lines.isEmpty() || !requested.isEmpty() && requested.length() != lines.size()) return null;
+        var fits = new ArrayList<Fit>();
+        var rows = new ListTag();
+        var before = new ArrayList<String>();
+        var codes = new StringBuilder();
+        for (var line : lines) {
+            var pos = lot == null ? null : line.at(lot, line.hub);
+            if (pos != null && (!level.hasChunkAt(pos) || !level.hasChunkAt(line.at(lot, line.consumer)))) return null;
+            var state = pos == null ? Blocks.AIR.defaultBlockState() : level.getBlockState(pos);
+            String old = pos == null ? "" : prior(level, pos);
+            before.add(old);
+            boolean stock = state.isAir();
+            var code = requested.isEmpty() ? stock && !line.wheel() ? "C" : "K"
+                : requested.substring(codes.length(), codes.length() + 1);
+            var row = new CompoundTag();
+            row.putString("Line", line.name);
+            row.putString("Hub", pos == null ? "Right " + -line.hub.getX() + " · up " + line.hub.getY()
+                + " · depth " + line.hub.getZ() : pos.toShortString());
+            var installed = state.getBlock();
+            var kinetic = pos != null && level.getBlockEntity(pos) instanceof KineticBlockEntity k ? k : null;
+            row.putString("Now", stock ? "No drive yet" : installed.getName().getString()
+                + (kinetic == null ? "" : " · " + Math.round(kinetic.getSpeed()) + " RPM"));
+            row.putString("Limit", line.limit);
+            var options = new ListTag();
+            if (!stock || line.wheel()) {
+                String part = stock ? "1 × Water Wheel" : "Keep installed · free";
+                var keep = new CompoundTag();
+                keep.putString("Code", "K");
+                keep.putString("Label", stock ? "Wheel 8" : "Keep");
+                keep.putString("Part", part);
+                String power = "Keep your train. Check its actual speed and load.";
+                if (stock || AllBlocks.WATER_WHEEL.has(state) && SawmillDrives.standardTrain(level, lot))
+                    power = "Wheel 8 → saw 8 RPM · " + Math.round(8 * line.stress) + " / "
+                        + Math.round(8 * BlockStressValues.getCapacity(AllBlocks.WATER_WHEEL.get()))
+                        + " SU. Flow toward the door.";
+                else if (kinetic instanceof CompactWaterMillEntity mill)
+                    power = "Set " + mill.selectedRpm() + " RPM. Live network " + Math.round(mill.networkDemand())
+                        + " / " + Math.round(mill.networkBudget()) + " SU.";
+                keep.putString("Power", power);
+                keep.putString("How", stock ? "Supply the drawn water source. Check the cut reaches the Depot."
+                    : "No change to the hub, gears or current.");
+                options.add(keep);
+            }
+            for (var preset : line.options) {
+                if (!permitted(level, lot, line, preset)) continue;
+                var fit = new Fit(line, preset, old);
+                if (preset.code.equals(code)) fits.add(fit);
+                boolean reuse = state.is(preset.block());
+                var option = new CompoundTag();
+                option.putString("Code", preset.code);
+                option.putString("Label", preset.tier.large ? "Heavy " + preset.rpm : preset.rpm + " RPM");
+                option.putString("Part", (reuse ? "Set installed · " : "1 × ") + preset.block().getName().getString());
+                double load = line.load(level, lot);
+                String cell = line.wheel() ? "" : load == line.stress
+                    ? " · +" + 4 * preset.rpm + " with Spring Cell" : " · Spring Cell included";
+                option.putString("Power", "Hub and " + line.name + " at " + preset.rpm + " RPM\n"
+                    + Math.round(preset.rpm * load) + " / "
+                    + Math.round(CompactWaterMillEntity.ratedCapacity(preset.tier)) + " SU" + cell);
+                String axis = lot != null ? line.axis(lot) + (line.reverse(lot) ? ", reverse" : ", normal")
+                    : line.wheel() ? "across. Reverse facing north or east" : line.axis == Direction.Axis.X ? "across" : "along";
+                option.putString("How", (reuse ? "Free. " : stock ? "" : "Recover the old hub. ")
+                    + "Sealed. Preset before coupling. Axle " + axis + ".");
+                options.add(option);
+            }
+            if (options.stream().noneMatch(v -> ((CompoundTag) v).getString("Code").equals(code))) return null;
+            if (options.size() == 1 && code.equals("K"))
+                row.putString("Limit", "Shared, geared or stronger drive. Keep it or restore the stock train before changing it.");
+            row.put("Options", options);
+            codes.append(code);
+            rows.add(row);
+        }
+        return new Quote(fits.isEmpty() ? NONE : new WorkshopDriveChoices(List.copyOf(fits), lot == null),
+            codes.toString(), rows, List.copyOf(before));
+    }
+
+    Fit at(WorkshopLot lot, BlockPos pos) {
+        for (var fit : fits) if (fit.at(lot).equals(pos)) return fit;
+        return null;
+    }
+
+    WorkshopPlan apply(WorkshopPlan base) {
+        if (fits.isEmpty()) return base;
+        var cells = new ArrayList<>(base.plan().cells());
+        for (var fit : fits) {
+            cells.replaceAll(c -> c.offset().equals(fit.line.hub) ? fit.cell() : c);
+            // A fresh sealed front has an empty race. A retrofit leaves both ends of the existing race alone.
+            if (direct && fit.line.wheel()) cells.replaceAll(c -> c.drive() != null && (c.symbol() == 'f' || c.symbol() == 'U')
+                ? new ConstructionPlan.Cell(c.offset(), 'A', Blocks.AIR.defaultBlockState(), Set.of()) : c);
+        }
+        return new WorkshopPlan(base.family(), base.stage(), base.branch(),
+            new ConstructionPlan(base.plan().title(), List.copyOf(cells)), base.proofs(), base.floorMill(), base.routes(), this);
+    }
+
+    String issue(ServerLevel level, WorkshopLot lot) {
+        for (var fit : fits) {
+            if (!level.hasChunkAt(fit.at(lot))) return "Load " + fit.at(lot).toShortString() + ".";
+            if (!fit.correct(level, lot)) return fit.guide(lot) + (direct ? "" : " Or choose Keep installed.");
+            if (!SawmillDrives.independent(level, lot, fit.line))
+                return fit.line.name + " · check the 1:1 shafts and disconnect extra loads at " + fit.at(lot).toShortString() + ".";
+        }
+        return "";
+    }
+
+    void save(CompoundTag tag) {
+        if (fits.isEmpty()) {
+            tag.remove(KEY);
+            return;
+        }
+        var entries = new ListTag();
+        for (var fit : fits) {
+            var entry = new CompoundTag();
+            entry.putLong("Hub", fit.line.hub.asLong());
+            entry.putString("Preset", fit.preset.code);
+            entry.putString("Before", fit.before);
+            entries.add(entry);
+        }
+        tag.put(KEY, entries);
+    }
+
+    static WorkshopDriveChoices read(WorkshopPlan base, CompoundTag tag, boolean direct) {
+        if (!tag.contains(KEY)) return NONE;
+        var entries = tag.getList(KEY, Tag.TAG_COMPOUND);
+        var lines = lines(base);
+        if (entries.isEmpty() || entries.size() > lines.size() || tag.contains(WorkshopDesign.KEY)) return null;
+        var fits = new ArrayList<Fit>();
+        for (int i = 0; i < entries.size(); i++) {
+            var entry = entries.getCompound(i);
+            var line = lines.stream().filter(l -> l.hub.asLong() == entry.getLong("Hub")).findFirst().orElse(null);
+            if (line == null || fits.stream().anyMatch(f -> f.line == line)) return null;
+            var preset = line.options.stream().filter(p -> p.code.equals(entry.getString("Preset"))).findFirst().orElse(null);
+            if (preset == null || direct && !entry.getString("Before").isEmpty()) return null;
+            fits.add(new Fit(line, preset, entry.getString("Before")));
+        }
+        return new WorkshopDriveChoices(List.copyOf(fits), direct);
+    }
+}
