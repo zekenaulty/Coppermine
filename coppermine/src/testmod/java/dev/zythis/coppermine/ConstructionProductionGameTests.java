@@ -346,12 +346,27 @@ public final class ConstructionProductionGameTests {
 
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 400)
     public static void keepOtherLotsBoardsForPlacementUntilCanceled(GameTestHelper h) {
+        adjacentLots(h, false);
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 400)
+    public static void kilnRequestKeepsOtherPartsForTheirOwnLot(GameTestHelper h) {
+        adjacentLots(h, true);
+    }
+
+    private static void adjacentLots(GameTestHelper h, boolean firing) {
         var level = h.getLevel();
-        var table = WorkshopPlanningGameTests.table(h, new BlockPos(5, 3, 3));
+        GolemWorkstation station;
+        if (firing) {
+            var plant = AdvancedWorksGameTests.plant(h, new BlockPos(4, 3, 4), 128);
+            plant.cobbleEnabled = plant.deepslateEnabled = plant.refiningEnabled = false;
+            station = plant;
+        } else station = WorkshopPlanningGameTests.table(h, new BlockPos(5, 3, 3));
+        var table = station.drawer(level);
         var first = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
         var second = ArtisanGolemGameTests.artisan(h, table, Direction.WEST);
-        var alice = VillageBoardGameTests.viewer(level, "FrontLot");
-        var bob = VillageBoardGameTests.viewer(level, "RearLot");
+        var alice = VillageBoardGameTests.viewer(level, firing ? "GlassLot" : "FrontLot");
+        var bob = VillageBoardGameTests.viewer(level, firing ? "CogLot" : "RearLot");
         var at = table.getBlockPos();
         for (var owner : List.of(alice, bob)) {
             owner.setPos(at.west().getCenter());
@@ -361,23 +376,31 @@ public final class ConstructionProductionGameTests {
         var a = new ConstructionSupply.Site(alice.getUUID(), UUID.randomUUID(), level.dimension().location(), at.north(2), Direction.NORTH);
         var b = new ConstructionSupply.Site(bob.getUUID(), UUID.randomUUID(), level.dimension().location(), at.south(2), Direction.SOUTH);
         boolean[] authorized = {true};
-        var exact = new ConstructionProduction.Request(a, List.of(List.of(OAK_PLANKS), List.of(SHROOMLIGHT)), (p,w,s) -> authorized[0]);
+        var exact = new ConstructionProduction.Request(a, List.of(List.of(OAK_PLANKS), List.of(firing ? GLASS : SHROOMLIGHT)),
+            (p,w,s) -> authorized[0]);
         var cog = item("create:cogwheel");
         var demand = new ConstructionProduction.Request(b, List.of(List.of(cog)), (p,w,s) -> true);
         put(table, "minecraft:oak_planks", 1);
         put(table, "create:shaft", 1);
-        h.startSequence().thenWaitUntil(() -> h.assertTrue(table.holdsWorkerLease(first.workerId())
-                && table.holdsWorkerLease(second.workerId()) && first.workRpm() != 0 && second.workRpm() != 0, "drive"))
+        if (firing) put(table, "minecraft:sand", 1);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(station.holdsWorkerLease(first.workerId())
+                && station.holdsWorkerLease(second.workerId()) && first.workRpm() != 0 && second.workRpm() != 0, "drive"))
             .thenExecute(() -> {
-                ConstructionMaterials.manufacture(alice, first, table, exact);
-                String status = ConstructionMaterials.manufacture(bob, second, table, demand);
+                String wait = ConstructionMaterials.manufacture(alice, first, station, exact);
+                if (firing) h.assertTrue(wait.contains("refinery heat"), wait);
+                String status = ConstructionMaterials.manufacture(bob, second, station, demand);
                 h.assertTrue(!second.dispatchPaid() && table.countItem(OAK_PLANKS) == 1, "spent other lot's plank " + status);
                 authorized[0] = false;
-                status = ConstructionMaterials.manufacture(bob, second, table, demand);
+                bob.getAbilities().mayBuild = false;
+                status = ConstructionMaterials.manufacture(bob, second, station, demand);
+                h.assertTrue(!second.dispatchPaid() && table.countItem(OAK_PLANKS) == 1, "spent after loss of access " + status);
+                bob.getAbilities().mayBuild = true;
+                status = ConstructionMaterials.manufacture(bob, second, station, demand);
                 h.assertTrue(second.pendingUnits(new ItemStack(cog)) == 1 && table.countItem(OAK_PLANKS) == 0, status);
             }).thenWaitUntil(() -> h.assertTrue(table.countItem(cog) == 1, second.status()))
             .thenExecute(() -> {
                 h.assertTrue(first.batches() == 0 && second.batches() == 1, "wrong worker");
+                if (firing) h.assertTrue(table.countItem(SAND) == 1 && table.countItem(GLASS) == 0, "canceled firing charged");
                 for (var owner : List.of(alice, bob)) level.removePlayerImmediately(owner, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
             }).thenSucceed();
     }
@@ -466,6 +489,51 @@ public final class ConstructionProductionGameTests {
                     "glass overrun " + table.countItem(GLASS) + ", sand " + table.countItem(SAND));
                 level.removePlayerImmediately(owner, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
             }).thenSucceed();
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 550)
+    public static void linkedSawFeedsUpgradeWithoutAnExtraLocalCraft(GameTestHelper h) {
+        var level = h.getLevel();
+        var mill = WorkshopLot.of(VillageBlueprint.SAWMILL, h.absolutePos(new BlockPos(11, 1, 7)), Direction.SOUTH);
+        var line = WorkshopStreetGameTests.manualSaw(h, mill, DARK_OAK_PLANKS);
+        var pipe = line.goods().getBlockPos().south();
+        var at = pipe.south();
+        for (var pos : List.of(pipe, at, at.east(), at.east(2)))
+            h.assertTrue(level.isEmptyBlock(pos), "test would replace a working part");
+        level.setBlockAndUpdate(pipe, SolarThermalContent.CONDUIT.get().defaultBlockState());
+        var route = (CopperlineConduitEntity) level.getBlockEntity(pipe);
+        route.port(ConduitDomain.ITEM, Direction.NORTH).extract = true;
+        route.port(ConduitDomain.ITEM, Direction.SOUTH).insert = true;
+        route.portsChanged();
+        level.setBlockAndUpdate(at, ProjectTableContent.BLOCK.get().defaultBlockState());
+        var table = (ProjectTableEntity) level.getBlockEntity(at);
+        var builder = ArtisanGolemGameTests.artisan(h, table, Direction.WEST);
+        var player = VillageBoardGameTests.viewer(level, "SawSupply");
+        player.setPos(at.getCenter());
+        var site = new ConstructionSupply.Site(player.getUUID(), UUID.randomUUID(), level.dimension().location(), at.south(2), Direction.SOUTH);
+        var drawing = new ConstructionProduction.Request(site, java.util.Collections.nCopies(5, List.of(DARK_OAK_PLANKS)), (p,w,s) -> true);
+        line.in().policy.redstone = ExtractionPolicy.Redstone.WITH_SIGNAL;
+        line.supply().setItem(0, new ItemStack(STRIPPED_DARK_OAK_LOG));
+        put(table, "minecraft:dark_oak_log", 2);
+        h.startSequence().thenExecuteAfter(60, () -> {
+            // Quote an alternative bill that needs the same supplier one recipe deeper.
+            var slabs = new ConstructionProduction.Request(site, List.of(List.of(DARK_OAK_SLAB)), (p,w,s) -> true);
+            var alternative = slabs.quote(player, builder, table);
+            h.assertTrue(alternative.step() == null && alternative.status().contains("Need 3 Dark Oak Planks")
+                && alternative.status().contains("Feed funnel paused"), alternative.status());
+            var status = ConstructionMaterials.manufacture(player, builder, table, drawing);
+            h.assertTrue(status.equals("To drawer · Need 5 Dark Oak Planks · Feed funnel paused")
+                && !builder.dispatchPaid() && table.countItem(DARK_OAK_LOG) == 2, status);
+            line.in().policy.redstone = ExtractionPolicy.Redstone.ALWAYS;
+        }).thenWaitUntil(() -> {
+            var status = ConstructionMaterials.manufacture(player, builder, table, drawing);
+            h.assertTrue(table.countItem(DARK_OAK_PLANKS) == 6, status);
+        }).thenExecute(() -> {
+            var quote = drawing.quote(player, builder, table);
+            h.assertTrue(quote.step() == null && quote.part() == null && builder.batches() == 0 && !builder.dispatchPaid()
+                && table.countItem(DARK_OAK_LOG) == 2 && line.supply().isEmpty() && line.goods().isEmpty()
+                && line.in().buffered() == 0 && line.out().buffered() == 0, quote.status());
+        }).thenSucceed();
     }
 
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 450)

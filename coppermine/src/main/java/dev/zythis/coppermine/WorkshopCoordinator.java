@@ -126,10 +126,17 @@ public final class WorkshopCoordinator {
         return List.copyOf(lots.values());
     }
 
+    // Consume the one-shot request, not the live bill. A second lot may try to
+    // spend this one's finished parts before the kiln or worker starts paying.
+    private ConstructionProduction.Request takeHelp(UUID worker, BuilderHelp hint) {
+        building.put(worker, new BuilderHelp(null, hint.drawing, hint.expires));
+        return hint.drawing;
+    }
+
     // The station kiln takes the drawing synchronously when the Builder requests its own firing.
     ConstructionProduction.Request takeBuilderFiring(UUID worker) {
         var hint = building.get(worker);
-        return hint != null && worker.equals(hint.partner) ? building.remove(worker).drawing : null;
+        return hint != null && worker.equals(hint.partner) ? takeHelp(worker, hint) : null;
     }
 
     private Job builderHelp(AbstractMechanicalGolemEntity worker, GolemWorkstation station, ServerLevel level,
@@ -140,10 +147,10 @@ public final class WorkshopCoordinator {
             if (!(member instanceof ArtisanGolemEntity builder)) continue;
             var hint = building.get(builder.workerId());
             if (hint == null || !worker.workerId().equals(hint.partner)) continue;
-            building.put(builder.workerId(), new BuilderHelp(null, hint.drawing, hint.expires));
-            if (!(level.getPlayerByUUID(hint.drawing.site().player()) instanceof net.minecraft.server.level.ServerPlayer owner)
+            var drawing = takeHelp(builder.workerId(), hint);
+            if (!(level.getPlayerByUUID(drawing.site().player()) instanceof net.minecraft.server.level.ServerPlayer owner)
                     || !Blueprints.access(owner, worker.getBlockPos(), true)) continue;
-            var quote = hint.drawing.quote(owner, builder, station);
+            var quote = drawing.quote(owner, builder, station);
             if (quote.maker() != worker) continue;
             var step = quote.step();
             var product = step.product().copyWithCount(1);

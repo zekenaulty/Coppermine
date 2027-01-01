@@ -84,8 +84,15 @@ final class ConstructionProduction {
         long count = first.getValue();
         String need = count + " × " + name(part) + " → drawer · ";
         var orders = book.orders(station);
-        String hold = waiting(part, pending, orders, drawer, station, level);
+        String hold = waiting(part, pending, orders);
         if (!hold.isEmpty()) return Quote.waitFor(part, count, need + hold);
+        boolean linked = station == drawer && WorkshopSupply.connected(level, drawer);
+        if (linked) {
+            var missing = java.util.Collections.nCopies(Math.toIntExact(count), Ingredient.of(part));
+            var source = WorkshopSupply.find(level, drawer, missing);
+            if (source != null)
+                return Quote.waitFor(part, count, (source.missing() == count ? "To drawer · " : need) + source.status());
+        }
 
         // Exclude protected stacks and finished parts owed elsewhere in this drawing from recipe search.
         var view = ProjectTableEntity.companionInputs(
@@ -178,8 +185,13 @@ final class ConstructionProduction {
         }
         var product = step.product().getItem();
         if (product != part) {
-            hold = waiting(product, pending, orders, drawer, station, level);
+            hold = waiting(product, pending, orders);
             if (!hold.isEmpty()) return Quote.waitFor(part, count, need + hold);
+            if (linked) {
+                var missing = view.missingIngredients(step.demand());
+                var source = WorkshopSupply.find(level, drawer, missing);
+                if (source != null) return Quote.waitFor(part, count, need + source.status());
+            }
         }
         var worker = step.kind() == WorkshopPlanner.Kind.SMELT ? builder : available.maker(step.producer());
         var payment = bind(view, step.inputs());
@@ -231,17 +243,12 @@ final class ConstructionProduction {
         return List.copyOf(exact);
     }
 
-    private static String waiting(Item item, Map<Item, Long> pending, List<WorkshopCoordinator.OrderView> orders,
-                                  ProjectTableEntity drawer, GolemWorkstation station, ServerLevel level) {
+    private static String waiting(Item item, Map<Item, Long> pending, List<WorkshopCoordinator.OrderView> orders) {
         if (pending.containsKey(item)) return "Waiting for paid " + name(item) + " · check drawer space";
         for (var order : orders) {
             if (!order.target().is(item) || order.keepStock() && order.stock() >= order.quantity()) continue;
             return (order.paused() ? "Resume or remove paused " : "Check existing ") + name(item)
                 + " order #" + order.id() + " · " + order.status();
-        }
-        if (station == drawer && WorkshopSupply.connected(level, drawer)) {
-            var source = WorkshopSupply.find(level, drawer, List.of(Ingredient.of(item)));
-            if (source != null) return source.status();
         }
         return "";
     }
