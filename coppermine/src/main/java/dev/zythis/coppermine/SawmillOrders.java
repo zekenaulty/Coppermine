@@ -18,6 +18,33 @@ final class SawmillOrders {
         };
     }
 
+    // A normal switch can involve many identical eight-item filters. Name the route once,
+    // and give an arm-by-arm comparison where an actual customization would be overwritten.
+    static String preview(WorkshopSetup before, WorkshopSetup target, boolean restore) {
+        var text = new StringBuilder(restore ? "Restore " : "Switch to ").append(target.job.product()).append(".");
+        var registry = before.level.registryAccess();
+        for (int i = 0; i < target.line.nodes.size(); i++) {
+            var node = target.line.nodes.get(i);
+            if (!restore && node.ready()) continue;
+            var original = before.line.nodes.get(i).target().faces();
+            boolean heading = false;
+            for (var face : node.target().faces()) {
+                var arm = face.arm();
+                var port = node.pipe().port(ConduitDomain.ITEM, arm);
+                if (!restore && WorkshopConnections.equivalent(port, face.settings())) continue;
+                var now = port.save(registry);
+                if (now.equals(face.settings().save(registry))) continue;
+                if (original.stream().noneMatch(old -> old.arm() == arm && now.equals(old.settings().save(registry)))) {
+                    text.append("\n").append(WorkshopActions.describe(node, arm));
+                } else if (!heading) {
+                    text.append("\n").append(node.target().purpose()).append(" · ").append(node.target().destination());
+                    heading = true;
+                }
+            }
+        }
+        return text.toString();
+    }
+
     static void append(ListTag out, int stage) {
         if (stage == 2) {
             add(out, "Keep the saw and the Depot behind it. Remove the crank. Fit four conduits and three barrels.");

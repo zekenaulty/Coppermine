@@ -4,6 +4,7 @@ import static dev.zythis.coppermine.SawmillJobs.filter;
 
 import com.simibubi.create.content.kinetics.saw.SawBlockEntity;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
+import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import dev.zythis.coppermine.SawmillCut.Stock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -66,6 +67,17 @@ record SawmillOrderGuide(String supply, String shortage, String fault) {
                     && stack.getCount() < stack.getMaxStackSize()) return true;
         }
         return false;
+    }
+
+    static boolean permits(SawBlockEntity saw, SawmillJobs.Order order) {
+        var filter = saw.getBehaviour(FilteringBehaviour.TYPE);
+        if (filter == null || order == null) return false;
+        if (filter.getFilter().isEmpty()) return true;
+        for (var stock : order.feed().stocks) {
+            if (!filter.test(new ItemStack(stock.stripped()))
+                    || order.boards() && !filter.test(new ItemStack(stock.boards()))) return false;
+        }
+        return true;
     }
 
     static String returnWait(ServerLevel level, BlockPos at) {

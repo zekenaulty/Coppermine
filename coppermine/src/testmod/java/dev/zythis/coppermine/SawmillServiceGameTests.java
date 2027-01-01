@@ -4,12 +4,14 @@ import com.simibubi.create.content.kinetics.saw.SawBlockEntity;
 import dev.zythis.coppermine.BuildingSession.Action;
 import dev.zythis.coppermine.SawmillStockGameTests.Yard;
 import dev.zythis.coppermine.WorkshopActions.Change;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.LockCode;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -21,6 +23,15 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class SawmillServiceGameTests {
+    private static CompoundTag status(Yard yard) {
+        var setup = yard.inspect();
+        var door = new BuildingSession.Door(BuildingSession.Kind.PLAQUE,
+            BlockPos.of(setup.site.record().getLong(BuildingPlaque.KEY)), yard.level.dimension().location().toString(), "");
+        var data = WorkshopService.open(yard.owner, setup, door, 0, null).getCompound("Service");
+        WorkshopService.dismiss(yard.owner);
+        return data;
+    }
+
     @GameTest(template = "works_lot", batch = "sawmill_build", timeoutTicks = 900)
     public static void upgradedBinsAndReservedBoards(GameTestHelper h) {
         var yard = new Yard(h);
@@ -34,7 +45,7 @@ public final class SawmillServiceGameTests {
             yard.commission();
             yard.choose("log_build");
             street.setLootTable(BuiltInLootTables.SIMPLE_DUNGEON);
-            h.assertTrue(WorkshopService.view(yard.inspect()).getString("Fault").contains("access")
+            h.assertTrue(status(yard).getString("Fault").contains("access")
                 && street.getLootTable() != null, "inspection unpacked loot");
             street.setLootTable(null);
             h.assertTrue(drawer.setReserveStacks(boards, 1), "drawer reserve");
@@ -47,7 +58,7 @@ public final class SawmillServiceGameTests {
             high.removeItem(0, 1);
             yard.arm();
             street.setItem(0, new ItemStack(Items.SPRUCE_LOG, 2));
-            var data = WorkshopService.view(yard.inspect());
+            var data = status(yard);
             h.assertTrue(data.getString("Supply").contains("Street 2") && data.getString("Supply").contains("Rear stock 1")
                 && data.getString("Supply").contains("available 0"), "inaccurate stock " + data.getString("Supply"));
         }).thenWaitUntil(() -> h.assertTrue(drawer.availableSupply(boards) == 12, "missing surplus"))
@@ -60,12 +71,12 @@ public final class SawmillServiceGameTests {
             var registry = yard.level.registryAccess();
             var before = rear.saveWithFullMetadata(registry);
             long version = rear.stock().revision();
-            var guide = WorkshopService.view(yard.inspect());
+            var guide = status(yard);
             h.assertTrue(guide.getString("Supply").contains("Rear stock 65") && guide.getString("Supply").contains("available 12")
                 && before.equals(rear.saveWithFullMetadata(registry)) && rear.stock().revision() == version, "fitted count or mutation");
             rear.applyComponents(DataComponentMap.EMPTY, DataComponentPatch.builder()
                 .set(DataComponents.LOCK, new LockCode("Owner only")).build());
-            guide = WorkshopService.view(yard.inspect());
+            guide = status(yard);
             h.assertTrue(guide.getString("Supply").isEmpty() && guide.getString("Fault").contains("access")
                 && !guide.getBoolean("Stocked") && rear.stock().revision() == version, "locked stock leaked");
         }).thenSucceed();
