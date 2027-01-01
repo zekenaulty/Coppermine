@@ -28,6 +28,17 @@ public final class WorkshopGuidance {
     }
 
     static String benefit(VillageBlueprint family, int stage, String branch) {
+        if (family == VillageBlueprint.PRESS_HOUSE) {
+            if (stage == 1) return "Turn the crank. Finish II for Precision Mechanisms.";
+            if (stage == 2) return "Water power runs batches. Workshop → Clockmaker after II.";
+            if (stage == 3) {
+                // A next-tier preview may still carry the current branch. Inspect the target drawing, never the world.
+                var drawing = WorkshopPlan.of(family, 3, "automatic").plan();
+                boolean table = drawing.cells().stream().anyMatch(cell -> cell.sample().is(ProjectTableContent.BLOCK.get()));
+                return table ? "Use barrels. The Project Table crafts conduits from Copper Sheets. Set up III, then use Service → Jobs."
+                    : "Use barrels for bulk jobs. Collect pressed sheets.";
+            }
+        }
         return switch (stage) {
             case 1 -> family == VillageBlueprint.WASH_HOUSE || family == VillageBlueprint.BLAST_HOUSE
                 ? "Crouch and hold Use on the crank to blow toward the Depot." : "Turn the hand crank to run the workshop.";
