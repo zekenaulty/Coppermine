@@ -330,6 +330,8 @@ public final class DirectMillGameTests {
         void useBuilder() {
             var drawer = WorkshopPlanningGameTests.table(h, new BlockPos(17, 2, 2));
             var worker = ArtisanGolemGameTests.artisan(h, drawer, Direction.NORTH);
+            // Choose a cold floor where the drawing shows a heater.
+            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.STONE_BRICKS));
             var job = ConstructionJob.assign(player, worker, drawer);
             h.assertTrue(job != null, "construction permission");
             var stock = new ItemStack(Items.STONE_BRICKS);
@@ -346,6 +348,7 @@ public final class DirectMillGameTests {
                 "stale permission spent on recovered sheet");
             var resumed = ConstructionJob.assign(player, worker, drawer);
             var restored = ConstructionJob.read(resumed.save());
+            player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
             for (int i = 0; i < count - 2; ++i) restored.advance(player, worker, drawer);
             h.assertTrue(floors() == count && drawer.physicalSupply(stock) == 0 && site().isEmpty(), "paid twice or finished early");
             var machine = level.getBlockState(WorkshopPlan.anchor(first, family)).getBlock().asItem();
