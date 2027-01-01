@@ -1,0 +1,287 @@
+{
+  "339a030e-a68d-4a6e-98e7-5630275ce390": {
+    "Branch": "automatic",
+    "Builder": [
+      -373939471,
+      -977651297,
+      -1207776912,
+      -995746748
+    ],
+    "BuildingId": [
+      865731342,
+      -1500689810,
+      -1729669584,
+      660398992
+    ],
+    "Commissioned": 0,
+    "Dimension": "minecraft:overworld",
+    "Drive": 12094628163525,
+    "Entrance": 12094628155332,
+    "Facing": "south",
+    "Family": "SAWMILL",
+    "Ground": 12644383969220,
+    "IndustrialOrigin": 10995116527556,
+    "LayoutVersion": 1,
+    "Max": 13194139815884,
+    "Min": 10995116527556,
+    "Plaque": 12644383965126,
+    "Stage": 3,
+    "Village": ""
+  },
+  "347399f1-9750-449d-a323-d1a39855e02a": {
+    "Branch": "automatic",
+    "Builder": [
+      -373939471,
+      -977651297,
+      -1207776912,
+      -995746748
+    ],
+    "BuildingId": [
+      879991281,
+      -1756347235,
+      -1557933661,
+      -1739202518
+    ],
+    "Commissioned": 0,
+    "Dimension": "minecraft:overworld",
+    "Drive": 12094628048839,
+    "Entrance": 12094628040644,
+    "Facing": "south",
+    "Family": "PRESS_HOUSE",
+    "Ground": 12644383854532,
+    "IndustrialOrigin": 10995116412868,
+    "LayoutVersion": 1,
+    "Max": 13194139701196,
+    "Min": 10995116412868,
+    "Plaque": 12644383850438,
+    "Stage": 3,
+    "Village": ""
+  },
+  "98730000-0000-4000-9000-000000000000": {
+    "Branch": "automatic",
+    "Builder": [
+      -373939471,
+      -977651297,
+      -1207776912,
+      -995746748
+    ],
+    "BuildingId": [
+      -1737293824,
+      16384,
+      -1879048192,
+      0
+    ],
+    "Commissioned": 0,
+    "Dimension": "minecraft:overworld",
+    "Drive": 8246337351623,
+    "Entrance": 8246337343428,
+    "Facing": "south",
+    "Family": "PRESS_HOUSE",
+    "Ground": 8796093157316,
+    "IndustrialOrigin": 7146825715652,
+    "LayoutVersion": 1,
+    "Max": 9345849003980,
+    "Min": 7146825715652,
+    "Stage": 3,
+    "Village": ""
+  },
+  "98730000-0000-4000-9000-000000000001": {
+    "Branch": "automatic",
+    "Builder": [
+      -373939471,
+      -977651297,
+      -1207776912,
+      -995746748
+    ],
+    "BuildingId": [
+      -1737293824,
+      16384,
+      -1879048192,
+      1
+    ],
+    "Commissioned": 0,
+    "Dimension": "minecraft:overworld",
+    "Drive": 8246337408966,
+    "Entrance": 8246337400772,
+    "Facing": "south",
+    "Family": "MIX_HOUSE",
+    "Ground": 8796093214660,
+    "IndustrialOrigin": 7146825772996,
+    "LayoutVersion": 1,
+    "Max": 9345849061324,
+    "Min": 7146825772996,
+    "Stage": 3,
+    "Village": ""
+  },
+  "98730000-0000-4000-9000-000000000002": {
+    "Branch": "automatic",
+    "Builder": [
+      -373939471,
+      -977651297,
+      -1207776912,
+      -995746748
+    ],
+    "BuildingId": [
+      -1737293824,
+      16384,
+      -1879048192,
+      2
+    ],
+    "Commissioned": 0,
+    "Dimension": "minecraft:overworld",
+    "Drive": 8246337466309,
+    "Entrance": 8246337458116,
+    "Facing": "south",
+    "Family": "SAWMILL",
+    "Ground": 8796093272004,
+    "IndustrialOrigin": 7146825830340,
+    "LayoutVersion": 1,
+    "Max": 9345849118668,
+    "Min": 7146825830340,
+    "Stage": 3,
+    "Village": ""
+  },
+  "98730000-0000-4000-9000-000000000003": {
+    "Branch": "automatic",
+    "Builder": [
+      -373939471,
+      -977651297,
+      -1207776912,
+      -995746748
+    ],
+    "BuildingId": [
+      -1737293824,
+      16384,
+      -1879048192,
+      3
+    ],
+    "Commissioned": 0,
+    "Dimension": "minecraft:overworld",
+    "Drive": 7696581709765,
+    "Entrance": 8246337515460,
+    "Facing": "south",
+    "Family": "WASH_HOUSE",
+    "Ground": 8796093329348,
+    "IndustrialOrigin": 7146825887684,
+    "LayoutVersion": 1,
+    "Max": 9345849176012,
+    "Min": 7146825887684,
+    "Stage": 3,
+    "Village": ""
+  },
+  "98730000-0000-4000-9000-000000000004": {
+    "Branch": "automatic",
+    "Builder": [
+      -373939471,
+      -977651297,
+      -1207776912,
+      -995746748
+    ],
+    "BuildingId": [
+      -1737293824,
+      16384,
+      -1879048192,
+      4
+    ],
+    "Commissioned": 0,
+    "Dimension": "minecraft:overworld",
+    "Drive": 7696581767109,
+    "Entrance": 8246337572804,
+    "Facing": "south",
+    "Family": "BLAST_HOUSE",
+    "Ground": 8796093386692,
+    "IndustrialOrigin": 7146825945028,
+    "LayoutVersion": 1,
+    "Max": 9345849233356,
+    "Min": 7146825945028,
+    "Stage": 3,
+    "Village": ""
+  },
+  "b413b11d-8fb5-4704-9a27-a0a8c1b637dc": {
+    "Branch": "automatic",
+    "Builder": [
+      -373939471,
+      -977651297,
+      -1207776912,
+      -995746748
+    ],
+    "BuildingId": [
+      -1273777891,
+      -1883945212,
+      -1708679000,
+      -1045022756
+    ],
+    "Commissioned": 0,
+    "Dimension": "minecraft:overworld",
+    "Drive": 11544872464325,
+    "Entrance": 12094628270020,
+    "Facing": "south",
+    "Family": "BLAST_HOUSE",
+    "Ground": 12644384083908,
+    "IndustrialOrigin": 10995116642244,
+    "LayoutVersion": 1,
+    "Max": 13194139930572,
+    "Min": 10995116642244,
+    "Plaque": 12644384079814,
+    "Stage": 3,
+    "Village": ""
+  },
+  "b4bfa014-22e5-454b-bd6e-63a9fe3bf599": {
+    "Branch": "automatic",
+    "Builder": [
+      -373939471,
+      -977651297,
+      -1207776912,
+      -995746748
+    ],
+    "BuildingId": [
+      -1262510060,
+      585450827,
+      -1116838999,
+      -29624935
+    ],
+    "Commissioned": 0,
+    "Dimension": "minecraft:overworld",
+    "Drive": 12094628106182,
+    "Entrance": 12094628097988,
+    "Facing": "south",
+    "Family": "MIX_HOUSE",
+    "Ground": 12644383911876,
+    "IndustrialOrigin": 10995116470212,
+    "LayoutVersion": 1,
+    "Max": 13194139758540,
+    "Min": 10995116470212,
+    "Plaque": 12644383907782,
+    "Stage": 3,
+    "Village": ""
+  },
+  "d461d1ca-76ae-473d-bb96-afe2f828ba56": {
+    "Branch": "automatic",
+    "Builder": [
+      -373939471,
+      -977651297,
+      -1207776912,
+      -995746748
+    ],
+    "BuildingId": [
+      -731786806,
+      1991132989,
+      -1147752478,
+      -131548586
+    ],
+    "Commissioned": 0,
+    "Dimension": "minecraft:overworld",
+    "Drive": 11544872406981,
+    "Entrance": 12094628212676,
+    "Facing": "south",
+    "Family": "WASH_HOUSE",
+    "Ground": 12644384026564,
+    "IndustrialOrigin": 10995116584900,
+    "LayoutVersion": 1,
+    "Max": 13194139873228,
+    "Min": 10995116584900,
+    "Plaque": 12644384022470,
+    "Stage": 3,
+    "Village": ""
+  }
+}

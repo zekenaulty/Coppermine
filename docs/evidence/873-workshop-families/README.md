@@ -1,0 +1,39 @@
+# Private workshop reuse · #873
+
+Directed checks on the five workshops added here. Milling House playthrough and compatibility controls remain in [#949](https://github.com/zekenaulty/Coppermine/issues/873#issuecomment-8266622445). The separate matrix in PrivateWorkshopGameTests exercises all six families including both mill paths.
+
+## Fixture
+
+McBotty connected one offline Survival client to a dedicated disposable server. The server ran a flat world with seed 8732612. The client used 1280×800 at GUI scale 2. Source registrations, learned flags, stock, filters, linked marker positions and physical assemblies are staged. Player actions opened the machine controls, switched from the automatic quote to linked markers, saved the named designs, spent ink and paper at the table, anchored each issued print on a fresh lot, and started and finished upgrades. Server checks, drive, processing, delivery, registration, billing and persistence are real. This does not measure a player's unaided discovery, harvesting time or continuous Survival progression.
+
+| Family | Private III | Copy IV | One actual batch per site per round |
+| --- | --- | --- | --- |
+| Pressing House | Arch | Press shop | 1 copper ingot → 1 copper sheet |
+| Mixing House | Birch | Mixing shop | 1 each sand, gravel, clay ball → 2 dirt |
+| Sawmill | Cedar | Timber yard | 1 oak log → 1 stripped oak log |
+| Wash House | Dune | Wash tower | 1 iron fine → 2 washed iron grain |
+| Blast House | Elm | Kiln house | 1 sand → 1 glass |
+
+Each source worked before capture. Each paid paper cost one paper and one ink sac and pinned revision 1. The copy's empty outlet and empty filter were observed before provisioning a new order. The five pairs then ran on their own drives. After a clean stop and fresh server process, the same ten registrations and barrel contents were still present. Both sites ran another batch. Only the five copies went through the upgrade UI. A third batch used the original production line at each site. The new annexes were inspected at Finish. The barrel measurements do not count specialist annex production.
+
+The copper on the Wash House weathered before capture. The new plot held at **1 left** on ordinary copper. Matching exposed copper completed it. Random ticks were stopped for the remaining staged checks to preserve this control. The early output sample for this pair includes a batch supplied before the final fitting. Both post-restart samples were taken after registration. At IV the guide first rejected my empty chamber. I corrected the staged tank payload. Its shaft read zero after the block data write, and the guide asked for power. Reseating the annex motor restored the shaft without changing any site data. The replay helper supplies the filled chamber at placement.
+
+## Read and replay
+
+Run `python3 verify.py` offline. The script checks the ten building IDs and their records, payments, revision, source and copy outputs and filters, cladding, paving and production deltas. `observations.json` contains only selected measurements from the synthetic world. `save-fam-*.json` contains only its workshop registry. Screens are grouped by zero-based table order.
+
+Use only new disposable McBotty directories named deepfamilies from the pack on the candidate. Never use a played world. The fixture helpers expect repository root as working directory, PYTHONPATH including tools/mcbotty and this evidence directory, and Q set to a private scratch directory containing parts.txt with an empty screens directory. Set A and S to runs/qa-client-deepfamilies and runs/qa-server-deepfamilies. Use offline player DeepFamily and loopback ports 25961 (game), 25962 (RCON), 25963 (bridge). Use the McBotty disposable launchers for the jar under test.
+
+1. With no world and a stopped server, run `python3 seedfam.py seed`. Start the server and client. Use the helper functions in qfamily.py in a Python shell. Run `join(); prepare(); yard(0,source); build(0,source); machine(0,source)`. Close the Overview. Disconnect and stop cleanly. With the synthetic player offline and server stopped run `python3 seedfam.py learn`.
+2. Start a new server, join, stand near 32 −59 58 and call `init_src()`. Wait until all five products arrive. For a deterministic replay freeze random ticks before staging and use exposed copper on the Wash House source only. Verify each by `observe(i,source,"original")`. Run `original(i)` and check the private row for each family in table order. Then `fresh(i)` and `finish_pair(i)`. For the exposed copper case use `staged_pair(3)`, inspect the one remaining mismatch and fit exposed copper at 46 −60 75. Wait until each site has processed one batch. Use `all_pairs("paired")`, `verify_metal("paired")` and flush the save. Stop the server cleanly.
+3. Start a fresh process. Join and stand near 39 −59 58. Check the ten sites with `all_pairs("boot")` and `verify_metal("boot")`. Run `sample("restart")`. Then for each copy run `upgrade(i)` and check its Overview. Finally `sample("up")` and `verify_metal("up")`. After each flush read the Workshops compound with McBotty world_files. Stop both fixtures cleanly.
+4. `parts.txt` comes from the separate PrivateFixtureExport helper in this folder. It emits drawing parts and drive offsets from the actual catalog for the five south-facing III and IV sites. To regenerate, include only that helper in a disposable test checkout and select fixture_export. Keep lines beginning FPART or FDRIVE after removing the log prefix. The helper is excluded from the implementation and CI counts.
+
+The Survival walkthrough covers Tier III → IV, south-facing. All valid I–V identities, denied actions, changed revisions, utility cases and registration reload are exercised by directed GameTests. Independent human discovery and separate manual runs of every orientation, part substitution and tier are outside these measurements.
+
+## Tested builds and controls
+
+- Implementation head `1031e7de8392be46273c0f0519706ff39fb3ce7e` on `c112849b0a265f8404151c2b4c3a2cebf32bd3b1`. Tree `91154ab57c484d4c988664518c857731ca7afee0`. The evidence branch contains no implementation changes.
+- Directed client through the first process restart and upgrades used local Coppermine 0.41.0 jar SHA-256 `36eb1d5c714e3bd4fdb80fd50592e6ad9e9652517d7749fa2280151ef1c44a23` during development on #953. The wider checks exposed a dirt facade being accepted as a structural floor. The fix keeps mill compatibility and applies authored cover rules to the five added families. An oversized shelf description now has a hover tip. The starter Wash House checks the dimension at the table too.
+- Local jar on the refreshed head above has SHA-256 `96699e4f87c5705e44a9ba25dca8b9fdcf2fa5e20eb46d19dd7179388081f840`. Restart the same disposable server and client with this jar after step 3. Check `all_pairs("refresh")` and `verify_metal("refresh")`. At each Tier IV site call `revise(i)` to reuse its original name with an automatic outline. Flush and compare the ten registrations again. This step uses no ink or paper.
+- `matrix.txt` and `focus.txt` are selected local GameTest output on this head. Reproduce in a separate disposable checkout with `bash gradlew --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -PcopperTests --console=plain compileJava runGameTestServer -PgameTests=personal_mills,construction_workshops,building_plaques,construction_golem,workshop_storage,workshop_shafts,workshop_drives,workshop_tiers,mill_upgrade,mill_routes,independent_projects,mill_recovery,converted_mill,adjacentPersonalMills,construction_blueprints,starter_workshops,workshop_basin,workshop_directory,workshop_upgrades,workshop_turns,direct_workshops,private_workshops`. The existing wrong-cover regression and new 32-case batch went green together before this wider run. The only additions to CI are the 32 private workshop cases.
