@@ -1,0 +1,127 @@
+{"cmd": "mouse", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 213.0, "y": 102.0}, "step": "world"}
+{"cmd": "mouse", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 213.0, "y": 86.0}, "step": "world"}
+{"cmd": "mouse", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 213.0, "y": 86.0}, "step": "world"}
+{"cmd": "mouse", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 214.0, "y": 12.0}, "step": "world"}
+{"cmd": "raw-key", "game_time_before": null, "request": {"action": "down", "key": "key.keyboard.left.alt"}, "step": "world"}
+{"cmd": "mouse", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 133.0, "y": 45.0}, "step": "world"}
+{"cmd": "raw-key", "game_time_before": null, "request": {"action": "up", "key": "key.keyboard.left.alt"}, "step": "world"}
+{"cmd": "mouse", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 212.0, "y": 86.0}, "step": "world"}
+{"cmd": "mouse", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 134.0, "y": 224.0}, "step": "world"}
+{"cmd": "mouse", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 133.0, "y": 148.0}, "step": "world"}
+{"cmd": "frame", "game_time_before": 179, "image": "spawn.png", "step": "spawn"}
+{"cmd": "command", "game_time_before": 182, "request": {"command": "gamerule sendCommandFeedback false"}, "step": "setup"}
+{"cmd": "command", "game_time_before": 186, "request": {"command": "time set noon"}, "step": "setup"}
+{"cmd": "command", "game_time_before": 190, "request": {"command": "gamerule doDaylightCycle false"}, "step": "setup"}
+{"cmd": "command", "game_time_before": 193, "request": {"command": "difficulty peaceful"}, "step": "setup"}
+{"cmd": "command", "game_time_before": 197, "request": {"command": "gamemode survival"}, "step": "setup"}
+{"cmd": "command", "game_time_before": 200, "request": {"command": "fill -8 79 -6 15 79 3 minecraft:stone_bricks"}, "step": "setup"}
+{"cmd": "command", "game_time_before": 203, "request": {"command": "tp @s 3.5 80 0.5"}, "step": "setup"}
+{"cmd": "command", "game_time_before": 207, "request": {"command": "fill -2 79 -11 9 79 -6 stone_bricks"}, "step": "setup"}
+{"cmd": "command", "game_time_before": 211, "request": {"command": "tp @s 4.5 80 -9.5"}, "step": "setup"}
+{"cmd": "command", "game_time_before": 214, "request": {"command": "dispatch971five"}, "step": "setup"}
+{"cmd": "command", "game_time_before": 319, "request": {"command": "dispatch971read"}, "step": "setup"}
+{"cmd": "key", "game_time_before": 321, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.9"}, "step": "key"}
+{"cmd": "command", "game_time_before": 332, "request": {"command": "tp @s 4.5 80 -9.5 -180.0 2.8040829951223825"}, "step": "setup"}
+{"cmd": "key", "game_time_before": 350, "request": {"action": "click", "exact": false, "mapping": "key.use"}, "step": "key"}
+{"cmd": "mouse", "game_time_before": 361, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 386, "image": "fiveManage.png", "step": "fiveManage"}
+{"cmd": "mouse", "game_time_before": 395, "request": {"action": "click", "button": 0, "x": 307.5, "y": 44.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 415, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 440, "image": "finalFirst.png", "step": "finalFirst"}
+{"cmd": "mouse", "game_time_before": 448, "request": {"action": "click", "button": 0, "x": 250.0, "y": 67.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 471, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 492, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 514, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 535, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 557, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 578, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 599, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 624, "image": "finalLocked.png", "step": "finalLocked"}
+{"cmd": "mouse", "game_time_before": 632, "request": {"action": "click", "button": 0, "x": 176.0, "y": 67.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 655, "request": {"action": "click", "button": 0, "x": 288.5, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 675, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 700, "image": "pasted1.png", "step": "pasted1"}
+{"cmd": "mouse", "game_time_before": 709, "request": {"action": "click", "button": 0, "x": 288.5, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 730, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 756, "image": "pasted2.png", "step": "pasted2"}
+{"cmd": "mouse", "game_time_before": 765, "request": {"action": "click", "button": 0, "x": 288.5, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 785, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 810, "image": "pasted3.png", "step": "pasted3"}
+{"cmd": "mouse", "game_time_before": 817, "request": {"action": "click", "button": 0, "x": 288.5, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 837, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 862, "image": "pasted4.png", "step": "pasted4"}
+{"cmd": "mouse", "game_time_before": 873, "request": {"action": "click", "button": 0, "x": 288.5, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 894, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 919, "image": "pasted5.png", "step": "pasted5"}
+{"cmd": "mouse", "game_time_before": 925, "request": {"action": "click", "button": 0, "x": 288.5, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 947, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 971, "image": "pasted6.png", "step": "pasted6"}
+{"cmd": "mouse", "game_time_before": 978, "request": {"action": "click", "button": 0, "x": 288.5, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 999, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 1022, "image": "pasted7.png", "step": "pasted7"}
+{"cmd": "mouse", "game_time_before": 1028, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 1053, "image": "finalSet.png", "step": "finalSet"}
+{"cmd": "raw-key", "game_time_before": 1061, "request": {"action": "click", "key": "key.keyboard.escape"}, "step": "back"}
+{"cmd": "command", "game_time_before": 1076, "request": {"command": "item replace block 6 80 -14 container.0 with copper_ingot 4"}, "step": "setup"}
+{"cmd": "key", "game_time_before": 1089, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.9"}, "step": "key"}
+{"cmd": "command", "game_time_before": 1100, "request": {"command": "tp @s 4.5 80 -9.5 -180.0 2.8040829951223825"}, "step": "setup"}
+{"cmd": "key", "game_time_before": 1118, "request": {"action": "click", "exact": false, "mapping": "key.use"}, "step": "key"}
+{"cmd": "mouse", "game_time_before": 1129, "request": {"action": "click", "button": 0, "x": 307.5, "y": 44.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 1150, "request": {"action": "click", "button": 0, "x": 250.0, "y": 67.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 1170, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 1192, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 1214, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 1235, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 1261, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 1284, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 1308, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 1334, "image": "retryChoice0.png", "step": "retryChoice0"}
+{"cmd": "mouse", "game_time_before": 1349, "request": {"action": "click", "button": 0, "x": 349.0, "y": 90.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 1368, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 1395, "image": "retryChoice1.png", "step": "retryChoice1"}
+{"cmd": "command", "game_time_before": 1410, "request": {"command": "dispatch971read"}, "step": "setup"}
+{"cmd": "mouse", "game_time_before": 1419, "request": {"action": "click", "button": 0, "x": 288.5, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 1439, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 1465, "image": "retryWait.png", "step": "retryWait"}
+{"cmd": "command", "game_time_before": 1474, "request": {"command": "dispatch971read"}, "step": "setup"}
+{"cmd": "mouse", "game_time_before": 2120, "request": {"action": "click", "button": 0, "x": 198.5, "y": 217.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2141, "request": {"action": "click", "button": 0, "x": 250.0, "y": 67.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2165, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2188, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2211, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2231, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2254, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2275, "request": {"action": "click", "button": 0, "x": 189.0, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2295, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 2320, "image": "retryAfreshJob.png", "step": "retryAfreshJob"}
+{"cmd": "mouse", "game_time_before": 2328, "request": {"action": "click", "button": 0, "x": 288.5, "y": 190.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2348, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 2372, "image": "retryAfreshReview0.png", "step": "retryAfreshReview0"}
+{"cmd": "mouse", "game_time_before": 2381, "request": {"action": "click", "button": 0, "x": 349.0, "y": 90.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2400, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 2424, "image": "retryAfreshReview1.png", "step": "retryAfreshReview1"}
+{"cmd": "mouse", "game_time_before": 2431, "request": {"action": "click", "button": 0, "x": 349.0, "y": 90.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2452, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 2477, "image": "retryAfreshReview2.png", "step": "retryAfreshReview2"}
+{"cmd": "mouse", "game_time_before": 2484, "request": {"action": "click", "button": 0, "x": 349.0, "y": 90.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2505, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 2529, "image": "retryAfreshReview3.png", "step": "retryAfreshReview3"}
+{"cmd": "mouse", "game_time_before": 2535, "request": {"action": "click", "button": 0, "x": 349.0, "y": 90.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2556, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 2579, "image": "retryAfreshReview4.png", "step": "retryAfreshReview4"}
+{"cmd": "mouse", "game_time_before": 2587, "request": {"action": "click", "button": 0, "x": 292.0, "y": 217.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2608, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 2633, "image": "retryAfreshReviewDone.png", "step": "retryAfreshReviewDone"}
+{"cmd": "mouse", "game_time_before": 2639, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 2664, "image": "retryActive0.png", "step": "retryActive0"}
+{"cmd": "mouse", "game_time_before": 2672, "request": {"action": "click", "button": 0, "x": 349.0, "y": 90.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2693, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 2718, "image": "retryActive1.png", "step": "retryActive1"}
+{"cmd": "mouse", "game_time_before": 2726, "request": {"action": "click", "button": 0, "x": 349.0, "y": 90.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2747, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 2770, "image": "retryActive2.png", "step": "retryActive2"}
+{"cmd": "mouse", "game_time_before": 2777, "request": {"action": "click", "button": 0, "x": 349.0, "y": 90.0}, "step": "button"}
+{"cmd": "mouse", "game_time_before": 2798, "request": {"action": "move", "button": 0, "x": 8.0, "y": 212.0}, "step": "pointer"}
+{"cmd": "frame", "game_time_before": 2824, "image": "retryActive3.png", "step": "retryActive3"}
+{"cmd": "raw-key", "game_time_before": 2830, "request": {"action": "click", "key": "key.keyboard.escape"}, "step": "back"}
+{"cmd": "command", "game_time_before": 2844, "request": {"command": "dispatch971read"}, "step": "setup"}
