@@ -97,7 +97,7 @@ For interval I the first eligible inlet pull is P = I − floorMod(G + packed in
 | Default, 64 every 20 ticks | 17 / 19 / 21 | 37 / 39 / 41 | 0 + 0 | 9 + 12 | 545 |
 | Fastest, 64 every 5 ticks | 2 / 4 / 6 | 7 / 9 / 11 | 0 + 0 | 9 + 12 | 530 |
 
-Both lost the race. Both supplied two sale lots against zero, with 1,000 mB water left. The other controls finished at 38 ticks for direct Chamber input, 137 for the top barrel without catches and 127 for a hopper feeding the barrel. The old inline hopper socket now carries the inlet conduit, so the independent real hopper feeds from the rear. Its lock check includes one pile in the hopper and two in the barrel.
+Both lost the race. Both supplied two sale lots against zero, with 1,000 mB water left. An earlier local fastest run landed on P = 1. The inlet pulled at 1 and 6, the charge moved at 3 and 8, and collection happened at 5 and 10. The reference saw nine iron and zero copper at tick five. An empty barrel at tick five would be the wrong invariant. The other controls finished at 38 ticks for direct Chamber input, 137 for the top barrel without catches and 127 for a hopper feeding the barrel. The old inline hopper socket now carries the inlet conduit, so the independent real hopper feeds from the rear. Its lock check includes one pile in the hopper and two in the barrel.
 
 The repeated 3 + 4 orders used external supply with a gold sentinel and a receiver with 26 stacks of stone and one iron ingot. The line added 18 iron and held all 24 copper inside until a stone slot was cleared. After another 41 ticks the receiver held 19 iron and 24 copper. The sentinel remained, no charge remained and one charcoal supplied 1,171 burn ticks through the observation.
 
