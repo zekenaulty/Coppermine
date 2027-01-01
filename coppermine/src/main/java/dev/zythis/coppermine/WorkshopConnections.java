@@ -13,6 +13,8 @@ import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -35,7 +37,9 @@ final class WorkshopConnections {
     private final Map<ConduitObservation.Endpoint, ConduitPort> settings = new HashMap<>();
     private final CompoundTag staged, learned;
     final CompoundTag shape = new CompoundTag();
-    final CompoundTag snapshot = new CompoundTag();
+    // Plan learning is a set of installed addresses. A service offer also binds
+    // their order because the client's paste and repair requests carry row indices.
+    final ListTag snapshot = new ListTag();
     String fault = "";
     boolean busy;
 
@@ -49,7 +53,7 @@ final class WorkshopConnections {
             return;
         }
         for (var target : targets) {
-            if (target.key().isBlank() || snapshot.contains(target.key()) || byPos.containsKey(target.pos())
+            if (target.key().isBlank() || shape.contains(target.key()) || byPos.containsKey(target.pos())
                     || !lot.bounds().isInside(target.pos())) {
                 fault = "Check the workshop drawing for overlapping connections.";
                 return;
@@ -69,7 +73,13 @@ final class WorkshopConnections {
             var node = inspect(lot, target, ends);
             nodes.add(node);
             byPos.put(target.pos(), node);
-            snapshot.put(target.key(), node.actual());
+            var row = new CompoundTag();
+            row.putString("Key", target.key());
+            row.put("Settings", node.actual());
+            var order = new ListTag();
+            for (var face : target.faces()) order.add(StringTag.valueOf(face.key()));
+            row.put("Order", order);
+            snapshot.add(row);
             if (node.missing() && fault.isEmpty()) fault = node.fault();
         }
         if (fault.isEmpty()) fault = routes();
@@ -108,14 +118,15 @@ final class WorkshopConnections {
             }
             if (seen.add(arm)) for (var other : pipe.routes(ITEM, arm)) {
                 if (other.active() && target.faces().stream().noneMatch(f -> f.matches(arm, other))) {
-                    problem = "Check the " + arm.getName() + " arm and its other rules. Separate the extra "
-                        + other.target.getName() + " rule " + (other.rule + 1) + " in Configure block (Faces)";
+                    problem = "Check the " + arm.getName() + " arm and its other rules. Move or disable the extra "
+                        + other.target.getName() + " face, rule " + (other.rule + 1) + " in Configure block (Faces)";
                 }
             }
             var port = face.read(pipe);
             if (expected.active() && !compatible(level, at, face))
-                problem = "Check " + arm.getName() + " neighbor at " + at.toShortString() + " · "
-                    + face.target().getName() + " rule " + (face.rule() + 1) + " in Configure block (Faces)";
+                problem = "Check the " + arm.getName() + " neighbor at " + at.toShortString() + ". Its "
+                    + face.target().getName() + " face, rule " + (face.rule() + 1) + " needs "
+                    + (expected.extract ? "a working output" : "a compatible input") + ". Check the machine sides";
             var now = port.save(level.registryAccess());
             actual.put(face.key(), now);
             if (!equivalent(port, expected)) correct = false;

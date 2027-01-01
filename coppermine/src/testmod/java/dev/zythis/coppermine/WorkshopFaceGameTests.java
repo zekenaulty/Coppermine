@@ -1,11 +1,13 @@
 package dev.zythis.coppermine;
 
+import static dev.zythis.coppermine.BuildingSession.Action.*;
 import static dev.zythis.coppermine.ConduitDomain.ITEM;
 import static dev.zythis.coppermine.WorkshopRoutes.*;
 import static net.minecraft.core.Direction.*;
 
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -15,6 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -88,6 +91,12 @@ public final class WorkshopFaceGameTests {
         var line = l.read();
         h.assertTrue(line.fault.isEmpty(), line.fault);
         h.assertTrue(line.sources.contains(new ConduitObservation.Endpoint(l.at, DOWN, DOWN, 0, 6)), "lost kiln outlet");
+        var guide = WorkshopActions.describeRoute(line.nodes.getFirst(), null);
+        h.assertTrue(guide.contains("down arm") && guide.contains(l.at.below().toShortString())
+            && guide.contains("up face, rule 1 · send lime #6") && guide.contains("down face, rule 1 · take pink #7")
+            && guide.contains("Finished metal barrel"), "ambiguous kiln directions " + guide);
+        var shape = line.shape.getCompound("kiln");
+        h.assertTrue(shape.getBoolean("down") && shape.getBoolean("down.down.0"), "legacy or remote key lost");
         line.write(line.nodes.getFirst(), null, false, true, l.state);
         h.assertTrue(l.read().configured(), "incomplete configuration");
         h.succeed();
@@ -113,7 +122,24 @@ public final class WorkshopFaceGameTests {
         h.assertTrue(line.fault.isEmpty(), line.fault);
         h.assertTrue(line.sources.contains(new ConduitObservation.Endpoint(l.at, DOWN, DOWN, 1, 7)), "lost rule 2");
         line.write(line.nodes.getFirst(), null, false, true, l.state);
-        h.assertTrue(l.read(l.collect(), l.store(), second, other).configured(), "second rule lost");
+        var registry = l.level.registryAccess();
+        l.pipe.loadWithComponents(l.pipe.saveWithoutMetadata(registry), registry);
+        l.pipe.portsChanged();
+        var live = l.read(l.collect(), l.store(), second, other);
+        h.assertTrue(live.configured(), "second rule lost");
+        var swapped = l.read(second, l.store(), l.collect(), other);
+        h.assertTrue(swapped.shape.equals(live.shape) && !swapped.snapshot.equals(live.snapshot),
+            "a different repair index reused the old confirmation");
+        var first = l.collect().read(l.pipe);
+        first.speed = 6;
+        var sibling = first.save(registry);
+        var changed = second.read(l.pipe);
+        changed.extractChannel = 6;
+        live = l.read(l.collect(), l.store(), second, other);
+        h.assertFalse(live.configured(), "first rule hid second channel");
+        live.write(live.nodes.getFirst(), second, false, false, l.state);
+        h.assertTrue(changed.extractChannel == 7 && first.save(registry).equals(sibling)
+            && l.read(l.collect(), l.store(), second, other).configured(), "repair crossed rule boundary");
         h.succeed();
     }
 
@@ -127,7 +153,7 @@ public final class WorkshopFaceGameTests {
         var handler = l.level.getCapability(Capabilities.ItemHandler.BLOCK, l.at.below(), UP);
         h.assertTrue(handler != null, "missing positive control");
         var wrong = route(DOWN, UP, 0, true, 6, Items.IRON_INGOT);
-        h.assertTrue(l.read(wrong, l.store()).fault.contains("up rule 1"), "Take from a non-null intake");
+        h.assertTrue(l.read(wrong, l.store()).fault.contains("up face, rule 1"), "Take from a non-null intake");
         l.kiln.configure(MachineItemSides.Face.TOP, MachineItemSides.Mode.FUEL);
         h.assertTrue(l.level.getCapability(Capabilities.ItemHandler.BLOCK, l.at.below(), UP) != null
             && !l.read().fault.isEmpty(), "raw iron offered to fuel bay");
@@ -212,7 +238,7 @@ public final class WorkshopFaceGameTests {
         l.pipe.loadWithComponents(l.pipe.saveWithoutMetadata(registry), registry);
         l.pipe.portsChanged();
         h.assertTrue(l.read().configured(), "remote face lost across block entity reload");
-        var id = java.util.UUID.randomUUID();
+        var id = UUID.randomUUID();
         var ticket = new CompoundTag();
         ticket.putUUID(WorkshopTrial.KEY, id);
         ticket.putString(WorkshopShipment.JOB, job.key());
@@ -237,5 +263,119 @@ public final class WorkshopFaceGameTests {
                 && l.kiln.countItem(Items.IRON_INGOT) == 0 && l.stock.isEmpty(), "uncredited or misdirected " + waiting);
             WorkshopShipment.stop(l.level, id);
         }).thenSucceed();
+    }
+
+    // Keep the real press, selector checks and installed jobs. Split the ordinary
+    // stock rule in the test drawing only so one arm services two barrel faces.
+    private static Job splitStock(Job job) {
+        var targets = new java.util.ArrayList<>(job.targets());
+        var stock = targets.getFirst();
+        var face = stock.faces().getFirst();
+        var both = face.settings();
+        var take = PressingHouseJobs.face(face.arm(), both.extractChannel,
+            List.of(both.extractFilter.items[0]), 0, List.of());
+        var send = PressingHouseJobs.face(face.arm(), 0, List.of(), both.insertChannel,
+            List.of(both.insertFilter.items[0]));
+        targets.set(0, new Target(stock.key(), stock.pos(), stock.purpose(), stock.destination(),
+            List.of(take, new Face(face.arm(), DOWN, 1, send.settings()))));
+        return new Job(job.key(), job.product(), targets, job.work());
+    }
+
+    private record Lesson(DirectMillGameTests.Build build, WorkshopSetup.Site site) {
+        WorkshopSetup read() { return WorkshopSetup.read(build.level, site, null); }
+
+        WorkshopActions.Result click(BuildingSession.Action action, int index, boolean confirmed) {
+            return WorkshopActions.run(build.player, read(), new WorkshopActions.Change(action, index), confirmed);
+        }
+
+        ItemStack sheet() {
+            return build.player.getInventory().items.stream().filter(i -> WorkshopCommission.current(build.player, i, site))
+                .findFirst().orElse(ItemStack.EMPTY);
+        }
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 460)
+    public static void splitStockLessonReissueJobRepairAndRestore(GameTestHelper h) {
+        var b = new DirectMillGameTests.Build(h, VillageBlueprint.PRESS_HOUSE, 2);
+        var base = b.tier(2);
+        b.install(b.first, base);
+        h.runAfterDelay(30, () -> checkLesson(h, b, base));
+    }
+
+    private static void checkLesson(GameTestHelper h, DirectMillGameTests.Build b, WorkshopPlan base) {
+        var source = new Source((level, lot, stage) -> PressingHouseJobs.jobs(level, lot, stage).stream()
+            .limit(2).map(WorkshopFaceGameTests::splitStock).toList());
+        var plan = new WorkshopPlan(base.family(), base.stage(), base.branch(), base.plan(), base.proofs(), false, source);
+        var lesson = new Lesson(b, new WorkshopSetup.Site(UUID.randomUUID(), b.first, plan, new CompoundTag(), UUID.randomUUID()));
+        var setup = lesson.read();
+        h.assertTrue(setup.unsafe().isEmpty(), setup.unsafe());
+        var pipe = setup.line.nodes.getFirst().pipe();
+        pipe.setFacade(Blocks.STONE_BRICKS.defaultBlockState());
+        var registry = b.level.registryAccess();
+        WorkshopCommission.supply(b.player, setup, false);
+        h.assertFalse(lesson.sheet().isEmpty(), "no plan");
+        h.assertTrue(lesson.click(RESTORE, 0, false).preview() == null && lesson.click(JOB, 1, false).preview() == null,
+            "bulk setup before lesson");
+        var paste = lesson.click(PASTE, 0, false);
+        var stock = lesson.read().line.nodes.getFirst();
+        h.assertTrue(stock.ready() && pipe.routes(ITEM, NORTH).size() == 2
+            && pipe.routes(ITEM, NORTH).stream().noneMatch(ConduitPort::active), "first paste " + paste.note());
+        h.assertTrue(lesson.click(PASTE, 0, false).note().contains("already"), "repeated staged paste");
+        var lost = lesson.sheet().copy();
+        lesson.sheet().setCount(0);
+        pipe.loadWithComponents(pipe.saveWithoutMetadata(registry), registry);
+        pipe.portsChanged();
+        lesson.click(REISSUE, 0, false);
+        h.assertTrue(!lesson.sheet().isEmpty() && !WorkshopCommission.current(b.player, lost, lesson.site)
+            && lesson.read().line.nodes.getFirst().ready(), "lost progress or retained old authority");
+        for (int i = 1; i < setup.line.nodes.size(); i++) lesson.click(PASTE, i, false);
+        h.assertTrue(lesson.read().trained() && lesson.read().ready() && lesson.sheet().isEmpty(), "could not file");
+        var take = pipe.port(ITEM, NORTH);
+        var send = pipe.rule(ITEM, NORTH, DOWN, 1);
+        h.assertTrue(take.extract && send.insert && take.extractFilter.items[0].is(Items.COPPER_INGOT), "not armed together");
+        var preview = lesson.click(JOB, 1, false);
+        h.assertTrue(preview.preview() != null && preview.note().contains("down face, rule 2")
+            && take.extractFilter.items[0].is(Items.COPPER_INGOT), "unbound switch " + preview.note());
+        lesson.click(JOB, 1, true);
+        h.assertTrue(lesson.read().ready() && take.extractFilter.items[0].is(Items.GOLD_INGOT)
+            && send.insertFilter.items[0].is(com.simibubi.create.AllItems.GOLDEN_SHEET.get()), "wrong stock after switch");
+        take.speed = 6;
+        send.insertChannel = 8;
+        pipe.portsChanged();
+        var repair = lesson.click(REPAIR, 1, false);
+        h.assertTrue(repair.preview() != null && repair.note().contains("down face, rule 2")
+            && !repair.note().contains("south face, rule 1") && send.insertChannel == 8, "wrong repair preview " + repair.note());
+        b.player.setGameMode(GameType.SPECTATOR);
+        h.assertTrue(lesson.click(REPAIR, 1, true).note().contains("permission") && send.insertChannel == 8,
+            "a changed permission allowed the repair");
+        b.player.setGameMode(GameType.SURVIVAL);
+        var extra = pipe.rule(ITEM, NORTH, DOWN, 2);
+        extra.extract = true;
+        extra.extractChannel = 15;
+        pipe.portsChanged();
+        var other = extra.save(registry);
+        h.assertTrue(lesson.click(REPAIR, 1, false).note().contains("other rules") && send.insertChannel == 8
+            && other.equals(extra.save(registry)), "adopted an unowned route");
+        extra.extract = false;
+        extra.priority = 18;
+        pipe.portsChanged();
+        h.assertTrue(lesson.click(REPAIR, 1, false).preview() != null, "missing fresh preview");
+        lesson.click(REPAIR, 1, true);
+        h.assertTrue(lesson.read().ready() && take.speed == 6 && send.insertChannel == 1, "sibling repair");
+        send.insertChannel = 8;
+        pipe.portsChanged();
+        h.assertTrue(lesson.click(PASTE, 0, false).preview() != null, "custom overwrite without warning");
+        lesson.click(PASTE, 0, true);
+        h.assertTrue(lesson.read().ready() && take.speed == 6, "whole paste changed a working sibling");
+        var restore = lesson.click(RESTORE, 0, false);
+        h.assertTrue(restore.preview() != null && take.speed == 6 && restore.note().contains("down face, rule 2"),
+            "restore applied before preview");
+        lesson.click(RESTORE, 0, true);
+        h.assertTrue(lesson.read().ready() && take.speed != 6 && send.insert && extra.priority == 18
+            && pipe.facade() != null, "restore did not respect the covered connection");
+        var store = b.barrel(b.first, 2, 1);
+        store.setItem(0, new ItemStack(Items.GOLD_INGOT));
+        h.succeedWhen(() -> h.assertTrue(store.countItem(com.simibubi.create.AllItems.GOLDEN_SHEET.get()) == 1
+            && store.countItem(Items.GOLD_INGOT) == 0, "refitted second rule did not deliver"));
     }
 }

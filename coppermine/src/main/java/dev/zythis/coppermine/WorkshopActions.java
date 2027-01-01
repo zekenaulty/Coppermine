@@ -46,7 +46,8 @@ final class WorkshopActions {
                 String recipe = setup.trained() ? "" : setup.order.change;
                 if (!recipe.isEmpty() && setup.site.plan().family() == VillageBlueprint.MIX_HOUSE)
                     recipe = "On the last paste · " + recipe;
-                return new Result(describeRoute(node, selected.face) + (recipe.isEmpty() ? "" : " " + recipe), change);
+                return new Result(describeRoute(node, selected.face, change.action == PASTE)
+                    + (recipe.isEmpty() ? "" : " " + recipe), change);
             }
             nodeWrite(player, setup, selected);
         } else if (change.action == JOB || change.action == RESTORE) {
@@ -82,7 +83,9 @@ final class WorkshopActions {
 
     private static void nodeWrite(ServerPlayer player, WorkshopSetup setup, Selection selected) {
         if (setup.trained()) {
-            setup.line.write(selected.node, selected.face, false, false, setup.state);
+            // A conduit paste fixes only its outstanding routes. Only an explicit single
+            // repair or restore can reset a working customization.
+            setup.line.write(selected.node, selected.face, false, selected.face == null, setup.state);
             setup.remember();
             return;
         }
@@ -105,7 +108,7 @@ final class WorkshopActions {
         var text = new StringBuilder(restore ? "Restore defaults for " : "Switch to ").append(target.job.product()).append(". ");
         if (!target.order.change.isEmpty()) text.append(target.order.change).append(" ");
         for (var node : target.line.nodes)
-            if (restore || !node.ready()) text.append(describeRoute(node, null)).append(" ");
+            if (restore || !node.ready()) text.append("\n").append(describeRoute(node, null, !restore));
         return text.toString().strip();
     }
 
@@ -115,40 +118,44 @@ final class WorkshopActions {
     }
 
     static String describeRoute(Node node, Face single) {
+        return describeRoute(node, single, false);
+    }
+
+    private static String describeRoute(Node node, Face single, boolean preserve) {
         boolean mixer = node.target().key().startsWith("mix.") || node.target().key().startsWith("saw.");
-        var text = new StringBuilder(node.target().purpose()).append(" · ");
+        var text = new StringBuilder(node.target().purpose()).append(" → ").append(node.target().destination());
+        var pipe = node.pipe();
+        Direction previous = null;
         for (var face : node.target().faces()) {
             if (single != null && face != single) continue;
-            text.append(face.arm().getName()).append(" arm → ")
-                .append(face.target().getName()).append(" face, rule ").append(face.rule() + 1).append(" · ");
-            if (node.pipe() != null) {
-                var current = face.read(node.pipe());
-                if (!current.save(node.pipe().getLevel().registryAccess()).equals(face.settings().save(node.pipe().getLevel().registryAccess())))
-                    text.append(mixer ? "now " : "custom ").append(settings(current, mixer)).append(" → ");
+            if (previous != face.arm()) {
+                previous = face.arm();
+                var at = node.target().pos().relative(face.arm());
+                text.append("\n").append(face.arm().getName()).append(" arm → ");
+                if (!node.missing() && pipe != null && pipe.getLevel().hasChunkAt(at))
+                    text.append(pipe.getLevel().getBlockState(at).getBlock().getName().getString()).append(" ");
+                text.append(at.toShortString());
             }
-            text.append(settings(face.settings(), mixer)).append(". ");
+            text.append("\n").append(face.target().getName()).append(" face, rule ").append(face.rule() + 1).append(" · ");
+            if (pipe != null) {
+                var current = face.read(pipe);
+                var registry = pipe.getLevel().registryAccess();
+                if (!current.save(registry).equals(face.settings().save(registry))) {
+                    if (preserve && WorkshopConnections.equivalent(current, face.settings())) {
+                        text.append("keep ").append(settings(current));
+                        continue;
+                    }
+                    if (!current.isDefault(registry))
+                        text.append(mixer ? "now " : "custom ").append(settings(current)).append(" → ");
+                }
+            }
+            text.append(settings(face.settings()));
         }
-        if (single == null && !node.shafts().isEmpty()) text.append("Link shafts ").append(node.shafts()).append(".");
+        if (single == null && !node.shafts().isEmpty()) text.append("\nLink shafts ").append(node.shafts()).append(".");
         return text.toString().strip();
     }
 
-    private static String settings(ConduitPort port, boolean mixer) {
-        if (mixer) return mixingSettings(port);
-        var text = new StringBuilder();
-        if (port.extract) text.append("take ").append(channel(port.extractChannel)).append(samples(port.extractFilter))
-            .append(" ").append(ConduitPort.ITEM_RATES[port.speed]).append("/s ").append(port.control.label());
-        if (port.insert) text.append(" send ").append(channel(port.insertChannel)).append(samples(port.insertFilter))
-            .append(" priority ").append(port.priority);
-        if (!port.insert && !port.extract) text.append("parked");
-        if (!port.insert && !port.insertFilter.isDefault()) text.append(" stored send filter").append(samples(port.insertFilter));
-        if (!port.extract && !port.extractFilter.isDefault()) text.append(" stored take filter").append(samples(port.extractFilter));
-        if (!port.precision().equals(ConduitPrecision.OFF)) text.append(" ").append(port.precision().mode())
-            .append(" ").append(port.precision().counts()).append(" batch ").append(port.precision().amount())
-            .append(" cap ").append(port.precision().cap());
-        return text.toString().strip();
-    }
-
-    private static String mixingSettings(ConduitPort port) {
+    private static String settings(ConduitPort port) {
         var text = new StringBuilder();
         var batch = port.precision();
         boolean ratio = batch.mode() == ConduitPrecision.Mode.RECIPE_RATIO;
@@ -185,7 +192,7 @@ final class WorkshopActions {
         if (port.insert || !port.insertFilter.isDefault() || port.insertChannel != 0 || port.priority != 0) {
             text.append(port.insert ? " send " : " stored send ").append(channel(port.insertChannel)).append(samples(port.insertFilter));
             if (port.insertFilter.matchComponents) text.append(" · match components");
-            if (port.priority != 0) text.append(" priority ").append(port.priority);
+            if (port.insert || port.priority != 0) text.append(" priority ").append(port.priority);
         }
         return text.toString().strip();
     }

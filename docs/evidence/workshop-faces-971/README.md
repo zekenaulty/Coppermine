@@ -1,0 +1,46 @@
+# One arm, several workshop routes
+
+[Decision and scope](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8286719672) · [Initial control](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8287041738)
+
+## What the player does
+
+Hold the current Commissioning Plans. Use the plan on a marked conduit or in air for Connections, including a conduit behind a cover. Apply one outstanding connection at a time. The settings for its authored rules travel together. Skip ready connections. After filing, use Service at the plaque to inspect the job, repair one rule or review a restore of all authored defaults.
+
+To diagnose a port, use the Omni Tool on the conduit. Pick the neighboring **block** on the port map, then **Configure block** (**Faces** in compact mode). Choose the machine face, Items and the numbered rule. Match Take or Send, color and samples. Check the machine's own side settings too. A port can exist while refusing that operation. If an extra active rule shares the arm, check its purpose before moving or disabling it. Service leaves it alone.
+
+## Design check
+
+One `WorkshopRoutes.Target` identifies a physical conduit. Resolve the arm and machine face in the installed orientation. The arm locates the neighbor. The machine face can be any of that neighbor's sides. A second rule can share a face. Use a stable key per conduit, and include all owned addresses in every job, including parked rules. The short `Face(arm, settings)` with ordinary unaddressed settings keeps the touching face and first rule.
+
+For a conduit **above** a kiln, the test drawing uses these entries on one target.
+
+| Arm | Machine face | Rule in the plan | Flow | Channel index | Player swatch |
+|---|---|---:|---|---:|---|
+| Down | Up | 0 | Send raw iron | 5 | Lime #6 |
+| Down | Down | 0 | Take iron ingots | 6 | Pink #7 |
+
+The UI numbers both rules and swatches from one. Both entries above are rule 1 on their respective faces. The cell below the kiln is free. This fixture makes no heat or throughput comparison.
+
+Keep the physical address with the rule when inspecting, staging, saving, matching and repairing. Include the channel when observing a transfer. Learned addresses survive row reordering. A pending menu confirmation needs the original row order too.
+
+## Directed local checks
+
+Use a disposable checkout with the test cache and JDK 21. For the focused reproduction authorized by #971, run from the repository root.
+
+```sh
+bash ./gradlew --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -PcopperTests \
+  compileJava runGameTestServer \
+  -PgameTests=workshop_faces,workshop_plan_return,workshop_connections,workshop_commission,mixing_ledger,mixing_orders,sawmill_orders
+```
+
+[WorkshopFaceGameTests](../../../coppermine/src/testmod/java/dev/zythis/coppermine/WorkshopFaceGameTests.java) uses staged fixtures and the real server. These checks do not measure unaided discovery.
+
+| Check | Observation |
+|---|---|
+| Before the change | On `60ed23fbe1c6`, the first three tests from `451c0b15aa5f` failed. Both kiln faces and two rules on one face hit the extra-rule guard. A lone remote Take wrote to the touching intake. |
+| Addressing and safety | The three cases pass. A non-null intake used for Take, fuel input offered ore, duplicate address, unowned active rule and competing receiver all refuse. Inspection leaves absent routes unallocated. |
+| Persistence | A block entity save and reload retains both rules. A paused copy stays off. Editing its secondary channel invalidates progress. Reordering the same addresses invalidates the indexed confirmation. |
+| Paid smelt | An east-facing test line uses an authored connection and the normal conduit scheduler, kiln and shipment observer. With all 27 slots full, one raw iron and one charcoal yield one ingot held in the kiln. No delivery credit accrues. Freeing slot 7 delivers exactly one there, leaves 26 full stone stacks and clears the pending delivery. |
+| Refit | A test drawing splits a Pressing House II barrel across two faces. The server actions cover one paste per conduit, reissue after loss, filing, Copper to Gold, permission loss, individual repair, re-paste preserving a working rate, and confirmed restore. An unrelated dormant rule and the cover survive. One gold ingot returns as one Golden Sheet. |
+
+The kiln check above exercises route application directly. The Pressing House test calls the server actions on an isolated site and supplies the confirmation flag after preview. Existing commissioning tests exercise live menu requests and stale tokens on installed plans. Block entity reload is narrower than a fresh server process. Family layouts and their performance need separate installed runs.
