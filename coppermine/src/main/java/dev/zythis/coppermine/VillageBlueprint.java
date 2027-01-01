@@ -146,6 +146,8 @@ enum VillageBlueprint {
                 var row = layer.get(z);
                 for (int x = 0; x < row.length(); x++) {
                     char symbol = row.charAt(x);
+                    // The shared P legend still belongs to public works and unconverted layouts.
+                    if (this == PRESS_HOUSE && symbol == 'P') symbol = '|';
                     if (symbol != '.') cells.add(new Cell(anchor.relative(forward, z)
                         .relative(forward.getClockWise(), x).above(y - 1), symbol, VillageSchematics.rotation(forward),
                         reservesLot() && "FZRT".indexOf(symbol) >= 0));
@@ -168,6 +170,7 @@ enum VillageBlueprint {
             case '5' -> "clear or standing Bell";
             case 'F' -> "floor, e.g. planks, cobblestone or stone bricks";
             case 'P' -> "fence or wall post";
+            case '|' -> "full support post, e.g. cobblestone or planks";
             case 'L' -> "lantern or soul lantern";
             case 'R' -> "roof plank, slab, or stair";
             case 'O' -> hot ? "soul sand bed" : "farmland · till dirt with a hoe";
@@ -203,6 +206,7 @@ enum VillageBlueprint {
             case '=' -> Blocks.SPRUCE_SLAB.defaultBlockState();
             case 'F', 'Z' -> Blocks.STONE_BRICKS.defaultBlockState();
             case 'P' -> Blocks.OAK_FENCE.defaultBlockState();
+            case '|' -> Blocks.COBBLESTONE.defaultBlockState();
             case 'L' -> Blocks.LANTERN.defaultBlockState();
             case 'R' -> Blocks.SPRUCE_SLAB.defaultBlockState();
             case 'O' -> (hot ? Blocks.SOUL_SAND : Blocks.FARMLAND).defaultBlockState();
@@ -271,6 +275,7 @@ enum VillageBlueprint {
                 || state.is(Blocks.CUT_SANDSTONE) || state.is(Blocks.TERRACOTTA))
                 && state.isCollisionShapeFullBlock(level, pos));
             case 'P' -> state.is(BlockTags.FENCES) || state.is(BlockTags.WALLS);
+            case '|' -> WorkshopCapture.support(level, pos, state);
             case 'L' -> state.is(Blocks.LANTERN) || state.is(Blocks.SOUL_LANTERN);
             case 'R' -> state.is(BlockTags.PLANKS) || state.is(BlockTags.SLABS) || state.is(BlockTags.STAIRS);
             case 'W' -> hot ? state.is(Blocks.SOUL_SAND)

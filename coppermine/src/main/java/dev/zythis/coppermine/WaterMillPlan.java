@@ -99,6 +99,7 @@ public final class WaterMillPlan {
             case 'F', 'Z' -> "Floor block";
             case 'Q' -> "Depot or Basin";
             case 'P' -> "Post";
+            case '|' -> "Full support post";
             case 'R' -> "Roof block";
             case 'G' -> "Cogwheel";
             case 's' -> "Shaft";

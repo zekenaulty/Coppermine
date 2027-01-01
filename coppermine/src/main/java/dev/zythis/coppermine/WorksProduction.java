@@ -24,9 +24,12 @@ public final class WorksProduction {
         var operator = level.getBlockEntity(basin.getBlockPos().above(2));
         if (operator instanceof MechanicalPressBlockEntity press) {
             // A Basin charge cannot earn a sheet receipt in a village press shed.
-            if (press.getPersistentData().contains(WorkshopTrial.KEY)
-                    && isRecipe(level, recipe, Copperline.id("compacting/cobbled_deepslate"))) {
-                WorkshopTrial.produced(press, "pressing", recipe.getResultItem(level.registryAccess()).getItem());
+            var probe = press.getPersistentData().getCompound(WorkshopTrial.KEY);
+            boolean dual = probe.contains(WorkshopShipment.JOB);
+            if (!probe.isEmpty() && (isRecipe(level, recipe, Copperline.id("compacting/cobbled_deepslate"))
+                    || dual && isRecipe(level, recipe, Copperline.id("compacting/netherrack"))
+                        && WorkshopHeat.below(level, basin.getBlockPos()).isAtLeast(HeatLevel.KINDLED))) {
+                WorkshopTrial.produced(press, dual ? "compacting" : "pressing", recipe.getResultItem(level.registryAccess()).getItem());
                 press.setChanged();
             }
         } else if (operator instanceof MechanicalMixerBlockEntity mixer

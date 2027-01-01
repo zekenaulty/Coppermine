@@ -39,6 +39,10 @@ record WorkshopCapture(boolean markers, CompoundTag drawing, CompoundTag revisio
         // Other workshops accept covers only through the authored match above. Preserve
         // existing mill drawings that use a decorative facade as a structural finish.
         var material = mill ? VillageBlueprint.materialAt(level, pos, cell.architectural()) : level.getBlockState(pos);
+        return support(level, pos, material);
+    }
+
+    static boolean support(Level level, BlockPos pos, BlockState material) {
         return decoration(material) && material.getFluidState().isEmpty()
             && material.isCollisionShapeFullBlock(level, pos) && material.isFaceSturdy(level, pos, Direction.UP);
     }

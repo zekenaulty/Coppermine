@@ -16,6 +16,9 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -51,15 +54,30 @@ public final class Blueprints {
         Sheet() { super(new Properties().stacksTo(1)); }
 
         @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+            var guide = WorkshopCommission.guide(stack);
+            if (!guide.isEmpty()) {
+                lines.add(Component.literal(guide.getString("Job") + " · " + guide.getInt("Configured") + "/" + guide.getInt("Total")));
+                lines.add(Component.literal("Use on one marked conduit or in air for covered connections."));
+                return;
+            }
             lines.add(Component.literal("Face into the site and use on the ground corner."));
             lines.add(Component.literal("Select an empty hotbar slot to read a noticeboard."));
             lines.add(Component.literal("Recover by crouch-using an empty hand near the corner."));
         }
 
+        @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+            var stack = player.getItemInHand(hand);
+            if (WorkshopCommission.guide(stack).isEmpty()) return super.use(level, player, hand);
+            if (player instanceof ServerPlayer owner) WorkshopCommission.use(owner, hand, null);
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        }
+
         @Override public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
             if (context.getLevel().isClientSide) return InteractionResult.SUCCESS;
-            if (context.getPlayer() instanceof ServerPlayer player)
-                place(player, stack, context.getClickedPos(), player.getDirection());
+            if (context.getPlayer() instanceof ServerPlayer player) {
+                if (WorkshopCommission.guide(stack).isEmpty()) place(player, stack, context.getClickedPos(), player.getDirection());
+                else WorkshopCommission.use(player, context.getHand(), context.getClickedPos());
+            }
             return InteractionResult.CONSUME;
         }
     }
@@ -230,8 +248,15 @@ public final class Blueprints {
     }
 
     private static void pickUp(PlayerInteractEvent.RightClickBlock event) {
-        if (event.getHand() != InteractionHand.MAIN_HAND || !event.getEntity().isShiftKeyDown()
+        if (event.getHand() != InteractionHand.MAIN_HAND
                 || !event.getItemStack().isEmpty() || !(event.getEntity() instanceof ServerPlayer player)) return;
+        if (!player.isShiftKeyDown()) {
+            if (WorkshopCommission.recover(player, event.getPos())) {
+                event.setCancellationResult(InteractionResult.SUCCESS);
+                event.setCanceled(true);
+            }
+            return;
+        }
         var nearby = VillageProjects.all(VillageCommissions.ledger(player)).map(VillageProjects.Entry::data)
             .filter(p -> p.contains(PAPER) && !p.getBoolean("Consumed") && sameWorld(player, p)
                 && ground(p).distManhattan(event.getPos()) <= 2).limit(2).toList();
@@ -269,6 +294,7 @@ public final class Blueprints {
             CommissionSession.tell(player, "Make one free inventory slot to recover your plan.");
             return 0;
         }
+        WorkshopCommission.cancel(player, plot);
         VillageProjects.remove(ledger, plot);
         if (entry.slot().equals(PERSONAL)) {
             Copperline.child(ledger, ISSUED).put(ticket.getUUID("Copy").toString(), ticket);
@@ -357,8 +383,8 @@ public final class Blueprints {
                 if (ticket.contains(WorkshopDesign.KEY) && !WorkshopDesign.lock(player, ticket).isEmpty()) return;
                 if (ticket.contains(WorkshopPrint.KEY)) {
                     if (drawing == null) return;
-                    String issue = WorkshopTrial.check(level, lot, drawing.target(lot.floorMill()), false);
-                    if (issue.isEmpty()) issue = drawing.lock(player);
+                    String issue = drawing.lock(player);
+                    if (issue.isEmpty()) issue = WorkshopCommission.check(player, lot, drawing.target(lot.floorMill()), plot);
                     if (!issue.isEmpty()) {
                         if (!issue.equals(plot.getString("MillIssue"))) {
                             Copperline.say(player, drawing.title() + " · " + issue);
@@ -403,6 +429,7 @@ public final class Blueprints {
         if (player.tickCount % 20 == 0) {
             if (!plot.isEmpty()) refresh(player, plot);
             VillageProjects.refreshNext(player, data);
+            WorkshopCommission.upgradeTick(player, data.getCompound(MillUpgrade.KEY));
         }
         var held = copy(player.getMainHandItem(), player.getUUID());
         if (held == null) held = copy(player.getOffhandItem(), player.getUUID());
