@@ -1,6 +1,9 @@
 package dev.zythis.coppermine;
 
 import dev.zythis.coppermine.SawmillCut.Stock;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.ObjIntConsumer;
 import net.minecraft.world.item.Item;
 
 /** One optional probe follows the first paid piece, even when other species overtake it.
@@ -13,6 +16,29 @@ final class SawmillShipment {
 
     SawmillShipment(SawmillJobs.Order order) {
         this.order = order;
+    }
+
+    // Each leg has its own channel. Share the normal bounded shipment windows, including
+    // the first and last ones. A partial set cannot give evidence, so give those slots back.
+    List<ConduitObservation.Window> watch(WorkshopConnections line) {
+        var windows = new ArrayList<ConduitObservation.Window>();
+        if (watch(line, windows, 0, this::feed) && watch(line, windows, 3, this::collect)
+                && (!order.boards() || watch(line, windows, 1, this::lift) && watch(line, windows, 2, this::refeed))
+                && (!order.building() || watch(line, windows, 4, this::supply))) return List.copyOf(windows);
+        windows.forEach(ConduitObservation.Window::close);
+        return List.of();
+    }
+
+    private static boolean watch(WorkshopConnections line, List<ConduitObservation.Window> windows,
+                                 int channel, ObjIntConsumer<Item> listener) {
+        var sink = line.sinks.stream().filter(e -> e.channel() == channel).findFirst();
+        if (sink.isEmpty()) return false;
+        var window = ConduitObservation.watchShipment(line.level, sink.get(),
+            line.sources.stream().filter(e -> e.channel() == channel).toList());
+        if (window == null) return false;
+        window.onAccepted(listener);
+        windows.add(window);
+        return true;
     }
 
     void feed(Item item, int moved) {

@@ -26,10 +26,10 @@ public final class SawmillOrdersGameTests {
     @GameTest(template = "works_lot", batch = "sawmill_orders", timeoutTicks = 3100)
     public static void bark(GameTestHelper h) { species(h, Feed.WOOD); }
 
-    @GameTest(template = "works_lot", batch = "sawmill_orders", timeoutTicks = 2400)
+    @GameTest(template = "works_lot", batch = "sawmill_exotics", timeoutTicks = 2400)
     public static void stemsAndHyphae(GameTestHelper h) { species(h, Feed.NETHER); }
 
-    @GameTest(template = "works_lot", batch = "sawmill_orders", timeoutTicks = 900)
+    @GameTest(template = "works_lot", batch = "sawmill_exotics", timeoutTicks = 900)
     public static void bambooBlocks(GameTestHelper h) { species(h, Feed.BAMBOO); }
 
     // Two different raw items can make the same board. The reserve is per product.
