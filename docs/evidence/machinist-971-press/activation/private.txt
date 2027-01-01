@@ -1,0 +1,54 @@
+Head 8f3adccb0535ec6992f856cc22042babcc466619 on e3ac2e2498c6708e35d333e14bd086c3138b3f5c
+Java 21 · offline diagnosis of #977 run 53115117080 · disposable worlds
+bash gradlew --offline -Pcoppermine -PcopperTests -PgameTests=private_workshops,privatecopyrotateswithindependentsettings compileJava runGameTestServer
+Before moving the extra paving tile, private_workshops only
+[03:00:34] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'private_workshops:0' (32 tests)...
+[03:00:36] [Server thread/ERROR] [minecraft/LogTestReporter]: private_press_house_2_water failed at 74701, -60, -144451! automatic footprint
+[03:00:36] [Server thread/ERROR] [minecraft/LogTestReporter]: private_press_house_3_automatic failed at 74730, -60, -144451! automatic footprint
+[03:00:36] [Server thread/ERROR] [minecraft/LogTestReporter]: private_press_house_4_forge failed at 74759, -60, -144451! automatic footprint
+[03:00:36] [Server thread/ERROR] [minecraft/LogTestReporter]: private_press_house_5_forge failed at 74788, -60, -144451! automatic footprint
+[03:00:37] [Server thread/INFO] [minecraft/GameTestServer]: 4 required tests failed :(
+With the tile moved, before commissioning, private_workshops only
+[03:01:28] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'private_workshops:0' (32 tests)...
+[03:01:32] [Server thread/ERROR] [minecraft/LogTestReporter]: private_press_house_2_water failed at -7084478, -60, 7458013! wrong registration
+[03:01:32] [Server thread/ERROR] [minecraft/LogTestReporter]: private_press_house_3_automatic failed at -7084449, -60, 7458013! wrong registration
+[03:01:32] [Server thread/ERROR] [minecraft/LogTestReporter]: private_press_house_4_forge failed at -7084420, -60, 7458013! wrong registration
+[03:01:32] [Server thread/ERROR] [minecraft/LogTestReporter]: private_press_house_5_forge failed at -7084391, -60, 7458013! wrong registration
+[03:01:32] [Server thread/INFO] [minecraft/GameTestServer]: 4 required tests failed :(
+Final run with all 32 and the separate rotation control. Check registration is still pending before the individual pastes.
+[03:02:27] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_commission:0' (1 tests)...
+[03:02:31] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'private_workshops:0' (32 tests)...
+[03:02:31] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP MILL_HOUSE manual tier 1 separate paid registration
+[03:02:31] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP PRESS_HOUSE manual tier 1 separate paid registration
+[03:02:31] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP MIX_HOUSE manual tier 1 separate paid registration
+[03:02:31] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP SAWMILL manual tier 1 separate paid registration
+[03:02:31] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP WASH_HOUSE manual tier 1 separate paid registration
+[03:02:31] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP BLAST_HOUSE manual tier 1 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP MILL_HOUSE ore tier 4 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP MILL_HOUSE crusher tier 4 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP MILL_HOUSE ore tier 5 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP MILL_HOUSE crusher tier 5 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP PRESS_HOUSE water tier 2 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP PRESS_HOUSE automatic tier 3 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP MIX_HOUSE water tier 2 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP MIX_HOUSE automatic tier 3 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP MIX_HOUSE brass tier 4 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP MIX_HOUSE brass tier 5 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP SAWMILL water tier 2 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP SAWMILL automatic tier 3 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP MILL_HOUSE water tier 2 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP MILL_HOUSE automatic tier 3 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP PRESS_HOUSE forge tier 4 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP PRESS_HOUSE forge tier 5 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP SAWMILL timber tier 4 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP SAWMILL timber tier 5 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP WASH_HOUSE water tier 2 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP WASH_HOUSE automatic tier 3 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP WASH_HOUSE assay tier 4 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP WASH_HOUSE assay tier 5 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP BLAST_HOUSE water tier 2 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP BLAST_HOUSE automatic tier 3 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP BLAST_HOUSE smeltery tier 4 separate paid registration
+[03:02:34] [Server thread/INFO] [de.zy.co.PrivateWorkshopGameTests/]: PRIVATE_WORKSHOP BLAST_HOUSE smeltery tier 5 separate paid registration
+[03:02:34] [Server thread/INFO] [minecraft/GameTestServer]: All 33 required tests passed :)
+BUILD SUCCESSFUL in 46s
