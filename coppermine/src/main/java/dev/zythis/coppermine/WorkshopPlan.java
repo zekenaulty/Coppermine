@@ -137,6 +137,8 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
             MixingHouseLayout.add(b, key.stage);
         } else if (family == VillageBlueprint.SAWMILL) {
             SawmillLayout.add(b, key.stage);
+        } else if (family == VillageBlueprint.WASH_HOUSE) {
+            WashHouseLayout.add(b, key.stage);
         } else if (key.stage >= 3) {
             WorkshopBays.ports(b, family, key.floorMill);
             WorkshopArchitecture.front(b, family);
@@ -146,8 +148,10 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
             b.proofs.clear();
             boolean top = key.stage == 5;
             if (mill) WorkshopMillTower.add(b, key.branch.equals("crusher"), top);
+            else if (family == VillageBlueprint.WASH_HOUSE) WashTower.add(b, top);
             else WorkshopBays.specialist(b, family, top);
             WorkshopArchitecture.annex(b, family, top, key.branch);
+            if (family == VillageBlueprint.WASH_HOUSE) WashTower.access(b);
         }
         var plan = new ConstructionPlan(name(family, key.stage, key.branch), WorkshopDrive.fit(List.copyOf(b.cells.values()), false));
         return new WorkshopPlan(family, key.stage, key.branch, plan, List.copyOf(b.proofs), key.floorMill, b.routes);

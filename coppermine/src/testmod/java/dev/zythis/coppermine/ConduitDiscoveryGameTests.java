@@ -21,7 +21,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import static dev.zythis.coppermine.ConduitDomain.FLUID;
 import static dev.zythis.coppermine.ConduitDomain.ITEM;
 
-/** Within one pull, geometry can be shared. Capabilities, settings and decisions must stay live. */
+/** Geometry can be shared until the conduits or loaded chunks change. Capabilities, settings and decisions must stay live. */
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class ConduitDiscoveryGameTests {
@@ -100,10 +100,10 @@ public final class ConduitDiscoveryGameTests {
         var level = h.getLevel();
         var pos = line.node.getBlockPos();
         var source = pos.west();
-        var pull = new ConduitRoutes.Pull(true);
+        var pull = new ConduitRoutes.Known();
         for (boolean allow : new boolean[]{false, true, false}) {
             port.selfFeed = allow;
-            var shared = ConduitRoutes.Pull.find(pull, level, pos, source, port);
+            var shared = ConduitRoutes.Known.find(pull, level, pos, source, port);
             var fresh = ConduitRoutes.receivers(level, pos, ITEM, 0, allow ? new BlockPos[0] : new BlockPos[]{source});
             h.assertTrue(shared.equals(fresh) && shared.stream().anyMatch(r -> r.pos().equals(source)) == allow,
                     "self-feed did not match the independent walk");
@@ -178,12 +178,12 @@ public final class ConduitDiscoveryGameTests {
             far.priority = i % 3 - 1;
         }
         line.configure();
-        var pull = new ConduitRoutes.Pull(false);
+        var pull = new ConduitRoutes.Known();
         var pos = line.node.getBlockPos();
         var level = h.getLevel();
         for (int i = 0; i < 16; i++) {
             var p = line.rule(FLUID, i);
-            var shared = ConduitRoutes.Pull.find(pull, level, pos, pos.west(), p);
+            var shared = ConduitRoutes.Known.find(pull, level, pos, pos.west(), p);
             var fresh = ConduitRoutes.receivers(level, pos, FLUID, i, true, pos.west());
             h.assertTrue(shared.size() == 2 && shared.equals(fresh)
                     && shared.getFirst().route().blocks().equals(i % 3 == 2 ? List.of(pos, pos.east()) : List.of(pos)),

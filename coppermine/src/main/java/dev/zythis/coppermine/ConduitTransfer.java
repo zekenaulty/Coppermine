@@ -36,7 +36,7 @@ final class ConduitTransfer {
     }
 
     static int items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port,
-                     ConduitObservation.Pulse pulse, int batch, ConduitRoutes.Pull routes) {
+                     ConduitObservation.Pulse pulse, int batch, ConduitRoutes.Known routes) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
         var face = port.target;
@@ -44,6 +44,16 @@ final class ConduitTransfer {
         if (source == null) {
             if (pulse != null) pulse.finish(batch, 0, false, false);
             return 0;
+        }
+        // Only the scheduled split immediately below an Assay Chamber may carry its reserved head.
+        if (side == Direction.UP && face == Direction.DOWN && l.getBlockEntity(sourcePos) instanceof HydraulicWashingChamberEntity washer
+                && source == washer.itemPort(Direction.DOWN)) {
+            int caught = washer.offerCatch(be, port, pulse, batch, routes);
+            if (caught >= 0) {
+                if (pulse != null) pulse.finish(batch, caught, true, caught > 0);
+                if (caught > 0) delivered(l, be, side, port, port.itemInterval(), 1);
+                return caught;
+            }
         }
         // Keep the turn order even when an earlier receiver disappears during a write.
         List<ConduitItemRouting.Target> ordered = null;
@@ -56,7 +66,7 @@ final class ConduitTransfer {
         int advance = 1;
         int budget = batch;
         int slots = source.getSlots();
-        for (int slot = 0; slot < slots && budget > 0; slot++) {
+        pull: for (int slot = 0; slot < slots && budget > 0; slot++) {
             if (topology != null) {
                 if (topology != ConduitRedstone.topology(l) || !l.hasChunkAt(sourcePos)) break;
                 topology = null;
@@ -74,7 +84,7 @@ final class ConduitTransfer {
             if (spare < offered.getCount()) offered = offered.copyWithCount(spare);
             if (pulse != null) pulse.offered += offered.getCount();
             if (ordered == null) {
-                var receivers = ConduitRoutes.Pull.find(routes, l, pos, sourcePos, port);
+                var receivers = ConduitRoutes.Known.find(routes, l, pos, sourcePos, port);
                 var targets = ConduitItemRouting.targets(l, receivers);
                 if (targets.isEmpty()) break;
                 ordered = ConduitRoutes.order(targets, ConduitItemRouting.Target::priority, port.cursor, port.roundRobin);
@@ -110,23 +120,30 @@ final class ConduitTransfer {
                     if (pulse != null) pulse.offer(t.receiver(), room, accepted, 0);
                     continue;
                 }
+                // Only the registered Wash V top stock leg has a conditional stack allowance.
+                var feed = side == Direction.UP && face == Direction.DOWN
+                    ? WashFeed.check(l, be, port, t.receiver(), offered) : null;
+                if (feed != null) {
+                    accepted = Math.min(accepted, feed.limit());
+                    if (accepted == 0) break pull;
+                }
                 // After any attempted write, subsequent slots can see different inventories.
                 space = null;
                 canInspect = false;
                 var sample = offered.getItem();
-                if (routes != null) routes.beforeWrite();
                 // Even a refusal can rebind a capability. Resolve live providers before the next slot.
                 topology = ConduitRedstone.topology(l);
                 int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> {
                     if (!l.hasChunkAt(sourcePos)) return rest;
                     var live = l.getCapability(Capabilities.ItemHandler.BLOCK, sourcePos, face);
                     return live == null ? rest : ItemHandlerHelper.insertItemStacked(live, rest, false);
-                });
+                }, feed);
                 if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved, sample);
                 if (moved < 0) break;
                 if (moved > 0 && budget == batch) advance = rank;
                 budget -= moved;
                 if (moved > 0) ConduitTraffic.moved(l, t.route(), side, sample);
+                if (feed != null) break pull;
                 break;
             }
         }
@@ -143,10 +160,15 @@ final class ConduitTransfer {
      */
     static int commit(ServerLevel l, BlockPos pos, IItemHandler source, int slot, int count, IItemHandler target,
                       UnaryOperator<ItemStack> giveBack) {
+        return commit(l, pos, source, slot, count, target, giveBack, null);
+    }
+
+    private static int commit(ServerLevel l, BlockPos pos, IItemHandler source, int slot, int count, IItemHandler target,
+                              UnaryOperator<ItemStack> giveBack, WashFeed feed) {
         var taken = source.extractItem(slot, count, false);
         if (taken.isEmpty()) return -1;
         int extracted = taken.getCount();
-        var rest = ItemHandlerHelper.insertItemStacked(target, taken, false);
+        var rest = feed != null && !feed.accepts(taken) ? taken : ItemHandlerHelper.insertItemStacked(target, taken, false);
         int moved = extracted - rest.getCount();
         if (!rest.isEmpty()) rest = giveBack.apply(rest);
         if (!rest.isEmpty()) Block.popResource(l, pos, rest);
@@ -170,7 +192,7 @@ final class ConduitTransfer {
     }
 
     static int fluids(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port, int batch,
-                      ConduitRoutes.Pull routes) {
+                      ConduitRoutes.Known routes) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
         var face = port.target;
@@ -204,7 +226,7 @@ final class ConduitTransfer {
             if (offered.isEmpty()) continue;
             if (ordered == null) {
                 var targets = new ArrayList<FluidTarget>();
-                var receivers = ConduitRoutes.Pull.find(routes, l, pos, sourcePos, port);
+                var receivers = ConduitRoutes.Known.find(routes, l, pos, sourcePos, port);
                 for (var r : receivers) {
                     if (!l.hasChunkAt(r.pos())) continue;
                     var h = l.getCapability(Capabilities.FluidHandler.BLOCK, r.pos(), r.port().target);
@@ -232,7 +254,6 @@ final class ConduitTransfer {
                 if (room <= 0) continue;
                 int fits = handler.fill(offered.copyWithAmount(room), IFluidHandler.FluidAction.SIMULATE);
                 if (fits <= 0) continue;
-                if (routes != null) routes.beforeWrite();
                 topology = ConduitRedstone.topology(l);
                 var request = offered.copyWithAmount(Math.min(room, fits));
                 int filled;

@@ -1,0 +1,23 @@
+// Opt-in test source for a pair of separate GameTest server processes.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def qa = new File(System.getenv('WASH_RUN'))
+    def game = new File(qa, 'game')
+    def phase = p.findProperty('washBoot')
+    def id = p.findProperty('washSite') ?: ''
+    def first = phase == 'first' && !game.exists() && id.isEmpty()
+    def second = phase == 'second' && id ==~ /[0-9a-f-]{36}/ && new File(game, 'world/level.dat').isFile()
+    if (!p.shippingGame || !p.hasProperty('copperTests') || p.findProperty('gameTests') != 'wash_boot' ||
+        !(qa.name ==~ /qa-server-wash971-[A-Za-z0-9]+/) || qa.parentFile != p.file('runs') ||
+        game.canonicalFile != game || !first && !second)
+        throw new GradleException('Use the two phases in one freshly prepared Wash test directory.')
+    p.tasks.named('compileJava').configure {
+        source(new File(qa, 'WashBootGameTests.java'))
+    }
+    p.neoForge.runs.named('gameTestServer') {
+        gameDirectory = game
+        jvmArgument '-Xmx2400m'
+        systemProperty 'foundry.boot', phase
+        systemProperty 'foundry.site', id
+    }
+}

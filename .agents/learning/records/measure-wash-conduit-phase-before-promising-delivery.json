@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "scope": "coppermine",
+  "id": "measure-wash-conduit-phase-before-promising-delivery",
+  "kind": "technical",
+  "status": "candidate",
+  "recorded_on": "2027-01-01",
+  "title": "Time the source and each downstream conduit before promising a workshop delivery",
+  "trigger": "Cold-start comparison or a mixed load on a Wash House Assay tower with an ordinary item conduit and one inlet.",
+  "guidance": "Record the paid source removals and final inventory increases by item alongside the pull intervals. Check floorMod(gameTime + position.asLong(), interval) at each extracting face. Two incompatible metals require separate turns on the single Chamber inlet. In the tested vertical run the charge and collection conduits each ran two ticks after the preceding face. At the fastest free setting, a first pull at tick one can deliver the iron at tick five while copper waits until tick ten. Count each metal even when one count is zero. Compare recovery per input and transport latency separately, retaining any required deadline until an explicit decision.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/wash-house-971/README.md#five-ticks-scheduled-turns-and-recovery",
+      "revision": "30ea6124"
+    },
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8284806384",
+      "revision": "2fdf0f96"
+    },
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8284318119",
+      "revision": "038ee2d7"
+    },
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/main/java/dev/zythis/coppermine/ConduitSchedule.java",
+      "revision": "5c1b9b7f"
+    }
+  ],
+  "recheck": "Recalculate from the actual positions, intervals, inlet mixing rules and server tick order after any equipment, layout, rate or scheduling change. Verify other towers separately.",
+  "tags": [
+    "wash",
+    "conduit",
+    "assay",
+    "timing",
+    "workshop"
+  ]
+}
