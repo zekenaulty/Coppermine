@@ -33,7 +33,8 @@ import net.neoforged.neoforge.common.util.BlockSnapshot;
 import net.neoforged.neoforge.event.EventHooks;
 
 /** A revocable permission to work on one anchoring. Neither a building ID nor a location is permission. */
-record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station, UUID installation, boolean masonry, boolean mobile) {
+record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station, UUID installation, boolean masonry, boolean mobile,
+                       Item finish) {
     private static final String TOKEN = "ConstructionAssignment", STATION = "ConstructionStation";
 
     // Post the real owner's event so all claim, hub, gallery and mining listeners still run.
@@ -55,12 +56,26 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         }
     }
 
+    /** An anchored blueprint keeps its paper. A workshop upgrade is its own guide. */
+    static CompoundTag ticket(CompoundTag plot) {
+        return plot.getBoolean(MillUpgrade.KEY) ? plot : plot.getCompound(Blueprints.PAPER);
+    }
+
     static ConstructionJob assign(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws) {
-        var plot = Blueprints.active(VillageCommissions.ledger(player));
-        var ticket = plot.getCompound(Blueprints.PAPER);
+        var ledger = VillageCommissions.ledger(player);
+        var plot = Blueprints.active(ledger);
+        if (plot.isEmpty() && ledger.contains(MillUpgrade.KEY)) {
+            plot = ledger.getCompound(MillUpgrade.KEY);
+            String issue = WorkshopBuilder.upgradeIssue(player, plot);
+            if (!issue.isEmpty()) {
+                Copperline.say(player, "Construction · " + issue + ".");
+                return null;
+            }
+        }
+        var ticket = ticket(plot);
         if (!VillageCommissions.mayBuild(player) || !ticket.hasUUID("Copy") || plot.getBoolean("Consumed")
                 || !Blueprints.sameWorld(player, plot) || !worker.getBlockPos().closerThan(Blueprints.ground(plot), 64)) {
-            Copperline.say(player, "Anchor your blueprint within 64 blocks of this Artisan in survival first.");
+            Copperline.say(player, "Anchor your blueprint or start a workshop upgrade within 64 blocks of this Artisan in survival first.");
             return null;
         }
         if (!(ws instanceof BlockEntity host) || ws.drawer(player.level()) == null
@@ -76,13 +91,24 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         var token = UUID.randomUUID();
         plot.putUUID(TOKEN, token); // supersedes any unloaded worker, even on the same copy
         boolean masonry = player.getOffhandItem().is(Items.BRICK);
+        var site = WorkshopBuilder.site(player, plot);
+        var held = player.getOffhandItem();
+        var finish = site != null && held.isComponentsPatchEmpty() && WorkshopBuilder.offers(site, held.getItem())
+                ? held.getItem() : null;
         boolean mobile = !worker.mobility.fittings.getStackInSlot(0).isEmpty();
         Copperline.say(player, (mobile ? "Construction Golem departing for " : "Station construction assigned at ")
                 + Blueprints.ground(plot).toShortString()
                 + (masonry ? " · stone brick paving" : " · hold a brick offhand when assigning for stone brick paving")
                 + ". Power the Artisan. Use paper again to stop.");
-        return new ConstructionJob(player.getUUID(), ticket.getUUID("Copy"), token, ws.workstationPos(),
-                data.getUUID(STATION), masonry, mobile);
+        var job = new ConstructionJob(player.getUUID(), ticket.getUUID("Copy"), token, ws.workstationPos(),
+                data.getUUID(STATION), masonry, mobile, finish);
+        if (site != null) {
+            if (finish != null) Copperline.say(player, "Using " + held.getHoverName().getString() + " where the drawing allows it.");
+            var lacks = WorkshopBuilder.shortages(player, site, job, ws.drawer(player.level()));
+            Copperline.say(player, lacks.isEmpty() ? "The drawer has every remaining part."
+                    : "Still to supply: " + String.join(", ", lacks));
+        }
+        return job;
     }
 
     CompoundTag save() {
@@ -94,18 +120,25 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         tag.putUUID(STATION, installation);
         tag.putBoolean("Masonry", masonry);
         tag.putBoolean("Mobile", mobile);
+        if (finish != null) tag.putString("Finish", BuiltInRegistries.ITEM.getKey(finish).toString());
         return tag;
     }
 
     static ConstructionJob read(CompoundTag tag) {
         if (!tag.hasUUID("Owner") || !tag.hasUUID("Copy") || !tag.hasUUID(TOKEN)
                 || !tag.hasUUID(STATION) || !tag.contains("Position")) return null;
+        var id = net.minecraft.resources.ResourceLocation.tryParse(tag.getString("Finish"));
+        var finish = tag.contains("Finish") && id != null ? BuiltInRegistries.ITEM.getOptional(id).orElse(null) : null;
         return new ConstructionJob(tag.getUUID("Owner"), tag.getUUID("Copy"), tag.getUUID(TOKEN),
-                BlockPos.of(tag.getLong("Position")), tag.getUUID(STATION), tag.getBoolean("Masonry"), tag.getBoolean("Mobile"));
+                BlockPos.of(tag.getLong("Position")), tag.getUUID(STATION), tag.getBoolean("Masonry"), tag.getBoolean("Mobile"), finish);
     }
 
     CompoundTag plot(ServerPlayer player) {
-        return VillageProjects.byCopy(VillageCommissions.ledger(player), copy, false);
+        var ledger = VillageCommissions.ledger(player);
+        var plot = VillageProjects.byCopy(ledger, copy, false);
+        return !plot.isEmpty() ? plot : VillageProjects.all(ledger).filter(VillageProjects.Entry::upgrade)
+                .map(VillageProjects.Entry::data).filter(p -> p.hasUUID("Copy") && copy.equals(p.getUUID("Copy")))
+                .findFirst().orElseGet(CompoundTag::new);
     }
 
     void cancel(ServerPlayer player) {
@@ -114,7 +147,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
     }
 
     boolean current(CompoundTag plot) {
-        var paper = plot.getCompound(Blueprints.PAPER);
+        var paper = ticket(plot);
         return !plot.getBoolean("Consumed") && plot.hasUUID(TOKEN) && assignment.equals(plot.getUUID(TOKEN))
                 && paper.hasUUID("Copy") && copy.equals(paper.getUUID("Copy"));
     }
@@ -148,10 +181,23 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         if (!VillageCommissions.mayBuild(player) || !Blueprints.access(player, worker.getBlockPos(), true)
                 || !Blueprints.access(player, station, true)) return "Construction · check station access";
         if (level.captureBlockSnapshots) return "Construction · waiting for placement";
-        var ticket = plot.getCompound(Blueprints.PAPER);
+        var ticket = ticket(plot);
         if (ticket.contains(WorkshopDesign.KEY)) {
             String lock = WorkshopDesign.lock(player, ticket);
             if (!lock.isEmpty()) return "Construction · " + lock;
+        }
+        var works = WorkshopBuilder.site(player, plot);
+        if (ticket == plot) {
+            String issue = works == null ? "choose a workshop upgrade" : WorkshopBuilder.upgradeIssue(player, ticket);
+            if (!issue.isEmpty()) return "Construction · " + issue;
+        }
+        if (works != null) {
+            var area = works.lot().accessible(player, true);
+            if (area == null || (ticket == plot
+                    ? VillageCommissions.Villages.in(level).overlapsOther(area, ticket.getUUID("BuildingId"), works.lot())
+                    : VillageCommissions.Villages.in(level).overlaps(area)))
+                return "Construction · check workshop boundaries and access";
+            return WorkshopBuilder.advance(this, player, worker, ws, body, works);
         }
         var cells = Blueprints.cells(player, plot);
         if (cells.isEmpty()) return "Construction · check the plan at the site";
@@ -281,7 +327,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                 || type == LanternBlock.class || type == SlabBlock.class;
     }
 
-    private boolean allowed(ConstructionPlan.Cell cell, Item item) {
+    boolean allowed(ConstructionPlan.Cell cell, Item item) {
         if (!safe(item)) return false;
         var block = ((BlockItem)item).getBlock();
         if (cell.alternatives().contains(block)) return true;

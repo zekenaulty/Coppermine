@@ -1,0 +1,384 @@
+package dev.zythis.coppermine;
+
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.BlockSnapshot;
+import net.neoforged.neoforge.event.level.BlockEvent;
+
+/**
+ * Builds a whole authorized workshop, machinery included. The server's own drawing fixes every part, position and
+ * direction. Nothing here reads a block from another site or accepts a part the drawing does not name.
+ * {@link ConstructionJob} has already checked the owner, assignment, site, station and boundaries.
+ */
+final class WorkshopBuilder {
+    private WorkshopBuilder() {}
+
+    /** Families whose every tier has been built by a Builder in tests. Others keep the older shell limits. */
+    static boolean covers(VillageBlueprint family) { return family == VillageBlueprint.SAWMILL; }
+
+    /** One authorized drawing on its lot. An upgrade keeps the work already standing there. */
+    record Site(CompoundTag plot, CompoundTag ticket, WorkshopLot lot, VillageBlueprint family, WorkshopPlan upgrade,
+                List<ConstructionPlan.Cell> cells) {
+        boolean done(ServerLevel level, BlockPos pos, ConstructionPlan.Cell cell) {
+            return upgrade == null ? cell.matches(level, pos)
+                : cell.fitsWorkshop(level, pos, family == VillageBlueprint.MILL_HOUSE);
+        }
+
+        // The starter's hand crank is the only part any drawing replaces.
+        boolean swap(ServerLevel level, BlockPos pos) {
+            return upgrade != null && upgrade.stage() == 2
+                && WaterMillPlan.starterCrank(lot, pos, level.getBlockState(pos), family.name());
+        }
+    }
+
+    static Site site(ServerPlayer player, CompoundTag plot) {
+        var ticket = ConstructionJob.ticket(plot);
+        var family = WorkshopLot.family(ticket);
+        if (family == null || !covers(family)) return null;
+        var lot = WorkshopLot.of(family, Blueprints.ground(plot), Blueprints.facing(plot), WorkshopLot.floorMill(ticket));
+        if (ticket != plot) return new Site(plot, ticket, lot, family, null, Blueprints.cells(player, plot));
+        var upgrade = WorkshopPlan.read(ticket);
+        return upgrade == null ? null : new Site(plot, ticket, lot, family, upgrade, upgrade.oriented(lot));
+    }
+
+    /** A guide alone proves nothing. Check the registered workshop it names before every placement. */
+    static String upgradeIssue(ServerPlayer player, CompoundTag ticket) {
+        var id = CompletedBuilding.idOf(ticket);
+        var building = id == null ? null : CompletedBuilding.find(player.serverLevel(), id);
+        if (building == null || building.lot() == null || !building.owns(player)
+                || !MillUpgrade.matchesLot(building.data(), building.lot())
+                || !MillUpgrade.matchesGuide(building.lot(), building.family(), building.data(), ticket))
+            return "open this upgrade again from your workshop";
+        return covers(building.family()) ? "" : "this workshop's upgrade still needs building by hand";
+    }
+
+    // ---- What each position needs ----
+
+    private static Item drawn(ConstructionPlan.Cell cell) {
+        if (source(cell)) return Items.WATER_BUCKET;
+        if (AllBlocks.GEARBOX.has(cell.sample()) && cell.sample().getValue(BlockStateProperties.AXIS).isHorizontal())
+            return AllItems.VERTICAL_GEARBOX.get();
+        return cell.sample().getBlock().asItem();
+    }
+
+    // A private copy of a design keeps the water but not the learned drawing's symbols.
+    private static boolean source(ConstructionPlan.Cell cell) { return cell.sample().is(Blocks.WATER) && !running(cell); }
+
+    private static boolean running(ConstructionPlan.Cell cell) {
+        return cell.sample().is(Blocks.WATER) && !cell.sample().getFluidState().isSource();
+    }
+
+    /** The exact part first. Another finish needs the owner's choice or a position drawn as open to any. */
+    private static List<Item> options(ServerLevel level, BlockPos pos, ConstructionPlan.Cell cell, ConstructionJob job,
+                                      Set<Item> stock) {
+        if (cell.needsCover(level, pos)) return List.of(cell.cover().getBlock().asItem());
+        var exact = drawn(cell);
+        if (job.finish() != null && finish(cell, job.finish())) return List.of(job.finish());
+        if (cell.symbol() == 0 || source(cell) || cell.symbol() == 'b') return List.of(exact);
+        var result = new ArrayList<Item>();
+        if (!ConstructionJob.safe(exact) || job.allowed(cell, exact)) result.add(exact);
+        for (var item : stock) if (!item.equals(exact) && job.allowed(cell, item)) result.add(item);
+        return result;
+    }
+
+    /** A listed finish or an upgraded barrel the owner picked. Drives keep their own validated choice. */
+    private static boolean finish(ConstructionPlan.Cell cell, Item choice) {
+        return choice instanceof BlockItem item && cell.drive() == null
+            && !(cell.sample().getBlock() instanceof CompactWaterMillBlock) && cell.alternatives().contains(item.getBlock());
+    }
+
+    static boolean offers(Site site, Item choice) {
+        return site.cells.stream().anyMatch(c -> finish(c, choice));
+    }
+
+    /** Plain spendable parts, and how many of each the rest of the drawing names exactly. */
+    private record Stock(Map<Item, Long> have, Map<Item, Long> owed) {
+        // A flexible position may use spare stock, never a part drawn for somewhere else.
+        Item choose(List<Item> options) {
+            for (int i = 0; i < options.size(); i++) {
+                var item = options.get(i);
+                if (have.getOrDefault(item, 0L) > (i == 0 ? 0 : owed.getOrDefault(item, 0L))) return item;
+            }
+            return null;
+        }
+    }
+
+    private static BlockState state(ServerLevel level, BlockPos pos, ConstructionPlan.Cell cell, Item item) {
+        if (source(cell)) return cell.sample();
+        var state = cell.sample();
+        if (!item.equals(drawn(cell))) {
+            state = ((BlockItem) item).getBlock().defaultBlockState();
+            for (var property : cell.sample().getProperties()) state = copy(cell.sample(), state, property);
+        }
+        return Block.updateFromNeighbourShapes(state, level, pos);
+    }
+
+    private static <T extends Comparable<T>> BlockState copy(BlockState from, BlockState to, Property<T> property) {
+        return to.hasProperty(property) ? to.setValue(property, from.getValue(property)) : to;
+    }
+
+    /** Never pour a source that can escape. Both race cells need a floor and solid banks first. */
+    private static boolean contained(ServerLevel level, BlockPos pos, Set<BlockPos> race) {
+        var seen = new HashSet<BlockPos>();
+        var queue = new java.util.ArrayDeque<BlockPos>(List.of(pos));
+        while (!queue.isEmpty()) {
+            var at = queue.remove();
+            if (!seen.add(at)) continue;
+            for (var side : Direction.values()) {
+                if (side == Direction.UP) continue;
+                var next = at.relative(side);
+                if (race.contains(next)) queue.add(next);
+                else if (!level.hasChunkAt(next)
+                    || !level.getBlockState(next).isFaceSturdy(level, next, side.getOpposite())) return false;
+            }
+        }
+        return true;
+    }
+
+    /** What the drawer still lacks for the rest of the drawing, after counting stock it may spend. */
+    static List<String> shortages(ServerPlayer player, Site site, ConstructionJob job, ProjectTableEntity table) {
+        var level = player.serverLevel();
+        var stock = new LinkedHashMap<Item, Long>();
+        for (var group : table.spendableGroups())
+            if (group.getKey().isComponentsPatchEmpty()) stock.merge(group.getKey().getItem(), group.getValue(), Long::sum);
+        var need = new LinkedHashMap<Item, Integer>();
+        for (var cell : site.cells) {
+            var pos = site.lot.ground().offset(cell.offset());
+            if (!level.hasChunkAt(pos) || cell.clearance() || running(cell) || site.done(level, pos, cell)) continue;
+            var options = options(level, pos, cell, job, stock.keySet());
+            var use = options.stream().filter(i -> stock.getOrDefault(i, 0L) > 0).findFirst().orElse(null);
+            if (use != null) stock.merge(use, -1L, Long::sum);
+            else if (!options.isEmpty()) need.merge(options.getFirst(), 1, Integer::sum);
+            if (cell.cover() != null && !cell.cover().isAir() && !cell.needsCover(level, pos)) {
+                var cover = cell.cover().getBlock().asItem();
+                if (stock.getOrDefault(cover, 0L) > 0) stock.merge(cover, -1L, Long::sum);
+                else need.merge(cover, 1, Integer::sum);
+            }
+        }
+        return need.entrySet().stream().map(e -> e.getValue() + " × " + new ItemStack(e.getKey()).getHoverName().getString()).toList();
+    }
+
+    // ---- One placement ----
+
+    static String advance(ConstructionJob job, ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws,
+                          MobileGolem body, Site site) {
+        var level = player.serverLevel();
+        var ground = site.lot.ground();
+        if (site.cells.isEmpty() || level.dimensionType().ultraWarm()) return "Construction · check the plan at the site";
+        var missing = new ArrayList<ConstructionPlan.Cell>();
+        var race = new HashSet<BlockPos>();
+        boolean flowing = false;
+        for (var cell : site.cells) {
+            var pos = ground.offset(cell.offset());
+            if (!level.hasChunksAt(pos.offset(-1, 0, -1), pos.offset(1, 0, 1)) || !Blueprints.access(player, pos, true))
+                return "Construction · load and check access at " + pos.toShortString();
+            if (source(cell) || running(cell)) race.add(pos);
+            if (site.done(level, pos, cell)) continue;
+            var state = level.getBlockState(pos);
+            if (running(cell) && (state.isAir() || state.is(Blocks.WATER) && !state.getFluidState().isSource())) {
+                flowing = true; // Fills from the source beside it.
+                continue;
+            }
+            if (cell.needsCover(level, pos)) {
+                if (cell.cover().isAir() || ConduitFacade.at(level, pos) != null)
+                    return "Construction · " + cell.guide(level, pos) + " at " + pos.toShortString();
+            } else if (!site.swap(level, pos)
+                    && (cell.clearance() || !level.isEmptyBlock(pos) || level.getBlockEntity(pos) != null))
+                return "Construction · clear " + state.getBlock().getName().getString() + " at " + pos.toShortString()
+                    + " by hand · needs " + cell.guide(level, pos);
+            missing.add(cell);
+        }
+        if (missing.isEmpty()) return flowing ? "Construction · waiting for the water to settle" : complete(player, site);
+        var table = ws.drawer(level);
+        if (table == null) return "Construction · reconnect the drawer";
+        if (body == null && ws == table && job.masonry()) table.coordinator().beforePaving(player, job);
+
+        // Bottom up, and water last in its layer, so the wheel never covers an open race.
+        var trip = worker.builder;
+        var order = Comparator.comparingInt((ConstructionPlan.Cell c) -> c.symbol() == '*' ? Integer.MAX_VALUE : c.offset().getY())
+            .thenComparingInt(c -> source(c) ? 1 : 0);
+        if (job.mobile()) order = order.thenComparingInt(c -> trip.priority(ground.offset(c.offset())));
+        missing.sort(order.thenComparingInt(c -> c.symbol() == 0 || c.symbol() == 'T' ? 0 : 1));
+
+        // Count the load in hand with the drawer, so a trip picks the same part the station would.
+        var load = body == null ? ItemStack.EMPTY : trip.load();
+        var samples = new LinkedHashMap<Item, ItemStack>();
+        var stock = new Stock(new LinkedHashMap<>(), new LinkedHashMap<>());
+        if (!load.isEmpty()) stock.have.put(load.getItem(), (long) load.getCount());
+        for (var group : table.spendableGroups()) {
+            if (!group.getKey().isComponentsPatchEmpty()) continue;
+            samples.putIfAbsent(group.getKey().getItem(), group.getKey());
+            stock.have.merge(group.getKey().getItem(), group.getValue(), Long::sum);
+        }
+        for (var cell : missing) {
+            var exact = options(level, ground.offset(cell.offset()), cell, job, Set.of());
+            if (!exact.isEmpty()) stock.owed.merge(exact.getFirst(), 1L, Long::sum);
+        }
+
+        String progress = "Construction · " + missing.size() + " left · ";
+        ConstructionPlan.Cell shortage = null, paving = null, waiting = null;
+        for (var cell : missing) {
+            var pos = ground.offset(cell.offset());
+            // A flying body needs the open sky above each course. Never build over a part still owed below.
+            var owed = shortage != null ? shortage : waiting;
+            if (job.mobile() && owed != null && cell.offset().getY() > owed.offset().getY()) break;
+            var choice = stock.choose(options(level, pos, cell, job, stock.have.keySet()));
+            if (choice == null) {
+                if (shortage == null) shortage = cell;
+                if (paving == null && (job.allowed(cell, Items.STONE_BRICKS) || job.allowed(cell, Items.STONE))) paving = cell;
+                continue;
+            }
+            if (body != null && !load.is(choice)) continue;
+            var stack = body != null ? load : samples.get(choice);
+            boolean cover = cell.needsCover(level, pos);
+            var state = cover ? level.getBlockState(pos) : state(level, pos, cell, stack.getItem());
+            if (!cover && (state.isAir() || !state.canSurvive(level, pos)
+                    || !level.isUnobstructed(state, pos, CollisionContext.empty())
+                    || source(cell) && !contained(level, pos, race))) {
+                if (waiting == null) waiting = cell;
+                continue;
+            }
+            var back = site.swap(level, pos) ? new ItemStack(AllBlocks.HAND_CRANK.asItem())
+                : source(cell) ? new ItemStack(Items.BUCKET) : ItemStack.EMPTY;
+            if (!back.isEmpty() && body == null && !table.depositDrawer(-1, back.copy(), true).isEmpty())
+                return progress + "make drawer room for the returned " + back.getHoverName().getString();
+            if (!Blueprints.access(player, pos) || !job.current(site.plot))
+                return progress + "check access at " + pos.toShortString();
+            if (job.mobile()) {
+                if (!pos.closerThan(worker.getBlockPos(), CopperlineConfig.mobileRange()))
+                    return progress + "move dock closer to " + pos.toShortString();
+                if (body == null) {
+                    int count = !back.isEmpty() ? 1 : (int) missing.stream()
+                        .filter(c -> c.offset().getY() == cell.offset().getY()
+                            && !site.swap(level, ground.offset(c.offset()))
+                            && choice == stock.choose(options(level, ground.offset(c.offset()), c, job, stock.have.keySet())))
+                        .limit(Math.min(16, stock.have.get(choice))).count();
+                    return trip.dispatch(table, pos, stack, count);
+                }
+                // A returned bucket or crank rides home alone.
+                if (!back.isEmpty() && stack.getCount() != 1) continue;
+                if (!pos.equals(trip.target())) {
+                    trip.aim(pos);
+                    return worker.mobility.status();
+                }
+                if (!body.buildMotion.ready(body, pos)) return "Worker out of reach";
+            }
+            boolean placed = place(player, table, site, cell, pos, stack, state, back, body == null ? null : trip);
+            if (placed && missing.size() == 1 && !flowing && !source(cell)
+                    && site.done(level, pos, cell)) return complete(player, site);
+            if (placed) progress = "Construction · " + (missing.size() - 1) + " left · ";
+            return progress + (placed ? "placed " : "cannot place ") + stack.getHoverName().getString()
+                + " at " + pos.toShortString();
+        }
+        if (body != null) return "Returning surplus for the next course";
+        if (paving != null && paving == shortage) {
+            var id = site.ticket.hasUUID("BuildingId") ? site.ticket.getUUID("BuildingId") : job.copy();
+            var place = new ConstructionSupply.Site(job.owner(), id, level.dimension().location(), ground, site.lot.forward());
+            var requested = paving;
+            return progress + ConstructionMaterials.supply(player, worker, ws, place,
+                job.allowed(paving, Items.STONE_BRICKS) ? Items.STONE_BRICKS : Items.STONE, item -> job.allowed(requested, item));
+        }
+        if (shortage != null) {
+            var pos = ground.offset(shortage.offset());
+            var item = options(level, pos, shortage, job, Set.of()).getFirst();
+            int kinds = shortages(player, site, job, table).size() - 1;
+            return progress + "supply " + new ItemStack(item).getHoverName().getString() + " for " + pos.toShortString()
+                + (kinds > 0 ? " · " + kinds + " more kinds short" : "");
+        }
+        var pos = ground.offset(waiting.offset());
+        return progress + "make room for " + waiting.guide(level, pos) + " at " + pos.toShortString();
+    }
+
+    private static boolean place(ServerPlayer player, ProjectTableEntity table, Site site, ConstructionPlan.Cell cell,
+                                 BlockPos pos, ItemStack sample, BlockState state, ItemStack back, BuilderTrip trip) {
+        var level = player.serverLevel();
+        boolean cover = cell.needsCover(level, pos), swap = site.swap(level, pos);
+        if (cover && (!IntegrationContent.mayModify(player, pos, InteractionHand.MAIN_HAND)
+                || !ConduitFacade.allowed(cell.cover(), level, pos))) return false;
+        var paid = trip != null ? sample.copyWithCount(1)
+            : table.tryWithdrawMatching(s -> ItemStack.isSameItemSameComponents(s, sample), 1);
+        if (paid.isEmpty()) return false;
+        var snapshot = BlockSnapshot.create(level.dimension(), level, pos);
+        boolean keep = false;
+        try {
+            if (cover) ((CopperlineConduitEntity) level.getBlockEntity(pos)).setFacade(cell.cover());
+            else {
+                if (swap) {
+                    if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), player)).isCanceled()
+                            || !level.removeBlock(pos, false)) return false;
+                }
+                if (!level.setBlock(pos, state, Block.UPDATE_ALL_IMMEDIATE)) return false;
+                if (level.getBlockState(pos).is(state.getBlock())) {
+                    var entity = level.getBlockEntity(pos);
+                    if (entity != null) {
+                        entity.applyComponentsFromItemStack(paid);
+                        entity.setChanged();
+                    }
+                    state.getBlock().setPlacedBy(level, pos, level.getBlockState(pos), player, paid);
+                }
+                // A conduit that still needs its cover is paid and placed. Anything else must match the drawing now.
+                if (ConstructionJob.vetoed(player, snapshot, Direction.UP)
+                        || !site.done(level, pos, cell) && !cell.needsCover(level, pos)) return false;
+            }
+            if (!cell.matches(level, pos) && !site.done(level, pos, cell) && !cell.needsCover(level, pos)) return false;
+            if (trip != null) trip.spent(pos, back);
+            keep = true;
+            var sound = state.getSoundType(level, pos, player);
+            level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1) / 2, sound.getPitch() * .8f);
+            level.sendParticles(ParticleTypes.WAX_ON, pos.getX() + .5, pos.getY() + 1, pos.getZ() + .5, 8, .3, .1, .3, .03);
+            return true;
+        } finally {
+            if (keep) {
+                if (trip == null && !back.isEmpty()) give(player, table, back);
+            } else {
+                if (cover) ((CopperlineConduitEntity) level.getBlockEntity(pos)).setFacade(null);
+                else if (!level.getBlockState(pos).equals(snapshot.getState()))
+                    snapshot.restore(snapshot.getFlags() | Block.UPDATE_CLIENTS);
+                if (trip == null) give(player, table, paid);
+            }
+        }
+    }
+
+    private static void give(ServerPlayer player, ProjectTableEntity table, ItemStack stack) {
+        var rest = table.depositDrawer(-1, stack.copy(), false);
+        if (!rest.isEmpty()) player.getInventory().placeItemBackInInventory(rest);
+    }
+
+    /** Standing is not commissioned. Issue the setup plan, then say which one remains. */
+    private static String complete(ServerPlayer player, Site site) {
+        if (site.upgrade == null) Blueprints.refresh(player, site.plot);
+        else WorkshopCommission.upgradeTick(player, site.plot);
+        boolean registered = site.upgrade == null && !site.plot.contains(Blueprints.PAPER);
+        if (!registered && !site.plot.getBoolean("Consumed"))
+            Copperline.say(player, "Every part is in place at " + site.lot.ground().toShortString() + ". Setup is still yours. "
+                + (site.upgrade == null ? "Stand at the workshop with its commissioning plan."
+                    : "Use the commissioning plan at the workshop, then choose Finish on its guide."));
+        return null;
+    }
+}

@@ -112,8 +112,12 @@ final class BuilderTrip {
         dock.setChanged();
     }
 
-    void spent(BlockPos pos) {
+    void spent(BlockPos pos) { spent(pos, ItemStack.EMPTY); }
+
+    /** An emptied bucket or a replaced part rides home in the same custody as the load it came from. */
+    void spent(BlockPos pos, ItemStack back) {
         load.shrink(1);
+        if (!back.isEmpty()) load = back.copy();
         if (last != null && last.distManhattan(pos) == 1 && last.getY() == pos.getY())
             heading = Direction.fromDelta(pos.getX() - last.getX(), 0, pos.getZ() - last.getZ());
         last = pos;
