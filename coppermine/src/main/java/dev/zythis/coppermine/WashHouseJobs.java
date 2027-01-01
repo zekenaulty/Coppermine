@@ -18,7 +18,7 @@ final class WashHouseJobs {
 
     static final WorkshopRoutes.Source SOURCE = new WorkshopRoutes.Source((level, lot, stage) ->
         orders().stream()
-            .filter(order -> !order.rewash() || stage == 5 && WashTower.upright(level, lot, false))
+            .filter(order -> !order.rewash() || stage == 5)
             .map(order -> front(level, lot, stage, order)).toList());
 
     record Order(String key, String name, List<ItemStack> feed, List<ItemStack> goods, List<ItemStack> sides) {
