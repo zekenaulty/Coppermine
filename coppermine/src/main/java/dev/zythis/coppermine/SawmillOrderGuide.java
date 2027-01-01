@@ -28,7 +28,7 @@ record SawmillOrderGuide(String supply, String shortage, String fault) {
             + "\n" + (order.boards() ? "Second cut via the high barrel." : "Return off. Take stripped stock.")
             + "\nRear barrel · " + lot.local(1, 1, 5).toShortString()
             + (order.building() ? "\nKeep one plank per kind. Surplus → building drawer at " + lot.local(2, 1, 6).toShortString()
-                + ". Feed continues after the build." : "")
+                + ". Stock paving first or the floor may spend planks. Feed continues after the build." : "")
             + (order.trees() ? "\nCrew drawer at " + lot.local(0, 1, 6).toShortString()
                 + " refills the street. Keep one available log per kind." : "");
     }
@@ -124,6 +124,8 @@ record SawmillOrderGuide(String supply, String shortage, String fault) {
             + " · Depot " + (cut.isEmpty() ? "clear" : cut.getCount() + " × " + cut.getHoverName().getString())
             + "\nHigh barrel " + returning + " · Rear stock " + held;
         String fault = "";
+        if (!returnWait(level, lot.local(1, 3, 3)).isEmpty() && (returning == 0 || !order.boards()))
+            fault = "Take unrelated stock out of the high return barrel.";
         if (!cut.isEmpty()) {
             boolean again = order.boards() && intermediate.stream().anyMatch(s -> ItemStack.isSameItemSameComponents(s, cut));
             if (!again && goods.stream().noneMatch(s -> ItemStack.isSameItemSameComponents(s, cut)))
@@ -144,7 +146,11 @@ record SawmillOrderGuide(String supply, String shortage, String fault) {
             if (crew == null) return unavailable("crew drawer");
             long surplus = raw.stream().mapToLong(s -> Math.max(0, crew.availableSupply(s) - 1)).sum();
             supply += "\nCrew logs above reserve " + surplus;
-            if (surplus > 0) shortage = "";
+            if (surplus > 0) {
+                shortage = "";
+                for (var log : raw) if (crew.availableSupply(log) > 1 && !room(input, log))
+                    fault = "Make room in the street barrel for the next harvest.";
+            }
             else if (waiting == 0) shortage = "Wait for the Gardener or add logs to the street barrel.";
         }
         return new SawmillOrderGuide(supply, shortage, fault);

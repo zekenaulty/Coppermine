@@ -20,6 +20,22 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class SawmillOrdersGameTests {
+    // Drive and port fixtures stage settings. The batches below commission each target separately.
+    static void configureStrip(GameTestHelper h, WorkshopLot lot, WorkshopPlan plan) {
+        var level = h.getLevel();
+        var job = plan.routes().jobs().installed(level, lot, plan.stage()).getFirst();
+        h.assertTrue(job.key().equals("log_strip"), "first job must teach a single cut");
+        for (var target : job.targets()) PressingHouseGameTests.configure(level, target);
+        h.assertTrue(WorkshopShipment.selection(level, lot, plan).equals(job.key()), "saw route not recognized");
+    }
+
+    static boolean idle(GameTestHelper h, WorkshopLot lot) {
+        var level = h.getLevel();
+        return level.getBlockEntity(lot.local(1, 1, 2)) instanceof SawBlockEntity saw && saw.inventory.isEmpty()
+            && level.getBlockEntity(lot.local(1, 1, 3)) instanceof DepotBlockEntity depot && depot.getHeldItem().isEmpty()
+            && level.getBlockEntity(lot.local(1, 3, 3)) instanceof BarrelBlockEntity buffer && buffer.isEmpty();
+    }
+
     @GameTest(template = "works_lot", batch = "sawmill_orders", timeoutTicks = 3100)
     public static void logs(GameTestHelper h) { species(h, Feed.LOG); }
 
