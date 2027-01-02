@@ -22,7 +22,11 @@ public final class ClockworkChopper extends VehicleEntity {
     private static final EntityDataAccessor<Integer> GEAR=SynchedEntityData.defineId(ClockworkChopper.class,EntityDataSerializers.INT);
     private static final double[] TRAVEL={.20,.43,.73};
     private static final double[] LIFT={.17,.24,.32};
+    /** How long crouch is held, with a gun that uses it, before the pilot is told how to climb out. */
+    private static final int CROUCH_HINT=8;
     private int keys, lastInputTick;
+    private int crouchTicks;
+    private boolean gunUsed;
     private double targetX,targetY,targetZ;
     private float targetYaw,targetPitch;
     private int lerpSteps;
@@ -53,7 +57,29 @@ public final class ClockworkChopper extends VehicleEntity {
     }
     @Override protected void removePassenger(Entity passenger){
         super.removePassenger(passenger);
-        keys=0;
+        keys=0;crouchTicks=0;gunUsed=false;
+    }
+    void gunUsed(){gunUsed=true;}
+    /**
+     * Whether the pilot climbs out this tick, asked once a tick. Crouch is both dismount and the gun's second function (#997).
+     * With such a gun in hand, holding crouch keeps the pilot aboard and letting go without using the gun climbs out.
+     * With anything else in hand crouch dismounts at once.
+     */
+    public boolean pilotLeaves(Player pilot,boolean crouching){
+        boolean gun=FlintlockPistol.crouchMatters(pilot);
+        // The server decides. The client only keeps its own crouch, which vanilla clears for a rider about to leave.
+        if (level().isClientSide) return crouching && !gun;
+        boolean used=gunUsed || FlintlockPistol.busy(pilot);
+        if (crouching){
+            if (!gun && !(crouchTicks>0 && used)) return true;
+            gunUsed=used;
+            if (++crouchTicks==CROUCH_HINT && !used)
+                pilot.displayClientMessage(Component.translatable("chopper.coppermine.crouch_gun",Component.keybind("key.sneak")),true);
+            return false;
+        }
+        boolean leaves=crouchTicks>0 && !used;
+        crouchTicks=0;gunUsed=false;
+        return leaves;
     }
     void acceptControls(Player pilot,int buttons){
         if (level().isClientSide || getFirstPassenger()!=pilot) return;

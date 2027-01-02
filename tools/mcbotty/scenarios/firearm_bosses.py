@@ -637,6 +637,31 @@ def flight(run):
             "target": run.health("@e[tag=flight,limit=1]")}}
         run.s.frame(f"flight-{suffix}-{mount}-fired")
         run.crouch(False)
+        run.s.act("fire", "settle", 10)
+        report = run.report[mount]
+        report["released"] = {"altitude": run.numbers("@s", "Pos")[1], "riding": run.exists("@s[nbt={RootVehicle:{}}]")}
+        if mount != "foot":
+            # Plain and crouched loading aloft, then a long crouch with nothing fired: the harness must hold its height.
+            if not run.solar:
+                run.do(f"item replace entity @s hotbar.1 with {IRON} 16")
+            run.load(40)
+            run.load(40, sneak=True)
+            report["reloaded"] = {"altitude": run.numbers("@s", "Pos")[1], "riding": run.exists("@s[nbt={RootVehicle:{}}]"), "rounds": run.rounds()}
+            run.crouch(True)
+            run.s.act("crouch", "settle", 16)
+            run.s.frame(f"flight-{suffix}-{mount}-held")
+            report["held"] = {"altitude": run.numbers("@s", "Pos")[1], "riding": run.exists("@s[nbt={RootVehicle:{}}]")}
+            run.crouch(False)
+            run.s.act("crouch", "settle", 2)
+            report["let_go"] = {"riding": run.exists("@s[nbt={RootVehicle:{}}]")}
+        if mount == "chopper":
+            run.do("tp @s 200.5 -60 0.5 0 0", "item replace entity @s weapon.mainhand with minecraft:air",
+                   "ride @s mount @e[type=coppermine:clockwork_chopper,limit=1]")
+            run.s.act("rise", "settle", 5)
+            boarded = run.exists("@s[nbt={RootVehicle:{}}]")
+            run.crouch(True)
+            report["bare_hands"] = {"boarded": boarded, "riding_while_held": run.exists("@s[nbt={RootVehicle:{}}]")}
+            run.crouch(False)
         if mount == "harness":
             run.s.act("engage", "raw-key", "key.keyboard.h", "click")
             run.do("curios replace back 0 @s with minecraft:air")

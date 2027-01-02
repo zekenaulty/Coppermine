@@ -22,6 +22,9 @@ Hold the item and use it on clear ground or still water. Allow a two-block-wide,
 | Hold altitude and brake | Release movement and lift controls |
 | Shift speed | V cycles Survey, Cruise and Express |
 | Dismount | The usual dismount key, normally Left Shift |
+| Crouch with a gun | Hold the dismount key, then use the gun |
+
+Crouch and dismount share a key. With a [Double Barrel shotgun](clockwork-shotgun.md#fittings) or a [Clockwork Magazine pistol](clockwork-flintlock.md#fittings) in either hand, holding it keeps you aboard, so you can fire both barrels or top up. Let go without using the gun to climb out. If you used the gun, or had fired it moments before, letting go keeps you in the seat and the next press starts over. With anything else in hand you climb out at once, and that includes a magazine pistol with an Auto-Loader, which needs no crouch.
 
 Change the two flight-specific bindings in **Options → Controls → Key Binds** by searching for `chopper`. Survey tops out at 4 blocks per second, Cruise at 8.6 and Express at 14.6 in level flight. Use Survey to approach a pier or to line up a cave entrance. When the hull reaches water it floats. Dismount on a landing surface. An empty airborne hull settles, and breaking it in Survival returns the Chopper item. A parked vehicle remembers its gear across world saves. A freshly placed one starts in Survey.
 

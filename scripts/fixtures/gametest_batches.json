@@ -236,5 +236,6 @@
   "workshop_catalog:2": 12,
   "workshop_delivery:0": 5,
   "workshop_private:0": 15,
-  "harness_refusals:0": 1
+  "harness_refusals:0": 1,
+  "chopper_crouch:0": 2
 }
