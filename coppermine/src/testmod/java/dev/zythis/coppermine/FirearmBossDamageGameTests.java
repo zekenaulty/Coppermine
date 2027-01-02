@@ -344,6 +344,71 @@ public final class FirearmBossDamageGameTests {
         h.succeed();
     }
 
+    /** Protection left by somebody else's hit holds against every part of the pull, whichever part comes first. */
+    @GameTest(template = "works_lot", timeoutTicks = 200, batch = BATCH)
+    public static void aPullNeverErasesProtectionAnEarlierHitLeft(GameTestHelper h) {
+        var player = shooter(h);
+        var other = shooter(h);
+        var dragon = dragon(h);
+        var head = part(dragon, "head");
+        var trunk = part(dragon, "body");
+        var bystander = ClockworkShotgunGameTests.zombie(h, new BlockPos(12, 2, 18), 1000);
+        face(player, head, 1);
+        var orders = new LinkedHashMap<String, List<Entity>>();
+        orders.put("head alone", List.of(head));
+        orders.put("body alone", List.of(trunk));
+        orders.put("head then body", List.of(head, trunk));
+        orders.put("body then head", List.of(trunk, head));
+        for (float prime : new float[] {60, 10, 0})
+            for (var order : orders.entrySet()) {
+                var label = order.getKey() + " after a hit of " + (int) prime;
+                renew(dragon);
+                bystander.setHealth(1000);
+                bystander.invulnerableTime = 0;
+                if (prime > 0) head.hurt(h.getLevel().damageSources().playerAttack(other), prime);
+                h.assertTrue(dragon.getHealth() == 200 - prime && dragon.invulnerableTime == (prime > 0 ? 20 : 0), label + ": priming fixture");
+                var gun = ClockworkShotgunGameTests.shotgun(0);
+                player.setItemInHand(MAIN, gun);
+                var hits = new LinkedHashMap<Entity, Integer>();
+                for (var part : order.getValue()) hits.put(part, 5);
+                float pellets = volley(gun, FlintlockRound.SHOCK, 5), skill = MarksmanshipSkill.damageMultiplier(player), sum = 0, most = 0;
+                for (var part : order.getValue()) {
+                    float amount = (part == head ? pellets : body(pellets)) * skill;
+                    sum += amount;
+                    most = Math.max(most, amount);
+                }
+                h.assertTrue(sum < 60, label + ": the whole pull must stay weaker than the larger hit");
+                // Unprotected, the parts add up. Protected, only what exceeds the earlier hit gets through.
+                float expected = prime == 0 ? sum : Math.max(0, most - prime);
+                var shell = new FlintlockShot(h.getLevel(), player, gun, FlintlockRound.SHOCK);
+                h.assertTrue(h.getLevel().addFreshEntity(shell), "shell fixture");
+                long marks = MarksmanshipSkill.marks(player);
+                float before = dragon.getHealth();
+                ClockworkShotgun.settle(List.of(Map.entry(shell, hits)));
+                close(h, expected, before - dragon.getHealth(), label);
+                boolean landed = expected > 0;
+                h.assertTrue(dragon.invulnerableTime == 20, label + " left " + dragon.invulnerableTime + " ticks of protection");
+                // Marksmanship counts the dragon and the creature its shock reached. The gun counts the pull.
+                h.assertTrue(MarksmanshipSkill.marks(player) - marks == (landed ? 8 : 0) && PistolProgression.experience(gun) == (landed ? 4 : 0),
+                    label + " earned the wrong practice");
+                h.assertTrue(bystander.getHealth() < 1000 == landed, label + (landed ? " lost its shock" : " shocked others through a refused hit"));
+            }
+        // One pistol round against the same protection: no damage, no effect.
+        renew(dragon);
+        bystander.setHealth(1000);
+        bystander.invulnerableTime = 0;
+        head.hurt(h.getLevel().damageSources().playerAttack(other), 60);
+        var pistol = new ItemStack(FlintlockContent.PISTOL.get());
+        PistolProgression.identify(pistol);
+        player.setItemInHand(MAIN, pistol);
+        new FlintlockShot(h.getLevel(), player, pistol, FlintlockRound.SHOCK).onHitEntity(new EntityHitResult(head));
+        h.assertTrue(dragon.getHealth() == 140 && dragon.invulnerableTime == 20 && bystander.getHealth() == 1000,
+            "a refused pistol round still hurt or shocked something");
+        bystander.discard();
+        dragon.discard();
+        h.succeed();
+    }
+
     @GameTest(template = "works_lot", timeoutTicks = 200, batch = BATCH)
     public static void pistolRoundsSlugsAndBlastsReachTheDragonOncePerShot(GameTestHelper h) {
         var player = shooter(h);

@@ -244,7 +244,10 @@ public final class FlintlockShot extends ThrowableItemProjectile {
         float before = living.getHealth() + living.getAbsorptionAmount();
         boolean damaged = target.hurt(damageSources().thrown(this, getOwner()), amount);
         if (!damaged) return false;
-        if (living instanceof Enemy && living.getHealth() + living.getAbsorptionAmount() < before) awardPractice(living);
+        boolean lost = living.getHealth() + living.getAbsorptionAmount() < before;
+        // A dragon's part reports a hit even when the dragon's invulnerability refused it.
+        if (!lost && target instanceof PartEntity<?>) return false;
+        if (lost && living instanceof Enemy) awardPractice(living);
         return true;
     }
 

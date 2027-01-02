@@ -136,10 +136,11 @@ public final class ClockworkShotgun extends FlintlockPistol {
         for (var total : totals.entrySet()) {
             var creature = total.getKey();
             var carrier = shells.get(creature).getFirst();
-            boolean hurt = false;
+            // Protection an earlier hit left stands for the whole pull, so only damage beyond that hit gets through.
+            boolean sheltered = creature.invulnerableTime > 10, hurt = false;
             for (var part : total.getValue().entrySet()) {
-                // One pull's own hits never shelter the boss's other parts. Invulnerability from before the pull still counts.
-                if (hurt) creature.invulnerableTime = 0;
+                // Otherwise one pull's own hits never shelter the boss's other parts.
+                if (hurt && !sheltered) creature.invulnerableTime = 0;
                 hurt |= carrier.land(part.getKey(), part.getValue());
             }
             if (hurt) for (var shell : shells.get(creature)) shell.mark(creature);

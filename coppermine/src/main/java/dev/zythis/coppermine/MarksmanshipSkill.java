@@ -82,11 +82,17 @@ public final class MarksmanshipSkill {
         // The persisted source must still describe this kind of projectile, never a later weapon in either hand.
         String origin=origin(projectile);
         if(origin.isEmpty()||!origin.equals(data.getString("Origin")))return null;
-        var targets=data.getCompound("Targets");
-        if(targets.getAllKeys().size()>=MAX_TARGETS||targets.getBoolean(target.getUUID().toString()))return null;
         return new Shot(projectile,player,data);
     }
-    /** Native cancellation, shield, armor, resistance and invulnerability remain in charge of the damage pipeline. */
+    /** Each creature earns a shot's marks once. */
+    private static boolean credited(Shot shot,LivingEntity target){
+        var targets=shot.data().getCompound("Targets");
+        return targets.getBoolean(target.getUUID().toString())||targets.getAllKeys().size()>=MAX_TARGETS;
+    }
+    /**
+     * Native cancellation, shield, armor, resistance and invulnerability remain in charge of the damage pipeline. Every hit
+     * of a shot gets the bonus, as one shotgun pull can hit several parts of a dragon.
+     */
     private static void incoming(LivingIncomingDamageEvent event){
         var shot=shot(event.getSource(),event.getEntity());
         float amount=event.getAmount();
@@ -96,7 +102,7 @@ public final class MarksmanshipSkill {
     /** Post runs only after real health/absorption processing; canceled or fully blocked impacts earn no marks. */
     private static void damaged(LivingDamageEvent.Post event){
         if(!(event.getNewDamage()>0||event.getReduction(DamageContainer.Reduction.ABSORPTION)>0))return;
-        var shot=shot(event.getSource(),event.getEntity());if(shot==null)return;
+        var shot=shot(event.getSource(),event.getEntity());if(shot==null||credited(shot,event.getEntity()))return;
         var targets=shot.data().getCompound("Targets");targets.putBoolean(event.getEntity().getUUID().toString(),true);
         shot.data().put("Targets",targets);shot.projectile().getPersistentData().put(PROJECTILE_DATA,shot.data());
         var player=shot.player();long before=marks(player),after=Math.min(Long.MAX_VALUE-MARKS_PER_HIT,before)+MARKS_PER_HIT;
