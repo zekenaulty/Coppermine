@@ -750,7 +750,18 @@ public final class WorkshopDriveChoiceGameTests {
                 var status = s.worker.buildOrder().advance(p, s.worker, s.drawer);
                 h.assertFalse(status != null && status.contains("by hand"), "authorized hub refused · " + status);
             }
-        }).thenWaitUntil(s::built).thenExecute(() -> {
+        });
+        if (route == Route.UPGRADE || print) {
+            var motor = new ItemStack(WaterMillContent.ADVANCED_COMPACT.get());
+            sequence.thenWaitUntil(() -> h.assertTrue(s.worker.pendingUnits(motor) == 1, s.info())).thenExecute(() -> {
+                h.assertTrue(ResourceLocation.fromNamespaceAndPath("coppermine", "integration/advanced_compact_water_mill")
+                    .equals(s.worker.paidRecipe()), "expected selected mill fabrication, got " + s.worker.paidRecipe());
+                h.assertTrue(s.count(WaterMillContent.STANDARD.get().asItem()) == 0 && s.count(AllBlocks.GEARBOX.asItem()) == 0
+                    && s.count(Items.WATER_BUCKET) == 0 && s.count(Items.BUCKET) == 1 && s.count(motor.getItem()) == 0,
+                    "wrong charge or bucket return before drive installation");
+            });
+        }
+        sequence.thenWaitUntil(s::built).thenExecute(() -> {
             s.paid("selected " + route);
             if (route == Route.UPGRADE)
                 h.assertTrue(s.drawer.physicalSupply(savedMotor) == 1
