@@ -9,6 +9,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
@@ -303,7 +304,8 @@ public final class SolarFocusGameTests {
         var plant = BeltWorkshop.live(player, belt).refinery();
         if (!hearth.isEmpty()) h.assertTrue(plant.installHearth(hearth), "the belt refused a Solar Hearth");
         player.getInventory().clearContent();
-        player.setItemInHand(InteractionHand.OFF_HAND, belt);
+        player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+        player.setItemSlot(EquipmentSlot.CHEST, belt);
         return new Worn(player, belt, plant);
     }
 
@@ -403,10 +405,10 @@ public final class SolarFocusGameTests {
         if (work.running()) work.toggleRunning();
         BeltWorkshop.tick(worn.player);
         h.assertTrue(PistolProgression.charge(pistol) == 1_000, "a stopped refinery's hearth gave " + PistolProgression.charge(pistol));
-        worn.player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+        worn.player.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
         BeltWorkshop.tick(worn.player);
         h.assertTrue(PistolProgression.charge(pistol) == 1_000, "a belt that came off still charged a gun");
-        worn.player.setItemInHand(InteractionHand.OFF_HAND, worn.belt);
+        worn.player.setItemSlot(EquipmentSlot.CHEST, worn.belt);
         var removed = BeltWorkshop.live(worn.player, worn.belt).refinery().hearth.remove();
         h.assertTrue(!removed.isEmpty(), "the hearth did not come out");
         BeltWorkshop.tick(worn.player);
@@ -414,6 +416,75 @@ public final class SolarFocusGameTests {
         // The gun's own core carries on.
         FlintlockPistol.solarCharge(worn.player, pistol);
         h.assertTrue(PistolProgression.charge(pistol) >= 2_000, "the glowstone core stopped");
+        h.succeed();
+    }
+
+    private static BeltWorkshop twin(GameTestHelper h, ServerPlayer player) {
+        var belt = new ItemStack(BeltContent.BELT.get());
+        BeltContent.identify(belt);
+        BeltWorkshopGameTests.socket(belt);
+        for (var part : java.util.List.of(AdvancedWorksContent.REFINERY_ITEM.get(), BeltContent.COUPLER.get()))
+            h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(part), player) == 1, "the second belt refused " + part);
+        var work = BeltWorkshop.live(player, belt);
+        h.assertTrue(work.refinery().installHearth(new ItemStack(SolarThermalContent.MASTER_HEARTH.get())), "the second belt refused its Hearth");
+        work.changed();
+        return work;
+    }
+
+    /** Joules in a belt's hearth, read through whichever session owns the belt now. */
+    private static long stored(ServerPlayer player, ItemStack belt) { return BeltWorkshop.live(player, belt).refinery().hearth.storedJoules(); }
+
+    /** One belt worn and its twin offhand: the worn one alone pays for each joule, through a swap, a removal and a full Focus. */
+    @GameTest(template = "test_room", timeoutTicks = 200, batch = BATCH)
+    public static void onlyTheWornBeltFeedsAGunWhenASecondIsHeld(GameTestHelper h) {
+        for (boolean shotgun : new boolean[] {false, true}) {
+            var label = shotgun ? "shotgun: " : "pistol: ";
+            var worn = worn(h, new ItemStack(SolarThermalContent.MASTER_HEARTH.get()));
+            var player = worn.player;
+            var a = worn.belt;
+            var b = twin(h, player).belt();
+            h.assertTrue(!BeltContent.read(a).getUUID("BeltId").equals(BeltContent.read(b).getUUID("BeltId")), "the belts share an identity");
+            long made = (worn.plant.hearth.watts() - SolarThermalNetwork.wattsForLevel(HeatLevel.SEETHING)) / 20;
+            var gun = solar(h, shotgun, 0);
+            player.setItemInHand(MAIN, gun);
+
+            // A alone, then A with B held: the same rate, and nothing from B.
+            for (int i = 0; i < 5; i++) BeltWorkshop.tick(player);
+            h.assertTrue(PistolProgression.charge(gun) == 5_000 && stored(player, a) == 5 * (made - 1_000), label + "one worn belt did not balance");
+            player.setItemInHand(InteractionHand.OFF_HAND, b);
+            var held = b.copy();
+            for (int i = 0; i < 5; i++) BeltWorkshop.tick(player);
+            h.assertTrue(PistolProgression.charge(gun) == 10_000 && stored(player, a) == 10 * (made - 1_000), label + "a held belt changed the worn one's rate");
+            h.assertTrue(ItemStack.matches(held, b) && stored(player, b) == 0, label + "the held belt ran too");
+
+            // Swapped with the Focus half charged, B pays from its first tick and A stops.
+            player.setItemSlot(EquipmentSlot.CHEST, b);
+            player.setItemInHand(InteractionHand.OFF_HAND, a);
+            for (int i = 0; i < 5; i++) BeltWorkshop.tick(player);
+            h.assertTrue(PistolProgression.charge(gun) == 15_000 && stored(player, b) == 5 * (made - 1_000)
+                && stored(player, a) == 10 * (made - 1_000), label + "the swap drew twice, from the old belt or not at all: gun "
+                + PistolProgression.charge(gun) + ", worn " + stored(player, b) + ", held " + stored(player, a));
+
+            // A seated round keeps what it was paid; only the remaining 5 kJ of room is filled and the rest stays in B.
+            PistolProgression.addCharge(gun, PistolProgression.CHARGE_CAPACITY - 15_300);
+            BeltWorkshop.tick(player);
+            h.assertTrue(PistolProgression.charge(gun) == PistolProgression.CHARGE_CAPACITY && stored(player, b) == 6 * made - 5_300,
+                label + "a nearly full Focus did not return the rest to its belt");
+            seat(h, player, gun, 1, label + "after a full Focus");
+            long after = PistolProgression.charge(gun), heat = stored(player, b);
+            h.assertTrue(after == PistolProgression.CHARGE_CAPACITY - COST, label + "seating a round cost " + (PistolProgression.CHARGE_CAPACITY - after));
+            BeltWorkshop.tick(player);
+            h.assertTrue(PistolProgression.charge(gun) == after + 1_000 && stored(player, b) == heat + made - 1_000, label + "a seated round upset the count");
+
+            // With nothing worn, the held belt's workshop runs on but its Coupler does not.
+            player.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
+            long idle = stored(player, a);
+            BeltWorkshop.tick(player);
+            h.assertTrue(PistolProgression.charge(gun) == after + 1_000, label + "a belt in the offhand charged the gun with none worn");
+            h.assertTrue(stored(player, a) == idle + made, label + "the held belt lost heat that no gun received");
+            FlintlockPistol.solarCharge(player, gun);
+            h.assertTrue(PistolProgression.charge(gun) >= after + 2_000, label + "the gun's own core stopped");
+        }
         h.succeed();
     }
 }

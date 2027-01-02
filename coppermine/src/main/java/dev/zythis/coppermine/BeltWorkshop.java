@@ -340,7 +340,9 @@ final class BeltWorkshop {
         if(work.refinery==null)return;
         work.loading=true;work.dirty=false;
         var refinery=work.refinery;
-        refinery.hearth.portableTick(0,data.getBoolean(SolarCoupler.KEY)?spare->SolarCoupler.feed(player,spare):null);
+        // A belt held offhand runs its workshop when none is worn, but only a worn belt charges guns.
+        boolean couples=data.getBoolean(SolarCoupler.KEY)&&belt!=player.getOffhandItem();
+        refinery.hearth.portableTick(0,couples?spare->SolarCoupler.feed(player,spare):null);
         int rpm=0;
         if(work.running&&!HubContent.isHub(player.level())&&refinery.portableNeedsDrive()&&refinery.engines.enabled()){
             float impact=refinery.beltImpact();

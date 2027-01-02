@@ -1,6 +1,6 @@
 """#998: both guns against End Crystals and the real Ender Dragon, solar rays, belt charging, and firing crouched in flight.
 
-python scenarios/firearm_bosses.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR --phase ground|pillar|perched|flying|fitting|charging|solar|guidance|flight
+python scenarios/firearm_bosses.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR --phase ground|pillar|perched|flying|fitting|belts|charging|solar|guidance|flight
 Use a new disposable client at the title screen. Run ground first: it makes a Creative Superflat world, seed 998. Later
 phases rejoin it. Guns, rounds and the spring charge are supplied by command. The player fires in Survival through
 the real use key, and every gun is loaded by holding it.
@@ -11,6 +11,8 @@ the real use key, and every gun is loaded by holding it.
   flying  a developed pistol shoots the dragon in flight until it dies, with the game frozen while the script aims
   fitting a Solar Focus and a Double Barrel go on a shotgun at the Equipment bench, and a belt takes its socket, refinery,
           Master Solar Hearth and Solar Coupler by crouch-using each on that table. Leaves the belt worn. Run before charging
+  belts   with that belt worn, a second one in the offhand: its Coupler fitted through Equipment's Off hand, then both guns
+          charging with both belts, with the two swapped, and with none worn. Leaves no belt worn; run fitting again after
   charging  in the End: how fast both guns charge with the worn belt, then with the glowstone core alone
   solar   one barrel and both barrels of rays at a husk, loaded by holding use. The wheel chooses solar fire. Needs the
           client's Particles option at All
@@ -294,6 +296,38 @@ def flying(run):
 FOCUSED = {"practice": 1600, "core": "minecraft:diamond", "fittings": "barrel:1b,double:1b,focus:1b"}
 
 
+def fit_held(run, *parts):
+    """A new Work Belt in the offhand, and what crouch-using each part on the table said."""
+    s, said = run.s, {}
+    run.do("clear @s", "item replace entity @s weapon.offhand with coppermine:work_belt", "tp @s 0.5 -60 3.5 0 15")
+    s.act("slot", "key", "key.hotbar.1", "click")
+    for part in parts:
+        run.do(f"item replace entity @s hotbar.0 with coppermine:{part}")
+        time.sleep(.4)
+        mark = s.chat_mark()
+        run.crouch(True)
+        s.act("fit", "key", "key.use", "click")
+        s.act("fit", "settle", 6)
+        run.crouch(False)
+        said[f"{len(said) + 1} {part}"] = [line[-120:] for line in s.chat_since(mark)]
+    return said
+
+
+def wear_held(run):
+    """Put the offhand belt in the belt slot through the table's Worn gear card. A belt worn before goes to the offhand."""
+    s = run.s
+    run.do("item replace entity @s hotbar.0 from entity @s weapon.offhand", "item replace entity @s weapon.offhand with air")
+    s.act("wear", "key", "key.hotbar.9", "click")
+    belt_reach.use(s)
+    spot = belt_reach.slot_at(s, belt_reach.holding(s, "coppermine:work_belt")[0])
+    belt_reach.click(s, *spot)
+    insert = next(w for w in s.widgets() if mcbotty.label_of(w) == "+ Belt")
+    belt_reach.click(s, insert["x"] + 23, insert["y"] - 46)
+    belt_reach.click(s, *spot)
+    bench.close(s)
+    run.do("item replace entity @s weapon.offhand from entity @s hotbar.0", "item replace entity @s hotbar.0 with air")
+
+
 def fitting(run):
     s = run.s
     join_latest(s)
@@ -318,35 +352,17 @@ def fitting(run):
         bench.close(s)
         line = run.ask('data get entity @s Inventory[{id:"%s"}].components."minecraft:custom_data".FlintlockProgress.Fittings' % SHOTGUN)
         run.report[f"bench_{name}"]["fittings"] = line.split("entity data: ", 1)[-1]
-    run.do("clear @s", "item replace entity @s weapon.offhand with coppermine:work_belt", "tp @s 0.5 -60 3.5 0 15")
-    said = run.report["belt"] = {}
-    s.act("slot", "key", "key.hotbar.1", "click")
-    for part in ("solar_coupler", "foldstone_fitting", "advanced_refinery", "solar_coupler", "master_solar_hearth"):
-        run.do(f"item replace entity @s hotbar.0 with coppermine:{part}")
-        time.sleep(.4)
-        mark = s.chat_mark()
-        run.crouch(True)
-        s.act("fit", "key", "key.use", "click")
-        s.act("fit", "settle", 6)
-        run.crouch(False)
-        said[f"{len(said) + 1} {part}"] = [line[-120:] for line in s.chat_since(mark)]
+    run.report["belt"] = fit_held(run, "solar_coupler", "foldstone_fitting", "advanced_refinery", "solar_coupler", "master_solar_hearth")
     s.frame("fitting-belt", 4)
-    # Wear it through the table's Worn gear card.
-    run.do("item replace entity @s hotbar.0 from entity @s weapon.offhand", "item replace entity @s weapon.offhand with air",
-           "tp @s 0.5 -60 3.5 0 30")
-    s.act("wear", "key", "key.hotbar.9", "click")
-    belt_reach.use(s)
-    belt_reach.click(s, *belt_reach.slot_at(s, belt_reach.holding(s, "coppermine:work_belt")[0]))
-    insert = next(w for w in s.widgets() if mcbotty.label_of(w) == "+ Belt")
-    belt_reach.click(s, insert["x"] + 23, insert["y"] - 46)
+    wear_held(run)
     s.frame("fitting-belt-worn", 4)
     run.report["belt_left_in_hand"] = belt_reach.holding(s, "coppermine:work_belt")
     bench.close(s)
 
 
-def watch_charge(run, source, watch):
+def watch_charge(run, source, watch, only=None, kind=None):
     """Each gun from empty: the rate between the first and last rise seen while watching."""
-    for label, item in (("pistol", PISTOL), ("shotgun", SHOTGUN)):
+    for label, item in ((only, kind),) if only else (("pistol", PISTOL), ("shotgun", SHOTGUN)):
         run.gun(item, practice=1600, core="minecraft:diamond", fittings="focus:1b" + (",double:1b" if label == "shotgun" else ""), solar=True)
         rises, last, until = [], 0, time.monotonic() + watch
         while time.monotonic() < until and last < 380_000:
@@ -376,6 +392,59 @@ def charging(run):
     watch_charge(run, "belt", 3)
     run.do("curios replace belt 0 @s with minecraft:air")
     watch_charge(run, "glowstone", 8)
+
+
+def heat(run):
+    """Joules in the worn and the held belt's Hearths, and each belt's identity."""
+    out = {}
+    for name, path in (("worn", '"neoforge:attachments"."curios:inventory"'), ("held", "Inventory[{Slot:-106b}]")):
+        text = run.ask(f"data get entity @s {path}")
+        joules, belt = re.search(r"Joules: (\d+)L", text), re.search(r"BeltId: \[I; ([-\d, ]+)\]", text)
+        out[name] = {"joules": int(joules[1]) if joules else None, "id": belt[1] if belt else None, "coupler": "SolarCoupler: 1b" in text}
+    return out
+
+
+def belts(run):
+    """Two belts at once (#998): fit the held one at the bench, then charge with both, swapped, and with none worn."""
+    s = run.s
+    join_latest(s)
+    run.do("gamerule sendCommandFeedback true", "tick rate 20", "gamemode survival", "execute in minecraft:overworld run tp @s 0.5 -60 3.5 0 15")
+    time.sleep(3)
+    run.do("fill -6 -55 -6 6 -55 14 black_concrete")  # Roofed: the guns keep only their 1 kW core.
+    run.report["held_belt"] = fit_held(run, "foldstone_fitting", "advanced_refinery", "master_solar_hearth")
+    run.report["before_bench"] = heat(run)
+    run.do("item replace entity @s hotbar.0 with coppermine:solar_coupler 2")
+    bench.open_bench(s)
+    s.click("bench", "Equipped item")
+    time.sleep(.6)
+    for _ in range(12):
+        shown = [mcbotty.label_of(w) for _, w in mcbotty.walk(s.screen()) if w.get("visible")]
+        if any((label or "").startswith("Off hand") for label in shown):
+            break
+        s.click("bench", "Next equipped slot")
+        time.sleep(.5)
+    index = next(i for i, slot in bench.slots(s).items() if i >= 3 and slot["item"]["id"] == "coppermine:solar_coupler")
+    bench.click(s, index, bench.origin(s), shift=True)
+    s.frame("belts-off-hand-quoted", 6)
+    run.report["bench_labels"] = [mcbotty.label_of(w) for _, w in mcbotty.walk(s.screen()) if w.get("visible") and mcbotty.label_of(w)][:40]
+    s.click("bench", "Apply")
+    time.sleep(.8)
+    s.frame("belts-off-hand-fitted", 4)
+    run.report["bench_left"] = bench.bench(s)
+    bench.close(s)
+    run.report["after_bench"] = heat(run)
+    run.report["charging"] = {}
+    for label, item in (("pistol", PISTOL), ("shotgun", SHOTGUN)):
+        for case in ("held_too", "swapped", "none_worn"):
+            if case == "swapped":
+                wear_held(run)
+            elif case == "none_worn":
+                run.do("curios replace belt 0 @s with minecraft:air")
+            before = heat(run)
+            watch_charge(run, f"{case}", 4, label, item)
+            run.report["charging"][f"{label}_{case}"]["belts"] = [before, heat(run)]
+        # The belt that stayed offhand goes back on, so both guns start alike with one belt worn.
+        wear_held(run)
 
 
 def solar(run):
@@ -513,7 +582,7 @@ def flight(run):
     run.do("kill @e[tag=flight]")
 
 
-PHASES = {"ground": ground, "pillar": pillar, "perched": perched, "flying": flying, "fitting": fitting, "charging": charging, "solar": solar, "guidance": guidance, "flight": flight}
+PHASES = {"ground": ground, "pillar": pillar, "perched": perched, "flying": flying, "fitting": fitting, "charging": charging, "belts": belts, "solar": solar, "guidance": guidance, "flight": flight}
 
 
 def main():
