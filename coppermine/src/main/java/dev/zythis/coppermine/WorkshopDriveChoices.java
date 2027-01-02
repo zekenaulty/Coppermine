@@ -87,8 +87,11 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, List<Line> wheels, 
         String label() { return line.name + " · " + preset.block().getName().getString() + " · " + preset.rpm + " RPM"; }
 
         String guide(WorkshopLot lot) {
-            return label() + " at " + at(lot).toShortString() + " · axle " + line.axis(lot)
-                + (line.reverse(lot) ? ", reverse" : ", normal") + ". Preset before coupling. Sealed, no water needed.";
+            return label() + " at " + at(lot).toShortString() + " · " + coupling(lot) + " Sealed, no water needed.";
+        }
+
+        String coupling(WorkshopLot lot) {
+            return "axle " + line.axis(lot) + (line.reverse(lot) ? ", reverse" : ", normal") + ". Set before coupling.";
         }
 
         ConstructionPlan.Cell cell() {
@@ -344,7 +347,14 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, List<Line> wheels, 
         for (var fit : fits) {
             if (!level.hasChunkAt(fit.at(lot))) return "Load " + fit.at(lot).toShortString() + ".";
             if (fit.settingOnly() && !level.getBlockState(fit.at(lot)).is(fit.preset.block())) return restore(fit.at(lot));
-            if (!fit.correct(level, lot)) return fit.guide(lot);
+            if (!fit.correct(level, lot)) {
+                var pos = fit.at(lot);
+                if (!level.isEmptyBlock(pos) && !fit.before.equals(prior(level, pos)))
+                    return "Check " + fit.line.name + " hub at " + pos.toShortString()
+                        + ". Changed since order. Check the bill before adjusting or replacing it.";
+                // Keep the two-line bill header short. How to includes the full part and water advice.
+                return fit.line.name + " at " + pos.toShortString() + " · " + fit.preset.rpm + " RPM · " + fit.coupling(lot);
+            }
             if (!SawmillDrives.independent(level, lot, fit.line))
                 return fit.line.name + " · check the 1:1 shafts and disconnect extra loads at " + fit.at(lot).toShortString() + ".";
         }

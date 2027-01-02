@@ -35,16 +35,20 @@ public final class WaterMillPlan {
             drives = plan != null ? plan.drives() : print != null ? print.drives() : WorkshopDriveChoices.NONE;
         }
 
+        public boolean hasFittings() { return !drives.fits().isEmpty(); }
+
         public DriveHint at(Level level, WorkshopLot lot, BlockPos pos) {
             var fit = drives.at(lot, pos);
             if (fit == null) return null;
             if (fit.correct(level, lot)) return new DriveHint(true, false, false, "");
             boolean change = !fit.before().isEmpty() && fit.before().equals(WorkshopDriveChoices.prior(level, pos));
             boolean blocked = !change && (fit.settingOnly() || !level.isEmptyBlock(pos));
-            String action = blocked ? "Check" : !change ? "Add" : fit.settingOnly() ? "Set" : "Swap";
+            if (blocked) return new DriveHint(false, false, true,
+                "Check " + fit.line().name() + " hub · changed since order · see bill");
+            String action = !change ? "Add" : fit.settingOnly() ? "Set" : "Swap";
             String text = action + " " + fit.line().name() + " · " + fit.preset().rpm + " RPM · axle "
                 + fit.line().axis(lot) + (fit.line().reverse(lot) ? " reverse" : " normal") + " · see bill";
-            return new DriveHint(false, change, blocked, text);
+            return new DriveHint(false, change, false, text);
         }
     }
 

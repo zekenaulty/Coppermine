@@ -607,6 +607,50 @@ public final class WorkshopDriveChoiceGameTests {
         s.h.assertTrue(issue.isEmpty(), issue);
     }
 
+    private static void stageV(WorkshopBuilderGameTests.Site s) {
+        for (var cell : s.cells(5)) {
+            var pos = s.lot.ground().offset(cell.offset());
+            if (cell.fitsWorkshop(s.level, pos, false)) continue;
+            s.h.assertTrue(s.level.isEmptyBlock(pos), "refit setup replaced a drive");
+            s.level.setBlockAndUpdate(pos, cell.sample());
+            if (s.level.getBlockEntity(pos) instanceof CompactWaterMillEntity mill) mill.setSelectedRpm(64);
+        }
+        s.record().putInt("Stage", 5);
+    }
+
+    // A cancellation can revoke a guide inside a protection callback. The old assignment
+    // object still contains its copy and order ids, even after removal from the ledger.
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 500)
+    public static void canceledDuringWheelRemoval(GameTestHelper h) {
+        var s = new WorkshopBuilderGameTests.Site(h, "SawStop", 5, Direction.SOUTH, false);
+        s.standing();
+        stageV(s);
+        h.startSequence().thenWaitUntil(s::running).thenExecute(() -> {
+            start(s, "CKK");
+            var part = WaterMillContent.ADVANCED_COMPACT.get().asItem();
+            s.put(part, 1);
+            s.assign();
+            var hub = s.lot.local(5, 2, 2);
+            var wheel = s.level.getBlockEntity(hub);
+            boolean[] canceled = { false };
+            java.util.function.Consumer<net.neoforged.neoforge.event.level.BlockEvent.BreakEvent> stop = event -> {
+                if (event.getPlayer() == s.player && event.getPos().equals(hub))
+                    canceled[0] = MillUpgrade.cancel(s.player);
+            };
+            var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+            bus.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, stop);
+            try {
+                s.worker.buildOrder().advance(s.player, s.worker, s.drawer);
+            } finally {
+                bus.unregister(stop);
+            }
+            h.assertTrue(canceled[0] && VillageProjects.upgrade(VillageCommissions.ledger(s.player), s.id).isEmpty(),
+                "did not cancel the current refit");
+            h.assertTrue(wheel == s.level.getBlockEntity(hub) && s.count(part) == 1 && s.count(AllBlocks.WATER_WHEEL.asItem()) == 0,
+                "canceled guide still spent the Compact and replaced the wheel");
+        }).thenExecute(s::finish);
+    }
+
     private enum Route { UPGRADE, PRINT, REFIT, MOBILE }
 
     @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 4800)
@@ -632,14 +676,7 @@ public final class WorkshopDriveChoiceGameTests {
         } else {
             s.standing();
             if (refit) {
-                for (var cell : s.cells(5)) {
-                    var pos = s.lot.ground().offset(cell.offset());
-                    if (cell.fitsWorkshop(s.level, pos, false)) continue;
-                    h.assertTrue(s.level.isEmptyBlock(pos), "refit setup replaced a drive");
-                    s.level.setBlockAndUpdate(pos, cell.sample());
-                    if (s.level.getBlockEntity(pos) instanceof CompactWaterMillEntity mill) mill.setSelectedRpm(64);
-                }
-                s.record().putInt("Stage", 5);
+                stageV(s);
                 sequence.thenWaitUntil(s::running);
             } else sequence.thenWaitUntil(() -> priorReady(s));
             sequence.thenExecute(() -> {
@@ -692,6 +729,12 @@ public final class WorkshopDriveChoiceGameTests {
             if (!print) h.assertTrue(s.barrel(5).countItem(Items.DIAMOND) == 3, "lost old stock");
         }).thenWaitUntil(s::running).thenExecute(() -> {
             s.reload();
+            if (print) Blueprints.refresh(p, s.plot);
+            var connections = WorkshopService.inspect(p, s.id);
+            h.assertTrue(connections != null && connections.line.nodes.size() == 10, "missing connections " + route);
+            long pastes = connections.line.nodes.stream().filter(n -> !n.ready()).count();
+            h.assertTrue(pastes == (print ? 10 : 0) && (print || connections.job.key().equals("log_build")),
+                "changed routes or job before filing " + route + " · pastes " + pastes + " · " + connections.job.key());
             s.register();
             if (print) s.job("log_build");
             h.assertTrue(WorkshopService.inspect(p, s.id).job.key().equals("log_build"), "changed existing job " + route);

@@ -141,8 +141,9 @@ public final class BlueprintGuide {
             hint = "Y " + focus.pos.getY() + "   " + drive.text();
             return true;
         }
-        String legend = upgrade ? "Blue · add    Gold · change    Red · check"
+        String legend = upgrade ? "Blue · add    Gold · swap crank    Red · check"
             : "Blue · add    Gold · replace    Red · clear";
+        if (drives.hasFittings()) legend = "Blue · add    Gold · change    Red · check";
         if (!beds.isEmpty() && hit != null && (focus == null || GardenStep.isBed(focus.cell.symbol()))) {
             for (var bed : beds) {
                 var soil = corner.offset(bed);

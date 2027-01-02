@@ -89,11 +89,39 @@ Both motor shortages paid four ordinary Compact mills, four gearboxes and one wa
 
 Each row checks the paid loads described above. In the same run, the three staged controls took 1,439 ticks on the wheel, 620 on the sealed saw and 1,435 on the sealed saw with a slow exit. The signed hub speed and the blade speed differ because the gears reverse rotation. The tests stage the lesson, equipment, site access and station supplies. They exercise the real station, recipes and physical machine lines.
 
+## Same-hall refit with one real motor fabrication
+
+Use a separate copy of the standing IV, the adapter over `7aeb7b63` and the ordinary client. Commission the IV, select **Logs → Building boards**, leave the wheel and Gardener on Keep, and build V with the new Artisan at 64. One assignment used the 11 additions, making five missing planks from two logs in two paid batches. Finish. Run a ten-log load on each line. After delivery select [the single saw swap](refit-v.png) from the finished V. Check the drawer before assigning.
+
+The test fixture supplied the geared lesson, four Compact Water Mills, four gearboxes, a water bucket and no finished motor. The operator started the refit and used one paper assignment. No manufacturing order, hand placement or new paste. The station named the Advanced Compact, fabricated one and installed it. The drawer now held three surplus planks as before, one empty bucket, one returned wheel and one flint. The Artisan’s saved crafting count was three with its building dividend ledger marked Found, consistent with a bench dividend. The flint is outside the drive bill. Finish kept Building boards and ten configured connections.
+
+| Same outlet and rear motors | Start tick | Last incomplete | First delivered | Elapsed server ticks |
+| --- | ---: | ---: | ---: | ---: |
+| Wheel at 8 RPM | 19,190 | 20,604 | 20,613 | 1,415–1,423 |
+| Sealed at 64 RPM | 21,076 | 21,690 | 21,699 | 615–623 |
+
+The fixture read the same two receivers and barrel periodically. The first load went from zero to 59 building + one retained + 40 crafted. The second started with those boards still in place and finished at 119 + one + 80. For each run the last incomplete sample had seven in the rear barrel. The final outlet movement took six of those. These intervals bound the actual final receipt and include extraction. The slower outlet comparison uses the independent staged regression above.
+
+The first refit check also showed a transient stall message on the tick the new drive was placed. The adapter now allows Create to attach the source before the normal completion check, then directs the player to Active guide and only outstanding pastes. Finish still checks the actual machine.
+
+## Keep one drive and install the other
+
+These two Survival sessions used a disposable south-facing V hall, the drive adapter over `d1a5fe93`, a stationary Builder and a staged front wheel. The Gardener ran at 256 RPM and the Artisan at 64. The site already held 59 building boards, one retained and 40 crafted. Start a finished refit for the Compact saw at 64 and Heavy Artisan at 256. Leave the Gardener alone.
+
+1. At scale 2 the [gold saw hub](swap-wide.png) showed the quoted change. The test fixture temporarily replaced that wheel with stone. The [red hub](blocked-wide.png) identified the change since the order. Restore the wheel and choose **Keep Saw** from the active bill. The [same guide](keep-wide.png) lost the front marker immediately and still had one change left.
+2. Stop both processes. Reopen the world with GUI scale 3. The first server read retained both Keep entries and the Heavy request. The [cold bill](kept-bill.png) listed one Heavy, one swap and no blocked parts. This capture also showed the last words of the long header missing. The shorter header now gives the hub, RPM and coupling first. The full instructions remain in How to.
+3. Compare the [gold Artisan hub](swap-compact.png) with the [stone obstruction](blocked-compact.png). Stage one Advanced Heavy in the drawer. Assign with paper while obstructed. The Builder stopped at the Artisan hub and left the Heavy untouched. Pause with paper and restore the quoted Compact at 64 RPM, normal, on X. Assign again. The Heavy installed at 256 RPM and exactly one Compact returned with its 64 RPM component. The existing wheel and three surplus planks in the drawer stayed there. The fabrication count stayed at two.
+4. Open Active guide and Finish. The original saw wheel still faced west. The Gardener still ran at 256 and all 100 boards remained. Building boards stayed selected with all ten connections ready. No paste was needed.
+
+The fixture changed the hub and restored it for the conflict control. It did not supply the Keep decision or the exchange. A separate cancellation control withdrew the order during the wheel break event. The first run replaced the wheel anyway. The Builder now checks the live assignment and the requested change again at the exchange. The regression requires the original wheel and the unspent motor.
+
 ## Temporary integration checkpoint
 
-On the shared `9f12edaf` base, combine this branch’s Java changes with Dispatch’s `7aeb7b63` sources in a disposable worktree. Apply [the drive adapter](builder-adapter.patch) only to the returned `WorkshopBuilder.java` blob `8e19656bde99e53da57837689cbeeba0cf3d53f6`. The result should be `b1b3587d6b6174cdbdd68c950f4cb07cb624b1d4`. This is the tested prelanding combination. Reconcile the adapter with the new Builder handback and remove this temporary patch before review.
+On the shared `9f12edaf` base, combine this branch’s Java changes with Dispatch’s `db96ab5ba9deb2442d72e552d514a7d9f0484e31` sources in a disposable checkout. Apply [the drive adapter](builder-adapter.patch) only to the returned `WorkshopBuilder.java` blob `20e372e6e3490d5b2385ff826998dfff7e5667f4`. The result should be `c86fe3862599a6038dfb5bfa0312b803217376f6`. Remove the temporary patch when integrating the released Builder before review.
 
-The combined local run passed 196 required tests through server shutdown. Use the command at the top with this filter.
+The focused `workshop_drive_choices,builder_manufacturing` run passed 46/46. One Advanced Compact had to be made from the four small mills, gearboxes and water bucket in each stationary upgrade and learned print. On each the single automatic batch installed the selected drive, returned the empty bucket and left no manufacturing order. After reloading, the learned site needed ten pastes and the three existing sites needed zero. Building boards stayed selected on the existing sites. All four delivered 59 + one + 40 after the paid load.
+
+The wider run with the shorter drive header passed 207/207 through shutdown on Normal. The IV upgrade, learned print, finished refit and mobile upgrade settled in 608, 630, 612 and 624 ticks respectively. The staged wheel, sealed and restricted outlet took 1,432, 613 and 1,427. Use the command at the top with this filter.
 
 ```text
 workshop_drive_choices,workshop_delivery,workshop_private,workshop_upgrades,mill_upgrade,workshop_directory,workshop_builder,sawmill_,building_plaques,direct_workshops,construction_workshops,builder_manufacturing,construction_manufacturing
