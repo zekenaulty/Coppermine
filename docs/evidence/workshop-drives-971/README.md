@@ -10,7 +10,7 @@ Use the repository's prepared JDK 21 and pack cache in a disposable checkout.
 bash gradlew --offline -Pcoppermine -PcopperTests -PgameTests=workshop_drive_choices runGameTestServer
 ```
 
-Look for the three `DRIVE971` receipts. The signed saw speed depends on the lot bearing. The times below use absolute RPM and server ticks.
+Look for the `DRIVE971` receipts. The three labeled staged isolate blade and outlet speed. The signed saw speed depends on the lot bearing. The times below use absolute RPM and server ticks.
 
 ## Equal inputs, independent lines
 
@@ -22,7 +22,7 @@ The controls stage the physical V shop, commission real ports, select Logs → B
 | Advanced Compact, 64 RPM | 64/s | 609 | 614 |
 | Advanced Compact, 64 RPM | 1/s | 1,423 | 1,428 |
 
-All three delivered 59 planks into building supply, held one in the rear barrel and crafted 40 in the crew drawer. Both lots of logs were consumed. The test requires an empty saw, Depot and return buffer and no loose items. The faster blade roughly doubled delivery here. At a slow outlet it gave no useful advantage. Transfer phase affects the ticks. These measurements are neither client frame times nor a general rate guarantee.
+All three delivered 59 planks into building supply, held one in the rear barrel and crafted 40 in the crew drawer. Both lots of logs were consumed. The test requires an empty saw, Depot and return buffer and no loose items. The faster blade roughly doubled delivery here. At a slow outlet it gave no useful advantage. Transfer phase affects the ticks. These measurements use server ticks on a specific layout.
 
 The orientation check stages four separate sealed shops and reads actual machine speeds and stress before and after a block-entity save and load. A Spring Cell adds 4 SU/RPM. The Artisan at 256 RPM therefore needs 7,168 SU against 8,192 supplied by Advanced Heavy. The standard Advanced Compact supplies 4,096. The tests check the three hubs separately, including orientation of the saw, exact material rows and credit, stronger replacements, stale previews, and invalid order codes. These staged controls do not prove Builder installation, automatic manufacture, a process restart or unaided discovery.
 
@@ -30,11 +30,11 @@ The orientation check stages four separate sealed shops and reads actual machine
 
 The `netBillAndStaleHub` case saves the choices and reads them back before removing two drives. The first version put a Water Wheel and an Advanced Compact back on the bill and allowed a free gear change to become another paid installation. On the corrected bill, an original Keep, a recovered Keep and a free adjustment each point to a blocked socket with no new item owed. The separately ordered Artisan motor remains on the bill. An empty socket quoted for a new part still needs that part.
 
-The same case reads the return stack from an installed Advanced Compact named Grove, set to 128 RPM and reversed. Reconstructing only the gear and direction lost the name. The test compares all carried components and requires exactly one item. This checks the proposed return before the exchange. The worker must still check the credit before requesting parts and prove a canceled or vetoed placement leaves the entire exchange intact.
+The same case reads the return stack from an installed Advanced Compact named Grove, set to 128 RPM and reversed. Reconstructing only the gear and direction lost the name. The test compares all carried components and requires exactly one item. This checks the proposed return before the exchange. The finished V case below covers veto and cancellation at the station.
 
 ## Power at the far end of an empty socket
 
-In `previewsRecheckTheDoorAndEachLine`, remove the original wheel, wait for the saw to stop, then drive the upper cog from the side with a staged motor at 32 RPM. The previous socket check allowed a second drive while the saw was running. The new check inspects each section of the line. With the backup running, the preview gives a reason and withholds the purchase estimate. A preselected sealed drive also fails its installation check. Disconnecting the backup and stopping the saw restores both choices on a fresh preview. This exercises the quote and installation guard. The worker must recheck before committing materials.
+In `previewsRecheckTheDoorAndEachLine`, remove the original wheel, wait for the saw to stop, then drive the upper cog from the side with a staged motor at 32 RPM. The previous socket check allowed a second drive while the saw was running. The new check inspects each section of the line. With the backup running, the preview gives a reason and withholds the purchase estimate. A preselected sealed drive also fails its installation check. Disconnecting the backup and stopping the saw restores both choices on a fresh preview. This exercises the quote and installation guard. The worker also checks before committing materials.
 
 ## Start, resume and drop one swap
 
@@ -52,3 +52,49 @@ This directed restart checks an unpaid guide. The test fixture staged the hall, 
 * The [compact on-site order](upgrade-compact.png) shows the Gardener retained and one Compact due. The Island finish shown uses local materials. The test compares the illustrated finish in the full plan and the Style bill on the standing site.
 * A comparison against the actual drawing initially found material categories in place of the named items on a learned sheet. The selected drawing now uses the existing placed-item counter. The standard wheel version has 177 parts with its water bucket. The sealed version has 176, including 20 cobblestone, 18 stone bricks and 16 spruce slabs. Each line is checked against the independent site survey. Markers such as the 184 Keep squares include clearance. They are not a count of paid blocks.
 * The first damaged-ticket control dropped the saved front entry and got a stock wheel instead of a refusal. New orders explicitly record a new wheel separately from Keep. A missing line or duplicate socket now invalidates the selected order. Earlier unmodified drawings still read normally.
+
+## A real assignment across two server processes
+
+Before the manufacturing branch landed, the directed client check combined the drive adapter with Dispatch's `cffcd19f` in a disposable checkout. The fixture supplied an empty standing IV, a nearby Project Table, a powered stationary Artisan at 256 RPM, the plan materials except as below and a Survival character. McBotty operated the ordinary screens. The fixture moved the actor to the controls and read the server state. It supplied no placement or assignment for the V work.
+
+1. Use the Omni-Tool on the saw to open Service. Paste the ten outstanding connections. Choose **Logs → Building boards**, read the changes and confirm. Select [64 RPM for the saw](saw-64.png), Keep for the Gardener and the standard 64 RPM for the new Artisan. Review the bill and start the selected upgrade.
+2. Withhold one of two Advanced Compact mills and replace five Dark Oak Planks with two Dark Oak Logs. Use paper on the powered Artisan. It installed six parts, including the new Artisan's drive. The saw wheel was still running. The drawer held both logs. The station named the missing mill and the missing geared lesson. Save and stop both processes.
+3. Reopen the world in fresh processes. The server read the same assignment UUID, two logs, no batches, the same six positions outstanding, the original saw wheel, a 64 RPM Gardener and a 64 RPM Artisan. Supply one **finished** Advanced Compact. The worker exchanged the wheel and crafted two batches of four planks, spent five and returned one wheel. Final drawer contents were three Dark Oak Planks and one Water Wheel. No second assignment, manual craft order, new paste or hand placement. This run checks an interruption and automatic planks. It leaves fabrication of the motor to a separate test.
+4. [Finish the checked upgrade](ready-v.png). The same job and all ten settings survived. The fixture selected a continuous oak planks order for the separate crew Artisan and supplied ten logs to each input. At tick 24,175 both inputs held ten and all three outputs were empty. At 24,775 the building drawer held 53 boards, the rear barrel held one and the crew drawer held 40. At 24,874 the counts were 59, one and 40. Both inputs were empty. These readings bound the completion time.
+5. Use **Start refit** on the same V to change only the Gardener to 256 RPM. Assign with paper, check and Finish. Both other motors stayed at 64. The V registration, ten settings, job, all 100 boards, both paid batches, three surplus planks and one wheel remained. No additional part or order.
+
+## Learn from that V, then build facing north
+
+Use a disposable copy of the completed south-facing hall above. This run used drive code `7d2b2c8`, the same local Builder adapter and manufacturing `f266275f`. The original operator's Schematic Table showed all five saw stages. There was no edit to learning in this copy.
+
+1. In Survival choose Blueprints → Sawmill V → Drives. Change the saw to 64, keep both new rear defaults and review the [176-part print](learned-v.png). Three paper and three ink sacs became two of each on Print copy. Anchor facing north. The server read three distinct 64 RPM orders.
+2. The fixture staged a clear separate lot 24 blocks east, removed the temporary dirt anchor and supplied a powered station. Give it the illustrated list including all three motors, replacing five of 41 Dark Oak Planks with two Dark Oak Logs. Use paper on the Artisan. The first assignment completed all placements and the two automatic batches. At completion the only leftovers were three Dark Oak Planks. While aiming for the plan, a second paper click after completion briefly reassigned the idle worker. It reported commissioning due, charged nothing and finished again. Counts and batches stayed unchanged.
+3. Use the plan in air and paste ten connections. The shop registered at V. From Service choose and confirm **Logs → Building boards**. The same two ten-log loads at tick 31,355 reached 59 + 1 + 40 by 31,994. Both inputs emptied. The original south hall generated 64, 256 and 64 RPM at its three hubs. The new north hall generated −64, 64 and 64. Only the saw needed reversal.
+4. Check [Set 1 with zero parts](set-only.png) for a Gardener adjustment. Request both Saw and Gardener at 256. The guide showed two changes. Choose Keep Saw without leaving the project. The live [guide dropped to one](one-left.png) and showed the Gardener, 256 RPM, z axis and normal direction. Cancel cleared the project. All six hub readings, both batches, the surplus and the board counts stayed unchanged.
+
+The live fixtures controlled position, site preparation, starting equipment, access and test loads. No unaided discovery or end-to-end Survival progression is claimed. Both V jobs used supplied motors in these client runs. The regressions below check automatic fabrication separately.
+
+## Missing selected motor
+
+On the drive changes at `7d2b2c8`, overlay the Builder adapter on Dispatch’s `f266275f`. Both the existing IV and the learned V stopped at **Check fabrication** with one cell left. The powered station had the geared lesson and all ingredients for the last Advanced Compact. The same local adapter with Dispatch’s `7aeb7b63` passed 15/15.
+
+| Case | Station supply and action | Builder placements | Ticks to delivery after loading |
+| --- | --- | ---: | ---: |
+| IV → V | One of two Compacts missing | 12 including the swap | 601 |
+| Learned V facing north | One of three Compacts missing | 176 | 639 |
+| Finished V | One stocked Compact, veto, cancel and resume | 1 | 612 |
+| Mobile IV → V | Finished motors and two logs for five planks | 12 including the swap | 624 |
+
+Both motor shortages paid four ordinary Compact mills, four gearboxes and one water bucket for one automatic batch. Each checked the returned empty bucket, the new motor’s preset and the empty production queue. Each wheel swap returned one wheel. A separate setting change kept the same physical Gardener motor. The test changes its dial after assignment, verifies the worker stops without spending and restores the quoted setting before resuming.
+
+Each row checks the paid loads described above. In the same run, the three staged controls took 1,439 ticks on the wheel, 620 on the sealed saw and 1,435 on the sealed saw with a slow exit. The signed hub speed and the blade speed differ because the gears reverse rotation. The tests stage the lesson, equipment, site access and station supplies. They exercise the real station, recipes and physical machine lines.
+
+## Temporary integration checkpoint
+
+On the shared `9f12edaf` base, combine this branch’s Java changes with Dispatch’s `7aeb7b63` sources in a disposable worktree. Apply [the drive adapter](builder-adapter.patch) only to the returned `WorkshopBuilder.java` blob `8e19656bde99e53da57837689cbeeba0cf3d53f6`. The result should be `b1b3587d6b6174cdbdd68c950f4cb07cb624b1d4`. This is the tested prelanding combination. Reconcile the adapter with the new Builder handback and remove this temporary patch before review.
+
+The combined local run passed 196 required tests through server shutdown. Use the command at the top with this filter.
+
+```text
+workshop_drive_choices,workshop_delivery,workshop_private,workshop_upgrades,mill_upgrade,workshop_directory,workshop_builder,sawmill_,building_plaques,direct_workshops,construction_workshops,builder_manufacturing,construction_manufacturing
+```

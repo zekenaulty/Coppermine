@@ -1,0 +1,162 @@
+--- a/coppermine/src/main/java/dev/zythis/coppermine/WorkshopBuilder.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/WorkshopBuilder.java
+@@ -46,14 +46,16 @@
+
+     /** One authorized drawing on its lot. An upgrade keeps the work already standing there. */
+     record Site(CompoundTag plot, CompoundTag ticket, WorkshopLot lot, VillageBlueprint family, WorkshopPlan upgrade,
+-                List<ConstructionPlan.Cell> cells) {
++                List<ConstructionPlan.Cell> cells, WorkshopDriveChoices drives) {
+         boolean done(ServerLevel level, BlockPos pos, ConstructionPlan.Cell cell) {
+             return upgrade == null ? cell.matches(level, pos)
+                 : cell.fitsWorkshop(level, pos, family == VillageBlueprint.MILL_HOUSE);
+         }
+
+-        // The starter's hand crank is the only part any drawing replaces.
++        // Only a quoted prior hub and the original starter crank may be removed.
+         boolean swap(ServerLevel level, BlockPos pos) {
++            var fit = drives.at(lot, pos);
++            if (fit != null) return fit.swap(level, lot);
+             return upgrade != null && upgrade.stage() == 2
+                 && WaterMillPlan.starterCrank(lot, pos, level.getBlockState(pos), family.name());
+         }
+@@ -64,9 +66,13 @@
+         var family = WorkshopLot.family(ticket);
+         if (family == null || !covers(family)) return null;
+         var lot = WorkshopLot.of(family, Blueprints.ground(plot), Blueprints.facing(plot), WorkshopLot.floorMill(ticket));
+-        if (ticket != plot) return new Site(plot, ticket, lot, family, null, Blueprints.cells(player, plot));
++        if (ticket != plot) {
++            var print = WorkshopPrint.read(ticket);
++            return new Site(plot, ticket, lot, family, null, Blueprints.cells(player, plot),
++                print == null ? WorkshopDriveChoices.NONE : print.drives());
++        }
+         var upgrade = WorkshopPlan.read(ticket);
+-        return upgrade == null ? null : new Site(plot, ticket, lot, family, upgrade, upgrade.oriented(lot));
++        return upgrade == null ? null : new Site(plot, ticket, lot, family, upgrade, upgrade.oriented(lot), upgrade.drives());
+     }
+
+     /** A guide alone proves nothing. Check the registered workshop it names before every placement. */
+@@ -251,7 +257,8 @@
+         for (var cell : cells) {
+             var pos = site.lot.ground().offset(cell.offset());
+             if (!level.hasChunkAt(pos) || cell.clearance() || running(cell) || upper(cell)
+-                    || cell.symbol() == CrushingHouse.GAP || site.done(level, pos, cell)) continue;
++                    || cell.symbol() == CrushingHouse.GAP || site.done(level, pos, cell)
++                    || !site.drives.creditIssue(site.lot, pos).isEmpty()) continue;
+             var choices = options(level, pos, cell, job, stock);
+             if (choices.isEmpty()) continue; // The player still owes a Depot/Basin choice.
+             for (int n = units(level, pos, cell, choices.getFirst()); n > 0; n--) parts.add(choices);
+@@ -268,6 +275,7 @@
+         final List<ConstructionPlan.Cell> missing = new ArrayList<>();
+         final Set<BlockPos> race = new HashSet<>();
+         boolean flowing;
++        WorkshopDriveChoices.Fit adjustment;
+
+         String read(ServerPlayer player, Site site) {
+             var level = player.serverLevel();
+@@ -279,7 +287,23 @@
+                 if (!level.hasChunksAt(pos.offset(-1, 0, -1), pos.offset(1, 0, 1)) || !Blueprints.access(player, pos, true))
+                     return "Construction · load and check access at " + pos.toShortString();
+                 if (source(cell) || running(cell)) race.add(pos);
+-                if (site.done(level, pos, cell)) continue;
++                boolean present = site.done(level, pos, cell);
++                var fit = site.drives.at(site.lot, pos);
++                if (present) {
++                    if (fit != null && !fit.correct(level, site.lot)) {
++                        if (!fit.settingOnly() || !fit.authorized(level, site.lot))
++                            return "Construction · check the changed hub. " + fit.guide(site.lot);
++                        if (adjustment == null) adjustment = fit;
++                    }
++                    continue;
++                }
++                var credit = site.drives.creditIssue(site.lot, pos);
++                if (!credit.isEmpty()) return "Construction · " + credit;
++                if (fit != null && !fit.installable(level, site.lot))
++                    return "Construction · check the hub, other loads and supply. " + fit.guide(site.lot);
++                for (var wheel : site.drives.wheels())
++                    if (wheel.at(site.lot, wheel.hub()).equals(pos) && !SawmillDrives.separate(level, site.lot, wheel))
++                        return "Construction · check the other drive or shaft at " + pos.toShortString();
+                 var state = level.getBlockState(pos);
+                 // Create forms the wheel gap itself once both wheels stand.
+                 if (cell.symbol() == CrushingHouse.GAP && (state.isAir() || state.is(cell.sample().getBlock()))) {
+@@ -312,6 +336,18 @@
+         var scan = new Survey();
+         var problem = scan.read(player, site);
+         if (!problem.isEmpty()) return problem;
++        // A free dial setting must not reserve an item, invalidate another line or end the
++        // assignment early. Only advance may apply it, after the entire site passed the survey.
++        if (scan.adjustment != null) {
++            var fit = scan.adjustment;
++            var pos = fit.at(site.lot);
++            if (job.mobile() && !pos.closerThan(worker.getBlockPos(), CopperlineConfig.mobileRange()))
++                return "Construction · move dock closer to " + pos.toShortString();
++            if (!Blueprints.access(player, pos) || !job.current(site.plot) || !job.equals(worker.buildOrder())
++                    || !fit.tune(level, site.lot))
++                return "Construction · check access and the current setting at " + pos.toShortString();
++            return "Construction · set " + fit.label();
++        }
+         var missing = scan.missing;
+         var race = scan.race;
+         boolean flowing = scan.flowing;
+@@ -372,7 +408,9 @@
+                 if (waiting == null || hangs(level, waiting, ground)) waiting = cell;
+                 continue;
+             }
+-            var back = site.swap(level, pos) ? new ItemStack(AllBlocks.HAND_CRANK.asItem())
++            var fit = site.drives.at(site.lot, pos);
++            var back = site.swap(level, pos) ? (fit == null ? new ItemStack(AllBlocks.HAND_CRANK.asItem())
++                    : fit.recovered(level, site.lot))
+                 : pour ? new ItemStack(Items.BUCKET) : ItemStack.EMPTY;
+             if (!back.isEmpty() && body == null && !table.depositDrawer(-1, back.copy(), true).isEmpty())
+                 return progress + "make drawer room for the returned " + back.getHoverName().getString();
+@@ -402,7 +440,7 @@
+                 }
+                 if (!body.buildMotion.ready(body, pos)) return "Worker out of reach";
+             }
+-            boolean placed = place(player, table, site, cell, pos, stack, units, state, back, body == null ? null : trip);
++            boolean placed = place(player, table, site, cell, pos, stack, units, state, back, body == null ? null : trip, job, worker);
+             if (placed && missing.size() == 1 && !flowing && !pour
+                     && site.done(level, pos, cell)) return complete(player, site);
+             if (placed) progress = "Construction · " + (missing.size() - 1) + " left · ";
+@@ -431,9 +469,13 @@
+     }
+
+     private static boolean place(ServerPlayer player, ProjectTableEntity table, Site site, ConstructionPlan.Cell cell,
+-                                 BlockPos pos, ItemStack sample, int units, BlockState state, ItemStack back, BuilderTrip trip) {
++                                 BlockPos pos, ItemStack sample, int units, BlockState state, ItemStack back, BuilderTrip trip,
++                                 ConstructionJob job, ArtisanGolemEntity worker) {
+         var level = player.serverLevel();
+         boolean cover = cell.needsCover(level, pos), swap = site.swap(level, pos), pour = pours(level, pos, cell);
++        var fit = site.drives.at(site.lot, pos);
++        if (fit != null && (!job.current(site.plot) || !job.equals(worker.buildOrder()) || !fit.installable(level, site.lot)
++                || !state.is(fit.preset().block()))) return false;
+         if (cover && (!IntegrationContent.mayModify(player, pos, InteractionHand.MAIN_HAND)
+                 || !ConduitFacade.allowed(cell.cover(), level, pos))) return false;
+         var paid = trip != null ? sample.copyWithCount(units)
+@@ -446,19 +488,25 @@
+             else {
+                 if (swap) {
+                     if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), player)).isCanceled()
++                            || fit != null && (!fit.swap(level, site.lot) || !ItemStack.matches(back, fit.recovered(level, site.lot))
++                                || !job.current(site.plot) || !job.equals(worker.buildOrder()) || !Blueprints.access(player, pos, true))
+                             || !level.removeBlock(pos, false)) return false;
+                 }
+                 if (!level.setBlock(pos, state, Block.UPDATE_ALL_IMMEDIATE)) return false;
+                 if (!pour && level.getBlockState(pos).is(state.getBlock())) {
++                    // Preset a copy before first rotation. A veto returns the original paid unit.
++                    var part = fit == null ? paid : fit.prepared(site.lot, paid);
+                     var entity = level.getBlockEntity(pos);
+                     if (entity != null) {
+-                        entity.applyComponentsFromItemStack(paid);
++                        entity.applyComponentsFromItemStack(part);
+                         entity.setChanged();
+                     }
+-                    state.getBlock().setPlacedBy(level, pos, level.getBlockState(pos), player, paid);
++                    state.getBlock().setPlacedBy(level, pos, level.getBlockState(pos), player, part);
+                 }
+                 // A conduit that still needs its cover, or a dry part that still needs its water, is paid and placed. Anything else must match the drawing now.
+                 if (ConstructionJob.vetoed(player, snapshot, Direction.UP)
++                        || fit != null && (!fit.correct(level, site.lot) || !job.current(site.plot)
++                            || !job.equals(worker.buildOrder()) || !Blueprints.access(player, pos, true))
+                         || !site.done(level, pos, cell) && !cell.needsCover(level, pos) && (pour || !pours(level, pos, cell))) return false;
+             }
+             if (!cell.matches(level, pos) && !site.done(level, pos, cell) && !cell.needsCover(level, pos)
