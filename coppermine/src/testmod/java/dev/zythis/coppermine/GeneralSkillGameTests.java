@@ -377,15 +377,15 @@ public final class GeneralSkillGameTests {
         var bread = new ItemStack(Items.BREAD, 2);
         int duration = beginUse(h, player, bread);
         close(h, duration, bread.getUseDuration(player), "walking perk shortened eating");
-        close(h, GeneralSkills.mealInputScale(player) * .2, .5, "meal input");
+        close(h, GeneralSkills.useInputScale(player) * .2, .5, "meal input");
         GeneralSkills.toggle(player, "general_mobile_meal");
-        close(h, GeneralSkills.mealInputScale(player), 1, "disabled perk boosted eating");
+        close(h, GeneralSkills.useInputScale(player), 1, "disabled perk boosted eating");
         player.stopUsingItem();
         GeneralSkills.toggle(player, "general_mobile_meal");
         player.getInventory().setItem(1, new ItemStack(Items.ARROW, 3));
         for (var item : new net.minecraft.world.item.Item[]{Items.SHIELD, Items.BOW, Items.CROSSBOW, Items.POTION, Items.HONEY_BOTTLE}) {
             beginUse(h, player, new ItemStack(item));
-            close(h, GeneralSkills.mealInputScale(player), 1, "movement increased while using " + item);
+            close(h, GeneralSkills.useInputScale(player), 1, "movement increased while using " + item);
             player.stopUsingItem();
         }
         h.succeed();

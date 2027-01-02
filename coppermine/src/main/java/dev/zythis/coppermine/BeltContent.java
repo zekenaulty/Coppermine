@@ -54,6 +54,12 @@ public final class BeltContent {
             lines.add(Component.translatable("item.coppermine.belt_charger.hint"));
         }
     });
+    public static final Supplier<Item> COUPLER = ITEMS.register("solar_coupler", () -> new Item(new Item.Properties()){
+        @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag){
+            lines.add(Component.translatable("item.coppermine.solar_coupler.hint", SolarCoupler.WATTS / 1000));
+            lines.add(Component.translatable("item.coppermine.solar_coupler.needs"));
+        }
+    });
     static final Supplier<Item> MAGNET = ITEMS.register("belt_magnet", () -> new Item(new Item.Properties()));
     static final Supplier<Item> FOCUSED = ITEMS.register("focused_belt_magnet", () -> new Item(new Item.Properties()));
     static final Supplier<Item> RESONANT = ITEMS.register("resonant_belt_magnet", () -> new Item(new Item.Properties()));
@@ -86,7 +92,7 @@ public final class BeltContent {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent event) -> BeltWorkshop.clear());
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES)
-                for (var item : List.of(BELT, TERMINAL, MAGNET, FOCUSED, RESONANT, RECLAMATION, CHARGER)) event.accept(item.get());
+                for (var item : List.of(BELT, TERMINAL, MAGNET, FOCUSED, RESONANT, RECLAMATION, CHARGER, COUPLER)) event.accept(item.get());
         });
     }
 
@@ -263,6 +269,9 @@ public final class BeltContent {
             if (pages(data) == 0 || depth < StorageMatrixItem.threshold(matrix.tier)
                     || depth >= StorageMatrixItem.threshold(matrix.tier + 1)) return null;
             data.putInt("Depth", depth + matrix.stacks);
+        } else if (fitting.is(COUPLER.get())) {
+            if (!BeltWorkshop.hasRefinery(data) || data.getBoolean(SolarCoupler.KEY)) return null;
+            data.putBoolean(SolarCoupler.KEY, true);
         } else {
             int magnet = magnetTier(fitting);
             if (pages(data) == 0 || magnet == 0 || magnet != tier(data) + 1) return null;
@@ -406,6 +415,7 @@ public final class BeltContent {
                 var data = read(stack);
                 if(BeltCharger.installed(stack))lines.add(Component.translatable("item.coppermine.belt_charger.fitted",
                         BeltCharger.energy(stack),BeltCharger.reserve(stack)));
+                if(data.getBoolean(SolarCoupler.KEY))lines.add(Component.translatable("item.coppermine.solar_coupler.fitted",SolarCoupler.WATTS/1000));
                 lines.add(Component.literal(pages(data) * ProjectTableEntity.PAGE + " storage groups · "
                     + (tier(data) == 0 ? "no magnet" : RADII[tier(data)] + " block magnet")));
                 if (BeltWorkshop.hasSocket(data))

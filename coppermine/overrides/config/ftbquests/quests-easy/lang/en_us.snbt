@@ -1443,7 +1443,7 @@
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Ranks, fittings and repair costs for the pistol in one place.\"}]}",
     "",
     "",
-    "Confirmed hostile hits earn 4 practice. Rank r needs 16 × r², up to 10. Each rank adds 12 durability and 0.20 damage and saves 1 reload tick. The first core has 512 durability.",
+    "Confirmed hostile hits earn 4 practice. Rank r needs 16 × r², up to 10. Each rank adds 12 durability and 0.20 damage and loads a little faster. The first core has 512 durability.",
     "Repair with the active core material. Copper restores 128 per item. Tiers 1, 2 and 3 restore 256, 384 and 512. You have 16 stat investments. You can still pay toward better cores after that. Paid cores activate at rank. Tool traits stay on the Omni-Tool.",
     "Iron, bronze and steel improve the core in that order within tier 1. Each new tier adds 1 fitting slot and 2 treatment slots. Start with 1 fitting and 2 treatments. Every 3 ranks also earn a fitting slot, for up to 7 fittings and 8 treatment levels.",
     "Each fitting takes one slot, once. Rank 2 opens Reinforced Barrel and Field Repair Kit at any table. With the module, fit Clockwork Action at 4, Auto-Loader at 5, Precision Sight at 6, Solar Focus at 6 with a tier 2+ core, and Clockwork Magazine at 7.",
@@ -1549,7 +1549,7 @@
     "",
     "Two iron ingots, a copper ingot, flint, a cogwheel and a wooden plank make the Clockwork Flintlock. JEI shows the arrangement. It starts as a strong single-shot sidearm and keeps its own identity as you repair and improve it.",
     "Hold use to load an empty pistol. When its loading cue finishes, release to seat one cartridge, then click again to fire. Releasing early spends nothing. Each shot needs a fresh deliberate load; holding use does not make it automatic.",
-    "A new pistol deals 12 damage before armor and takes 2.5 seconds to load. Copper repairs it in a crafting grid or the Project Table Equipment tab. At its wear limit it stops firing instead of breaking, keeping its history and any loaded round. Ordinary death and item loss still apply."
+    "A new pistol deals 12 damage before armor and takes 1.75 seconds to load. Copper repairs it in a crafting grid or the Project Table Equipment tab. At its wear limit it stops firing instead of breaking, keeping its history and any loaded round. Ordinary death and item loss still apply."
   ],
   "task.5EF7C68771D46896.title": "Craft 1 Clockwork Flintlock",
   "quest.65FEAF804DBDCCEA.title": "Keep the belt supplied",
@@ -1573,8 +1573,8 @@
     "",
     "",
     "You can start with the shotgun. A pistol reveals this recipe in the recipe book, but the crafting grid takes only three iron ingots, a copper ingot, flint, a cogwheel and two wooden planks. JEI shows the pattern.",
-    "Carry Flintlock Cartridges in your belt or inventory. Hold use to load, release after the cue and click again to fire. A Double Barrel is the shotgun’s own upgrade. The pistol’s Magazine and Solar Focus will not fit.",
-    "Each shot scatters six pellets in a tight cone out to 24 blocks. Pellets that hit the same creature count as one hit, so up close all six land: almost twice a pistol shot. Farther out only the centre pellet reaches. It reloads 40% slower than the pistol.",
+    "Carry Flintlock Cartridges in your belt or inventory. Hold use to load, release after the cue and click again to fire. A Double Barrel is the shotgun’s own upgrade. At rank 6 it can take a Solar Focus too. The pistol’s Magazine will not fit.",
+    "Each shot scatters six pellets in a tight cone out to 24 blocks. Pellets that hit the same creature count as one hit, so up close all six land: almost twice a pistol shot. Farther out only the centre pellet reaches. It loads in 2.5 seconds, about 40% slower than the pistol.",
     "A Blast Cartridge bursts on the first thing within 4 blocks of the muzzle, or 4 blocks out. Blasts never hurt you, your allies or pets, dropped loot or the terrain. Piercing and Shock rounds fire as single slugs."
   ],
   "task.4C051B047F9B26A4.title": "Craft 1 Clockwork Shotgun",
@@ -1587,7 +1587,7 @@
     "",
     "Four iron ingots, two bronze ingots and a cogwheel make the Double Barrel. At shotgun rank 4, fit it in Equipment at a table with the Toolmaking Module. It takes one fitting slot.",
     "The shotgun then seats two rounds. Click to fire one barrel. Crouch and hold use to top up the second, then crouch-click with both loaded to fire them together: both volleys land as one heavier hit, and two Blast rounds burst as one larger blast.",
-    "The Clockwork Magazine and Solar Focus are for the pistol only; the Double Barrel is the shotgun's alone."
+    "The Clockwork Magazine is for the pistol only; the Double Barrel is the shotgun's alone."
   ],
   "task.365477A8976E9F67.title": "Craft 1 Double Barrel",
   "quest.75AB160CE5946B58.title": "Righty-tighty",
@@ -1652,7 +1652,7 @@
     "",
     "Craft it from two iron sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it.",
     "Bring a pistol or shotgun to Equipment. The Field Repair Kit and Reinforced Barrel fit at rank 2 on a plain bench. With this module you can fit the Clockwork Action at rank 4, Auto-Loader at 5 and Precision Sight at 6. Leave a slot for each fitting.",
-    "At rank 4 a shotgun can take a Double Barrel. Only the pistol takes a Solar Focus at rank 6 with a diamond or netherite core, or a Clockwork Magazine at rank 7."
+    "At rank 4 a shotgun can take a Double Barrel. At rank 6 with a diamond or netherite core, either gun can take a Solar Focus. Only the pistol takes a Clockwork Magazine, at rank 7."
   ],
   "task.61520738515A6715.title": "Craft 1 Toolmaking Module",
   "quest.2A7280C563C4F536.title": "A quicker clockwork action",
@@ -1662,7 +1662,7 @@
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"It shortens the reload on either gun.\"}]}",
     "",
     "",
-    "At rank 4, fit the Clockwork Action to either gun in Equipment at a table with the Toolmaking Module. It cuts eight ticks from base loading time before Haste and the shotgun’s reload multiplier.",
+    "At rank 4, fit the Clockwork Action to either gun in Equipment at a table with the Toolmaking Module. It cuts about 0.2 seconds from a pistol’s load, or 0.3 from a shotgun’s, before Haste.",
     "Hostile hits train the gun. At rank 5 either gun can take an Auto-Loader. At rank 7 a pistol can take a Clockwork Magazine for three rounds."
   ],
   "task.787643187A8D212B.title": "Craft 1 Clockwork Action",
@@ -1730,7 +1730,7 @@
     "",
     "",
     "At rank 6, a Precision Sight cuts spread by 40% on a pistol or shotgun. Fit it in Equipment at a Project Table with a Toolmaking Module.",
-    "The pistol has two more options. At rank 6 with a diamond or netherite core, Solar Focus stores 400 kJ and uses 20 kJ per beam. The glowstone core charges it at 1 kW, plus 4 kW in full sun.",
+    "At rank 6 with a diamond or netherite core, either gun can take a Solar Focus. It stores 400 kJ and spends 20 kJ a round: one long beam from the pistol, or six rays from a shotgun barrel. Its glowstone core charges it at 1 kW, plus 4 kW in full sun. A Solar Coupler on a belt refinery with a Concentrated Solar Hearth adds up to 16 kW, or 20 kW with a better Hearth.",
     "At pistol rank 7 a Clockwork Magazine gives you three chambers. They keep their paid rounds through repairs and upgrades."
   ],
   "task.2EB18B1E84F9FAAD.title": "Craft 1 Precision Sight",

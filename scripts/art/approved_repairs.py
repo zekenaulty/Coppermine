@@ -85,7 +85,7 @@ def read(resource, provider, metadata, data, record, size):
     return cells[size]
 
 
-def selected(library, sources, size, only):
+def selected(library, sources, size, only, *, replacements=()):
     """Validate the complete approved set before selecting targets for a partial build."""
     root = library.root / DIRECTORY
     if size not in SIZES or not root.exists():
@@ -104,6 +104,10 @@ def selected(library, sources, size, only):
         data = path.with_suffix(".png").read_bytes()
         if digest(data) != record["sha256"]:
             raise ValueError(f"Unreviewed repair sheet for {resource}")
+        # Keep checking archived records and sheets. A newer, byte-pinned output takes
+        # precedence only for its exact member, before consulting the obsolete provider.
+        if replacements and sources.entry(resource) in replacements:
+            continue
         if not only or resource in only:
             cell = read(resource, sources.read(resource), sources.read(resource, ".mcmeta"), data, record, size)
             result[resource] = cell, plan[resource]["base"][str(size)]

@@ -13,9 +13,23 @@ final class WashOrders {
             case 2 -> "Stock the rear barrel. Water power washes batches and separates side products.";
             case 3 -> "62 more placements add a second catch and frontage. Keep washing when the first catch fills. Both II and III can feed Blast.";
             case 4 -> "Run a second load in the rear Chamber. Four fans and a bucket of water. Available after the plate proof.";
-            case 5 -> "Assay yields a third grain per fine. Fuel the kiln for firing. Add two upright barrel catches for stack feed.";
+            case 5 -> "15 more placements. Assay gives 3 nuggets per fine or 3 ingots per pile."
+                + " Keep one bucket of water in the Chamber. On Auto use one lava bucket in the Exchanger or charcoal in the side barrel."
+                + " The lower mill draws 128 SU at 64 RPM even when dry."
+                + " Collect fired metal or wet dough below the Chamber face. Fan goods go to the street barrel."
+                + " Add two upright catches for stack feed.";
             default -> throw new IllegalArgumentException("Unknown Wash House tier");
         };
+    }
+
+    // One page before the parts list. The washer fill stays with the water costs on the last page.
+    static void printNotes(ListTag out) {
+        add(out, "Assay · 3 nuggets per fine or 3 ingots per pile");
+        add(out, "Auto · 1 lava bucket in the Exchanger");
+        add(out, "Or leave it dry and put charcoal in the side barrel");
+        add(out, "Lower mill · 128 SU at 64 RPM, even when dry");
+        add(out, "Fired metal or wet dough · below Chamber face");
+        add(out, "Wet goods from the fan · street barrel");
     }
 
     static void append(ListTag out, int stage) {
@@ -33,7 +47,8 @@ final class WashOrders {
             add(out, "The small fan stays available. Put bulk stock in the top barrel. Power its conduit to stop the feed.");
         }
         if (stage == 5) {
-            add(out, "Use Auto and charcoal in the side barrel. Collect fired metal below. Pause charge and fuel separately.");
+            add(out, "Use Auto. Fill the turning Exchanger below the kiln with one lava bucket or leave it dry and use side charcoal.");
+            add(out, "Collect fired metal or dough below the Chamber face. The street barrel still gets wet goods.");
             add(out, "Fit two optional barrels lid up. Flint and clay go behind the Chamber. Iron nuggets, tin and gold fines go to the side.");
             add(out, "For stack feed, turn both lids up. Keep the mill running and both catches accessible. Otherwise expect one per pull.");
             add(out, "With either catch fitted, a missing or full mate can hold the line. Clear that catch or collect by hand.");

@@ -615,4 +615,27 @@ public final class EquippedToolmakingGameTests {
             &&p.getInventory().countItem(Items.COPPER_INGOT)==11&&menu.getCarried().getDamageValue()==40,"single pickup or change incorrect");
         h.succeed();
     }
+
+    /** #998: with two belts carried, Off hand fits the Solar Coupler to the held one and leaves the worn one alone. */
+    @GameTest(template="test_room",timeoutTicks=40,batch="solar_focus")
+    public static void offHandFitsTheCouplerToTheHeldBeltOnly(GameTestHelper h){
+        var f=physical(h);var player=f.player();var worn=wornBelt(player);
+        h.assertTrue(f.table().installModule(new ItemStack(ToolmakingContent.MODULE.get())),"the table refused its module");
+        h.assertTrue(BeltWorkshop.fit(worn,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),player)==1,"worn refinery");
+        var held=new ItemStack(BeltContent.BELT.get());BeltContent.identify(held);BeltWorkshopGameTests.socket(held);
+        h.assertTrue(BeltWorkshop.fit(held,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),player)==1,"held refinery");
+        player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,held);
+        var wornBefore=worn.copy();var id=BeltContent.read(held).getUUID("BeltId");
+        h.assertTrue(select(f,EquippedWorkpiece.Source.OFF_HAND),"Off hand could not be selected");
+        material(f,new ItemStack(BeltContent.COUPLER.get(),2));f.menu().broadcastChanges();
+        h.assertTrue(apply(f)&&remaining(f)==1,"the fitting was refused or took more than one Coupler: "+remaining(f));
+        var now=player.getOffhandItem();
+        h.assertTrue(SolarCoupler.installed(now)&&BeltContent.read(now).getUUID("BeltId").equals(id),"the held belt did not get its Coupler");
+        h.assertTrue(BeltContent.worn(player)==worn&&ItemStack.matches(wornBefore,worn)&&!SolarCoupler.installed(worn),"the worn belt changed");
+        h.assertFalse(apply(f)&&remaining(f)==0,"a second Coupler was taken");
+        var again=fixture(player,f.table());
+        h.assertTrue(select(again,EquippedWorkpiece.Source.OFF_HAND)&&SolarCoupler.installed(player.getOffhandItem())
+                &&!SolarCoupler.installed(BeltContent.worn(player))&&ItemStack.matches(wornBefore,BeltContent.worn(player)),"reopening the bench changed a belt");
+        h.succeed();
+    }
 }

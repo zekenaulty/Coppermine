@@ -11,6 +11,8 @@ gradle.projectsEvaluated {
         !(qa.name ==~ /qa-server-wash971-[A-Za-z0-9]+/) || qa.parentFile != p.file('runs') ||
         game.canonicalFile != game || !first && !second)
         throw new GradleException('Use the two phases in one freshly prepared Wash test directory.')
+    // Keep this opt-in test out of the next ordinary run in the same checkout.
+    p.sourceSets.main.java.destinationDirectory.set(new File(qa, 'classes'))
     p.tasks.named('compileJava').configure {
         source(new File(qa, 'WashBootGameTests.java'))
     }

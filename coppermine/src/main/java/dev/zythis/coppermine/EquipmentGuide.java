@@ -335,11 +335,6 @@ public final class EquipmentGuide {
             lines.add(Component.literal("Treatments "+OmniTool.upgrades(after).treated()+"/"+OmniTool.capacity(after)));
         }else if(pistol){
             delta(lines,"Damage",PistolProgression.damage(before),PistolProgression.damage(after));
-            // The projectile's own hit limit, unchanged by investment. Fewer pellets, as at range, still gain.
-            if(PistolProgression.damage(after)>PistolProgression.damage(before)&&PistolProgression.shotgun(after)
-                &&PistolProgression.damage(after)*ClockworkShotgun.PELLETS*ClockworkShotgun.PELLET_SHARE>FlintlockShot.MAX_DAMAGE)
-                lines.add(Component.literal("Close range • "+ClockworkShotgun.PELLETS+" pellets reach the "+num(FlintlockShot.MAX_DAMAGE)+" damage limit")
-                    .withStyle(ChatFormatting.YELLOW));
             delta(lines,"Reload ticks",PistolProgression.reloadTicks(before),PistolProgression.reloadTicks(after));
             lines.add(Component.literal("Stat investments "+PistolProgression.investments(after)+" • Fittings "+PistolProgression.usedSlots(after)
                 +"/"+PistolProgression.capacity(after)+" • Treatments "+PistolProgression.treated(after)+"/"+PistolProgression.treatmentCapacity(after)));

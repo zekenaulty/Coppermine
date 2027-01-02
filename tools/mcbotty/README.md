@@ -129,6 +129,7 @@ Read the selected file's opening instructions for arguments and initial state. T
 | [scenarios/create_screens.py](scenarios/create_screens.py) · #504 | Inspect each Create screen in the interface pilot. |
 | [scenarios/creatures.py](scenarios/creatures.py) · #504 | Compare the Coppermine creature lineup and its shared materials. |
 | [scenarios/environment.py](scenarios/environment.py) · #504 | Inspect sky and environmental details, including the sun, moon and beacon beam. |
+| [scenarios/firearm_bosses.py](scenarios/firearm_bosses.py) · #998 | New disposable client at the title screen. Run the phases in the script's order. Compare crystals, dragon health and credit, Focus charging with and without the belt, ray frames and the crouched shots in flight. Relaunch with crouch rebound for `--sneak-key`. |
 | [scenarios/fires.py](scenarios/fires.py) · #504 | Compare regular fire and its recoloured soul fire variant. |
 | [scenarios/minecarts.py](scenarios/minecarts.py) · #504 | Inspect the daylight rail lineup, including specialized minecarts. |
 | [scenarios/potion_tanks.py](scenarios/potion_tanks.py) · #504 | Compare tinted potion tanks against water and milk. |

@@ -79,7 +79,7 @@ public final class SkillPistolIntegrationGameTests {
         NeoForge.EVENT_BUS.post(new EntityJoinLevelEvent(restored, h.getLevel(), true));
         restored.setNoGravity(true); restored.setDeltaMovement(new Vec3(0, 0, FlintlockShot.SPEED));
         for (int tick = 0; tick < 6 && !restored.isRemoved(); tick++) restored.tick();
-        h.assertTrue(Math.abs((60 - target.getHealth()) - 12 * 1.10 * 1.06) < .002,
+        h.assertTrue(Math.abs((60 - target.getHealth()) - 15 * 1.10 * 1.06) < .002,
             "the actual pistol collision lost, doubled or recomputed its launch rank/passives after refund");
         h.assertTrue(MarksmanshipSkill.marks(player) == 3204 && CombatSkills.marks(player, false) == 10004
             && CombatSkills.marks(player, true) == 0 && PistolProgression.experience(pistol) == 4,

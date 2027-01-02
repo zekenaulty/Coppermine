@@ -162,6 +162,7 @@ record WorkshopPrint(VillageBlueprint family, int tier, String branch, WorkshopD
             if (!item.isEmpty()) counts.merge(item, 1, Integer::sum);
         }
         var lines = new ListTag();
+        if (family == VillageBlueprint.WASH_HOUSE && tier == 5) WashOrders.printNotes(lines);
         counts.forEach((name, count) -> lines.add(StringTag.valueOf(count + " × " + name)));
         if (target.plan().cells().stream().anyMatch(c -> c.sample().is(FanModuleContent.WASHING_CHAMBER.get())))
             lines.add(StringTag.valueOf("Plus one water bucket for the washer"));

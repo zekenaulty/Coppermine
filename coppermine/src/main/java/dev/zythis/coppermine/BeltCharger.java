@@ -153,7 +153,7 @@ public final class BeltCharger {
         return player.isAlive()&&!player.isSpectator()&&!FoldGallery.inside(player)&&belt.getCount()==1&&BeltContent.worn(player)==belt
                 &&BeltChargingCurios.activeBelt(player,belt);
     }
-    private static boolean editing(ServerPlayer player,ItemStack item){
+    static boolean editing(ServerPlayer player,ItemStack item){
         return player.containerMenu instanceof ToolmakingMenu bench&&bench.equippedMode()&&bench.selectedTarget().stack(player)==item;
     }
 

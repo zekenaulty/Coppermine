@@ -20,6 +20,7 @@ public final class ToolmakingJEI implements IModPlugin {
         r.addItemStackInfo(java.util.List.of(new ItemStack(BeltContent.BELT.get()),new ItemStack(FoldstoneContent.FITTING.get())),
                 Component.translatable("item.coppermine.foldstone_fitting.info"));
         r.addItemStackInfo(new ItemStack(BeltContent.RECLAMATION.get()),Component.translatable("item.coppermine.reclamation_module.info"));
+        r.addItemStackInfo(new ItemStack(BeltContent.COUPLER.get()),Component.translatable("item.coppermine.solar_coupler.info"));
         r.addItemStackInfo(new ItemStack(ToolmakingContent.OMNI_TOOL.get()),Component.translatable("item.coppermine.omni_tool.info"));
         r.addItemStackInfo(new ItemStack(FlintlockContent.PISTOL.get()),Component.translatable("item.coppermine.flintlock_pistol.info"));
         r.addItemStackInfo(new ItemStack(FlintlockContent.SHOTGUN.get()),Component.translatable("item.coppermine.clockwork_shotgun.info"));
