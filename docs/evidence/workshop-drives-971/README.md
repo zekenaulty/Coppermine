@@ -76,7 +76,7 @@ The live fixtures controlled position, site preparation, starting equipment, acc
 
 ## Missing selected motor
 
-On the drive changes at `7d2b2c8`, overlay the Builder adapter on Dispatch’s `f266275f`. Both the existing IV and the learned V stopped at **Check fabrication** with one cell left. The powered station had the geared lesson and all ingredients for the last Advanced Compact. The same local adapter with Dispatch’s `7aeb7b63` passed 15/15.
+The first check combined the drive changes at `7d2b2c8` with a local Builder adapter on Dispatch’s `f266275f`. Both the existing IV and the learned V stopped at **Check fabrication** with one cell left. The powered station had the geared lesson and all ingredients for the last Advanced Compact. The same local adapter with Dispatch’s `7aeb7b63` passed 15/15.
 
 | Case | Station supply and action | Builder placements | Ticks to delivery after loading |
 | --- | --- | ---: | ---: |
@@ -125,11 +125,9 @@ The station protects customized parts even when the saved RPM matches. On the ch
 
 The remote control uses a board overlooking a loaded shop outside machine reach. Its preview shows site credit without an editable quote. A second player cannot start the owner’s quote. Returning to an old quote after opening the board cannot start it either.
 
-## Temporary integration checkpoint
+## Manufacturing checks before integration
 
-On the shared `9f12edaf` base, combine this branch’s Java changes with Dispatch’s `db96ab5ba9deb2442d72e552d514a7d9f0484e31` sources in a disposable checkout. Apply [the drive adapter](builder-adapter.patch) only to the returned `WorkshopBuilder.java` blob `20e372e6e3490d5b2385ff826998dfff7e5667f4`. The result should be `c86fe3862599a6038dfb5bfa0312b803217376f6`. Remove the temporary patch when integrating the released Builder before review.
-
-The focused `workshop_drive_choices,builder_manufacturing` run passed 46/46. One Advanced Compact had to be made from the four small mills, gearboxes and water bucket in each stationary upgrade and learned print. On each the single automatic batch installed the selected drive, returned the empty bucket and left no manufacturing order. After reloading, the learned site needed ten pastes and the three existing sites needed zero. Building boards stayed selected on the existing sites. All four delivered 59 + one + 40 after the paid load.
+On the shared `9f12edaf` base, the local checks combined the drive changes with Dispatch’s `db96ab5b` and the drive adapter on the returned Builder file. The focused `workshop_drive_choices,builder_manufacturing` run passed 46/46. One Advanced Compact had to be made from the four small mills, gearboxes and water bucket in each stationary upgrade and learned print. On each the single automatic batch installed the selected drive, returned the empty bucket and left no manufacturing order. After reloading, the learned site needed ten pastes and the three existing sites needed zero. Building boards stayed selected on the existing sites. All four delivered 59 + one + 40 after the paid load.
 
 The wider run with the shorter drive header passed 207/207 through shutdown on Normal. The IV upgrade, learned print, finished refit and mobile upgrade settled in 608, 630, 612 and 624 ticks respectively. The staged wheel, sealed and restricted outlet took 1,432, 613 and 1,427. Use the command at the top with this filter.
 
@@ -138,3 +136,29 @@ workshop_drive_choices,workshop_delivery,workshop_private,workshop_upgrades,mill
 ```
 
 With Dispatch’s `bb2d7981`, the 16 drive cases at `1720ed92` also passed on Easy, Expert and Extreme. Each used its own stopped disposable GameTest world, setting `world/coppermine-industrial.json` to `{"schema":1,"active":"easy","history":[]}` or the corresponding profile ID and checking the active profile on startup. The subsequent board and protected stock assertions ran on Normal, including all 16 drive and 30 Builder cases. This is limited to the selected Sawmill paths.
+
+## Paid refit across process restart on landed manufacturing
+
+Base [#999](https://github.com/zekenaulty/Coppermine/pull/999) at `d0d3183f2c3f`. The Builder file changed from `20e372e6e349` to `c86fe3862599` on the drive branch. The following run used these sources directly, with no manufacturing overlay.
+
+1. Continue the completed south-facing hall from the saved-motor check, with the wheel, 256 RPM Gardener and 256 RPM Heavy Artisan. Confirm Building boards, ten ready connections and 59 + one + 40 boards. Use **Upgrades → 5 → Plan and bill → Drives**. Set the saw to 64, leave both rear drives on Keep, review and start the refit.
+2. Stage the geared lesson, four Compact mills, four gearboxes and one water bucket. The nearby Project Table already holds one spare wheel, three surplus planks and the protected 64 RPM motor. Use paper on its powered stationary Artisan once. The player supplies no finished plain motor.
+3. In a disposable test listener, stop cleanly at the first server tick end with `worker.pendingUnits(new ItemStack(WaterMillContent.ADVANCED_COMPACT.get())) == 1` and the paid integration recipe present. Read the job, drawer, completed batches and wheel before stopping. Read the job, drawer and batch count again on the first server tick with the station loaded in a fresh process. Use `getChunkNow` to skip unavailable chunks. Keep the stop condition disarmed on restart. Reconnect with a fresh client without clicking the station.
+4. Once the worker returns the wheel, open [Active guide and Finish](cold-finish.png) at the saw. Check the registered job and receivers before adding another ten logs to the street barrel and ten to the crew drawer. Reuse the ordinary continuous planks order.
+
+| Observation | Paid motor pending | Completed batches | Plain / preset motors in drawer | Empty buckets | Spare wheels |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Before paper | 0 | 2 | 0 / 1 | 0 | 1 |
+| Paid, tick 41,040 | 1 | 2 | 0 / 1 | 1 | 1 |
+| First cold read, tick 41,040 | 1 | 2 | 0 / 1 | 1 | 1 |
+| After installation | 0 | 3 | 0 / 1 | 1 | 2 |
+
+The assignment UUID matched on both reads. At payment the four small mills, gearboxes and water bucket had left the drawer and the original wheel was still fitted. The protected Compact retained its 64 RPM component. The three planks stayed in the drawer. The installed saw drive was X, normal, 64. Both rear settings stayed at 256. No manual crafting order, reassign, hand placement or additional paste. Finish cleared the refit at tier V.
+
+The repeat load began at tick 42,999. At 43,610 there were 113 building boards, seven retained and 80 crafted. At 43,619 there were 119, one and 80. That bounds the last receiver change at 612–620 ticks. This run tests paid recovery with faster rear drives. Compare front speeds using the equal rear controls above. This was a clean process stop with directed client actions, staged inputs and a test observer. It does not test a torn save or fresh player discovery.
+
+The combined local run passed 314 required checks through shutdown. Reuse the opening command with the filter below.
+
+```text
+workshop_drive_choices,workshop_delivery,workshop_private,workshop_upgrades,mill_upgrade,workshop_directory,workshop_builder,sawmill_,building_plaques,direct_workshops,construction_workshops,builder_manufacturing,construction_manufacturing,workshop_drives,workshop_shafts,workshop_tiers,workshop_faces
+```
