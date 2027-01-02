@@ -36,6 +36,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 import canvas_gallery
+import canvas_omni
 from art import banner_cloth, boat_planks, canvas, chest_interior, creature_materials, material_entities, fire_family, campfire_logs, sheet_patches, potion_fluid, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
 from art import approved_icons, approved_items, approved_repairs, item_contours, model_sheets
 from art.descriptions import Art, sha
@@ -3032,8 +3033,11 @@ def pack(args):
     plates = approved_repairs.selected(library, sources, args.size, args.only)
     native = {}
     procedural = set()
+    omni = canvas_omni.sprites(args.size, args.only)
     for record, path in masters(library, args.only):
         resource = record["resource"]
+        if Sources.entry(resource) in omni:
+            continue  # This edition already has an approved native result, including its cutout.
         if resource in gear_recipes:
             recipe, _ = gear_recipes[resource]
             master = recipe.selected(record, path, sources, args.size)
@@ -3344,8 +3348,8 @@ def pack(args):
             composed += 1
     # Contributor variants ship with the mod. Add their exact edition after cleanup.
     gallery = canvas_gallery.sprites(args.size, args.only)
-    written += len(gallery)
-    if native or plates or gallery:  # A native-only selection may have no other textures to create the folder.
+    written += len(gallery) + sum(name.endswith(".png") for name in omni)
+    if native or plates or gallery or omni:  # A native-only selection may have no other textures to create the folder.
         out.mkdir(parents=True, exist_ok=True)
     elif args.only and not out.is_dir():
         raise ValueError(f"No texture produced for the selection at {args.size}px")
@@ -3437,10 +3441,11 @@ def pack(args):
         path = out / Sources.entry(resource)
         if path.read_bytes() != expected or path.with_suffix(".png.mcmeta").exists():
             raise ValueError(f"Changed static model sheet for {resource}")
-    for member, raw in gallery.items():
+    for member, raw in (gallery | omni).items():
         target = out / member
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
+    canvas_omni.check_folder(out, args.size, omni, whole=bool(getattr(args, "zip", None)))
     # A ZIP includes the whole folder, even after a selective rebuild.
     approved_icons.check_output(out, Sources.entry, expected_icons,
                                 None if getattr(args, "zip", None) else args.only)

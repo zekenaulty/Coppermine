@@ -1,8 +1,7 @@
 """Copperline's persistent Omni-Tool: authored sprites and fitted hammer geometry.
 
-Run with stock Python 3. The 32px inventory drawing is deliberately composed for
-the hotbar; the matching held model has a deep head and exposed gearing. These are model
-parts of ONE item, never crafting ingredients or registry entries.
+Generate the hammer models with stock Python. Reviewed sprites, blade and
+inlays are authored assets. Keep legacy pixel studies out of the shipping set.
 """
 from __future__ import annotations
 
@@ -10,10 +9,9 @@ import argparse
 import copy
 import json
 import math
-import tempfile
+import hashlib
 from pathlib import Path
 
-import project_table
 from project_table import Pixels
 
 ASSETS = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/coppermine"
@@ -250,7 +248,8 @@ def fitting(name, frame=0):
     return d if name=="broken" else d.outline()
 
 
-def textures():
+def legacy_textures():
+    """Original 32px study. Never call from the production generators."""
     for name in PARTS:
         d=base(int(name[-1])) if name.startswith("base_") else fitting(name)
         d.fixed.save(f"item/omni/{name}_fixed.png")
@@ -480,8 +479,8 @@ def models():
           "textures":{"particle":"coppermine:item/omni/base_0_fixed"},
           "display":{
               "gui":{"rotation":[0,0,0],"translation":[0,0,0],"scale":[1,1,1]},
-              "firstperson_righthand":{"rotation":[0,-66,24],"translation":[.5,3,.5],"scale":[.73,.73,.73]},
-              "firstperson_lefthand":{"rotation":[0,66,-24],"translation":[.5,3,.5],"scale":[.73,.73,.73]},
+              "firstperson_righthand":{"rotation":[0,-66,24],"translation":[-1.75,5.0,.5],"scale":[.65,.65,.65]},
+              "firstperson_lefthand":{"rotation":[0,66,-24],"translation":[-1.75,5.0,.5],"scale":[.65,.65,.65]},
               "thirdperson_righthand":{"rotation":[70,0,0],"translation":[0,1,3],"scale":[.85,.85,.85]},
               "thirdperson_lefthand":{"rotation":[70,0,0],"translation":[0,1,3],"scale":[.85,.85,.85]},
               "ground":{"rotation":[0,0,0],"translation":[0,2,0],"scale":[.65,.65,.65]},
@@ -516,28 +515,19 @@ def write_models(check=False):
 
 
 def check_textures():
-    """Rebuild into a disposable directory, comparing bytes without editing assets."""
-    global ASSETS
-    actual,old_pixels_root=ASSETS,project_table.ASSETS
-    with tempfile.TemporaryDirectory(prefix="copperline-omni-art-") as temporary:
-        try:
-            ASSETS=Path(temporary)
-            project_table.ASSETS=ASSETS/"textures"
-            textures()
-            return [str(p.relative_to(ASSETS)) for p in (ASSETS/"textures").rglob("*")
-                    if p.is_file() and (not (actual/p.relative_to(ASSETS)).exists()
-                    or p.read_bytes()!=(actual/p.relative_to(ASSETS)).read_bytes())]
-        finally:
-            ASSETS,project_table.ASSETS=actual,old_pixels_root
+    """Check reviewed bytes without drawing over the approved layers."""
+    ledger=Path(__file__).resolve().parents[1]/"canvas_approved.json"
+    return [name for name,tiers in json.loads(ledger.read_bytes())["omni"].items()
+            if not (path:=ASSETS.parents[1]/name).is_file()
+            or hashlib.sha256(path.read_bytes()).hexdigest()!=tiers["16"]]
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check",action="store_true")
     args=parser.parse_args()
-    if not args.check: textures()
     stale=write_models(args.check)
     if args.check: stale+=check_textures()
     if args.check and stale:
-        raise SystemExit("Outdated Omni-Tool models: "+", ".join(stale))
+        raise SystemExit("Outdated Omni-Tool assets: "+", ".join(stale))
     print(f"Omni-Tool: {len(PARTS)} reusable presentation parts, one registered item.")

@@ -9,7 +9,8 @@ import net.minecraft.world.item.component.CustomData;
 /** Read-only visual projection of the existing tool. No model state is saved back onto an item. */
 public final class OmniToolAppearance {
     private static final State NONE=new State(OmniTool.Mode.SMART,-1,false,false,0,0,false,false,false,false,false,false,0);
-    // Review stacks carry any subset, including missed strata. Reading a model never writes a stack.
+    // Bit order is stable. Each inlay is independent, so a tool may skip strata.
+    static final String TEMPER_KEY="OmniTempers";
     public static final List<String> INLAYS=List.of("copper","iron","deepslate","gold",
         "redstone","obsidian","diamond","netherite");
     private OmniToolAppearance() {}
@@ -51,6 +52,7 @@ public final class OmniToolAppearance {
         int honed=OmniTool.treatment(stack,OmniTreatment.Treatment.HONED);
         boolean impact=OmniTool.treatment(stack,OmniTreatment.Treatment.IMPACT)>0;
         var mode=OmniTool.mode(stack);
+        var data=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY);
         return new State(OmniTool.modeAvailable(stack,mode)?mode:OmniTool.Mode.SMART,grade,
             OmniTool.has(stack,OmniTool.Function.ENGINEERING),
             OmniTool.treatment(stack,OmniTreatment.Treatment.GEARED_DRIVE)>0,
@@ -64,7 +66,7 @@ public final class OmniToolAppearance {
             OmniTool.has(stack,OmniTool.Function.SHEARING),
             OmniTool.broken(stack),
             OmniTool.treatment(stack,OmniTreatment.Treatment.CLOCKWORK_BLADE)>0,
-            stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("OmniTempers") & 255);
+            data.contains(TEMPER_KEY)?data.copyTag().getInt(TEMPER_KEY) & 0xff:0);
     }
 
     public static List<String> parts(ItemStack stack) { return of(stack).parts(); }

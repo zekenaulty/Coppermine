@@ -35,9 +35,10 @@ final class OmniToolItemModel implements IUnbakedGeometry<OmniToolItemModel> {
 
     private static List<String> parts() {
         var names = new ArrayList<>(List.of(
-        "base_0", "base_1", "base_2", "base_3", "base_4", "engineering", "drive",
-        "honed_1", "honed_2", "impact_1", "impact_2", "counterweight", "saw", "tilling", "shearing", "broken",
-        "mode_strip","mode_path","mode_till","mode_shear","mode_link","mode_survey_cord","mode_survey_compass","mode_wrench","blade"));
+            "base_0", "base_1", "base_2", "base_3", "base_4", "engineering", "drive",
+            "honed_1", "honed_2", "impact_1", "impact_2", "counterweight", "saw", "tilling", "shearing", "broken",
+            "mode_strip", "mode_path", "mode_till", "mode_shear", "mode_link", "mode_survey_cord",
+            "mode_survey_compass", "mode_wrench", "blade"));
         for (var inlay : OmniToolAppearance.INLAYS) names.add("temper_" + inlay);
         return List.copyOf(names);
     }
