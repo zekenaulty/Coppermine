@@ -218,7 +218,7 @@ class Run:
         found = {}
         self.bind("rotor", 100, g)
         self.close()
-        self.bind("curios", 50, ctrl, g)
+        self.bind("curios", 60, ctrl, g)
         self.session.frame("K-curios-ctrl-g")
         found["curios_ctrl_g"] = self.rejoin_unchecked()
         self.settle()
@@ -230,12 +230,12 @@ class Run:
         found["on_g"] = self.reading()
         found["on_g"]["notice"] = [line for line in self.session.chat_since(mark) if "also triggers" in line]
         self.press(g)
-        self.bind("curios", 50, g)
+        self.bind("curios", 60, g)
         self.close()
-        self.bind("golem", 50, h)
+        self.bind("golem", 60, h)
         self.session.frame("K-h-taken")
         found["h_taken"] = self.rejoin_unchecked()
-        self.bind("golem", 50, "key.keyboard.r")
+        self.bind("golem", 60, "key.keyboard.r")
         found["both_g"] = self.rejoin_unchecked()
         return found
 
