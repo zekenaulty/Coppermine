@@ -13,10 +13,23 @@ final class WashOrders {
             case 2 -> "Stock the rear barrel. Water power washes batches and separates side products.";
             case 3 -> "62 more placements add a second catch and frontage. Keep washing when the first catch fills. Both II and III can feed Blast.";
             case 4 -> "Run a second load in the rear Chamber. Four fans and a bucket of water. Available after the plate proof.";
-            case 5 -> "15 more placements. Assay gives 3 per fine. Fire with lava and a second mill (128 SU at 64 RPM) or side charcoal."
-                + " Collect metal or dough below the Chamber face. Add two upright catches for stack feed.";
+            case 5 -> "15 more placements. Assay gives 3 nuggets per fine or 3 ingots per pile."
+                + " Keep one bucket of water in the Chamber. On Auto use one lava bucket in the Exchanger or charcoal in the side barrel."
+                + " The lower mill draws 128 SU at 64 RPM even when dry."
+                + " Collect fired metal or wet dough below the Chamber face. Fan goods go to the street barrel."
+                + " Add two upright catches for stack feed.";
             default -> throw new IllegalArgumentException("Unknown Wash House tier");
         };
+    }
+
+    // One page before the parts list. The washer fill stays with the water costs on the last page.
+    static void printNotes(ListTag out) {
+        add(out, "Assay · 3 nuggets per fine or 3 ingots per pile");
+        add(out, "Auto · 1 lava bucket in the Exchanger");
+        add(out, "Or leave it dry and put charcoal in the side barrel");
+        add(out, "Lower mill · 128 SU at 64 RPM, even when dry");
+        add(out, "Fired metal or wet dough · below Chamber face");
+        add(out, "Wet goods from the fan · street barrel");
     }
 
     static void append(ListTag out, int stage) {

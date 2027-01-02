@@ -59,7 +59,7 @@ On the other heat path, the Exchanger drives the whole batch for the configured 
 Use a fresh disposable GameTest workspace for each run. Keep the restart launcher separate. The ordinary test selection is
 
 ```text
-wash_,mixedassay,workshop_tiers,workshop_faces,workshop_commission,workshop_upgrades,direct_workshops,workshop_basin,workshop_shafts,workshop_connections,workshop_plan_return,theintegratedkilnsigns,afullhopper
+wash_,mixedassay,workshop_tiers,workshop_faces,workshop_commission,workshop_upgrades,direct_workshops,workshop_basin,workshop_shafts,workshop_connections,workshop_plan_return,theintegratedkilnsigns,afullhopper,builder_builds_wash_house_5,builder_upgrades_wash_house_5
 ```
 
 - `WashAccessGameTests` stages an east-facing site and player positions. It checks outline hits from supported positions and two successful Survival bucket uses. The water fill is from atop the output barrel. The lava fill is from local (3,1,3). The fixture does not prove unaided navigation.
@@ -92,4 +92,19 @@ The thermal check charged at tick 110, finished at 263, and recovered at 290 aft
 
 The separate Tier III fan run with 16 zinc piles, four iron piles, 32 gravel and 32 sand delivered 32 washed zinc piles and eight washed iron piles to the street barrel. It sent eight flint, seven clay, four tin fines, five gold fines, five iron nuggets and five gunpowder to relief. These are observed rolls. The repeatable rewash case injected two tin fines and one gold fine. The installed return, Chamber and kiln made six tin and three gold nuggets, leaving three iron nuggets and four top fines in place.
 
-**Integration boundary.** The drawing, direct bill and changed machines are under test. Physical Builder installation of those parts, automatic manufacture after partial supply and the refreshed construction screen remain dependent on the [placement and manufacture handoff](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8291604303).
+## Builder and print on the placement release
+
+On `9f12edaf7e04` (#991 plus #992) with the Wash changes, all 189 focused tests in 27 batches passed. The server saved all dimensions and exited cleanly. To repeat just the two stocked Builder cases select `wash_builder`. They use the production print and upgrade handlers and a stationary Builder.
+
+| Path | Installed already | Builder placements | Heat supplied | New iron ingots | Other receiver stock |
+| --- | ---: | ---: | --- | ---: | --- |
+| Learned V on clear ground | 0 | 211 | 1,000 mB lava, all retained | 3 | Empty at start |
+| IV to V | 196 | 15 | Dry Exchanger and one charcoal | 3 | Two diamonds preserved |
+
+The fixture grants the earlier completion or stages a working IV, supplies the exact Style kit and assigns the Artisan. It compares the quote with the physical kit, including the generic rows resolved to the stocked samples. The 27 learned material rows represent 25 item types. The upgrade uses eight types. The worker draws parts from the table and installs them. The learned build took 2,102 ticks and the upgrade took 148. The test checks the empty supply, returned water buckets and original block entities. It sets the drives, performs the commissioning actions, supplies the fluids and feeds one iron pile. Both cases check 128 SU on the lower mill, three fired units and the receiver after another 60 ticks. The optional catches are outside this kit.
+
+In a separate disposable Survival client the fixture staged the learned drawing, finished IV, table, paper and ink. It opened the real table and upgrade screens. On **Blueprints** the [first page](wash-print.png) fits six setup lines at 854×480 and 1280×720. The widest used 259 of 280 pixels. **More** leads to the parts. The [sixth page](wash-water.png) distinguishes the two installed water buckets from the Chamber fill. **Print copy** spent one paper and one ink sac for one blueprint. The [upgrade hover](wash-upgrade.png) shows the same heat choices and receivers before **Start upgrade**. **Island** offers four Stone Bricks and one Polished Andesite where **Style** lists four Prismarine and one block of Prismarine Bricks. Both views show 15 additions. The client checked the previews and print payment. The server fixtures paid for construction.
+
+The standard and fast joined-arm runs finished at ticks 50 and 15. First pulls came at 8 and 3, giving 8 + 2 + 40 and 3 + 2 + 10. At tick five, the refinery had 6 + 8 and Wash had 0 + 0. Both Wash loads drained to 9 + 12. In the separate blocked-receiver test, charge, firing and recovery fell on ticks 99, 252 and 279. The repeat brought the receiver gain to 18 and proof counts to one for the operator and zero each for the visitor and builder.
+
+**Remaining dependency.** The Builder fixtures start with finished components. Automatic manufacture from partial stock still needs the [Dispatch handoff](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8292612565).
