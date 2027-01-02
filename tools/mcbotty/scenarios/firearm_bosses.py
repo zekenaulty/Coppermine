@@ -395,12 +395,12 @@ def charging(run):
 
 
 def heat(run):
-    """Joules in the worn and the held belt's Hearths, and each belt's identity."""
+    """Joules in the worn and the held belt's Hearths, and whether each has its Coupler."""
     out = {}
     for name, path in (("worn", '"neoforge:attachments"."curios:inventory"'), ("held", "Inventory[{Slot:-106b}]")):
         text = run.ask(f"data get entity @s {path}")
-        joules, belt = re.search(r"Joules: (\d+)L", text), re.search(r"BeltId: \[I; ([-\d, ]+)\]", text)
-        out[name] = {"joules": int(joules[1]) if joules else None, "id": belt[1] if belt else None, "coupler": "SolarCoupler: 1b" in text}
+        joules = re.search(r"Joules: (\d+)L", text)
+        out[name] = {"joules": int(joules[1]) if joules else None, "coupler": "SolarCoupler: 1b" in text}
     return out
 
 
@@ -434,17 +434,15 @@ def belts(run):
     bench.close(s)
     run.report["after_bench"] = heat(run)
     run.report["charging"] = {}
-    for label, item in (("pistol", PISTOL), ("shotgun", SHOTGUN)):
-        for case in ("held_too", "swapped", "none_worn"):
-            if case == "swapped":
-                wear_held(run)
-            elif case == "none_worn":
-                run.do("curios replace belt 0 @s with minecraft:air")
+    for case in ("held_too", "swapped", "none_worn"):
+        if case == "swapped":
+            wear_held(run)
+        elif case == "none_worn":
+            run.do("curios replace belt 0 @s with minecraft:air")
+        for label, item in (("pistol", PISTOL), ("shotgun", SHOTGUN)):
             before = heat(run)
-            watch_charge(run, f"{case}", 4, label, item)
+            watch_charge(run, case, 4, label, item)
             run.report["charging"][f"{label}_{case}"]["belts"] = [before, heat(run)]
-        # The belt that stayed offhand goes back on, so both guns start alike with one belt worn.
-        wear_held(run)
 
 
 def solar(run):

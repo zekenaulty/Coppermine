@@ -238,7 +238,8 @@ Hearth needs all its heat unless you cap it at Kindled, when it spares 1 kW.
 
 The Coupler works whether the refinery is running or stopped, because the Hearth
 makes heat either way. It stops when the Hearth comes out or you take the belt
-off. Every other way to charge still works.
+off. A second belt in your offhand adds nothing, and never charges guns by
+itself. Every other way to charge still works.
 
 ### Rounds
 

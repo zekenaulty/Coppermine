@@ -1,0 +1,746 @@
+{
+ "ground": {
+  "revision": "d1f262c7",
+  "report": {
+   "ground_pistol": {
+    "standing_before": true,
+    "standing_after": true,
+    "rounds_left": 0
+   },
+   "ground_shotgun": {
+    "standing_before": true,
+    "standing_after": true,
+    "rounds_left": 0
+   },
+   "range_90": {
+    "before": 1000.0,
+    "after": 985.24
+   }
+  }
+ },
+ "pillar": {
+  "revision": "d1f262c7",
+  "report": {
+   "dragon_present": true,
+   "pillar_crystal": [
+    -12.5,
+    77.0,
+    39.5
+   ],
+   "pillar_pistol": {
+    "standing_before": true,
+    "standing_after": false,
+    "rounds_left": 0
+   },
+   "pillar_shotgun": {
+    "standing_before": true,
+    "standing_after": false,
+    "rounds_left": 0
+   }
+  }
+ },
+ "perched": {
+  "revision": "d1f262c7",
+  "report": {
+   "dragon_present": true,
+   "perched_head_box": {
+    "before": 200.0,
+    "after": 87.284,
+    "rounds_before": 2,
+    "rounds_after": 0
+   },
+   "perched_eyes": {
+    "before": 87.284,
+    "after": 58.094994,
+    "rounds_before": 2,
+    "rounds_after": 0
+   }
+  }
+ },
+ "flying": {
+  "revision": "d1f262c7",
+  "report": {
+   "dragon_present": true,
+   "before": {
+    "kills": null,
+    "combat_marks": 40.0,
+    "health": 30.0
+   },
+   "shots": [
+    {
+     "distance": 39.4,
+     "before": 30.0,
+     "after": 21.1625,
+     "phase": [
+      0.0
+     ]
+    },
+    {
+     "distance": 38.6,
+     "before": 21.1625,
+     "after": 12.325001,
+     "phase": [
+      0.0
+     ]
+    },
+    {
+     "distance": 19.5,
+     "before": 12.325001,
+     "after": 3.4875011,
+     "phase": [
+      0.0
+     ]
+    },
+    {
+     "distance": 29.6,
+     "before": 3.4875011,
+     "after": 3.4875011,
+     "phase": [
+      0.0
+     ]
+    },
+    {
+     "distance": 24.7,
+     "before": 3.4875011,
+     "after": 1.0,
+     "phase": [
+      9.0
+     ]
+    }
+   ],
+   "credit_in_death_flight": {
+    "kills": "{\"minecraft:ender_dragon\": 1}",
+    "combat_marks": 48.0
+   },
+   "after_death": {
+    "kills": "{\"minecraft:ender_dragon\": 1}",
+    "combat_marks": 48.0,
+    "dragon_gone": true
+   }
+  }
+ },
+ "flight": {
+  "revision": "d1f262c7",
+  "report": {
+   "foot": {
+    "before": {
+     "altitude": -60.0,
+     "riding": false,
+     "rounds": 2,
+     "target": 1000.0
+    },
+    "crouch_held": {
+     "altitude": -60.0,
+     "riding": false
+    },
+    "after": {
+     "altitude": -60.0,
+     "riding": false,
+     "rounds": 0,
+     "target": 887.9893
+    }
+   },
+   "chopper": {
+    "before": {
+     "altitude": -54.62859199061478,
+     "riding": true,
+     "rounds": 2,
+     "target": 1000.0
+    },
+    "crouch_held": {
+     "altitude": -52.724465349574146,
+     "riding": false
+    },
+    "after": {
+     "altitude": -53.57345382372538,
+     "riding": false,
+     "rounds": 0,
+     "target": 962.6631
+    }
+   },
+   "harness": {
+    "before": {
+     "altitude": -54.42000000000001,
+     "riding": false,
+     "rounds": 2,
+     "target": 1000.0
+    },
+    "crouch_held": {
+     "altitude": -54.42000000000001,
+     "riding": false
+    },
+    "after": {
+     "altitude": -54.42000000000001,
+     "riding": false,
+     "rounds": 1,
+     "target": 943.9946
+    }
+   }
+  }
+ },
+ "flight-rebound": {
+  "revision": "9068f2eb",
+  "report": {
+   "foot": {
+    "before": {
+     "altitude": -60.0,
+     "riding": false,
+     "rounds": 2,
+     "target": 1000.0
+    },
+    "crouch_held": {
+     "altitude": -60.0,
+     "riding": false
+    },
+    "after": {
+     "altitude": -60.0,
+     "riding": false,
+     "rounds": 0,
+     "target": 887.9893
+    }
+   },
+   "chopper": {
+    "before": {
+     "altitude": -54.81055645767133,
+     "riding": true,
+     "rounds": 2,
+     "target": 1000.0
+    },
+    "crouch_held": {
+     "altitude": -52.81001173902441,
+     "riding": false
+    },
+    "after": {
+     "altitude": -53.86248388890867,
+     "riding": false,
+     "rounds": 0,
+     "target": 962.6631
+    }
+   },
+   "harness": {
+    "before": {
+     "altitude": -54.06000000000001,
+     "riding": false,
+     "rounds": 2,
+     "target": 1000.0
+    },
+    "crouch_held": {
+     "altitude": -54.06000000000001,
+     "riding": false
+    },
+    "after": {
+     "altitude": -54.06000000000001,
+     "riding": false,
+     "rounds": 1,
+     "target": 943.9946
+    }
+   }
+  }
+ },
+ "guidance": {
+  "revision": "cc6bed80",
+  "report": {
+   "coupler_recipe": "mezz.jei.gui.recipes.RecipesGui",
+   "coupler_uses": "mezz.jei.gui.recipes.RecipesGui",
+   "focus_recipe": "mezz.jei.gui.recipes.RecipesGui",
+   "focus_uses": "mezz.jei.gui.recipes.RecipesGui"
+  }
+ },
+ "solar": {
+  "revision": "cc6bed80",
+  "report": {
+   "wheel": [
+    "ta: \"iron\"",
+    "a: \"solar\""
+   ],
+   "solar_single": {
+    "charge_before": 20000,
+    "charge_after_loading": 4000,
+    "rounds_seated": 1,
+    "rounds_after": 0,
+    "before": 1000.0,
+    "after": 992.4724,
+    "cartridges_left": "und 4 matching item(s) on player QA_Boss"
+   },
+   "solar_double": {
+    "charge_before": 40000,
+    "charge_after_loading": 9000,
+    "rounds_seated": 2,
+    "rounds_after": 0,
+    "before": 1000.0,
+    "after": 977.4172,
+    "cartridges_left": "und 4 matching item(s) on player QA_Boss"
+   }
+  }
+ },
+ "charging": {
+  "revision": "cc6bed80",
+  "report": {
+   "charging": {
+    "pistol_belt": {
+     "first": [
+      39269,
+      9000
+     ],
+     "last": [
+      39327,
+      67000
+     ],
+     "watts": 20000,
+     "one_charge_s": 1.0,
+     "two_charges_s": 2.0
+    },
+    "shotgun_belt": {
+     "first": [
+      39341,
+      7000
+     ],
+     "last": [
+      39401,
+      69000
+     ],
+     "watts": 20667,
+     "one_charge_s": 0.97,
+     "two_charges_s": 1.94
+    },
+    "pistol_glowstone": {
+     "first": [
+      39433,
+      1000
+     ],
+     "last": [
+      39570,
+      8000
+     ],
+     "watts": 1022,
+     "one_charge_s": 19.57,
+     "two_charges_s": 39.14
+    },
+    "shotgun_glowstone": {
+     "first": [
+      39609,
+      1000
+     ],
+     "last": [
+      39754,
+      8000
+     ],
+     "watts": 966,
+     "one_charge_s": 20.71,
+     "two_charges_s": 41.43
+    }
+   }
+  }
+ },
+ "flight-solar": {
+  "revision": "cc6bed80",
+  "report": {
+   "foot": {
+    "before": {
+     "altitude": -60.0,
+     "riding": false,
+     "rounds": 2,
+     "target": 1000.0
+    },
+    "crouch_held": {
+     "altitude": -60.0,
+     "riding": false
+    },
+    "after": {
+     "altitude": -60.0,
+     "riding": false,
+     "rounds": 0,
+     "target": 909.6688
+    }
+   },
+   "chopper": {
+    "before": {
+     "altitude": -54.80383403698364,
+     "riding": true,
+     "rounds": 2,
+     "target": 1000.0
+    },
+    "crouch_held": {
+     "altitude": -52.973371957967316,
+     "riding": false
+    },
+    "after": {
+     "altitude": -54.25196229260222,
+     "riding": false,
+     "rounds": 0,
+     "target": 924.724
+    }
+   },
+   "harness": {
+    "before": {
+     "altitude": -54.42000000000001,
+     "riding": false,
+     "rounds": 2,
+     "target": 1000.0
+    },
+    "crouch_held": {
+     "altitude": -54.42000000000001,
+     "riding": false
+    },
+    "after": {
+     "altitude": -54.42000000000001,
+     "riding": false,
+     "rounds": 1,
+     "target": 954.8344
+    }
+   }
+  }
+ },
+ "fitting": {
+  "revision": "68b2e01d",
+  "report": {
+   "bench_focus": {
+    "quoted": {
+     "0": "1 coppermine:clockwork_shotgun",
+     "1": "1 coppermine:flintlock_solar_focus",
+     "2": "1 coppermine:clockwork_shotgun"
+    },
+    "left": {
+     "0": "",
+     "1": "",
+     "2": ""
+    },
+    "fittings": "{barrel: 1b, focus: 1b}"
+   },
+   "bench_double": {
+    "quoted": {
+     "0": "1 coppermine:clockwork_shotgun",
+     "1": "1 coppermine:shotgun_double_barrel",
+     "2": "1 coppermine:clockwork_shotgun"
+    },
+    "left": {
+     "0": "",
+     "1": "",
+     "2": ""
+    },
+    "fittings": "{barrel: 1b, double: 1b, focus: 1b}"
+   },
+   "belt": {
+    "1 solar_coupler": [
+     "Coppermine  Fit an Advanced Refinery to your belt first."
+    ],
+    "2 foldstone_fitting": [
+     "Coppermine  Fitted Stabilized Foldstone Fitting to your Work Belt."
+    ],
+    "3 advanced_refinery": [
+     "Coppermine  Fitted Advanced Refinery to your Work Belt."
+    ],
+    "4 solar_coupler": [
+     "Coppermine  Fitted Solar Coupler to your Work Belt."
+    ],
+    "5 master_solar_hearth": [
+     "Coppermine  Fitted Master Solar Hearth to your Work Belt."
+    ]
+   },
+   "belt_left_in_hand": []
+  }
+ },
+ "belts": {
+  "revision": "68b2e01d",
+  "report": {
+   "held_belt": {
+    "1 foldstone_fitting": [
+     "Coppermine  Fitted Stabilized Foldstone Fitting to your Work Belt."
+    ],
+    "2 advanced_refinery": [
+     "Coppermine  Fitted Advanced Refinery to your Work Belt."
+    ],
+    "3 master_solar_hearth": [
+     "Coppermine  Fitted Master Solar Hearth to your Work Belt."
+    ]
+   },
+   "before_bench": {
+    "worn": {
+     "joules": 9702000,
+     "id": null,
+     "coupler": true
+    },
+    "held": {
+     "joules": 0,
+     "id": null,
+     "coupler": false
+    }
+   },
+   "bench_labels": [
+    "Inventory",
+    "Belt",
+    "To Belt",
+    "Sort",
+    "+ Belt",
+    "Station",
+    "Reserves",
+    "Fluids",
+    "Engines",
+    "Production",
+    "Equipment",
+    "Item sides",
+    "Components",
+    "Channels",
+    "\u2039 Tasks",
+    "Placed item",
+    "Equipped item",
+    "Previous equipped slot: Belt: Work Belt",
+    "Next equipped slot: Belt: Work Belt",
+    "Apply \u00b7 1"
+   ],
+   "bench_left": {
+    "0": "",
+    "1": "1 coppermine:solar_coupler",
+    "2": ""
+   },
+   "after_bench": {
+    "worn": {
+     "joules": 23900800,
+     "id": null,
+     "coupler": true
+    },
+    "held": {
+     "joules": 0,
+     "id": null,
+     "coupler": true
+    }
+   },
+   "charging": {
+    "pistol_held_too": {
+     "first": [
+      42547,
+      6000
+     ],
+     "last": [
+      42623,
+      86000
+     ],
+     "watts": 21053,
+     "one_charge_s": 0.95,
+     "two_charges_s": 1.9,
+     "belts": [
+      {
+       "worn": {
+        "joules": 24024000,
+        "id": null,
+        "coupler": true
+       },
+       "held": {
+        "joules": 0,
+        "id": null,
+        "coupler": true
+       }
+      },
+      {
+       "worn": {
+        "joules": 26799400,
+        "id": null,
+        "coupler": true
+       },
+       "held": {
+        "joules": 0,
+        "id": null,
+        "coupler": true
+       }
+      }
+     ]
+    },
+    "shotgun_held_too": {
+     "first": [
+      42644,
+      6000
+     ],
+     "last": [
+      42721,
+      87000
+     ],
+     "watts": 21039,
+     "one_charge_s": 0.95,
+     "two_charges_s": 1.9,
+     "belts": [
+      {
+       "worn": {
+        "joules": 26918600,
+        "id": null,
+        "coupler": true
+       },
+       "held": {
+        "joules": 0,
+        "id": null,
+        "coupler": true
+       }
+      },
+      {
+       "worn": {
+        "joules": 29690000,
+        "id": null,
+        "coupler": true
+       },
+       "held": {
+        "joules": 0,
+        "id": null,
+        "coupler": true
+       }
+      }
+     ]
+    },
+    "pistol_swapped": {
+     "first": [
+      42824,
+      6000
+     ],
+     "last": [
+      42903,
+      89000
+     ],
+     "watts": 21013,
+     "one_charge_s": 0.95,
+     "two_charges_s": 1.9,
+     "belts": [
+      {
+       "worn": {
+        "joules": 1162200,
+        "id": null,
+        "coupler": true
+       },
+       "held": {
+        "joules": 31090600,
+        "id": null,
+        "coupler": true
+       }
+      },
+      {
+       "worn": {
+        "joules": 4052800,
+        "id": null,
+        "coupler": true
+       },
+       "held": {
+        "joules": 31090600,
+        "id": null,
+        "coupler": true
+       }
+      }
+     ]
+    },
+    "shotgun_swapped": {
+     "first": [
+      42923,
+      5000
+     ],
+     "last": [
+      43002,
+      88000
+     ],
+     "watts": 21013,
+     "one_charge_s": 0.95,
+     "two_charges_s": 1.9,
+     "belts": [
+      {
+       "worn": {
+        "joules": 4172000,
+        "id": null,
+        "coupler": true
+       },
+       "held": {
+        "joules": 31090600,
+        "id": null,
+        "coupler": true
+       }
+      },
+      {
+       "worn": {
+        "joules": 6973200,
+        "id": null,
+        "coupler": true
+       },
+       "held": {
+        "joules": 31090600,
+        "id": null,
+        "coupler": true
+       }
+      }
+     ]
+    },
+    "pistol_none_worn": {
+     "first": [
+      43033,
+      1000
+     ],
+     "last": [
+      43093,
+      4000
+     ],
+     "watts": 1000,
+     "one_charge_s": 20.0,
+     "two_charges_s": 40.0,
+     "belts": [
+      {
+       "worn": {
+        "joules": null,
+        "id": null,
+        "coupler": false
+       },
+       "held": {
+        "joules": 31275400,
+        "id": null,
+        "coupler": true
+       }
+      },
+      {
+       "worn": {
+        "joules": null,
+        "id": null,
+        "coupler": false
+       },
+       "held": {
+        "joules": 34170600,
+        "id": null,
+        "coupler": true
+       }
+      }
+     ]
+    },
+    "shotgun_none_worn": {
+     "first": [
+      43131,
+      1000
+     ],
+     "last": [
+      43191,
+      4000
+     ],
+     "watts": 1000,
+     "one_charge_s": 20.0,
+     "two_charges_s": 40.0,
+     "belts": [
+      {
+       "worn": {
+        "joules": null,
+        "id": null,
+        "coupler": false
+       },
+       "held": {
+        "joules": 34293800,
+        "id": null,
+        "coupler": true
+       }
+      },
+      {
+       "worn": {
+        "joules": null,
+        "id": null,
+        "coupler": false
+       },
+       "held": {
+        "joules": 37189000,
+        "id": null,
+        "coupler": true
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}
