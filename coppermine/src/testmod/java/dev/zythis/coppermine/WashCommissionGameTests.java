@@ -94,8 +94,8 @@ public final class WashCommissionGameTests {
             var paste = new Change(PASTE, i);
             var reply = WorkshopActions.run(player, setup, paste, false);
             if (redirect && node.target().key().equals("wash.charge")) {
-                h.assertTrue(paste.equals(reply.preview()) && reply.note().contains("parked")
-                    && reply.note().contains("down") && !WorkshopService.inspect(player, id).line.nodes.get(i).ready(),
+                h.assertTrue(paste.equals(reply.preview()) && reply.note().contains("up face, rule 1 · send")
+                    && reply.note().contains("down face, rule 1 · take") && !WorkshopService.inspect(player, id).line.nodes.get(i).ready(),
                     "IV wet outlet changed without a kiln preview " + reply.note());
                 confirmations++;
                 reply = WorkshopActions.run(player, setup, paste, true);

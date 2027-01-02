@@ -1,5 +1,7 @@
 # Wash House V across a clean GameTest server restart
 
+For the newer shared kiln arm and Exchanger, use the [fired-stock restart](fired.md). The controls below are pinned to the earlier layout.
+
 For [#971](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8283382078). Production sources at `2fdf0f96f4c9df8677c93374ce2b154f7cc9567d`. The [test source](WashBootGameTests.java.txt) is outside the mod. The [init script](wash-boot.gradle) includes it only for this two-process replay.
 
 Use a private checkout with JDK 21 and Bash. Run from the repository root. Each replay creates its own disposable directory. The first server must exit successfully and save before the second starts. Leave both logs in the printed directory until you have checked the results. If either phase fails, inspect its log and start a fresh pair.

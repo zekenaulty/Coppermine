@@ -28,6 +28,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 @EventBusSubscriber(modid="coppermine")
 public final class FlightHarness {
     public static final int TOGGLE=128;
+    private static final int START_COST=32;
     private static final Map<UUID,Session> SESSIONS=new HashMap<>();
     private static final String GRANT="coppermine_harness_flight";
     /** Client display state, updated only by server packets. */
@@ -81,23 +82,37 @@ public final class FlightHarness {
         }
         session.keys=keys;session.inputTick=p.level().getGameTime();
     }
+    /** Why this harness can't engage now, naming the player's next step, or null when it can. */
+    static Component refusal(ServerPlayer p,ItemStack stack){
+        if(stack.isEmpty())return Component.literal("Wear a Rotor Harness in your Back slot or an empty chest slot first.");
+        if(EquipmentProgress.worn(stack))return Component.literal("Rotor Harness is worn out. Repair it at Project Table → Equipment.");
+        if(DriveBattery.charge(stack)<START_COST+CopperlineConfig.flightCost())
+            return Component.literal("Rotor spring is unwound. Wind it in Equipment at a powered Advanced Refinery.");
+        if(p.isPassenger())return Component.literal("Dismount before engaging the Rotor Harness.");
+        if(p.isInWater())return Component.literal("Leave the water before engaging the Rotor Harness.");
+        if(p.isFallFlying())return Component.literal("Stop gliding before engaging the Rotor Harness.");
+        if(p.getCooldowns().isOnCooldown(EquipmentContent.HARNESS.get()))return Component.literal("Rotor is resetting. Try again in a moment.");
+        return null;
+    }
     static boolean start(ServerPlayer p){
         if(!active(p))recoverLoadedGrant(p);
-        var stack=equipped(p);
-        if(stack.isEmpty()||EquipmentProgress.worn(stack)||DriveBattery.charge(stack)<32+CopperlineConfig.flightCost() || p.isSpectator() || !p.isAlive()
-                ||p.isPassenger()||p.isInWater()||p.isFallFlying()){
-            p.displayClientMessage(Component.literal("Equip a charged, repaired Rotor Harness before engaging."),true);return false;
-        }
         if(active(p))return true;
-        if(p.getCooldowns().isOnCooldown(EquipmentContent.HARNESS.get()))return false;
-        if(!DriveBattery.spend(stack,32))return false;
+        if(p.isSpectator()||!p.isAlive())return false;
+        var stack=equipped(p);
+        var refusal=refusal(p,stack);
+        if(refusal!=null){p.displayClientMessage(refusal,true);return false;}
+        if(!DriveBattery.spend(stack,START_COST))return false;
         p.getCooldowns().addCooldown(EquipmentContent.HARNESS.get(),10);
         var session=new Session(p,stack);SESSIONS.put(p.getUUID(),session);
         var receipt=new net.minecraft.nbt.CompoundTag();
         receipt.putBoolean("Mayfly",session.mayfly);receipt.putBoolean("Flying",session.flying);receipt.putFloat("Speed",session.speed);
         p.getPersistentData().put(GRANT,receipt);
         p.getAbilities().mayfly=true;p.getAbilities().flying=true;p.onUpdateAbilities();
-        publish(p,0);return true;
+        publish(p,0);
+        p.displayClientMessage(Component.literal("Rotor engaged · ").append(Component.keybind("key.jump")).append(" up · ")
+                .append(Component.keybind("key.coppermine.harness_down")).append(" down · ")
+                .append(Component.keybind("key.coppermine.harness_gear")).append(" speed"),true);
+        return true;
     }
     private static void publish(ServerPlayer p,int gear){
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new Visual(p.getId(),gear));

@@ -30,7 +30,7 @@ final class WashTower {
             .setValue(HORIZONTAL_AXIS, Direction.Axis.X), "Mill axle across building", "axis");
         b.proof(1, 5, 6, "washing");
         b.part(1, 4, 6, pipe, "Separate washed metal from side products");
-        b.part(1, 4, 5, barrel, "Bulk wet goods below the water service face");
+        b.part(1, 4, 5, barrel, "Bulk output below the Chamber face");
         b.part(1, 4, 7, pipe, "Rear catch outlet");
         b.part(2, 4, 6, pipe, "Side catch outlet");
         b.part(2, 4, 7, barrel, "Spare catch below the rear rack");
@@ -40,8 +40,10 @@ final class WashTower {
             b.part(1, 3, 6, IntegrationContent.KILN.get().defaultBlockState(), "Integrated Kiln");
             b.part(2, 3, 6, pipe, "Supply charcoal from the right");
             b.part(2, 3, 5, barrel, "Charcoal barrel");
-            b.part(1, 2, 6, pipe, "Collect the fired metal");
-            b.part(1, 1, 6, barrel, "Fired metal barrel");
+            b.part(1, 2, 6, FanModuleContent.THERMAL_EXCHANGER.get().defaultBlockState()
+                .setValue(HORIZONTAL_FACING, Direction.NORTH), "Exchanger facing door · fill with lava", "facing");
+            b.part(0, 2, 6, WaterMillContent.ADVANCED_COMPACT.get().defaultBlockState()
+                .setValue(HORIZONTAL_AXIS, Direction.Axis.X), "Exchanger axle across building", "axis");
             b.proof(1, 3, 6, "smelting");
         }
         for (int y = 1; y <= 7; y++) {
@@ -93,9 +95,6 @@ final class WashTower {
         var coal = fire ? List.of(new ItemStack(Items.CHARCOAL)) : none;
         var metal = fire ? order.goods() : none;
         if (stage == 5) {
-            var output = fired(order);
-            targets.add(new Target("wash.fired", lot.local(1, 2, 6), "Collect fired metal", "Bottom barrel",
-                List.of(face(Direction.UP, 6, output, 0, none), face(Direction.DOWN, 0, none, 6, output))));
             targets.add(new Target("wash.fuel", lot.local(2, 3, 6), "Supply charcoal", "Kiln fuel",
                 List.of(face(front, 7, coal, 0, none), face(right.getOpposite(), 0, none, 7, coal))));
         }
@@ -111,13 +110,18 @@ final class WashTower {
             List.of(face(Direction.UP, 0, none, 5, tails), face(right, 0, none, 5, spare))));
         targets.add(new Target("wash.metals", lot.local(2, 4, 6), "Side catch and spare", "Nuggets and fines by Chamber",
             List.of(face(Direction.UP, 0, none, 5, fines), face(front, 0, none, 5, spare))));
-        var wet = fire ? none : order.goods();
         var split = new ArrayList<WorkshopRoutes.Face>();
         split.add(face(Direction.UP, 5, order.discharge(), 0, none));
-        split.add(face(front, 0, none, 5, wet));
-        if (stage == 5) split.add(face(Direction.DOWN, 0, none, 5, metal));
+        var output = fired(order);
+        split.add(face(front, 0, none, fire ? 6 : 5, fire ? output : order.goods()));
+        if (stage == 5) {
+            // Same neighbor, distinct machine faces. Park both rules for dough.
+            split.add(face(Direction.DOWN, 0, none, 5, metal));
+            split.add(new WorkshopRoutes.Face(Direction.DOWN, Direction.DOWN, 0,
+                face(Direction.DOWN, 6, output, 0, none).settings()));
+        }
         targets.add(new Target("wash.charge", lot.local(1, 4, 6), "Separate Chamber output",
-            fire ? "Washed metal to kiln" : "Bulk wet goods barrel", split));
+            fire ? "Kiln → barrel below Chamber face" : "Bulk wet goods barrel", split));
         targets.add(new Target("wash.bulk", lot.local(1, 6, 6), "Feed top stock", "Chamber intake",
             List.of(stockFace(order), inletFace(order))));
         if (stage == 5) targets.add(new Target("wash.return", lot.local(2, 6, 6),

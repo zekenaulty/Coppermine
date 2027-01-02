@@ -355,7 +355,7 @@ public final class WorkshopBaysGameTests {
         }, () -> {
             bay.checkEnclosure();
             h.assertTrue(WorkshopFanDrive.safe(h.getLevel(), bay.lot, family), "extension defeated the starter guards");
-            var barrel = (BarrelBlockEntity) bay.at(1, 1, 6);
+            var barrel = (BarrelBlockEntity) (washFirst ? bay.at(1, 4, 5) : bay.at(1, 1, 6));
             h.assertTrue(barrel.countItem(Items.IRON_NUGGET) == (washFirst ? 4 : 3), "missing washed and fired metal");
         });
     }

@@ -2,7 +2,7 @@
 
 ## Choose a job before you build
 
-Check the print’s bill against the work you want to skip. The counts below use the illustrated materials and include the earlier tiers. Stock, fuel, the Chamber fill and optional barrels are extra.
+Check the print’s bill against the work you want to skip. The counts below use the illustrated materials and include the earlier tiers. Stock, fuel, bucket fills and the two optional catches are extra.
 
 | Shop | Installed positions | What changes |
 | --- | ---: | --- |
@@ -10,7 +10,7 @@ Check the print’s bill against the work you want to skip. The counts below use
 | II | 78 | Stock one barrel. The water wheel runs the fan and two conduits handle loading and collection. |
 | III | 140 | The second catch lets the fan keep clearing the Depot when the first catch fills. |
 | IV | 196 | Keep the front fan and stock the Chamber upstairs. Pick up a batch below it. |
-| V | 211 | Add fuel to fire the wash on site. Two extra upright barrels complete the high-recovery metal line. |
+| V | 211 | Fire metal on site. The Assay line can recover three units per fine. Choose reusable lava heat or quick charcoal batches. |
 
 ## Learn the wash
 
@@ -42,9 +42,22 @@ Put the two shops facing the same direction on consecutive lots, Wash behind Bla
 
 ## Use the rear tower
 
-At IV the front remains available. The illustrated Advanced Compact Water Mill needs no trough. The tower stocks and empties the Chamber for you. Fill the rear Chamber with **one bucket of water**. Use the ladder by the drive to reach the water face and the top stock barrel. Feed the selected grade upstairs. Collect wet stock below the Chamber face. Keep the side outlets clear, including the spare barrels for secondary products.
+At IV the front remains available. The illustrated Advanced Compact Water Mill needs no trough. The tower stocks and empties the Chamber for you. Fill the rear Chamber with **one bucket of water**. Climb the ladder by the drive to reach the stock barrel. For the water fill, stand on the barrel below the Chamber and use the bucket on the face toward the street. Feed the selected grade upstairs. Collect wet stock below the Chamber face. Keep the side outlets clear, including the spare barrels for secondary products.
 
-When upgrading from IV, check the preview on the split below the Chamber. Confirm the switch from the wet barrel to the kiln. At V the complete working Assay line can recover a third unit from a matching metal wash. Put charcoal beside the kiln and leave it on Auto. Collect the fired metal at the bottom. A loose grain fires to a nugget, a washed pile to an ingot. Packing is a separate craft. Check the charge, fuel and collection connections independently.
+### Fire the wash at V
+
+Before printing a learned **Wash house V** at the Schematic Table, open **Blueprints**. The first page shows heat and collection. Choose **More** for parts. The last page lists two water buckets for construction plus a separate bucket for the Chamber. On a working IV, hover over the upgrade description for the same heat choices. **Style** shows the prismarine option. **Island** shows the local stone alternatives.
+
+The 15 extra positions include an Integrated Kiln, a Thermal Exchanger, a second Advanced Compact Water Mill, two conduits and a charcoal barrel. Build by hand or [assign an Artisan](construction-supply.md#build-a-whole-workshop). Set both mills, commission the outstanding connections and fill the Chamber if it’s dry. The two catches are optional.
+
+**Short one barrel?** A new V needs nine barrels. An upgrade from IV needs just one more. At the Project Table or Advanced Refinery, stock the rest of the bill and leave six Oak Planks and two Oak Slabs for the missing barrel. Stand up and use plain paper on the Builder once. The Builder makes and installs the barrel without a separate crafting order.
+
+Check the preview on the split under the Chamber. Its **down arm** sends washed metal to the kiln’s **top** and takes finished metal from the **bottom**. Confirm both rules in one paste. Collect from the **barrel below the Chamber face**, the same one you used at IV. Loose grains fire to nuggets and washed piles fire to ingots. Packing is a separate craft.
+
+Leave the kiln on **Auto** and choose heat.
+
+- **Save fuel.** Use one lava bucket on the street-facing panel of the Exchanger under the kiln. Keep its own mill turning. At 64 RPM it draws 128 SU. A batch takes 153 ticks with the standard settings and keeps the lava.
+- **Fire a short order quickly.** Leave the Exchanger dry and put charcoal in the side barrel. The kiln can fire a matching charge in one tick. A lit kiln keeps spending fuel between loads.
 
 Fit two optional barrels with the lids **up**, one behind the Chamber for flint and clay, one beside it for iron nuggets and recovered fines. Use the rear path and the ladder on the flue. After changing the rack, check the connections under both barrels before adding stock. With either catch installed, a sortable item waits for its own upright barrel. Check its capacity, direction and connection. Clear the head by hand at the Chamber if needed. With neither catch, use the spare bins. Gunpowder uses a spare even with both catches.
 
@@ -52,12 +65,14 @@ Fit two optional barrels with the lids **up**, one behind the Chamber for flint 
 
 To fire the recovered fines, let the previous wash and kiln finish and choose **Rewash caught Tin and Gold Fines**. That order draws only those two items from the metal catch. Leave the nuggets there. Return to the mixed order for the next lot.
 
-**Try a paid load.** With both catches upright, select **Washed piles · five metals**. Check for water, a turning rear mill and charcoal. Put three piles of Iron Fines in the top barrel, then four piles of Copper Fines. With the Assay line working, look for **nine iron and twelve copper ingots** in the bottom barrel. Give each metal a separate slot. If copper is still in the kiln, clear space for copper even if a stack of iron has room. For dough, switch jobs after the charge clears and check the wet barrel instead.
+**Try a paid load.** With both catches upright, select **Washed piles · five metals**. Check water, both rear drives and your chosen heat. Put three piles of Iron Fines in the top barrel, then four piles of Copper Fines. With the Assay line working, look for **nine iron and twelve copper ingots** below the Chamber face. Give each metal a separate slot. If copper is still in the kiln, clear space for copper even if a stack of iron has room. For dough, let the charge clear and switch jobs. Both kiln rules park. Dough goes straight to that same barrel. Take earlier goods out if you need room.
 
-**Choose a drive.** Keep the front wheel turning. A faster fan won’t shorten the wash. Try 64 RPM on the rear mill first. The Chamber draws 512 SU at that setting. At IV it washes at the same rate as at 256 RPM. At V a faster rear mill can wash a batch sooner, but the charge and collection conduits still take turns. In one 64-pile run both settings delivered the last ingot together. Check the barrel and outlet before spending more shaft power. At 256 RPM the tested shop drew 2,064 SU including the front fan.
+**Choose a drive.** Keep the front wheel turning. A faster fan won’t shorten the wash. Try 64 RPM on the rear mill first. The Chamber draws 512 SU at that setting. At IV it washes at the same rate as at 256 RPM. At V a faster rear mill can wash a batch sooner, but the charge and collection conduits still take turns. Check the barrel and outlet before spending more shaft power. With both rear drives at 256 RPM the shop drew 2,576 SU including the front fan. The lower drive alone drew 512 SU even with the Exchanger dry.
 
-**Plan for fuel.** Keep charcoal coming for long runs. The compact 32× Advanced Refinery finished the small order first and gave six iron and eight copper. Choose the paired catches when ore is scarce.
+**Compare yields.** The hot 32× Advanced Refinery finished that small order first and gave six iron and eight copper. Use Assay when you need more metal from the same ore.
 
-**Read Service → Status.** Check the output coordinates. At II and III the check watches the street barrel. At IV it watches the wet barrel. At V it watches the fired barrel for metals and the wet barrel for dough. The front fan still delivers to the street barrel. Open Service or press **Refresh** just before a batch arrives. Each check covers up to 200 ticks, about ten seconds. “Accepted” counts new deliveries during that check. A fresh check can show zero after collection or beside a full barrel. For the delivery trial, follow the plaque’s separate instructions from feed through collection. If access is locked, check both ends first.
+**Read Service → Status.** Check the output coordinates. At II and III the check watches the street barrel. At IV it watches the wet barrel. At V it watches the same barrel for the current job’s fired metal or dough. The front fan still delivers to the street barrel. Open Service or press **Refresh** just before a batch arrives. Each check covers up to 200 ticks, about ten seconds. “Accepted” counts new deliveries during that check. A fresh check can show zero after collection or beside a full barrel. For the delivery trial, follow the plaque’s separate instructions from feed through collection. If access is locked, check both ends first.
+
+**Fieldwork.** Open an unclaimed kiln before the first firing to register as operator. The first automatic removal of fired goods can sign your kiln proof once. Check Service separately to confirm delivery to the intended barrel.
 
 If a connection changes, inspect its face in Service. Repair the affected face to keep other changes. Preview **Restore** before confirming a reset to the authored job.
