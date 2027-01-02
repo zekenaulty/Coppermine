@@ -12,21 +12,25 @@ import net.minecraft.world.item.ItemStack;
  * The old Units/MetalBonuses/MetalOffsets ledger (CopperInvestments/MetalBonuses/MetalOffsets on a firearm) stays
  * frozen. Investments (Metals on a firearm) includes every payment.
  * New stat credits are runs of zero-based payment positions [start,end) per material. A core-only
- * payment leaves a gap. Ten consecutive gains cost the same two integers as a single gain. */
+ * payment leaves a gap. Ten consecutive gains cost the same two integers as a single gain.
+ *
+ * Armor pieces record new credits in ArmorGrowth, valued by ArmorCurve from the actual payment position (#1007). Their
+ * ArmorCredits stay frozen at the earlier curve, so no piece loses armor it already earned. */
 final class ArmorInvestments {
     private ArmorInvestments(){}
-    private static final String CREDITS="ArmorCredits";
+    private static final String CREDITS="ArmorCredits",GROWTH="ArmorGrowth";
 
     // A reload can change the payment item, its loose value or how much room an earlier
     // metal leaves under a cap. Snapshot the data map, never retain the mutable registry view.
     record Terms(Metalwork.Payment payment,Map<ResourceKey<Item>,OmniMaterial> materials,
-                 double base,double growth,double falloff,double armorCap){}
+                 double base,double growth,double falloff,double armorCap,double toughnessCap,ArmorCurve curve){}
     static Terms terms(ItemStack piece,ItemStack offer){
         if(!Metalwork.independent(piece)||offer.isEmpty())return null;
         // Laminate has no metal payment, but existing metals determine how many plates still fit under the cap.
         return new Terms(Metalwork.payment(offer),Map.copyOf(BuiltInRegistries.ITEM.getDataMap(OmniMaterial.MAP)),
             CopperlineConfig.investBaseCost(),
-            CopperlineConfig.investCostGrowth(),CopperlineConfig.investFalloff(),CopperlineConfig.gearArmorCap());
+            CopperlineConfig.investCostGrowth(),CopperlineConfig.investFalloff(),CopperlineConfig.gearArmorCap(),
+            CopperlineConfig.gearToughnessCap(),ArmorCurve.configured());
     }
 
     static boolean reachable(OmniMaterial.Core core){
@@ -35,6 +39,16 @@ final class ArmorInvestments {
     }
 
     static CompoundTag credits(CompoundTag data){return data.getCompound(CREDITS);}
+    static CompoundTag growth(CompoundTag data){return data.getCompound(GROWTH);}
+
+    /** The share of the new armor curve these credited positions cover. */
+    static double curveWeight(CompoundTag growth,String id,OmniMaterial metal){
+        var runs=growth.getIntArray(id);
+        var curve=ArmorCurve.configured();
+        double pace=ArmorCurve.pace(metal),total=0;
+        for(int i=0;i+1<runs.length;i+=2)total+=curve.weight(pace*runs[i+1])-curve.weight(pace*runs[i]);
+        return total;
+    }
 
     static double weight(CompoundTag credits,String id){
         var runs=credits.getIntArray(id);
@@ -46,9 +60,9 @@ final class ArmorInvestments {
 
     /** Every stat credit in this ledger, across all materials. */
     static int total(CompoundTag data){
-        var credits=credits(data);
         int total=0;
-        for(var id:credits.getAllKeys())total+=count(credits,id);
+        for(var ledger:new CompoundTag[]{credits(data),growth(data)})
+            for(var id:ledger.getAllKeys())total+=count(ledger,id);
         return total;
     }
 
@@ -64,7 +78,8 @@ final class ArmorInvestments {
     static ItemStack credit(ItemStack paidOnly,String id,int position){
         boolean pistol=PistolProgression.is(paidOnly);
         var data=pistol?PistolProgression.data(paidOnly):EquipmentProgress.data(paidOnly);
-        var credits=credits(data);
+        String ledger=paidOnly.getItem() instanceof EquipmentContent.Armor?GROWTH:CREDITS;
+        var credits=data.getCompound(ledger);
         var runs=credits.getIntArray(id);
         int n=runs.length;
         if(n==0||runs[n-1]!=position){
@@ -73,7 +88,7 @@ final class ArmorInvestments {
         }
         runs[runs.length-1]=position+1;
         credits.putIntArray(id,runs);
-        data.put(CREDITS,credits);
+        data.put(ledger,credits);
         var withStats=paidOnly.copy();
         if(pistol){
             PistolProgression.write(withStats,data);

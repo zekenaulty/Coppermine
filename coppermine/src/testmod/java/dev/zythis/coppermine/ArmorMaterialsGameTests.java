@@ -27,6 +27,8 @@ public final class ArmorMaterialsGameTests {
             var m=OmniMaterial.of(item);
             if(m==null||(m.durability()<=0&&m.enchantability()<=0&&m.armor()<=0&&m.toughness()<=0))continue;
             missing.remove(m.material());
+            // The first of four steps toward 0.08. Diamond and netherite climb two and three steps at a time.
+            double first=.02*(m.material().equals("netherite")?3:m.material().equals("diamond")?2:1);
             for(var before:List.of(new ItemStack(EquipmentContent.CHEST.get()),legacy.copy())){
                 var original=before.copy();
                 var quote=ToolmakingMenu.planAtTable(before,new ItemStack(item),null,true,true);
@@ -35,8 +37,8 @@ public final class ArmorMaterialsGameTests {
                     &&Metalwork.history(after).equals(Map.of(item,1))&&Metalwork.core(after)==Items.COPPER_INGOT
                     &&after.getMaxDamage()-before.getMaxDamage()==2*m.durability()
                     &&after.getEnchantmentValue()-before.getEnchantmentValue()==m.enchantability()
-                    &&Math.abs(EquipmentProgress.armorBonus(after)-EquipmentProgress.armorBonus(before)-m.armor())<1e-6
-                    &&Math.abs(EquipmentProgress.toughnessBonus(after)-m.toughness())<1e-6,
+                    &&Math.abs(EquipmentProgress.armorBonus(after)-EquipmentProgress.armorBonus(before)-first*m.armor())<1e-6
+                    &&Math.abs(EquipmentProgress.toughnessBonus(after)-first*m.toughness())<1e-6,
                     item+" first step at "+Metalwork.bonus(before).legacy()+" legacy units");
             }
         }

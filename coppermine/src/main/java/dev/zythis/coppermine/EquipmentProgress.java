@@ -82,7 +82,7 @@ public final class EquipmentProgress {
         return Math.min(CopperlineConfig.gearArmorCap(),rank(gear)*.05+Math.sqrt(bonus.legacy())*.18+bonus.armor()+fitted(gear,"laminate")*.25);
     }
     public static double toughnessBonus(ItemStack gear){
-        return Math.min(2,coreTier(gear)*.4+Metalwork.bonus(gear).toughness());
+        return Math.min(CopperlineConfig.gearToughnessCap(),coreTier(gear)*.4+Metalwork.bonus(gear).toughness());
     }
     public static double knockbackBonus(ItemStack gear){return fitted(gear,"damper")*.04;}
     /** Equipment lining and the wearer's purchased Defense upkeep share one bounded wear calculation. */
@@ -174,8 +174,10 @@ public final class EquipmentProgress {
             if(count>0)lines.add(Component.literal("  ").append(fitting.getHoverName()).append(" ×"+count));
         }
         lines.add(fittingHint(gear));
-        if(gear.getItem() instanceof EquipmentContent.Armor)
+        if(gear.getItem() instanceof EquipmentContent.Armor){
+            lines.add(EquipmentGuide.pieceTotal(gear));
             lines.add(Component.literal("Training: +0.05 armor and +12 durability per rank"));
+        }
         lines.add(Component.literal("Project Table → Equipment • Repair with "+core+" (+80)"));
         if(gear.is(EquipmentContent.HARNESS.get()))lines.add(Component.literal("Spring charge "+DriveBattery.charge(gear)+"/"+DriveBattery.capacity(gear)+" drive units"));
     }

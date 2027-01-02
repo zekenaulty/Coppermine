@@ -26,6 +26,11 @@ public final class ArmorBenefitGameTests {
         return stack;
     }
 
+    private static ItemStack laminated(ItemStack piece){
+        for(int i=0;i<3;i++)piece=EquipmentProgress.plan(piece,new ItemStack(EquipmentContent.PLATE.get()),false).result();
+        return piece;
+    }
+
     private static void equip(Player wearer,ItemStack piece){
         var slot=((EquipmentContent.Armor)piece.getItem()).getEquipmentSlot();
         wearer.setItemSlot(slot,piece);
@@ -44,17 +49,17 @@ public final class ArmorBenefitGameTests {
         var after=one.result();
         h.assertTrue(shortfall.status()==ToolmakingMenu.NEEDS_MORE&&shortfall.detail()==17&&shortfall.result().isEmpty()
             &&one.materialUse()==17&&before.getMaxDamage()==614&&after.getMaxDamage()==614
-            &&Math.abs(EquipmentProgress.armorBonus(after)-EquipmentProgress.armorBonus(before)-.25*Math.pow(.8,31))<1e-13
-            &&EquipmentGuide.comparison(before,after,offer,false).toString().contains("+0.000247588"),"lost 17-iron gain");
+            &&Math.abs(EquipmentProgress.armorBonus(after)-EquipmentProgress.armorBonus(before)-.01)<1e-9
+            &&EquipmentGuide.comparison(before,after,offer,false).toString().contains("+0.01 "),"lost 17-iron gain");
         var p=new ProjectTableGameTests.Bench(h).p;
         var source=EquippedWorkpiece.Source.CHEST;
         equip(p,before);
         h.assertTrue(EquipmentGuide.effectiveArmor(p,source,before,after).getString().contains("unchanged"),"one-piece rounding");
-        equip(p,trained(EquipmentContent.HELMET.get(),0,1));
-        equip(p,trained(EquipmentContent.LEGS.get(),1,2));
-        equip(p,trained(EquipmentContent.BOOTS.get(),4,10));
+        equip(p,laminated(trained(EquipmentContent.HELMET.get(),0,0)));
+        equip(p,laminated(trained(EquipmentContent.LEGS.get(),12,4)));
+        equip(p,laminated(trained(EquipmentContent.BOOTS.get(),0,0)));
         double live=p.getAttributeValue(Attributes.ARMOR);
-        h.assertTrue(Math.abs(live-16.99991851977217)<1e-10
+        h.assertTrue(Math.abs(live-16.994)<1e-6
             &&EquipmentGuide.effectiveArmor(p,source,before,after).getString().contains("16 → 17")
             &&EquipmentGuide.effectiveArmor(p,EquippedWorkpiece.Source.PLACED,before,after).getString().contains("Off body")
             &&live==p.getAttributeValue(Attributes.ARMOR)&&ItemStack.matches(before,original)&&offer.getCount()==17,"equipped projection");
@@ -71,7 +76,7 @@ public final class ArmorBenefitGameTests {
         var plan=ToolmakingMenu.quote(piece,offer,null,true,true,true);
         var paid=plan.result();
         h.assertTrue(plan.materialUse()==8&&Metalwork.paid(paid,bronze)==4&&EquipmentProgress.units(paid)==0
-            &&!EquipmentProgress.data(paid).contains("ArmorCredits")&&EquipmentGuide.comparison(piece,paid,offer,false)
+            &&!EquipmentProgress.data(paid).contains("ArmorGrowth")&&EquipmentGuide.comparison(piece,paid,offer,false)
                 .toString().contains("4 core only"),"core-only gains");
         var id=EquipmentProgress.identity(paid);
         EquipmentProgress.experience(paid,"Protection",64);
@@ -121,14 +126,18 @@ public final class ArmorBenefitGameTests {
         var gear=trained(EquipmentContent.CHEST.get(),4,0);
         for(int i=0;i<3;i++)gear=EquipmentProgress.plan(gear,new ItemStack(EquipmentContent.PLATE.get()),false).result();
         gear.set(DataComponents.MAX_DAMAGE,2000);
+        // A tier IV block reaches the cap in two batches, and the bench returns most of it.
+        for(int i=0;i<2;i++)gear=ToolmakingMenu.quote(gear,
+            new ItemStack(ResourceCompression.tierItem(Items.IRON_BLOCK,4)),null,true,true,true).result();
+        int paid=Metalwork.paid(gear,Items.IRON_INGOT);
         var original=gear.copy();
         var iron=new ItemStack(Items.IRON_BLOCK,64);
         var denied=ToolmakingMenu.quote(gear,iron,null,true,true,true);
         var gold=ToolmakingMenu.planAtTable(gear,new ItemStack(Items.GOLD_INGOT),null,true,true);
-        h.assertTrue(EquipmentProgress.armorBonus(gear)==2&&denied.result().isEmpty()&&denied.materialUse()==0&&!denied.givesChange()
+        h.assertTrue(EquipmentProgress.armorBonus(gear)==3.75&&paid>256&&denied.result().isEmpty()&&denied.materialUse()==0&&!denied.givesChange()
             &&denied.status()==ToolmakingMenu.NOTHING_TO_DO&&ItemStack.matches(original,gear)&&iron.getCount()==64
             &&gold.materialUse()==1&&gold.result().getEnchantmentValue()==gear.getEnchantmentValue()+4
-            &&Metalwork.paid(gold.result(),Items.IRON_INGOT)==4&&Metalwork.core(gold.result())==Items.IRON_INGOT,
+            &&Metalwork.paid(gold.result(),Items.IRON_INGOT)==paid&&Metalwork.core(gold.result())==Items.IRON_INGOT,
             "post-cap refusal, stored history or independent price");
         h.succeed();
     }

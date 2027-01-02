@@ -17,7 +17,7 @@ import static dev.zythis.coppermine.ToolmakingMenu.*;
 @GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class ArmorCapReloadGameTests {
     private record Batch(double armor,int steps,int blocks,int change) {}
-    private static final Batch LOW=new Batch(.90,10,4,1), HIGH=new Batch(1.50,3,1,4);
+    private static final Batch LOW=new Batch(3.69,10,4,1), HIGH=new Batch(3.7375,3,1,4);
 
     private static void quote(GameTestHelper h,ToolmakingMenu menu,Batch expected,String label) {
         var batch=menu.preview(true);
@@ -26,7 +26,7 @@ public final class ArmorCapReloadGameTests {
             &&Metalwork.paid(menu.preview(),Items.IRON_INGOT)==1
             &&menu.cost(true)==expected.blocks()&&menu.change(true)==expected.change()&&menu.changeNuggets(true)==0
             &&Metalwork.paid(batch,Items.IRON_INGOT)==expected.steps()
-            &&EquipmentProgress.armorBonus(batch)==2&&batch.getMaxDamage()==2000,label+" wrong quote "+expected);
+            &&EquipmentProgress.armorBonus(batch)==3.75&&batch.getMaxDamage()==2000,label+" wrong quote "+expected);
     }
 
     private static ItemStack trainedChest(GameTestHelper h){
@@ -86,11 +86,14 @@ public final class ArmorCapReloadGameTests {
         var key=BuiltInRegistries.ITEM.getResourceKey(Items.COPPER_INGOT).orElseThrow();
         var copper=materials.get(key);
         h.assertTrue(copper!=null&&copper.armor()==.05f,"expected default copper armor");
-        var stronger=withArmor(copper,.65f);
+        // Training and one netherite step give 0.615. One copper step supplies the rest, 2% of its listed armor.
+        var weaker=withArmor(copper,153.75f);
+        var stronger=withArmor(copper,156.125f);
         try{
+            materials.put(key,weaker);
             for(boolean equipped:new boolean[]{false,true}){
                 purchase(b,equipped,LOW,HIGH,()->materials.put(key,stronger));
-                purchase(b,equipped,HIGH,LOW,()->materials.put(key,copper));
+                purchase(b,equipped,HIGH,LOW,()->materials.put(key,weaker));
             }
         }finally{
             materials.put(key,copper);
@@ -108,7 +111,7 @@ public final class ArmorCapReloadGameTests {
         h.assertTrue(menu.status()==TREAT&&menu.cost(false)==1&&menu.cost(true)==count
             &&EquipmentProgress.fitted(menu.preview(),"laminate")==1
             &&EquipmentProgress.fitted(menu.preview(true),"laminate")==count
-            &&Math.abs(EquipmentProgress.armorBonus(menu.preview(true))-(count==2?2:1.65))<1e-6,label+" quote");
+            &&Math.abs(EquipmentProgress.armorBonus(menu.preview(true))-(count==2?3.75:1.366))<1e-6,label+" quote");
     }
 
     @GameTest(template="test_room",batch="armor_investment")
@@ -117,7 +120,7 @@ public final class ArmorCapReloadGameTests {
         var materials=BuiltInRegistries.ITEM.getDataMap(OmniMaterial.MAP);
         var key=BuiltInRegistries.ITEM.getResourceKey(Items.COPPER_INGOT).orElseThrow();
         var copper=materials.get(key);
-        var stronger=withArmor(copper,.70f);
+        var stronger=withArmor(copper,134.25f);
         var accepted=new java.util.ArrayList<String>();
         try{
             for(boolean equipped:new boolean[]{false,true})for(int oldCount:new int[]{3,2}){

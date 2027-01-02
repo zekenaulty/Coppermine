@@ -97,7 +97,7 @@ public final class AccessoryInvestmentGameTests {
                     h.assertTrue(hover.contains(name),item+" missing "+name);
                 h.assertTrue(!hover.contains("16")&&!hover.contains("/32"),"stale shared limit");
                 if(details)h.assertTrue(hover.contains("1 block = 9 items")==(item==Items.IRON_BLOCK)
-                    &&hover.contains("Omni-Tool • +15 durability")&&hover.contains("+0.25 armor")&&hover.contains("+0.25 damage")
+                    &&hover.contains("Omni-Tool • +15 durability")&&hover.contains("+0.005 armor")&&hover.contains("Up to +2.9 armor")&&hover.contains("+0.25 damage")
                     &&lines.get(lines.indexOf("Rotor Harness, Spring Anklet, Survey Lens")+1).strip().equals("+30 durability"),
                     "payment conversion or first gains changed");
             }

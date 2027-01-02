@@ -73,7 +73,7 @@ public final class ArmorHistoryGameTests {
             var quote=ToolmakingMenu.planAtTable(piece,offer,null,false,true);
             h.assertTrue(raw.equals(piece.save(access))&&offer.getCount()==3,name+" quote mutated inputs");
             if(iron){
-                // The fourth iron purchase was core-only. The fifth earns 0.8^4, never 0.8^3 or both.
+                // The fourth iron purchase was core-only. The fifth earns the curve from 4 to 5, never 3 to 4 or both.
                 h.assertTrue(!quote.result().isEmpty()&&quote.materialUse()==3&&!quote.givesChange(),name+" fifth price");
                 var upgraded=reload(h,quote.result(),name);
                 var now=EquipmentProgress.data(upgraded);
@@ -82,7 +82,7 @@ public final class ArmorHistoryGameTests {
                 h.assertTrue(now.getCompound("Investments").equals(next)&&Metalwork.paid(upgraded,Items.IRON_INGOT)==5
                     &&now.getUUID("Id").equals(old.getUUID("Id"))&&now.getCompound("MetalOffsets").equals(old.getCompound("MetalOffsets"))
                     &&Metalwork.bonus(upgraded).legacy()==(legacy?1:0),name+" lost history or identity");
-                h.assertTrue(Math.abs(EquipmentProgress.armorBonus(upgraded)-armor-.25*Math.pow(.8,4))<1e-6
+                h.assertTrue(Math.abs(EquipmentProgress.armorBonus(upgraded)-armor-.25*.03)<1e-6
                     &&upgraded.getMaxDamage()==max+13&&upgraded.getEnchantmentValue()==30
                     &&EquipmentProgress.toughnessBonus(upgraded)==0,name+" wrong repeat or retroactive credit");
             }

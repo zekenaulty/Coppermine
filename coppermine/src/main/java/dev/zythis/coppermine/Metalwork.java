@@ -129,11 +129,13 @@ public final class Metalwork {
         var gains=data.getCompound("MetalBonuses");
         int legacy=pistol?PistolProgression.originalInvestments(data):EquipmentProgress.originalUnits(data);
         var credits=independent(stack)?ArmorInvestments.credits(data):null;
+        var growth=ArmorInvestments.growth(data);
         var keys=gains.getAllKeys();
-        if(credits!=null&&!credits.isEmpty()){
+        if(credits!=null&&!(credits.isEmpty()&&growth.isEmpty())){
             // Keep old arithmetic order. Add new materials in stable order, including across reloads.
             keys=new java.util.LinkedHashSet<>(keys);
             keys.addAll(new java.util.TreeSet<>(credits.getAllKeys()));
+            keys.addAll(new java.util.TreeSet<>(growth.getAllKeys()));
         }
         double durability=0,enchant=0,damage=0,armor=0,toughness=0;
         for(var k:keys){
@@ -143,11 +145,13 @@ public final class Metalwork {
             var m=id==null?null:OmniMaterial.of(BuiltInRegistries.ITEM.get(id));
             if(m==null)continue;
             double weight=weight(data,k,count)+(credits==null?0:ArmorInvestments.weight(credits,k));
-            durability+=2*m.durability()*weight;
-            enchant+=m.enchantability()*weight;
-            damage+=m.damage()*weight;
-            armor+=m.armor()*weight;
-            toughness+=m.toughness()*weight;
+            double repeat=weight+ArmorInvestments.weight(growth,k);
+            double protection=weight+ArmorInvestments.curveWeight(growth,k,m);
+            durability+=2*m.durability()*repeat;
+            enchant+=m.enchantability()*repeat;
+            damage+=m.damage()*repeat;
+            armor+=m.armor()*protection;
+            toughness+=m.toughness()*protection;
         }
         return new Bonus(Math.max(0,legacy),(int)Math.round(durability),(int)Math.round(enchant),(float)damage,armor,toughness);
     }

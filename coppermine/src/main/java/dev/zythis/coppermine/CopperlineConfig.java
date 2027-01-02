@@ -28,7 +28,8 @@ public final class CopperlineConfig {
     static final ModConfigSpec.IntValue VILLAGE_GAP_CHUNKS;
     static final ModConfigSpec.IntValue WILDS_MAX_SEARCHES;
     static final ModConfigSpec.IntValue WILDS_RESERVE_SIZE;
-    static final ModConfigSpec.DoubleValue WINDING_RATE,FLIGHT_SCALE,GEAR_ARMOR_CAP;
+    static final ModConfigSpec.DoubleValue WINDING_RATE,FLIGHT_SCALE,GEAR_ARMOR_CAP,GEAR_TOUGHNESS_CAP;
+    static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> ARMOR_MILESTONES;
     static{
         var b=new ModConfigSpec.Builder();
         RECLAMATION_COST=b.comment("Fresh source items discarded per point of vanilla XP on a running Work Belt.")
@@ -96,8 +97,17 @@ public final class CopperlineConfig {
         WINDING_RATE=b.comment("Drive units wound per RPM per tick at a turning refinery Toolmaking bench, capped at 256.")
                 .defineInRange("windingRate",.5,.05,4);
         FLIGHT_SCALE=b.defineInRange("flightSpeedScale",1,.25,1.5);
-        GEAR_ARMOR_CAP=b.comment("Maximum additional armor per developed armor piece.")
-                .defineInRange("armorBonusCap",2.0,0.0,5.0);
+        GEAR_ARMOR_CAP=b.comment("Most armor that metals, training and laminate together add to one piece.",
+                "Replaces armorBonusCap. Minecraft counts at most 30 armor in total: 12 from a full copper suit,",
+                "up to 2.5 from Plated Poise, and 3.75 more on each of four pieces.")
+                .defineInRange("armorImprovementCap",3.75,0.0,30.0);
+        GEAR_TOUGHNESS_CAP=b.comment("Most toughness that cores and metals together add to one piece. Minecraft counts at most 20 in total.")
+                .defineInRange("toughnessImprovementCap",3.0,0.0,20.0);
+        ARMOR_MILESTONES=b.comment("What repeated payments of one metal are worth on armor, as steps:weight, rising from left to right.",
+                "A metal's armor and toughness are multiplied by the weight. At default prices a plain, tier I, II, III or IV",
+                "block buys 4, 16, 52, 160 or 484 steps. Diamond steps count twice and netherite three times.",
+                "Armor already earned under the earlier curve keeps its value. Durability and enchantability use investFalloff.")
+                .defineListAllowEmpty("armorMilestones",ArmorCurve.DEFAULT,()->"600:12",ArmorCurve::validEntry);
         b.pop();
         b.push("playtesting");
         PLAYTEST_EQUIPMENT_KIT=b.comment("Issue one base clockwork armor set and a usable basic storage belt per player, including existing saves.",
@@ -176,6 +186,8 @@ public final class CopperlineConfig {
     static double windingRate(){return get(WINDING_RATE);}
     public static double flightScale(){return get(FLIGHT_SCALE);}
     static double gearArmorCap(){return get(GEAR_ARMOR_CAP);}
+    static double gearToughnessCap(){return get(GEAR_TOUGHNESS_CAP);}
+    static java.util.List<? extends String> armorMilestones(){return SPEC.isLoaded()?ARMOR_MILESTONES.get():ArmorCurve.DEFAULT;}
     /** Work for {@code crafts} runs of a recipe whose single run costs {@code one}. */
     static float batchWork(float one,int crafts){return one*(1+Math.max(0,crafts-1)*batchExtraWork());}
 }

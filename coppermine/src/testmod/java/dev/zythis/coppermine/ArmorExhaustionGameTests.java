@@ -23,7 +23,9 @@ public final class ArmorExhaustionGameTests {
     // Use legal single-step offers even if the next price exceeds one stack of ingots.
     private static Purchase singles(GameTestHelper h,ItemStack piece,Item ingot,Item block) {
         long spent=0;
-        for(int n=0;;n++){
+        int start=Metalwork.paid(piece,ingot);
+        for(int n=start;;n++){
+            if(n==start+ARMOR_BATCH)return new Purchase(piece,spent);
             int price=1+(n+1)/2;
             int value=price<=64?1:9;
             int count=Math.ceilDiv(price,value);
@@ -54,7 +56,9 @@ public final class ArmorExhaustionGameTests {
         String firstId=BuiltInRegistries.ITEM.getKey(first).toString();
         var change=new HashMap<Item,Integer>();
         menu.getSlot(TOOL).set(piece);
-        for(var ingot:new Item[]{first,second}){
+        // Metals take 484 steps, so each needs a full batch and then the rest.
+        for(var ingot:new Item[]{first,first,second,second}){
+            boolean finished=Metalwork.paid(piece,ingot)>0;
             var block=ingot==Items.IRON_INGOT?Items.IRON_BLOCK:Items.COPPER_BLOCK;
             var tender=new ItemStack(ResourceCompression.tierItem(block,9));
             var expected=singles(h,piece.copy(),ingot,block);
@@ -73,7 +77,7 @@ public final class ArmorExhaustionGameTests {
             // Independently derive the base-nine denominations and retain both metals' change.
             long left=OFFER-expected.spent();
             for(int tier=-1;left>0;tier++,left/=9){
-                if(left%9!=0)change.put(tier<0?ingot:ResourceCompression.tierItem(block,tier),(int)(left%9));
+                if(left%9!=0)change.merge(tier<0?ingot:ResourceCompression.tierItem(block,tier),(int)(left%9),Integer::sum);
             }
             var actual=new HashMap<Item,Integer>();
             for(var stack:bag.items)if(!stack.isEmpty()){
@@ -85,12 +89,12 @@ public final class ArmorExhaustionGameTests {
             piece=ItemStack.parse(access,tag.copy()).orElseThrow();
             var data=EquipmentProgress.data(piece);
             h.assertTrue(tag.equals(piece.save(access))&&id.equals(data.getUUID("Id")),"reload changed gear");
-            var current=ArmorInvestments.credits(data);
+            var current=ArmorInvestments.growth(data);
             String key=BuiltInRegistries.ITEM.getKey(ingot).toString();
             int paid=Metalwork.paid(piece,ingot);
-            h.assertTrue(paid>0&&Arrays.equals(current.getIntArray(key),new int[]{0,paid})
-                &&EquipmentProgress.units(piece)==paid+previous,"missing credited steps for "+ingot);
-            if(ingot==second){
+            h.assertTrue(paid==(finished?484:ARMOR_BATCH)&&Arrays.equals(current.getIntArray(key),new int[]{0,paid})
+                &&EquipmentProgress.units(piece)==paid+(ingot==second?previous:0),"missing credited steps for "+ingot);
+            if(ingot==second&&finished){
                 var retry=quote(piece,new ItemStack(first==Items.IRON_INGOT?Items.IRON_BLOCK:Items.COPPER_BLOCK,64),
                     b.p,true,true,true);
                 h.assertTrue(previous>32&&paid>32&&Metalwork.paid(piece,first)==previous
@@ -100,6 +104,7 @@ public final class ArmorExhaustionGameTests {
             }
 
             menu.getSlot(TOOL).set(piece);
+            if(!finished)continue;
             menu.getSlot(MATERIAL).set(tender.copy());
             var before=bag.save(new ListTag());
             h.assertTrue(menu.status()==NOTHING_TO_DO&&menu.preview().isEmpty()&&menu.preview(true).isEmpty()

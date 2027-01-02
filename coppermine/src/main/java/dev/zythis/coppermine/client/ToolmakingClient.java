@@ -340,8 +340,11 @@ public final class ToolmakingClient {
             boolean investing=Metalwork.independent(output)&&payment!=null&&menu.status()!=ToolmakingMenu.REPAIR;
             if(investing){
                 if(payment.value()>1)lines.add(Component.literal("Net "+(payment.value()*menu.cost(bulk)-back)+" × ").append(payment.item().getDescription()));
-                if(output.getItem() instanceof EquipmentContent.Armor)
+                if(output.getItem() instanceof EquipmentContent.Armor){
                     lines.add(EquipmentGuide.effectiveArmor(minecraft.player,menu.selectedTarget(),menu.workpiece(),output));
+                    var hit=EquipmentGuide.heavyHit(minecraft.player,menu.selectedTarget(),menu.workpiece(),output);
+                    if(hit!=null)lines.add(hit);
+                }
             }
             var nugget=payment==null?null:Metalwork.nugget(payment.item());
             if(back>0||bits>0&&nugget!=null){
