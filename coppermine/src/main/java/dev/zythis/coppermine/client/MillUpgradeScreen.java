@@ -1,5 +1,6 @@
 package dev.zythis.coppermine.client;
 
+import dev.zythis.coppermine.BuildingSession;
 import dev.zythis.coppermine.MillUpgrade;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -153,6 +154,21 @@ public final class MillUpgradeScreen extends Screen {
         if (data.contains("Bench"))
             button("Clockmaker", 8, 189, 112, "View the optional Precision Mechanism line. This opens its bill and guide.", () ->
                 minecraft.setScreen(new MillUpgradeScreen(data.getCompound("Bench"), this)));
+        if (data.hasUUID("Estimate")) {
+            button("Drives", 8, 189, 112, "Compare power, speed and parts for each line.", () ->
+                minecraft.setScreen(new WorkshopDriveControls(this, data, codes -> {
+                    minecraft.setScreen(previewParent);
+                    driveRequest(BuildingSession.Action.DRIVES, codes);
+                })));
+            primary(data.getBoolean("Refit") ? "Start refit" : "Start selected", 8, 211, 112,
+                "Start a guide with the drives in this bill. Assign an Artisan or build by hand.", () -> {
+                    minecraft.setScreen(null);
+                    driveRequest(BuildingSession.Action.START_DRIVES, "");
+                }).active = data.getBoolean("CanOrder");
+        }
+        if (data.contains("KeepDrive"))
+            button("Keep " + data.getString("KeepDrive"), 8, 189, 112, data.getString("KeepHint"),
+                () -> choose(MillUpgrade.KEEP_DRIVE));
         if (data.getBoolean("ReadOnly")) {
             if (parent != null) button("Workshop", 8, 211, 82, "Return to the workshop.", () -> minecraft.setScreen(parent));
             button("Back", 250, 211, 54, "Close the upgrade guide.", this::onClose);
@@ -170,7 +186,7 @@ public final class MillUpgradeScreen extends Screen {
         button("Guide layer", 72, 211, 75, "Project just this layer.", () -> choose(layer));
         button("Cancel", 150, 211, 52, "Discard the guide. All physical work stays in place.",
             () -> choose(20)).active = active;
-        primary("Finish", 205, 211, 49, "Check the live workshop and record this tier.",
+        primary("Finish", 205, 211, 49, data.getBoolean("Refit") ? "Verify the refitted drives." : "Check the live workshop and record this tier.",
             () -> choose(21)).active = active && data.getBoolean("Ready");
         button("Back", 257, 211, 47, "Close without changing your guide.", this::onClose);
         show(layer);
@@ -219,6 +235,10 @@ public final class MillUpgradeScreen extends Screen {
             g.drawCenteredString(font, getTitle(), width / 2, y + 13, StationUi.PANEL_TEXT);
             StationUi.status(g, font, bill, x + 11, y + 31, 266, 4, StationUi.INK);
         }
+    }
+
+    private void driveRequest(BuildingSession.Action action, String codes) {
+        PacketDistributor.sendToServer(new BuildingSession.Request(action, data.getUUID("Estimate"), 0, codes));
     }
 
     private void choose(int action) {
@@ -334,7 +354,8 @@ public final class MillUpgradeScreen extends Screen {
             g.drawCenteredString(font, cell.mark.symbol, cx + 5, cy + 2, cell.mark.ink);
         }
         centered(g, "Front", 64, 180);
-        if (data.getString("Alternative").isBlank() && !data.contains("Bench"))
+        if (data.getString("Alternative").isBlank() && !data.contains("Bench")
+                && !data.hasUUID("Estimate") && !data.contains("KeepDrive"))
             centered(g, "Scroll for layers", 64, 193);
     }
 

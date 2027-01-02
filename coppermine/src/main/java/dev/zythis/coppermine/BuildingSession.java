@@ -22,7 +22,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 /** Only the server selects the building, its layout and the authority of the entrance used. */
 public final class BuildingSession {
     public enum Action { BOARD, PAGE, SELECT, DIRECTORY, RENAME, PLAQUE, PREVIEW, START, MANAGE, PROJECTS, FOCUS, DESIGN, SAVE_DESIGN,
-        SERVICE, PASTE, REISSUE, JOB, RESTORE, CONFIRM, REPAIR, BACK, DRIVES }
+        SERVICE, PASTE, REISSUE, JOB, RESTORE, CONFIRM, REPAIR, BACK, DRIVES, START_DRIVES }
     enum Kind { MACHINE, BOARD, PLAQUE }
     record Door(Kind kind, BlockPos pos, String dimension, String village) {
         boolean valid(ServerPlayer player, CompletedBuilding site) {
@@ -312,7 +312,7 @@ public final class BuildingSession {
         if (WorkshopService.owns(player, request.token)) return WorkshopService.act(player, request);
         var session = SESSIONS.get(player);
         var estimate = ESTIMATES.get(player);
-        boolean drives = request.action == Action.DRIVES;
+        boolean drives = request.action == Action.DRIVES || request.action == Action.START_DRIVES;
         if (session == null || session.expires < level.getGameTime()
                 || (drives ? estimate == null || !session.token.equals(estimate.session) || !estimate.token.equals(request.token)
                            : !session.token.equals(request.token))
@@ -355,6 +355,12 @@ public final class BuildingSession {
             var live = WorkshopDriveChoices.quote(level, site.lot(), plan, estimate.quote.codes());
             if (!estimate.quote.equals(live))
                 return overview(player, door, site, session.page, "Drives changed. Review the new bill before starting.");
+            if (request.action == Action.START_DRIVES) {
+                if (request.index != 0 || !request.text.isEmpty()
+                        || !live.canOrder(level, site.lot(), plan, site.stage() == plan.stage()))
+                    return overview(player, door, site, session.page, "Choose a change on a standing workshop first.");
+                return MillUpgrade.startDrives(player, site, door, plan, live.selection());
+            }
             return preview(player, session.token, site, plan.stage(), plan.branch(), request.text);
         }
         SESSIONS.remove(player);
@@ -397,6 +403,8 @@ public final class BuildingSession {
         if (site.lot() == null || !upgradeIssue(player, site).isEmpty()) return empty;
         if (request.action == Action.MANAGE && (session.guide != null || site.stage() >= 2))
             return MillUpgrade.visit(player, site.machine(), "", door, false);
+        if (request.action == Action.START && estimate != null && session.token.equals(estimate.session))
+            return overview(player, door, site, session.page, "Open Plan and bill and start from the reviewed drive choices.");
         if (request.action == Action.START && session.guide == null && request.index == site.stage() + 1
                 && WorkshopPlan.valid(site.family(), request.index, request.text)
                 && (site.stage() != 4 || site.branch().equals(request.text)))

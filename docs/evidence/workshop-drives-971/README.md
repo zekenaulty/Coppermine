@@ -35,3 +35,13 @@ The same case reads the return stack from an installed Advanced Compact named Gr
 ## Power at the far end of an empty socket
 
 In `previewsRecheckTheDoorAndEachLine`, remove the original wheel, wait for the saw to stop, then drive the upper cog from the side with a staged motor at 32 RPM. The previous socket check allowed a second drive while the saw was running. The new check inspects each section of the line. With the backup running, the preview gives a reason and withholds the purchase estimate. A preselected sealed drive also fails its installation check. Disconnecting the backup and stopping the saw restores both choices on a fresh preview. This exercises the quote and installation guard. The worker must recheck before committing materials.
+
+## Start, resume and drop one swap
+
+A separate Survival client and dedicated server used an isolated, staged tier IV hall facing south. Its saw ran from a Water Wheel and its Gardener from an Advanced Compact at 64 RPM. The client used the Omni-Tool on the saw, then Upgrades → Plan and bill → Drives. The first wide preview client hit the host memory ceiling. Reconnecting with a 3 GiB client heap showed no order. These captures use 1280×720 with GUI scales 2 and 3.
+
+1. Choose 64 RPM for the saw, keep the Gardener and choose [Heavy 256 for the Artisan](artisan-wide.png). The [site bill](on-site.png) had 184 existing parts, 11 additions and one swap. One Compact and one Heavy were due. Start selected and close the guide.
+2. Stop both processes cleanly and reopen that world. Before opening a screen, the server read tier IV, target V, the same wheel facing west, a sealed Gardener at 64 RPM, no Artisan yet and the same three choices. The active guide identified the missed saw drive and offered Keep Saw.
+3. Keep Saw removed only its replacement. The server retained two Keep entries and the Heavy order. Cancel removed the order. Reopening showed the [unchanged Gardener](gardener-compact.png) and wheel. Discard left zero orders.
+
+This directed restart checks an unpaid guide. The test fixture staged the hall, materials and access. The operators did not start construction in this check. In the separate refit regression, Finish rejects a missed change and then accepts the working adjustment without repeating the tier or clearing the existing job or barrel.

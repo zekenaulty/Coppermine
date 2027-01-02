@@ -372,4 +372,121 @@ public final class WorkshopDriveChoiceGameTests {
     private static WorkshopLot lot(GameTestHelper h, int x, int z, Direction bearing) {
         return WorkshopLot.of(VillageBlueprint.SAWMILL, h.absolutePos(new BlockPos(x, 1, z)), bearing);
     }
+
+    private static CompoundTag estimate(WorkshopBuilderGameTests.Site s, String codes) {
+        var p = s.player;
+        var site = CompletedBuilding.find(s.level, s.id);
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ToolmakingContent.OMNI_TOOL.get()));
+        p.setPos(Vec3.atBottomCenterOf(s.lot.local(2, 1, 0)));
+        var door = new BuildingSession.Door(BuildingSession.Kind.MACHINE, site.machine(),
+            s.level.dimension().location().toString(), "");
+        var screen = BuildingSession.overview(p, door, site, 0, "");
+        var view = BuildingSession.act(p, new BuildingSession.Request(BuildingSession.Action.PREVIEW,
+            screen.getUUID("Session"), 5, "timber"));
+        s.h.assertTrue(view.hasUUID("Estimate"), "no local drive estimate");
+        return BuildingSession.act(p, new BuildingSession.Request(BuildingSession.Action.DRIVES,
+            view.getUUID("Estimate"), 0, codes));
+    }
+
+    private static BuildingSession.Request startRequest(CompoundTag choice) {
+        return new BuildingSession.Request(BuildingSession.Action.START_DRIVES, choice.getUUID("Estimate"), 0, "");
+    }
+
+    private static void start(WorkshopBuilderGameTests.Site s, String codes) {
+        var choice = estimate(s, codes);
+        boolean refit = s.record().getInt("Stage") == 5;
+        s.h.assertTrue(choice.getBoolean("CanOrder") && choice.getBoolean("Refit") == refit, "wrong project offered");
+        var request = startRequest(choice);
+        BuildingSession.act(s.player, request);
+        s.plot = VillageProjects.upgrade(VillageCommissions.ledger(s.player), s.id);
+        s.h.assertTrue(!s.plot.isEmpty() && BuildingSession.act(s.player, request).isEmpty(), "missing or repeated order");
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 800)
+    public static void ownerCanKeepTheWorkingWheel(GameTestHelper h) {
+        var s = new WorkshopBuilderGameTests.Site(h, "SawKeep", 5, Direction.SOUTH, false);
+        var p = s.player;
+        s.standing();
+        var hub = s.lot.local(5, 2, 2);
+        var original = s.level.getBlockEntity(hub);
+        var ledger = VillageCommissions.ledger(p);
+        h.startSequence().thenWaitUntil(() -> {
+            var issue = WorkshopTrial.check(s.level, s.lot, WorkshopPlan.of(s.family, 4, s.route), false);
+            h.assertTrue(issue.isEmpty(), issue);
+        }).thenExecute(() -> {
+            var request = startRequest(estimate(s, "CKH"));
+            p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            BuildingSession.act(p, request);
+            h.assertTrue(VillageProjects.upgrade(ledger, s.id).isEmpty(), "lost entrance authority");
+            var stale = startRequest(estimate(s, "CKH"));
+            var gardener = (CompactWaterMillEntity) s.level.getBlockEntity(s.lot.local(0, 1, 8));
+            gardener.setSelectedRpm(128);
+            BuildingSession.act(p, stale);
+            h.assertTrue(VillageProjects.upgrade(ledger, s.id).isEmpty(), "stale Start");
+            gardener.setSelectedRpm(64);
+            start(s, "CKH");
+            var id = s.plot.getUUID("Copy");
+            var selected = WorkshopPlan.read(s.plot);
+            h.assertTrue(selected.equals(WorkshopPlan.read(s.plot.copy())), "saved drawing changed on read");
+            h.assertTrue(selected.drives().keep(s.level, s.lot, hall()) != null,
+                "missing live Keep · " + WorkshopDrive.issue(s.level, s.lot, s.family));
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
+            var menu = MillUpgrade.open(p, WorkshopPlan.anchor(s.lot, s.family), s.route);
+            h.assertTrue(menu.getString("KeepDrive").equals("Saw"), "no Keep in guide · " + menu.getString("Status"));
+            h.assertTrue(MillUpgrade.choose(p, new MillUpgrade.Choice(menu.getUUID("Token"), MillUpgrade.KEEP_DRIVE)),
+                "Keep failed · " + s.plot.getList(WorkshopDriveChoices.KEY, Tag.TAG_COMPOUND));
+            var resumed = VillageProjects.upgrade(ledger, s.id);
+            var choice = WorkshopPlan.read(resumed).drives();
+            h.assertTrue(id.equals(resumed.getUUID("Copy")) && choice.fits().size() == 1
+                && choice.fits().getFirst().preset() == WorkshopDriveChoices.Preset.HEAVY
+                && s.level.getBlockEntity(hub) == original, "Keep spent, forked or forgot the Artisan");
+            s.choose(20);
+            h.assertTrue(VillageProjects.upgrade(ledger, s.id).isEmpty() && s.record().getInt("Stage") == 4
+                && s.level.getBlockEntity(hub) == original, "cancel left an active order or lost the wheel");
+        }).thenExecute(s::finish);
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 750)
+    public static void finishedHallDoesNotReplayItsTier(GameTestHelper h) {
+        var yard = new SawmillStockGameTests.Yard(h);
+        yard.install(5);
+        var gardener = (CompactWaterMillEntity) yard.at(0, 8);
+        var wheel = yard.level.getBlockEntity(yard.lot.local(5, 2, 2));
+        var rear = (BarrelBlockEntity) yard.at(1, 5);
+        var machine = WorkshopPlan.anchor(yard.lot, VillageBlueprint.SAWMILL);
+        h.startSequence().thenWaitUntil(yard::powered).thenExecute(() -> {
+            yard.commission();
+            yard.choose("log_build");
+            rear.setItem(22, new ItemStack(Items.DIAMOND, 2));
+            var p = yard.owner;
+            var unchanged = preview(yard);
+            h.assertTrue(unchanged.getBoolean("Refit") && !unchanged.getBoolean("CanOrder"), "free tier replay");
+            BuildingSession.act(p, startRequest(unchanged));
+            var ledger = VillageCommissions.ledger(p);
+            h.assertTrue(VillageProjects.upgrade(ledger, yard.building).isEmpty(), "started an empty refit");
+            var adjusted = review(yard, preview(yard), "KFK");
+            var guide = BuildingSession.act(p, startRequest(adjusted));
+            h.assertTrue(guide.getBoolean("Refit") && guide.getBoolean("Active") && !guide.getBoolean("Ready"),
+                "missing refit or accepted an unset motor");
+            h.assertFalse(MillUpgrade.choose(p, new MillUpgrade.Choice(guide.getUUID("Token"), 21)),
+                "finish accepted a missed adjustment");
+            var saved = VillageProjects.upgrade(ledger, yard.building).copy();
+            h.assertTrue(saved.getBoolean("Refit") && WorkshopPlan.read(saved).drives().fits().size() == 1, "lost refit");
+            // Independent manual alternative. Builder installation is checked separately.
+            h.assertTrue(gardener.setSelectedRpm(256), "could not dial existing mill");
+        }).thenWaitUntil(yard::powered).thenExecute(() -> {
+            var p = yard.owner;
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
+            var ready = MillUpgrade.open(p, machine);
+            var finish = new MillUpgrade.Choice(ready.getUUID("Token"), 21);
+            h.assertTrue(ready.getBoolean("Ready") && MillUpgrade.choose(p, finish) && !MillUpgrade.choose(p, finish),
+                "refit not filed once · " + ready.getString("Status"));
+            h.assertTrue(VillageProjects.upgrade(VillageCommissions.ledger(p), yard.building).isEmpty()
+                && yard.inspect().ready() && yard.inspect().job.key().equals("log_build")
+                && CompletedBuilding.find(yard.level, yard.building).stage() == 5
+                && gardener == yard.at(0, 8) && gardener.selectedRpm() == 256
+                && wheel == yard.level.getBlockEntity(yard.lot.local(5, 2, 2))
+                && rear.countItem(Items.DIAMOND) == 2, "refit changed the shop, job or stock");
+        }).thenSucceed();
+    }
 }
