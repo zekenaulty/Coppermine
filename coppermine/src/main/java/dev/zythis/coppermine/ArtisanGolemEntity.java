@@ -283,7 +283,9 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     /** Spend matching basin contents first. Whole buckets can supply a second fluid without mixing tanks.
      * Partial buckets leave their exact remainder in the single basin. */
     private BasinPayment basinPayment(List<SizedFluidIngredient> fluids){
-        var held=tank.getFluid().copy();
+        return basinPayment(fluids, tank.getFluid().copy());
+    }
+    private BasinPayment basinPayment(List<SizedFluidIngredient> fluids, FluidStack held){
         var buckets=new ArrayList<Ingredient>();
         for(var need:fluids){
             int missing=need.amount();
@@ -686,6 +688,35 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         if(executionMode(sl)==Mode.ASSEMBLY){var h=SequencedAssemblyHelper.findById(sl,id);return h==null?List.of():List.of(SequencedAssemblyHelper.rollResultPool(h.value(),sl.random));}
         var p=WorkshopPlanner.producer(sl,id);return p==null?List.of():p.roll(sl);
     }
+    // A construction quote cannot charge the source. Price the single basin as it would
+    // stand after topping up, then recheck this same plan on the authorized payment tick.
+    private record ConstructionBasin(BasinPayment payment, FluidStack refill) {}
+
+    private ConstructionBasin constructionBasin(GolemWorkstation ws, List<SizedFluidIngredient> fluids) {
+        var held = tank.getFluid();
+        GolemReach sources = null;
+        for (var need : fluids) {
+            if (!held.isEmpty() && !need.ingredient().test(held)) continue;
+            for (var sample : need.getFluids()) {
+                if (!held.isEmpty() && !FluidStack.isSameFluidSameComponents(held, sample)) continue;
+                // Repeated steps share one fill. Count the basin only once across those steps.
+                int total = fluids.stream().filter(f -> f.ingredient().test(sample)).mapToInt(SizedFluidIngredient::amount).sum();
+                int missing = total - held.getAmount();
+                if (missing <= 0 || total > TANK) continue;
+                if (sources == null) sources = reach(ws);
+                if (sources.available(s -> FluidStack.isSameFluidSameComponents(s, sample), missing) < missing) continue;
+                var plan = basinPayment(fluids, sample.copyWithAmount(total));
+                if (plan != null) return new ConstructionBasin(plan, sample.copyWithAmount(missing));
+            }
+        }
+        return new ConstructionBasin(basinPayment(fluids), FluidStack.EMPTY);
+    }
+
+    List<Ingredient> constructionBuckets(GolemWorkstation ws, WorkshopPlanner.Producer recipe) {
+        var plan = constructionBasin(ws, recipe.fluids()).payment();
+        return plan == null ? null : plan.buckets();
+    }
+
     // The assigned Artisan cannot claim its own hint. Pay one qualified operation with
     // the exact free drawer units, then use the normal powered work and delivery paths.
     String startConstructionCraft(GolemWorkstation ws, WorkshopPlanner.Producer recipe,
@@ -701,11 +732,21 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             beginPaidConstruction(ws, recipe, order, List.of(result.product()));
             return "";
         }
-        var basin = basinPayment(recipe.fluids());
+        var plan = constructionBasin(ws, recipe.fluids());
+        var basin = plan.payment();
         if (basin == null || payment.size() != recipe.inputs().size() + basin.buckets().size())
             return "Check basin and buckets";
         var tx = GolemSupplies.reservePlain(List.of(drawer), payment);
         if (tx == null || !tx.returnContainers()) return "Check inputs and return space";
+        for (int i = 0; i < basin.buckets().size(); i++)
+            if (!basin.buckets().get(i).test(tx.paid(recipe.inputs().size() + i))) return "Recheck the filled buckets";
+        var refill = plan.refill();
+        if (!refill.isEmpty()) {
+            // A single source can supply less than the combined quote. Keep the partial
+            // fill for the next attempt without spending any of the reserved drawer items.
+            var got = reach(ws).drain(s -> FluidStack.isSameFluidSameComponents(s, refill), refill.getAmount());
+            if (tank.fill(got, IFluidHandler.FluidAction.EXECUTE) != refill.getAmount()) return "Check the fluid supply";
+        }
         var output = recipe.roll(sl);
         if (output.isEmpty() || !tx.commit()) return "Recheck recipe and stock";
         if (!recipe.fluids().isEmpty()) tank.setFluid(basin.remainder());

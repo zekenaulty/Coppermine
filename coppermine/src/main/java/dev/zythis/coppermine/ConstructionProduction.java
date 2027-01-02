@@ -177,6 +177,7 @@ final class ConstructionProduction {
                 var worker = maker(p);
                 // A station Mixer checks its tank and reachable fluid in dispatchProcessBlocker.
                 if (worker instanceof ProcessGolemEntity) return List.of();
+                if (worker instanceof ArtisanGolemEntity artisan) return artisan.constructionBuckets(station, p);
                 return worker == null ? null : worker.fluidNeeds(p);
             }
             public boolean mayDispatch(WorkshopPlanner.Producer p) {

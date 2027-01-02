@@ -357,6 +357,81 @@ public final class ConstructionProductionGameTests {
             }).thenSucceed();
     }
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 350)
+    public static void builderArtisanRefillsOffCycle(GameTestHelper h) { artisanLava(h, 0, false); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 350)
+    public static void builderArtisanTopsUpBeforeUsingBucket(GameTestHelper h) { artisanLava(h, 50, false); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 350)
+    public static void builderArtisanReturnsBucketWithoutSource(GameTestHelper h) { artisanLava(h, 0, true); }
+
+    private static void artisanLava(GameTestHelper h, int initial, boolean bucket) {
+        var level = h.getLevel();
+        var table = WorkshopPlanningGameTests.table(h, new BlockPos(4, 3, 4));
+        var builder = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        var player = VillageBoardGameTests.viewer(level, bucket ? "LavaBucket" : "LavaSolo" + initial);
+        var at = table.getBlockPos().west(2);
+        player.setPos(at.getCenter());
+        CommissionRewardGameTests.login(player);
+        level.addNewPlayer(player);
+        var lot = new ConstructionSupply.Site(player.getUUID(), UUID.randomUUID(), level.dimension().location(), at, Direction.WEST);
+        boolean[] authorized = {true};
+        var drawing = new ConstructionProduction.Request(lot, List.of(List.of(NETHERRACK)), (p,w,s) -> authorized[0]);
+        put(table, "minecraft:cobblestone", 4);
+        put(table, "minecraft:redstone", 1);
+        var source = builder.getBlockPos().east();
+        level.setBlockAndUpdate(source, com.simibubi.create.AllBlocks.FLUID_TANK.getDefaultState());
+        var tank = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, source, Direction.WEST);
+        var lava = new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.LAVA, 500);
+        h.assertTrue(tank != null && tank.fill(lava.copy(), FluidAction.EXECUTE) == 500, "supply lava");
+
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(table.holdsWorkerLease(builder.workerId()) && builder.workRpm() != 0
+                && level.getGameTime() % 10 == 3, "off-cycle Artisan"))
+            .thenExecute(() -> {
+                var quote = drawing.quote(player, builder, table);
+                h.assertTrue(quote.maker() == builder && quote.step().recipe().equals(Copperline.id("compacting/netherrack_from_lava"))
+                    && quote.payment().size() == 5, "empty basin · " + quote.status());
+                authorized[0] = false;
+                ConstructionMaterials.manufacture(player, builder, table, drawing);
+                h.assertTrue(tank.drain(500, FluidAction.EXECUTE).getAmount() == 500, "quote or revoked drawing drew lava");
+                authorized[0] = true;
+                ConstructionMaterials.manufacture(player, builder, table, drawing);
+                h.assertTrue(!builder.dispatchPaid() && builder.tank.isEmpty() && table.countItem(COBBLESTONE) == 4
+                    && table.countItem(REDSTONE) == 1, "lost source spent stock");
+                if (bucket || initial != 0) put(table, "minecraft:lava_bucket", 1);
+                if (!bucket) {
+                    h.assertTrue(tank.fill(lava.copy(), FluidAction.EXECUTE) == 500, "restore source");
+                    if (initial != 0) {
+                        // The first source can only part-fill the basin. Keep it across a fresh quote.
+                        var first = builder.getBlockPos().west();
+                        level.setBlockAndUpdate(first, com.simibubi.create.AllBlocks.FLUID_TANK.getDefaultState());
+                        var small = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, first, Direction.EAST);
+                        h.assertTrue(small != null && small.fill(lava.copyWithAmount(initial), FluidAction.EXECUTE) == initial, "prime tank");
+                        ConstructionMaterials.manufacture(player, builder, table, drawing);
+                        h.assertTrue(!builder.dispatchPaid() && builder.tank.getFluidAmount() == initial && small.getFluidInTank(0).isEmpty()
+                            && tank.getFluidInTank(0).getAmount() == 500 && table.countItem(COBBLESTONE) == 4
+                            && table.countItem(REDSTONE) == 1 && table.countItem(LAVA_BUCKET) == 1, "partial draw spent stock");
+                    }
+                }
+                String status = ConstructionMaterials.manufacture(player, builder, table, drawing);
+                h.assertTrue(builder.dispatchPaid(), status);
+                authorized[0] = false;
+            }).thenWaitUntil(() -> h.assertTrue(table.countItem(NETHERRACK) == 4, builder.status()))
+            .thenIdle(12).thenExecute(() -> {
+                h.assertTrue(builder.batches() == 1 && builder.tank.getFluidAmount() == (bucket ? 750 : 0)
+                    && tank.getFluidInTank(0).getAmount() == (bucket ? 0 : 250 + initial)
+                    && table.countItem(LAVA_BUCKET) == (initial == 0 ? 0 : 1)
+                    && table.countItem(BUCKET) == (bucket ? 1 : 0) && table.countItem(COBBLESTONE) == 0
+                    && table.countItem(REDSTONE) == 0 && table.countItem(NETHERRACK) == 4 && table.coordinator().size() == 0,
+                    "Artisan payment, container or delivery");
+                com.mojang.logging.LogUtils.getLogger().info("Builder Artisan lava · source {}, basin {}, full buckets {}, empty {}, Netherrack {}",
+                    tank.getFluidInTank(0).getAmount(), builder.tank.getFluidAmount(), table.countItem(LAVA_BUCKET),
+                    table.countItem(BUCKET), table.countItem(NETHERRACK));
+                level.removePlayerImmediately(player, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+            }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 350)
     public static void builderPressRefillsOnBoundary(GameTestHelper h) { fluidPartner(h, 0); }
 
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 350)

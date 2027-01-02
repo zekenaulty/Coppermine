@@ -137,6 +137,20 @@ After [clearance](https://github.com/zekenaulty/Coppermine/issues/971#issuecomme
 
 A second temporary run copied the final check into 64 isolated lines and logged cobblestone on both sides of tap placement. All 32 ordinary lines and 26 of the 32 staged dry-counter lines collected from zero to one. The other six staged lines earned four at placement and collected from four to five. All 64 emptied the marker slot, preserved the measured rolls and collected four grains. These copies do not add hosted tests.
 
+## A Builder with no Press partner
+
+[The independent Artisan case](https://github.com/zekenaulty/Coppermine/pull/999#discussion_r5120522889) reproduced twice on `c633b6e0`. Stage a powered Project Table with one Artisan, four cobblestone, one redstone and an adjacent Create tank holding 500 mB of lava. An authorized drawing needs one Netherrack. With an empty basin the old quote gave no step and displayed “Supply 1 × 1× Compressed Netherrack”.
+
+The three station tests use the real manufacturing entry point and a revocable one-cell request. They do not stage a second worker. Each quotes off the normal refill tick, cancels access before payment, drains the source for a separate refusal, then restores a supply. Neither failure spends the stock. Each successful batch spends four cobblestone, one redstone and 250 mB of lava and delivers four Netherrack after authorization is withdrawn. No manual order. Three pieces are surplus to this request.
+
+| Restored supply | Measured after delivery |
+| --- | --- |
+| 500 mB tank only | 250 mB in the source, empty basin |
+| 50 mB first tank, 500 mB second tank and a full bucket | First draw kept 50 mB in the basin with all items untouched. A fresh request took 200 mB from the second tank. Empty first tank and basin, 300 mB still in the second, full bucket intact |
+| One full lava bucket only | Empty bucket in the drawer and 750 mB left in the basin |
+
+On Normal, the expanded selection from the collection check passed 141 required tests, including 31 station and 30 assigned build checks. The partner claims paid on ticks 1,210 and 1,213. Easy, Expert and Extreme each passed the 61 manufacturing checks. These are directed disposable server results.
+
 ## Limits
 
 The lower shell and earned designs are staged. These checks do not measure the cost or time to unlock them. The full restart covers the fixed Table and a paid shaft. The other persistence cases use saved block entities. Separate checks remain for the rest of the stage and refit matrix, combined drive selection and independent player discovery.
