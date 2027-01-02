@@ -17,7 +17,11 @@ def read_run(lines, revision):
     rows, batches, gaps = [], [], []
     announced = completed = passed = None
     saved = stopped = broken = False
+    rerun_at = suite_at = None
     for line in lines:
+        if "[minecraft/GameTestRunner]: Starting re-run of tests: " in line:
+            # The retry may reuse the original name and size. Match the first sample before it.
+            rerun_at = len(batches) if len(rows) == len(batches) else None
         if match := BATCH.search(line):
             batches.append([match[1], int(match[2])])
         if match := re.search(r"(\d+) tests are now running at position ", line):
@@ -38,11 +42,19 @@ def read_run(lines, revision):
                 n = int(data[field])
                 row[field] = n if n >= 0 else None
             rows.append(row)
+            if row["phase"] == "suite":
+                suite_at = len(batches)
         except (KeyError, ValueError):
             gaps.append("malformed sample")
 
     seen = [[r["batch"], r["tests"]] for r in rows if r["phase"] == "batch"]
-    if seen != batches:
+    # Vanilla can announce a retry and halt on the original tracker's result in the same tick.
+    # Keep that start visible. There is no second completion or sweep to compare in that case.
+    open_rerun = None
+    if (batches and suite_at == len(batches) and rerun_at == len(batches) - 1
+            and seen == batches[:-1] and sum(n for _, n in seen) == announced == completed == passed):
+        open_rerun = batches[-1]
+    elif seen != batches:
         expected = Counter(map(tuple, batches))
         actual = Counter(map(tuple, seen))
         gaps.extend(f"missing {name} ({size})" for name, size in (expected - actual).elements())
@@ -70,7 +82,7 @@ def read_run(lines, revision):
         gaps.append("no observed post-GC heap")
     return dict(revision=revision, announced=announced, completed=completed, passed=passed,
                 batches=batches, limit=limit, saved=saved,
-                stopped=stopped, broken=broken, gaps=gaps, samples=rows,
+                stopped=stopped, broken=broken, gaps=gaps, samples=rows, open_rerun=open_rerun,
                 unavailable={k: v for k, v in missing.items() if v})
 
 
@@ -99,6 +111,7 @@ def summarize(run, baseline=None):
         comparison = "Comparison skipped. Check coverage, heap limit or incomplete runs."
         if (not any(x["gaps"] or x["broken"] for x in (run, baseline))
                 and baseline["limit"] == limit and baseline["passed"] == run["passed"]
+                and baseline.get("open_rerun") == run["open_rerun"]
                 and sorted(baseline["batches"]) == sorted(run["batches"])):
             end, old = rows[-1], baseline["samples"][-1]
             delta = end["postGc"] - old["postGc"]
@@ -109,10 +122,15 @@ def summarize(run, baseline=None):
             if delta >= .10 * limit:
                 warnings.append("Last post-GC sample grew by at least 10% of the heap limit.")
 
+    notes = []
+    if run["open_rerun"]:
+        name, count = run["open_rerun"]
+        notes.append(f"- Rerun `{name}` ({count} tests) started before suite end. "
+                     "Only the suite snapshot followed. No extra pass or end-of-batch sample was recorded.")
     lines = ["## GameTest memory", "",
              f"Revision `{run['revision']}` · {run['passed'] if run['passed'] is not None else 'unknown'} reported passes "
              f"· {len(run['batches'])} batch starts · {mib(limit)} MiB heap limit",
-             "", comparison, "",
+             "", comparison, "", *notes,
              *[f"- **Warning** — {message}" for message in warnings],
              *[f"- Unavailable {name} in {len(labels)} samples, first at `{labels[0]}`."
                for name, labels in run["unavailable"].items()], "",

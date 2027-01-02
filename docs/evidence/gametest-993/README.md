@@ -1,6 +1,6 @@
 # GameTest resource lifetime and heap evidence (#993)
 
-Test harness and CI only. Java 21, Minecraft 1.21.1, NeoForge 21.1.268, FTB Teams 2101.1.12. Base `9f12edaf7e048393b9148849d51b65eeeb869f4e`, test and reporter revision `76559356f2e7d683803b2fcaf841d70edabb3d04`. Use a new disposable checkout with an empty GameTest run directory for each invocation. The failure injection and VM instrumentation below must stay outside normal test discovery. No test floor changes.
+Test harness and CI only. Java 21, Minecraft 1.21.1, NeoForge 21.1.268, FTB Teams 2101.1.12. Base `9f12edaf7e048393b9148849d51b65eeeb869f4e`, test harness revision `76559356f2e7d683803b2fcaf841d70edabb3d04`. Use a new disposable checkout with an empty GameTest run directory for each invocation. The failure injection and VM instrumentation below must stay outside normal test discovery. No test floor changes.
 
 ## What owns a fixture
 
@@ -102,4 +102,12 @@ On Actions, open **Coppermine GameTests → Summary** or download **coppermine-g
 
 - Peak is the largest observed heap at a sample or immediately before a notified GC after server initialization starts. Post-GC is the latest notified heap usage, including any still-uncollected objects. Check `gcEndMs` before treating consecutive values as distinct. JSON nulls mark unavailable values and `gaps` identifies partial logs. Compare the last batch, suite end and exit after dimension saves.
 - Advisory thresholds are 75% post-GC, 92% observed peak, or a comparable rise in last post-GC of at least 10% of the heap limit. Remaining offline registrations or incomplete evidence also warn. Check the first named batch affected, compare swept and residual counts, then inspect registrations and team growth against the preceding sample. A rising team count alone is expected with fresh logins. A late failed save still fails the existing checker.
-- `gametest_memory_test.py` uses a synthetic 1,000 MiB limit. At 400 MiB post-GC it gives no warnings. At 760 MiB it names the workshop batch. A rise from 400 to 520 warns only against a compatible baseline. Tests cover a late peak, residual stats and missing evidence. The existing logger controls in `check_gametest_log_test.py` independently reject ChunkMap and MinecraftServer failures. All eleven Python checks passed.
+- `gametest_memory_test.py` uses a synthetic 1,000 MiB limit. At 400 MiB post-GC it gives no warnings. At 760 MiB it names the workshop batch. A rise from 400 to 520 warns only against a compatible baseline. Tests cover a late peak, residual stats and missing evidence. The existing logger controls in `check_gametest_log_test.py` independently reject ChunkMap and MinecraftServer failures. All twelve Python checks passed.
+
+### One more start than required passes
+
+The [verified main log](https://github.com/zekenaulty/Coppermine/actions/runs/53220098526) passes the existing checker with 2,984 required tests. Its 237 batch starts total 2,985 entries. Minecraft announces a one-test rerun of `stationordersplitssheetcogandfinalassemblyacrossthreeworkers` at the end, then reports the original tracker’s completion and shuts down. The extra start is not evidence of another successful execution.
+
+I reproduced that order on `5ee258621761` in a new disposable flat world with the normal command above and only `-PgameTests=stationordersplitssheetcogandfinalassemblyacrossthreeworkers`. The [excerpt](rerun.txt) shows one completed batch sample, two starts of the same name and size, one reported pass, the suite snapshot and the post-save snapshot. Run the memory script on the excerpt to see the rerun note.
+
+The reporter lists the terminal start separately as `open_rerun` only when an explicit rerun announcement follows all matching original samples, their total agrees with the start, completion and pass counts, and the suite sample follows the extra start. It keeps missing ordinary samples visible and compares only matching rerun states. No tracker, retry, pass rule or required coverage changed. The older main log itself lacks memory samples and cannot supply a heap baseline.
