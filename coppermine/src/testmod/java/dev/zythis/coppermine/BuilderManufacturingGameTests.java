@@ -483,13 +483,104 @@ public final class BuilderManufacturingGameTests {
             s.stock();
             s.bill.put(part, bill);
             s.put(raw, wash ? 4 : 1);
-            if (!wash) s.put(HONEYCOMB, 1);
+            if (!wash) {
+                s.put(HONEYCOMB, 1);
+                s.put(WAXED_COPPER_BLOCK, 3);
+            }
             assignWithPaper(s);
         }).thenWaitUntil(s::built).thenExecute(() -> {
             h.assertTrue(s.worker.batches() == 1 && s.drawer.coordinator().size() == 0
                 && s.count(raw) == 0 && s.count(STONE_BRICKS) == 0, "one trim batch, no paving or manual order");
-            if (!wash) h.assertTrue(s.count(HONEYCOMB) == 0, "paid for wax");
+            if (!wash) h.assertTrue(s.count(HONEYCOMB) == 0 && s.count(WAXED_COPPER_BLOCK) == 3,
+                "paid for wax and left the three blocks alone");
             s.paid("manufactured trim");
+            s.finish();
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 6000)
+    public static void soleArtisanFabricatesAndInstallsUpgradeDrive(GameTestHelper h) {
+        var s = new WorkshopBuilderGameTests.Site(h, "MillMaker", 5, Direction.SOUTH, false);
+        var advanced = item("coppermine:advanced_compact_water_mill");
+        var mill = item("coppermine:compact_water_mill");
+        var gearbox = item("create:gearbox");
+        s.standing();
+        h.startSequence().thenIdle(40).thenExecute(() -> {
+            s.upgrade();
+            h.assertTrue(s.bill.remove(advanced) == 1, "one more mill in V");
+            s.stock();
+            s.put(mill, 4);
+            s.put(gearbox, 4);
+            s.put(WATER_BUCKET, 1);
+            Copperline.data(s.player).putInt("FabricationKnowledge", IntegrationPlan.Mastery.GEARED.bit);
+            assignWithPaper(s);
+        }).thenWaitUntil(() -> h.assertTrue(s.worker.pendingUnits(new ItemStack(advanced)) == 1, s.worker.status()))
+            .thenExecute(() -> h.assertTrue(s.count(mill) == 0 && s.count(gearbox) == 0
+                && s.count(WATER_BUCKET) == 0 && s.count(BUCKET) == 1, "exact geared charge and bucket return"))
+            .thenWaitUntil(s::built).thenExecute(() -> {
+                h.assertTrue(s.worker.batches() == 1 && s.drawer.coordinator().size() == 0
+                    && s.count(advanced) == 0 && s.count(BUCKET) == 1, "drive installed, bucket returned once");
+                s.standing.forEach((at, entity) -> h.assertTrue(s.level.getBlockEntity(at) == entity, "replaced " + at));
+                s.finish();
+            });
+    }
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 6000)
+    public static void cutWaxedBlocksForMixing(GameTestHelper h) { waxed(h, false, false); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 24000)
+    public static void mobileCutWaxedBlocksForMixing(GameTestHelper h) { waxed(h, true, false); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 6000)
+    public static void waitForFourthWaxedBlock(GameTestHelper h) { waxed(h, false, true); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 24000)
+    public static void mobileWaitForFourthWaxedBlock(GameTestHelper h) { waxed(h, true, true); }
+
+    private static void waxed(GameTestHelper h, boolean mobile, boolean shortOne) {
+        var s = new WorkshopBuilderGameTests.Site(h, "Wax" + (mobile ? "Fly" : "Dock") + (shortOne ? "3" : "4"),
+            VillageBlueprint.MIX_HOUSE, "brass", 4, mobile ? Direction.NORTH : Direction.SOUTH, mobile);
+        s.standing();
+        var test = h.startSequence().thenIdle(40).thenExecute(() -> {
+            s.upgrade();
+            s.bill.compute(WAXED_CUT_COPPER, (it, n) -> n - 1);
+            s.stock();
+            s.put(WAXED_COPPER_BLOCK, shortOne ? 3 : 4);
+            assignWithPaper(s);
+        });
+        if (shortOne) test.thenWaitUntil(() -> h.assertTrue(s.worker.status().contains(WAXED_COPPER_BLOCK.getDescription().getString()),
+                s.worker.status() + " × " + s.count(WAXED_COPPER_BLOCK)))
+            .thenIdle(30).thenExecute(() -> {
+                h.assertTrue(s.worker.batches() == 0 && s.count(WAXED_COPPER_BLOCK) == 3, "unpaid until resupply");
+                s.put(WAXED_COPPER_BLOCK, 1);
+            });
+        test.thenWaitUntil(() -> h.assertTrue(s.worker.pendingUnits(new ItemStack(WAXED_CUT_COPPER)) == 4,
+                s.worker.status() + " × " + s.count(WAXED_COPPER_BLOCK)))
+            .thenWaitUntil(s::built).thenExecute(() -> {
+                h.assertTrue(s.worker.batches() == 1 && s.drawer.coordinator().size() == 0
+                    && s.count(WAXED_COPPER_BLOCK) == 0 && s.count(COPPER_INGOT) == 0 && s.count(WAXED_CUT_COPPER) == 3,
+                    "one direct cut, one installed, three spare");
+                s.commission();
+                s.prepare(s.lot, s.cells(s.stage));
+            }).thenWaitUntil(s::running).thenExecute(() -> {
+                s.register();
+                s.finish();
+            });
+    }
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 24000)
+    public static void finishPartialPavingBeforeFlying(GameTestHelper h) {
+        var s = new WorkshopBuilderGameTests.Site(h, "BrickFlight", VillageBlueprint.PRESS_HOUSE, "forge",
+            2, Direction.NORTH, true);
+        s.standing();
+        h.startSequence().thenIdle(40).thenExecute(() -> {
+            s.upgrade();
+            h.assertTrue(s.bill.get(STONE_BRICKS) > 1, "partial paving");
+            s.bill.compute(STONE_BRICKS, (it, n) -> n - 1);
+            s.stock();
+            s.put(STONE, 4);
+            assignWithPaper(s);
+        }).thenWaitUntil(s::built).thenExecute(() -> {
+            h.assertTrue(s.worker.batches() == 1 && s.count(STONE) == 0 && s.count(STONE_BRICKS) == 3,
+                "paid for one paving batch and kept the three extra bricks");
             s.finish();
         });
     }

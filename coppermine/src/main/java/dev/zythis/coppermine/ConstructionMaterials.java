@@ -142,6 +142,11 @@ final class ConstructionMaterials {
             var stack = group.getKey();
             if (stack.isComponentsPatchEmpty()) stock.merge(stack.getItem(), group.getValue(), Long::sum);
         }
+        // A mobile workshop can request the last brick before taking a partial load.
+        // The other bricks are already owed to that course. Quote only the additional unit.
+        var job = worker.buildOrder();
+        if (stock.containsKey(target) && job != null && job.mobile() && job.currentWorkshop(player, worker, ws) != null)
+            stock.remove(target);
         var routes = new HashMap<Item, Route>();
         var stone = new ItemStack(STONE);
         var craft = WorkshopPlanner.producersFor(level, STONE_BRICKS).stream()

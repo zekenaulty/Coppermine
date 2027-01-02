@@ -137,6 +137,7 @@ final class ConstructionProduction {
                 makers.put(p, candidate);
                 return candidate;
             }
+            public boolean preferOnHand() { return true; }
             public boolean runs(WorkshopPlanner.Producer p) { return maker(p) != null; }
             public boolean fires() { return station instanceof AdvancedRefineryEntity; }
             public int grid() { return AbstractMechanicalGolemEntity.gridAt(station); }
