@@ -71,6 +71,32 @@ In `509697a76f6eaab58a6ea53b03478f87cf088063` the worker remembers that node unt
 
 All 208 selected tests below passed through shutdown again, including 21 in the mobile batch. Registration delta zero. The rebuilt local ZIP staged successfully. JAR SHA-256 `a1ff809cccf4cf23fe95e25858ec5ff187ee37858ac3e523112067533a7bb847`, no QA observers or GameTests. The live server sessions remain pinned to the earlier revisions above.
 
+### Unchanged order across a pause on each leg
+
+[Follow-up request](https://github.com/zekenaulty/Coppermine/issues/1000#issuecomment-8300943595) · [tick samples](route.txt) · [observer and fixture](../../../tools/mcbotty/fixtures/golemsaway/RouteQA.java)
+
+Dedicated loopback, same disposable development world, after refreshing on #1004. The first run on `f631ae3b` resumed automatically, but charged for 40 ticks before moving on *each* restart. The outbound step became active at 12270 and the first movement was at 12310. Returning, it was 12430 and 12470. Stopping vertical movement had cleared ground contact, so native navigation waited through a path retry. That trip spent 516 DU.
+
+In `2a183c49bca0a5da5e510cd2fef1502e1c9dbabe` the stopped walker keeps its vertical motion so gravity maintains contact. The flight hold is unchanged. I used two parallel flat lanes, each with one unpowered Artisan, 24,000 DU, an empty Project Table, a barrel of 16 iron ingots and one Fetch sample. The owner was offline throughout. The fixture used the existing Companion owner's identity to stage the configuration. It did not replay a player opening the menu. One other client stayed connected. No login, request change, relink, recall, charger or new force-load selection during the measurement.
+
+Only the test lane had its next native path node replaced, once outbound and once returning. The node was deliberately distant. Its chunk actually changed from inactive to ticking when the fixture moved the observer. The test never moved the worker or changed the endpoints. This isolates the missing-step check and automatic replan. The distant steps were synthetic. The control went straight through.
+
+| Server ticks | Test lane | DU | Source / carried / drawer |
+| --- | --- | ---: | --- |
+| 12866 | Both departed | 24000 | 16 / 0 / 0 |
+| 12908–13016 | Keep route and destination ticking, 109 samples at travel tick 41 | 23918 | 16 / 0 / 0 |
+| 13017 | First active tick, X 1602.561 → 1602.623 | 23916 | 16 / 0 / 0 |
+| 13086 | Picked up once | 23778 | 0 / 16 / 0 |
+| 13088–13133 | Same wait with cargo, 46 samples at travel tick 112 | 23776 | 0 / 16 / 0 |
+| 13134 | First active tick, X 1611.916 → 1611.855 | 23774 | 0 / 16 / 0 |
+| 13199–13299 | Docked and stayed put | 23644 | 0 / 0 / 16 |
+
+I checked 435 consecutive end-of-tick samples. Each moving body's charge was 24000 minus twice its travel ticks. X, stock, charge and travel ticks held throughout both pauses. Each lane had exactly two stock transitions. The control picked up at 12977, docked at 13045 and spent 358 DU. The interrupted trip spent 356 DU, one fewer paid tick. Both counts include ordinary launch time before walking. The 155 paused ticks added no charge or catch-up. In the samples, `control` is DU followed by the same three counts. The first failed path is at initial launch, before staging. Both resumed paths had zero failures.
+
+To repeat after the single forge setup below, leave its owner disconnected. Start the opt-in development server with `route-action` absent or set to `watch`. Leave room above the original site, Y −49 to −46. Join with one other disposable Overworld client. Write `route` to `route-action` once and leave the client connected until 101 consecutive `ROUTE1000` samples show the second leg docked. Restore `watch` before disconnecting and stopping. Use a fresh site for another run. Observer movement is scripted, and chunk activation latency can vary. The replay checks the same worker, trip, port and sample throughout. Compare ticks between changes in `active`, `phase`, `stock` and `status`.
+
+Both ordinary outbound and home legs share this navigation with item delivery, fluids, remote gardening and village delivery. Their inventory actions differ. The full drawer retry and recall have separate GameTests. Construction uses BuilderMotion and Companion rounds use their own travel path. The paired fetch gives neither separate path additional coverage.
+
 ## Family coverage and remaining presence requirements
 
 | Work | Entry point, supplies and result | Evidence |
@@ -107,4 +133,12 @@ The targeted Java 21 GameTest run on the refreshed code was local for the dispos
 t=coppermine/src/testmod/java/dev/zythis/coppermine
 names=$(rg -o --no-filename 'public static void \w+' "$t"/{CompanionWork,CompanionCrank,CompanionLogistics,CompanionProduction,WorkerProduction,DispatchAvailability,WorkshopRequest,Coordinator,AssemblyGolem,ArtisanGolem,WorkshopProcess,ProductionMastery,GolemReach,MobileGolem,GolemDockDrive}GameTests.java|awk '{print $4}'|paste -sd ,)
 bash gradlew --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -PcopperTests --console=plain -PgameTests="$names,specialistDispatchMovesPaidCargoToTheVillageBarrel,construction_golem,mobile_construction,masonry_reversal,masonry_choice,trip_choice,gardener,golem_dividends,construction_manufacturing" runGameTestServer
+```
+
+On `2a183c49` the same selection passed all 208 through shutdown after the unchanged-order replay. The recall control also checks that the paused body retains ground contact. The strict McBotty index checked 146 files with no missing entries. The refreshed local ZIP staged successfully, JAR SHA-256 `e00e68f0b34bbadfc7f02c03a7e27c2ea68394b06153b4a2a7365caf0250e9cb`. No GameTests or any of the four opt-in observers were in it. The earlier live archive checks remain on their recorded builds. On the #1004 base I also ran the two release controls together.
+
+```sh
+PYTHONPATH=scripts python3 -m unittest \
+  coppermine_release_test.CoppermineReleaseTests.test_controls_search_finds_every_coppermine_key \
+  coppermine_release_test.CoppermineReleaseTests.test_journeymap_pin_configs_and_keybindings_do_not_conflict
 ```
