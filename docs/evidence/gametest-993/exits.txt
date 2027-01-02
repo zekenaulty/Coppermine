@@ -1,0 +1,18 @@
+Base #992, optional timeout
+P993 registered world=true advancements=true stats=true open=true
+P993 sameBatch calls=1 victim world=true advancements=true stats=true open=true sibling world=true advancements=true stats=true open=true active world=true advancements=true stats=true open=true indexed=true
+P993 nextBatch calls=1 victim world=true advancements=false stats=false open=true sibling world=true advancements=false stats=false open=true active world=true advancements=true stats=true open=true indexed=true
+First checkpoint, same timeout
+P993 registered world=true advancements=true stats=true open=true
+P993 sameBatch calls=0 victim world=false advancements=false stats=false open=false sibling world=true advancements=true stats=true open=true active world=true advancements=true stats=true open=true indexed=true
+P993 nextBatch calls=0 victim world=false advancements=false stats=false open=false sibling world=false advancements=false stats=false open=false active world=true advancements=true stats=true open=true indexed=true
+Candidate, optional timeout and two injected early exits
+P993 registered world=true advancements=true stats=true open=true
+P993 sameBatch supplyCalls=0 success world=false advancements=false stats=false open=false assertion world=false advancements=false stats=false open=false exception world=false advancements=false stats=false open=false
+P993 sameBatch calls=0 victim world=false advancements=false stats=false open=false sibling world=true advancements=true stats=true open=true active world=true advancements=true stats=true open=true indexed=true
+P993 nextBatch supplyCalls=0 success world=false advancements=false stats=false open=false assertion world=false advancements=false stats=false open=false exception world=false advancements=false stats=false open=false
+P993 nextBatch calls=0 victim world=false advancements=false stats=false open=false sibling world=false advancements=false stats=false open=false active world=true advancements=true stats=true open=true indexed=true
+[19:00:25] [Server thread/INFO] [minecraft/GameTestServer]: 3 optional tests failed
+P993 final world=false advancements=false stats=false open=false
+[19:00:26] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[19:00:26] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down

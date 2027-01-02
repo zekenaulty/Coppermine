@@ -1,0 +1,9 @@
+gradle.projectsEvaluated {
+ def p=gradle.rootProject
+ assert p.hasProperty('copperTests')
+ p.sourceSets.main.java.srcDir(System.getenv("d")+"/profile")
+ p.tasks.named('processResources') {
+    inputs.property("profile993",true)
+    filesMatching("coppermine.gametest.mixins.json") { filter {line->line.replace('"GameTestServerMixin"', '"Measure993","GameTestServerMixin"')} }
+ }
+}
