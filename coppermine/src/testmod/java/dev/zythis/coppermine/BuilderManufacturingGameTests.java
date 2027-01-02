@@ -455,4 +455,42 @@ public final class BuilderManufacturingGameTests {
                 s.finish();
             });
     }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 6000)
+    public static void washUpgradeMakesPrismarine(GameTestHelper h) { upgradeTrim(h, true, false); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 24000)
+    public static void mobileWashUpgradeMakesPrismarine(GameTestHelper h) { upgradeTrim(h, true, true); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 6000)
+    public static void mixingUpgradeWaxesCutCopper(GameTestHelper h) { upgradeTrim(h, false, false); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 24000)
+    public static void mobileMixingCompletesShortCourse(GameTestHelper h) { upgradeTrim(h, false, true); }
+
+    private static void upgradeTrim(GameTestHelper h, boolean wash, boolean mobile) {
+        var family = wash ? VillageBlueprint.WASH_HOUSE : VillageBlueprint.MIX_HOUSE;
+        var s = new WorkshopBuilderGameTests.Site(h, "Trim" + (wash ? "W" : "M") + (mobile ? "Fly" : "Dock"),
+            family, wash ? "assay" : "brass", wash ? 5 : 4, mobile ? Direction.NORTH : Direction.SOUTH, mobile);
+        var part = wash ? PRISMARINE : WAXED_CUT_COPPER;
+        var raw = wash ? PRISMARINE_SHARD : CUT_COPPER;
+        s.standing();
+        h.startSequence().thenIdle(40).thenExecute(() -> {
+            s.upgrade();
+            int bill = s.bill.get(part);
+            h.assertTrue(bill > 1, "partially stocked trim course");
+            s.bill.put(part, bill - 1);
+            s.stock();
+            s.bill.put(part, bill);
+            s.put(raw, wash ? 4 : 1);
+            if (!wash) s.put(HONEYCOMB, 1);
+            assignWithPaper(s);
+        }).thenWaitUntil(s::built).thenExecute(() -> {
+            h.assertTrue(s.worker.batches() == 1 && s.drawer.coordinator().size() == 0
+                && s.count(raw) == 0 && s.count(STONE_BRICKS) == 0, "one trim batch, no paving or manual order");
+            if (!wash) h.assertTrue(s.count(HONEYCOMB) == 0, "paid for wax");
+            s.paid("manufactured trim");
+            s.finish();
+        });
+    }
 }

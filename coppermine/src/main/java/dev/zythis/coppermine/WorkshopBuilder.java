@@ -134,6 +134,8 @@ final class WorkshopBuilder {
         var exact = drawn(cell);
         if (job.finish() != null && (finish(cell, job.finish()) || floor(cell, job))) return List.of(job.finish());
         if (undecided(cell, job, stock)) return List.of();
+        if (job.masonry() && (cell.symbol() == 'F' || cell.symbol() == 'Z') && ConstructionJob.safe(exact))
+            return List.of(Items.STONE_BRICKS);
         if (cell.symbol() == 0 || source(cell) || cell.symbol() == 'b') return List.of(exact);
         var result = new ArrayList<Item>();
         if (!ConstructionJob.safe(exact) || job.allowed(cell, exact)) result.add(exact);
@@ -347,16 +349,16 @@ final class WorkshopBuilder {
         }
 
         String progress = "Construction · " + missing.size() + " left · ";
-        ConstructionPlan.Cell shortage = null, paving = null, waiting = null;
+        ConstructionPlan.Cell shortage = null, waiting = null;
         for (var cell : missing) {
             var pos = ground.offset(cell.offset());
             // A flying body needs the open sky above each course. Never build over a part still owed below.
             var owed = shortage != null ? shortage : waiting != null && !hangs(level, waiting, ground) ? waiting : null;
             if (job.mobile() && owed != null && cell.offset().getY() > owed.offset().getY()) break;
-            var choice = stock.choose(options(level, pos, cell, job, stock.have.keySet()), i -> units(level, pos, cell, i));
+            var choices = options(level, pos, cell, job, stock.have.keySet());
+            var choice = stock.choose(choices, i -> units(level, pos, cell, i));
             if (choice == null) {
                 if (shortage == null) shortage = cell;
-                if (paving == null && (job.allowed(cell, Items.STONE_BRICKS) || job.allowed(cell, Items.STONE))) paving = cell;
                 continue;
             }
             int units = units(level, pos, cell, choice);
@@ -389,9 +391,19 @@ final class WorkshopBuilder {
                         if (c == cell || c.offset().getY() != cell.offset().getY() || upper(c) || site.swap(level, at)
                                 || choice != stock.choose(options(level, at, c, job, stock.have.keySet()), i -> units(level, at, c, i))) continue;
                         int more = units(level, at, c, choice);
-                        if (count + more > most) break;
+                        if (count + more > most) {
+                            // Splitting a short run can strand the mobile worker inside the unfinished course.
+                            // Supply that run first. Full loads and flexible finishes can still go out normally.
+                            if (count + more <= 16 && choices.size() == 1
+                                    && stock.strict.getOrDefault(choice, 0L) > most) {
+                                if (shortage == null) shortage = cell;
+                                count = 0;
+                            }
+                            break;
+                        }
                         count += more;
                     }
+                    if (count == 0) continue;
                     return trip.dispatch(table, pos, stack, units, count);
                 }
                 // A returned bucket or crank rides home alone.
@@ -410,12 +422,15 @@ final class WorkshopBuilder {
                 + " at " + pos.toShortString();
         }
         if (body != null) return "Returning surplus for the next course";
-        if (paving != null && paving == shortage) {
-            var id = site.ticket.hasUUID("BuildingId") ? site.ticket.getUUID("BuildingId") : job.copy();
-            var place = new ConstructionSupply.Site(job.owner(), id, level.dimension().location(), ground, site.lot.forward());
-            var requested = paving;
-            return progress + ConstructionMaterials.supply(player, worker, ws, place,
-                job.allowed(paving, Items.STONE_BRICKS) ? Items.STONE_BRICKS : Items.STONE, item -> job.allowed(requested, item));
+        if (shortage != null) {
+            // A permitted stone finish is not a paving order. Use the material selected for placement.
+            var choices = options(level, ground.offset(shortage.offset()), shortage, job, stock.have.keySet());
+            var target = choices.isEmpty() ? null : choices.getFirst();
+            if (target == Items.STONE_BRICKS || target == Items.STONE) {
+                var id = site.ticket.hasUUID("BuildingId") ? site.ticket.getUUID("BuildingId") : job.copy();
+                var place = new ConstructionSupply.Site(job.owner(), id, level.dimension().location(), ground, site.lot.forward());
+                return progress + ConstructionMaterials.supply(player, worker, ws, place, target, choices::contains);
+            }
         }
         if (shortage != null && undecided(shortage, job, stock.have.keySet()))
             return progress + "choose a Depot for sheets or a Basin for compacting · hold it in your offhand and assign again";
