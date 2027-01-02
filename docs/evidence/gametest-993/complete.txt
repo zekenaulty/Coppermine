@@ -1,0 +1,20 @@
+[18:58:53] [Server thread/INFO] [minecraft/GameTestServer]: 10 tests are now running at position [omitted]
+[18:58:53] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'ftb_party_signedAssayReceiptsAndFirstWheelPair:0' (1 tests)...
+GTMEM phase=batch batch=ftb_party_signedAssayReceiptsAndFirstWheelPair:0 tests=1 uptimeMs=34587 limit=4294967296 used=1113963904 peak=1113963904 postGc=-1 gcEndMs=-1 gcMs=1157 advancements=0 stats=0 sweptAdvancements=2 sweptStats=2 teams=3
+[18:58:54] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'explorer_claim:0' (1 tests)...
+GTMEM phase=batch batch=explorer_claim:0 tests=1 uptimeMs=34929 limit=4294967296 used=1174781312 peak=1174781312 postGc=-1 gcEndMs=-1 gcMs=1157 advancements=0 stats=0 sweptAdvancements=4 sweptStats=4 teams=7
+[18:58:55] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_private:0' (2 tests)...
+GTMEM phase=batch batch=workshop_private:0 tests=2 uptimeMs=41971 limit=4294967296 used=675282944 peak=1258667392 postGc=601882624 gcEndMs=41490 gcMs=1267 advancements=0 stats=0 sweptAdvancements=1 sweptStats=1 teams=9
+[18:59:02] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'ftb_party_importedCompassReceiptLeavesNewTeamCommissionsClaimable:0' (1 tests)...
+GTMEM phase=batch batch=ftb_party_importedCompassReceiptLeavesNewTeamCommissionsClaimable:0 tests=1 uptimeMs=42244 limit=4294967296 used=849346560 peak=1258667392 postGc=601882624 gcEndMs=41490 gcMs=1267 advancements=0 stats=0 sweptAdvancements=2 sweptStats=2 teams=12
+[18:59:02] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (4 tests)...
+GTMEM phase=batch batch=defaultBatch:0 tests=4 uptimeMs=43417 limit=4294967296 used=1004535808 peak=1258667392 postGc=943718400 gcEndMs=42881 gcMs=1297 advancements=0 stats=0 sweptAdvancements=1 sweptStats=1 teams=13
+[18:59:03] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_directory:0' (1 tests)...
+GTMEM phase=batch batch=workshop_directory:0 tests=1 uptimeMs=43610 limit=4294967296 used=1166016512 peak=1258667392 postGc=943718400 gcEndMs=42881 gcMs=1297 advancements=0 stats=0 sweptAdvancements=2 sweptStats=2 teams=13
+GTMEM phase=suite batch=- tests=0 uptimeMs=43611 limit=4294967296 used=1166016512 peak=1258667392 postGc=943718400 gcEndMs=42881 gcMs=1297 advancements=0 stats=0 sweptAdvancements=0 sweptStats=0 teams=13
+[18:59:03] [Server thread/INFO] [minecraft/GameTestServer]: ========= 10 GAME TESTS COMPLETE IN 10.49 s ======================
+[18:59:03] [Server thread/INFO] [minecraft/GameTestServer]: All 10 required tests passed :)
+[18:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+GTMEM phase=shutdown batch=- tests=0 uptimeMs=44226 limit=4294967296 used=694452360 peak=1273895872 postGc=597983368 gcEndMs=44046 gcMs=1334 advancements=0 stats=0 sweptAdvancements=0 sweptStats=0 teams=-1
+[18:59:04] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+BUILD SUCCESSFUL in 48s

@@ -1,0 +1,5 @@
+gradle.projectsEvaluated {
+ def p=gradle.rootProject
+ assert p.hasProperty('copperTests')
+ p.sourceSets.main.java.srcDir(System.getenv("d")+"/fixture")
+}
