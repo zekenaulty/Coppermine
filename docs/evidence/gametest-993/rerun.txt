@@ -1,0 +1,12 @@
+[19:07:39] [Server thread/INFO] [minecraft/GameTestServer]: 1 tests are now running at position [omitted]
+[19:07:39] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...
+GTMEM phase=batch batch=defaultBatch:0 tests=1 uptimeMs=36338 limit=4294967296 used=1048880544 peak=1048880544 postGc=-1 gcEndMs=-1 gcMs=1091 advancements=0 stats=0 sweptAdvancements=0 sweptStats=0 teams=0
+[19:07:39] [Server thread/INFO] [minecraft/GameTestRunner]: Starting re-run of tests: stationordersplitssheetcogandfinalassemblyacrossthreeworkers
+[19:07:39] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...
+GTMEM phase=suite batch=- tests=0 uptimeMs=36366 limit=4294967296 used=1053074848 peak=1053074848 postGc=-1 gcEndMs=-1 gcMs=1091 advancements=0 stats=0 sweptAdvancements=0 sweptStats=0 teams=0
+[19:07:39] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1 GAME TESTS COMPLETE IN 860.9 ms ======================
+[19:07:39] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+[19:07:40] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+GTMEM phase=shutdown batch=- tests=0 uptimeMs=37202 limit=4294967296 used=1087898016 peak=1373939104 postGc=571998624 gcEndMs=36709 gcMs=1147 advancements=0 stats=0 sweptAdvancements=0 sweptStats=0 teams=-1
+[19:07:40] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+BUILD SUCCESSFUL in 39s
