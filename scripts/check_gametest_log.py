@@ -89,7 +89,8 @@ import production_benchmark as benchmark
 # #971 adds 150 Builder construction, delivery, refusal, upgrade, raised, private and Crushing House cases.
 # #781 and #971 add 31 station manufacturing checks and 30 assigned workshop builds and payment checks.
 # #998 adds ten damage, dragon part, protection, End Crystal and Wither cases, nine solar and belt charging cases and three reload cases.
-MIN_REQUIRED = 2990
+# #971 adds Wash V heat, credit, two stocked builds and eight one-barrel manufacture and delivery cases.
+MIN_REQUIRED = 3002
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 # ChunkMap, MinecraftServer, IOWorker and EntityStorage each log their own failed chunk writes.

@@ -41,7 +41,7 @@ public final class WashAssayGameTests {
         var metal = line.bin(2, 5, 6);
         var top = line.bin(1, 7, 6);
         var fuel = line.bin(2, 3, 5);
-        var fired = line.bin(1, 1, 6);
+        var fired = line.bin(1, 4, 5);
         var kiln = (IntegratedKilnEntity) h.getLevel().getBlockEntity(line.lot.local(1, 3, 6));
         var tin = item("tin_fines");
         var gold = item("gold_fines");
@@ -73,6 +73,52 @@ public final class WashAssayGameTests {
             }).thenSucceed();
     }
 
+    @GameTest(template = "works_lot", batch = "wash_assay", timeoutTicks = 800)
+    public static void zincFiresWhilePowderUsesTheOnlyFreeSpare(GameTestHelper h) {
+        var line = new Line(h, 5, Direction.WEST);
+        var washer = WashTowerGameTests.chamber(line, 64);
+        washer.tank().fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE);
+        rack(line, 1, 7);
+        rack(line, 2, 6);
+        var site = new Site(line);
+        var top = line.bin(1, 7, 6);
+        var full = line.bin(2, 4, 7);
+        var relief = line.bin(2, 4, 5);
+        var fired = line.bin(1, 4, 5);
+        var zinc = com.simibubi.create.AllItems.ZINC_INGOT.get();
+        var kiln = (IntegratedKilnEntity) h.getLevel().getBlockEntity(line.lot.local(1, 3, 6));
+        // A known head exercises relief even on a zero roll. It never enters the production counter.
+        var held = saved(line, new ItemStack(Items.GUNPOWDER));
+        h.startSequence().thenIdle(90).thenExecute(() -> {
+            site.teach(false);
+            site.job("mixed_piles");
+            for (var bin : java.util.List.of(full, relief))
+                for (int i = 0; i < bin.getContainerSize(); i++) bin.setItem(i, new ItemStack(Items.STONE, 64));
+            washer.readModule(held, h.getLevel().registryAccess());
+        }).thenIdle(45).thenExecute(() -> {
+            h.assertTrue(held.equals(snapshot(washer)) && fired.isEmpty() && kiln.isEmpty(), "powder bypassed full spares");
+            relief.removeItemNoUpdate(0);
+        }).thenWaitUntil(() -> h.assertTrue(relief.countItem(Items.GUNPOWDER) == 1, "no relief after opening"))
+            .thenExecute(() -> {
+                h.assertTrue(VillageSchematics.completed(washer, "washing") == 0, "staged powder counted");
+                line.bin(2, 3, 5).setItem(0, new ItemStack(Items.CHARCOAL));
+                top.setItem(0, new ItemStack(item("zinc_fines_pile"), 8));
+            }).thenWaitUntil(() -> h.assertTrue(fired.countItem(zinc) == 24, "no zinc at fired receiver"))
+            .thenIdle(60).thenExecute(() -> {
+                line.safe();
+                long rolled = VillageSchematics.completed(washer, "washing") - 24;
+                h.assertTrue(rolled >= 0 && rolled <= 8 && relief.countItem(Items.GUNPOWDER) == 1 + rolled
+                    && full.countItem(Items.STONE) == 27 * 64 && relief.countItem(Items.STONE) == 26 * 64,
+                    "lost or repeated powder " + rolled);
+                h.assertTrue(top.isEmpty() && kiln.isEmpty() && snapshot(washer).isEmpty()
+                    && line.bin(1, 5, 7).isEmpty() && line.bin(2, 5, 6).isEmpty()
+                    && fired.countItem(zinc) == 24 && WorkshopLink.total(fired) == 24
+                    && VillageSchematics.completed(kiln, "smelting") == 24, "wrong zinc or remaining goods");
+                LogUtils.getLogger().info("WASH971 V 8 zinc piles -> 24 ingots, powder staged=1 rolled={} received={}",
+                    rolled, relief.countItem(Items.GUNPOWDER));
+            }).thenSucceed();
+    }
+
     @GameTest(template = "works_lot", batch = "wash_assay", timeoutTicks = 1200)
     public static void partialRackStopsReloadsAndRestartsOnTheRealUpperClock(GameTestHelper h) {
         var line = new Line(h, 5, Direction.NORTH);
@@ -84,7 +130,7 @@ public final class WashAssayGameTests {
         var site = new Site(line);
         var top = line.bin(1, 7, 6);
         var fuel = line.bin(2, 3, 5);
-        var output = line.bin(1, 1, 6);
+        var output = line.bin(1, 4, 5);
         var node = (CopperlineConduitEntity) level.getBlockEntity(lot.local(1, 6, 6));
         var lever = lot.local(1, 6, 7);
         var input = item("iron_fines_pile");
@@ -247,7 +293,7 @@ public final class WashAssayGameTests {
             .thenIdle(60).thenExecute(() -> {
                 h.assertTrue(washer.washWait().isEmpty(), "stale hold");
                 h.assertTrue(tails.countItem(Items.FLINT) == 67 && metal.countItem(tin.getItem()) == 2
-                    && other.isEmpty() && snapshot(washer).isEmpty() && line.bin(1, 1, 6).isEmpty()
+                    && other.isEmpty() && snapshot(washer).isEmpty() && line.bin(1, 4, 5).isEmpty()
                     && site.view().trained(), "stock, kiln or commissioning changed");
                 line.safe();
                 LogUtils.getLogger().info("WASH971 catch first=2 reload=3 next=2 competing=0 kiln=0");

@@ -1,0 +1,123 @@
+package dev.zythis.coppermine;
+
+import static net.minecraft.core.Direction.DOWN;
+import static dev.zythis.coppermine.WashHouseJobs.item;
+import static dev.zythis.coppermine.ConduitDomain.ITEM;
+
+import com.mojang.logging.LogUtils;
+import dev.zythis.coppermine.WashCommissionGameTests.Site;
+import dev.zythis.coppermine.WashOrderGameTests.Line;
+import net.minecraft.core.Direction;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder("coppermine")
+@PrefixGameTestTemplate(false)
+public class WashBootGameTests {
+    @GameTest(template = "test_room", batch = "wash_boot", timeoutTicks = 920)
+    public static void paidFiringAcrossCleanServerRestart(GameTestHelper h) {
+        var level = h.getLevel();
+        var spawn = level.getSharedSpawnPos();
+        int x = (spawn.getX() >> 4) << 4;
+        int z = (spawn.getZ() >> 4) << 4;
+        var base = new BlockPos(x + 6, 68, z + 12);
+        var lot = WorkshopLot.of(VillageBlueprint.WASH_HOUSE, base, Direction.NORTH);
+        var stock = item("iron_fines_pile");
+        var iron = Items.IRON_INGOT;
+        var ledger = ProductionMastery.of(level.getServer());
+        var phase = System.getProperty("foundry.boot");
+        h.assertTrue("first".equals(phase) || "second".equals(phase), "only in fresh explicit restart fixture");
+        h.startSequence().thenWaitUntil(() -> {
+            for (int i = -1; i <= 1; i++) for (int k = -1; k <= 1; k++)
+                h.assertTrue(level.getChunkSource().getChunkNow((x >> 4) + i, (z >> 4) + k) != null, "spawn border unloaded");
+        }).thenExecute(() -> {
+            LogUtils.getLogger().info("WASH_BOOT phase={} spawn={} lot={} pid={}", phase, spawn, base, ProcessHandle.current().pid());
+            if ("first".equals(phase)) {
+                // The test-room origin changes on every launch. Keep the shop in the already loaded spawn area.
+                var relative = base.subtract(h.absolutePos(BlockPos.ZERO));
+                h.assertTrue(level.isEmptyBlock(base) && h.absolutePos(relative).equals(base), "nonempty or wrong site");
+                var line = new Line(h, 5, Direction.NORTH, relative);
+                var washer = WashTowerGameTests.chamber(line, 64);
+                washer.tank().fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE);
+                WashTowerGameTests.rack(line, 1, 7);
+                WashTowerGameTests.rack(line, 2, 6);
+                var heat = (ThermalExchangeEntity) level.getBlockEntity(lot.local(1, 2, 6));
+                heat.tank().fill(new FluidStack(Fluids.LAVA, 1000), FluidAction.EXECUTE);
+                var kiln = (IntegratedKilnEntity) level.getBlockEntity(lot.local(1, 3, 6));
+                var site = new Site(line);
+                var operator = IntegratedKilnGameTests.actor(h, kiln.getBlockPos());
+                operator.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                var top = line.bin(1, 7, 6);
+                h.startSequence().thenIdle(100).thenExecute(() -> {
+                    line.safe();
+                    site.teach(false);
+                    site.job("wash_piles");
+                    WorksCredit.inspect(operator, kiln);
+                    WashTowerGameTests.stop(line, 1, 4, DOWN, true);
+                    top.setItem(0, new ItemStack(stock, 2));
+                    top.setItem(1, new ItemStack(Items.STICK));
+                }).thenWaitUntil(() -> h.assertTrue(kiln.countItem(iron) == 6, "no paid firing"))
+                  .thenIdle(44).thenExecute(() -> {
+                    h.assertTrue(site.view().trained() && top.countItem(stock) == 0 && top.countItem(Items.STICK) == 1
+                        && line.bin(1, 4, 5).isEmpty() && kiln.countItem(iron) == 6 && heat.suppliesHeat()
+                        && operator.getUUID().equals(kiln.getPersistentData().getUUID(WorksCredit.OPERATOR))
+                        && !ledger.proven(operator.getUUID(), WorksCredit.KILN_RUN), "take stop or operator failed");
+                    LogUtils.getLogger().info("WASH_BOOT before id={} operator={} learned={} paid=2+1stick kiln=6 received=0 credit=0",
+                        site.id, operator.getUUID(), site.view().line.nodes.size());
+                }).thenSucceed();
+            } else {
+                var washer = (HydraulicWashingChamberEntity) level.getBlockEntity(lot.local(1, 5, 6));
+                var node = (CopperlineConduitEntity) level.getBlockEntity(lot.local(1, 4, 6));
+                var top = (BarrelBlockEntity) level.getBlockEntity(lot.local(1, 7, 6));
+                var end = (BarrelBlockEntity) level.getBlockEntity(lot.local(1, 4, 5));
+                h.assertTrue(washer != null && node != null && top != null && end != null, "saved hardware not loaded");
+                var record = MillUpgrade.registered(level, lot.local(3, 1, 2));
+                h.assertTrue(java.util.UUID.fromString(System.getProperty("foundry.site")).equals(CompletedBuilding.idOf(record)),
+                    "different registered shop");
+                var setup = record.getCompound(WorkshopSetup.KEY);
+                var kiln = (IntegratedKilnEntity) level.getBlockEntity(lot.local(1, 3, 6));
+                var heat = (ThermalExchangeEntity) level.getBlockEntity(lot.local(1, 2, 6));
+                var operator = kiln.getPersistentData().getUUID(WorksCredit.OPERATOR);
+                var pipe = WashTowerGameTests.collection(node);
+                var feed = node.port(ITEM, DOWN);
+                LogUtils.getLogger().info("WASH_BOOT read id={} operator={} job={} learned={} kiln={} received={} take={} water={} lava={}",
+                    CompletedBuilding.idOf(record), operator, setup.getString("Job"), setup.getCompound("Learned").size(),
+                    kiln.countItem(iron), end.countItem(iron), pipe.control, washer.mediumReady(), heat.mediumReady());
+                h.assertTrue(setup.getString("Job").equals("wash_piles") && setup.getCompound("Learned").size() == 9
+                    && setup.getCompound("Learned").contains("wash.charge") && feed.target == Direction.UP
+                    && feed.insert && feed.insertChannel == 5 && pipe.extract && pipe.extractChannel == 6
+                    && top.countItem(Items.STICK) == 1 && top.countItem(stock) == 0 && end.isEmpty()
+                    && pipe.control == ConduitPort.Control.NEVER && kiln.countItem(iron) == 6
+                    && washer.mediumReady() && heat.mediumReady(), "saved job, charge, controls or fluids changed");
+                h.startSequence().thenWaitUntil(() -> h.assertTrue(washer.workingDrive() && heat.suppliesHeat()
+                    && WorkshopSpecialists.active(washer), "drive or specialist missing")).thenIdle(42).thenExecute(() -> {
+                    h.assertTrue(end.isEmpty() && kiln.countItem(iron) == 6 && !ledger.proven(operator, WorksCredit.KILN_RUN),
+                        "bypass after restart");
+                    pipe.control = ConduitPort.Control.WITHOUT_SIGNAL;
+                    node.portsChanged();
+                }).thenWaitUntil(() -> h.assertTrue(end.countItem(iron) == 6, "not delivered"))
+                  .thenExecuteAfter(2, () -> {
+                    h.assertTrue(kiln.countItem(iron) == 0 && kiln.getPersistentData().getBoolean(WorksCredit.RAN)
+                        && ledger.proven(operator, WorksCredit.KILN_RUN), "missing credit after delivery");
+                    top.setItem(0, new ItemStack(stock, 2));
+                }).thenWaitUntil(() -> h.assertTrue(end.countItem(iron) == 12, "repeat missing"))
+                  .thenIdle(60).thenExecute(() -> {
+                    var proof = new ProductionMastery.Credit(operator, IndustrialProfile.active(level.getServer()), WorksCredit.KILN_RUN);
+                    h.assertTrue(!washer.washPending() && !WashOrderGuide.occupied(kiln) && ledger.units(proof) == 1
+                        && WorkshopLink.total(end) == 12 && end.countItem(iron) == 12 && heat.tank().getFluidAmount() == 1000
+                        && top.countItem(Items.STICK) == 1 && top.countItem(stock) == 0, "duplicate, leftover or lost charge");
+                    LogUtils.getLogger().info("WASH_BOOT after top=0+1stick kiln=0 received=6+6 credit=1 stable=60");
+                }).thenSucceed();
+            }
+        });
+    }
+}

@@ -112,7 +112,7 @@ public final class WorkshopBenchmarkGameTests {
             charge = wash ? null : (HopperBlockEntity) level.getBlockEntity(lot.local(r, 4, d));
             kiln = (IntegratedKilnEntity) level.getBlockEntity(lot.local(r, 3, d));
             collection = wash ? null : (HopperBlockEntity) level.getBlockEntity(lot.local(r, 2, d));
-            output = (BarrelBlockEntity) level.getBlockEntity(lot.local(r, 1, d));
+            output = (BarrelBlockEntity) level.getBlockEntity(wash ? lot.local(1, 4, 5) : lot.local(r, 1, d));
             fuel = (BarrelBlockEntity) level.getBlockEntity(wash ? lot.local(2, 3, 5) : lot.local(r + 1, 4, d));
             fuelHopper = wash ? null : (HopperBlockEntity) level.getBlockEntity(lot.local(r + 1, 3, d));
 
@@ -143,15 +143,20 @@ public final class WorkshopBenchmarkGameTests {
 
         boolean emptyLeg(int y) {
             if (plan.family() != VillageBlueprint.WASH_HOUSE) return (y == 4 ? charge : collection).isEmpty();
-            return h.getLevel().getBlockEntity(lot.local(1, y, 6)) instanceof CopperlineConduitEntity pipe
+            // Both Wash legs now share the upper split.
+            return h.getLevel().getBlockEntity(lot.local(1, 4, 6)) instanceof CopperlineConduitEntity pipe
                 && !pipe.hasPrecisionWork();
+        }
+
+        boolean emptyLegs() {
+            return emptyLeg(4) && (plan.family() == VillageBlueprint.WASH_HOUSE || emptyLeg(2));
         }
 
         boolean running(int x, int y, Direction face) {
             var level = h.getLevel();
             var block = level.getBlockEntity(lot.local(x, y, 6));
             if (!(block instanceof CopperlineConduitEntity pipe)) return false;
-            var port = pipe.port(ConduitDomain.ITEM, face);
+            var port = face == Direction.DOWN ? WashTowerGameTests.collection(pipe) : pipe.port(ConduitDomain.ITEM, face);
             return port.extract && pipe.allows(level, port);
         }
 
@@ -222,7 +227,7 @@ public final class WorkshopBenchmarkGameTests {
                         && plant.workshopHeat().isAtLeast(HeatLevel.KINDLED), "waiting for the powered, hot refinery");
                 if (!warm) h.assertTrue(shop.kiln.countItem(Items.CHARCOAL) > 0, "waiting for workshop fuel");
                 if (shop.plan.family() == VillageBlueprint.WASH_HOUSE)
-                    h.assertTrue(shop.running(1, 4, Direction.UP) && shop.running(1, 2, Direction.UP)
+                    h.assertTrue(shop.running(1, 4, Direction.UP) && shop.running(1, 4, Direction.DOWN)
                         && shop.running(2, 3, shop.lot.forward().getOpposite()), "stopped Wash leg");
                 else h.assertTrue(shop.fuelHopper.getBlockState().getValue(HopperBlock.ENABLED)
                         && shop.charge.getBlockState().getValue(HopperBlock.ENABLED)
@@ -283,7 +288,7 @@ public final class WorkshopBenchmarkGameTests {
                     && table.countItem(raw.getItem()) == 0 && table.countItem(washed) == 0, "unfinished refinery charge");
                 h.assertTrue(VillageSchematics.completed(shop.washer, "washing") - shopBase == shopTarget
                     && shop.washer.itemPort(Direction.DOWN).getStackInSlot(0).isEmpty()
-                    && shop.emptyLeg(4) && shop.emptyLeg(2) && shop.kiln.countItem(washed) == 0
+                    && shop.emptyLegs() && shop.kiln.countItem(washed) == 0
                     && shop.kiln.countItem(Items.IRON_INGOT) == 0, "uncollected workshop stock");
                 LogUtils.getLogger().info("WORKSHOP_RECOVERY branch={} rpm={} iron_fines_piles={} refinery_drive={} "
                         + "refinery_ingots={} refinery_wash_ticks={} refinery_smelt_ticks={} "
