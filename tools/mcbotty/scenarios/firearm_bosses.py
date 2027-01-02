@@ -1,0 +1,482 @@
+"""#998: both guns against End Crystals and the real Ender Dragon, solar rays, belt charging, and firing crouched in flight.
+
+python scenarios/firearm_bosses.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR --phase ground|pillar|perched|flying|fitting|solar|flight
+Use a new disposable client at the title screen. Run ground first: it makes a Creative Superflat world, seed 998. Later
+phases rejoin it. Guns, rounds and the spring charge are supplied by command. The player fires in Survival through
+the real use key, and every gun is loaded by holding it.
+  ground  a fresh pistol and shotgun each load one iron round and shoot an End Crystal; a pistol shoots a large, still
+          husk from 90 blocks, beyond the old limit of 64
+  pillar  in the End: the same two guns break a crystal on a real pillar
+  perched a developed shotgun's double pulls at a perched dragon, at the head's own box and at its visible eyes
+  flying  a developed pistol shoots the dragon in flight until it dies, with the game frozen while the script aims
+  fitting a Solar Focus and a Double Barrel go on a shotgun at the Equipment bench, and a belt takes its socket, refinery,
+          Master Solar Hearth and Solar Coupler by crouch-using each on that table. Leaves the belt worn. Run before solar
+  solar   in the End: how long both guns take to charge with the glowstone core alone and with the worn belt, then one
+          barrel and both barrels of rays at a husk, loaded by holding use. The wheel chooses solar fire
+  flight  a developed shotgun with both barrels loaded is fired with crouch held, on foot, on the Clockwork Chopper and
+          with the Rotor Harness engaged. --solar loads it from a charged Solar Focus instead of cartridges. --sneak-key is the key crouch is bound to, for a client with it rebound
+Every reading is in report-PHASE.json. The flight phase records what happens; it doesn't judge it (#997 owns controls).
+"""
+import argparse
+import json
+import math
+import re
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import equipment_change as bench  # noqa: E402
+import ui  # noqa: E402
+from origin_waypoint import join_latest, quit_to_title  # noqa: E402
+
+PISTOL, SHOTGUN = "coppermine:flintlock_pistol", "coppermine:clockwork_shotgun"
+IRON, NETHERITE = "coppermine:flintlock_cartridge", "coppermine:netherite_cartridge"
+DRAGON = "@e[type=ender_dragon,limit=1]"
+NUMBER = r"(-?[\d.]+(?:E-?\d+)?)"
+
+
+class Run:
+    def __init__(self, session, sneak_key, solar=False):
+        self.s, self.sneak_key, self.solar, self.report = session, sneak_key, solar, {}
+
+    def do(self, *commands):
+        for command in commands:
+            self.s.act("setup", "command", command)
+            time.sleep(.15)
+
+    def ask(self, command, timeout=6):
+        """Run a command and return its chat reply."""
+        mark = self.s.chat_mark()
+        self.s.act("read", "command", command)
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            lines = self.s.chat_since(mark)
+            if lines:
+                return lines[-1]
+            time.sleep(.05)
+        return ""
+
+    def numbers(self, target, path):
+        line = self.ask(f"data get entity {target} {path}")
+        return [float(n) for n in re.findall(NUMBER + r"[dfbLs]?", line.split("entity data:", 1)[1])] if "entity data:" in line else []
+
+    def health(self, target):
+        found = self.numbers(target, "Health")
+        return found[0] if found else None
+
+    def exists(self, selector):
+        return "Test passed" in self.ask(f"execute if entity {selector}")
+
+    def rounds(self):
+        line = self.ask('data get entity @s SelectedItem.components."minecraft:charged_projectiles"')
+        return len(re.findall(r'id: "coppermine:', line)) if "entity data:" in line else 0
+
+    def charge(self):
+        found = self.numbers("@s", 'SelectedItem.components."minecraft:custom_data".FlintlockProgress.Charge')
+        return int(found[0]) if found else 0
+
+    def gun(self, item, practice=0, core=None, fittings="", charge=0, solar=False):
+        """Put a clean gun in hand. Practice, core and fittings stand in for a developed one."""
+        tag = f"Practice:{practice}L" + (f',Core:"{core}"' if core else "") + (f",Fittings:{{{fittings}}}" if fittings else "")
+        tag += f",Charge:{charge}L" + (',Round:"solar"' if solar else "")
+        self.do(f"item replace entity @s weapon.mainhand with {item}[custom_data={{FlintlockProgress:{{{tag}}}}}]")
+
+    def load(self, ticks, sneak=False):
+        """Hold use for the gun's real reload. A part-filled magazine needs crouch as well."""
+        before = self.rounds()
+        if sneak:
+            self.crouch(True)
+        self.s.act("load", "key", "key.use", "down")
+        self.s.act("load", "settle", ticks + 8)
+        self.s.act("load", "key", "key.use", "up")
+        if sneak:
+            self.crouch(False)
+        time.sleep(.3)
+        after = self.rounds()
+        if after != before + 1:
+            raise SystemExit(f"the reload seated {after - before} rounds")
+        self.s.act("load", "settle", 12)
+
+    def crouch(self, down):
+        self.s.act("crouch", "raw-key", self.sneak_key, "down" if down else "up")
+        self.s.act("crouch", "settle", 4)
+
+    def fire(self):
+        self.s.act("fire", "key", "key.use", "click")
+
+    def look(self, eye, target):
+        dx, dy, dz = (target[i] - eye[i] for i in range(3))
+        self.s.act("aim", "look", math.degrees(math.atan2(-dx, dz)), -math.degrees(math.atan2(dy, math.hypot(dx, dz))))
+
+    def credit(self):
+        kills = self.ask('data get entity @s SelectedItem.components."minecraft:custom_data".FlintlockMastery.Kills')
+        marks = self.numbers("@s", "NeoForgeData.PlayerPersisted.CoppermineCopperline.Combat.Marks")
+        return {"kills": kills.split("entity data: ", 1)[-1] if "entity data:" in kills else None,
+                "combat_marks": marks[0] if marks else 0}
+
+    def supplies(self):
+        self.do("gamemode survival", "clear @s", f"item replace entity @s hotbar.1 with {IRON} 16",
+                f"item replace entity @s hotbar.2 with {NETHERITE} 32",
+                "effect give @s minecraft:resistance infinite 4 true", "effect give @s minecraft:regeneration infinite 4 true")
+
+    def crystals(self, name, at, stand):
+        """Each fresh gun breaks one crystal with one iron round."""
+        for label, item, ticks in (("pistol", PISTOL, 50), ("shotgun", SHOTGUN, 70)):
+            tag = f"qa_{name}_{label}"
+            x, y, z = at
+            self.do("clear @s", f"item replace entity @s hotbar.1 with {IRON} 4", f"tp @s {stand[0]} {stand[1]} {stand[2]} 0 0",
+                    f"execute unless entity @e[type=end_crystal,distance=..12] run summon end_crystal {x} {y} {z}",
+                    f"tag @e[type=end_crystal,sort=nearest,limit=1] add {tag}")
+            self.gun(item)
+            self.load(ticks)
+            self.look((stand[0], stand[1] + 1.62, stand[2]), (x, y + 1, z))
+            self.s.frame(f"{name}-{label}-before", 4)
+            before = self.exists(f"@e[tag={tag}]")
+            self.fire()
+            self.s.act("fire", "settle", 15)
+            self.report[f"{name}_{label}"] = {"standing_before": before, "standing_after": self.exists(f"@e[tag={tag}]"),
+                                              "rounds_left": self.rounds()}
+            self.s.frame(f"{name}-{label}-after")
+
+
+DEVELOPED = {"practice": 1600, "core": "minecraft:netherite_ingot"}
+
+
+def ground(run):
+    if not run.s.status().get("in_world"):
+        run.s.create_world("998")
+    run.do("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "gamerule mobGriefing false", "time set noon",
+           "gamerule sendCommandFeedback true", "gamerule keepInventory true", "difficulty easy", "tp @s 0.5 -60 0.5 0 0")
+    time.sleep(3)
+    run.supplies()
+    run.crystals("ground", (.5, -58, 9.5), (.5, -60, .5))
+    # The target is scaled up so that the barrel's own spread can't decide the result.
+    run.do("fill -1 -60 -1 1 -52 1 stone", "tp @s 0.5 -51 0.5 0 0", "forceload add 0 0 0 100",
+           "summon husk 0.5 -60 90.5 {NoAI:1b,Silent:1b,Tags:[far],Health:1000f,PersistenceRequired:1b,"
+           "attributes:[{id:'generic.max_health',base:1000d},{id:'generic.scale',base:10d}]}")
+    run.supplies()
+    run.gun(PISTOL)
+    run.load(50)
+    run.look((.5, -49.38, .5), (.5, -49, 90.5))
+    before = run.health("@e[tag=far,limit=1]")
+    run.s.frame("range-before", 4)
+    run.fire()
+    run.s.act("fire", "settle", 30)
+    run.report["range_90"] = {"before": before, "after": run.health("@e[tag=far,limit=1]")}
+    run.do("kill @e[tag=far]", "forceload remove all")
+
+
+def enter_end(run):
+    join_latest(run.s)
+    run.do("gamerule sendCommandFeedback true", "tick rate 20", "gamemode creative", "execute in minecraft:the_end run tp @s 12.5 90 12.5")
+    time.sleep(6)
+    run.report["dragon_present"] = run.exists(DRAGON)
+
+
+def pillar(run):
+    """A crystal on a real pillar: read one, then stand in a small walled stall beside it."""
+    enter_end(run)
+    line = run.ask("data get entity @e[type=end_crystal,sort=nearest,limit=1] Pos")
+    x, y, z = (float(n) for n in re.findall(NUMBER + "d", line))
+    run.report["pillar_crystal"] = [x, y, z]
+    gx, gy, gz = math.floor(x), math.floor(y), math.floor(z) - 9
+    run.do(f"tp @s {gx + .5} {gy + 1} {gz + .5} 0 0")
+    time.sleep(3)
+    run.do(f"fill {gx - 1} {gy - 1} {gz - 1} {gx + 1} {gy + 2} {gz + 1} obsidian",
+           f"fill {gx} {gy} {gz} {gx} {gy + 2} {gz + 1} air")
+    run.supplies()
+    run.crystals("pillar", (x, y, z), (gx + .5, gy, gz + .5))
+
+
+def perched(run):
+    """Two double pulls at a perched dragon: one at the head's own box, one at the eyes a player sees.
+
+    The server turns a dragon's boxes by its turning speed, which clients never learn and a perched dragon can keep from
+    its landing. Reloading the world while it sits clears it, so the first pull meets the box where the client draws it.
+    """
+    enter_end(run)
+    run.do("kill @e[type=end_crystal]", f"data merge entity {DRAGON} {{DragonPhase:3,Health:200f}}", "fill 11 89 11 13 89 13 obsidian",
+           "tp @s 12.5 90 12.5")
+    run.s.act("hitboxes", "raw-key", "key.keyboard.f3", "down")
+    run.s.act("hitboxes", "raw-key", "key.keyboard.b", "click")
+    run.s.act("hitboxes", "raw-key", "key.keyboard.f3", "up")
+    for name, height in (("head_box", -.5), ("eyes", 1)):
+        run.supplies()
+        run.do(f"clear @s {IRON}")
+        run.gun(SHOTGUN, fittings="barrel:1b,double:1b", **DEVELOPED)
+        run.load(35)
+        run.load(35, sneak=True)
+        for _ in range(60):
+            phase = run.numbers(DRAGON, "DragonPhase")
+            if phase and phase[0] in (5, 6, 7):
+                break
+            if phase and phase[0] not in (2, 3):
+                run.do(f"data merge entity {DRAGON} {{DragonPhase:3}}")
+            time.sleep(1)
+        else:
+            raise SystemExit("the dragon never perched")
+        run.do("tick freeze")
+        px, py, pz = run.numbers(DRAGON, "Pos")
+        yaw = math.radians(run.numbers(DRAGON, "Rotation")[0])
+        # A dragon's head lies opposite its yaw, 6.5 blocks out.
+        hx, hz = math.sin(yaw), -math.cos(yaw)
+        sx, sy, sz = px + hx * 11, math.floor(py), pz + hz * 11
+        run.do(f"fill {math.floor(sx) - 1} {sy - 1} {math.floor(sz) - 1} {math.floor(sx) + 1} {sy - 1} {math.floor(sz) + 1} obsidian",
+               f"tp @s {sx:.2f} {sy} {sz:.2f}")
+        if name == "head_box":
+            quit_to_title(run.s)
+            join_latest(run.s)
+        run.do("tick unfreeze", "tick rate 5", f"data merge entity {DRAGON} {{DragonPhase:6}}")
+        run.s.act("slow", "settle", 3)
+        px, py, pz = run.numbers(DRAGON, "Pos")
+        yaw = math.radians(run.numbers(DRAGON, "Rotation")[0])
+        hx, hz = math.sin(yaw), -math.cos(yaw)
+        run.look((sx, sy + 1.27, sz), (px + hx * 6.5, py + height, pz + hz * 6.5))
+        run.crouch(True)
+        before, loaded = run.health(DRAGON), run.rounds()
+        run.s.frame(f"perched-{name}-before")
+        run.fire()
+        run.s.act("fire", "settle", 2)
+        run.report[f"perched_{name}"] = {"before": before, "after": run.health(DRAGON), "rounds_before": loaded, "rounds_after": run.rounds()}
+        run.s.frame(f"perched-{name}-after")
+        run.crouch(False)
+        run.do("tick unfreeze", "tick rate 20", "tp @s 12.5 90 12.5")
+
+
+def flying(run):
+    """Shots at the dragon in the air, aimed by reading where it is and how it moves, until it dies."""
+    enter_end(run)
+    run.do("kill @e[type=end_crystal]", "fill 10 89 10 14 89 14 obsidian", "tp @s 12.5 90 12.5", f"data merge entity {DRAGON} {{DragonPhase:0,Health:30f}}")
+    run.supplies()
+    run.do(f"clear @s {IRON}")
+    run.gun(PISTOL, fittings="barrel:1b,magazine:1b,sight:1b", **DEVELOPED)
+    run.report["before"] = dict(run.credit(), health=run.health(DRAGON))
+    eye, shots = (12.5, 91.62, 12.5), []
+    run.report["shots"] = shots
+    while len(shots) < 12 and not (shots and shots[-1]["phase"] == [9.0]):
+        if not run.rounds():
+            run.do("tick rate 20")
+            run.load(30)
+        run.do("tp @s 12.5 90 12.5")
+        before = run.health(DRAGON)
+        # Freeze the game once it comes close, so that reading and aiming take no game time. The player still moves and fires.
+        for _ in range(200):
+            if math.dist(run.numbers(DRAGON, "Pos"), eye) < 40:
+                break
+        run.do("tick freeze")
+        pos, motion = run.numbers(DRAGON, "Pos"), run.numbers(DRAGON, "Motion")
+        distance = math.dist(pos, eye)
+        # Lead by the shot's flight and allow for its drop.
+        ticks = distance / 3.8
+        run.look(eye, [pos[0] + motion[0] * ticks, pos[1] + 1 + motion[1] * ticks + .01 * ticks * ticks, pos[2] + motion[2] * ticks])
+        run.s.frame(f"flying-{len(shots)}")
+        run.fire()
+        time.sleep(.3)
+        run.do("tick unfreeze")
+        run.s.act("fire", "settle", math.ceil(ticks) + 4)
+        shots.append({"distance": round(distance, 1), "before": before, "after": run.health(DRAGON), "phase": run.numbers(DRAGON, "DragonPhase")})
+    run.do("tick rate 20")
+    run.report["credit_in_death_flight"] = run.credit()
+    run.s.frame("flying-killed")
+    for _ in range(50):
+        if not run.exists(DRAGON):
+            break
+        time.sleep(1)
+    run.report["after_death"] = dict(run.credit(), dragon_gone=not run.exists(DRAGON))
+    run.s.frame("dragon-dead")
+
+
+FOCUSED = {"practice": 1600, "core": "minecraft:diamond", "fittings": "barrel:1b,double:1b,focus:1b"}
+
+
+def fitting(run):
+    s = run.s
+    join_latest(s)
+    run.do("gamerule sendCommandFeedback true", "tick rate 20", "gamemode survival",
+           "execute in minecraft:overworld run tp @s 0.5 -60 3.5 0 30", "fill -1 -60 1 1 -52 1 air",
+           'setblock 0 -60 6 coppermine:project_table{StationModules:[{id:"coppermine:toolmaking_module",count:1}]}')
+    time.sleep(3)
+    for part, name in (("coppermine:flintlock_solar_focus", "focus"), ("coppermine:shotgun_double_barrel", "double")):
+        if part.endswith("focus"):
+            run.do("clear @s")
+            run.gun(SHOTGUN, practice=1600, core="minecraft:diamond", fittings="barrel:1b")
+        run.do(f"item replace entity @s hotbar.1 with {part}")
+        time.sleep(.5)
+        bench.open_bench(s)
+        corner = bench.origin(s)
+        bench.load(s, corner, SHOTGUN, part)
+        s.frame(f"fitting-{name}-quoted", 6)
+        quoted = bench.bench(s)
+        bench.click(s, 2, corner, shift=True)
+        run.report[f"bench_{name}"] = {"quoted": quoted, "left": bench.bench(s)}
+        bench.close(s)
+        run.do(f"item replace entity @s hotbar.0 from entity @s hotbar.0")
+        line = run.ask('data get entity @s Inventory[{id:"%s"}].components."minecraft:custom_data".FlintlockProgress.Fittings' % SHOTGUN)
+        run.report[f"bench_{name}"]["fittings"] = line.split("entity data: ", 1)[-1]
+    run.do("clear @s", "item replace entity @s weapon.offhand with coppermine:work_belt", "tp @s 0.5 -60 3.5 0 30")
+    said = run.report["belt"] = {}
+    s.act("slot", "key", "key.hotbar.1", "click")
+    for part in ("solar_coupler", "foldstone_fitting", "advanced_refinery", "solar_coupler", "master_solar_hearth"):
+        run.do(f"item replace entity @s hotbar.0 with coppermine:{part}")
+        time.sleep(.4)
+        mark = s.chat_mark()
+        run.crouch(True)
+        s.act("fit", "key", "key.use", "click")
+        s.act("fit", "settle", 6)
+        run.crouch(False)
+        said[f"{len(said) + 1} {part}"] = [line[-120:] for line in s.chat_since(mark)]
+    s.frame("fitting-belt", 4)
+    run.do("item replace entity @s armor.chest from entity @s weapon.offhand", "item replace entity @s weapon.offhand with air", "clear @s coppermine:master_solar_hearth")
+
+
+def solar(run):
+    s = run.s
+    join_latest(s)
+    run.do("gamerule sendCommandFeedback true", "tick rate 20", "gamemode survival", "kill @e[tag=rays]",
+           "execute in minecraft:the_end run tp @s 300.5 120 300.5 0 0",
+           "execute in minecraft:the_end run fill 297 119 297 303 119 312 minecraft:obsidian",
+           "execute in minecraft:the_end run fill 297 120 312 303 126 312 minecraft:obsidian")
+    time.sleep(4)
+    run.do("effect give @s minecraft:resistance infinite 4 true", "item replace entity @s enderchest.0 from entity @s armor.chest")
+    worn = run.exists("@s[nbt={Inventory:[{Slot:102b,id:'coppermine:work_belt'}]}]")
+    run.report["belt_worn"] = worn
+    timing = run.report["charging"] = {}
+    for source, watch in (("glowstone", 6), ("belt", 3)):
+        if source == "glowstone":
+            run.do("item replace entity @s armor.chest with air")
+        else:
+            run.do("item replace entity @s armor.chest from entity @s enderchest.0")
+        for label, item in (("pistol", PISTOL), ("shotgun", SHOTGUN)):
+            run.gun(item, practice=1600, core="minecraft:diamond", fittings="focus:1b" + (",double:1b" if label == "shotgun" else ""), solar=True)
+            samples = []
+            until = time.monotonic() + watch
+            while time.monotonic() < until:
+                tick = re.search(r"(\d+)\D*$", run.ask("time query gametime"))
+                samples.append([int(tick[1]), run.charge()])
+            rising = [p for p in samples if 0 < p[1] < 400_000] or samples
+            ticks, joules = rising[-1][0] - rising[0][0], rising[-1][1] - rising[0][1]
+            rate = joules / max(1, ticks) * 20
+            timing[f"{label}_{source}"] = {"samples": [samples[0], samples[-1]], "watts": round(rate), "one_charge_s": round(20_000 / rate, 2) if rate else None,
+                                           "two_charges_s": round(40_000 / rate, 2) if rate else None}
+            s.frame(f"solar-charging-{label}-{source}")
+    # The wheel, with Shift held, moves from iron to solar fire.
+    run.gun(SHOTGUN, charge=60_000, **FOCUSED)
+    run.do("item replace entity @s armor.chest with air", f"item replace entity @s hotbar.1 with {IRON} 4")
+    s.act("wheel", "raw-key", "key.keyboard.left.shift", "down")
+    chosen = []
+    try:
+        for _ in range(4):
+            s.act("wheel", "mouse", "scroll", "--scroll", -1)
+            s.act("wheel", "settle", 4)
+            chosen.append(run.ask('data get entity @s SelectedItem.components."minecraft:custom_data".FlintlockProgress.Round')[-10:])
+            if "solar" in chosen[-1]:
+                break
+    except Exception as refused:  # The bridge may only scroll on an open screen; say so rather than guess.
+        chosen.append(f"not driven: {refused}"[:200])
+    finally:
+        s.act("wheel", "raw-key", "key.keyboard.left.shift", "up")
+    run.report["wheel"] = chosen
+    s.frame("solar-wheel", 2)
+    for name, barrels in (("single", 1), ("double", 2)):
+        run.do("kill @e[tag=rays]", "summon husk 300.5 120 306.5 {NoAI:1b,Silent:1b,Tags:[rays],Health:1000f,PersistenceRequired:1b,"
+               "attributes:[{id:'generic.max_health',base:1000d}]}", "tp @s 300.5 120 300.5 0 0")
+        run.gun(SHOTGUN, charge=20_000 * barrels, solar=True, **FOCUSED)
+        before = run.charge()
+        for barrel in range(barrels):
+            run.load(40, sneak=barrel > 0)
+        seated, stored = run.rounds(), run.charge()
+        run.look((300.5, 121.62, 300.5), (300.5, 121.2, 306.5))
+        if barrels > 1:
+            run.crouch(True)
+        health = run.health("@e[tag=rays,limit=1]")
+        s.frame(f"solar-{name}-before", 2)
+        run.do("tick rate 4")
+        run.fire()
+        s.frame(f"solar-{name}-rays")
+        s.frame(f"solar-{name}-rays-2")
+        run.do("tick rate 20")
+        s.act("fire", "settle", 6)
+        run.report[f"solar_{name}"] = {"charge_before": before, "charge_after_loading": stored, "rounds_seated": seated, "rounds_after": run.rounds(),
+                                       "before": health, "after": run.health("@e[tag=rays,limit=1]"),
+                                       "cartridges_left": run.ask(f"clear @s {IRON} 0")[-40:]}
+        if barrels > 1:
+            run.crouch(False)
+    run.do("kill @e[tag=rays]", "item replace entity @s armor.chest from entity @s enderchest.0")
+
+
+def flight(run):
+    join_latest(run.s)
+    run.do("gamerule sendCommandFeedback true", "gamemode creative",
+           "execute in minecraft:overworld run tp @s 200.5 -60 0.5 0 0")
+    time.sleep(4)
+    suffix = run.sneak_key.rsplit("keyboard.", 1)[-1] + ("-solar" if run.solar else "")
+    for mount in ("foot", "chopper", "harness"):
+        run.do("kill @e[tag=flight]", "kill @e[type=coppermine:clockwork_chopper]", "gamemode survival", "tp @s 200.5 -60 0.5 0 0")
+        run.supplies()
+        run.do(f"clear @s {IRON}")
+        if run.solar:
+            run.gun(SHOTGUN, charge=40_000, solar=True, **FOCUSED)
+        else:
+            run.gun(SHOTGUN, fittings="barrel:1b,double:1b", **DEVELOPED)
+        run.load(40)
+        run.load(40, sneak=True)
+        if mount == "chopper":
+            run.do("summon coppermine:clockwork_chopper 200.5 -60 0.5", "ride @s mount @e[type=coppermine:clockwork_chopper,limit=1]")
+        if mount == "harness":
+            run.do("curios replace back 0 @s with coppermine:rotor_harness[custom_data={DriveCharge:24000}]")
+            time.sleep(.5)
+            run.s.act("engage", "raw-key", "key.keyboard.h", "click")
+        run.s.act("rise", "settle", 5)
+        if mount != "foot":
+            run.s.act("rise", "key", "key.jump", "down")
+            run.s.act("rise", "settle", 30)
+            run.s.act("rise", "key", "key.jump", "up")
+            run.s.act("rise", "settle", 10)
+        px, py, pz = run.numbers("@s", "Pos")
+        run.do(f"summon husk {px:.2f} {py:.2f} {pz + 4:.2f} {{NoAI:1b,NoGravity:1b,Silent:1b,Tags:[flight],Health:1000f,"
+               "attributes:[{id:'generic.max_health',base:1000d}]}")
+        run.look((px, py + 1.62, pz), (px, py + 1, pz + 4))
+        state = {"altitude": py, "riding": run.exists("@s[nbt={RootVehicle:{}}]"), "rounds": run.rounds(),
+                 "target": run.health("@e[tag=flight,limit=1]")}
+        run.crouch(True)
+        run.s.frame(f"flight-{suffix}-{mount}-crouched")
+        held = {"altitude": run.numbers("@s", "Pos")[1], "riding": run.exists("@s[nbt={RootVehicle:{}}]")}
+        run.fire()
+        run.s.act("fire", "settle", 4)
+        run.report[mount] = {"before": state, "crouch_held": held, "after": {
+            "altitude": run.numbers("@s", "Pos")[1], "riding": run.exists("@s[nbt={RootVehicle:{}}]"), "rounds": run.rounds(),
+            "target": run.health("@e[tag=flight,limit=1]")}}
+        run.s.frame(f"flight-{suffix}-{mount}-fired")
+        run.crouch(False)
+        if mount == "harness":
+            run.s.act("engage", "raw-key", "key.keyboard.h", "click")
+            run.do("curios replace back 0 @s with minecraft:air")
+    run.do("kill @e[tag=flight]")
+
+
+PHASES = {"ground": ground, "pillar": pillar, "perched": perched, "flying": flying, "fitting": fitting, "solar": solar, "flight": flight}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--game-dir", required=True)
+    parser.add_argument("--evidence", required=True)
+    parser.add_argument("--phase", choices=tuple(PHASES), required=True)
+    parser.add_argument("--sneak-key", default="key.keyboard.left.shift")
+    parser.add_argument("--solar", action="store_true", help="flight phase: fire solar rays")
+    args = parser.parse_args()
+    session = ui.Session(args.game_dir, args.evidence)
+    run = Run(session, args.sneak_key, args.solar)
+    try:
+        PHASES[args.phase](run)
+    finally:
+        session.act("done", "release-all")
+        variant = ("" if args.sneak_key.endswith("shift") else "-rebound") + ("-solar" if args.solar else "")
+        out = session.bridge.evidence / f"report-{args.phase}{variant}.json"
+        out.write_text(json.dumps(run.report, indent=1), encoding="utf-8")
+        print("REPORT", json.dumps(run.report, indent=1))
+
+
+if __name__ == "__main__":
+    main()

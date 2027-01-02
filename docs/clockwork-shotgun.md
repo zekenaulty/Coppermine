@@ -21,22 +21,27 @@ Firing both barrels together gets two, even when their blasts merge.
 | Copper, iron, bronze, steel, diamond, netherite | **Six pellets** in a fixed cone |
 | Incendiary, Frost, Venom, Tracer | Six pellets; every creature the pellets hit gets the round's effect once |
 | **Blast** | Bursts on the first block or creature within **4 blocks** of the muzzle, or at 4 blocks if nothing is nearer |
+| **Solar Beam**, with a Solar Focus | [Six solar rays](#solar-rays) in the same cone, for one stored charge |
 | Piercing, Shock | A **single slug** with the shotgun's 24-block reach. Piercing passes up to three targets and Shock arcs once, as in the pistol. |
 
 **Pellets.** One pellet flies on the aim line. The other five form a ring 5° off it, or 3° with a Precision Sight. Each pellet reaches up to 24 blocks and stops at the first block or creature it meets. Each pellet carries **30% of the gun's damage**. A creature's pellets count as **one hit**, so armor and invulnerability ticks apply once and Marksmanship and slaying credit come once per creature. Up close all six land, for 1.8 times a pistol shot. At around 20 blocks the ring has opened past a zombie, and only the centre pellet lands. An Ender Dragon takes each pellet on [the part it reaches](clockwork-flintlock.md#bosses-with-several-parts): full damage to the head, about a quarter elsewhere. Both barrels still add up and credit the dragon once.
+
+<a id="solar-rays"></a>
+**Solar rays.** A [Solar Focus](clockwork-flintlock.md#fittings) fits at rank 6 with a diamond or netherite core. Hold Shift and turn the mouse wheel to choose Solar Beam. Seating it spends one 20 kJ charge per barrel and no cartridge. Each barrel fires six visible rays, so both barrels fire twelve. Rays count exactly like pellets: 30% of the gun's damage plus the beam's 5 each, one hit per creature, 24-block reach. You can seat a cartridge in one barrel and a beam in the other. The pistol keeps its single long beam. A [Solar Coupler](clockwork-flintlock.md#charge-a-solar-focus-from-your-belt) on your belt refills the Focus faster.
 
 **Blast.** The burst follows the existing blast rules: the same power, no terrain damage and the world's normal explosion protection. A blast hurts and pushes only creatures its shooter may harm. It never touches the shooter, the shooter's allies, tamed pets or Coppermine golems, players when PvP is off, or anything that isn't a creature, such as dropped loot, item frames and paintings. The first hostile it hurts trains the gun. These blast rules now apply to the pistol's Blast round too. Before this change, a point-blank pistol blast could hurt the shooter and destroy drops.
 
 ## Fittings
 
-The shotgun uses the pistol's fittings, ranks and slots, with three differences:
+The shotgun uses the pistol's fittings, ranks and slots, with these differences:
 
 | Fitting | Shotgun |
 | --- | --- |
 | Reinforced Barrel, Field Repair Kit, Clockwork Action, Auto-Loader | Same as the pistol |
 | Precision Sight | A choke: narrows the pellet cone by 40% and steadies slugs |
 | **Double Barrel** | Shotgun only. Rank 4, needs the Toolmaking Module. Seats two rounds |
-| Clockwork Magazine, Solar Focus | Pistol only; the bench refuses them |
+| Solar Focus | Fires six rays from each barrel instead of one beam |
+| Clockwork Magazine | Pistol only; the bench refuses it |
 
 Four iron ingots, two bronze ingots and a cogwheel make the **Double Barrel**. With it fitted:
 - A plain click fires one barrel and keeps the other loaded.

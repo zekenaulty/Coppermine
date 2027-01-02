@@ -88,7 +88,7 @@ import production_benchmark as benchmark
 # #971 checks eight workshop cases with multiple machine faces or rules per arm.
 # #971 adds 150 Builder construction, delivery, refusal, upgrade, raised, private and Crushing House cases.
 # #998 checks nine uncapped damage, dragon part, End Crystal and Wither cases.
-MIN_REQUIRED = 2916
+MIN_REQUIRED = 2923
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 # ChunkMap, MinecraftServer, IOWorker and EntityStorage each log their own failed chunk writes.

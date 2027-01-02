@@ -251,9 +251,9 @@ public final class ClockworkShotgunGameTests {
         PistolProgression.identify(pistol);
         for (int i = 0; i < 200; i++) PistolProgression.onConfirmedHit(pistol, 1);
         h.assertTrue(PistolProgression.plan(gun, new ItemStack(FlintlockContent.MAGAZINE.get()), false).status() == ToolmakingMenu.PISTOL_WRONG_GUN
-            && PistolProgression.plan(gun, new ItemStack(FlintlockContent.FOCUS.get()), false).status() == ToolmakingMenu.PISTOL_WRONG_GUN
+            && PistolProgression.plan(gun, new ItemStack(FlintlockContent.FOCUS.get()), false).status() == ToolmakingMenu.PISTOL_CORE
             && PistolProgression.plan(pistol, new ItemStack(FlintlockContent.DOUBLE_BARREL.get()), false).status() == ToolmakingMenu.PISTOL_WRONG_GUN,
-            "a pistol-only or shotgun-only fitting was not refused on the other weapon");
+            "a pistol-only or shotgun-only fitting was not refused on the other weapon, or a copper shotgun took a Solar Focus");
         // Shared fittings still fit, and a choke tightens the cone.
         var sighted = fitted(h, gun, new ItemStack(FlintlockContent.SIGHT.get()));
         h.assertTrue(ClockworkShotgun.spread(sighted) < ClockworkShotgun.spread(gun), "a Precision Sight did not choke the cone");

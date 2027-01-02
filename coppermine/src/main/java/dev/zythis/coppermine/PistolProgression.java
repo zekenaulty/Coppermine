@@ -56,10 +56,10 @@ public final class PistolProgression {
                 case DOUBLE->FlintlockContent.DOUBLE_BARREL.get();
             };
         }
-        /** The pistol's Magazine and Solar Focus don't fit a break-action shotgun; the Double Barrel is the shotgun's alone. */
+        /** The pistol's Magazine doesn't fit a break-action shotgun; the Double Barrel is the shotgun's alone. */
         public boolean fits(ItemStack gun){
             return switch(this){
-                case MAGAZINE,FOCUS->!shotgun(gun);
+                case MAGAZINE->!shotgun(gun);
                 case DOUBLE->shotgun(gun);
                 default->true;
             };
@@ -233,7 +233,7 @@ public final class PistolProgression {
     }
 
     // ---------------- solar focus ----------------
-    public static boolean laser(ItemStack stack){return fitting(stack,Fitting.FOCUS)>0&&tier(stack)>=2&&Fitting.FOCUS.fits(stack);}
+    public static boolean laser(ItemStack stack){return fitting(stack,Fitting.FOCUS)>0&&tier(stack)>=2;}
     public static long charge(ItemStack stack){return laser(stack)?Math.clamp(data(stack).getLong("Charge"),0,CHARGE_CAPACITY):0;}
     /** Adds (or with a negative amount, spends) stored heat. Returns what actually moved. */
     public static long addCharge(ItemStack stack,long joules){
@@ -380,7 +380,7 @@ public final class PistolProgression {
         lines.add(Component.translatable("pistol.coppermine.fitting."+fitting.key()+".hint"));
         lines.add(Component.translatable("pistol.coppermine.fitting.rank",fitting.rank).withStyle(ChatFormatting.GRAY));
         if(fitting==Fitting.FOCUS)lines.add(Component.translatable("pistol.coppermine.fitting.focus.core").withStyle(ChatFormatting.GRAY));
-        if(fitting==Fitting.MAGAZINE||fitting==Fitting.FOCUS)
+        if(fitting==Fitting.MAGAZINE)
             lines.add(Component.translatable("pistol.coppermine.fitting.pistol_only").withStyle(ChatFormatting.GRAY));
         if(fitting==Fitting.DOUBLE)lines.add(Component.translatable("pistol.coppermine.fitting.shotgun_only").withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable(fitting.advanced?"pistol.coppermine.fitting.advanced":"pistol.coppermine.fitting.basic")

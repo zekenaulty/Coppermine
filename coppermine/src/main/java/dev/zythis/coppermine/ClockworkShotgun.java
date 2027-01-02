@@ -45,7 +45,7 @@ public final class ClockworkShotgun extends FlintlockPistol {
         return switch (round.effect) {
             case BLAST -> Load.BLAST;
             // A piercing bolt can't split, and one shock charge arcs once rather than six times.
-            case PIERCING, SHOCK, LASER -> Load.SLUG;
+            case PIERCING, SHOCK -> Load.SLUG;
             default -> Load.PELLETS;
         };
     }
@@ -149,6 +149,10 @@ public final class ClockworkShotgun extends FlintlockPistol {
     }
 
     @Override protected void report(ServerLevel level, ServerPlayer player, Vec3 muzzle, FlintlockRound round, int fired) {
+        if (round.laser()) {
+            super.report(level, player, muzzle, round, fired);
+            return;
+        }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIREWORK_ROCKET_LARGE_BLAST,
             SoundSource.PLAYERS, 1f, fired > 1 ? .7f : .85f);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GENERIC_EXPLODE,
@@ -162,6 +166,10 @@ public final class ClockworkShotgun extends FlintlockPistol {
     @Override protected void details(ItemStack stack, List<Component> lines) {
         lines.add(Component.translatable("item.coppermine.clockwork_shotgun.pattern", PELLETS,
             String.format(Locale.ROOT, "%.1f", PistolProgression.damage(stack) * PELLET_SHARE), (int) RANGE).withStyle(ChatFormatting.GRAY));
+        if (PistolProgression.laser(stack))
+            lines.add(Component.translatable("item.coppermine.clockwork_shotgun.solar", PELLETS,
+                String.format(Locale.ROOT, "%.1f", (PistolProgression.damage(stack) + FlintlockRound.SOLAR.bonus) * PELLET_SHARE),
+                PistolProgression.BEAM_COST / 1000).withStyle(ChatFormatting.YELLOW));
         lines.add(Component.translatable("item.coppermine.clockwork_shotgun.rounds", (int) FUSE).withStyle(ChatFormatting.GRAY));
         if (PistolProgression.chamberSize(stack) >= PistolProgression.DOUBLE_ROUNDS)
             lines.add(Component.translatable("item.coppermine.clockwork_shotgun.double").withStyle(ChatFormatting.GRAY));

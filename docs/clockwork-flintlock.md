@@ -207,12 +207,38 @@ Table. All later fittings require the Toolmaking Module.
 | Solar Focus | 6 | Requires a diamond or netherite core. Unlocks Solar Beams |
 | Clockwork Magazine | 7 | Holds up to three rounds in loading order |
 
-The Clockwork Magazine and Solar Focus are pistol-only; the shotgun takes a
-Double Barrel instead. With a **Clockwork Magazine**, sneak and hold use to top up. An Auto-Loader
+The Clockwork Magazine is pistol-only; the shotgun takes a Double Barrel
+instead, and fires a Solar Focus as [six rays a barrel](clockwork-shotgun.md#solar-rays). With a **Clockwork Magazine**, sneak and hold use to top up. An Auto-Loader
 can fill it automatically. **Solar Focus** stores 400 kJ. The glowstone core
 provides 1 kW and open daylight adds 4 kW. Sneak and use a thermal cell or
 Solar Hearth to transfer stored heat. Shift and the mouse wheel select a
 Solar Beam for 20 kJ, or switch back to cartridges. A beam reaches 144 blocks.
+
+### Charge a Solar Focus from your belt
+
+A **Solar Coupler** fills the Solar Focus in any pistol or shotgun you carry from
+the Solar Hearth in a worn Advanced Refinery. It works anywhere, including the
+End. Craft it from a Glowstone Core, two brass sheets, an Electron Tube and an
+Insulated Thermal Cell. Fit it to a belt that already has its refinery, in
+Equipment at a table with the Toolmaking Module. There is nothing to switch on.
+
+It takes only the heat the Hearth makes beyond its kiln's needs, never stored
+heat. While a Focus is filling, that spare heat doesn't reach the Hearth's own
+store. All your guns share the allowance, held gun first.
+
+| Source, from empty | Rate | One pistol shot or shotgun barrel | Both barrels |
+| --- | ---: | ---: | ---: |
+| Glowstone core alone | 1 kW | 20 s | 40 s |
+| With a Coupler and a plain Solar Hearth, uncapped | 1 kW | 20 s | 40 s |
+| With a Coupler and a Concentrated Solar Hearth | 17 kW | 1.25 s | 2.5 s |
+| With a Coupler and a Radiant or Master Solar Hearth | 21 kW | 1 s | 2 s |
+
+These times cover charging only; loading takes its usual time on top. A plain
+Hearth needs all its heat unless you cap it at Kindled, when it spares 1 kW.
+
+The Coupler works whether the refinery is running or stopped, because the Hearth
+makes heat either way. It stops when the Hearth comes out or you take the belt
+off. Every other way to charge still works.
 
 ### Rounds
 

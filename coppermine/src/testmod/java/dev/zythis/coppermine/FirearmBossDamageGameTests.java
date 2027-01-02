@@ -33,7 +33,7 @@ public final class FirearmBossDamageGameTests {
     private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;
 
     // ---------------- fixtures ----------------
-    private static ServerPlayer shooter(GameTestHelper h) {
+    static ServerPlayer shooter(GameTestHelper h) {
         var player = ClockworkShotgunGameTests.actor(h, new BlockPos(12, 2, 1));
         var connection = player.connection.getConnection();
         new io.netty.channel.embedded.EmbeddedChannel(connection);
@@ -45,7 +45,7 @@ public final class FirearmBossDamageGameTests {
     }
 
     /** Rank 10, Reinforced Barrel, every metal finished with a netherite core, Honed V and, on a shotgun, a Double Barrel. */
-    private static ItemStack developed(GameTestHelper h, boolean shotgun) {
+    static ItemStack developed(GameTestHelper h, boolean shotgun) {
         var gun = new ItemStack(shotgun ? FlintlockContent.SHOTGUN.get() : FlintlockContent.PISTOL.get());
         PistolProgression.identify(gun);
         PistolProgression.refresh(gun);
@@ -82,9 +82,9 @@ public final class FirearmBossDamageGameTests {
     }
 
     /** A real dragon with its parts placed by its own movement code, then held still. Its head faces the shooter's lane. */
-    private static EnderDragon dragon(GameTestHelper h) { return dragon(h, 0); }
+    static EnderDragon dragon(GameTestHelper h) { return dragon(h, 0); }
 
-    private static EnderDragon dragon(GameTestHelper h, float yaw) {
+    static EnderDragon dragon(GameTestHelper h, float yaw) {
         var dragon = EntityType.ENDER_DRAGON.create(h.getLevel());
         var at = h.absolutePos(new BlockPos(12, 8, 18));
         dragon.moveTo(at.getX() + .5, at.getY(), at.getZ() + .5, yaw, 0);
@@ -99,19 +99,19 @@ public final class FirearmBossDamageGameTests {
         return dragon;
     }
 
-    private static void renew(EnderDragon dragon) {
+    static void renew(EnderDragon dragon) {
         dragon.getPhaseManager().setPhase(EnderDragonPhase.HOLDING_PATTERN);
         dragon.setHealth(200);
         dragon.invulnerableTime = 0;
     }
 
-    private static PartEntity<?> part(EnderDragon dragon, String name) {
+    static PartEntity<?> part(EnderDragon dragon, String name) {
         for (var part : dragon.getSubEntities()) if (part.name.equals(name)) return part;
         throw new AssertionError("no dragon part " + name);
     }
 
     /** Puts the shooter's eyes {@code distance} blocks in front (-Z) of a box, aimed along +Z at its center. */
-    private static void face(ServerPlayer player, Entity target, double distance) {
+    static void face(ServerPlayer player, Entity target, double distance) {
         var box = target.getBoundingBox();
         player.setPos(box.getCenter().x, box.getCenter().y - player.getEyeHeight(), box.minZ - distance);
         player.setYRot(0);
@@ -147,7 +147,7 @@ public final class FirearmBossDamageGameTests {
     }
 
     /** What the dragon's own rule leaves of a hit anywhere but the head. */
-    private static float body(float amount) { return amount / 4 + Math.min(amount, 1); }
+    static float body(float amount) { return amount / 4 + Math.min(amount, 1); }
 
     // ---------------- the limit ----------------
     @GameTest(template = "works_lot", timeoutTicks = 200, batch = BATCH)

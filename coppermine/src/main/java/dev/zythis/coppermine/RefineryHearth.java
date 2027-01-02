@@ -42,7 +42,12 @@ public final class RefineryHearth implements ThermalReceiver,ThermalStore {
     /** The refinery's pause holds the hearth too: block redstone, or the pause's channel endpoint (#162). */
     @Override public boolean isPaused(){return host.isRemoved()||host.getLevel()==null||host.redstonePaused();}
     /** Off the heat network the hearth runs its own loop. Its ThermoCell rack (#161) stores and returns heat with it. */
-    void portableTick(int solarWatts){
+    void portableTick(int solarWatts){portableTick(solarWatts,null);}
+    /**
+     * {@code coupler}, when there is one, is offered each tick's spare joules and returns what it took. Heat is spare only
+     * while the kiln already has the best level its cap allows, so the kiln and any level it could still reach come first.
+     */
+    void portableTick(int solarWatts,java.util.function.LongUnaryOperator coupler){
         if(empty())return;
         var rack=host.thermalCells;
         int supplied=watts()+solarWatts;
@@ -55,6 +60,8 @@ public final class RefineryHearth implements ThermalReceiver,ThermalStore {
             if(supplied+available<demand)continue;
             next=candidate;
             long difference=(supplied-demand)/20L;
+            if(coupler!=null&&difference>0&&!isPaused()&&(next==cap||next==HeatLevel.SEETHING))
+                difference-=Math.clamp(coupler.applyAsLong(difference),0,difference);
             if(difference>0){long kept=insertJoules(Math.min(difference,maxChargeWatts()/20));rack.insert(difference-kept);}
             else if(difference<0){long got=extractJoules(-difference);if(got<-difference)rack.extract(-difference-got);}
             break;

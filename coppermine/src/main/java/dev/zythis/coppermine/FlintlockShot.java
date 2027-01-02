@@ -148,7 +148,9 @@ public final class FlintlockShot extends ThrowableItemProjectile {
     }
 
     /** Beams, tracers and incendiaries leave a visible line behind them. */
-    private void trail(Vec3 from, Vec3 to) {
+    private void trail(Vec3 from, Vec3 to) { trail(from, to, .35); }
+
+    private void trail(Vec3 from, Vec3 to, double beamStep) {
         if (!(level() instanceof ServerLevel server)) return;
         ParticleOptions particle = switch (round.effect) {
             case LASER -> BEAM;
@@ -160,7 +162,7 @@ public final class FlintlockShot extends ThrowableItemProjectile {
         };
         if (particle == null) return;
         double length = from.distanceTo(to);
-        double step = round.laser() ? .35 : 1;
+        double step = round.laser() ? beamStep : 1;
         for (double d = 0; d <= length; d += step) {
             var at = from.lerp(to, length == 0 ? 0 : d / length);
             server.sendParticles(particle, at.x, at.y, at.z, 1, 0, 0, 0, 0);
@@ -302,7 +304,8 @@ public final class FlintlockShot extends ThrowableItemProjectile {
     /** A pellet's line: the round's own trail, or a faint smoke line for plain shot. */
     private void pellet(ServerLevel server, Vec3 from, Vec3 to) {
         if (round.effect != FlintlockRound.Effect.NONE && round.effect != FlintlockRound.Effect.BLAST) {
-            trail(from, to);
+            // Up to twelve solar rays leave in one tick, so they are dotted wider than a pistol's beam.
+            trail(from, to, .6);
             return;
         }
         double length = from.distanceTo(to);
