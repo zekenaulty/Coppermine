@@ -1,0 +1,42 @@
+{
+  "textures": {
+    "particle": "coppermine:item/omni/temper_obsidian_face",
+    "inlay": "coppermine:item/omni/temper_obsidian_face",
+    "chassis": "coppermine:item/omni/chassis",
+    "hammer": "coppermine:item/omni/hammer"
+  },
+  "elements": [
+    {
+      "from": [
+        4.27,
+        10.425,
+        5.56
+      ],
+      "to": [
+        5.77,
+        12.035,
+        10.440000000000001
+      ],
+      "faces": {
+        "north": {
+          "texture": "#inlay",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#inlay",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

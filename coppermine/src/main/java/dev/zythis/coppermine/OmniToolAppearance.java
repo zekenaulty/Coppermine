@@ -2,11 +2,16 @@ package dev.zythis.coppermine;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 
 /** Read-only visual projection of the existing tool. No model state is saved back onto an item. */
 public final class OmniToolAppearance {
-    private static final State NONE=new State(OmniTool.Mode.SMART,-1,false,false,0,0,false,false,false,false,false);
+    private static final State NONE=new State(OmniTool.Mode.SMART,-1,false,false,0,0,false,false,false,false,false,false,0);
+    // Review stacks carry any subset, including missed strata. Reading a model never writes a stack.
+    public static final List<String> INLAYS=List.of("copper","iron","deepslate","gold",
+        "redstone","obsidian","diamond","netherite");
     private OmniToolAppearance() {}
 
     /**
@@ -14,7 +19,8 @@ public final class OmniToolAppearance {
      * Metal colour, enchantment glint and names retain their existing rendering paths.
      */
     public record State(OmniTool.Mode mode,int grade,boolean engineering,boolean drive,int honed,int impact,
-                        boolean counterweight,boolean saw,boolean tilling,boolean shearing,boolean broken) {
+                        boolean counterweight,boolean saw,boolean tilling,boolean shearing,boolean broken,
+                        boolean blade,int temperMask) {
         /** Stable assembly order shared by the inventory icon and held model. */
         public List<String> parts() {
             if(grade<0)return List.of();
@@ -28,8 +34,11 @@ public final class OmniToolAppearance {
             if(saw)parts.add("saw");
             if(tilling)parts.add("tilling");
             if(shearing)parts.add("shearing");
+            if(blade)parts.add("blade");
             // Smart and Mine show the plain hammer head; every other mode fits its own head.
             if(mode!=OmniTool.Mode.SMART&&mode!=OmniTool.Mode.MINE)parts.add("mode_"+mode.getSerializedName());
+            for(int i=0;i<INLAYS.size();i++)
+                if((temperMask & (1<<i))!=0)parts.add("temper_"+INLAYS.get(i));
             if(broken)parts.add("broken");
             return List.copyOf(parts);
         }
@@ -53,7 +62,9 @@ public final class OmniToolAppearance {
             OmniTool.treatment(stack,OmniTreatment.Treatment.SAW_ARBOR)>0,
             OmniTool.has(stack,OmniTool.Function.TILLING),
             OmniTool.has(stack,OmniTool.Function.SHEARING),
-            OmniTool.broken(stack));
+            OmniTool.broken(stack),
+            OmniTool.treatment(stack,OmniTreatment.Treatment.CLOCKWORK_BLADE)>0,
+            stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("OmniTempers") & 255);
     }
 
     public static List<String> parts(ItemStack stack) { return of(stack).parts(); }
