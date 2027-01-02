@@ -330,6 +330,8 @@ public final class DirectMillGameTests {
         void useBuilder() {
             var drawer = WorkshopPlanningGameTests.table(h, new BlockPos(17, 2, 2));
             var worker = ArtisanGolemGameTests.artisan(h, drawer, Direction.NORTH);
+            // Choose a cold floor where the drawing shows a heater.
+            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.STONE_BRICKS));
             var job = ConstructionJob.assign(player, worker, drawer);
             h.assertTrue(job != null, "construction permission");
             var stock = new ItemStack(Items.STONE_BRICKS);
@@ -346,13 +348,18 @@ public final class DirectMillGameTests {
                 "stale permission spent on recovered sheet");
             var resumed = ConstructionJob.assign(player, worker, drawer);
             var restored = ConstructionJob.read(resumed.save());
+            player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
             for (int i = 0; i < count - 2; ++i) restored.advance(player, worker, drawer);
             h.assertTrue(floors() == count && drawer.physicalSupply(stock) == 0 && site().isEmpty(), "paid twice or finished early");
             var machine = level.getBlockState(WorkshopPlan.anchor(first, family)).getBlock().asItem();
             AdvancedWorksGameTests.put(drawer, BuiltInRegistries.ITEM.getKey(machine).toString(), 1);
+            // A part this drawing never names stays put. The drawn machine is placed once and paid for once.
+            AdvancedWorksGameTests.put(drawer, "minecraft:dispenser", 1);
             restored.advance(player, worker, drawer);
-            h.assertTrue(drawer.physicalSupply(new ItemStack(machine)) == 1
-                && level.isEmptyBlock(WorkshopPlan.anchor(other, family)), "automatic machinery placement");
+            restored.advance(player, worker, drawer);
+            h.assertTrue(drawer.physicalSupply(new ItemStack(machine)) == 0 && drawer.physicalSupply(new ItemStack(Items.DISPENSER)) == 1
+                && level.getBlockState(WorkshopPlan.anchor(other, family)).is(net.minecraft.world.level.block.Block.byItem(machine))
+                && site().isEmpty(), "paid machinery placement");
         }
 
         long floors() {

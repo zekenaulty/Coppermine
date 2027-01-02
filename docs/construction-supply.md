@@ -18,9 +18,25 @@ Walking and rotor travel use [the existing travel reserve and drive cost](mobile
 1. Accept **Footpath lanterns** at a village noticeboard or print a personal blueprint. Face into the site and use your own sheet on the ground corner in Survival. The clicked block is the paving height. You can supply one correct floor block as the corner.
 2. Anchor within 64 blocks of the Artisan and within the equipment range for a mobile worker. Put plain blocks in the station drawer. For the footpath, budget 15 paving cells, four posts and four lanterns, less what is already built. Leave the marked passages open. Use **plain paper in your main hand** on the idle Artisan. The paper stays in your hand.
 3. Hold a **clay brick in your offhand** when assigning to ask for stone brick paving. Otherwise cobblestone and planks are usable floor stock. Already matching floors always count, even under the brick instruction.
-4. Read the action bar for the remaining count, missing input or blocked coordinate. Keep the site loaded and stay within 128 blocks. Move out of the path. Clear unwanted terrain yourself, including below the datum. For unsupported fittings or a specific block state, match the projection by hand.
+4. Read the action bar for the remaining count, missing input or blocked coordinate. Keep the site loaded and stay within 128 blocks. Move out of the path. Clear unwanted terrain yourself, including below the datum. Outside a [workshop](#build-a-whole-workshop), match unsupported fittings or a specific block state by hand.
 5. Use plain paper on the same Artisan again to stop. Use it on another idle Artisan to reassign. To pick up an unfinished plan, crouch-use an empty hand within two blocks of the corner. Paid materials stay at the workshop. Placed blocks stay in the world.
 6. For public works, crouch-use any adult resident of the same village with an empty main hand and choose **Inspect and claim** in chat. For specialist work or board inspection, see the [inspection instructions](village-works.md#inspection). The existing commission owns plan consumption, payment and the unlock. A personal plan ends when the structure matches and earns no commission.
+
+## Build a whole workshop
+
+A stocked Artisan can build any Milling House, Pressing House, Mixing House, Sawmill, Wash House, Blast House or Crushing House from a clear lot. It fits the machines, drives, conduits, covers and water as well as the shell. It can also upgrade a shop you already run.
+
+1. **Clear the lot.** Anchor your sheet for a new shop. For an upgrade, stand at the original machine and choose **Start upgrade**. Plan your tier, branch and private design before this step.
+2. **Stock the station.** The sheet's bill in **Blueprints** lists every part. Use water buckets for water. Fit a **Barrel Drawer** for the larger shops, which need more kinds of part than a plain table holds. You can also refill as it works.
+3. **Assign** with plain paper in your main hand. Chat lists what is still short. The Artisan's status shows the parts left, and the missing part or obstruction with its coordinates.
+4. **Choose a finish** by holding it in your offhand as you assign. The worker then uses it wherever the drawing allows. With a Basin in stock at a Pressing House, hold the Depot or Basin you want. The worker never picks between them for you.
+5. **Set it up yourself.** When the last part is in, dial the water mills, fill any washing chamber and set the filters. Use the [commissioning plan](workshop-tiers.md#set-up-the-press) on the marked conduits. A new shop then registers. For an upgrade, choose **Finish**.
+
+You can place parts yourself at any time. They count, and the worker skips them. If the lot is blocked, a part is refused or the drawer has no room for a returned bucket or crank, nothing is spent. Fix the cause and the same job carries on. Stopping leaves every placed part where it stands. The worker never clears blocks, moves a machine or swaps in a cheaper part. At Tier II it returns the starter's crank to the drawer.
+
+Renamed, filled or customized items stay in the drawer. Supply plain parts.
+
+In a private design, a stacked block takes as many items as it holds, so a double slab takes two and three candles take three. A waterlogged block also takes a water bucket and returns the empty one. In the Nether, the worker builds any shop whose drawing has no water.
 
 ## Producing masonry
 
@@ -39,7 +55,7 @@ The kiln in this arrangement is shared equipment. Use a dedicated kiln and keep 
 
 [ConstructionMaterials](../coppermine/src/main/java/dev/zythis/coppermine/ConstructionMaterials.java) reprices the next unmet masonry cell after searching for usable finished stock. It checks paid worker leases and station orders before quoting one payable recipe. Workers take turns on the server thread. A successful withdrawal, real kiln contents or the Artisan's paid output are visible to the next worker immediately. After a restart the worker rechecks the world and paid output. When somebody helps, any excess stays in the drawer or the kiln. The station does not reserve the whole plan.
 
-The builder places simple vanilla blocks, fences, walls, bottom slabs and lanterns when their normal placement state fits. The player handles excavation, machinery, crops, water, special block states and the separate workshop retrofit and trial process. Assignment never opens the board or bypasses inspection. See [the replay and limits](evidence/781-construction/README.md).
+On ordinary sites the builder places simple vanilla blocks, fences, walls, bottom slabs and lanterns when their normal placement state fits. The player handles excavation, machinery, crops, water and special block states. Workshops use [WorkshopBuilder](../coppermine/src/main/java/dev/zythis/coppermine/WorkshopBuilder.java), which places exactly what the server's own drawing names at each position. It checks the owner, paper, lot, access and stock before every part. Setup and the trial stay with the player. Assignment never opens the board or bypasses inspection. See [the replay and limits](evidence/781-construction/README.md).
 
 ## Quoting a larger batch
 

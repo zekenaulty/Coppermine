@@ -86,7 +86,7 @@ final class WorkshopDesignScreen extends Screen {
     private void update() {
         lower.active = layer > 0;
         higher.active = layer < highest;
-        tab.setMessage(Component.literal(byHand ? "Show bill" : "Hand fittings"));
+        tab.setMessage(Component.literal(byHand ? "Show bill" : "Fittings"));
         more.setMessage(Component.literal("More " + (page + 1) + "/" + pages()));
         more.active = pages() > 1;
         int revision = data.getCompound("Revisions").getInt(name.getValue().strip()) + 1;
@@ -114,8 +114,8 @@ final class WorkshopDesignScreen extends Screen {
             12, 11, 286, StationUi.PANEL_TEXT);
         line(g, "Layer " + layer, 41, 34, 56, StationUi.INK);
         line(g, "Street · front", 32, 165, 86, StationUi.INK);
-        line(g, byHand ? "By hand · right, up, depth" : "Full material bill", 132, 55, 163, StationUi.INK);
-        line(g, "Orange · hand     Blue · utility", 130, 165, 172, StationUi.INK);
+        line(g, byHand ? "Fittings · right, up, depth" : "Full material bill", 132, 55, 163, StationUi.INK);
+        line(g, "Orange · fitting  Blue · utility", 130, 165, 172, StationUi.INK);
         line(g, "New site · no stock", 80, 209, 101, StationUi.MUTED);
         String tip = null;
         for (int i = 0; i < cells.size(); i++) {
@@ -128,7 +128,7 @@ final class WorkshopDesignScreen extends Screen {
             g.fill(x, y, x + 10, y + 10, color);
             if (cell.cover() != null && !cell.cover().isAir()) g.fill(x + 3, y + 3, x + 7, y + 7, StationUi.PAPER_LIGHT);
             if (mx >= x && mx < x + 12 && my >= y && my < y + 12)
-                tip = position(cell) + " · " + cell.instruction() + (manual[i] ? " · by hand" : "");
+                tip = position(cell) + " · " + cell.instruction() + (manual[i] ? " · fitting" : "");
         }
         for (int i = 0; i < ROWS && page * ROWS + i < lines().size(); i++) {
             var text = lines().get(page * ROWS + i);

@@ -1781,7 +1781,7 @@
     "",
     "At a Project Table, combine a Mechanical Assembly Golem, a Mixer Golem, a Press Golem, a Stone Crucible and a Barrel Drawer. The plan needs golemwork from your first Gardener Golem.",
     "Need the Mechanical Arm for the Assembly Golem? The optional Clockmaker at Pressing House II makes Precision Mechanisms.",
-    "The Artisan mixes, presses, compacts, crafts and runs whole sequenced assemblies, and strips logs with an axe, saw or Omni-Tool. Drag a target from JEI as with the other golems; Mode switches between Process, Crafting and Assembly."
+    "The Artisan mixes, presses, compacts, crafts and runs whole sequenced assemblies, and strips logs with an axe, saw or Omni-Tool. Drag a target from JEI as with the other golems; Mode switches between Process, Crafting and Assembly. It can also build a whole workshop from a stocked drawer. Anchor the blueprint or start an upgrade, then use plain paper on the Artisan."
   ],
   "task.0EE3F4B14C181E9B.title": "Build 1 Artisan Golem at a Project Table",
   "quest.449F81B463DB7691.title": "Carry your workshop",

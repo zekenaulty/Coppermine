@@ -126,7 +126,7 @@ record WorkshopPrint(VillageBlueprint family, int tier, String branch) {
         if (target.plan().cells().stream().anyMatch(c -> c.sample().is(FanModuleContent.WASHING_CHAMBER.get())))
             lines.add(StringTag.valueOf("Plus one water bucket for the washer"));
         row.put("Materials", lines);
-        row.putString("Hint", "Full bill as drawn. No crank needed. Fit machinery and water by hand. Power the workshop to finish.");
+        row.putString("Hint", "Full bill as drawn. No crank needed. Build it, or use plain paper on a stocked Artisan. Set it up and power it to finish.");
         return row;
     }
 }

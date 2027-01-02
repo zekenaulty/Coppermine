@@ -429,8 +429,11 @@ public final class ConstructionWorkshopGameTests {
             h.assertTrue(MillUpgrade.choose(s.player, action(s, 1)), "cannot begin retrofit");
             UUID attempt = s.ledger().getCompound(MillUpgrade.KEY).getUUID("Copy");
             s.click();
-            h.assertTrue(!s.worker.hasPersonalOrder() && !MillUpgrade.choose(s.player, action(s, 21)),
-                    "book conferred construction authority or signed unfinished drive");
+            // The owner can assign their own upgrade guide. Assigning never signs off the drive.
+            h.assertTrue(s.worker.hasPersonalOrder() && !MillUpgrade.choose(s.player, action(s, 21)),
+                    "refused the owner's upgrade or signed unfinished drive");
+            s.click();
+            h.assertTrue(!s.worker.hasPersonalOrder(), "paper did not stop the upgrade");
             addDrive(s, s.lot, PRESS_HOUSE);
             var stale = action(s, 21);
             h.assertTrue(Blueprints.recover(s.player) == 1 && !MillUpgrade.choose(s.player, stale)
