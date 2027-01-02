@@ -43,7 +43,7 @@ final class FlintlockItemModel implements IUnbakedGeometry<FlintlockItemModel> {
         "barrel","action","sight","loader");
     private static final List<String> MOVING=List.of("gear","cock_down","cock_up","broken");
     static final IGeometryLoader<FlintlockItemModel> LOADER=(json,context)->new FlintlockItemModel("flintlock",List.of("magazine","laser"));
-    static final IGeometryLoader<FlintlockItemModel> SHOTGUN=(json,context)->new FlintlockItemModel("shotgun",List.of("double"));
+    static final IGeometryLoader<FlintlockItemModel> SHOTGUN=(json,context)->new FlintlockItemModel("shotgun",List.of("laser","double"));
     private static final int CACHE_LIMIT=512;
     private static final float GEAR_X=6f/16-.5f,GEAR_Y=9.35f/16-.5f;
     private final String folder;

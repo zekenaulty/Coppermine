@@ -7,25 +7,25 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Every kind of round a flintlock can chamber. Metal rounds add damage by metal; special rounds are iron rounds with an
+ * Every kind of round a flintlock can chamber. Metal rounds add damage by metal; special rounds hit like iron rounds and have an
  * effect on impact. A barrel is rated for rounds up to its own core tier (copper 0, bronze/iron/steel 1, diamond 2,
  * netherite 3). The solar charge is never an item a player holds: a Solar Focus seats it from the pistol's stored heat.
  */
 public enum FlintlockRound {
-    COPPER("copper_cartridge",0,-1,Effect.NONE),
-    IRON("flintlock_cartridge",0,0,Effect.NONE),
-    BRONZE("bronze_cartridge",1,1,Effect.NONE),
-    STEEL("steel_cartridge",1,2,Effect.NONE),
-    DIAMOND("diamond_cartridge",2,4,Effect.NONE),
-    NETHERITE("netherite_cartridge",3,6,Effect.NONE),
-    INCENDIARY("incendiary_cartridge",0,0,Effect.FIRE),
-    FROST("frost_cartridge",0,0,Effect.FROST),
-    VENOM("venom_cartridge",0,0,Effect.VENOM),
-    TRACER("tracer_cartridge",0,0,Effect.TRACER),
-    BLAST("blast_cartridge",0,0,Effect.BLAST),
-    PIERCING("piercing_cartridge",0,0,Effect.PIERCING),
-    SHOCK("shock_cartridge",0,0,Effect.SHOCK),
-    SOLAR("solar_charge",2,2,Effect.LASER);
+    COPPER("copper_cartridge",0,2,Effect.NONE),
+    IRON("flintlock_cartridge",0,3,Effect.NONE),
+    BRONZE("bronze_cartridge",1,4,Effect.NONE),
+    STEEL("steel_cartridge",1,5,Effect.NONE),
+    DIAMOND("diamond_cartridge",2,7,Effect.NONE),
+    NETHERITE("netherite_cartridge",3,9,Effect.NONE),
+    INCENDIARY("incendiary_cartridge",0,3,Effect.FIRE),
+    FROST("frost_cartridge",0,3,Effect.FROST),
+    VENOM("venom_cartridge",0,3,Effect.VENOM),
+    TRACER("tracer_cartridge",0,3,Effect.TRACER),
+    BLAST("blast_cartridge",0,3,Effect.BLAST),
+    PIERCING("piercing_cartridge",0,3,Effect.PIERCING),
+    SHOCK("shock_cartridge",0,3,Effect.SHOCK),
+    SOLAR("solar_charge",2,5,Effect.LASER);
 
     /** What a round does beyond its damage. */
     public enum Effect { NONE, FIRE, FROST, VENOM, TRACER, BLAST, PIERCING, SHOCK, LASER }

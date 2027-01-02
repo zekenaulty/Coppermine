@@ -186,7 +186,7 @@ public final class FlintlockTiersAndUpgradesGameTests {
         for (int i = 0; i < 16; i++) PistolProgression.onConfirmedHit(pistol, 1);
         h.assertTrue(PistolProgression.rank(pistol) == 2 && PistolProgression.tier(pistol) == 1
                 && PistolProgression.coreItem(pistol) == Items.IRON_INGOT && PistolProgression.coreDamage(pistol) == 13
-                && PistolProgression.reloadTicks(pistol) == 43 && PistolProgression.treatmentCapacity(pistol) == 4
+                && PistolProgression.reloadTicks(pistol) == 31 && PistolProgression.treatmentCapacity(pistol) == 4
                 && PistolProgression.capacity(pistol) == 2 && pistol.getMaxDamage() == 765,
             "iron promotion stats mismatch: dmg=" + PistolProgression.coreDamage(pistol)
                 + ", reload=" + PistolProgression.reloadTicks(pistol) + ", maxDmg=" + pistol.getMaxDamage());
@@ -233,7 +233,7 @@ public final class FlintlockTiersAndUpgradesGameTests {
         menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.NETHERITE_INGOT, 1));
         pistol = takeResult(h, menu, bench.p);
         h.assertTrue(PistolProgression.coreItem(pistol) == Items.NETHERITE_INGOT && PistolProgression.tier(pistol) == 3
-                && PistolProgression.coreDamage(pistol) == 18 && PistolProgression.reloadTicks(pistol) == 28
+                && PistolProgression.coreDamage(pistol) == 18 && PistolProgression.reloadTicks(pistol) == 23
                 && PistolProgression.treatmentCapacity(pistol) == 8 && pistol.getMaxDamage() == 3004,
             "netherite promotion stats mismatch: dmg=" + PistolProgression.coreDamage(pistol)
                 + ", reload=" + PistolProgression.reloadTicks(pistol) + ", maxDmg=" + pistol.getMaxDamage());
@@ -270,8 +270,8 @@ public final class FlintlockTiersAndUpgradesGameTests {
             pistol = takeResult(h, menu, bench.p);
         }
         h.assertTrue(PistolProgression.treatment(pistol, OmniTreatment.Treatment.HASTE) == 2
-                && PistolProgression.reloadTicks(pistol) == Math.round(50 * 0.84f),
-            "haste x2 did not shorten reload ticks from 50 to 42: got " + PistolProgression.reloadTicks(pistol));
+                && PistolProgression.reloadTicks(pistol) == Math.round(35 * 0.84f),
+            "haste x2 did not shorten reload ticks from 35 to 29: got " + PistolProgression.reloadTicks(pistol));
 
         // 3rd treatment exceeds copper capacity (2).
         menu.getSlot(ToolmakingMenu.TOOL).set(pistol);
@@ -309,8 +309,8 @@ public final class FlintlockTiersAndUpgradesGameTests {
         menu.getSlot(ToolmakingMenu.TOOL).set(pistol);
         menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(AllItems.POWDERED_OBSIDIAN.get(), 4));
         pistol = takeResult(h, menu, bench.p);
-        // Base reload without Action: (50 - 15 - 10) * 0.60 = 15 ticks; with Action: (50 - 15 - 10 - 8) * 0.60 = 10.2 -> 10 ticks.
-        h.assertTrue(PistolProgression.reloadTicks(pistol) == 15
+        // Without Action: 25 of 33 steps from 35 to 17 is 21.4, * 0.60 = 13 ticks; with Action: 17 * 0.60 = 10.2 -> 10 ticks.
+        h.assertTrue(PistolProgression.reloadTicks(pistol) == 13
                 && Math.abs(PistolProgression.damage(pistol) - 21.5f) < .001f
                 && Math.abs(PistolProgression.wearSkip(pistol) - .10f) < .001f,
             "treatment stats mismatch: reload=" + PistolProgression.reloadTicks(pistol)
@@ -393,8 +393,8 @@ public final class FlintlockTiersAndUpgradesGameTests {
             && !PistolProgression.canFire(copperPistol, FlintlockRound.BRONZE)
             && !PistolProgression.canFire(copperPistol, FlintlockRound.DIAMOND),
             "copper barrel gating incorrect");
-        h.assertTrue(new FlintlockShot(level, player, copperPistol, FlintlockRound.COPPER).damage() == 13,
-            "copper round damage did not scale -1");
+        h.assertTrue(new FlintlockShot(level, player, copperPistol, FlintlockRound.COPPER).damage() == 16,
+            "a copper round should add 2 to rank 10 copper's 14");
 
         menu.getSlot(ToolmakingMenu.TOOL).set(copperPistol);
         menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.DIAMOND, 3));
@@ -409,16 +409,16 @@ public final class FlintlockTiersAndUpgradesGameTests {
                 && PistolProgression.canFire(diamondPistol, FlintlockRound.DIAMOND)
                 && !PistolProgression.canFire(diamondPistol, FlintlockRound.NETHERITE),
             "diamond barrel gating incorrect");
-        h.assertTrue(Math.abs(new FlintlockShot(level, player, diamondPistol, FlintlockRound.DIAMOND).damage() - 22.976f) < .001f,
-            "diamond round damage mismatch: expected 22.976, got "
+        h.assertTrue(Math.abs(new FlintlockShot(level, player, diamondPistol, FlintlockRound.DIAMOND).damage() - 25.976f) < .001f,
+            "diamond round damage mismatch: expected 25.976, got "
                 + new FlintlockShot(level, player, diamondPistol, FlintlockRound.DIAMOND).damage());
 
         menu.getSlot(ToolmakingMenu.TOOL).set(diamondPistol);
         menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.NETHERITE_INGOT, 1));
         var netheritePistol = takeResult(h, menu, bench.p);
         h.assertTrue(PistolProgression.canFire(netheritePistol, FlintlockRound.NETHERITE)
-                && Math.abs(new FlintlockShot(level, player, netheritePistol, FlintlockRound.NETHERITE).damage() - 27.476f) < .001f,
-            "netherite round damage mismatch: expected 27.476");
+                && Math.abs(new FlintlockShot(level, player, netheritePistol, FlintlockRound.NETHERITE).damage() - 30.476f) < .001f,
+            "netherite round damage mismatch: expected 30.476");
         h.succeed();
     }
 
@@ -553,7 +553,7 @@ public final class FlintlockTiersAndUpgradesGameTests {
             }
         var seen = arcCandidates(h, primary, player).stream().map(e -> describe(e, primary)
             + (e == near1 ? " (n1)" : e == near2 ? " (n2)" : "")).toList();
-        float shockDmg = PistolProgression.damage(pistol);
+        float shockDmg = PistolProgression.damage(pistol) + FlintlockRound.SHOCK.bonus;
         new FlintlockShot(h.getLevel(), player, pistol, FlintlockRound.SHOCK).onHit(new EntityHitResult(primary));
         h.assertTrue(Math.abs(primary.getHealth() - (40 - shockDmg)) < .05f
                 && Math.abs(near1.getHealth() - (40 - shockDmg * .5f)) < .05f
@@ -671,8 +671,8 @@ public final class FlintlockTiersAndUpgradesGameTests {
         player.getInventory().setItem(0, new ItemStack(Items.STICK));
         player.getInventory().setItem(8, pistol);
 
-        int reload = FlintlockPistol.reloadTicks(pistol); // 50 - 10 = 40 ticks
-        h.assertTrue(reload == 40, "expected rank-10 reload 40, got " + reload);
+        int reload = FlintlockPistol.reloadTicks(pistol); // 10 of 33 steps from 35 to 17
+        h.assertTrue(reload == 30, "expected rank-10 reload 30, got " + reload);
         int[] tick = {0};
         h.onEachTick(() -> {
             int t = ++tick[0];
