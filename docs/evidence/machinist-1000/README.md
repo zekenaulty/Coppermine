@@ -57,11 +57,19 @@ Product revision `9e40c3eae9fe1b5d7bbc406ba655684ecea6d68c` on `7d18502d7ff27c94
 
 I rebuilt and staged the archive. JAR SHA-256 `84703e9c2f2d0eff72537a43250d20c9e19d3b4853f06961e8311815d83383d6`. On a fresh installation I copied only the stopped disposable pack world, omitting its deliberate `never` override to test the shipped default. No re-selection, probe or login. The inherited job at 5425→5640 advanced 41→48 cuts, 41→48 cobble, 40→47 wear, 6→7 furnace output, claimed-only furnace still unavailable. Both readings frozen. See [archive samples](archive.txt). This is a local build and upgrade check. Verification of a published build is separate.
 
-### Final courier check
+### Courier at a full drawer
 
 A returned fetch was spending 2 drive units per tick after reaching a full drawer. My first fixture filled the iron group and still admitted gold. I corrected it to fill the gold group with 256 while the 16 gold were on their way back, then verified simulated insertion refused all 16. The corrected assertion failed on `9e40c3ea`. The fix retries unloading at the dock without paying for more walking. The same return now survives a second save/load at the full drawer and 45 ticks with unchanged charge and cargo. Removing the staged 256 lets exactly 16 arrive with the source empty. The spring report shows 0 DU/t while waiting. Dock and workstation access are rechecked before the port visit.
 
 Product revision `bcb6bf82aacdafa82ba924112ed61ca40432a6de`. The same 208 selected GameTests passed including this stronger check. The local ZIP built and staged again. JAR SHA-256 `bb2d9af00ffbc6f49a728a59a945fdb292fe0173da248ed04a6cdb4b22824231`. I checked the JAR excludes all three observer classes and the GameTests. The courier change was tested in GameTests. The live archive comparisons above are on their stated earlier revisions.
+
+### Inactive step between ticking endpoints
+
+On `22abfd5b` I extended `clearingAnOrderRecallsItsAutomaticFetchWithoutTakingSupplies` to move only the next node of a real outbound path outside the ticking area. The active dock and source stayed in place. The charge dropped from 23,918 to 23,908 DU over six ticks. Stopping navigation lost the blocked node, so the next tick admitted another paid attempt.
+
+In `509697a76f6eaab58a6ea53b03478f87cf088063` the worker remembers that node until it ticks again or the destination changes. The same test held charge for all six ticks, showed 0 DU/t and accepted recall when the order was cleared. After docking and 85 more ticks, the source still had all 16 iron ingots and the drawer had none. This is a staged navigation check. The real boundary observation above is a separate Companion run.
+
+All 208 selected tests below passed through shutdown again, including 21 in the mobile batch. Registration delta zero. The rebuilt local ZIP staged successfully. JAR SHA-256 `a1ff809cccf4cf23fe95e25858ec5ff187ee37858ac3e523112067533a7bb847`, no QA observers or GameTests. The live server sessions remain pinned to the earlier revisions above.
 
 ## Family coverage and remaining presence requirements
 
