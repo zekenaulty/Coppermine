@@ -64,6 +64,23 @@ jobs:
           ./gradlew -Pcoppermine -PcopperTests runGameTestServer --console=plain 2>&1 | tee gametest-ci.log
           python scripts/check_gametest_log.py gametest-ci.log
           python scripts/production_benchmark.py report gametest-ci.log
+      - name: Restore previous main GameTest measurements
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: gametest-memory-main.json
+          key: gametest-memory-v1-${{ runner.os }}-${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+          restore-keys: gametest-memory-v1-${{ runner.os }}-
+      - name: Report GameTest memory through shutdown
+        id: memory
+        if: always()
+        continue-on-error: true
+        run: |
+          python scripts/gametest_memory.py gametest-ci.log --baseline gametest-memory-main.json
+          cat gametest-memory.md >> "$GITHUB_STEP_SUMMARY"
+          python -m unittest discover -s scripts -p gametest_memory_test.py
+          cp gametest-memory.json gametest-memory-main.json
       # Reuse the exact client resources prepared by the headless build.
       - uses: actions/setup-python@v5
         with:
@@ -90,6 +107,13 @@ jobs:
             "-PstudioPack=${packs[0]}" compileJava processResources
           staged=runs/underworks-studio-build/resources/main/data/coppermine/structure/underworks_drafts/v1
           cmp "$draft/room.nbt" "$staged/$(basename "${packs[0]}" .zip).nbt"
+      - name: Remember a successful main run for comparison
+        if: success() && steps.memory.outcome == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: gametest-memory-main.json
+          key: gametest-memory-v1-${{ runner.os }}-${{ github.sha }}
       - name: Retain verification logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -97,6 +121,8 @@ jobs:
           name: coppermine-gametest-logs
           path: |
             gametest-ci.log
+            gametest-memory.json
+            gametest-memory.md
             runs/coppermine-gametest/logs/
             runs/coppermine-gametest/crash-reports/
           if-no-files-found: warn

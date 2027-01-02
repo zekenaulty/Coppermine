@@ -4,6 +4,7 @@ import dev.zythis.coppermine.testmixin.PlayerListAccessor;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import net.minecraft.gametest.framework.GameTestInfo;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.entity.Entity;
@@ -12,10 +13,14 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 
 /** One attempt, including its deferred steps. Never infer the owner from a test name or a player's position. */
 public final class TestResources {
+    public interface Owner {
+        void copperline$endAttempt();
+    }
+
     private static final ThreadLocal<TestResources> CURRENT = new ThreadLocal<>();
     private final Deque<Runnable> cleanup = new ArrayDeque<>();
 
-    public void tick(Runnable tick, net.minecraft.gametest.framework.GameTestInfo info) {
+    public void tick(Runnable tick, GameTestInfo info) {
         var previous = CURRENT.get();
         CURRENT.set(this);
         boolean returned = false;
@@ -73,16 +78,17 @@ public final class TestResources {
         });
     }
 
-    public void close() {
-        RuntimeException failure = null;
+    private void close() {
+        Throwable failure = null;
         while (!cleanup.isEmpty()) {
             try {
                 cleanup.pop().run();
-            } catch (RuntimeException ex) {
+            } catch (RuntimeException | Error ex) {
                 if (failure == null) failure = ex;
-                else failure.addSuppressed(ex);
+                else if (failure != ex) failure.addSuppressed(ex);
             }
         }
-        if (failure != null) throw failure;
+        if (failure instanceof Error error) throw error;
+        if (failure instanceof RuntimeException problem) throw problem;
     }
 }

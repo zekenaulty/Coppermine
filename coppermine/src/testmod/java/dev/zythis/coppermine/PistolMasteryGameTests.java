@@ -188,15 +188,16 @@ public final class PistolMasteryGameTests {
             if (event.getEntity() == target) { event.setCanceled(true); target.setHealth(1); }
         };
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, cancel);
+        var releaseCancel = TestResources.listener(cancel);
         var first = source(h, player, pistol);
         try { hurt(h, player, first, target, 10); }
-        catch (Throwable failure) { NeoForge.EVENT_BUS.unregister(cancel); throw failure; }
+        catch (Throwable failure) { releaseCancel.run(); throw failure; }
         first.discard();
         h.runAfterDelay(2, () -> {
             try {
                 h.assertTrue(target.getHealth() == 1 && PistolMastery.kills(pistol, EntityType.CREEPER) == 0,
                         "a late LOWEST listener canceled death after slaying was already awarded");
-            } finally { NeoForge.EVENT_BUS.unregister(cancel); }
+            } finally { releaseCancel.run(); }
             var second = source(h, player, pistol); hurt(h, player, second, target, 10); second.discard();
             h.runAfterDelay(2, () -> {
                 h.assertTrue(target.isDeadOrDying() && PistolMastery.kills(pistol, EntityType.CREEPER) == 1,
