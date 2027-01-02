@@ -6,6 +6,11 @@ python scenarios/harness_activation.py PHASE [PHASE ...] --game-dir runs/qa-clie
             then with a wound one in the chest slot. Frames R-*. The half-second cooldown is left to EquipmentGameTests
   flight    with a wound harness on the back: engage, rise, move, change gear, descend, disengage. Frames F-*
   search    type words into the Controls search and keep a frame of the rows each one finds. Frames S-*
+  shared    bind the engage key to G through Controls, as controls saved before #535 have it, and press it: Curios opens
+            over the rotor and chat names the clash. The notice shows once a session.
+            Leaves the key on G, so run it last. Frames G-*
+  gears     hold, then tap the gear key on the harness and on a chopper, then engage again: taps count and none carry over.
+            Frames V-*. Needs the default keys
 --key is the engage key the phases press, key.keyboard.h unless given. Results go to EVIDENCE_DIR/PHASE.json.
 The harness is given by command already wound, so this doesn't cover crafting or winding one.
 """
@@ -174,10 +179,60 @@ class Run:
         self.close()
         return found
 
+    def shared(self):
+        session = self.session
+        self.controls()
+        self.type("rotor")
+        # Key rows aren't reported as widgets. Fly on/off is the third of the three rotor rows.
+        session.act("shared", "mouse", "click", "--x", 397, "--y", 100)
+        time.sleep(0.3)
+        self.press("key.keyboard.g", "shared")
+        time.sleep(0.5)
+        session.frame("G-bound")
+        self.settle()
+        self.wear()
+        time.sleep(0.6)
+        mark = session.chat_mark()
+        self.press("key.keyboard.g")
+        session.frame("G-pressed", settle=12)
+        found = {"screen": session.screen_class()}
+        self.press("key.keyboard.g")
+        session.frame("G-closed", settle=12)
+        found["chat"] = [line for line in session.chat_since(mark) if "also triggers" in line]
+        return found
+
+    def gears(self):
+        gear = "key.keyboard.v"
+        self.settle()
+        self.wear()
+        time.sleep(0.6)
+        self.press(self.key)
+        self.hold("key.keyboard.space", 1)
+        self.hold(gear, 0.2)
+        self.frame("V-harness-hold")
+        self.press(gear)
+        self.frame("V-harness-tap")
+        self.press(self.key)
+        self.settle()
+        self.wear()
+        self.do("summon coppermine:clockwork_chopper 0.5 -60 0.5",
+                "ride @s mount @e[type=coppermine:clockwork_chopper,limit=1]")
+        time.sleep(4)  # the pilot hint covers the gear message
+        self.hold(gear, 0.2)
+        self.frame("V-chopper-hold")
+        self.press(gear)
+        self.frame("V-chopper-tap")
+        self.do("ride @s dismount", "kill @e[type=coppermine:clockwork_chopper]")
+        time.sleep(1)
+        self.press(self.key)
+        self.frame("V-harness-again", settle=8)
+        self.press(self.key)
+        return {"frames": ["harness-hold", "harness-tap", "chopper-hold", "chopper-tap", "harness-again"]}
+
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("phases", nargs="+", choices=("world", "refusals", "flight", "search"))
+    parser.add_argument("phases", nargs="+", choices=("world", "refusals", "flight", "search", "gears", "shared"))
     parser.add_argument("--game-dir", required=True)
     parser.add_argument("--evidence", required=True)
     parser.add_argument("--key", default="key.keyboard.h")
