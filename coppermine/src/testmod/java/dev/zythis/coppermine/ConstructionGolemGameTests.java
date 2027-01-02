@@ -233,6 +233,20 @@ public final class ConstructionGolemGameTests {
         try { job.advance(s.owner, s.worker, s.table); }
         finally { NeoForge.EVENT_BUS.unregister(deny); }
         h.assertTrue(veto[0] && level.isEmptyBlock(at.below()) && s.count(STONE) == 1, "veto spent stock or changed terrain");
+        var away = new GolemOperator(level, s.owner.getUUID(), Copperline.data(s.owner).copy(), true);
+        boolean[] awayVeto = {false};
+        Consumer<BlockEvent.EntityPlaceEvent> protect = e -> {
+            if (e.getEntity() == away && e.getPos().equals(at.below())) {
+                awayVeto[0] = ConstructionJob.automatic(e.getBlockSnapshot());
+                e.setCanceled(true);
+            }
+        };
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, protect);
+        try { job.advance(away, s.worker, s.table); }
+        finally { NeoForge.EVENT_BUS.unregister(protect); }
+        h.assertTrue(awayVeto[0] && level.isEmptyBlock(at.below()) && s.count(STONE) == 1
+                && away.getInventory().isEmpty() && job.current(job.plot(away)),
+                "away placement lost the claim hook, assignment or single refund");
         job.advance(s.owner, s.worker, s.table);
         h.assertTrue(level.getBlockState(at.below()).is(Blocks.STONE) && level.isEmptyBlock(at) && s.count(STONE) == 0,
                 "did not place just the buried cell");

@@ -31,7 +31,8 @@ final class BuilderMotion {
     }
 
     private static boolean free(Level level, BlockPos p) {
-        return level.hasChunkAt(p) && level.getWorldBorder().isWithinBounds(p) && !level.isOutsideBuildHeight(p)
+        return level.hasChunkAt(p) && (!(level instanceof net.minecraft.server.level.ServerLevel server)
+                || GolemOperator.ticking(server, p)) && level.getWorldBorder().isWithinBounds(p) && !level.isOutsideBuildHeight(p)
                 && level.getBlockState(p).getCollisionShape(level, p).isEmpty() && level.getFluidState(p).isEmpty()
                 // A fence or wall reaches half a block into the cell above it.
                 && level.getBlockState(p.below()).getCollisionShape(level, p.below()).max(Direction.Axis.Y) <= 1;

@@ -6,6 +6,7 @@ import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
 import dev.ftb.mods.ftbchunks.api.FTBChunksProperties;
 import dev.ftb.mods.ftbchunks.api.FTBChunksTags;
 import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
+import dev.ftb.mods.ftbteams.api.FTBTeamsAPI;
 import dev.ftb.mods.ftbteams.api.property.PrivacyMode;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -63,9 +64,15 @@ final class GolemOperator extends FakePlayer {
         if (level.getBlockState(at).is(FTBChunksTags.Blocks.INTERACT_WHITELIST_TAG)) return true;
         if (claim == null) return !FTBChunksWorldConfig.noWilderness(worker);
         var data = claim.getTeamData();
-        var mode = data.getTeam().getProperty(FTBChunksProperties.BLOCK_EDIT_AND_INTERACT_MODE);
-        return mode == PrivacyMode.PUBLIC || (mode == PrivacyMode.ALLIES
-                ? data.isAlly(worker.getUUID())
-                : data.getTeam().getRankForPlayer(worker.getUUID()).isMemberOrBetter());
+        var team = data.getTeam();
+        var mode = team.getProperty(FTBChunksProperties.BLOCK_EDIT_AND_INTERACT_MODE);
+        if (mode == PrivacyMode.PUBLIC) return true;
+        var teams = FTBTeamsAPI.api();
+        if (!teams.isManagerLoaded() || teams.getManager().getServer() != level.getServer()) return false;
+        var id = worker.getUUID();
+        // A personal team can retain its owner rank after the player joins another team.
+        if (team.getRankForPlayer(id).isMemberOrBetter())
+            return teams.getManager().getTeamForPlayerID(id).filter(t -> t.getId().equals(team.getId())).isPresent();
+        return mode == PrivacyMode.ALLIES && data.isAlly(id);
     }
 }

@@ -108,6 +108,12 @@ public class MobileGolem extends PathfinderMob {
         if(isDeadOrDying()){getNavigation().stop();return true;}
         if(!GolemOperator.ticking(server, home)){getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);return true;}
         var dock=dock();if(dock==null||!dock.mobility.owns(this)){discard();return false;}
+        if (!dock.mobility.routeTicking()) {
+            getNavigation().stop();
+            setDeltaMovement(Vec3.ZERO);
+            dock.mobility.state("Keep route and destination ticking");
+            return true;
+        }
         tripTicks++;dock.mobility.step(this);
         return !isRemoved();
     }

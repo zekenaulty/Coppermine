@@ -231,14 +231,14 @@ final class ExpeditionPreview {
             return Destination.blocked("Anchor a personal Footpath lanterns plan");
         var level = viewer.serverLevel();
         var ground = Blueprints.ground(plot);
-        if (!Blueprints.sameWorld(viewer, plot) || !level.isLoaded(ground) || !viewer.blockPosition().closerThan(ground, 128))
-            return Destination.blocked("Unknown · return within 128 blocks");
-        if (!VillageCommissions.mayBuild(viewer)) return Destination.blocked("Check Survival building rights");
+        if (!Blueprints.sameWorld(viewer, plot) || !GolemOperator.ticking(level, ground))
+            return Destination.blocked("Unknown · keep the path ticking");
+        if (!GolemOperator.canBuild(viewer)) return Destination.blocked("Check Survival building rights");
         int need = 0;
         boolean others = false;
         for (var cell : Blueprints.cells(viewer, plot)) {
             var at = ground.offset(cell.offset());
-            if (!level.hasChunksAt(at.offset(-1,0,-1), at.offset(1,0,1)) || !Blueprints.access(viewer, at, true))
+            if (!GolemOperator.ticking(level, at) || !level.hasChunksAt(at.offset(-1,0,-1), at.offset(1,0,1)) || !Blueprints.access(viewer, at, true))
                 return Destination.blocked("Unknown · load path and check access");
             if (cell.matches(level, at)) continue;
             if (cell.clearance() || !level.isEmptyBlock(at)) return Destination.blocked("Clear " + at.toShortString());

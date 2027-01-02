@@ -425,7 +425,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
                 case 2 -> d.getBoolean("Paused") && building
                         ? "Pausing cancels an unpaid send. The builder can still craft with stone and pave. Brake the builder to stop it."
                         : rows[i] + ". " + d.getString("Status") + ". Short excludes paid stock.";
-                case 3 -> rows[i] + " " + d.getString("Where") + ". Stay less than 128 blocks from the plan anchor for paving. Placed blocks and inspection are separate.";
+                case 3 -> rows[i] + " " + d.getString("Where") + ". Keep the station and path ticking for paving. Placed blocks and inspection are separate.";
                 case 4 -> inTransit ? rows[i] + ". Cargo is on the courier. Only the port can show how many are there now."
                         : rows[i] + " " + d.getString("Receiver") + ". Deliver repeats while enabled and can take up to 16.";
                 default -> rows[i] + ". One batch of four plain bricks. Other workers can still take stock. Existing cargo stays with its worker.";
@@ -446,28 +446,28 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         } else if (once) {
             line(g, "No hold · recheck at pickup", 8, 151, 195, StationUi.MUTED);
         } else if (inTransit) {
-            StationUi.status(g, font, Component.literal("Stay in this dimension for delivery. Lost access can send cargo back. Repeat off · Recall at the courier."), 8, 147, 196, 4, StationUi.MUTED);
+            StationUi.status(g, font, Component.literal("Keep the whole route ticking. Lost access can send cargo back. Repeat off · Recall at the courier."), 8, 147, 196, 4, StationUi.MUTED);
         } else {
             StationUi.status(g, font, Component.literal(d.contains("Fits")
                     ? "Make room for all four. Stop Deliver before pickup to protect the path."
                     : d.getBoolean("Paving") && d.getInt("Pavers") < 4
-                    ? "Keep the path loaded and stay less than 128 blocks from the plan."
+                    ? "Keep the path ticking. Check access and power at the builder."
                     : portRead && d.getLong("AtPort") >= 4
                     ? "Check the path before resupplying. Short is for your Keep target. Work can resume as you return."
                     : d.contains("Path") ? "Check the path and receiver above. Hover for details."
                     : "For the comparison, keep Stone Bricks in stock and leave four pavers open."), 8, 147, 196, 3, StationUi.MUTED);
         }
-        String footer = waiting ? "Pickup · stay <128 blocks from plan"
+        String footer = waiting ? "Pickup · keep the route ticking"
                 : inTransit ? "Check the port after docking"
                 : portRead ? "Port stock now · arrival time unknown"
                 : "Away · unknown output, no ETA";
         line(g, footer, 8, 189, 196, StationUi.INK);
         if (x >= 6 && x < 206 && (y >= 35 && y < 65 || y >= 185 && y < 198)) {
             if (y >= 185 && waiting)
-                tripTip = "Stay less than 128 blocks from the plan anchor until you see OUTBOUND with cargo 4. Paid means production. Pickup does not guarantee arrival.";
+                tripTip = "Keep the station, route and port ticking. OUTBOUND with cargo 4 confirms pickup. Paid means production. Pickup does not guarantee arrival.";
             else if (y >= 185 && (portRead || inTransit))
                 tripTip = "Check the port before sending again. Work can resume as you return. Current stock cannot tell you when or why it changed.";
-            else tripTip = "All three trips use this same demand. Workers need loaded chunks. Building also needs you nearby. No offline production is assumed.";
+            else tripTip = "All three trips use this same demand. Workers can keep going after logout in ticking chunks. In FTB Chunks, force-load each claimed chunk on the route.";
         }
     }
 

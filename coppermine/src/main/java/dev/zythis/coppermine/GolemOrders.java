@@ -100,6 +100,12 @@ final class GolemOrders extends SavedData {
         orders.setDirty();
     }
 
+    @SubscribeEvent static void unload(net.neoforged.neoforge.event.level.LevelEvent.Unload event) {
+        if (event.getLevel() instanceof ServerLevel level && level != level.getServer().overworld()
+                && level.getServer().overworld() != null)
+            of(level.getServer()).owners.values().forEach(state -> state.actors.remove(level));
+    }
+
     @SubscribeEvent static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && !player.isFakePlayer())
             of(player.server).owners.remove(player.getUUID());

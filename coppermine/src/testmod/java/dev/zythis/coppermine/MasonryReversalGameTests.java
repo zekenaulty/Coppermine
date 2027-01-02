@@ -220,6 +220,13 @@ public final class MasonryReversalGameTests {
             trace(empty);
             if (usingOffer()) {
                 request(false);
+                if (change == Change.ONCE) {
+                    // Same ticking chunks, outside the old spherical proximity gate before
+                    // payment. The first trip still wins and the refill still paves.
+                    player.setNoGravity(true);
+                    player.setPos(player.position().add(0, 150, 0));
+                    h.assertFalse(player.blockPosition().closerThan(corner, 128), "builder still nearby");
+                }
                 if (change == Change.UNDO) h.runAfterDelay(20, () -> {
                     var before = read();
                     h.assertTrue(before.pending == 4 && before.free == 0 && before.cargo == 0, "undo timing");

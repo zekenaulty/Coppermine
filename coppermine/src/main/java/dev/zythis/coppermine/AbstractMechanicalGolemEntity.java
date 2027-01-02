@@ -548,7 +548,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     private boolean stationAreaLoaded() {
         if (level == null) return false;
         for (Direction connection : new Direction[]{facing().getOpposite(), facing()})
-            for (int dy : new int[]{0, -1, 1}) if (!level.isLoaded(worldPosition.relative(connection).offset(0, dy, 0))) return false;
+            for (int dy : new int[]{0, -1, 1}) if (!GolemOperator.ticking((net.minecraft.server.level.ServerLevel) level,
+                    worldPosition.relative(connection).offset(0, dy, 0))) return false;
         return true;
     }
 

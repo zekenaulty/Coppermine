@@ -408,14 +408,18 @@ public final class GolemMobility {
         state("Docked · winding Spring Cell");
         touch();
     }
+    boolean routeTicking() {
+        if (phase != Phase.OUTBOUND) return true;
+        if (dock instanceof ArtisanGolemEntity artisan && artisan.builder.active()) {
+            var target = artisan.builder.target();
+            return target == null || GolemOperator.ticking(level(), target);
+        }
+        return destination == null || GolemOperator.ticking(level(), destination.pos())
+                && GolemOperator.ticking(level(), destination.pos().relative(destination.face()));
+    }
+
     void step(MobileGolem worker){
         if(!owns(worker)){worker.discard();return;}
-        if (phase == Phase.OUTBOUND && destination != null && !GolemOperator.ticking(level(), destination.pos())) {
-            worker.getNavigation().stop();
-            worker.setDeltaMovement(Vec3.ZERO);
-            state("Keep route and destination ticking");
-            return;
-        }
         if(!DriveBattery.spend(fittings.getStackInSlot(0),2)){phase=Phase.STRANDED;worker.getNavigation().stop();worker.setDeltaMovement(Vec3.ZERO);state("Stranded · spring empty · fit an engine before departure");return;}
         dock.setChanged();
         if(charge()<512&&phase==Phase.OUTBOUND)returnHome("Return reserve low · returning to dock");
