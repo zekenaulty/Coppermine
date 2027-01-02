@@ -261,8 +261,9 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, List<Line> wheels, 
                     + Math.round(CompactWaterMillEntity.ratedCapacity(preset.tier)) + " SU" + cell);
                 String axis = lot != null ? line.axis(lot) + (line.reverse(lot) ? ", reverse" : ", normal")
                     : line.wheel() ? "across. Reverse facing north or east" : line.axis == Direction.Axis.X ? "across" : "along";
-                option.putString("How", (reuse ? "Free. " : stock ? "" : "Recover the old hub. ")
-                    + "Sealed. Preset before coupling. Axle " + axis + ".");
+                String supply = reuse ? "Free." : (stock ? "" : "Recover the old hub. ")
+                    + "Builder uses plain mills. Fit preset mills by hand.";
+                option.putString("How", supply + " No water. Set before coupling. Axle " + axis + ".");
                 options.add(option);
             }
             var selected = options.stream().map(CompoundTag.class::cast)

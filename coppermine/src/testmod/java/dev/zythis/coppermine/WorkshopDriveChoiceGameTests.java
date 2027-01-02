@@ -231,6 +231,8 @@ public final class WorkshopDriveChoiceGameTests {
             h.assertTrue(gardener.selectedRpm() == 128 && VillageProjects.upgrade(VillageCommissions.ledger(yard.owner),
                 yard.building).isEmpty(), "preview altered the build");
 
+            checkReadOnlyBoard(yard, preview(yard));
+
             // An empty socket can still have a live drive at the other end of the shaft.
             yard.level.removeBlock(hub, false);
         }).thenWaitUntil(() -> h.assertTrue(saw.getSpeed() == 0, "wheel still powering the saw")).thenExecute(() -> {
@@ -249,6 +251,30 @@ public final class WorkshopDriveChoiceGameTests {
             "cleared train did not recover")).thenExecute(() -> {
             h.assertTrue(preview(yard).hasUUID("Estimate"), "no new quote after the backup stopped");
         }).thenSucceed();
+    }
+
+    // A board can see a loaded shop without granting the machine's reach or the prior quote.
+    private static void checkReadOnlyBoard(SawmillStockGameTests.Yard yard, CompoundTag local) {
+        var p = yard.owner;
+        var site = CompletedBuilding.find(yard.level, yard.building);
+        var visitor = VillageBoardGameTests.viewer(yard.level, "Visitor");
+        visitor.setPos(p.position());
+        visitor.setItemInHand(InteractionHand.MAIN_HAND, p.getMainHandItem().copy());
+        yard.h.assertTrue(BuildingSession.act(visitor, startRequest(local)).isEmpty()
+            && VillageProjects.upgrade(VillageCommissions.ledger(visitor), yard.building).isEmpty(), "borrowed quote");
+
+        var board = yard.h.absolutePos(new BlockPos(3, 2, 4));
+        yard.level.setBlockAndUpdate(board, VillageBoardContent.BOARD.get().defaultBlockState());
+        p.setPos(Vec3.atBottomCenterOf(board.north()));
+        var door = new BuildingSession.Door(BuildingSession.Kind.BOARD, board,
+            yard.level.dimension().location().toString(), VillageCommissions.settlementAt(yard.level, board));
+        var view = BuildingSession.overview(p, door, site, 0, "");
+        var bill = BuildingSession.act(p, new BuildingSession.Request(BuildingSession.Action.PREVIEW,
+            view.getUUID("Session"), 5, "timber"));
+        yard.h.assertTrue(bill.getBoolean("ReadOnly") && !bill.getBoolean("FullBill") && bill.contains("Cells")
+            && !bill.hasUUID("Estimate") && !bill.contains("Drives"), "remote board offered an editable drive bill");
+        yard.h.assertTrue(BuildingSession.act(p, startRequest(local)).isEmpty()
+            && VillageProjects.upgrade(VillageCommissions.ledger(p), yard.building).isEmpty(), "old order escaped its site");
     }
 
     // Physical controls, with machinery staged. Exercise real orders, recipes, extraction and receipt.
@@ -668,6 +694,8 @@ public final class WorkshopDriveChoiceGameTests {
     private static void order(GameTestHelper h, Route route) {
         boolean print = route == Route.PRINT, refit = route == Route.REFIT;
         boolean mobile = route == Route.MOBILE;
+        var savedMotor = new ItemStack(WaterMillContent.ADVANCED_COMPACT.get());
+        savedMotor.set(MillGearing.OUTPUT_RPM.get(), 64);
         var s = new WorkshopBuilderGameTests.Site(h, "Saw" + route, 5, print || mobile ? Direction.NORTH : Direction.SOUTH, mobile);
         var p = s.player;
         var sequence = h.startSequence();
@@ -713,6 +741,9 @@ public final class WorkshopDriveChoiceGameTests {
                 s.bill.merge(Items.WATER_BUCKET, 1, Integer::sum);
             }
             s.stock();
+            // A previously returned motor carries a gear and is protected even at the requested RPM.
+            if (route == Route.UPGRADE)
+                h.assertTrue(s.drawer.depositDrawer(-1, savedMotor.copy(), false).isEmpty(), "preset did not fit");
             s.assign();
             if (refit) vetoAndResume(s);
             if (!print && !refit && !mobile) {
@@ -721,6 +752,9 @@ public final class WorkshopDriveChoiceGameTests {
             }
         }).thenWaitUntil(s::built).thenExecute(() -> {
             s.paid("selected " + route);
+            if (route == Route.UPGRADE)
+                h.assertTrue(s.drawer.physicalSupply(savedMotor) == 1
+                    && s.drawer.physicalSupplyType(savedMotor.getItem()) == 1, "spent or copied the preset motor");
             if (mobile) h.assertTrue(s.count(Items.DARK_OAK_PLANKS) == 3, "expected three surplus planks");
             h.assertTrue(s.worker.batches() == (mobile ? 2 : refit ? 0 : 1) && s.drawer.coordinator().size() == 0,
                 "wrong automatic batch count " + s.worker.batches());

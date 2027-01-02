@@ -115,6 +115,16 @@ These two Survival sessions used a disposable south-facing V hall, the drive ada
 
 The fixture changed the hub and restored it for the conflict control. It did not supply the Keep decision or the exchange. A separate cancellation control withdrew the order during the wheel break event. The first run replaced the wheel anyway. The Builder now checks the live assignment and the requested change again at the exchange. The regression requires the original wheel and the unspent motor.
 
+## A returned motor with its setting intact
+
+Reopen that hall in fresh server and client processes with Dispatch’s `bb2d7981` sources and the same drive adapter. The registered V still had both rear motors at 256, the front wheel, all 100 boards and the Building boards job ready. The Project Table held the 64 RPM Compact, one wheel and three surplus planks.
+
+Choose [one saw refit](saw-bill.png) at 64. This shows the shorter header at GUI scale 3. Assign with paper without supplying a plain motor or the geared lesson. The station asked for the missing Advanced Compact and the lesson. The returned mill stayed in the drawer with its 64 RPM component. Choosing Keep Saw while the worker waited withdrew the last change, ended the assignment and left every count unchanged.
+
+The station protects customized parts even when the saved RPM matches. On the changed client, both the [refit picker](refit-picker.png) and the [learned sheet](print-picker.png) showed the plain stock rule and the coupling direction at scale 3. Discard left three paper, three ink sacs and no order. The upgrade regression also leaves a preset Compact in the drawer alongside the paid recipe. The test checks both its exact component count and the total left after the plain motor has been made and installed.
+
+The remote control uses a board overlooking a loaded shop outside machine reach. Its preview shows site credit without an editable quote. A second player cannot start the owner’s quote. Returning to an old quote after opening the board cannot start it either.
+
 ## Temporary integration checkpoint
 
 On the shared `9f12edaf` base, combine this branch’s Java changes with Dispatch’s `db96ab5ba9deb2442d72e552d514a7d9f0484e31` sources in a disposable checkout. Apply [the drive adapter](builder-adapter.patch) only to the returned `WorkshopBuilder.java` blob `20e372e6e3490d5b2385ff826998dfff7e5667f4`. The result should be `c86fe3862599a6038dfb5bfa0312b803217376f6`. Remove the temporary patch when integrating the released Builder before review.
@@ -126,3 +136,5 @@ The wider run with the shorter drive header passed 207/207 through shutdown on N
 ```text
 workshop_drive_choices,workshop_delivery,workshop_private,workshop_upgrades,mill_upgrade,workshop_directory,workshop_builder,sawmill_,building_plaques,direct_workshops,construction_workshops,builder_manufacturing,construction_manufacturing
 ```
+
+With Dispatch’s `bb2d7981`, the 16 drive cases at `1720ed92` also passed on Easy, Expert and Extreme. Each used its own stopped disposable GameTest world, setting `world/coppermine-industrial.json` to `{"schema":1,"active":"easy","history":[]}` or the corresponding profile ID and checking the active profile on startup. The subsequent board and protected stock assertions ran on Normal, including all 16 drive and 30 Builder cases. This is limited to the selected Sawmill paths.
