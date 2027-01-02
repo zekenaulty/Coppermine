@@ -45,6 +45,20 @@ Choose **Tree Pot → Building boards** to send surplus to the street barrel. Th
 
 Power the Artisan from the left and face it toward the crew table. Keep both workers at their stations for the hall speed bonus. For example, order Birch Planks from four Birch Wood at the table while the saw handles oak. Collect the 16 crafted planks at the **crew table**. The saw still gives six planks per oak log. Avoid competing for the same stock. Set a finite craft count or choose Continuous for ongoing supply. At 64 RPM allow 1,536 SU for the Artisan. At 256 RPM it needs 6,144 SU, beyond one Advanced Compact Water Mill.
 
+### Choose the drives for V
+
+At the saw or plaque, open **Upgrades → 5 → Plan and bill → Drives**. Check each line separately. **Keep** leaves a working drive in place. Choose a different setting on the same mill to change its speed for free. **Review bill** shows what the change costs. **Island** and **Style** show different acceptable finishes. Check **All layers** before you supply the job.
+
+* **Saw.** Try the wheel first if your outlet is slow. Watch the Depot, the stripped log return and the rear barrel while a batch runs. A sealed 64 RPM mill cuts faster than the 8 RPM wheel. If boards are already waiting to leave, clear that route first. Faster cutting alone may give you no more boards.
+* **Gardener.** Keep this motor if the Tree Pot is still growing. A faster worker cannot water it or shorten its growth timer.
+* **Artisan.** A new worker starts with an Advanced Compact at 64 RPM. To run at 256 RPM, check the stress including any Spring Cell. This line needs an Advanced Heavy for that setting.
+
+Choose **Start selected** to go from IV to V. On a finished V, **Start refit** changes only the requested drives. To build another earned V, open **Blueprints** at the Schematic Table. Select **Sawmill V → Drives**, check the full bill, print and anchor the copy. A fresh sealed saw needs no wheel water. A swap in the standing hall leaves the old waterway alone.
+
+Supply plain parts or the ingredients to make them. Leave room in the drawer for the old drive. Use paper on the station’s idle Artisan once. The Builder sets the new mill and returns the old part. A returned mill with a saved setting stays in the drawer, even if the requested RPM matches. To reuse it, fit it by hand before assigning the Builder. Check the axle and direction in the guide and set the speed before coupling. If a different motor is already driving that train, disconnect it and check again. To abandon a missed swap, choose **Keep** for that working line in **Active guide**. Check the revised bill. Canceling an order leaves installed work in place.
+
+Finish any outstanding connections with the Commissioning Plans. A working IV keeps its connections and active job. Use **Active guide → Finish** at the original machine or plaque for an upgrade or refit. A new personal print registers when its checks pass.
+
 ## Find a jam
 
 Keep a level approach beside the Depot and behind the tables. Stop refilling. A stopped blade can hold one piece. Restore power and let it finish before switching. Check **Service** for the selected cut, drive, street barrel and waiting work. If the blade has stopped, check water, gears, rotation and stress. If the Depot holds the wrong cut, take it off from the side. For stripped timber waiting for its second pass, check the high barrel. For finished boards check the rear barrel, then the building drawer and its reserves. Make space and watch one piece through before refilling. No wall needs to come down.

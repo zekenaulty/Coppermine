@@ -20,6 +20,38 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 public final class WaterMillPlan {
     private WaterMillPlan() {}
 
+    // Client guide only. Matching a previous setting shows what the player requested.
+    // The station separately checks the current network, permissions and payment.
+    public record DriveHint(boolean ready, boolean change, boolean blocked, String text) {}
+
+    public static final class DriveHints {
+        private final WorkshopDriveChoices drives;
+
+        public DriveHints(CompoundTag ticket) {
+            var plan = ticket.contains(WorkshopDriveChoices.KEY) && ticket.getBoolean(MillUpgrade.KEY)
+                ? WorkshopPlan.read(ticket) : null;
+            var print = ticket.contains(WorkshopDriveChoices.KEY) && ticket.contains(WorkshopPrint.KEY)
+                ? WorkshopPrint.read(ticket) : null;
+            drives = plan != null ? plan.drives() : print != null ? print.drives() : WorkshopDriveChoices.NONE;
+        }
+
+        public boolean hasFittings() { return !drives.fits().isEmpty(); }
+
+        public DriveHint at(Level level, WorkshopLot lot, BlockPos pos) {
+            var fit = drives.at(lot, pos);
+            if (fit == null) return null;
+            if (fit.correct(level, lot)) return new DriveHint(true, false, false, "");
+            boolean change = !fit.before().isEmpty() && fit.before().equals(WorkshopDriveChoices.prior(level, pos));
+            boolean blocked = !change && (fit.settingOnly() || !level.isEmptyBlock(pos));
+            if (blocked) return new DriveHint(false, false, true,
+                "Check " + fit.line().name() + " hub · changed since order · see bill");
+            String action = !change ? "Add" : fit.settingOnly() ? "Set" : "Swap";
+            String text = action + " " + fit.line().name() + " · " + fit.preset().rpm + " RPM · axle "
+                + fit.line().axis(lot) + (fit.line().reverse(lot) ? " reverse" : " normal") + " · see bill";
+            return new DriveHint(false, change, false, text);
+        }
+    }
+
     private static final class Layout {
         static final ConstructionPlan TARGET = build(false);
         static final ConstructionPlan FLOOR = build(true);
@@ -168,6 +200,27 @@ public final class WaterMillPlan {
                 : cell.matches(level, pos)) ? "keep" : state.isAir() ? "add"
                 : swap != null && starterCrank(lot, pos, state, swap.name()) ? "swap" : "blocked");
             String need = fullBill ? cell.label(false) : cell.guide(level, pos);
+            var fit = upgrade == null ? null : upgrade.drives().at(lot, pos);
+            if (!fullBill && upgrade != null && !row.getString("State").equals("keep")) {
+                String issue = upgrade.drives().creditIssue(lot, pos);
+                if (!issue.isEmpty()) {
+                    row.putString("State", "blocked");
+                    row.putString("Need", issue);
+                    row.putString("Have", state.getBlock().getDescriptionId());
+                    report.add(row);
+                    continue;
+                }
+            }
+            if (fit != null && !fullBill) {
+                need = fit.guide(lot);
+                if (fit.swap(level, lot)) {
+                    row.putString("State", "swap");
+                    need += " Recover the old " + state.getBlock().getName().getString() + ".";
+                } else if (state.is(fit.preset().block()) && !fit.correct(level, lot)) {
+                    row.putString("State", fit.settingOnly() && fit.authorized(level, lot) ? "tune" : "blocked");
+                    need += " Set the existing mill. No new part.";
+                }
+            }
             // The survey identifies the obstruction, not what the conduit carries.
             if (kiln && cell.sample().is(Blocks.BARREL) && offset.equals(new BlockPos(-1, 1, 6))
                     && state.is(SolarThermalContent.CONDUIT.get()))

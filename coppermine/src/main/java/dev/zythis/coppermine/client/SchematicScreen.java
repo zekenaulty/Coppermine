@@ -23,7 +23,7 @@ public final class SchematicScreen extends Screen {
     private int selection, page;
     private boolean confirm, voiding, pending;
     private final boolean full;
-    private Button print, record, next, previous, more;
+    private Button print, record, next, previous, more, drives;
 
     private SchematicScreen(SurveyClient.SurveyScreen table, CompoundTag data) {
         super(Component.literal("Blueprints"));
@@ -54,6 +54,8 @@ public final class SchematicScreen extends Screen {
         top = (height - HEIGHT) / 2;
         previous = button("<", 10, 28, 24, "Previous blueprint", () -> select(-1));
         next = button(">", 278, 28, 24, "Next blueprint", () -> select(1));
+        drives = button("Drives", 190, 50, 60, "Choose a motor and gear for each working line.", () ->
+            minecraft.setScreen(new WorkshopDriveControls(this, row(), codes -> send("library", row().getString("Key") + "~" + codes))));
         more = button("More", 254, 50, 48, "Next page of materials", () -> page = (page + 1) % pages());
         record = button("Save survey", 10, 205, 105, "Link the markers and save a name at the table first.", () -> {
             if (confirm) send("archive", "");
@@ -63,7 +65,7 @@ public final class SchematicScreen extends Screen {
             }
         });
         print = addRenderableWidget(StationUi.button(Component.empty(), b -> {
-            if (!full) send("print", row().getString("Key"));
+            if (!full) send("print", row().getString("Key") + (drives.visible ? "~" + row().getString("DriveCodes") : ""));
             else if (voiding) send("void_lost", "");
             else {
                 voiding = true;
@@ -93,6 +95,8 @@ public final class SchematicScreen extends Screen {
 
     // Rebuild labels and enabled states together on resize. Navigation cannot re-enable a pending purchase.
     private void updateActions() {
+        drives.visible = !rows.isEmpty() && row().contains("Drives");
+        drives.active = drives.visible && !pending && !voiding;
         record.active = !pending && !voiding && table.state.box().isPresent() && !table.state.name().isBlank();
         boolean locked = !full && !rows.isEmpty() && !row().getString("Lock").isEmpty();
         print.active = !pending && (full || !rows.isEmpty() && !locked);
@@ -139,7 +143,7 @@ public final class SchematicScreen extends Screen {
             String label = (selection + 1) + "/" + rows.size() + (!row().getString("Lock").isEmpty() ? "  Locked"
                 : row().getBoolean("Learned") ? "  Learned" : row().getBoolean("PersonalMill") ? "  Private" : "  Survey");
             g.drawString(font, label, x + 13, y + 55, StationUi.INK, false);
-            StationUi.line(g, font, Component.literal(row().getString("Height")), x + 96, y + 55, 153, StationUi.MUTED);
+            StationUi.line(g, font, Component.literal(row().getString("Height")), x + 96, y + 55, drives.visible ? 90 : 153, StationUi.MUTED);
             StationUi.paper(g, x + 10, y + LIST - 4, 292, ROWS * STEP + 7);
             var lines = lines();
             for (int i = 0; i < ROWS && page * ROWS + i < lines.size(); i++) {
@@ -172,7 +176,8 @@ public final class SchematicScreen extends Screen {
         if (!rows.isEmpty()) {
             if (y >= 28 && y < 46 && x >= 38 && x < WIDTH - 38 && font.width(row().getString("Title")) > WIDTH - 76)
                 tip = row().getString("Title");
-            if (y >= 50 && y < 68 && x >= 96 && x < 249 && font.width(row().getString("Height")) > 153)
+            if (y >= 50 && y < 68 && x >= 96 && x < (drives.visible ? 186 : 249)
+                    && font.width(row().getString("Height")) > (drives.visible ? 90 : 153))
                 tip = row().getString("Height");
             if (y >= LIST && y < LIST + ROWS * STEP) {
                 int index = page * ROWS + (y - LIST) / STEP;

@@ -18,7 +18,12 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** One cumulative retrofit. Its only coordinate system is the registered starter's lot. */
 record WorkshopPlan(VillageBlueprint family, int stage, String branch, ConstructionPlan plan, List<Proof> proofs, boolean floorMill,
-                    WorkshopRoutes.Source routes) {
+                    WorkshopRoutes.Source routes, WorkshopDriveChoices drives) {
+    WorkshopPlan(VillageBlueprint family, int stage, String branch, ConstructionPlan plan, List<Proof> proofs,
+                 boolean floorMill, WorkshopRoutes.Source routes) {
+        this(family, stage, branch, plan, proofs, floorMill, routes, WorkshopDriveChoices.NONE);
+    }
+
     private record Key(VillageBlueprint family, int stage, String branch, boolean floorMill) {}
     private record Orientation(Key plan, Direction forward) {}
     private static final Map<Orientation, List<ConstructionPlan.Cell>> ORIENTED = new ConcurrentHashMap<>();
@@ -67,12 +72,17 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
         if (ticket.contains("LayoutVersion") && !WorkshopLot.knownLayout(family, ticket)) return null;
         int stage = ticket.getInt("Target");
         String branch = ticket.getString("Branch");
-        return stage >= 2 && valid(family, stage, branch) ? of(family, stage, branch, WorkshopLot.floorMill(ticket)) : null;
+        if (stage < 2 || !valid(family, stage, branch)) return null;
+        var base = of(family, stage, branch, WorkshopLot.floorMill(ticket));
+        var selection = WorkshopDriveChoices.read(base, ticket, false);
+        return selection == null ? null : selection.apply(base);
     }
 
     boolean originalMill() { return family == VillageBlueprint.MILL_HOUSE && stage == 2; }
 
     List<ConstructionPlan.Cell> oriented(WorkshopLot lot) {
+        // Selected hubs belong only to this ticket. Never store them in the shared tier cache.
+        if (!drives.fits().isEmpty()) return plan.oriented(lot.forward());
         var key = new Orientation(new Key(family, stage, branch, floorMill), lot.forward());
         return ORIENTED.computeIfAbsent(key, k -> plan.oriented(k.forward));
     }
@@ -83,6 +93,8 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
 
     String issue(ServerLevel level, WorkshopLot lot) {
         if (floorMill != lot.floorMill() || level.dimensionType().ultraWarm()) return "Check the layout and dimension.";
+        var driveIssue = drives.issue(level, lot);
+        if (!driveIssue.isEmpty()) return driveIssue;
         for (var cell : oriented(lot)) {
             var pos = lot.ground().offset(cell.offset());
             if (!level.hasChunkAt(pos)) return "Load the site at " + pos.toShortString() + ".";

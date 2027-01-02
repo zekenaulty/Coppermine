@@ -26,9 +26,10 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 /** Owner-operated retrofit. No paper to lose, second reservation, block placement or commission payout. */
 public final class MillUpgrade {
     static final String KEY = "MillUpgrade";
-    public static final int FIT_PAIR = 24;
+    public static final int FIT_PAIR = 24, KEEP_DRIVE = 25;
     private static final int CANCEL = 20, FINISH = 21, ALTERNATE = 22;
-    private record Offer(UUID token, UUID building, UUID attempt, BlockPos stone, String dimension, long expires, WorkshopPlan target, int stage, BuildingSession.Door door) {
+    private record Offer(UUID token, UUID building, UUID attempt, BlockPos stone, String dimension, long expires,
+                         WorkshopPlan target, int stage, BuildingSession.Door door, WorkshopDriveChoices.Keep keep) {
         // Only workshops built around an installed pair of funnels can use them as a jig.
         boolean offersFitting() {
             return stage >= 3 && target.family() != VillageBlueprint.PRESS_HOUSE && target.family() != VillageBlueprint.MIX_HOUSE
@@ -153,8 +154,10 @@ public final class MillUpgrade {
             && ticket.hasUUID("Copy") && record.getString("Dimension").equals(ticket.getString("Dimension"))
             && ticket.contains("Ground", Tag.TAG_LONG) && lot.ground().equals(Blueprints.ground(ticket))
             && lot.forward().getName().equals(ticket.getString("Facing")) && ticket.getInt("LayoutVersion") == lot.version()
-            && target != null && target.family() == family && target.stage() == record.getInt("Stage") + 1
-            && (record.getInt("Stage") != 4 || target.branch().equals(record.getString("Branch")));
+            && target != null && target.family() == family
+            && (record.getInt("Stage") < 4 || target.branch().equals(record.getString("Branch")))
+            && (ticket.getBoolean("Refit") ? record.getInt("Stage") == 5 && WorkshopDriveChoices.supported(target)
+                && !target.drives().fits().isEmpty() : target.stage() == record.getInt("Stage") + 1);
     }
 
     private static Site resolve(ServerPlayer player, BlockPos stone, String selected, BuildingSession.Door door) {
@@ -219,6 +222,25 @@ public final class MillUpgrade {
         return visit(player, stone, branch, null, false);
     }
 
+    /** Only BuildingSession can redeem a reviewed and rechecked estimate. No choices come from Start. */
+    static CompoundTag startDrives(ServerPlayer player, CompletedBuilding building, BuildingSession.Door door,
+                                   WorkshopPlan base, WorkshopDriveChoices drives) {
+        BuildingSession.dismiss(player);
+        dismiss(player);
+        var site = resolve(player, building.machine(), base.branch(), door);
+        if (site == null || site.attempt != null || !site.id.equals(building.id()) || site.target != base
+                || !WorkshopDriveChoices.supported(base)) return new CompoundTag();
+        guide(player, site, drives.apply(base), -1);
+        return visit(player, building.machine(), base.branch(), door, false);
+    }
+
+    private static WorkshopDriveChoices.Keep keep(ServerLevel level, Site site) {
+        var target = site.target;
+        if (site.attempt == null || target.drives().fits().isEmpty()) return null;
+        var base = WorkshopPlan.of(target.family(), target.stage(), target.branch(), target.floorMill());
+        return target.drives().keep(level, site.lot, base);
+    }
+
     static CompoundTag visit(ServerPlayer player, BlockPos stone, String branch, BuildingSession.Door door, boolean start) {
         BuildingSession.dismiss(player);
         dismiss(player);
@@ -228,8 +250,15 @@ public final class MillUpgrade {
         var data = new CompoundTag();
         var target = site.target;
         var offer = new Offer(UUID.randomUUID(), site.id, site.attempt, stone.immutable(), dimension(player),
-            level.getGameTime() + 6000, target, site.record.getInt("Stage"), door);
-        boolean complete = offer.stage == 5;
+            level.getGameTime() + 6000, target, site.record.getInt("Stage"), door, keep(level, site));
+        boolean complete = offer.stage == 5 && site.attempt == null;
+        if (site.ticket.getBoolean("Refit")) data.putBoolean("Refit", true);
+        if (offer.keep != null) {
+            var fit = offer.keep.fit();
+            data.putString("KeepDrive", fit.line().name());
+            data.putString("KeepHint", "Keep the working drive at " + fit.at(site.lot).toShortString()
+                + ". Remove only this change from your bill.");
+        }
         if (complete) data.putBoolean("ReadOnly", true);
         else data.putUUID("Token", offer.token);
         OFFERS.put(player, offer);
@@ -252,6 +281,8 @@ public final class MillUpgrade {
         instructions.add(1, net.minecraft.nbt.StringTag.valueOf(WorkshopDrive.direction(level, site.lot, target)));
         String heat = WorkshopInstructions.basinHeat(level, site.lot, target.family());
         if (!heat.isEmpty()) instructions.add(2, net.minecraft.nbt.StringTag.valueOf(heat));
+        for (var fit : target.drives().fits())
+            instructions.add(1, net.minecraft.nbt.StringTag.valueOf(fit.guide(site.lot)));
         data.put("Steps", instructions);
         data.putInt("GroundY", site.lot.ground().getY());
         data.put("Cells", WaterMillPlan.survey(level, site.lot, target));
@@ -284,7 +315,9 @@ public final class MillUpgrade {
         } else if (active) {
             String problem = WorkshopCommission.check(player, site.lot, target, site.ticket);
             data.putBoolean("Ready", problem.isEmpty());
-            status = problem.isEmpty() ? "Ready. Choose Finish to record this tier. No sample batch needed." : problem;
+            status = !problem.isEmpty() ? problem : offer.stage == 5
+                ? "Ready. Finish the refit to file these settings. Your tier stays the same."
+                : "Ready. Choose Finish to record this tier. No sample batch needed.";
         } else {
             status = WorkshopGuidance.benefit(target.family(), target.stage(), target.branch())
                 + " Start upgrade, build it or assign an Artisan, then Finish.";
@@ -297,11 +330,11 @@ public final class MillUpgrade {
 
     static boolean choose(ServerPlayer player, Choice choice) {
         var offer = OFFERS.remove(player);
-        if (offer == null || !offer.token.equals(choice.token) || choice.action < -1 || choice.action > FIT_PAIR
+        if (offer == null || !offer.token.equals(choice.token) || choice.action < -1 || choice.action > KEEP_DRIVE
                 || !offer.dimension.equals(dimension(player)) || player.serverLevel().getGameTime() > offer.expires) return false;
         var site = resolve(player, offer.stone, offer.target.branch(), offer.door);
         if (site == null || site.record.getInt("Stage") != offer.stage || !site.id.equals(offer.building) || !Objects.equals(site.attempt, offer.attempt)
-                || site.target != offer.target) return false;
+                || !site.target.equals(offer.target)) return false;
         var ledger = VillageCommissions.ledger(player);
         var level = player.serverLevel();
         var target = site.target;
@@ -318,7 +351,15 @@ public final class MillUpgrade {
             Copperline.say(player, "Fitted two Precision Funnels. The installed pair stays in service.");
             return true;
         }
-        if (offer.stage == 5) return false;
+        if (offer.stage == 5 && site.attempt == null) return false;
+        if (choice.action == KEEP_DRIVE) {
+            if (offer.keep == null || !offer.keep.equals(keep(level, site)) || player.containerMenu != player.inventoryMenu)
+                return false;
+            var remaining = target.drives().retaining(offer.keep);
+            if (offer.stage == 5 && remaining.fits().isEmpty()) return cancel(player, site.ticket);
+            remaining.save(site.ticket);
+            return !visit(player, offer.stone, target.branch(), offer.door, false).isEmpty();
+        }
         if (choice.action == ALTERNATE)
             return site.alternate() && !visit(player, offer.stone, site.other(), offer.door, false).isEmpty();
         if (choice.action == CANCEL) return site.attempt != null && cancel(player, site.ticket);
@@ -330,20 +371,29 @@ public final class MillUpgrade {
                 return false;
             }
             WorkshopCommission.file(site.ticket, site.record);
-            site.record.putString("Branch", target.branch());
-            site.record.putInt("Stage", target.stage());
+            if (offer.stage != 5) {
+                site.record.putString("Branch", target.branch());
+                site.record.putInt("Stage", target.stage());
+            }
             VillageCommissions.Villages.in(level).setDirty();
             if (target.originalMill()) MillTrial.disarm(site.mill(), site.attempt);
             else WorkshopTrial.clear(level, site.lot, target, site.ticket);
             VillageProjects.remove(ledger, site.ticket);
             BuildingPlaque.update(level, CompletedBuilding.find(level, site.id));
-            Copperline.say(player, WorkshopGuidance.completion(target.family(), site.record));
+            Copperline.say(player, offer.stage == 5 ? "Drive refit complete. Your hall and its orders stay in place."
+                : WorkshopGuidance.completion(target.family(), site.record));
             return true;
         }
         // Also rejects obsolete action 23 (Test). The tallest lot has 16 layers.
         if (choice.action >= site.lot.height()) return false;
         // The new building screen can only begin via Start. Layer selection resumes an existing guide.
         if (offer.door != null && site.attempt == null && choice.action != -1) return false;
+        guide(player, site, target, choice.action);
+        return true;
+    }
+
+    private static void guide(ServerPlayer player, Site site, WorkshopPlan target, int layer) {
+        var ledger = VillageCommissions.ledger(player);
         var plan = site.attempt == null ? VillageProjects.start(ledger, KEY) : site.ticket;
         if (site.attempt == null) {
             plan.putUUID("BuildingId", site.id);
@@ -356,12 +406,13 @@ public final class MillUpgrade {
             plan.putString("Design", target.family().name());
             plan.putInt("Target", target.stage());
             plan.putString("Branch", target.branch());
+            target.drives().save(plan);
+            if (site.record.getInt("Stage") == 5) plan.putBoolean("Refit", true);
         }
         VillageProjects.select(ledger, KEY, plan);
-        plan.putInt("Layer", choice.action);
+        plan.putInt("Layer", layer);
         Copperline.say(player, target.plan().title() + " · Open Active guide on the plaque or Shift + right-click the original "
             + WorkshopGuidance.machine(target.family()) + " with your Omni-Tool.");
-        return true;
     }
 
     /** Missing blocks, denied access and other dimensions must never strand the owner's other projects. */

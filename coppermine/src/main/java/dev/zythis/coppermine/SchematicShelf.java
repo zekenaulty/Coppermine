@@ -43,7 +43,7 @@ public final class SchematicShelf {
             default -> "";
         };
         if (player.connection != null && player.connection.getConnection().channel() != null) {
-            var tag = catalog(player);
+            var tag = catalog(player, action.equals("library") || action.equals("print") ? key : "");
             tag.putLong("Table", pos.asLong());
             tag.putString("Message", message);
             PacketDistributor.sendToPlayer(player, new Catalog(tag));
@@ -120,7 +120,9 @@ public final class SchematicShelf {
         if (!VillageCommissions.mayBuild(player) || !Blueprints.access(player, table))
             return "Print in survival at an accessible table.";
         var ledger = VillageCommissions.ledger(player);
-        var drawing = WorkshopPrint.option(key);
+        var drawing = WorkshopPrint.selected(player, key);
+        if (drawing == null && key.contains("@") && key.contains("~"))
+            return "Check the drive choices and review the bill again. Paper and ink stay with you.";
         if (drawing != null) {
             String lock = drawing.lock(player);
             if (!lock.isEmpty()) return lock;
@@ -153,7 +155,10 @@ public final class SchematicShelf {
         return "Personal blueprint printed. The design stays on your shelf.";
     }
 
-    static CompoundTag catalog(ServerPlayer player) {
+    static CompoundTag catalog(ServerPlayer player) { return catalog(player, ""); }
+
+    static CompoundTag catalog(ServerPlayer player, String requested) {
+        var choice = WorkshopPrint.selected(player, requested);
         var result = new CompoundTag();
         var ledger = VillageCommissions.ledger(player);
         result.putBoolean("Full", ledger.getCompound(Blueprints.ISSUED).size()
@@ -190,7 +195,8 @@ public final class SchematicShelf {
                     for (var drawing : WorkshopPrint.OPTIONS) {
                         if (!drawing.design().equals(key)) continue;
                         if (earned == null) earned = WorkshopPrint.earned(player);
-                        rows.add(drawing.row(player, earned));
+                        var shown = choice != null && choice.key().equals(drawing.key()) ? choice : drawing;
+                        rows.add(shown.row(player, earned));
                     }
                 }
             }

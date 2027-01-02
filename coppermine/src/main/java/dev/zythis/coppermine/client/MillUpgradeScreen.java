@@ -1,5 +1,6 @@
 package dev.zythis.coppermine.client;
 
+import dev.zythis.coppermine.BuildingSession;
 import dev.zythis.coppermine.MillUpgrade;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -47,7 +48,8 @@ public final class MillUpgradeScreen extends Screen {
 
         String detail(int ground) {
             String side = x < 0 ? "Left " + -x : "Right " + x;
-            String text = mark.label + "  ·  " + side + "  ·  Depth " + z + "  ·  Y " + (ground + y)
+            String action = mark == Mark.SWAP && item.isBlank() ? "Set" : mark.label;
+            String text = action + "  ·  " + side + "  ·  Depth " + z + "  ·  Y " + (ground + y)
                 + "\nNow  " + have + "\nPlan  " + need;
             if (mark != Mark.KEEP && !item.isBlank() && !item.equalsIgnoreCase(need)) text += "\nMaterial  " + item;
             if (mark == Mark.BLOCKED) text += "\nCheck this spot. Nothing is cleared automatically.";
@@ -67,7 +69,7 @@ public final class MillUpgradeScreen extends Screen {
     private List<Map.Entry<String, Integer>> bill;
     private List<FormattedCharSequence> status;
     private int left, top, layer, page;
-    private boolean layerOnly, help, island = true;
+    private boolean layerOnly, help, island = true, tune, swap;
     private Button lower, higher, scope, tips, prev, next, palette, fitting;
 
     private MillUpgradeScreen(CompoundTag data, MillUpgradeScreen parent) {
@@ -82,7 +84,7 @@ public final class MillUpgradeScreen extends Screen {
             var mark = switch (row.getString("State")) {
                 case "keep" -> Mark.KEEP;
                 case "add" -> Mark.ADD;
-                case "swap" -> Mark.SWAP;
+                case "swap", "tune" -> Mark.SWAP;
                 default -> Mark.BLOCKED;
             };
             var key = row.getString("ItemKey");
@@ -153,6 +155,21 @@ public final class MillUpgradeScreen extends Screen {
         if (data.contains("Bench"))
             button("Clockmaker", 8, 189, 112, "View the optional Precision Mechanism line. This opens its bill and guide.", () ->
                 minecraft.setScreen(new MillUpgradeScreen(data.getCompound("Bench"), this)));
+        if (data.hasUUID("Estimate")) {
+            button("Drives", 8, 189, 112, "Compare power, speed and parts for each line.", () ->
+                minecraft.setScreen(new WorkshopDriveControls(this, data, codes -> {
+                    minecraft.setScreen(previewParent);
+                    driveRequest(BuildingSession.Action.DRIVES, codes);
+                })));
+            primary(data.getBoolean("Refit") ? "Start refit" : "Start selected", 8, 211, 112,
+                "Start a guide with the drives in this bill. Assign an Artisan or build by hand.", () -> {
+                    minecraft.setScreen(null);
+                    driveRequest(BuildingSession.Action.START_DRIVES, "");
+                }).active = data.getBoolean("CanOrder");
+        }
+        if (data.contains("KeepDrive"))
+            button("Keep " + data.getString("KeepDrive"), 8, 189, 112, data.getString("KeepHint"),
+                () -> choose(MillUpgrade.KEEP_DRIVE));
         if (data.getBoolean("ReadOnly")) {
             if (parent != null) button("Workshop", 8, 211, 82, "Return to the workshop.", () -> minecraft.setScreen(parent));
             button("Back", 250, 211, 54, "Close the upgrade guide.", this::onClose);
@@ -170,7 +187,7 @@ public final class MillUpgradeScreen extends Screen {
         button("Guide layer", 72, 211, 75, "Project just this layer.", () -> choose(layer));
         button("Cancel", 150, 211, 52, "Discard the guide. All physical work stays in place.",
             () -> choose(20)).active = active;
-        primary("Finish", 205, 211, 49, "Check the live workshop and record this tier.",
+        primary("Finish", 205, 211, 49, data.getBoolean("Refit") ? "Verify the refitted drives." : "Check the live workshop and record this tier.",
             () -> choose(21)).active = active && data.getBoolean("Ready");
         button("Back", 257, 211, 47, "Close without changing your guide.", this::onClose);
         show(layer);
@@ -219,6 +236,10 @@ public final class MillUpgradeScreen extends Screen {
             g.drawCenteredString(font, getTitle(), width / 2, y + 13, StationUi.PANEL_TEXT);
             StationUi.status(g, font, bill, x + 11, y + 31, 266, 4, StationUi.INK);
         }
+    }
+
+    private void driveRequest(BuildingSession.Action action, String codes) {
+        PacketDistributor.sendToServer(new BuildingSession.Request(action, data.getUUID("Estimate"), 0, codes));
     }
 
     private void choose(int action) {
@@ -270,10 +291,15 @@ public final class MillUpgradeScreen extends Screen {
         scope.setMessage(Component.literal(layerOnly ? "All layers" : "This layer"));
         tips.setMessage(Component.literal(help ? "Supplies" : "How to"));
         counts.clear();
+        tune = swap = false;
         var remaining = new LinkedHashMap<String, Integer>();
         for (var cell : cells) {
             if (layerOnly && cell.y != layer) continue;
             counts.merge(cell.mark, 1, Integer::sum);
+            if (cell.mark == Mark.SWAP) {
+                if (cell.item.isBlank()) tune = true;
+                else swap = true;
+            }
             if (cell.mark != Mark.KEEP && !cell.item.isBlank()) remaining.merge(island ? cell.local : cell.item, 1, Integer::sum);
         }
         bill = List.copyOf(remaining.entrySet());
@@ -334,7 +360,8 @@ public final class MillUpgradeScreen extends Screen {
             g.drawCenteredString(font, cell.mark.symbol, cx + 5, cy + 2, cell.mark.ink);
         }
         centered(g, "Front", 64, 180);
-        if (data.getString("Alternative").isBlank() && !data.contains("Bench"))
+        if (data.getString("Alternative").isBlank() && !data.contains("Bench")
+                && !data.hasUUID("Estimate") && !data.contains("KeepDrive"))
             centered(g, "Scroll for layers", 64, 193);
     }
 
@@ -345,6 +372,7 @@ public final class MillUpgradeScreen extends Screen {
         for (Mark mark : Mark.values()) {
             int n = mark.ordinal();
             String label = mark == Mark.KEEP && data.getBoolean("FullBill") ? "Clear" : mark.label;
+            if (mark == Mark.SWAP && tune) label = swap ? "Change" : "Set";
             g.drawString(font, mark.symbol + " " + label + " " + counts.getOrDefault(mark, 0),
                 x + 5 + 79 * (n % 2), top + 72 + 11 * (n / 2), mark.ink);
         }

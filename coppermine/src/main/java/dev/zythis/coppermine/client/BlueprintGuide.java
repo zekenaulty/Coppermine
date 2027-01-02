@@ -40,6 +40,7 @@ public final class BlueprintGuide {
     private record Work(ConstructionPlan.Cell cell, BlockPos pos, boolean replace, boolean blocked, boolean growing) {}
     private static CompoundTag current;
     private static ConstructionPlan plan;
+    private static WaterMillPlan.DriveHints drives;
     private static Direction facing;
     private static List<ConstructionPlan.Cell> cells;
     private static List<BlockPos> beds = List.of();
@@ -55,6 +56,7 @@ public final class BlueprintGuide {
 
     public static void receive(CompoundTag ticket) {
         current = ticket;
+        drives = new WaterMillPlan.DriveHints(ticket);
         lot = null;
         corner = null;
         facing = null;
@@ -105,6 +107,11 @@ public final class BlueprintGuide {
                     unloaded = true;
                     continue;
                 }
+                var drive = drives.at(mc.level, lot, pos);
+                if (drive != null) {
+                    if (!drive.ready()) work.add(new Work(cell, pos, drive.change(), drive.blocked(), false));
+                    continue;
+                }
                 // Inspection historically accepts paving below a missing crop. Show the usable
                 // soil instead, including on old sheets, and leave a tilled bed alone.
                 if (cell.symbol() == 'O' ? GardenStep.prepared(mc.level, pos)
@@ -129,8 +136,14 @@ public final class BlueprintGuide {
         var aimed = hit == null ? null : work.stream().filter(w -> w.pos.getX() == hit.getX() && w.pos.getZ() == hit.getZ())
             .min(java.util.Comparator.comparingInt(w -> Math.abs(w.pos.getY() - hit.getY()))).orElse(null);
         var focus = aimed == null && current.contains("PersonalMill") && work.size() == 1 ? work.getFirst() : aimed;
+        var drive = focus == null ? null : drives.at(mc.level, lot, focus.pos);
+        if (drive != null && !drive.ready()) {
+            hint = "Y " + focus.pos.getY() + "   " + drive.text();
+            return true;
+        }
         String legend = upgrade ? "Blue · add    Gold · swap crank    Red · check"
             : "Blue · add    Gold · replace    Red · clear";
+        if (drives.hasFittings()) legend = "Blue · add    Gold · change    Red · check";
         if (!beds.isEmpty() && hit != null && (focus == null || GardenStep.isBed(focus.cell.symbol()))) {
             for (var bed : beds) {
                 var soil = corner.offset(bed);
