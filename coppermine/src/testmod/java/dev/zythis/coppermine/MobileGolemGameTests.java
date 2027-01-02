@@ -87,10 +87,27 @@ public final class MobileGolemGameTests {
     @GameTest(batch="mobile",template="test_room",timeoutTicks=700)
     public static void saveReloadKeepsTheSameWalkingTripAndCargo(GameTestHelper h){
         var s=scene(h);var g=s.worker();s.barrel().setItem(0,new ItemStack(Items.GOLD_INGOT,16));g.mobility.sample(new ItemStack(Items.GOLD_INGOT));g.mobility.configure(s.owner());
+        int[] stopped = {0};
         h.startSequence().thenWaitUntil(()->h.assertTrue(g.mobility.phase()==GolemMobility.Phase.RETURNING&&!g.mobility.cargo().isEmpty(),"wait for collected cargo"))
             .thenExecute(()->{
                 var id=g.workerId();var saved=g.saveCustomOnly(h.getLevel().registryAccess());g.loadCustomOnly(saved,h.getLevel().registryAccess());
                 h.assertTrue(g.workerId().equals(id)&&g.mobility.cargo().getCount()==16&&g.mobility.away(),"reload lost trip or cargo");
+                // Capacity is per item. Fill the returning item's own group while the worker is out.
+                for (int i = 0; i < 4; i++) s.table().depositDrawer(-1, new ItemStack(Items.GOLD_INGOT, 64), false);
+                h.assertTrue(s.table().depositDrawer(-1, g.mobility.cargo(), true).getCount() == 16,
+                        "fixture left room for the return");
+            }).thenWaitUntil(() -> h.assertTrue(g.mobility.status().startsWith("Docked · make room"),
+                    "waiting for full drawer · " + g.mobility.status()))
+            .thenExecute(() -> {
+                stopped[0] = g.mobility.charge();
+                var regs = h.getLevel().registryAccess();
+                g.loadCustomOnly(g.saveCustomOnly(regs), regs);
+            }).thenIdle(45).thenExecute(() -> {
+                h.assertTrue(g.mobility.charge() == stopped[0] && g.mobility.cargo().getCount() == 16,
+                        "blocked return kept spending spring charge or lost its cargo");
+                for (int i = 0; i < 4; i++)
+                    h.assertTrue(s.table().tryWithdrawMatching(stack -> stack.is(Items.GOLD_INGOT), 64).getCount() == 64,
+                            "could not remove staged stock");
             }).thenWaitUntil(()->h.assertTrue(s.table().countItem(Items.GOLD_INGOT)==16&&!g.mobility.away(),"loaded trip failed to redock · "+g.mobility.status()))
             .thenExecute(()->h.assertTrue(s.barrel().getItem(0).isEmpty(),"reload repeated extraction")).thenSucceed();
     }

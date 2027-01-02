@@ -51,6 +51,7 @@ public final class GolemMobility {
     private boolean enabled;
     // Belongs to this paid trip only. Never switch on the recurring route.
     private boolean singleDelivery;
+    private boolean waitingAtDrawer;
     boolean sendingOnce() { return singleDelivery; }
     private String status="Mobility off";
     private long nextCheck;
@@ -215,7 +216,7 @@ public final class GolemMobility {
         if(!enabled && !civicTrip){state("Mobility off");return;}
         if(dock.isPausedByRedstone()){state("Redstone paused");return;}
         var table=table();
-        if(table==null||!permitted(table.getBlockPos())){state("Connect an accessible workstation");return;}
+        if(table==null||!permitted(table.getBlockPos())||!permitted(dock.getBlockPos())){state("Connect an accessible workstation");return;}
         if(!cargo.isEmpty()||!fluid.isEmpty()||!harvestCargo.isEmpty()){unload();return;}
         if(dock.dispatchPaid()){state("Finish paid work before departure");return;}
         var destinations = civicTrip ? List.of(villageOrder.port()) : ports;
@@ -425,6 +426,13 @@ public final class GolemMobility {
 
     void step(MobileGolem worker){
         if(!owns(worker)){worker.discard();return;}
+        // The trip already paid for its arrival. A full or protected drawer can take
+        // arbitrarily long to reopen. Keep the same body and load without winding it down.
+        if (waitingAtDrawer && phase == Phase.RETURNING && worker.position().distanceToSqr(home()) < .75) {
+            redock(worker);
+            return;
+        }
+        waitingAtDrawer = false;
         if(!DriveBattery.spend(fittings.getStackInSlot(0),2)){phase=Phase.STRANDED;worker.getNavigation().stop();worker.setDeltaMovement(Vec3.ZERO);state("Stranded · spring empty · fit an engine before departure");return;}
         dock.setChanged();
         if(charge()<512&&phase==Phase.OUTBOUND)returnHome("Return reserve low · returning to dock");
@@ -452,12 +460,7 @@ public final class GolemMobility {
             worker.route(approach);
         }else{
             if(worker.position().distanceToSqr(home())<.75){
-                if (cargo.isEmpty()) returnTo = null;
-                if(unload()){
-                    singleDelivery = false;
-                    phase=Phase.DOCKED;mobileId=null;trip=null;destination=null;nextCheck=level().getGameTime()+40;
-                    state("Docked · charging and ready");worker.discard();touch();
-                }else{worker.getNavigation().stop();state("Docked · make room or restore original table access");}
+                redock(worker);
                 return;
             }
             worker.route(dock.getBlockPos().relative(dock.facing()));
@@ -469,6 +472,24 @@ public final class GolemMobility {
         if(level().getGameTime()%20==0)dock.sendData();
         if(level().getGameTime()%20==0)worker.refreshEquipment(dock);
     }
+    private void redock(MobileGolem worker) {
+        if (cargo.isEmpty()) returnTo = null;
+        waitingAtDrawer = !unload();
+        if (waitingAtDrawer) {
+            worker.getNavigation().stop();
+            state("Docked · make room or restore original table access");
+            return;
+        }
+        singleDelivery = false;
+        phase = Phase.DOCKED;
+        mobileId = trip = null;
+        destination = null;
+        nextCheck = level().getGameTime() + 40;
+        state("Docked · charging and ready");
+        worker.discard();
+        touch();
+    }
+
     private boolean visiblePort(MobileGolem worker){
         var end=Vec3.atCenterOf(destination.pos()).relative(destination.face(),.49);
         var hit=level().clip(new net.minecraft.world.level.ClipContext(worker.getEyePosition(),end,
@@ -476,7 +497,9 @@ public final class GolemMobility {
         return hit.getType()==net.minecraft.world.phys.HitResult.Type.MISS||hit.getBlockPos().equals(destination.pos());
     }
     private void visit(){
-        if(destination==null||!allowed(destination.pos()))return;
+        if(destination==null||!permitted(dock.getBlockPos())||!allowed(destination.pos()))return;
+        var station = table();
+        if (station == null || !permitted(station.getBlockPos())) return;
         if (!radio.isEmpty()) {
             var world = level();
             var pos = destination.pos();
@@ -559,8 +582,9 @@ public final class GolemMobility {
         return FluidStack.EMPTY;
     }
     private boolean unload(){
+        if (cargo.isEmpty() && fluid.isEmpty() && harvestCargo.isEmpty()) return true;
         var table=table();
-        if (table != null && (!permitted(table.getBlockPos()) || !permitted(dock.getBlockPos()))) return false;
+        if (!permitted(dock.getBlockPos()) || table != null && !permitted(table.getBlockPos())) return false;
         if (!cargo.isEmpty() && table != null) {
             if (returnTo != null) {
                 if (!returnTo.pos().equals(table.getBlockPos()) || !returnTo.current(level())
@@ -596,7 +620,7 @@ public final class GolemMobility {
     boolean hasHarvest(){return !harvestCargo.isEmpty();}
     List<ItemStack> harvestOutputs(){return harvestCargo.stream().map(ItemStack::copy).toList();}
     /** Packing revokes the old walking projection. Cargo and equipment remain with this one worker item. */
-    void relocated(){singleDelivery=false;phase=Phase.DOCKED;mobileId=null;trip=null;destination=null;returnTo=null;villageOrder=null;nextCheck=0;enabled=false;status="Relocated · confirm ports before enabling";}
+    void relocated(){waitingAtDrawer=false;singleDelivery=false;phase=Phase.DOCKED;mobileId=null;trip=null;destination=null;returnTo=null;villageOrder=null;nextCheck=0;enabled=false;status="Relocated · confirm ports before enabling";}
     void write(CompoundTag tag,HolderLookup.Provider regs){
         write(tag, regs, false);
     }
@@ -605,6 +629,7 @@ public final class GolemMobility {
         var t=new CompoundTag();t.put("Fittings",fittings.serializeNBT(regs));t.putBoolean("Enabled",enabled);t.putString("Mode",mode.name());t.putString("Phase",phase.name());t.putString("Status",status);t.putString("PortDimension",portDimension);t.putLong("Started",startedAt);
         if(owner!=null)t.putUUID("Owner",owner);if(mobileId!=null)t.putUUID("Mobile",mobileId);if(trip!=null)t.putUUID("Trip",trip);
         if (singleDelivery) t.putBoolean("SingleDelivery", true);
+        if (waitingAtDrawer) t.putBoolean("WaitingAtDrawer", true);
         if (returnTo != null && !cargo.isEmpty()) t.put("ReturnTo", savePort(returnTo));
         if (villageOrder != null) {
             var order = savePort(villageOrder.port());
@@ -625,6 +650,7 @@ public final class GolemMobility {
         var t=tag.getCompound("Mobility");
         if(t.contains("Fittings"))fittings.deserializeNBT(regs,t.getCompound("Fittings"));else fittings.setSize(2);
         singleDelivery=t.getBoolean("SingleDelivery");
+        waitingAtDrawer=t.getBoolean("WaitingAtDrawer");
         enabled=t.getBoolean("Enabled");
         try{mode=Mode.valueOf(t.getString("Mode"));phase=Phase.valueOf(t.getString("Phase"));}catch(IllegalArgumentException ignored){mode=Mode.FETCH;phase=Phase.DOCKED;}
         owner=t.hasUUID("Owner")?t.getUUID("Owner"):null;mobileId=t.hasUUID("Mobile")?t.getUUID("Mobile"):null;trip=t.hasUUID("Trip")?t.getUUID("Trip"):null;status=t.getString("Status");
