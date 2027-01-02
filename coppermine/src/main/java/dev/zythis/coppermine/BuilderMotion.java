@@ -31,7 +31,8 @@ final class BuilderMotion {
     }
 
     private static boolean free(Level level, BlockPos p) {
-        return level.hasChunkAt(p) && level.getWorldBorder().isWithinBounds(p) && !level.isOutsideBuildHeight(p)
+        return level.hasChunkAt(p) && (!(level instanceof net.minecraft.server.level.ServerLevel server)
+                || GolemOperator.ticking(server, p)) && level.getWorldBorder().isWithinBounds(p) && !level.isOutsideBuildHeight(p)
                 && level.getBlockState(p).getCollisionShape(level, p).isEmpty() && level.getFluidState(p).isEmpty()
                 // A fence or wall reaches half a block into the cell above it.
                 && level.getBlockState(p.below()).getCollisionShape(level, p.below()).max(Direction.Axis.Y) <= 1;
@@ -53,6 +54,10 @@ final class BuilderMotion {
 
     private static boolean high(MobileGolem body, BlockPos goal) {
         return (body.powerBits() & 8) != 0 && goal.getY() > body.home().getY() + 1;
+    }
+
+    boolean nextStepTicking(net.minecraft.server.level.ServerLevel level, BlockPos goal) {
+        return !goal.equals(destination) || steps.isEmpty() || GolemOperator.ticking(level, steps.getFirst());
     }
 
     boolean ready(MobileGolem body, BlockPos goal) {

@@ -76,7 +76,9 @@ public final class WorksCredit {
         var be = level.getBlockEntity(event.getPos());
         if (!machine(be)) return;
         forget(be.getPersistentData());
-        if (event.getEntity() instanceof ServerPlayer player && !(player instanceof FakePlayer)) assign(be, player.getUUID());
+        if (event.getEntity() instanceof ServerPlayer player && (!(player instanceof FakePlayer)
+                || player instanceof GolemOperator && ConstructionJob.automatic(event.getBlockSnapshot())))
+            assign(be, player.getUUID());
         be.setChanged();
     }
 

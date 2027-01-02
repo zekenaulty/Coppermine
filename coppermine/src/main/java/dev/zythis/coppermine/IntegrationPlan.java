@@ -44,6 +44,9 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
         public Component description(){return Component.translatable("integration.coppermine.mastery."+key);}
         public static int earned(ServerPlayer player){
             var data=Copperline.data(player);int before=data.getInt("FabricationKnowledge"),mask=before;
+            // Construction can use the knowledge already recorded at assignment. A worksite actor
+            // must never read advancement state or unlock a plan on the absent player's behalf.
+            if (player instanceof GolemOperator) return before;
             for(var m:values())if(Copperline.has(player,m.advancement))mask|=m.bit;
             // Upgrade existing saves from real fabrication receipts, without repeating their demonstrations.
             for(var holder:player.serverLevel().getRecipeManager().getAllRecipesFor(IntegrationContent.PLANS.get())){

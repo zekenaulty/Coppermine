@@ -132,6 +132,8 @@ questRuns.each { side ->
                 if ((clientDefaults || path.startsWith('resourcepacks/')) && side != 'client') return
                 // These are initial player or server preferences. Never replace a user's generated or edited file on play runs.
                 if ((path == 'config/invtweaks-client.toml' || path == 'config/ftbchunks-client.snbt') && (side != 'client' || dest.exists())) return
+                // FTB expands its defaults in place. Preserve a server's existing choices.
+                if (path == 'config/ftbchunks-world.snbt' && dest.exists()) return
                 if (path == 'journeymap/server/6.0/journeymap.server.global.config') {
                     if (side != 'gameTestServer' && dest.exists()) return
                     dest.parentFile.mkdirs()

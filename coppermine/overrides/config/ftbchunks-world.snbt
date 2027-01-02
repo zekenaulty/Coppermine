@@ -1,0 +1,5 @@
+{
+	force_loading: {
+		force_load_mode: "always"
+	}
+}

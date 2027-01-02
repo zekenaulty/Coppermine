@@ -1,0 +1,19 @@
+// Opt in only on a disposable local development server. Never add the fixture to the pack.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def run = p.file('runs/qa-server-away1000')
+    if (gradle.startParameter.taskNames != ['runServer'] || p.findProperty('qaServer') != 'away1000'
+        || !new File(run, '.mcbotty-disposable').isFile() || run.canonicalFile != run.absoluteFile)
+        throw new GradleException('Use a fresh McBotty away1000 server')
+    def props = new Properties()
+    new File(run, 'server.properties').withInputStream { props.load(it) }
+    if (props['server-ip'] != '127.0.0.1' || props['level-type'] != 'minecraft:flat')
+        throw new GradleException('Expected loopback and flat terrain')
+    for (name in ['action','edge-action','build-action','route-action']) {
+        def f = new File(run, name)
+        if (f.exists() && !(f.text.trim() in ['', 'watch']))
+            throw new GradleException("Clear the staging instruction in ${name} before restart")
+    }
+    p.layout.buildDirectory.set(p.file('build/probe-away1000'))
+    p.sourceSets.main.java.srcDir(p.file('tools/mcbotty/fixtures/golemsaway'))
+}

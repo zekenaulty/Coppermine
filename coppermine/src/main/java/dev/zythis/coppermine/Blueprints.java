@@ -151,6 +151,7 @@ public final class Blueprints {
     static boolean access(ServerPlayer player, BlockPos pos, boolean silent) {
         var level = player.serverLevel();
         return level.hasChunkAt(pos) && !level.isOutsideBuildHeight(pos) && level.getWorldBorder().isWithinBounds(pos)
+            && GolemOperator.ownerAccess(player, level, pos)
             && (silent ? IntegrationContent.mightModify(player, pos, InteractionHand.MAIN_HAND)
                 : IntegrationContent.mayModify(player, pos, InteractionHand.MAIN_HAND));
     }
@@ -346,10 +347,11 @@ public final class Blueprints {
     }
 
     static void refresh(ServerPlayer player, CompoundTag plot) {
-        if (!plot.contains(PAPER) || !sameWorld(player, plot) || !VillageCommissions.mayBuild(player)) return;
+        if (!plot.contains(PAPER) || !sameWorld(player, plot) || !GolemOperator.canBuild(player)) return;
         var level = player.serverLevel();
         BlockPos anchor = ground(plot);
-        if (!level.hasChunkAt(anchor) || !player.blockPosition().closerThan(anchor, 128)) return;
+        if (!level.hasChunkAt(anchor) || !plot.hasUUID("ConstructionAssignment")
+                && !player.blockPosition().closerThan(anchor, 128)) return;
         var ticket = plot.getCompound(PAPER);
         var direction = facing(plot);
         var cells = cells(player, plot);
@@ -366,7 +368,7 @@ public final class Blueprints {
         if (plot.getBoolean("Built")) return;
         for (var cell : cells) {
             var pos = anchor.offset(cell.offset());
-            if (!level.getWorldBorder().isWithinBounds(pos) || !IntegrationContent.mightModify(player, pos, InteractionHand.MAIN_HAND)) return;
+            if (!access(player, pos, true)) return;
         }
         var ledger = VillageCommissions.ledger(player);
         var entry = VillageProjects.all(ledger).filter(e -> e.data() == plot).findFirst().orElse(null);
@@ -404,10 +406,12 @@ public final class Blueprints {
                 String title = family == null ? VillageSchematics.get(key).title() : family.title;
                 notice = CompletedBuilding.complete(player, plot, VillageCommissions.settlementAt(level, anchor), key, title) + "\n";
             }
+            GolemOrders.finished(player, plot, true);
             VillageProjects.remove(ledger, plot);
             plot.remove(PAPER);
             Copperline.say(player, notice + "Personal build complete.");
         } else {
+            GolemOrders.finished(player, plot, false);
             plot.putBoolean("Built", true);
             plot.putBoolean("Consumed", true);
             plot.remove("OriginalSheet");
