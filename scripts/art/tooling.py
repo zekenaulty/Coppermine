@@ -1,10 +1,5 @@
-"""Tin, bronze, rose gold, steel, Omni-Tool and Toolmaking Module art.
-
-Rebuild with python scripts/art/tooling.py. Omni-Tool presentation parts are
-authored in omni_tool.py; the head still takes its saved core material's tint.
-"""
+"""Rebuild metallurgy sprites only. The module and Omni-Tool use reviewed #994 art."""
 from project_table import Pixels
-from omni_tool import textures as omni
 
 GREY = dict(o="3a3a3a", d="6e6e6e", m="a4a4a4", l="d6d6d6", w="ffffff")
 WOOD = dict(o="3b2714", d="5e3f22", m="7e5732", l="a27a4a")
@@ -95,6 +90,4 @@ def module():
 
 
 if __name__ == "__main__":
-    omni()
     metals()
-    module()

@@ -1,0 +1,42 @@
+{
+  "textures": {
+    "particle": "coppermine:item/omni/temper_deepslate_face",
+    "inlay": "coppermine:item/omni/temper_deepslate_face",
+    "chassis": "coppermine:item/omni/chassis",
+    "hammer": "coppermine:item/omni/hammer"
+  },
+  "elements": [
+    {
+      "from": [
+        10.13,
+        10.45,
+        5.53
+      ],
+      "to": [
+        11.61,
+        12.05,
+        10.469999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#inlay",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#inlay",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

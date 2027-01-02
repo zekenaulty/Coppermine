@@ -199,6 +199,423 @@
       "64": "2fcc17465a4060212a1b4ed23f6a85decf9d07e3594a16e4afa06dacfe5af536"
     }
   },
+  "omni": {
+    "assets/coppermine/textures/item/belt_terminal.png": {
+      "16": "2abe3ce6fd7f2d2f6638cb41df78c624f605bdb609571de07e2863e31fee8ada",
+      "32": "c548710c391775ad49a36a7c284cdc953eea06f6d04fb4acd2285873fc2c5ace",
+      "64": "5514578d00081241821b8ceaca5a6d36fb40ddbc8aa6e32471cf7068894402a0"
+    },
+    "assets/coppermine/textures/item/clockwork_blade.png": {
+      "16": "3356ab3b09997df3e85e66ffd74780fd3fbbbb16cf46abf26cbfbb7b0d5ebcff",
+      "32": "8887f5cd8eb06fc95c48507db938cfbe736b2b86958a97272dc37a2c85454aa5",
+      "64": "c73e4da684ce7362ab09ec68db35dd995c5be2e433bb19e41456c83b3fb39901"
+    },
+    "assets/coppermine/textures/item/counterweight_grip.png": {
+      "16": "3c4c88ed5042b300cfc0322a1a46a259e666c647d58ae31fe3a96f527addda6f",
+      "32": "637c7e17acd3110efed660696bca5b6c2ee0b2f2b186d02ec818437862e3c7b1",
+      "64": "39c4e78087303a0cdd749e4df14ee65fb199ee5ce93fdd00e40d78e9d2e07422"
+    },
+    "assets/coppermine/textures/item/impact_head.png": {
+      "16": "5615c153f3777107bab4ff650c59192826def6e2fff456a33ddd0b0b446369a1",
+      "32": "85e0a579f11bdfdee68e63b865e0e1a85464f705aff126982d31f03c2702ef74",
+      "64": "fde6bc11fe65b07f60d4524f3f66fc3d4cc9a82c5eb1d515a32b3876d1eaf544"
+    },
+    "assets/coppermine/textures/item/omni/base_0_fixed.png": {
+      "16": "06b007558c02fecd6278938080b29c18f5aeb20076d5c520d5af756b205816a7",
+      "32": "5ee10fa8476806718276a66ada32c2d027da4c4a5ad7aed25b3fddfdc16d742a",
+      "64": "3f42b36f29fca749b336e729d654f687fd4da5f85a18453b42e3df4398483543"
+    },
+    "assets/coppermine/textures/item/omni/base_0_metal.png": {
+      "16": "73dee629ab0e5427f79870c17e0f12ebb188cd01ff49a0130d5864e41d6cbc6a",
+      "32": "5d4e6e99ce5ff3e088af8d181bfb88258cedc9d84393e2c6b981521c74294624",
+      "64": "5b1349b6fafa540d4583f579f536a2e3f8536dbc1dd58ffc02760a07e9bce298"
+    },
+    "assets/coppermine/textures/item/omni/base_1_fixed.png": {
+      "16": "f94af96b9c623060602204938fe3c772d8f1a7a9d94b5b4558004848ba3fdf55",
+      "32": "e953598afdb5e79c4f0ac5a6ee95827a6c5e67d51bee924a80bd4e8aae0e20ef",
+      "64": "d9055065798fb8e473e1ed3cf2294d113ae113feea2ecdedba323f04efc64008"
+    },
+    "assets/coppermine/textures/item/omni/base_1_metal.png": {
+      "16": "73dee629ab0e5427f79870c17e0f12ebb188cd01ff49a0130d5864e41d6cbc6a",
+      "32": "5d4e6e99ce5ff3e088af8d181bfb88258cedc9d84393e2c6b981521c74294624",
+      "64": "5b1349b6fafa540d4583f579f536a2e3f8536dbc1dd58ffc02760a07e9bce298"
+    },
+    "assets/coppermine/textures/item/omni/base_2_fixed.png": {
+      "16": "5a5aaaf3decee4bbce1fbc61a212b3501a659434460b4a9296ae56a2eda2b801",
+      "32": "94f35b7ae4b7ed9310f2d270b19db0cc96be65b72b46088db76c4bc85b267774",
+      "64": "6151fb78ea0978ee9fcea74262ebb1acf61353825cbb183788a05a32c59fa212"
+    },
+    "assets/coppermine/textures/item/omni/base_2_metal.png": {
+      "16": "73dee629ab0e5427f79870c17e0f12ebb188cd01ff49a0130d5864e41d6cbc6a",
+      "32": "5d4e6e99ce5ff3e088af8d181bfb88258cedc9d84393e2c6b981521c74294624",
+      "64": "5b1349b6fafa540d4583f579f536a2e3f8536dbc1dd58ffc02760a07e9bce298"
+    },
+    "assets/coppermine/textures/item/omni/base_3_fixed.png": {
+      "16": "d017dcce05113e009c8bf0d05cc18d9f07e398c43ef4854b8497ce115ae53f2c",
+      "32": "fa509d700e7e131d1c918c8f7b8aae3ed4a648f46fbfcf290675fb5c53d11c4d",
+      "64": "d2f8d19c56df517dff48dfdd375927c4fa36e3a22bba99b34cc00f9bd625bca6"
+    },
+    "assets/coppermine/textures/item/omni/base_3_metal.png": {
+      "16": "73dee629ab0e5427f79870c17e0f12ebb188cd01ff49a0130d5864e41d6cbc6a",
+      "32": "5d4e6e99ce5ff3e088af8d181bfb88258cedc9d84393e2c6b981521c74294624",
+      "64": "5b1349b6fafa540d4583f579f536a2e3f8536dbc1dd58ffc02760a07e9bce298"
+    },
+    "assets/coppermine/textures/item/omni/base_4_fixed.png": {
+      "16": "b5dd07b514950184296fbb9a2d1f74b4786006d73f00e1816a6bbd1a178c11fb",
+      "32": "5f39d1a59a4d9dfa56301bf5842e64c8627d2d942419923efa15451814d76e16",
+      "64": "d591d562a8f552f3061310caa769505a5cc9394d9a2120e9e7716fa79105c09d"
+    },
+    "assets/coppermine/textures/item/omni/base_4_metal.png": {
+      "16": "73dee629ab0e5427f79870c17e0f12ebb188cd01ff49a0130d5864e41d6cbc6a",
+      "32": "5d4e6e99ce5ff3e088af8d181bfb88258cedc9d84393e2c6b981521c74294624",
+      "64": "5b1349b6fafa540d4583f579f536a2e3f8536dbc1dd58ffc02760a07e9bce298"
+    },
+    "assets/coppermine/textures/item/omni/blade.png": {
+      "16": "bed572adfd9b1b040578b9dd33c937a493861aa46c5feda697f460ad061920c1",
+      "32": "d7801e6dc7d0cecc4876a3685afcb1a5cbe90eeb776127a5e0709df423f8dcd8",
+      "64": "621cd70e7bf183b479e8c3446ebce9daa83071c0acf16f1d16539afc39348b24"
+    },
+    "assets/coppermine/textures/item/omni/blade_face.png": {
+      "16": "f54628587c3197e5aa4c0ca51c649dfab819a4809e68a5fa82073f66d617bc41",
+      "32": "78f749b56f6cc59063074738b544b49a3e2c65ff1ac0d82236a3665e11f08c4c",
+      "64": "27035a417c35704120389f3d063336956e6b0fefc5d58b2e6e0e4059ce73363e"
+    },
+    "assets/coppermine/textures/item/omni/broken_fixed.png": {
+      "16": "5426c5542d02ef6ebae04284e23c8cde0bac566feebfeb2593a89237d740bf1e",
+      "32": "5d618615fbeae27ef02ac909535f9057056b40d76afdbd0cd28a579ab678bcf7",
+      "64": "48fb6f233086b7f8e3431870aaffc5550d4d0b07d383b33395e0fd948ac2aa7a"
+    },
+    "assets/coppermine/textures/item/omni/broken_metal.png": {
+      "16": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904",
+      "32": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+      "64": "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+    },
+    "assets/coppermine/textures/item/omni/chassis.png": {
+      "16": "9ff3bfb1fab92f7bbb6c716f20b97ecb537bcf310b2b5233957602d4632a8d29",
+      "32": "f8358e5ea285d514d4d46d9f6bc56e79ce42b41620d96fd5c4bfbc62a91d11de",
+      "64": "4d6c4895c3ba288319146e4f170adc96bc498fae3208e42e5565ca87ba77955f"
+    },
+    "assets/coppermine/textures/item/omni/counterweight_fixed.png": {
+      "16": "53cc3db43b46e4460bf4226d67c5ec3d8843146433b9d708e619080b87bc62ff",
+      "32": "cddab0c75d91e2b276c81b1047b6d61de0e9d8cc24d6704061904dd08d59c738",
+      "64": "c34f2c6dd9b42227cc1a66a07db724c096de462e82f6f2eb52642fecea683be0"
+    },
+    "assets/coppermine/textures/item/omni/counterweight_metal.png": {
+      "16": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904",
+      "32": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+      "64": "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+    },
+    "assets/coppermine/textures/item/omni/drive_bearing.png": {
+      "16": "0e6b5667f8e945b6ba86b63e217c1ad346c2ff4a33a8cf71eeb6116197db916d",
+      "32": "f6011f913e157906c400928a96e3e93ff1a026aa05c6830f5fb6da5db85637ad",
+      "64": "a4b9bba471e235adbf55559d1e63187b762de89a8c8dfb48e5510a11db0f1c0f"
+    },
+    "assets/coppermine/textures/item/omni/drive_bearing.png.mcmeta": {
+      "16": "03e068a5ede47b66d4621c7c375defd3fde27d8efea5a863fa0a836fe008376c",
+      "32": "03e068a5ede47b66d4621c7c375defd3fde27d8efea5a863fa0a836fe008376c",
+      "64": "03e068a5ede47b66d4621c7c375defd3fde27d8efea5a863fa0a836fe008376c"
+    },
+    "assets/coppermine/textures/item/omni/drive_fixed.png": {
+      "16": "150058a2c5dfdbba19488c05426eb15e9d69e765c80fd3f2f272eaaf1a5280b0",
+      "32": "a5671490f1b8545f0ef6dfad0f116512f276ef33a70e72b7495b684112f86dc7",
+      "64": "cbdab321022543bccd9e2e6735d35d6cfa02c07303a7c7ead823afac665e917b"
+    },
+    "assets/coppermine/textures/item/omni/drive_fixed.png.mcmeta": {
+      "16": "03e068a5ede47b66d4621c7c375defd3fde27d8efea5a863fa0a836fe008376c",
+      "32": "03e068a5ede47b66d4621c7c375defd3fde27d8efea5a863fa0a836fe008376c",
+      "64": "03e068a5ede47b66d4621c7c375defd3fde27d8efea5a863fa0a836fe008376c"
+    },
+    "assets/coppermine/textures/item/omni/drive_metal.png": {
+      "16": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904",
+      "32": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+      "64": "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+    },
+    "assets/coppermine/textures/item/omni/engineering_fixed.png": {
+      "16": "17c22ea057c03c0462775c00a6dcf8549bfbe489eeb1af2f20d3d5ec9b5972f9",
+      "32": "7eaceac9d7b13a42bdd910e138042252ddcf6f18002a34e748cc77792ea98d7a",
+      "64": "53596210ede08a888845946840872a2a89feb6e9aeebdf4cf9495851d94804a7"
+    },
+    "assets/coppermine/textures/item/omni/engineering_metal.png": {
+      "16": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904",
+      "32": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+      "64": "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+    },
+    "assets/coppermine/textures/item/omni/hammer.png": {
+      "16": "4f19bf7516230a19a1e9a38ffb86ee0d7bf9f45ad129d29a303aee1853583821",
+      "32": "62fee2899fd506a4b513e705942d73fb90c22d45af54e7e91be312d6072f940d",
+      "64": "71ba92284c5b9b9c78d682aea373e39bece80e8f7e4138c2355e0809ff2e1e5a"
+    },
+    "assets/coppermine/textures/item/omni/honed_1_fixed.png": {
+      "16": "d562c338d7decd62911a5cc84cbbe66d3624107103984c1362e06755c1c02d3a",
+      "32": "58667df66362a5c2c635a5368be991b6bdac3b14ad11a7bdbe0481cd68fb0225",
+      "64": "b9d71729bef13348be1c40de0beaa901a0427438302fc8fdd611f020ad5bf8d6"
+    },
+    "assets/coppermine/textures/item/omni/honed_1_metal.png": {
+      "16": "cc390ecbef065f9970011cd2fb2286568e80a933317a90efe96cb500e717e481",
+      "32": "dcc5ab7db0bb61595adebfa606f5096fbbc823b922e1b3930b131796b755ae84",
+      "64": "b2948a6b36a8744eee7ca663e2bb40cf2935de16b4a8acbceddbb9902a75fe3c"
+    },
+    "assets/coppermine/textures/item/omni/honed_2_fixed.png": {
+      "16": "47ceb896acf5a6a22ebd568dce8cf0e97e87191f020ecebaed214f25e9b31be8",
+      "32": "ccaaf4f611c2cf045ec32a898c4f46d4ae88f588ab83e105dde348e819c23881",
+      "64": "ec3cdc6f89ab8ea667554bb9bcc93e53758dd01bd06b3bb3d9f9d440e89c131f"
+    },
+    "assets/coppermine/textures/item/omni/honed_2_metal.png": {
+      "16": "cc390ecbef065f9970011cd2fb2286568e80a933317a90efe96cb500e717e481",
+      "32": "24c3d8bd82d41402a9dba9bb6a97fdf60bcacede061ef977e6b9b0925d660d22",
+      "64": "fc577706ea1053359fec9afb216a4062cee67a3794f5d6b949259e25a93c260c"
+    },
+    "assets/coppermine/textures/item/omni/impact_1_fixed.png": {
+      "16": "4156ff51bc10eb8353c4d3480e99a8bf63af1a09dcc9b1cf6eb12a77e17c2076",
+      "32": "94b0cd28b0e931505427ce25490449346ce60bb4a498655c09a7db2c412222d0",
+      "64": "10f18fbd02a19cabc5100a652fec25786c65399b1b02e3ce80b02ee3bb0024ed"
+    },
+    "assets/coppermine/textures/item/omni/impact_1_metal.png": {
+      "16": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904",
+      "32": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+      "64": "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+    },
+    "assets/coppermine/textures/item/omni/impact_2_fixed.png": {
+      "16": "661abb19bda3db53979e746599a459175f913d27e7cadb12dde18c1891d78e76",
+      "32": "5e718653767849ca49b68abba84cf2dddab0035c9b5ec46ccb20329ffe054c69",
+      "64": "2b23b9256dec2b4d04ff5af5ec7a53fde6d5017758487c617cc1af42499c3c56"
+    },
+    "assets/coppermine/textures/item/omni/impact_2_metal.png": {
+      "16": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904",
+      "32": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+      "64": "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+    },
+    "assets/coppermine/textures/item/omni/mode_link_fixed.png": {
+      "16": "55f921d02811c9a5c42a43b2b86760fc890c386f07dd3b3e610936ae30744dd1",
+      "32": "f3453fbb1806b0f15fb50cf32ba1075c8f70cc1493ffca5c5972880086dfc67b",
+      "64": "598f15e990e37468e90c66d08f781b59c41ec687067402684f7d3f552605ea42"
+    },
+    "assets/coppermine/textures/item/omni/mode_link_metal.png": {
+      "16": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904",
+      "32": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+      "64": "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+    },
+    "assets/coppermine/textures/item/omni/mode_path_fixed.png": {
+      "16": "f24ba75cf9f7dced86b034d25ac77bd14e10b399e7af68a80c42a1198dbdadd8",
+      "32": "0843b92526e6a76c7970c9c55386310bc29ecf2ace59c0bee6fd0c8836a01840",
+      "64": "2a4cc0449c4049c5e8b98092670560edd435d781b01d3cdc7d0333c44675addd"
+    },
+    "assets/coppermine/textures/item/omni/mode_path_metal.png": {
+      "16": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904",
+      "32": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+      "64": "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+    },
+    "assets/coppermine/textures/item/omni/mode_shear_fixed.png": {
+      "16": "017e9c0c16317be74a89447cb3c6f0f3713b4152346bc78ab08d5dbfbd345b40",
+      "32": "ec1313115660a6f261841f373daec9debef0cf2ba77e81d65b5eff4563ff4f0c",
+      "64": "16c3acbbc03224b232867fe5579dc4d354cc3947369a82799383e0a851653c8d"
+    },
+    "assets/coppermine/textures/item/omni/mode_shear_metal.png": {
+      "16": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904",
+      "32": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+      "64": "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+    },
+    "assets/coppermine/textures/item/omni/mode_strip_fixed.png": {
+      "16": "d098c5ae985503e97de9e0deb455d2e45127d42f644d57720996d1a9b1c05d83",
+      "32": "fcd6e9dbb50545272d13fd3caf7cbd13601ff1ab6c8aeaaf6ad44e7ac69631e8",
+      "64": "bac87efcb92d17cfe096394b2b225cc7d39de3f5d7740c90e87c25d96838db76"
+    },
+    "assets/coppermine/textures/item/omni/mode_strip_metal.png": {
+      "16": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904",
+      "32": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+      "64": "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+    },
+    "assets/coppermine/textures/item/omni/mode_survey_compass_fixed.png": {
+      "16": "5d26c17d778bb030474f35d43ead93a6b3120149ecd3a20aa7482b3401e367a3",
+      "32": "e5ba0da49d741eb82f56537ff7dd98ff64cf94cf179dd5abde2a844ee7d621a5",
+      "64": "f5e803d2ae17c9e168d8cff98f638d0aee4dcd07b9767cd1a95d3ad71e85bc30"
+    },
+    "assets/coppermine/textures/item/omni/mode_survey_compass_metal.png": {
+      "16": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904",
+      "32": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+      "64": "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+    },
+    "assets/coppermine/textures/item/omni/mode_survey_cord_fixed.png": {
+      "16": "f016604b6114801f7204d3b58d8cb847b5dc99153d13e7b6d716c72b15504f38",
+      "32": "c28f0e14877666835ea5368d2e5ec25e544285eaaa6291698bb3790affb3996f",
+      "64": "1574b4f998cf5b5e70883e9af0859b5c15d631b66d252c956e4c13135461dcae"
+    },
+    "assets/coppermine/textures/item/omni/mode_survey_cord_metal.png": {
+      "16": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904",
+      "32": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+      "64": "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+    },
+    "assets/coppermine/textures/item/omni/mode_till_fixed.png": {
+      "16": "c9059ddbef123c7bb0221c50e98d93e5c468d7e8c069e66bf90cee85e764ec3f",
+      "32": "d7839e6b30be55d436f1a7f6c5774dc44872098f97c241ff54e9f27742bdb34e",
+      "64": "1f0dc389122af61c11d8aa3a40aeab86ee80ae12192cbb17cd05a2c25dec7747"
+    },
+    "assets/coppermine/textures/item/omni/mode_till_metal.png": {
+      "16": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904",
+      "32": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+      "64": "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+    },
+    "assets/coppermine/textures/item/omni/mode_wrench_fixed.png": {
+      "16": "838a7214a51fa1726d8e9b476c77d40a1c24b7edbfb72f96988309fb8892831f",
+      "32": "e19abd7b10c5b55d7b5acb50844d949b17d4c58a8d1dd72e9647b7dbb2099fda",
+      "64": "2b268e48c6cfd714152d0705970432f3224aaaf5eef04a5486bbcbc58c60c147"
+    },
+    "assets/coppermine/textures/item/omni/mode_wrench_metal.png": {
+      "16": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904",
+      "32": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+      "64": "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+    },
+    "assets/coppermine/textures/item/omni/saw_fixed.png": {
+      "16": "1ab800320b1159760bd08d00f391ca5c53aa1433ef24710966a9a1ae8ffc0ce2",
+      "32": "566d725b5b6b08a576dda8feb67c58a16c767f4b86542cd87af8a598a117f879",
+      "64": "2f2da1aec0379b9c5602c04b1dbd9bad4ee99e5d7569783ad60d0d998b7d6065"
+    },
+    "assets/coppermine/textures/item/omni/saw_metal.png": {
+      "16": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904",
+      "32": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+      "64": "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+    },
+    "assets/coppermine/textures/item/omni/shearing_fixed.png": {
+      "16": "d0f1665346ee5d430fcc3c1c0c4a95f8f929d1c546c807f3adb5127cbb24a7e7",
+      "32": "50b96600195f9c149e0b9ce925351c69fd628fe4e19d6261b00fffd82112216d",
+      "64": "8c4c2e833569606fb696e1e260e7a076734025e3a5c1084d03af43a338f0dc3f"
+    },
+    "assets/coppermine/textures/item/omni/shearing_metal.png": {
+      "16": "e71a7f155d5554655a3a0c1f85dbf63a1c12d465e023420a7cacb4be88d499db",
+      "32": "ed040bf07093306ed133ccf74cf9b5fc76feb824c0a20e299db57563184c703d",
+      "64": "328b3673ac42f7f2c28ee362c35429a0d05224d363f2bac145a6c04c7d71eaf7"
+    },
+    "assets/coppermine/textures/item/omni/temper_copper.png": {
+      "16": "895fb6ac6a6b0b731a81e99be52e7329a7b1e9363a2dbfb4392c89b0326daa09",
+      "32": "1d733c496cb3253b0978afc38be54c50227c1aabe11355b5eb91071ccf61021b",
+      "64": "3fbffb00571aa420d0718e8575235bb485e4b1c4828909a741b344b35876dbf3"
+    },
+    "assets/coppermine/textures/item/omni/temper_copper_face.png": {
+      "16": "12d6ee5923273669027c36e3a4ede57a17c2ff250c1d3e1c5834ec6a5cbf0432",
+      "32": "8d29d9f155accc19c3ce11cd180e301955e0c5694da9a7e0ceafad3e4ffa879f",
+      "64": "9d3ad3201931378c31d5960656c0c95cb689ade29c74a54e7eba9f7c5ae9d796"
+    },
+    "assets/coppermine/textures/item/omni/temper_deepslate.png": {
+      "16": "32315ab33c19cef65d3819b357903e45cb3b5bd82d025e6a0a6e3f8c95b0becc",
+      "32": "070fc56082d226ef549f7232cfed48b037f1bec38b6689914cf9c54f787e901a",
+      "64": "51c5bcdcf7af6e4bcc424278441848c952afa7a08ade1d7280816a3c7487b998"
+    },
+    "assets/coppermine/textures/item/omni/temper_deepslate_face.png": {
+      "16": "83e2c2eed14cc4d0a73fd62ea1e1288728d213690c7235b05d85c5b6615a6dfc",
+      "32": "6d1caa0ccdc3e728d02de56c78c72c63a4956a9b6a577dbf1875544bfbba52f9",
+      "64": "a7f195071b9acfa0431b75734ce8badbacec26ae3c57fae454d06d7ff3ca2ed5"
+    },
+    "assets/coppermine/textures/item/omni/temper_diamond.png": {
+      "16": "05123e935dde2e073b02fdef9c0f4e51c6d282cbeca674c1a501022dc1684461",
+      "32": "03f8a5d2bc9982acd098233cb0af520cb08bada8a8ba72ec5c70465c294a8865",
+      "64": "a37916da248cba67675d27ff16d218840e244e085709b9d774e97249907528fb"
+    },
+    "assets/coppermine/textures/item/omni/temper_diamond_face.png": {
+      "16": "c99f496130f1d40b382981bc590ea5b8358063a123954b2ba7e584286855658b",
+      "32": "9fc34cc16a526735fd6abbdd8fc3b9120370c86ecf3bc320d4e308ba1b5e88f1",
+      "64": "4661871d8b3fcdad8a3595bf804145a9cacbf773247227e2414863f87cc263eb"
+    },
+    "assets/coppermine/textures/item/omni/temper_gold.png": {
+      "16": "dd511652eae768e8c35fa25a381dba60cb4fa57608368dd3becc2e4e10bf0800",
+      "32": "8dfdcfc110d1e6449c4730c1a72a92d3c853c987d51bc759ac6c70daa222c816",
+      "64": "06d4b2ad03a9bccec75bd917ee0b61a85b1c522cd0513e1b088a25f5ddef53b8"
+    },
+    "assets/coppermine/textures/item/omni/temper_gold_face.png": {
+      "16": "38b7f18e7062e95df1d31dadeb2e24de9616ab5db8a18514570ea35029ea4988",
+      "32": "92b2a0084caf876d1586a5abce5c0d2c4c22a2395ade6752fb82af5281e20d7d",
+      "64": "a16448ebeb0c06621e3c73050a0d1a35fb06d5728ba5a194f95144b861d070f7"
+    },
+    "assets/coppermine/textures/item/omni/temper_iron.png": {
+      "16": "712d10b19d9f30525c4f4aed87fc3a9572e70896805bd34ae9a727a4e4d09d47",
+      "32": "11dc517c466099a5f70a226c53051b9f8e9494dc2ebfed57b0ee3714b2fa5094",
+      "64": "3bfbdec4c31e0c168781f97013cbd78b18d944f12abdb335a23ddf4e83ded81e"
+    },
+    "assets/coppermine/textures/item/omni/temper_iron_face.png": {
+      "16": "93b968662901ba7e8101d37a516fc4f4de2e01bca731b7f755e3eb767a328da4",
+      "32": "26bdb3e3df6b89f9f904a5cdc6c0a31c067722884cb6b572fa6b425c87f6f845",
+      "64": "95ad72ad5c2b542f78109adc347b315204d37d54f6aaeddae83eb9f586093402"
+    },
+    "assets/coppermine/textures/item/omni/temper_netherite.png": {
+      "16": "9a71d29e3c596c1e8c077cb9b144e09412fddb2afcce59aedb28a751bc3aad7e",
+      "32": "02662a53701f149eabb4c867c157e7c272a6339febb0e98b1a6e190c12625cfe",
+      "64": "427d0f75fd92060950b69bffe87a396616b8d6f52f3395850784d0655927f4bb"
+    },
+    "assets/coppermine/textures/item/omni/temper_netherite_face.png": {
+      "16": "e21bfa7b1f1909a20c32b1c72335aba5c929dcfbf83ab3092277fa12f765ea54",
+      "32": "7b26be6c0246c1472a062169bb38889d50b10024c5cf23b191a50abb1cfb4071",
+      "64": "498374a8efd024fb5a8445d89609ece4ae776f6af92b0e0f36b23a87a66f64ea"
+    },
+    "assets/coppermine/textures/item/omni/temper_obsidian.png": {
+      "16": "2a38d3d77cbe27a652484f64b5c2517a1f5900325a1acbf92763602b9b64c25c",
+      "32": "2a99fcb810757c0adadd6fe2921bcdedb222b1af5b5751f507d387ea907acaa3",
+      "64": "687df8076e180a9360c2c0a9c0e35d2f100bfbe78094581f753ad1502f956f1d"
+    },
+    "assets/coppermine/textures/item/omni/temper_obsidian_face.png": {
+      "16": "61057a8c64db200aaa3b864d251a3e79f2f36c4e89b97fb2cfadca1afdc20543",
+      "32": "69e76769a3d1e7182ae6c3b6c2174f005e90d809c38e596b08aeb88a84d4dc11",
+      "64": "abad4afc07258f299a40158e4d6ad3bb59bb880c8af9beac09691b35edf0209f"
+    },
+    "assets/coppermine/textures/item/omni/temper_redstone.png": {
+      "16": "794bdeb5f512b7c14c4a5607f1b7aca16873f8e5b2caaf843c8dc88b6470f9b8",
+      "32": "b0b07dec5e7cb502962c68be7d0e3e25e081a3b03016e4d412f023167417a9e9",
+      "64": "7860dcf7a05e2f4c638d4e2c8ff6d4835e6fbfcd6c6f4f15da22947e85109ccc"
+    },
+    "assets/coppermine/textures/item/omni/temper_redstone_face.png": {
+      "16": "ac43fbbf549cc0ab414b7fa14cf9a91df54b7d2c487f06f10fb300088a1f2c3b",
+      "32": "e9ca818f2e2c1a1fd2dde138a99a5d4862671d3f74b8589de9f3660bb792e439",
+      "64": "b7acb02391cb1ad932abc6912c6ac3677bb045c93feb917b1b4489b7bd537397"
+    },
+    "assets/coppermine/textures/item/omni/tilling_fixed.png": {
+      "16": "84b33912577506bfa5a45fde5fc89b55157c3fe83f32f1015130b72e9a26c3d8",
+      "32": "80c93bc1dd6f918fc38e32f326aba98fbc35dc53116726c167138511c120de72",
+      "64": "4f9a53ed090f0b319f1f2945e6fd76c8b085404f907c07b3f9291db5b91d572f"
+    },
+    "assets/coppermine/textures/item/omni/tilling_metal.png": {
+      "16": "18ca7b0f859902253a997d5cdd524d537e20999ac89078a95956930fb6575216",
+      "32": "02953232014a3c06c33d6a9f9f426ee40c325194a407e7cb53923ef9eb841f42",
+      "64": "265e5f6efaa54cb075a64ec3e4605babd75aa8e9d491f4770e1ce3723dd96ca9"
+    },
+    "assets/coppermine/textures/item/omni/wrench_cog.png": {
+      "16": "17ca59fe254283ed26498d2d9888107d36b7e965cc65fe53f43f751ab20e0356",
+      "32": "8534b8d3cb287c2f041efbd4426e8898326df744396b056805223dc1106a6cfe",
+      "64": "1f781e575c2b3bd193592b33e11c3c227e60e15adba3f892b48ef12dd637257e"
+    },
+    "assets/coppermine/textures/item/omni/wrench_cog.png.mcmeta": {
+      "16": "c5c413f48519f09dd4a01d7b4d1ded298e90946f16c354b42c09a4feb371531e",
+      "32": "c5c413f48519f09dd4a01d7b4d1ded298e90946f16c354b42c09a4feb371531e",
+      "64": "c5c413f48519f09dd4a01d7b4d1ded298e90946f16c354b42c09a4feb371531e"
+    },
+    "assets/coppermine/textures/item/omni_maintenance_fitting.png": {
+      "16": "766f981dc839e11341ad239bd022a9d1b31edfa0b802b2123db7dc8dc0edbaba",
+      "32": "e1b3a294dc2c920848cfbbe25312f30aac2632a63190d6ab4f5508523c9012c2",
+      "64": "086781e1fe71a8c3c867d196a0383bcf7330b6546025fa371254b7316dbf6a6f"
+    },
+    "assets/coppermine/textures/item/saw_arbor.png": {
+      "16": "f971d054b57aa13619d626d322530fb839189a0c146819bbb83518310b6d0a6f",
+      "32": "9da95842ab91c4f3ec2399aabbc080abc389ba8b4d1985d30bd89278bb0d0e34",
+      "64": "c3f2fe768c044d485798d423d7115cbd2c59b855e59dc4688e6163c69a062505"
+    },
+    "assets/coppermine/textures/item/stone_hammer.png": {
+      "16": "4b35031f9e506cf0f87b97214ea2502cc91a560e210ad0d33700726219cbfcc4",
+      "32": "011161768a3cf81ea49802a36196646cdcb5588a30a87a4ec25742168f6eee41",
+      "64": "ce93d51b5271f1acac7c3a2f6ec75c122c3f192b3e7454d4520141cbfbffd7f0"
+    },
+    "assets/coppermine/textures/item/survey_cord.png": {
+      "16": "9ea4432c21f99b39507a9b96a79643523bffd61e31b46a600eb3722431a65f2f",
+      "32": "ff4146926487dcdcd64acb6a18d39c3e84a3c302506dc603e287d0c76d803bcb",
+      "64": "8c3f102aeae1cbfab7d395fd9a705083fab541a080320cc7fe659c1e086d2d68"
+    },
+    "assets/coppermine/textures/item/tool_drive_bearing.png": {
+      "16": "c3c40e3573ed2c810d1b2ca79b7b57c773bcea62a08645739904eae7b83dceac",
+      "32": "1fdc5302f0e7d52b30c93836d9b1a3064303a2a4f9cbc4f8c4e5684c256a4894",
+      "64": "39b3df87480efc9ae307b5465c06717866e7d8d1693c3f635c289fca21041620"
+    },
+    "assets/coppermine/textures/item/toolmaking_module.png": {
+      "16": "8a4c3bb7da57941f7bd4cc6fa6dbc0be893b2d08e7a3ab9ff06ebf6439db1a55",
+      "32": "f288e115e3d0a1db06d12e7ee6b5cf8130492abd516d8959f0df282c86536921",
+      "64": "5f4bb6c0b704fa1d0440b527fd06c348f4a39c21a743f1d8ee15d3e063647cda"
+    }
+  },
   "sources": {
     "masters/create/item/belt_connector.json": "4feca7a91eb655962f7446c82f4db62d080674c3f27a882373adc25f37ca1a65",
     "masters/create/item/belt_connector.png": "5e4e2d0afb9784b43b7868f97f967b16321a409dbbe105e5d5e31f63a0d0df54",
