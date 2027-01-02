@@ -84,9 +84,14 @@ final class WorkshopBuilder {
 
     private static Item drawn(ConstructionPlan.Cell cell) {
         if (source(cell)) return Items.WATER_BUCKET;
-        if (AllBlocks.GEARBOX.has(cell.sample()) && cell.sample().getValue(BlockStateProperties.AXIS).isHorizontal())
+        return placedItem(cell.sample());
+    }
+
+    /** The horizontal shaft axis needs Create's separate vertical item, even on a rotated private print. */
+    static Item placedItem(BlockState state) {
+        if (AllBlocks.GEARBOX.has(state) && state.getValue(BlockStateProperties.AXIS).isHorizontal())
             return AllItems.VERTICAL_GEARBOX.get();
-        return cell.sample().getBlock().asItem();
+        return state.getBlock().asItem();
     }
 
     // A private copy of a design keeps the water but not the learned drawing's symbols.
@@ -145,7 +150,7 @@ final class WorkshopBuilder {
     }
 
     /** Sheets or compacting is the owner's call. With a Basin on hand, ask instead of assuming the Depot. */
-    private static boolean undecided(ConstructionPlan.Cell cell, ConstructionJob job, Set<Item> stock) {
+    static boolean undecided(ConstructionPlan.Cell cell, ConstructionJob job, Set<Item> stock) {
         return cell.symbol() == 'Q' && !drawn(cell).equals(job.finish()) && stock.contains(AllBlocks.BASIN.asItem());
     }
 

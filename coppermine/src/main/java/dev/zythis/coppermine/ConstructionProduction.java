@@ -49,9 +49,9 @@ final class ConstructionProduction {
     }
 
     record Quote(Item part, long quantity, WorkshopPlanner.Step step, AbstractMechanicalGolemEntity maker,
-                 List<Ingredient> payment, String status) {
+                 List<Ingredient> payment, WorkshopCoordinator.Job order, String status) {
         static Quote waitFor(Item part, long quantity, String status) {
-            return new Quote(part, quantity, null, null, List.of(), status);
+            return new Quote(part, quantity, null, null, List.of(), null, status);
         }
     }
 
@@ -82,10 +82,11 @@ final class ConstructionProduction {
         var first = bill.needed().entrySet().iterator().next();
         var part = first.getKey();
         long count = first.getValue();
-        String need = count + " × " + name(part) + " → drawer · ";
+        String need = count + " more " + name(part) + " → drawer · ";
         var orders = book.orders(station);
-        String hold = waiting(part, pending, orders);
-        if (!hold.isEmpty()) return Quote.waitFor(part, count, need + hold);
+        var active = new Orders(book, station, crew, builder, pending, orders);
+        var order = active.forPart(part);
+        if (!order.hold.isEmpty()) return Quote.waitFor(part, count, need + order.hold);
         boolean linked = station == drawer && WorkshopSupply.connected(level, drawer);
         if (linked) {
             var missing = java.util.Collections.nCopies(Math.toIntExact(count), Ingredient.of(part));
@@ -154,6 +155,8 @@ final class ConstructionProduction {
                 return worker == null ? null : worker.fluidNeeds(p);
             }
             public boolean mayDispatch(WorkshopPlanner.Producer p) {
+                if (order.job != null && p.outputs().stream().anyMatch(o -> o.is(part))
+                        && !order.job.recipe().equals(p.id())) return false;
                 if (p.kind() == WorkshopPlanner.Kind.SMELT) {
                     for (var group : view.spendableGroups()) {
                         var raw = group.getKey();
@@ -184,9 +187,9 @@ final class ConstructionProduction {
             return Quote.waitFor(part, count, need + why);
         }
         var product = step.product().getItem();
+        var row = product == part ? order : active.forPart(product);
+        if (!row.hold.isEmpty()) return Quote.waitFor(part, count, need + row.hold);
         if (product != part) {
-            hold = waiting(product, pending, orders);
-            if (!hold.isEmpty()) return Quote.waitFor(part, count, need + hold);
             if (linked) {
                 var missing = view.missingIngredients(step.demand());
                 var source = WorkshopSupply.find(level, drawer, missing);
@@ -194,11 +197,14 @@ final class ConstructionProduction {
             }
         }
         var worker = step.kind() == WorkshopPlanner.Kind.SMELT ? builder : available.maker(step.producer());
+        if (row.job != null && (worker != builder || !row.job.recipe().equals(step.recipe())))
+            return Quote.waitFor(part, count, need + "Check recipe for order #" + row.job.orderId());
         var payment = bind(view, step.inputs());
         if (payment == null) return Quote.waitFor(part, count, need + "Recheck supplies for " + name(product));
         if (worker != builder && !partnerPayment(worker, drawer, step, bill.spare()))
             return Quote.waitFor(part, count, need + "Set aside named or committed inputs for " + name(product));
-        return new Quote(part, count, step, worker, payment, need + "Make " + name(product));
+        return new Quote(part, count, step, worker, payment, row.job, need + "Make " + name(product)
+            + (row.job == null ? "" : " for order #" + row.job.orderId()));
     }
 
     // A partner pays its own native recipe, including broad tag choices. Simulate that choice
@@ -243,14 +249,28 @@ final class ConstructionProduction {
         return List.copyOf(exact);
     }
 
-    private static String waiting(Item item, Map<Item, Long> pending, List<WorkshopCoordinator.OrderView> orders) {
-        if (pending.containsKey(item)) return "Waiting for paid " + name(item) + " · check drawer space";
-        for (var order : orders) {
-            if (!order.target().is(item) || order.keepStock() && order.stock() >= order.quantity()) continue;
-            return (order.paused() ? "Resume or remove paused " : "Check existing ") + name(item)
-                + " order #" + order.id() + " · " + order.status();
+    private record Existing(WorkshopCoordinator.Job job, String hold) {}
+
+    /** Shared dispatch skips an assigned Artisan. Only take on the exact finite craft when nobody else can. */
+    private record Orders(WorkshopCoordinator book, GolemWorkstation station, List<AbstractMechanicalGolemEntity> crew,
+                          ArtisanGolemEntity builder, Map<Item, Long> pending, List<WorkshopCoordinator.OrderView> rows) {
+        Existing forPart(Item item) {
+            if (pending.containsKey(item)) return new Existing(null, "Waiting for paid " + name(item) + " · check drawer space");
+            for (var order : rows) {
+                if (!order.target().is(item) || order.keepStock() && order.stock() >= order.quantity()) continue;
+                var job = book.standing(order.id());
+                if (job != null && job.once() && book.valid(job) && builder.getLevel() instanceof ServerLevel level
+                        && !book.canStart(station, order, crew.stream().filter(w -> w != builder).toList())) {
+                    var recipe = WorkshopPlanner.producer(level, job.recipe());
+                    if (recipe != null && recipe.kind() == WorkshopPlanner.Kind.CRAFT
+                            && book.builderWorker(station, crew, builder, recipe, job.knowledge()) == builder)
+                        return new Existing(job, "");
+                }
+                return new Existing(null, (order.paused() ? "Resume or remove paused " : "Check existing ") + name(item)
+                    + " order #" + order.id() + " · " + order.status());
+            }
+            return new Existing(null, "");
         }
-        return "";
     }
 
     private static String shortage(ServerLevel level, GolemWorkstation station, ProjectTableEntity drawer,

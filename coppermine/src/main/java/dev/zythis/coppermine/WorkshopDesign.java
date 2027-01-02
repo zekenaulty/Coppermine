@@ -155,7 +155,7 @@ final class WorkshopDesign {
     }
 
     private static String item(BlockState state) {
-        var item = state.getBlock().asItem();
+        var item = WorkshopBuilder.placedItem(state);
         return item == Items.AIR ? state.getBlock().getName().getString() : item.getDescription().getString();
     }
 

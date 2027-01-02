@@ -75,6 +75,18 @@ public final class BuilderManufacturingGameTests {
             if (upgrade) s.upgrade();
             else s.anchor();
             h.assertTrue(s.owed == (upgrade ? 11 : 177) && s.already == (upgrade ? 166 : 0), "survey " + s.owed);
+            var design = new WorkshopPrint(VillageBlueprint.SAWMILL, 5, "timber");
+            var lines = design.row(s.player, WorkshopPrint.earned(s.player)).getList("Materials", 8);
+            int total = 0;
+            for (var line : lines) total += Integer.parseInt(line.getAsString().split(" × ")[0]);
+            h.assertTrue(total == 177 && lines.toString().contains("2 × Shaft") && lines.toString().contains("2 × Cogwheel"),
+                "printed quantities " + lines);
+            if (upgrade) {
+                var survey = WaterMillPlan.survey(s.level, s.lot, s.plan);
+                var added = survey.stream().map(net.minecraft.nbt.CompoundTag.class::cast)
+                    .filter(c -> c.getString("State").equals("add") && !c.getString("Item").isEmpty()).count();
+                h.assertTrue(added == 11, "shown additions " + added);
+            }
             var raw = new LinkedHashMap<>(s.bill);
             if (upgrade) {
                 h.assertTrue(raw.remove(DARK_OAK_PLANKS) == 5, "upgrade planks");
@@ -127,5 +139,230 @@ public final class BuilderManufacturingGameTests {
                     s.barrel(5).countItem(OAK_PLANKS), s.boards(), s.level.getGameTime() - s.began);
                 s.finish();
             });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 4500)
+    public static void soleAssignedArtisanRetainsThePaidRequest(GameTestHelper h) {
+        finite(h, false);
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 4500)
+    public static void changingThePaidRowNeverCreditsItsReplacement(GameTestHelper h) {
+        finite(h, true);
+    }
+
+    private static void finite(GameTestHelper h, boolean edit) {
+        var s = new WorkshopBuilderGameTests.Site(h, edit ? "Revised" : "Finisher", VillageBlueprint.SAWMILL,
+            "timber", 5, Direction.SOUTH, false, false, new BlockPos(11, 1, 8), new BlockPos(18, 2, 10), true);
+        var level = s.level;
+        var table = s.drawer;
+        var worker = s.worker;
+        var book = table.coordinator();
+        var issuer = java.util.UUID.randomUUID();
+        var shaft = item("create:shaft");
+        var alloy = item("create:andesite_alloy");
+        var recipe = WorkshopPlanner.producersFor(level, shaft).stream().filter(p -> p.kind() == WorkshopPlanner.Kind.CRAFT
+            && p.inputs().size() == 2 && p.inputs().stream().allMatch(i -> i.test(new ItemStack(alloy)))).findFirst().orElseThrow();
+        var credit = ProductionMastery.paid(level, issuer, recipe);
+        h.assertTrue(credit != null && table.installModule(new ItemStack(CoordinatorContent.MODULE.get())), "credit and Coordinator");
+        var ledger = ProductionMastery.of(level.getServer());
+        s.anchor();
+        s.bill.remove(shaft);
+        s.stock();
+        s.put(alloy, 2);
+        s.assign();
+        var target = new ItemStack(shaft);
+        long row = book.add(level, target, recipe.id(), false, 8, 0, true, issuer);
+        var log = WorkshopPlanner.producersFor(level, DARK_OAK_PLANKS).stream()
+            .filter(p -> p.kind() == WorkshopPlanner.Kind.CRAFT).findFirst().orElseThrow();
+        long other = book.add(level, new ItemStack(DARK_OAK_PLANKS), log.id(), false, 3, 0, true, issuer);
+        h.assertTrue(row > 0 && other > 0 && book.pause(other, true) && book.pause(row, true), "fixture orders");
+        var station = (AdvancedRefineryEntity) level.getBlockEntity(table.getBlockPos());
+        var marker = net.minecraft.core.component.DataComponents.CUSTOM_NAME;
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(worker.status().contains("paused"), s.info()))
+            .thenExecute(() -> {
+                h.assertTrue(!worker.dispatchPaid() && s.count(alloy) == 2, "charged paused row");
+                book.pause(row, false);
+            }).thenWaitUntil(() -> h.assertTrue(worker.dispatchPaid(), s.info()))
+            .thenExecute(() -> {
+                var job = worker.stationJob();
+                h.assertTrue(job != null && job.orderId() == row && job.version() == 1 && issuer.equals(job.issuer())
+                    && job.recipe().equals(recipe.id()) && s.count(alloy) == 0, "lost paid request");
+                var motor = worker.getBlockPos().south();
+                level.removeBlock(motor, false);
+                worker.loadCustomOnly(worker.saveCustomOnly(level.registryAccess()), level.registryAccess());
+                h.assertTrue(worker.stationJob().orderId() == row && issuer.equals(worker.productionIssuer())
+                    && worker.stationJob().version() == 1 && worker.buildOrder() != null, "lost owner or order on load");
+                if (edit) h.assertTrue(book.edit(level, row, target, recipe.id(), false, 7, 0, true, s.player.getUUID()), "edit");
+                for (int i = 0; i < table.drawerSlots(); i++) {
+                    int slot = ProjectTableEntity.GRID + i;
+                    if (!table.drawerPreview(slot).isEmpty()) continue;
+                    var filler = new ItemStack(BOOK, 64);
+                    filler.set(marker, net.minecraft.network.chat.Component.literal("Blocked " + i));
+                    table.setItem(slot, filler);
+                }
+                h.runAfterDelay(3, () -> RollCrusherGameTests.motor(level, motor, Direction.NORTH, 256));
+            }).thenWaitUntil(() -> h.assertTrue(worker.status().contains("Output full"), s.info()))
+            .thenExecute(() -> {
+                var pending = book.standing(row);
+                h.assertTrue(pending != null && pending.quantity() == (edit ? 7 : 8) && ledger.units(credit) == 0
+                    && s.count(shaft) == 0 && station.holdsWorkerLease(worker.workerId()), "early credit");
+                h.assertTrue(table.tryWithdrawMatching(stack -> stack.is(BOOK), 64).getCount() == 64, "clear one slot");
+            }).thenWaitUntil(() -> h.assertTrue(worker.batches() == 1, s.info()))
+            .thenExecute(() -> {
+                for (int i = 0; i < table.drawerSlots(); i++) {
+                    int slot = ProjectTableEntity.GRID + i;
+                    if (table.drawerPreview(slot).is(BOOK)) table.setItem(slot, ItemStack.EMPTY);
+                }
+            }).thenWaitUntil(s::built).thenExecute(() -> {
+                var remaining = book.standing(row);
+                h.assertTrue(edit ? remaining != null && remaining.version() == 2 && remaining.quantity() == 7
+                    : remaining == null, "paid down wrong row");
+                h.assertTrue(book.size() == (edit ? 2 : 1) && book.orders(station).stream()
+                    .anyMatch(o -> o.id() == other && o.quantity() == 3 && o.paused()), "other order changed");
+                h.assertTrue(s.count(shaft) == 6 && ledger.units(credit) == 8 && worker.batches() == 1
+                    && s.count(alloy) == 0, "paid or credited twice");
+                s.finish();
+            });
+    }
+
+    private enum Interrupt { REVOKE, REPLACE, CANCEL, REFILL }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 900)
+    public static void kilnRechecksBuilderPermission(GameTestHelper h) { delayed(h, Interrupt.REVOKE); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 900)
+    public static void kilnRechecksInstallation(GameTestHelper h) { delayed(h, Interrupt.REPLACE); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 900)
+    public static void kilnRechecksCancelledAssignment(GameTestHelper h) { delayed(h, Interrupt.CANCEL); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 900)
+    public static void kilnRechecksPlayerHelp(GameTestHelper h) { delayed(h, Interrupt.REFILL); }
+
+    /** Deliberately interrupt between request and charge. A fresh assignment is needed only after cancel or replacement. */
+    private static void delayed(GameTestHelper h, Interrupt interrupt) {
+        var s = new WorkshopBuilderGameTests.Site(h, "Kiln" + interrupt, VillageBlueprint.SAWMILL, "timber",
+            5, Direction.SOUTH, false, false, new BlockPos(11, 1, 8), new BlockPos(18, 2, 10), true);
+        var plant = (AdvancedRefineryEntity) s.level.getBlockEntity(s.drawer.getBlockPos());
+        s.standing();
+        h.startSequence().thenIdle(40).thenExecute(() -> {
+            s.upgrade();
+            s.bill.remove(GLASS);
+            s.stock();
+            s.assign();
+        }).thenWaitUntil(() -> h.assertTrue(s.owed() == 1 && s.worker.status().contains("Glass"), s.info()))
+            .thenExecute(() -> {
+                s.put(SAND, 12);
+                var status = s.worker.buildOrder().advance(s.player, s.worker, plant);
+                h.assertTrue(status.contains("Waiting for the refinery kiln") && s.count(SAND) == 12, status);
+                switch (interrupt) {
+                    case REVOKE -> s.player.setGameMode(net.minecraft.world.level.GameType.ADVENTURE);
+                    case REPLACE -> plant.getPersistentData().putUUID("ConstructionStation", java.util.UUID.randomUUID());
+                    case CANCEL -> s.worker.assignConstruction(s.player);
+                    case REFILL -> s.put(GLASS, 1);
+                }
+            }).thenIdle(30).thenExecute(() -> {
+                h.assertTrue(s.count(SAND) == 12 && s.count(GLASS) == 0, interrupt + " spent against a stale drawing");
+                if (interrupt == Interrupt.REFILL) h.assertTrue(s.owed() == 0, s.info());
+                else {
+                    h.assertTrue(s.owed() == 1, "unexpected placement");
+                    if (interrupt == Interrupt.REVOKE) s.player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                    else s.assign();
+                }
+            }).thenWaitUntil(s::built).thenIdle(30).thenExecute(() -> {
+                h.assertTrue(s.count(SAND) == (interrupt == Interrupt.REFILL ? 12 : 11) && s.count(GLASS) == 0,
+                    "wrong retry count " + s.count(SAND) + " · " + s.count(GLASS));
+                s.finish();
+            });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 6000)
+    public static void rotatedPrivatePrintCountsStackCoverDoorAndWater(GameTestHelper h) {
+        var s = new WorkshopBuilderGameTests.Site(h, "JoinedBill", VillageBlueprint.MILL_HOUSE, "automatic", 3, Direction.SOUTH, false);
+        s.ornate = true;
+        s.original();
+        h.startSequence().thenWaitUntil(s::originalRuns).thenExecute(() -> {
+            s.copy();
+            s.priceOrnaments();
+            var row = SchematicShelf.catalog(s.player).getList("Rows", 10).stream().map(net.minecraft.nbt.CompoundTag.class::cast)
+                .filter(r -> r.getBoolean(WorkshopDesign.KEY)).findFirst().orElseThrow();
+            var printed = row.getList("Materials", 8).stream().map(net.minecraft.nbt.Tag::getAsString).toList();
+            int total = 0;
+            for (var entry : s.bill.entrySet()) {
+                var name = entry.getKey() == WATER_BUCKET ? "Water bucket" : entry.getKey().getDescription().getString();
+                String line = entry.getValue() + " × " + name;
+                h.assertTrue(printed.contains(line), "expected " + line + " on " + printed);
+                total += entry.getValue();
+            }
+            s.bill.put(SMOOTH_STONE_SLAB, 1);
+            s.bill.put(CANDLE, 2);
+            s.stock();
+            s.assign();
+            var job = s.worker.buildOrder();
+            var site = job.currentWorkshop(s.player, s.worker, s.drawer);
+            var required = WorkshopBuilder.parts(s.level, site, job, site.cells(), java.util.Set.of());
+            var need = WorkshopBuilder.shortages(s.player, site, job, s.drawer);
+            h.assertTrue(total == required.size() && need.size() == 2
+                && need.contains("1 × Smooth Stone Slab") && need.contains("1 × Candle"), "units " + required.size() + "/" + total + " short " + need);
+        }).thenWaitUntil(() -> h.assertTrue(s.worker.status().contains("1 more Smooth Stone Slab"), s.info()))
+            .thenExecute(() -> {
+                h.assertTrue(s.count(SMOOTH_STONE_SLAB) == 1 && s.count(CANDLE) == 2, "partial position spent");
+                s.put(SMOOTH_STONE, 3);
+            }).thenWaitUntil(() -> h.assertTrue(s.worker.status().contains("1 more Candle") && s.worker.batches() == 1, s.info()))
+            .thenExecute(() -> {
+                h.assertTrue(s.count(SMOOTH_STONE_SLAB) == 5 && s.count(SMOOTH_STONE) == 0, "batch overrun");
+                s.put(CANDLE, 1);
+            }).thenWaitUntil(s::built).thenExecute(() -> {
+                h.assertTrue(s.count(SMOOTH_STONE_SLAB) == 5 && s.worker.batches() == 1, "repeated slab request");
+                s.bill.remove(SMOOTH_STONE_SLAB);
+                s.paid("private material reconciliation");
+                s.finish();
+            });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 5000)
+    public static void privateMillGearboxAcrossX(GameTestHelper h) {
+        gearbox(h, VillageBlueprint.MILL_HOUSE, Direction.SOUTH, Direction.Axis.X);
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 5000)
+    public static void privateMillGearboxAcrossZ(GameTestHelper h) {
+        gearbox(h, VillageBlueprint.MILL_HOUSE, Direction.EAST, Direction.Axis.Z);
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 5000)
+    public static void privateWashGearboxAcrossY(GameTestHelper h) {
+        gearbox(h, VillageBlueprint.WASH_HOUSE, Direction.SOUTH, Direction.Axis.Y);
+    }
+
+    private static void gearbox(GameTestHelper h, VillageBlueprint family, Direction facing, Direction.Axis axis) {
+        var s = new WorkshopBuilderGameTests.Site(h, "Private" + axis, family, "automatic", 3, facing, false,
+            family == VillageBlueprint.MILL_HOUSE, facing == Direction.EAST ? new BlockPos(8, 1, 11) : new BlockPos(11, 1, 8),
+            new BlockPos(18, 2, 10));
+        s.original();
+        var gear = axis.isHorizontal() ? com.simibubi.create.AllItems.VERTICAL_GEARBOX.get() : item("create:gearbox");
+        String label = gear.getDescription().getString();
+        h.startSequence().thenWaitUntil(s::originalRuns).thenExecute(() -> {
+            s.copy();
+            var row = SchematicShelf.catalog(s.player).getList("Rows", 10).stream().map(net.minecraft.nbt.CompoundTag.class::cast)
+                .filter(r -> r.getBoolean(WorkshopDesign.KEY)).findFirst().orElseThrow();
+            var gears = s.drawn.stream().filter(c -> com.simibubi.create.AllBlocks.GEARBOX.has(c.sample())
+                && c.sample().getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS) == axis).toList();
+            String line = gears.size() + " × " + label;
+            h.assertTrue(!gears.isEmpty() && gears.stream().allMatch(c -> c.label(false).equals(label))
+                && row.getList("Materials", 8).stream().anyMatch(l -> l.getAsString().equals(line)), line + " on " + row);
+            h.assertTrue(s.bill.remove(gear) == gears.size(), "wrong placement cost");
+            s.stock();
+            s.assign();
+            var job = s.worker.buildOrder();
+            var need = WorkshopBuilder.shortages(s.player, job.currentWorkshop(s.player, s.worker, s.drawer), job, s.drawer);
+            h.assertTrue(need.equals(java.util.List.of(line)), "did not ask for the quoted part " + need);
+            s.put(gear, gears.size());
+            s.bill.put(gear, gears.size());
+        }).thenWaitUntil(s::built).thenExecute(() -> {
+            s.paid("private " + axis);
+            s.finish();
+        });
     }
 }

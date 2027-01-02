@@ -688,7 +688,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     }
     // The assigned Artisan is reserved from shared dispatch. Run its one paid craft here, with
     // the normal powered work, pending lease, save, delivery and learning paths below.
-    void startConstructionCraft(GolemWorkstation ws, WorkshopPlanner.Producer recipe) {
+    void startConstructionCraft(GolemWorkstation ws, WorkshopPlanner.Producer recipe, WorkshopCoordinator.Job order) {
         products.add(recipe.outputs().getFirst().copy());
         lastBatch = 1;
         committedDiscipline = GolemSkills.Discipline.CRAFTING;
@@ -696,7 +696,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         total = remaining = recipe.work();
         committed = true;
         paidFor(recipe.id());
-        beginStockCharge(ws, true);
+        beginConstructionCharge(ws, order);
         practicing(committedDiscipline);
         state = constructionCraftStatus();
         setChanged();

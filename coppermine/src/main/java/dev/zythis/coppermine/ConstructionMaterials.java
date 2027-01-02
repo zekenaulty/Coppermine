@@ -37,17 +37,14 @@ final class ConstructionMaterials {
         if (!issue.isEmpty()) return issue;
         if (scan.missing.isEmpty()) return "Check the workshop for commissioning.";
         var parts = billAt(player, ws, job, site, scan.missing, scan.missing.getFirst().offset());
-        if (scan.missing.stream().anyMatch(c -> c.symbol() == 'Q'
-                && WorkshopBuilder.options(player.serverLevel(), site.lot().ground().offset(c.offset()), c, job,
-                    java.util.Set.of(com.simibubi.create.AllBlocks.BASIN.asItem())).isEmpty())
-                && ws.drawer(player.level()).spendableGroups().stream().anyMatch(e -> e.getKey().isComponentsPatchEmpty()
-                    && e.getKey().is(com.simibubi.create.AllBlocks.BASIN.asItem())))
+        var stock = available(player, ws);
+        if (scan.missing.stream().anyMatch(c -> WorkshopBuilder.undecided(c, job, stock)))
             return "Choose Depot or Basin in your offhand. Stop and reassign with paper.";
         var quote = ConstructionProduction.next(player.serverLevel(), ws, worker, IntegrationPlan.Mastery.earned(player),
             place(player, job, site), parts);
         if (quote.part() == null) return quote.status();
-        return (quote.step() == null ? "Builder · " : "Automatic supply · ") + quote.status()
-            + ". Refill the station drawer to resume. Use paper again to stop.";
+        if (quote.step() != null) return "Automatic supply · " + quote.status() + ". Keep the station powered.";
+        return "Builder · " + quote.status() + ". Supply parts in the drawer. Work resumes automatically.";
     }
 
     /** Bind the unpaid request to this assignment. Partners and the kiln can answer on a later tick. */
@@ -65,20 +62,25 @@ final class ConstructionMaterials {
         String status = manufacture(player, worker, ws, drawing);
         if (worker.dispatchPaid()) return status;
         int more = WorkshopBuilder.shortages(player, site, job, ws.drawer(player.level())).size() - 1;
-        return "supply · " + status + " · site " + place.ground().offset(first).toShortString()
+        return "Station supply · " + status + " · site " + place.ground().offset(first).toShortString()
             + (more > 0 ? " · " + more + " more kinds short" : "");
+    }
+
+    private static java.util.Set<Item> available(ServerPlayer owner, GolemWorkstation station) {
+        var stock = new java.util.LinkedHashSet<Item>();
+        var table = station.drawer(owner.level());
+        if (table == null) return stock;
+        for (var group : table.spendableGroups())
+            if (group.getKey().isComponentsPatchEmpty()) stock.add(group.getKey().getItem());
+        for (var lease : station.activeWorkerLeases())
+            for (var item : lease.pending().keySet()) stock.add(BuiltInRegistries.ITEM.get(item));
+        return stock;
     }
 
     private static List<List<Item>> billAt(ServerPlayer owner, GolemWorkstation station, ConstructionJob job,
                                            WorkshopBuilder.Site site, List<ConstructionPlan.Cell> missing,
                                            net.minecraft.core.BlockPos first) {
-        var stock = new java.util.LinkedHashSet<Item>();
-        var table = station.drawer(owner.level());
-        if (table == null) return List.of();
-        for (var group : table.spendableGroups())
-            if (group.getKey().isComponentsPatchEmpty()) stock.add(group.getKey().getItem());
-        for (var lease : station.activeWorkerLeases())
-            for (var item : lease.pending().keySet()) stock.add(BuiltInRegistries.ITEM.get(item));
+        var stock = available(owner, station);
         var ordered = missing.stream().sorted(java.util.Comparator
             .comparing((ConstructionPlan.Cell c) -> !first.equals(c.offset()))
             .thenComparing(ConstructionPlan.Cell::offset)).toList();
@@ -110,8 +112,13 @@ final class ConstructionMaterials {
         if (step.kind() != WorkshopPlanner.Kind.CRAFT || step.producer().outputs().size() != 1)
             return request.status() + " · check processing equipment";
         var tx = GolemSupplies.reservePlain(List.of(table), request.payment());
-        if (tx == null || !tx.returnContainers() || !tx.commit()) return request.status() + " · check inputs and return space";
-        worker.startConstructionCraft(ws, step.producer());
+        if (tx == null || !tx.returnContainers()) return request.status() + " · check inputs and return space";
+        var order = request.order();
+        var book = table.coordinator();
+        if (order != null && (book.standing(order.orderId()) != order || !book.valid(order)))
+            return request.status() + " · recheck the order";
+        if (!tx.commit()) return request.status() + " · check inputs and return space";
+        worker.startConstructionCraft(ws, step.producer(), order);
         return request.status();
     }
 
@@ -228,7 +235,7 @@ final class ConstructionMaterials {
         }
         if (step.order().item() != STONE_BRICKS || craft == null) return "supply Stone";
         if (table.tryWithdrawMatching(s -> plain(s, STONE), need).isEmpty()) return "supply Stone";
-        worker.startConstructionCraft(ws, craft);
+        worker.startConstructionCraft(ws, craft, null);
         return "crafting Stone Bricks";
     }
 }
