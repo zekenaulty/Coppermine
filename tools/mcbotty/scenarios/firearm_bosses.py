@@ -20,8 +20,9 @@ the real use key, and every gun is loaded by holding it.
   strafing  sideways speed with each gun, free and while loading, at Marksmanship ranks 0, 5 and 10. It writes the rank into the
           closed world's save, so the player needs one earlier hit on a hostile
   flight  a developed shotgun with both barrels loaded is fired with crouch held, on foot, on the Clockwork Chopper and
-          with the Rotor Harness engaged. --solar loads it from a charged Solar Focus instead of cartridges. --sneak-key is the key crouch is bound to, for a client with it rebound
-Every reading is in report-PHASE.json. The flight phase records what happens; it doesn't judge it (#997 owns controls).
+          with the Rotor Harness engaged. Aloft it then reloads, holds crouch without firing and lets go, and the
+          chopper repeats with bare hands. --solar loads it from a charged Solar Focus instead of cartridges. --sneak-key is the key crouch is bound to, for a client with it rebound
+Every reading is in report-PHASE.json. The flight phase records what happens; it doesn't judge it.
 """
 import argparse
 import gzip
