@@ -210,7 +210,7 @@ public final class PistolProgression {
     public static float damageBonus(ItemStack stack){
         return Metalwork.bonus(stack).damage()+rank(stack)/5f+2*fitting(stack,Fitting.BARREL)+HONED_PER_LEVEL*treatment(stack,OmniTreatment.Treatment.HONED);
     }
-    /** The pistol's damage with an iron round, before defenses and Marksmanship. */
+    /** The gun's own damage, before its round's, defenses and Marksmanship. */
     public static float damage(ItemStack stack){return (is(stack)?coreDamage(stack):BASE_DAMAGE)+damageBonus(stack);}
     public static int reloadReduction(ItemStack stack){return rank(stack)+8*fitting(stack,Fitting.ACTION);}
     public static int reloadTicks(ItemStack stack){

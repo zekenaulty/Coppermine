@@ -279,10 +279,10 @@ public final class FirearmInvestmentGameTests {
     }
 
     @GameTest(template="test_room",batch=BATCH)
-    public static void everyMetalFinishedStaysFiniteAndTheShotgunQuoteNamesTheHitLimit(GameTestHelper h){
+    public static void everyMetalFinishedStaysFiniteAndNoQuoteNamesAHitLimit(GameTestHelper h){
         for(String kind:GUNS){
             var gun=fresh(kind,400);
-            // Rank 10, barrel, two Honed levels and netherite: with every metal finished, six close pellets pass the hit limit.
+            // Rank 10, barrel, two Honed levels and netherite: with every metal finished, six close pellets pass the old 64 limit (#998).
             gun=ToolmakingMenu.planAtTable(gun,new ItemStack(FlintlockContent.BARREL.get()),null,false,true).result();
             gun=ToolmakingMenu.quote(gun,new ItemStack(com.simibubi.create.AllItems.POLISHED_ROSE_QUARTZ.get(),4),null,true,true,true).result();
             var metals=new ArrayList<Item>();
@@ -300,9 +300,9 @@ public final class FirearmInvestmentGameTests {
                 gun=plan.result();
             }
             float material=Metalwork.bonus(gun).damage();
-            h.assertTrue(material>ceiling-.01&&material<=ceiling+1e-4&&PistolProgression.damage(gun)+6<FlintlockShot.MAX_DAMAGE,
+            h.assertTrue(material>ceiling-.01&&material<=ceiling+1e-4,
                 kind+" material damage "+material+" of "+ceiling);
-            h.assertTrue(last.contains("pellets reach the 64 damage limit")==kind.equals("shotgun"),kind+" limit line\n"+last);
+            h.assertTrue(!last.contains("damage limit"),kind+" still quotes a hit limit\n"+last);
             reload(h,gun,kind);
         }
         h.succeed();
@@ -363,7 +363,7 @@ public final class FirearmInvestmentGameTests {
             zombie.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200);zombie.getAttribute(Attributes.ARMOR).setBaseValue(0);zombie.setHealth(200);
             h.assertTrue(h.getLevel().addFreshEntity(zombie),"target");
             for(int i=0;i<FlintlockPistol.SHOT_ANIMATION_TICKS;i++)player.getCooldowns().tick();
-            float expected=PistolProgression.damage(gun)*(shotgun?ClockworkShotgun.PELLETS*ClockworkShotgun.PELLET_SHARE:1);
+            float expected=(PistolProgression.damage(gun)+FlintlockRound.IRON.bonus)*(shotgun?ClockworkShotgun.PELLETS*ClockworkShotgun.PELLET_SHARE:1);
             h.assertTrue(player.gameMode.useItem(player,player.level(),gun,InteractionHand.MAIN_HAND).consumesAction(),kind+" did not fire");
             for(var shot:h.getLevel().getEntitiesOfClass(FlintlockShot.class,player.getBoundingBox().inflate(6)))
                 for(int i=0;i<20&&!shot.isRemoved();i++)shot.tick();

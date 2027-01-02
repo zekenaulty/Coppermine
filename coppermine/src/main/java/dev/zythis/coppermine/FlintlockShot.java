@@ -35,6 +35,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.entity.PartEntity;
 import org.joml.Vector3f;
 
 /**
@@ -47,8 +48,7 @@ import org.joml.Vector3f;
  */
 public final class FlintlockShot extends ThrowableItemProjectile {
     public static final float SPEED = 3.8f, BEAM_SPEED = 12f;
-    public static final double MAX_RANGE = 64, BEAM_RANGE = 96;
-    public static final float MAX_DAMAGE = 64;
+    public static final double MAX_RANGE = 96, BEAM_RANGE = 144;
     /** Targets one piercing round passes through. */
     public static final int PIERCE = 3;
     /** Hostiles one shock round arcs to, how far, and the share of damage each takes. */
@@ -57,7 +57,9 @@ public final class FlintlockShot extends ThrowableItemProjectile {
     public static final float ARC_SHARE = .5f, BLAST_POWER = 1.6f;
     /** How far a pellet's line reaches into a creature's box beyond its edge, as for any native projectile. */
     public static final float PELLET_MARGIN = .1f;
-    private static final int MAX_AGE = 60, BEAM_AGE = 10;
+    /** Minecraft's own margin for a projectile in flight, and how far past a boss's first part its line is followed. */
+    private static final double SWEEP_MARGIN = .3, AIM_DEPTH = 8;
+    private static final int MAX_AGE = 60, BEAM_AGE = 15;
     private static final DustParticleOptions BEAM = new DustParticleOptions(new Vector3f(1f, .86f, .38f), 1.1f);
     private float damage = 12;
     private FlintlockRound round = FlintlockRound.IRON;
@@ -80,7 +82,7 @@ public final class FlintlockShot extends ThrowableItemProjectile {
         super(FlintlockContent.SHOT.get(), owner, level);
         this.round = round == null ? FlintlockRound.IRON : round;
         pistol = PistolProgression.identify(weapon);
-        damage = Math.clamp(PistolProgression.damage(weapon) + this.round.bonus, 1, MAX_DAMAGE);
+        damage = Math.max(1, PistolProgression.damage(weapon) + this.round.bonus);
         trainingShot = owner instanceof ServerPlayer && !(owner instanceof FakePlayer)
             && !owner.getAbilities().instabuild && !owner.isSpectator();
         setItem(this.round.stack());
@@ -117,6 +119,10 @@ public final class FlintlockShot extends ThrowableItemProjectile {
         var motion = getDeltaMovement();
         double remaining = range() - travelled;
         if (motion.length() > remaining) setDeltaMovement(motion.scale(remaining / motion.length()));
+        if (age == 0 && travelled == 0 && !level().isClientSide && touching(before) instanceof Entity part) {
+            hitTargetOrDeflectSelf(new EntityHitResult(part, before));
+            if (isRemoved()) return;
+        }
         if (round.effect == FlintlockRound.Effect.PIERCING) {
             Vec3 end = before;
             for (int i = 0; i < PIERCE && !spent && !isRemoved(); i++) {
@@ -160,8 +166,47 @@ public final class FlintlockShot extends ThrowableItemProjectile {
         }
     }
 
+    /** The creature a hit belongs to: itself, or the whole boss behind one of its parts. Null for anything else. */
+    static LivingEntity creature(Entity hit) {
+        if (hit instanceof PartEntity<?> part) return part.getParent() instanceof LivingEntity parent ? parent : null;
+        return hit instanceof LivingEntity living ? living : null;
+    }
+
+    /** A boss's parts share one place among the targets a round has passed. */
+    private static int targetId(Entity hit) { return hit instanceof PartEntity<?> part ? part.getParent().getId() : hit.getId(); }
+
+    private static double volume(AABB box) { return box.getXsize() * box.getYsize() * box.getZsize(); }
+
+    /** The smallest boss part this shot starts inside. Minecraft's sweep only sees boxes a shot enters from outside. */
+    private Entity touching(Vec3 at) {
+        Entity found = null;
+        for (var part : level().getEntities(this, new AABB(at, at), e -> e instanceof PartEntity<?> && canHitEntity(e)))
+            if (found == null || volume(part.getBoundingBox()) < volume(found.getBoundingBox())) found = part;
+        return found;
+    }
+
+    /**
+     * The part of a boss a line through {@code hit} was aimed at. A boss's boxes overlap: a dragon's head lies inside its
+     * larger neck, which would otherwise shield it from most sides. The smallest part the line enters within the part it
+     * met first takes the hit. Cover between the two still stops it.
+     */
+    private Entity aimed(Entity hit, Vec3 from, Vec3 to, double margin) {
+        if (!(hit instanceof PartEntity<?> first) || first.getParent().getParts() == null) return hit;
+        var outer = hit.getBoundingBox().inflate(margin + 1e-4);
+        var best = hit;
+        for (var part : first.getParent().getParts()) {
+            if (part == hit || volume(part.getBoundingBox()) >= volume(best.getBoundingBox())) continue;
+            var box = part.getBoundingBox().inflate(margin);
+            var entry = box.contains(from) ? from : box.clip(from, to).orElse(null);
+            if (entry == null || !outer.contains(entry)) continue;
+            if (level().clip(new ClipContext(from, entry, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() == HitResult.Type.MISS)
+                best = part;
+        }
+        return best;
+    }
+
     @Override protected boolean canHitEntity(Entity target) {
-        if (target == getOwner() || pierced.contains(target.getId()) || !super.canHitEntity(target)) return false;
+        if (target == getOwner() || pierced.contains(targetId(target)) || !super.canHitEntity(target)) return false;
         if (getOwner() instanceof Player shooter && target instanceof Player other) {
             if (!shooter.canHarmPlayer(other)) return false;
             if (shooter instanceof ServerPlayer server && !server.server.isPvpAllowed()) return false;
@@ -171,29 +216,33 @@ public final class FlintlockShot extends ThrowableItemProjectile {
 
     @Override protected void onHitEntity(EntityHitResult hit) {
         if (level().isClientSide || spent) return;
-        var target = hit.getEntity();
+        var target = aimed(hit.getEntity(), position(), position().add(getDeltaMovement().normalize().scale(AIM_DEPTH)), SWEEP_MARGIN);
         // Owner, PvP and team rules are read before a piercing round records the target as passed.
         boolean allowed = canHitEntity(target);
         if (round.effect == FlintlockRound.Effect.PIERCING) {
-            pierced.add(target.getId());
+            pierced.add(targetId(target));
             if (pierced.size() >= PIERCE) spent = true;
         } else spent = true;
-        if (target instanceof LivingEntity living && allowed) strike(living, damage);
+        if (allowed && strike(target, damage)) effect(creature(target));
     }
 
-    /** One hit of {@code amount} on a target the shot may hit, with the round's effect when it actually hurt. */
-    private boolean strike(LivingEntity living, float amount) {
+    /**
+     * One hit of {@code amount} on a target the shot may hit; true when it hurt. A boss's part takes the hit itself, so the
+     * boss's own rules for that part and its current phase decide what gets through.
+     */
+    private boolean strike(Entity target, float amount) {
+        var living = creature(target);
+        if (living == null) return false;
         float before = living.getHealth() + living.getAbsorptionAmount();
-        boolean damaged = living.hurt(damageSources().thrown(this, getOwner()), amount);
+        boolean damaged = target.hurt(damageSources().thrown(this, getOwner()), amount);
         if (!damaged) return false;
         if (living instanceof Enemy && living.getHealth() + living.getAbsorptionAmount() < before) awardPractice(living);
-        effect(living);
         return true;
     }
 
     /**
      * A shotgun's pellet lines, drawn at once from where the shell was spawned. Each pellet stops at the first block or
-     * creature on its line, out to {@code reach}. Returns how many pellets found each creature; the weapon then
+     * creature on its line, out to {@code reach}. Returns how many pellets found each creature or boss part; the weapon then
      * {@link #land lands} them, so pellets from one pull add up into a single hit that invulnerability ticks never
      * swallow, shared practice counts once and each round's effect applies once.
      */
@@ -201,26 +250,25 @@ public final class FlintlockShot extends ThrowableItemProjectile {
         var hits = new LinkedHashMap<Entity, Integer>();
         if (!(level() instanceof ServerLevel server) || spent) return hits;
         var from = position();
+        var inside = touching(from);
         for (var direction : directions) {
             var to = from.add(direction.normalize().scale(reach));
             var block = server.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
             if (block.getType() != HitResult.Type.MISS) to = block.getLocation();
-            var entity = ProjectileUtil.getEntityHitResult(server, this, from, to, new AABB(from, to).inflate(1), this::canHitEntity, PELLET_MARGIN);
+            var entity = inside != null ? new EntityHitResult(inside, from)
+                : ProjectileUtil.getEntityHitResult(server, this, from, to, new AABB(from, to).inflate(1), this::canHitEntity, PELLET_MARGIN);
             var end = entity != null ? entity.getLocation() : to;
-            if (entity != null) hits.merge(entity.getEntity(), 1, Integer::sum);
+            if (entity != null) hits.merge(aimed(entity.getEntity(), from, to, PELLET_MARGIN), 1, Integer::sum);
             else if (block.getType() != HitResult.Type.MISS) server.sendParticles(ParticleTypes.SMOKE, end.x, end.y, end.z, 2, .02, .02, .02, .005);
             pellet(server, from, end);
         }
         return hits;
     }
 
-    /** Lands one hit this shell carries for a whole pull; true when it hurt. */
-    boolean land(LivingEntity target, float amount) {
-        if (spent || !canHitEntity(target)) return false;
-        return strike(target, Math.clamp(amount, 0, MAX_DAMAGE));
-    }
+    /** Lands one hit this shell carries for a whole pull; true when it hurt. The weapon then {@link #mark marks} the creature. */
+    boolean land(Entity target, float amount) { return !spent && canHitEntity(target) && strike(target, amount); }
 
-    /** This shell's round effect on a creature another shell of the same pull hurt. */
+    /** This shell's round effect on a creature its pull hurt. */
     void mark(LivingEntity target) { if (!spent) effect(target); }
 
     /** Done: a resolved shell leaves the world. */
@@ -241,7 +289,8 @@ public final class FlintlockShot extends ThrowableItemProjectile {
         // Burst just short of a wall rather than in its face.
         if (block.getType() != HitResult.Type.MISS) to = block.getLocation().subtract(direction.normalize().scale(.1));
         var entity = ProjectileUtil.getEntityHitResult(server, this, from, to, new AABB(from, to).inflate(1), this::canHitEntity, .3f);
-        if (entity != null) to = entity.getLocation();
+        if (touching(from) != null) to = from;
+        else if (entity != null) to = entity.getLocation();
         pellet(server, from, to);
         detonate(server, to, power);
         spend();
@@ -269,7 +318,7 @@ public final class FlintlockShot extends ThrowableItemProjectile {
         var near = server.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(power * 2 + 1), LivingEntity::isAlive);
         var before = new IdentityHashMap<LivingEntity, Float>();
         for (var living : near) before.put(living, living.getHealth() + living.getAbsorptionAmount());
-        server.explode(this, damageSources().explosion(this, getOwner()), new Shield(getOwner()), at.x, at.y, at.z, power, false,
+        server.explode(this, damageSources().explosion(this, getOwner()), new Shield(getOwner(), round.bonus), at.x, at.y, at.z, power, false,
             Level.ExplosionInteraction.NONE);
         for (var living : near)
             if (living instanceof Enemy && living.getHealth() + living.getAbsorptionAmount() < before.get(living)) {
@@ -285,11 +334,16 @@ public final class FlintlockShot extends ThrowableItemProjectile {
      */
     static final class Shield extends ExplosionDamageCalculator {
         private final Entity owner;
+        private final float bonus;
 
-        Shield(Entity owner) { this.owner = owner; }
+        Shield(Entity owner, float bonus) {
+            this.owner = owner;
+            this.bonus = bonus;
+        }
 
-        boolean spares(Entity entity) {
-            if (!(entity instanceof LivingEntity) || entity == owner) return true;
+        boolean spares(Entity hit) {
+            var entity = creature(hit);
+            if (entity == null || entity == owner) return true;
             if (entity instanceof MobileGolem) return true;
             if (owner == null) return false;
             if (owner.isAlliedTo(entity) || entity.isAlliedTo(owner)) return true;
@@ -303,6 +357,12 @@ public final class FlintlockShot extends ThrowableItemProjectile {
 
         @Override public boolean shouldDamageEntity(Explosion explosion, Entity entity) {
             return !spares(entity) && super.shouldDamageEntity(explosion, entity);
+        }
+
+        /** The round's own damage joins the burst wherever the burst itself reaches. */
+        @Override public float getEntityDamageAmount(Explosion explosion, Entity entity) {
+            float burst = super.getEntityDamageAmount(explosion, entity);
+            return burst > 1 ? burst + bonus : burst;
         }
 
         @Override public float getKnockbackMultiplier(Entity entity) { return spares(entity) ? 0 : super.getKnockbackMultiplier(entity); }
@@ -389,7 +449,7 @@ public final class FlintlockShot extends ThrowableItemProjectile {
         var saved = FlintlockRound.byKey(tag.getString("Round"));
         round = saved == null ? FlintlockRound.IRON : saved;
         float savedDamage = tag.getFloat("ShotDamage");
-        damage = Float.isFinite(savedDamage) ? Math.clamp(savedDamage, 1, MAX_DAMAGE) : 12;
+        damage = Float.isFinite(savedDamage) ? Math.max(1, savedDamage) : 12;
         pistol = tag.hasUUID("Pistol") ? tag.getUUID("Pistol") : null;
         trainingShot = tag.getBoolean("TrainingShot");
         spent = tag.getBoolean("Spent");

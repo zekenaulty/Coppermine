@@ -27,7 +27,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class ClockworkShotgunGameTests {
     private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;
 
-    private static ServerPlayer actor(GameTestHelper h, BlockPos local) {
+    static ServerPlayer actor(GameTestHelper h, BlockPos local) {
         var player = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(),
             "Gunner" + UUID.randomUUID().toString().substring(0, 5)));
         var at = h.absolutePos(local);
@@ -48,13 +48,13 @@ public final class ClockworkShotgunGameTests {
         return gun;
     }
 
-    private static ItemStack fitted(GameTestHelper h, ItemStack gun, ItemStack fitting) {
+    static ItemStack fitted(GameTestHelper h, ItemStack gun, ItemStack fitting) {
         var plan = PistolProgression.plan(gun, fitting, false);
         h.assertTrue(plan.status() == ToolmakingMenu.PISTOL_FIT, "fitting was refused with status " + plan.status());
         return plan.result();
     }
 
-    private static Zombie zombie(GameTestHelper h, BlockPos local, float health) {
+    static Zombie zombie(GameTestHelper h, BlockPos local, float health) {
         var zombie = EntityType.ZOMBIE.create(h.getLevel());
         var at = h.absolutePos(local);
         zombie.setPos(at.getX() + .5, at.getY(), at.getZ() + .5);
@@ -68,13 +68,13 @@ public final class ClockworkShotgunGameTests {
         return zombie;
     }
 
-    private static List<FlintlockShot> shells(ServerPlayer player) {
+    static List<FlintlockShot> shells(ServerPlayer player) {
         return player.serverLevel().getEntitiesOfClass(FlintlockShot.class, player.getBoundingBox().inflate(40),
             shot -> shot.getOwner() == player && !shot.isRemoved());
     }
 
     /** A native hold-and-release reload of one round. */
-    private static void load(GameTestHelper h, ServerPlayer player, ItemStack gun) {
+    static void load(GameTestHelper h, ServerPlayer player, ItemStack gun) {
         int before = FlintlockPistol.rounds(gun);
         for (int tick = 0; tick < FlintlockPistol.SHOT_ANIMATION_TICKS; tick++) player.getCooldowns().tick();
         var use = player.gameMode.useItem(player, player.level(), gun, MAIN);
@@ -87,7 +87,7 @@ public final class ClockworkShotgunGameTests {
         h.assertTrue(FlintlockPistol.rounds(gun) == before + 1, "reload did not seat one round");
     }
 
-    private static void fire(GameTestHelper h, ServerPlayer player, ItemStack gun) {
+    static void fire(GameTestHelper h, ServerPlayer player, ItemStack gun) {
         for (int tick = 0; tick < FlintlockPistol.SHOT_ANIMATION_TICKS; tick++) player.getCooldowns().tick();
         h.assertTrue(player.gameMode.useItem(player, player.level(), gun, MAIN).consumesAction(), "loaded shotgun did not fire");
     }
@@ -100,7 +100,7 @@ public final class ClockworkShotgunGameTests {
         player.getInventory().setItem(1, new ItemStack(FlintlockContent.CARTRIDGE.get(), 3));
         h.assertTrue(FlintlockPistol.reloadTicks(gun) == 70, "a fresh shotgun should load in 70 ticks, 40% over the pistol, not "
             + FlintlockPistol.reloadTicks(gun));
-        float pellet = PistolProgression.damage(gun) * ClockworkShotgun.PELLET_SHARE;
+        float pellet = (PistolProgression.damage(gun) + FlintlockRound.IRON.bonus) * ClockworkShotgun.PELLET_SHARE;
 
         // Close in, every pellet finds the zombie: one hit of six pellets, one credit, one practice award.
         var near = zombie(h, new BlockPos(12, 2, 4), 100);
@@ -172,7 +172,7 @@ public final class ClockworkShotgunGameTests {
             "the blast did not train the gun once, or its shell lingered");
 
         // The shield decides who a blast may touch: never the shooter, its pets or loose items; a hostile it may.
-        var shield = new FlintlockShot.Shield(player);
+        var shield = new FlintlockShot.Shield(player, 0);
         h.assertTrue(shield.spares(player) && shield.spares(wolf) && shield.spares(loot) && !shield.spares(caught),
             "the blast shield spares the wrong entities");
 
@@ -224,7 +224,7 @@ public final class ClockworkShotgunGameTests {
         load(h, player, taken);
         h.assertTrue(FlintlockPistol.full(taken), "the second barrel was not seated");
         var target = zombie(h, new BlockPos(3, 4, 4), 200);
-        float pellet = PistolProgression.damage(taken) * ClockworkShotgun.PELLET_SHARE;
+        float pellet = (PistolProgression.damage(taken) + FlintlockRound.IRON.bonus) * ClockworkShotgun.PELLET_SHARE;
         long marks = MarksmanshipSkill.marks(player);
         fire(h, player, taken);
         h.assertTrue(Math.abs((200 - target.getHealth()) - 2 * ClockworkShotgun.PELLETS * pellet) < .02,

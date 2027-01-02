@@ -3,6 +3,7 @@ package dev.zythis.coppermine;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -113,22 +114,31 @@ public final class ClockworkShotgun extends FlintlockPistol {
         return fired;
     }
 
-    /** Every pellet of one pull that found a creature lands on it as a single hit. */
-    private static void settle(List<Map.Entry<FlintlockShot, Map<Entity, Integer>>> barrels) {
-        var totals = new LinkedHashMap<LivingEntity, Float>();
-        var carriers = new IdentityHashMap<LivingEntity, FlintlockShot>();
+    /**
+     * Every pellet of one pull that found a creature lands on it as a single hit. A boss with parts takes one hit for each
+     * part its pellets found, so a dragon's head still counts for more than its body, and the pull's effects once.
+     */
+    static void settle(List<Map.Entry<FlintlockShot, Map<Entity, Integer>>> barrels) {
+        var totals = new LinkedHashMap<LivingEntity, Map<Entity, Float>>();
+        var shells = new IdentityHashMap<LivingEntity, LinkedHashSet<FlintlockShot>>();
         for (var barrel : barrels)
-            for (var hit : barrel.getValue().entrySet())
-                if (hit.getKey() instanceof LivingEntity living) {
-                    totals.merge(living, barrel.getKey().damage() * PELLET_SHARE * hit.getValue(), Float::sum);
-                    carriers.putIfAbsent(living, barrel.getKey());
-                }
+            for (var hit : barrel.getValue().entrySet()) {
+                var creature = FlintlockShot.creature(hit.getKey());
+                if (creature == null) continue;
+                totals.computeIfAbsent(creature, c -> new LinkedHashMap<>())
+                    .merge(hit.getKey(), barrel.getKey().damage() * PELLET_SHARE * hit.getValue(), Float::sum);
+                shells.computeIfAbsent(creature, c -> new LinkedHashSet<>()).add(barrel.getKey());
+            }
         for (var total : totals.entrySet()) {
-            var target = total.getKey();
-            var carrier = carriers.get(target);
-            if (!carrier.land(target, total.getValue())) continue;
-            for (var barrel : barrels)
-                if (barrel.getKey() != carrier && barrel.getValue().containsKey(target)) barrel.getKey().mark(target);
+            var creature = total.getKey();
+            var carrier = shells.get(creature).getFirst();
+            boolean hurt = false;
+            for (var part : total.getValue().entrySet()) {
+                // One pull's own hits never shelter the boss's other parts. Invulnerability from before the pull still counts.
+                if (hurt) creature.invulnerableTime = 0;
+                hurt |= carrier.land(part.getKey(), part.getValue());
+            }
+            if (hurt) for (var shell : shells.get(creature)) shell.mark(creature);
         }
         for (var barrel : barrels) barrel.getKey().spend();
     }

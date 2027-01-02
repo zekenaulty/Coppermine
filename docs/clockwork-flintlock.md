@@ -43,9 +43,9 @@ when a completed load is released. Loading progress is temporary, but a seated
 round is saved on the pistol itself. Changing slots, storing, repairing or
 upgrading a loaded pistol does not require another payment for that round.
 
-The starting pistol deals **12 damage, or six hearts, before defenses** and
-takes **50 game ticks, or 2.5 seconds at 20 ticks per second**, to load. Its
-projectile travels through the world and can hit blocks. Armor, shields and
+The starting pistol deals **12 damage** and its round adds to that: 13, or six
+and a half hearts, with an iron round and before defenses. It takes **50 game ticks, or 2.5 seconds at 20 ticks per second**, to load. Its
+projectile travels up to 96 blocks through the world and can hit blocks. Armor, shields and
 normal player damage permissions still matter; the number is not a promise of
 health removed from every target. Fired ammunition is not recovered as a
 pickup.
@@ -141,8 +141,9 @@ it. Crossbow fireworks and tridents are outside this skill's current weapon
 set. The skill neither grants nor spends currency XP.
 
 The two kinds of progress therefore complement one another. A rank-ten,
-barrel-fitted copper pistol with no other upgrades has sixteen intrinsic damage. A player with rank-ten
-Marksmanship applies a ten-percent bonus for **17.6 damage before defenses**.
+barrel-fitted copper pistol with no other upgrades has sixteen intrinsic damage, or 17 with an
+iron round. A player with rank-ten Marksmanship applies a ten-percent bonus for
+**18.7 damage before defenses**.
 An experienced bow user brings that same percentage bonus against hostiles to
 a newly crafted pistol while the new pistol begins its own equipment practice.
 
@@ -211,7 +212,31 @@ Double Barrel instead. With a **Clockwork Magazine**, sneak and hold use to top 
 can fill it automatically. **Solar Focus** stores 400 kJ. The glowstone core
 provides 1 kW and open daylight adds 4 kW. Sneak and use a thermal cell or
 Solar Hearth to transfer stored heat. Shift and the mouse wheel select a
-Solar Beam for 20 kJ, or switch back to cartridges.
+Solar Beam for 20 kJ, or switch back to cartridges. A beam reaches 144 blocks.
+
+### Rounds
+
+Every round adds its own damage to the gun's.
+
+| Round | Damage added | Core tier |
+| --- | ---: | ---: |
+| Copper | 0 | 0 |
+| Iron, and every special round | +1 | 0 |
+| Bronze | +2 | 1 |
+| Steel, Solar Beam | +3 | 1 for steel, 2 for the beam |
+| Diamond | +5 | 2 |
+| Netherite | +7 | 3 |
+
+A Blast round adds its point to both a direct hit and the burst. There is no
+limit on what one hit can deal. Armor, a boss's own rules and invulnerability
+still apply.
+
+### Bosses with several parts
+
+A shot hits the part of an Ender Dragon it reaches. The head takes full damage
+and any other part takes a quarter, plus up to one point. The dragon's head sits
+inside the larger box of its neck, so a shot whose line crosses the head there
+counts as a head hit. A Piercing round counts the whole dragon as one target.
 
 ### Treatments
 
