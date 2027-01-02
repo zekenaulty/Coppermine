@@ -121,6 +121,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         }
         String waiting=stockWait(ws);if(!waiting.isEmpty()){idle(waiting);return;}
         var job=stationJob();
+        var exact = job == null ? null : job.buildingInputs();
         var holder=job==null?selected():level.getRecipeManager().byKey(job.recipe()).orElse(null);
         if(holder==null){idle(target.isEmpty()?"Choose an output from JEI":"No matching native recipe");return;}
         var r=holder.value() instanceof StandardProcessingRecipe<?> native_?native_:null;
@@ -129,8 +130,9 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         if(r!=null){
             if(!r.getRequiredHeat().testBlazeBurner(heatLevel(ws))){idle("Needs "+WorkshopHeat.requirement(r.getRequiredHeat())+" below workshop or golem");return;}
             // This compact basin has one 2,000 mB fluid compartment. Recipes needing different fluids at once wait.
-            // A Spring or tank in reach tops it up, twice a second at most.
-            if(level.getGameTime()%10==0)for(var ingredient:r.getFluidIngredients()){
+            // A Builder partner gets a fresh, one-tick claim. Its ten-tick poll can always miss
+            // the regular refill tick. Draw against that live claim before it expires.
+            if (level.getGameTime() % 10 == 0 || exact != null) for (var ingredient : r.getFluidIngredients()) {
                 if(!tank.isEmpty()&&!ingredient.ingredient().test(tank.getFluid()))continue;
                 int need=Math.min(ingredient.amount()-tank.getFluidAmount(),tank.getSpace());
                 if(need>0){var got=reach(ws).drain(ingredient.ingredient()::test,need);if(!got.isEmpty())tank.fill(got,IFluidHandler.FluidAction.EXECUTE);}
@@ -148,7 +150,6 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         var table=ws.drawer(level);
         ItemStack fabrication=ItemStack.EMPTY;
         boolean paid;
-        var exact = job == null ? null : job.buildingInputs();
         if (exact != null && table == null) { idle("Reconnect the station drawer"); return; }
         if(holder.value() instanceof IntegrationPlan plan){
             var result = exact == null ? fabricate((net.minecraft.server.level.ServerLevel)level,ws,plan,false)

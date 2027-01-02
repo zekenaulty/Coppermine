@@ -356,6 +356,83 @@ public final class ConstructionProductionGameTests {
                 level.removePlayerImmediately(player, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
             }).thenSucceed();
     }
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 350)
+    public static void builderPressRefillsOnBoundary(GameTestHelper h) { fluidPartner(h, 0); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 350)
+    public static void builderPressRefillsBetweenBoundaries(GameTestHelper h) { fluidPartner(h, 3); }
+
+    private static void fluidPartner(GameTestHelper h, int phase) {
+        var level = h.getLevel();
+        var table = WorkshopPlanningGameTests.table(h, new BlockPos(4, 3, 4));
+        var builder = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        var player = VillageBoardGameTests.viewer(level, "LavaHelp" + phase);
+        var at = table.getBlockPos().west(2);
+        player.setPos(at.getCenter());
+        CommissionRewardGameTests.login(player);
+        level.addNewPlayer(player);
+        var lot = new ConstructionSupply.Site(player.getUUID(), UUID.randomUUID(), level.dimension().location(), at, Direction.WEST);
+        boolean[] authorized = {true};
+        var drawing = new ConstructionProduction.Request(lot, List.of(List.of(NETHERRACK)), (p,w,s) -> authorized[0]);
+        put(table, "minecraft:cobblestone", 4);
+        put(table, "minecraft:redstone", 1);
+        var source = table.getBlockPos().east().north();
+        level.setBlockAndUpdate(source, com.simibubi.create.AllBlocks.FLUID_TANK.getDefaultState());
+        var tank = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, source, Direction.SOUTH);
+        var lava = new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.LAVA, 500);
+        h.assertTrue(tank != null && tank.fill(lava.copy(), FluidAction.EXECUTE) == 500, "supply lava");
+        var press = new ProcessGolemEntity[1];
+        var claims = new ArrayList<Long>();
+        java.util.function.Consumer<WorkshopActivityEvent> listener = event -> {
+            if (event.level() == level && event.worker().equals(table.getBlockPos().east())
+                    && event.kind() == WorkshopActivityEvent.Kind.ASSIGNED)
+                claims.add(level.getGameTime());
+        };
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(listener);
+        var release = TestResources.listener(listener);
+        Runnable checkUnpaid = () -> h.assertTrue(claims.isEmpty() && !press[0].dispatchPaid() && press[0].tank.isEmpty()
+            && table.countItem(COBBLESTONE) == 4 && table.countItem(REDSTONE) == 1 && table.countItem(NETHERRACK) == 0,
+            "stale assignment spent stock " + claims);
+        Runnable request = () -> {
+            var quote = drawing.quote(player, builder, table);
+            h.assertTrue(quote.maker() == press[0] && quote.step().recipe().equals(Copperline.id("compacting/netherrack_from_lava")),
+                "expected lava compacting · " + quote.status());
+            ConstructionMaterials.manufacture(player, builder, table, drawing);
+        };
+        // The Press acquires its lease on the first tick and polls on the next, then every ten.
+        h.startSequence().thenWaitUntil(() -> h.assertTrue((level.getGameTime() + 2) % 10 == phase, "place Press"))
+            .thenExecute(() -> press[0] = AdvancedWorksGameTests.golem(h, table, false, Direction.WEST))
+            .thenIdle(20).thenExecute(() -> {
+                request.run();
+                authorized[0] = false;
+            }).thenIdle(14).thenExecute(() -> {
+                checkUnpaid.run();
+                authorized[0] = true;
+                request.run();
+                h.assertTrue(tank.drain(500, FluidAction.EXECUTE).getAmount() == 500, "revoked request drew lava");
+            }).thenIdle(14).thenExecute(() -> {
+                checkUnpaid.run();
+                h.assertTrue(tank.fill(lava.copy(), FluidAction.EXECUTE) == 500, "restore lava");
+                request.run();
+            }).thenWaitUntil(() -> {
+                h.assertTrue(claims.size() <= 1, "repeat claims " + claims);
+                if (!press[0].dispatchPaid() && h.getTick() % 10 == 0) request.run();
+                h.assertTrue(press[0].dispatchPaid(), "awaiting Press payment " + claims + " · " + press[0].status());
+            }).thenExecute(() -> {
+                authorized[0] = false;
+                h.assertTrue(claims.size() == 1 && claims.getFirst() % 10 == phase, "wrong poll " + phase + " · " + claims);
+            }).thenWaitUntil(() -> h.assertTrue(table.countItem(NETHERRACK) == 4, press[0].status()))
+            .thenIdle(12).thenExecute(() -> {
+                release.run();
+                h.assertTrue(press[0].batches() == 1 && press[0].tank.isEmpty() && tank.getFluidInTank(0).getAmount() == 250
+                    && table.countItem(COBBLESTONE) == 0 && table.countItem(REDSTONE) == 0 && table.countItem(NETHERRACK) == 4
+                    && table.coordinator().size() == 0, "wrong payment or delivery " + claims);
+                com.mojang.logging.LogUtils.getLogger().info("Builder lava claim {} · {} mB left, {} Netherrack delivered",
+                    claims.getFirst(), tank.getFluidInTank(0).getAmount(), table.countItem(NETHERRACK));
+                level.removePlayerImmediately(player, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+            }).thenSucceed();
+    }
+
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 400)
     public static void existingOrderKeepsItsRecipePauseAndSingleDelivery(GameTestHelper h) {
         var level = h.getLevel();
