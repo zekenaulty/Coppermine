@@ -142,3 +142,9 @@ PYTHONPATH=scripts python3 -m unittest \
   coppermine_release_test.CoppermineReleaseTests.test_controls_search_finds_every_coppermine_key \
   coppermine_release_test.CoppermineReleaseTests.test_journeymap_pin_configs_and_keybindings_do_not_conflict
 ```
+
+### Out-of-range saved ports
+
+[The first PR run](https://github.com/zekenaulty/Coppermine/actions/runs/53269171764/job/164965548839) on `a2b8193419ef` failed two of 3,080. I reproduced both together on that head using the command above with `-PgameTests=coldSavedLinkCannotLoadItsChunkToSpend,coldSavedPortReturnsWithoutLoadingAChunk`. Both withdraw four bricks, then move the saved port and destination 4,096 blocks away. The ticking check waited forever on a port already outside the registration radius.
+
+The corrected preflight checks distance before looking up the port. The courier turns back with its cargo and checks the return path for ticking before paying for travel. An inactive step on a valid trip still pauses the trip. Both original tests kept their unloaded-chunk, cargo and settlement checks. I added `,courier_pickup,courier_returns` to the local selection above to diagnose and verify the fix before sending it back to CI. All 236 passed through shutdown, including 12 pickup, 16 return and 21 mobile cases. The corrected ZIP staged with runtime JAR SHA-256 `687bceae92eaa0ed31ec26927cfb93ff5c37813d4a9d9f85875a805af6e7f421`. This check used GameTests. The separate valid-route server replay above remains on its recorded build.

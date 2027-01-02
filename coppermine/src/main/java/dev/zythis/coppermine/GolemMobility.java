@@ -417,6 +417,11 @@ public final class GolemMobility {
             var target = phase == Phase.OUTBOUND ? artisan.builder.target() : artisan.builder.exit();
             return target == null || GolemOperator.ticking(level(), target) && worker.buildMotion.nextStepTicking(level(), target);
         }
+        // A saved port outside the registration radius is invalid even when its chunk
+        // is absent. Turn back before probing it, then check the actual return route.
+        if (phase == Phase.OUTBOUND && destination != null
+                && !destination.pos().closerThan(dock.getBlockPos(), CopperlineConfig.mobileRange()))
+            returnHome("Port out of range · returning with cargo safe");
         boolean outbound = phase == Phase.OUTBOUND && destination != null;
         var approach = outbound ? destination.pos().relative(destination.face()) : dock.getBlockPos().relative(dock.facing());
         if (!GolemOperator.ticking(level(), approach) || outbound && !GolemOperator.ticking(level(), destination.pos()))
