@@ -17,7 +17,8 @@ def sprite(name, colors, rows):
         for x, pixel in enumerate(row):
             if pixel != ".":
                 canvas.dot(x, y, palette[pixel])
-    canvas.save(f"item/{name}.png")
+    if name != "survey_cord":  # #994 supplies the reviewed texture. Keep generating the model.
+        canvas.save(f"item/{name}.png")
     model = {"parent": "minecraft:item/generated", "textures": {"layer0": f"coppermine:item/{name}"}}
     filename = ROOT / f"models/item/{name}.json"
     filename.parent.mkdir(parents=True, exist_ok=True)

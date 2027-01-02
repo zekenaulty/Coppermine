@@ -3128,6 +3128,8 @@ def pack(args):
         fresh_stills.add(target_name)
         written += 1
     for texture in sorted(FRAME_SHEETS):
+        if Sources.entry(texture) in omni:
+            continue  # The reviewed strip includes its timing. Never assemble its old painted frames.
         if (args.only and texture not in args.only) or not sources.has(texture) or sources.animation(texture) is None:
             continue
         frames, meta = sources.frames(texture)
