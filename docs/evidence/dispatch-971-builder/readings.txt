@@ -1,0 +1,33 @@
+Disposable client · a1d5bfd8 · before Save and Quit
+[18:51:52] DISPATCH_PRINT Personal blueprint printed. The design stays on your shelf.
+[18:51:53] DISPATCH_MAKE tick=230 worker=Choose an output from JEI rpm=64.0 assignment=none paid=false recipe=null batches=0 orders=0 stock=[1 minecraft:stone_bricks=18, 1 minecraft:cobblestone=20, 1 minecraft:barrel=3, 1 coppermine:copperline_conduit=10, 1 create:mechanical_saw=1, 1 create:depot=1, 1 minecraft:spruce_slab=16, 1 minecraft:water_bucket=1, 1 create:water_wheel=1, 1 minecraft:spruce_stairs=4, 1 minecraft:waxed_copper_grate=2, 1 minecraft:spruce_planks=8, 1 minecraft:dark_oak_planks=41, 1 minecraft:glass=7, 1 minecraft:dark_oak_stairs=12, 1 minecraft:stripped_spruce_log=18, 1 minecraft:shroomlight=3, 1 coppermine:project_table=2, 1 coppermine:gardener_golem=1, 1 coppermine:advanced_compact_water_mill=2, 1 coppermine:tree_pot=1, 1 coppermine:artisan_golem=1, 1 create:andesite_alloy=2, 1 minecraft:oak_planks=2]
+[18:52:12] [System] [CHAT] Coppermine  Station construction assigned at 4, 79, 4 · hold a brick offhand when assigning for stone brick paving. Power the Artisan. Use paper again to stop.
+[18:52:12] [System] [CHAT] Coppermine  Automatic supply · 2 more Cogwheel → drawer · Make Shaft. Keep the station powered.
+[18:52:14] DISPATCH_MAKE tick=656 worker=Construction · 174 left · placed Stone Bricks at 2, 79, 4 rpm=64.0 assignment=20df080d-97a1-4ec0-9dba-8e0fcd742e01 paid=false recipe=null batches=0 orders=0 stock=[1 minecraft:stone_bricks=15, 1 minecraft:cobblestone=20, 1 minecraft:barrel=3, 1 coppermine:copperline_conduit=10, 1 create:mechanical_saw=1, 1 create:depot=1, 1 minecraft:spruce_slab=16, 1 minecraft:water_bucket=1, 1 create:water_wheel=1, 1 minecraft:spruce_stairs=4, 1 minecraft:waxed_copper_grate=2, 1 minecraft:spruce_planks=8, 1 minecraft:dark_oak_planks=41, 1 minecraft:glass=7, 1 minecraft:dark_oak_stairs=12, 1 minecraft:stripped_spruce_log=18, 1 minecraft:shroomlight=3, 1 coppermine:project_table=2, 1 coppermine:gardener_golem=1, 1 coppermine:advanced_compact_water_mill=2, 1 coppermine:tree_pot=1, 1 coppermine:artisan_golem=1, 1 create:andesite_alloy=2, 1 minecraft:oak_planks=2]
+[18:52:32] DISPATCH_MAKE tick=1741 worker=Construction · 65 left · placed Spruce Stairs at 0, 84, 4 rpm=64.0 assignment=20df080d-97a1-4ec0-9dba-8e0fcd742e01 paid=false recipe=null batches=0 orders=0 stock=[1 minecraft:bucket=1, 1 minecraft:spruce_stairs=2, 1 minecraft:spruce_planks=4, 1 minecraft:dark_oak_planks=33, 1 minecraft:glass=7, 1 minecraft:dark_oak_stairs=12, 1 minecraft:shroomlight=3, 1 create:andesite_alloy=2, 1 minecraft:oak_planks=2]
+[18:52:42] DISPATCH_MAKE tick=2360 worker=Construction · making Shaft → drawer rpm=0.0 assignment=20df080d-97a1-4ec0-9dba-8e0fcd742e01 paid=true recipe=create:crafting/kinetics/shaft batches=0 orders=0 stock=[1 minecraft:bucket=1, 1 minecraft:oak_planks=2]
+[18:52:44] DISPATCH_MAKE tick=2448 worker=Connect a working shaft rpm=0.0 assignment=20df080d-97a1-4ec0-9dba-8e0fcd742e01 paid=true recipe=create:crafting/kinetics/shaft batches=0 orders=0 stock=[1 minecraft:bucket=1, 1 minecraft:oak_planks=2]
+Same world after full process restart
+[18:54:10] DISPATCH_MAKE tick=2873 worker=Connect a working shaft rpm=0.0 assignment=20df080d-97a1-4ec0-9dba-8e0fcd742e01 paid=true recipe=create:crafting/kinetics/shaft batches=0 orders=0 stock=[1 minecraft:bucket=1, 1 minecraft:oak_planks=2]
+[18:54:21] DISPATCH_MAKE tick=3092 worker=Connect a working shaft rpm=64.0 assignment=20df080d-97a1-4ec0-9dba-8e0fcd742e01 paid=true recipe=create:crafting/kinetics/shaft batches=0 orders=0 stock=[1 minecraft:bucket=1, 1 minecraft:oak_planks=2]
+[18:54:22] DISPATCH_MAKE tick=3118 worker=Construction · making Shaft → drawer rpm=64.0 assignment=20df080d-97a1-4ec0-9dba-8e0fcd742e01 paid=true recipe=create:crafting/kinetics/shaft batches=0 orders=0 stock=[1 minecraft:bucket=1, 1 minecraft:oak_planks=2]
+[18:54:24] DISPATCH_MAKE tick=3154 worker=Construction · making Cogwheel → drawer rpm=64.0 assignment=20df080d-97a1-4ec0-9dba-8e0fcd742e01 paid=true recipe=create:crafting/kinetics/cogwheel batches=1 orders=0 stock=[1 minecraft:bucket=1, 1 create:shaft=5, 1 minecraft:oak_planks=1]
+[18:54:26] DISPATCH_MAKE tick=3189 worker=Batch deposited rpm=64.0 assignment=20df080d-97a1-4ec0-9dba-8e0fcd742e01 paid=false recipe=null batches=2 orders=0 stock=[1 minecraft:bucket=1, 1 create:shaft=5, 1 create:cogwheel=1, 1 minecraft:oak_planks=1]
+[18:54:28] DISPATCH_MAKE tick=3225 worker=Construction · making Cogwheel → drawer rpm=64.0 assignment=20df080d-97a1-4ec0-9dba-8e0fcd742e01 paid=true recipe=create:crafting/kinetics/cogwheel batches=2 orders=0 stock=[1 minecraft:bucket=1, 1 create:shaft=4]
+[18:54:36] DISPATCH_MAKE tick=3399 worker=Choose an output from JEI rpm=64.0 assignment=none paid=false recipe=null batches=3 orders=0 stock=[1 minecraft:bucket=1, 1 create:shaft=4]
+[18:58:09] [System] [CHAT] Coppermine  Personal build complete.
+[18:59:17] [System] [CHAT] 3, 80, 4 has the following block data: []
+[18:59:17] [System] [CHAT] 3, 80, 9 has the following block data: []
+[18:59:17] [System] [CHAT] 2, 80, 10 has the following block data: []
+[18:59:17] [System] [CHAT] 4, 80, 10 has the following block data: []
+[18:59:34] [System] [CHAT] 3, 80, 4 has the following block data: []
+[18:59:34] [System] [CHAT] 3, 80, 9 has the following block data: []
+[18:59:34] [System] [CHAT] 2, 80, 10 has the following block data: []
+[18:59:34] [System] [CHAT] 4, 80, 10 has the following block data: []
+[18:59:41] [System] [CHAT] 3, 80, 4 has the following block data: []
+[18:59:42] [System] [CHAT] 3, 80, 9 has the following block data: [{count: 6, Slot: 0b, id: "minecraft:oak_planks"}]
+[18:59:42] [System] [CHAT] 2, 80, 10 has the following block data: []
+[18:59:42] [System] [CHAT] 4, 80, 10 has the following block data: []
+[18:59:43] [System] [CHAT] 3, 82, 7 has the following block data: []
+[19:00:01] [System] [CHAT] Found no elements matching TableDrawerGroups
+[19:00:01] [System] [CHAT] Found no elements matching TableDrawerGroups

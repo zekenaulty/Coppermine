@@ -76,6 +76,11 @@ public final class WorkshopBuilderGameTests {
 
         Site(GameTestHelper h, String name, VillageBlueprint family, String route, int stage, Direction facing, boolean mobile, boolean floor,
              BlockPos corner, BlockPos station) {
+            this(h, name, family, route, stage, facing, mobile, floor, corner, station, false);
+        }
+
+        Site(GameTestHelper h, String name, VillageBlueprint family, String route, int stage, Direction facing, boolean mobile,
+             boolean floor, BlockPos corner, BlockPos station, boolean refinery) {
             this.h = h;
             this.family = family;
             this.route = route;
@@ -91,7 +96,11 @@ public final class WorkshopBuilderGameTests {
             player.setPos(Vec3.atBottomCenterOf(lot.local(2, 1, -2)));
             CommissionRewardGameTests.login(player);
             level.addNewPlayer(player);
-            drawer = WorkshopPlanningGameTests.table(h, station);
+            if (refinery) {
+                var plant = AdvancedWorksGameTests.plant(h, station, 128);
+                plant.cobbleEnabled = plant.deepslateEnabled = plant.refiningEnabled = false;
+                drawer = plant.table();
+            } else drawer = WorkshopPlanningGameTests.table(h, station);
             worker = ArtisanGolemGameTests.artisan(h, drawer, Direction.NORTH);
             if (mobile) {
                 var cell = new ItemStack(EquipmentContent.CELL.get());

@@ -121,6 +121,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         }
         String waiting=stockWait(ws);if(!waiting.isEmpty()){idle(waiting);return;}
         var job=stationJob();
+        var exact = job == null ? null : job.buildingInputs();
         var holder=job==null?selected():level.getRecipeManager().byKey(job.recipe()).orElse(null);
         if(holder==null){idle(target.isEmpty()?"Choose an output from JEI":"No matching native recipe");return;}
         var r=holder.value() instanceof StandardProcessingRecipe<?> native_?native_:null;
@@ -129,8 +130,9 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         if(r!=null){
             if(!r.getRequiredHeat().testBlazeBurner(heatLevel(ws))){idle("Needs "+WorkshopHeat.requirement(r.getRequiredHeat())+" below workshop or golem");return;}
             // This compact basin has one 2,000 mB fluid compartment. Recipes needing different fluids at once wait.
-            // A Spring or tank in reach tops it up, twice a second at most.
-            if(level.getGameTime()%10==0)for(var ingredient:r.getFluidIngredients()){
+            // A Builder partner gets a fresh, one-tick claim. Its ten-tick poll can always miss
+            // the regular refill tick. Draw against that live claim before it expires.
+            if (level.getGameTime() % 10 == 0 || exact != null) for (var ingredient : r.getFluidIngredients()) {
                 if(!tank.isEmpty()&&!ingredient.ingredient().test(tank.getFluid()))continue;
                 int need=Math.min(ingredient.amount()-tank.getFluidAmount(),tank.getSpace());
                 if(need>0){var got=reach(ws).drain(ingredient.ingredient()::test,need);if(!got.isEmpty())tank.fill(got,IFluidHandler.FluidAction.EXECUTE);}
@@ -148,12 +150,18 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         var table=ws.drawer(level);
         ItemStack fabrication=ItemStack.EMPTY;
         boolean paid;
+        if (exact != null && table == null) { idle("Reconnect the station drawer"); return; }
         if(holder.value() instanceof IntegrationPlan plan){
-            var result=fabricate((net.minecraft.server.level.ServerLevel)level,ws,plan,false);
+            var result = exact == null ? fabricate((net.minecraft.server.level.ServerLevel)level,ws,plan,false)
+                : GolemFabrication.run((net.minecraft.server.level.ServerLevel)level,plan,job.knowledge(),List.of(table),false,false,exact);
             if(!result.blocker().isEmpty()){idle(result.blocker());return;}
             fabrication=result.product();paid=!fabrication.isEmpty();
-        }else paid=table!=null&&table.transformSupply(ingredients,List.of(),false);
+        } else if (exact != null) {
+            var tx = GolemSupplies.reservePlain(List.of(table), exact);
+            paid = tx != null && tx.returnContainers() && tx.commit();
+        } else paid=table!=null&&table.transformSupply(ingredients,List.of(),false);
         if(!paid){
+            if (exact != null) { idle("Check Builder inputs and return space"); return; }
             // Make what is missing from the workshop's own stock, recursively, before giving up.
             var preparing=table==null?null:prepare(ws,ingredients,rpm);
             if(preparing!=null){state=preparing;showPreparation(state);return;}

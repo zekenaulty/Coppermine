@@ -28,13 +28,19 @@ A stocked Artisan can build any Milling House, Pressing House, Mixing House, Saw
 
 1. **Clear the lot.** Anchor your sheet for a new shop. For an upgrade, stand at the original machine and choose **Start upgrade**. Plan your tier, branch and private design before this step.
 2. **Stock the station.** The sheet's bill in **Blueprints** lists every part. Use water buckets for water. Fit a **Barrel Drawer** for the larger shops, which need more kinds of part than a plain table holds. You can also refill as it works.
-3. **Assign** with plain paper in your main hand. Chat lists what is still short. The Artisan's status shows the parts left, and the missing part or obstruction with its coordinates.
+3. **Assign** with plain paper in your main hand. Chat lists what is still short and the next supply step. The Artisan's status shows the parts left, and the missing part or obstruction with its coordinates.
 4. **Choose a finish** by holding it in your offhand as you assign. The worker then uses it wherever the drawing allows. With a Basin in stock at a Pressing House, hold the Depot or Basin you want. The worker never picks between them for you.
 5. **Set it up yourself.** When the last part is in, dial the water mills, fill any washing chamber and set the filters. Use the [commissioning plan](workshop-tiers.md#set-up-the-press) on the marked conduits. A new shop then registers. For an upgrade, choose **Finish**.
 
+**Let the station make missing parts.** Keep the Artisan powered and put plain ingredients in the station drawer. The Builder can make a part in steps or ask a qualified worker at the same station. You don't need a separate production order. For example, with the rest of the Tier V Sawmill kit ready, leave out two shafts and two cogwheels. Supply two Andesite Alloy and two extra oak planks. The Artisan can craft the shafts and then both cogwheels. Leave the Mechanical Saw for the building. For cutting, fit a separate saw.
+
+Check the Artisan's status for the part still owed, what is being made or the next missing input. Supply what it names, free drawer space for output and returns, or restore power. A paused order for that part still needs your attention. The same assignment resumes when it can. To stop, use plain paper on the Artisan again. Already paid work finishes at the station. A finished part in the drawer still needs installation.
+
 You can place parts yourself at any time. They count, and the worker skips them. If the lot is blocked, a part is refused or the drawer has no room for a returned bucket or crank, nothing is spent. Fix the cause and the same job carries on. Stopping leaves every placed part where it stands. The worker never clears blocks, moves a machine or swaps in a cheaper part. At Tier II it returns the starter's crank to the drawer.
 
-Renamed, filled or customized items stay in the drawer. Supply plain parts.
+For a **Mechanical Mixer**, supply a Cogwheel, an Andesite Casing, two Andesite Alloy and five plain iron ingots. An idle, powered Press Golem at the station makes the five Iron Sheets. The Artisan crafts the Whisk and then the Mixer. If you already have the Whisk, supply it with the Cogwheel and casing instead.
+
+The Builder and its manufacturing partners spend only plain ingredients for the build, whichever slot they occupy. If only named or modified items are left, add plain stock to resume. Your named ingot can stay in the drawer.
 
 In a private design, a stacked block takes as many items as it holds, so a double slab takes two and three candles take three. A waterlogged block also takes a water bucket and returns the empty one. In the Nether, the worker builds any shop whose drawing has no water.
 
@@ -76,4 +82,4 @@ For a **forecast** across assignments sharing a drawer, call [ConstructionSupply
 
 Use the Artisan as an existing production partner. The [Coordinator](../coppermine/src/main/java/dev/zythis/coppermine/WorkshopCoordinator.java) also ranks a Mixer for ordinary crafting. Mechanical Assembly handles sequenced assembly. No new golem prerequisite is needed. [Companion cranking](https://github.com/zekenaulty/Coppermine/issues/398#issuecomment-8089118903) still needs a reachable crank and a valid Create network. Keep its native speed, direction and stress.
 
-A Coordinator can dispatch station orders on a Project Table or Advanced Refinery. The existing finite [Request](workshop-production.md) control requires an equipped refinery and crew. Its [refinery kiln](advanced-refinery.md) uses powered fan batches, operating water and lava (1,000 mB each) and kindled heat. It does not use this example's coal price. A future adapter must use that route's own timing and eligibility.
+A Coordinator can dispatch station orders on a Project Table or Advanced Refinery. The existing finite [Request](workshop-production.md) control requires an equipped refinery and crew. Its [refinery kiln](advanced-refinery.md) uses powered fan batches, operating water and lava (1,000 mB each) and kindled heat. It does not use this example's coal price. A workshop assignment uses that firing route when a recipe and the required equipment are available. [See the station and installation receipts](evidence/dispatch-971-builder/README.md).

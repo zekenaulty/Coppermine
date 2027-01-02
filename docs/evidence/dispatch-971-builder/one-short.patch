@@ -1,0 +1,102 @@
+--- source.txt
++++ DispatchManufactureCatalog.java
+@@ -20 +20 @@
+-public final class WorkshopCatalogGameTests {
++public final class DispatchManufactureCatalog {
+@@ -22 +22 @@
+-    public static List<TestFunction> builderCatalog() {
++    public static List<TestFunction> manufactureCatalog() {
+@@ -25 +25 @@
+-            if (family == VillageBlueprint.SAWMILL || !family.workshop()) continue;
++            if (!family.workshop()) continue;
+@@ -47,2 +47,2 @@
+-        tests.add(ornate(false));
+-        tests.add(ornate(true));
++
++
+@@ -54 +54 @@
+-        String name = "builder_" + (upgrade ? "upgrades_" : "builds_") + family.name().toLowerCase(java.util.Locale.ROOT)
++        String name = "paid_" + (upgrade ? "upgrades_" : "builds_") + family.name().toLowerCase(java.util.Locale.ROOT)
+@@ -56 +56 @@
+-        return new TestFunction("workshop_catalog", name, "coppermine:works_lot", mobile ? 24000 : 6000, 0, true,
++        return new TestFunction("paidcatalog_catalog", name, "coppermine:works_lot", mobile ? 24000 : 6000, 0, true,
+@@ -71 +71 @@
+-            s.stock();
++            supply(s);
+@@ -74 +74 @@
+-            s.paid(label);
++            verify(s, label);
+@@ -87 +87 @@
+-        return new TestFunction("workshop_catalog", "builder_upgrades_raised_mill_" + stage + "_" + route + (mobile ? "_mobile" : "_station"),
++        return new TestFunction("paidcatalog_catalog", "paid_upgrades_raised_mill_" + stage + "_" + route + (mobile ? "_mobile" : "_station"),
+@@ -96,2 +96,2 @@
+-        String name = "builder_copies_private_" + family.name().toLowerCase(java.util.Locale.ROOT) + "_" + stage + "_" + route;
+-        return new TestFunction("workshop_private", name, "coppermine:works_lot", mobile ? 24000 : 6000, 0, true, h -> {
++        String name = "paid_copies_private_" + family.name().toLowerCase(java.util.Locale.ROOT) + "_" + stage + "_" + route;
++        return new TestFunction("paidcatalog_private", name, "coppermine:works_lot", mobile ? 24000 : 6000, 0, true, h -> {
+@@ -103 +103 @@
+-                s.stock();
++                supply(s);
+@@ -106 +106 @@
+-                s.paid("private " + facing + (mobile ? " mobile" : " station"));
++                verify(s, "private " + facing + (mobile ? " mobile" : " station"));
+@@ -123 +123 @@
+-        return new TestFunction("workshop_catalog", "builder_builds_crushing_house" + (mobile ? "_mobile" : "_station"),
++        return new TestFunction("paidcatalog_catalog", "paid_builds_crushing_house" + (mobile ? "_mobile" : "_station"),
+@@ -128 +128 @@
+-                s.stock();
++                supply(s);
+@@ -131 +131 @@
+-                    s.paid("fresh " + facing + (mobile ? " mobile" : " station"));
++                    verify(s, "fresh " + facing + (mobile ? " mobile" : " station"));
+@@ -148 +148 @@
+-        return new TestFunction("workshop_delivery", "builder_delivers_" + family.name().toLowerCase(java.util.Locale.ROOT),
++        return new TestFunction("paidcatalog_delivery", "paid_delivers_" + family.name().toLowerCase(java.util.Locale.ROOT),
+@@ -179 +179 @@
+-                s.stock();
++                supply(s);
+@@ -182 +182 @@
+-                    s.paid("delivery " + s.lot.forward() + " station");
++                    verify(s, "delivery " + s.lot.forward() + " station");
+@@ -209,0 +210,41 @@
++     private record Shortfall(net.minecraft.world.item.Item part, net.minecraft.world.item.Item ingredient, int per, int yield) {}
++    private static final java.util.Map<Site, Shortfall> selected = new java.util.WeakHashMap<>();
++    private static void supply(Site s) {
++        for (var item : List.of(
++            new Shortfall(Items.DARK_OAK_PLANKS, Items.DARK_OAK_LOG, 1, 4),
++            new Shortfall(Items.SPRUCE_PLANKS, Items.SPRUCE_LOG, 1, 4),
++            new Shortfall(Items.OAK_PLANKS, Items.OAK_LOG, 1, 4),
++            new Shortfall(Items.STONE_BRICKS, Items.STONE, 4, 4),
++            new Shortfall(AdvancedWorksGameTests.item("create:shaft"), AdvancedWorksGameTests.item("create:andesite_alloy"), 2, 8),
++            new Shortfall(Items.POLISHED_BLACKSTONE_BRICKS, Items.POLISHED_BLACKSTONE, 4, 4),
++            new Shortfall(Items.DEEPSLATE_TILES, Items.DEEPSLATE_BRICKS, 4, 4),
++            new Shortfall(Items.DEEPSLATE_BRICKS, Items.POLISHED_DEEPSLATE, 4, 4),
++            new Shortfall(Items.COBBLESTONE_SLAB, Items.COBBLESTONE, 3, 6),
++            new Shortfall(Items.WAXED_CUT_COPPER, Items.CUT_COPPER, 1, 1),
++            new Shortfall(Items.PRISMARINE, Items.PRISMARINE_SHARD, 4, 1),
++            new Shortfall(Items.IRON_BARS, Items.IRON_INGOT, 6, 16))) {
++            var n = s.bill.getOrDefault(item.part(),0);
++            if (n < 1) continue;
++            if (n == 1) s.bill.remove(item.part()); else s.bill.put(item.part(), n-1);
++            s.stock();
++            s.bill.put(item.part(), n);
++            s.put(item.ingredient(), item.per());
++            if (item.part()==Items.WAXED_CUT_COPPER) s.put(Items.HONEYCOMB,1);
++            selected.put(s,item);
++            return;
++        }
++        s.h.fail("Unpriced "+s.bill);
++    }
++
++    private static void verify(Site s, String label) {
++        var deficit = selected.remove(s);
++        int spare = deficit.yield()-1;
++        long n = s.count(deficit.part());
++        s.h.assertTrue(s.worker.batches()==1 && s.drawer.coordinator().size()==0 && n == spare
++            && s.count(deficit.ingredient())==0 && (deficit.part()!=Items.WAXED_CUT_COPPER || s.count(Items.HONEYCOMB)==0), deficit+" left "+n+" input "+s.count(deficit.ingredient())+" batches "+s.worker.batches());
++        com.mojang.logging.LogUtils.getLogger().info("DIRECTED_COST {} {} {} {} {} {} {} {}", s.family, s.route, s.stage, label, s.owed, deficit.part(), spare, s.level.getGameTime()-s.began);
++        if (spare > 0) s.h.assertTrue(s.drawer.tryWithdrawMatching(i->i.is(deficit.part()),spare).getCount()==spare,"remove counted surplus");
++        s.paid(label);
++    }
++
++}
