@@ -33,6 +33,8 @@ public final class ClockworkShotgun extends FlintlockPistol {
     public static final float PELLET_SHARE = .3f;
     /** The ring's angle from the aim line, in degrees, before a Precision Sight chokes it. */
     public static final float SPREAD = 5f;
+    /** How far apart two barrels' lines start when drawn together, so their centre pellets can be told apart. */
+    private static final double BARREL_GAP = .24;
     /** How far pellets and slugs reach, and how far out a Blast round bursts when nothing is nearer. */
     public static final double RANGE = 24, FUSE = 4;
     /** Two Blast rounds fired together burst as one blast this much stronger. */
@@ -89,6 +91,8 @@ public final class ClockworkShotgun extends FlintlockPistol {
         var pellets = new ArrayList<Map.Entry<FlintlockShot, Map<Entity, Integer>>>();
         var blasts = new ArrayList<FlintlockShot>();
         int fired = 0;
+        float phase = player.getRandom().nextInt(72);
+        var side = Vec3.directionFromRotation(0, player.getYRot() + 90).scale(BARREL_GAP / 2);
         for (int barrel = 0; barrel < volley.size(); barrel++) {
             var round = volley.get(barrel);
             var shell = new FlintlockShot(level, player, stack, round);
@@ -102,8 +106,8 @@ public final class ClockworkShotgun extends FlintlockPistol {
             if (load(round) == Load.BLAST) blasts.add(shell);
             else if (load(round) == Load.PELLETS) {
                 // The second barrel's ring sits between the first's pellets.
-                float phase = player.getRandom().nextInt(72) + barrel * 36;
-                pellets.add(Map.entry(shell, shell.scatter(pattern(aim, spread(stack), phase), RANGE)));
+                var mouth = volley.size() > 1 ? side.scale(barrel == 0 ? -1 : 1) : Vec3.ZERO;
+                pellets.add(Map.entry(shell, shell.scatter(pattern(aim, spread(stack), phase + barrel * 36), RANGE, mouth)));
             }
         }
         settle(pellets);

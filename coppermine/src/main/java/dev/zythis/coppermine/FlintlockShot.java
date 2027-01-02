@@ -252,9 +252,10 @@ public final class FlintlockShot extends ThrowableItemProjectile {
      * A shotgun's pellet lines, drawn at once from where the shell was spawned. Each pellet stops at the first block or
      * creature on its line, out to {@code reach}. Returns how many pellets found each creature or boss part; the weapon then
      * {@link #land lands} them, so pellets from one pull add up into a single hit that invulnerability ticks never
-     * swallow, shared practice counts once and each round's effect applies once.
+     * swallow, shared practice counts once and each round's effect applies once. {@code mouth} only shifts where the lines
+     * are drawn from.
      */
-    java.util.Map<Entity, Integer> scatter(List<Vec3> directions, double reach) {
+    java.util.Map<Entity, Integer> scatter(List<Vec3> directions, double reach, Vec3 mouth) {
         var hits = new LinkedHashMap<Entity, Integer>();
         if (!(level() instanceof ServerLevel server) || spent) return hits;
         var from = position();
@@ -268,7 +269,7 @@ public final class FlintlockShot extends ThrowableItemProjectile {
             var end = entity != null ? entity.getLocation() : to;
             if (entity != null) hits.merge(aimed(entity.getEntity(), from, to, PELLET_MARGIN), 1, Integer::sum);
             else if (block.getType() != HitResult.Type.MISS) server.sendParticles(ParticleTypes.SMOKE, end.x, end.y, end.z, 2, .02, .02, .02, .005);
-            pellet(server, from, end);
+            pellet(server, from.add(mouth), end);
         }
         return hits;
     }

@@ -443,13 +443,13 @@ def guidance(run):
     run.do("tick rate 20", "gamemode survival", "clear @s")
     run.gun(SHOTGUN, charge=60_000, solar=True, **FOCUSED)
     run.do("item replace entity @s hotbar.1 with coppermine:solar_coupler", "item replace entity @s hotbar.2 with coppermine:flintlock_solar_focus")
-    for name, index in (("shotgun", 0), ("coupler", 1), ("focus", 2)):
+    for name, index in (("shotgun", 8), ("coupler", 1), ("focus", 2)):
         s.act("open", "key", "key.inventory", "click")
         time.sleep(.8)
         x, y = 232 + 8 + index * 18 + 8, 97 + 142 + 8  # the hotbar row of a 176 by 166 inventory at 640 by 360
         s.act("hover", "mouse", "move", "--x", x, "--y", y)
         s.frame(f"guidance-{name}-tooltip", 6)
-        if index:
+        if name != "shotgun":
             for page, key in (("recipe", "r"), ("uses", "u")):
                 s.act("jei", "mouse", "move", "--x", x, "--y", y)
                 s.act("jei", "settle", 4)
