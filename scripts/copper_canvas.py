@@ -3030,10 +3030,10 @@ def pack(args):
     gear_recipes = {small_cog.NAME: (small_cog, "small cog"), millstone.NAME: (millstone, "millstone")}
     gear_masters = {}
     fresh_stills = set()
-    plates = approved_repairs.selected(library, sources, args.size, args.only)
     native = {}
     procedural = set()
     omni = canvas_omni.sprites(args.size, args.only)
+    plates = approved_repairs.selected(library, sources, args.size, args.only, replacements=omni)
     for record, path in masters(library, args.only):
         resource = record["resource"]
         if Sources.entry(resource) in omni:
