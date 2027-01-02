@@ -12,6 +12,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
+import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -208,13 +210,22 @@ public final class CombatSkills {
         PENDING_KILLS.put(event.getEntity(), new PendingKill(attack, event));
     }
 
+    /**
+     * Whether a death that was reported really happened. An Ender Dragon killed in flight keeps one health and refuses all
+     * further damage while it flies to its end, so entering that flight is its death.
+     */
+    static boolean slain(LivingEntity target) {
+        return target.getHealth() <= 0 && target.isDeadOrDying() || target instanceof EnderDragon dragon
+            && dragon.getPhaseManager().getCurrentPhase().getPhase() == EnderDragonPhase.DYING;
+    }
+
     /** Even a later LOWEST-priority protection listener can cancel death after our callback returns. */
     private static void finishKills(ServerTickEvent.Post ignored) {
         var pending = List.copyOf(PENDING_KILLS.values());
         PENDING_KILLS.clear();
         for (var kill : pending) {
             var event = kill.event;
-            if (event.isCanceled() || event.getEntity().getHealth() > 0 || !event.getEntity().isDeadOrDying()) continue;
+            if (event.isCanceled() || !slain(event.getEntity())) continue;
             confirmKill(kill.attack, event.getEntity());
         }
     }
