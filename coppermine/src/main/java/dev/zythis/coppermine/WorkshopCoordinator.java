@@ -133,12 +133,6 @@ public final class WorkshopCoordinator {
         return hint.drawing;
     }
 
-    // The station kiln takes the drawing synchronously when the Builder requests its own firing.
-    ConstructionProduction.Request takeBuilderFiring(UUID worker) {
-        var hint = building.get(worker);
-        return hint != null && worker.equals(hint.partner) ? takeHelp(worker, hint) : null;
-    }
-
     private Job builderHelp(AbstractMechanicalGolemEntity worker, GolemWorkstation station, ServerLevel level,
                             List<AbstractMechanicalGolemEntity> crew) {
         if (building.isEmpty()) return null;

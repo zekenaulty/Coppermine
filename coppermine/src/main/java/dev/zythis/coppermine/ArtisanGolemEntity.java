@@ -688,7 +688,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     }
     // The assigned Artisan is reserved from shared dispatch. Run its one paid craft here, with
     // the normal powered work, pending lease, save, delivery and learning paths below.
-    void startMasonry(GolemWorkstation ws, WorkshopPlanner.Producer recipe) {
+    void startConstructionCraft(GolemWorkstation ws, WorkshopPlanner.Producer recipe) {
         products.add(recipe.outputs().getFirst().copy());
         lastBatch = 1;
         committedDiscipline = GolemSkills.Discipline.CRAFTING;
@@ -698,10 +698,15 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         paidFor(recipe.id());
         beginStockCharge(ws, true);
         practicing(committedDiscipline);
-        state = "Construction · making stone bricks";
+        state = constructionCraftStatus();
         setChanged();
         sendData();
         setActiveBlockState(true);
+    }
+
+    private String constructionCraftStatus() {
+        return products.isEmpty() ? "Construction · finishing batch"
+            : "Construction · making " + products.getFirst().getHoverName().getString() + " → drawer";
     }
 
     void assignConstruction(ServerPlayer player) {
@@ -770,7 +775,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             practicing(committedDiscipline);
             remaining=Math.max(0,remaining-workSpeed(rpm,committedDiscipline));setChanged();setActiveBlockState(true);
             if(remaining>0){
-                state=construction!=null?"Construction · crafting Stone Bricks":
+                state=construction!=null?constructionCraftStatus():
                     committedDiscipline==GolemSkills.Discipline.TOOLMAKING&&!products.isEmpty()
                     ?"Repairing "+products.getFirst().getHoverName().getString()
                     :"Working · "+mode.label()+(lastBatch>1?" · "+lastBatch+" at once":"");

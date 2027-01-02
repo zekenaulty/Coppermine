@@ -19,11 +19,13 @@ final class RequestedIngredientSmelting {
     private UUID lastWorker;
     RequestedIngredientSmelting(AdvancedRefineryEntity host){this.host=host;}
     boolean request(UUID worker,List<Ingredient> ingredients){
+        return request(worker, ingredients, null);
+    }
+    boolean request(UUID worker, List<Ingredient> ingredients, ConstructionProduction.Request drawing) {
         if(ingredients.isEmpty()){requests.remove(worker);return false;}
         // The whole demand is needed to protect raw stock the order uses unfired. A planner demand never exceeds MAX_DEMAND.
         if(host.getLevel()==null||host.getLevel().isClientSide||host.isRemoved()||!host.holdsWorkerLease(worker)||ingredients.size()>WorkshopPlanner.MAX_DEMAND)return false;
-        requests.put(worker,new Demand(ingredients.stream().filter(in->!in.isEmpty()).toList(),host.getLevel().getGameTime(),
-                host.table().coordinator().takeBuilderFiring(worker)));return true;
+        requests.put(worker,new Demand(ingredients.stream().filter(in->!in.isEmpty()).toList(),host.getLevel().getGameTime(), drawing));return true;
     }
     void remove(UUID id){requests.remove(id);}
     void clear(){requests.clear();lastWorker=null;}
