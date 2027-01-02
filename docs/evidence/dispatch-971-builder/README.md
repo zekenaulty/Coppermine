@@ -23,7 +23,7 @@ The initial station tests began on `c64c7fed`. The placement proof below uses re
 | Linked Sawmill | A local saw, two Precision Funnels, one conduit into a powered Project Table and an Artisan. Pause the feed with one stripped dark oak log in the input barrel. Leave two dark oak logs in the table. Present five missing dark oak planks | The status read “To drawer · Need 5 Dark Oak Planks · Feed funnel paused”. On resuming, the saw supplied six planks. Both local logs remained and the Artisan ran zero batches. A separate slab quote correctly waited for three planks with the feed still paused. |
 | Delayed alternative | One Artisan paid for dark oak planks. A second could use spruce or dark oak. Save and read the first worker, fill the drawer, then free a slot | The pending four counted while absent. The full drawer delayed delivery. Four arrived once. The spruce log remained. A separate exact spruce quote still needed spruce. |
 | Partner ingredient selection | Named iron ingot before and after a plain one. In the first case, withdraw the plain ingot between the quote and the Press claim, then resupply | No payment on stale stock. Both orders produced one sheet in one Press batch. The plain ingot was spent and the original named one remained. |
-| Fabrication | Named chest before three plain ones, three hoppers, two copper ingots and one furnace. Start without the kiln lesson | No debit. Once the owner had learned the plan, one Artisan batch made one Integrated Kiln. Only the named chest remained. |
+| Fabrication | A named chest ahead of the full plain Integrated Kiln bill for the active profile. Start without the kiln lesson | No debit. Once the owner had learned the plan, one Artisan batch made one Integrated Kiln. Only the named chest remained. |
 | Five intermediate sheets | Ordinary Project Table with an Artisan, Press Golem, five iron ingots and two Andesite Alloy. The test presented one outstanding Whisk every ten ticks | The Press Golem ran five batches, then the Artisan ran one. One Whisk remained, with no spare sheets, ingots or alloy and no manual production order. |
 | Conversion cycle | Two ingots required, one already available | The first ingot stayed intact. Adding nine nuggets allowed one batch and left two ingots. |
 
@@ -35,18 +35,26 @@ The two-lot Refinery check first failed because taking a kiln request discarded 
 
 The rotated Sawmill V drawings have 177 non-clearance, non-flowing positions. The IV to V difference by position is 11 additions, consisting of five dark oak planks, two spruce planks, one glass, one shroomlight, one Artisan Golem and one advanced compact water mill. A drawing comparison cannot determine actual replacements in a modified lot.
 
+## Material selection and recovery
+
+* **Personalized ingredients.** The player can leave a named ingot before or after a plain one. The worker binds the actual spendable ingredient and checks it again at payment. Only plain ingredients count. A press that lost the plain ingot after the quote waited and made one sheet on resupply. The named ingot stayed untouched.
+* **Kiln.** The first Easy check incorrectly expected the Normal payment. The new assertion checks two plain chests and one hopper on Easy, three of each otherwise, and one furnace on every profile. The remaining two inputs are copper ingots on Easy and Normal, a pressure frame and thermal regulator on Expert, and a frame bank and regulator bank on Extreme. The lesson check precedes payment. The named chest stays.
+* **Water mill.** For a Sawmill IV to V, replace one Advanced Compact Water Mill in the drawer with four Compact Water Mills, four Gearboxes and one water bucket. With Geared knowledge staged, the sole Artisan paid once. One empty bucket remained while the mill was pending and after placement. The old fixtures survived. This check uses the standard upgrade. Deep owns selected swaps.
+* **Trim.** An unselected stone finish could cause the Builder to keep ordering bricks. The Wash V upgrade now uses four shards for the last prismarine. The mobile Mixing IV worker previously placed three of four pieces, then could not fly home. It now supplies the short course before departure.
+* **Waxed Cut Copper.** Both modes charged four waxed blocks, fitted one cut piece and left three. With three blocks plus cut copper and honeycomb, only the latter two paid. With three alone the Artisan named the missing block, spent nothing, then resumed on the fourth. Both direct and resupplied builds registered IV after commissioning. This ranks on-hand ingredients for the Builder. All ordinary order preferences and the search limits stay in force.
+
 ## Reproduce
 
-Use an isolated development checkout with the pinned dependencies and JDK 21. The focused run was local so a station failure could be isolated ahead of the physical placement handoff.
+Use a disposable development checkout with the pinned dependencies and JDK 21. These focused local checks isolate assignment, payment and placement while other changes wait for the shared integration window.
 
 ```sh
 bash gradlew --offline --no-daemon --project-cache-dir .gradle/copper-tests -Pcoppermine -PcopperTests runGameTestServer \
-  -PgameTests=construction_manufacturing,construction_golem,construction_supply781,threelivegolemsmakediamond,brassdemandkeepswashing,brickdemandreservesrawclay,cancelledandunpoweredorders,anorderfireswholestacks,stockorderfiresonly,differentsmeltsforoneorder,ingredientmatchinghandles,stationordersplitssheet,stationandpersonalpress,personalandstationpress,largequeuesurvivesreload,aningotordercannotfund,apersonalorderborrows,anautomaticalloytarget,plank_supply,press_supply,artisan_supply
+  -PgameTests=construction_manufacturing,builder_manufacturing,workshop_builder,construction_golem,construction_supply781,threelivegolemsmakediamond,brassdemandkeepswashing,brickdemandreservesrawclay,cancelledandunpoweredorders,anorderfireswholestacks,stockorderfiresonly,differentsmeltsforoneorder,ingredientmatchinghandles,stationordersplitssheet,stationandpersonalpress,personalandstationpress,largequeuesurvivesreload,aningotordercannotfund,apersonalorderborrows,anautomaticalloytarget,plank_supply,press_supply,artisan_supply
 ```
 
-The earlier station-only Normal run passed 79 required tests. It included 24 manufacturing, 12 construction, seven construction supply, eight ingredient smelting, seven order or supply regressions, nine Artisan supply, five plank supply and seven press supply. Count the three-worker test once. It requests multiple successful attempts.
+Normal passed 129 required tests, including 26 station and 30 Builder checks. The other 73 cover workshop installation, ordinary construction, paving, ingredient smelting and station supplies. Count the three-worker test once even when it requires multiple attempts.
 
-I repeated the 24 manufacturing checks alone with Easy, Expert and Extreme. All 24 passed on each. For those passes I started the stopped disposable GameTest world with a test-only `world/coppermine-industrial.json` containing `{"schema":1,"active":"easy","history":[]}`, substituting the selected profile ID each time. I checked the server's loaded profile in QuestBundles for each run, then restored the disposable Normal default. These runs compare the same cases under different recipe packs. They do not exhaust the different tier bills.
+The two manufacturing batches also passed 56/56 each on Easy, Expert and Extreme. For those runs the stopped disposable GameTest world used `world/coppermine-industrial.json` with `{"schema":1,"active":"easy","history":[]}`, substituting the profile ID each time. The QuestBundles startup line confirmed each loaded profile. Restore the disposable Normal default after the process stops.
 
 ## From the assigned print to the receiver
 
@@ -76,6 +84,35 @@ Each case uses paper once through the block interaction in reach, with no hand p
 [Paper assignment](assigned.png) → [restart](reopened.png) → [ten pastes filed](filed2.png) → [plaque job](next.png) → [confirmation](confirm.png). [Server readings](readings.txt) include the assignment ID, payment, completed batches and receiver contents.
 
 The test removed drive power at the first paid shaft. Save and Quit, close the process, then reopen the same disposable world. The same assignment and debit survived. Restoring the motor finished three batches. Set both rear drives to 64 RPM. After confirming Logs → Planks, the street barrel at 3,80,4 received one oak log. The first check still showed an empty exit. The next found six planks at 3,80,9 and neither drawer held boards. A later camera move off the supported floor killed the disposable player after the readings. No collection or independent discovery claim.
+
+## One missing material across the workshop catalog
+
+This is directed local coverage. The [fixture delta](one-short.patch) derives a disposable copy of the existing catalog. It adds the Sawmill to the same loop and replaces one billed unit with its recipe inputs. The fixture checks one paid batch, no standing order, all raw inputs spent, the expected surplus and every required cell. It collects any measured surplus before the original empty-drawer assertions. A commissioned lower tier, unlocked print or source design can be staged. The fixture calls the assignment handler. The eight Sawmill cases above exercise paper in hand.
+
+| Starting point | Easy cases |
+| --- | ---: |
+| Six families from I through V plus the second mill fork at IV and V, both modes | 64 |
+| Ordinary one-tier upgrades, both modes | 52 |
+| Older raised Milling House upgrades, including the other fork | 12 |
+| Standalone Crushing House, both modes | 2 |
+| Rotated private prints at I and V and a private crusher fork | 13 |
+| Tier III production with supplied operating stock, before and after block entity reload | 5 |
+
+[The Easy ledger](easy-catalog.tsv) records 129 passes from 148 at [d1a5fe93](https://github.com/zekenaulty/Coppermine/commit/d1a5fe937da357f7151dbd955e03184a168948d9). The 19 mobile failures waited for paving. A short course needed an extra brick, but the one-unit quote counted a brick already owed to the course. After excluding the allocated bricks from that quote, all 19 passed at [db96ab5b](https://github.com/zekenaulty/Coppermine/commit/db96ab5ba9deb2442d72e552d514a7d9f0484e31). The ledger separates these pins. It measures one missing unit per build. A stocked kit, recipe availability for every possible deficit and a fresh Survival run are separate questions.
+
+Use a disposable checkout with JDK 21. Set the profile as above while the test server is stopped. Only the test run includes this temporary Java source.
+
+```sh
+export EXTRA_CATALOG="$(mktemp -d)"
+sed '/^    \/\*\* Double slabs/,$d' coppermine/src/testmod/java/dev/zythis/coppermine/WorkshopCatalogGameTests.java > "$EXTRA_CATALOG/source.txt"
+patch -s -o "$EXTRA_CATALOG/DispatchManufactureCatalog.java" "$EXTRA_CATALOG/source.txt" \
+  < docs/evidence/dispatch-971-builder/one-short.patch
+printf '%s\n' 'gradle.projectsEvaluated { gradle.rootProject.sourceSets.main.java.srcDir(new File(System.getenv("EXTRA_CATALOG"))) }' > "$EXTRA_CATALOG/init.gradle"
+bash gradlew -I "$EXTRA_CATALOG/init.gradle" --offline --no-daemon --project-cache-dir .gradle/copper-tests \
+  -Pcoppermine -PcopperTests runGameTestServer -PgameTests=paidcatalog_catalog,paidcatalog_private,paidcatalog_delivery
+```
+
+These are Project Table checks. The private-print subset samples one orientation and one mode per print. Only the delivery subset and Crushing actually process stock after installation. The delivery subset stages feed, outlet filters where needed and the requested job. It doesn't measure discovery. [Claude retains the physical path](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8295987451) for the optional Clockmaker bench. It is a read-only survey in `MillUpgrade` and currently has no assignable ticket. The Builder cannot infer permission to build it from that survey.
 
 ## Limits
 

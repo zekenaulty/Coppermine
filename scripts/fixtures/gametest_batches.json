@@ -46,6 +46,8 @@
   "construction_golem:0": 12,
   "mobile_construction:0": 11,
   "construction_supply781:0": 7,
+  "construction_manufacturing:0": 26,
+  "builder_manufacturing:0": 30,
   "construction_workshops:0": 17,
   "direct_workshops:0": 25,
   "converted_mill:0": 4,

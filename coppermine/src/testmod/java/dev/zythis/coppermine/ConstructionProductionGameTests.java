@@ -836,22 +836,37 @@ public final class ConstructionProductionGameTests {
         var named = new ItemStack(CHEST);
         named.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Keep me"));
         h.assertTrue(table.depositDrawer(-1, named.copy(), false).isEmpty(), "named fixture");
-        put(table, "minecraft:chest", 3);
-        put(table, "minecraft:hopper", 3);
-        put(table, "minecraft:copper_ingot", 2);
-        put(table, "minecraft:furnace", 1);
+        var profile = IndustrialProfile.active(level.getServer());
+        var bill = new LinkedHashMap<String, Integer>();
+        bill.put("minecraft:chest", profile == IndustrialProfile.EASY ? 2 : 3);
+        bill.put("minecraft:hopper", profile == IndustrialProfile.EASY ? 1 : 3);
+        bill.put("minecraft:furnace", 1);
+        switch (profile) {
+            case EASY, NORMAL -> bill.put("minecraft:copper_ingot", 2);
+            case EXPERT -> {
+                bill.put("coppermine:pressure_frame", 1);
+                bill.put("coppermine:thermal_regulator", 1);
+            }
+            case EXTREME -> {
+                bill.put("coppermine:frame_bank", 1);
+                bill.put("coppermine:regulator_bank", 1);
+            }
+        }
+        bill.forEach((id, n) -> put(table, id, n));
         h.startSequence().thenWaitUntil(() -> h.assertTrue(builder.workRpm() != 0 && table.holdsWorkerLease(builder.workerId()), "drive"))
             .thenExecute(() -> {
                 var refusal = ConstructionMaterials.manufacture(owner, builder, table, drawing);
-                h.assertTrue(!builder.dispatchPaid() && table.countItem(HOPPER) == 3
-                    && table.physicalSupply(new ItemStack(CHEST)) == 3, refusal);
+                h.assertTrue(!builder.dispatchPaid() && table.physicalSupply(named) == 1, refusal);
+                bill.forEach((id, n) -> h.assertTrue(table.physicalSupply(new ItemStack(item(id))) == n, id + " before lesson"));
                 Copperline.data(owner).putInt("FabricationKnowledge", IntegrationPlan.Mastery.KILN.bit);
                 var status = ConstructionMaterials.manufacture(owner, builder, table, drawing);
                 h.assertTrue(builder.pendingUnits(new ItemStack(kiln)) == 1, status);
             }).thenWaitUntil(() -> h.assertTrue(table.countItem(kiln) == 1, builder.status()))
-            .thenExecute(() -> h.assertTrue(table.physicalSupply(named) == 1 && table.physicalSupply(new ItemStack(CHEST)) == 0
-                && table.countItem(HOPPER) == 0 && table.countItem(FURNACE) == 0 && table.countItem(COPPER_INGOT) == 0
-                && builder.batches() == 1 && table.coordinator().size() == 0, "paid without changing the named chest"))
+            .thenExecute(() -> {
+                bill.forEach((id, n) -> h.assertTrue(table.physicalSupply(new ItemStack(item(id))) == 0, id + " after payment"));
+                h.assertTrue(table.physicalSupply(named) == 1 && builder.batches() == 1
+                    && table.coordinator().size() == 0, "paid without changing the named chest");
+            })
             .thenSucceed();
     }
 }
