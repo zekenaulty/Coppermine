@@ -283,7 +283,9 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     /** Spend matching basin contents first. Whole buckets can supply a second fluid without mixing tanks.
      * Partial buckets leave their exact remainder in the single basin. */
     private BasinPayment basinPayment(List<SizedFluidIngredient> fluids){
-        var held=tank.getFluid().copy();
+        return basinPayment(fluids, tank.getFluid().copy());
+    }
+    private BasinPayment basinPayment(List<SizedFluidIngredient> fluids, FluidStack held){
         var buckets=new ArrayList<Ingredient>();
         for(var need:fluids){
             int missing=need.amount();
@@ -686,22 +688,95 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         if(executionMode(sl)==Mode.ASSEMBLY){var h=SequencedAssemblyHelper.findById(sl,id);return h==null?List.of():List.of(SequencedAssemblyHelper.rollResultPool(h.value(),sl.random));}
         var p=WorkshopPlanner.producer(sl,id);return p==null?List.of():p.roll(sl);
     }
-    // The assigned Artisan is reserved from shared dispatch. Run its one paid craft here, with
-    // the normal powered work, pending lease, save, delivery and learning paths below.
-    void startMasonry(GolemWorkstation ws, WorkshopPlanner.Producer recipe) {
-        products.add(recipe.outputs().getFirst().copy());
+    // A construction quote cannot charge the source. Price the single basin as it would
+    // stand after topping up, then recheck this same plan on the authorized payment tick.
+    private record ConstructionBasin(BasinPayment payment, FluidStack refill) {}
+
+    private ConstructionBasin constructionBasin(GolemWorkstation ws, List<SizedFluidIngredient> fluids) {
+        var held = tank.getFluid();
+        GolemReach sources = null;
+        for (var need : fluids) {
+            if (!held.isEmpty() && !need.ingredient().test(held)) continue;
+            for (var sample : need.getFluids()) {
+                if (!held.isEmpty() && !FluidStack.isSameFluidSameComponents(held, sample)) continue;
+                // Repeated steps share one fill. Count the basin only once across those steps.
+                int total = fluids.stream().filter(f -> f.ingredient().test(sample)).mapToInt(SizedFluidIngredient::amount).sum();
+                int missing = total - held.getAmount();
+                if (missing <= 0 || total > TANK) continue;
+                if (sources == null) sources = reach(ws);
+                if (sources.available(s -> FluidStack.isSameFluidSameComponents(s, sample), missing) < missing) continue;
+                var plan = basinPayment(fluids, sample.copyWithAmount(total));
+                if (plan != null) return new ConstructionBasin(plan, sample.copyWithAmount(missing));
+            }
+        }
+        return new ConstructionBasin(basinPayment(fluids), FluidStack.EMPTY);
+    }
+
+    List<Ingredient> constructionBuckets(GolemWorkstation ws, WorkshopPlanner.Producer recipe) {
+        var plan = constructionBasin(ws, recipe.fluids()).payment();
+        return plan == null ? null : plan.buckets();
+    }
+
+    // The assigned Artisan cannot claim its own hint. Pay one qualified operation with
+    // the exact free drawer units, then use the normal powered work and delivery paths.
+    String startConstructionCraft(GolemWorkstation ws, WorkshopPlanner.Producer recipe,
+                                  List<Ingredient> payment, WorkshopCoordinator.Job order, int knowledge) {
+        var sl = (ServerLevel) level;
+        var drawer = ws.drawer(sl);
+        var need = toolFor(recipe);
+        if (need != null && !equip(ws, need)) return "Check the fitted tool";
+        if (recipe.kind() == WorkshopPlanner.Kind.FABRICATE) {
+            var result = GolemFabrication.run(sl, (IntegrationPlan) recipe.holder().value(), knowledge,
+                List.of(drawer), false, false, payment);
+            if (result.product().isEmpty()) return result.needsParts() ? "Check fabrication inputs" : result.blocker();
+            beginPaidConstruction(ws, recipe, order, List.of(result.product()));
+            return "";
+        }
+        var plan = constructionBasin(ws, recipe.fluids());
+        var basin = plan.payment();
+        if (basin == null || payment.size() != recipe.inputs().size() + basin.buckets().size())
+            return "Check basin and buckets";
+        var tx = GolemSupplies.reservePlain(List.of(drawer), payment);
+        if (tx == null || !tx.returnContainers()) return "Check inputs and return space";
+        for (int i = 0; i < basin.buckets().size(); i++)
+            if (!basin.buckets().get(i).test(tx.paid(recipe.inputs().size() + i))) return "Recheck the filled buckets";
+        var refill = plan.refill();
+        if (!refill.isEmpty()) {
+            // A single source can supply less than the combined quote. Keep the partial
+            // fill for the next attempt without spending any of the reserved drawer items.
+            var got = reach(ws).drain(s -> FluidStack.isSameFluidSameComponents(s, refill), refill.getAmount());
+            if (tank.fill(got, IFluidHandler.FluidAction.EXECUTE) != refill.getAmount()) return "Check the fluid supply";
+        }
+        var output = recipe.roll(sl);
+        if (output.isEmpty() || !tx.commit()) return "Recheck recipe and stock";
+        if (!recipe.fluids().isEmpty()) tank.setFluid(basin.remainder());
+        committedToolId = null;
+        committedToolUses = 0;
+        wearTool(recipe, true);
+        beginPaidConstruction(ws, recipe, order, output);
+        return "";
+    }
+
+    void beginPaidConstruction(GolemWorkstation ws, WorkshopPlanner.Producer recipe,
+                                WorkshopCoordinator.Job order, List<ItemStack> output) {
+        products.addAll(output);
         lastBatch = 1;
-        committedDiscipline = GolemSkills.Discipline.CRAFTING;
-        committedExperience = 1;
+        committedDiscipline = GolemSkills.forProducer(recipe);
+        committedExperience = GolemSkills.workUnits(recipe);
         total = remaining = recipe.work();
         committed = true;
         paidFor(recipe.id());
-        beginStockCharge(ws, true);
+        beginConstructionCharge(ws, order);
         practicing(committedDiscipline);
-        state = "Construction · making stone bricks";
+        state = constructionCraftStatus();
         setChanged();
         sendData();
         setActiveBlockState(true);
+    }
+
+    private String constructionCraftStatus() {
+        return products.isEmpty() ? "Construction · finishing batch"
+            : "Construction · making " + products.getFirst().getHoverName().getString() + " → drawer";
     }
 
     void assignConstruction(ServerPlayer player) {
@@ -770,7 +845,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             practicing(committedDiscipline);
             remaining=Math.max(0,remaining-workSpeed(rpm,committedDiscipline));setChanged();setActiveBlockState(true);
             if(remaining>0){
-                state=construction!=null?"Construction · crafting Stone Bricks":
+                state=construction!=null?constructionCraftStatus():
                     committedDiscipline==GolemSkills.Discipline.TOOLMAKING&&!products.isEmpty()
                     ?"Repairing "+products.getFirst().getHoverName().getString()
                     :"Working · "+mode.label()+(lastBatch>1?" · "+lastBatch+" at once":"");
@@ -783,6 +858,14 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             finishStationBatch(ws,products);products.clear();committed=false;publishPaid(ws);batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
         }
         if(construction!=null){build(sl,ws);return;}
+        var help = stationJob();
+        if (help != null && help.buildingInputs() != null) {
+            var recipe = WorkshopPlanner.producer(sl, help.recipe());
+            if (recipe == null) { idle("Check Builder recipe"); return; }
+            String issue = startConstructionCraft(ws, recipe, help.buildingInputs(), help, help.knowledge());
+            if (!issue.isEmpty()) idle(issue);
+            return;
+        }
         if(mode==Mode.TOOLING){
             var table=ws.drawer(level);
             if(!toolmaking(ws)){idle("Fit a Toolmaking Module to the workstation");return;}

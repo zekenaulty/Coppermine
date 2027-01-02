@@ -81,6 +81,8 @@ final class WorkshopPlanner {
         default ItemStack goal(){return ItemStack.EMPTY;}
         /** A station can delegate a payable leaf to a different specialist while searching through the full tree. */
         default boolean mayDispatch(Producer producer){return true;}
+        /** A construction bill has already set aside every installed part and other commitment. */
+        default boolean preferOnHand(){return false;}
         /** CRAFT is open to every golem; this decides PROCESS, STRIP and LAVA producers. */
         boolean runs(Producer producer);
         /** Intervention that would enable an otherwise supported native operation. */
@@ -251,13 +253,16 @@ final class WorkshopPlanner {
                         .mapToInt(p->WorkshopRecipePolicy.priority(level,p.id(),item.getDefaultInstance())).min().orElse(Integer.MAX_VALUE);
                 choices=choices.stream().filter(p->WorkshopRecipePolicy.priority(level,p.id(),item.getDefaultInstance())<=best).toList();
             }
-            if(choices.size()<=PRODUCERS)return choices;
+            // Before recursing into an alternative (e.g. stripping waxed copper back to ingots),
+            // try the recipes the drawing can already pay. One stack must cover every occurrence.
+            boolean building=can.preferOnHand();
+            if(choices.size()<=PRODUCERS&&(!building||choices.size()<2))return choices;
             var payable=new ArrayList<Producer>();
             var other=new ArrayList<Producer>();
             for(var p:choices){
                 if(p.kind()==Kind.SMELT&&!can.fires())continue;
-                if(p.inputs().stream().allMatch(in->available.computeIfAbsent(in,view::countAvailableIngredient)>0))
-                    payable.add(p);
+                boolean stocked=p.inputs().stream().allMatch(in->available.computeIfAbsent(in,view::countAvailableIngredient)>0);
+                if(stocked&&(!building||view.missingIngredients(p.inputs()).isEmpty()))payable.add(p);
                 else other.add(p);
             }
             payable.addAll(other);
