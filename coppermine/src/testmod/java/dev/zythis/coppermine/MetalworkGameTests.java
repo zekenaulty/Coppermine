@@ -73,14 +73,16 @@ public final class MetalworkGameTests {
         var iron=bulk(armor(),Items.IRON_INGOT,1).result();
         var steel=bulk(armor(),item("steel_ingot"),1).result();
         var gold=bulk(armor(),item("rose_gold_ingot"),1).result();
-        h.assertTrue(bronze.getMaxDamage()==armor().getMaxDamage()+60&&EquipmentProgress.armorBonus(iron)==.25
-            &&Math.abs(EquipmentProgress.toughnessBonus(steel)-.2)<.001&&gold.getEnchantmentValue()==armor().getEnchantmentValue()+6,"distinct armor roles");
+        h.assertTrue(bronze.getMaxDamage()==armor().getMaxDamage()+60&&Math.abs(EquipmentProgress.armorBonus(iron)-.005)<1e-6
+            &&Math.abs(EquipmentProgress.toughnessBonus(steel)-.004)<1e-6&&gold.getEnchantmentValue()==armor().getEnchantmentValue()+6,"distinct armor roles");
         var armor=armor();EquipmentProgress.experience(armor,"Protection",2304);
-        armor=bulk(armor,Items.IRON_INGOT,64).result();
+        armor=bulk(armor,Items.COPPER_BLOCK,1).result();
+        var ironBlocks=ResourceCompression.tierItem(Items.IRON_BLOCK,4);
+        for(int i=0;i<2;i++)armor=bulk(armor,ironBlocks,1).result();
         var fitting=new ItemStack(EquipmentContent.PLATE.get(),3);
         var partial=ToolmakingMenu.quote(armor,fitting,null,false,true,true);
-        h.assertTrue(partial.materialUse()==1&&EquipmentProgress.armorBonus(partial.result())==2
-            &&EquipmentProgress.armorBonus(armor)>1.75&&EquipmentProgress.plan(partial.result(),fitting,false).result().isEmpty(),
+        h.assertTrue(partial.materialUse()==1&&EquipmentProgress.armorBonus(partial.result())==3.75
+            &&EquipmentProgress.armorBonus(armor)>3.5&&EquipmentProgress.plan(partial.result(),fitting,false).result().isEmpty(),
             "laminate must allow the partial gain, then stop at cap");
         var gem=bulk(OmniToolGameTests.fresh(),Items.AMETHYST_BLOCK,64);
         h.assertTrue(!gem.result().isEmpty()&&gem.materialUse()<64&&bulk(gem.result(),Items.AMETHYST_SHARD,64).result().isEmpty(),
@@ -125,7 +127,7 @@ public final class MetalworkGameTests {
         EquipmentProgress.refreshDurability(chest);
         var result=bulk(chest,Items.IRON_INGOT,2).result();
         h.assertTrue(chest.getMaxDamage()==360&&result.getMaxDamage()==384&&Metalwork.paid(result,Items.IRON_INGOT)==2
-            &&Math.abs(EquipmentProgress.armorBonus(result)-.38)<.00001,"earlier payment was lost or repeat received a full first bonus");
+            &&Math.abs(EquipmentProgress.armorBonus(result)-.185)<.00001,"earlier payment was lost or repeat received a full first bonus");
         h.succeed();
     }
 }

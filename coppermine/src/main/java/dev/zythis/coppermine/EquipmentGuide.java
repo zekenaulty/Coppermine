@@ -75,7 +75,8 @@ public final class EquipmentGuide {
             lines.add(Component.literal("First gains per metal and piece").withStyle(ChatFormatting.AQUA));
             for(var line:material(input,new ItemStack(ToolmakingContent.OMNI_TOOL.get()),true))
                 lines.add(line.copy().withStyle(ChatFormatting.GRAY));
-            lines.add(Component.literal("Clockwork armor • "+gains(m,1,false,false)).withStyle(ChatFormatting.AQUA));
+            lines.add(Component.literal("Clockwork armor • "+armorGains(m,1,firstArmorStep(m))).withStyle(ChatFormatting.AQUA));
+            if(m.armor()>0||m.toughness()>0)lines.add(Component.literal("  "+armorReach(m)).withStyle(ChatFormatting.AQUA));
             lines.add(Component.literal("Flintlock and Shotgun • "+gains(m,1,false,true)).withStyle(ChatFormatting.AQUA));
             lines.add(Component.literal(pieces).withStyle(accessory?ChatFormatting.GREEN:ChatFormatting.GRAY));
             if(accessory)lines.add(Component.literal(m.durability()>0?"  +"+num(2*m.durability())+" durability":"  Core progress only")
@@ -98,12 +99,14 @@ public final class EquipmentGuide {
         String station=ToolmakingMenu.requiresModule(gear,input,true)?" • Toolmaking Module":"";
         lines.add(Component.literal((compact?"Project Table":"Project Table → Equipment")+station));
         if(payment.value()>1)lines.add(Component.literal("1 block = "+String.format(java.util.Locale.US,"%,d",payment.value())+" items • Excess returned"));
-        lines.add(Component.literal("Unit costs "+Metalwork.cost(0)+", "+Metalwork.cost(1)+", "+Metalwork.cost(2)+", "+Metalwork.cost(3)+"… • Repeats "+Metalwork.falloffPercent()+"%"));
+        lines.add(Component.literal("Unit costs "+Metalwork.cost(0)+", "+Metalwork.cost(1)+", "+Metalwork.cost(2)+", "+Metalwork.cost(3)+"… • "
+            +(gear.getItem() instanceof EquipmentContent.Armor?"Later steps add more armor":"Repeats "+Metalwork.falloffPercent()+"%")));
         if(gear.getItem() instanceof EquipmentContent.GearItem)
             lines.add(Component.literal("Accessory • "+(m.durability()>0?"+"+num(2*m.durability())+" durability":"No durability gain")));
         else{
             String label=omni?(compact?"Omni-Tool":"Omni"):pistol?"Flintlock":"Armor";
-            lines.add(Component.literal(label+" • "+gains(m,1,omni,pistol)));
+            lines.add(Component.literal(label+" • "+(omni||pistol?gains(m,1,omni,pistol):armorGains(m,1,firstArmorStep(m)))));
+            if(!omni&&!pistol&&(m.armor()>0||m.toughness()>0))lines.add(Component.literal(armorReach(m)));
         }
         if(omni)m.trait().ifPresent(t->lines.add(Component.literal(OmniMaterial.TRAIT_UNITS+" units • ")
             .append(Component.translatable("trait.coppermine."+t.getSerializedName())).append(" • ")
@@ -118,12 +121,22 @@ public final class EquipmentGuide {
         });
         return lines;
     }
-    private static String gains(OmniMaterial m,double weight,boolean omni,boolean pistol){
+    private static double firstArmorStep(OmniMaterial m){return ArmorCurve.configured().weight(ArmorCurve.pace(m));}
+    private static String armorReach(OmniMaterial m){
+        double all=ArmorCurve.configured().weights().getLast();
+        var parts=new ArrayList<String>();
+        if(m.armor()>0)parts.add("+"+num(m.armor()*all)+" armor");
+        if(m.toughness()>0)parts.add("+"+num(m.toughness()*all)+" toughness");
+        return "Up to "+String.join(" and ",parts)+" from repeats";
+    }
+    private static String armorGains(OmniMaterial m,double weight,double protection){return gains(m,weight,protection,false,false);}
+    private static String gains(OmniMaterial m,double weight,boolean omni,boolean pistol){return gains(m,weight,weight,omni,pistol);}
+    private static String gains(OmniMaterial m,double weight,double protection,boolean omni,boolean pistol){
         var parts=new ArrayList<String>();
         if(m.durability()!=0)parts.add("+"+num(m.durability()*weight*(omni?1:2))+" durability");
         if(omni&&m.speed()!=0)parts.add("+"+(weight==1?String.format(Locale.ROOT,"%.2f",m.speed()):num(m.speed()*weight))+" speed");
-        if(!omni&&!pistol&&m.armor()!=0)parts.add("+"+num(m.armor()*weight)+" armor");
-        if(!omni&&!pistol&&m.toughness()!=0)parts.add("+"+num(m.toughness()*weight)+" toughness");
+        if(!omni&&!pistol&&m.armor()!=0)parts.add("+"+num(m.armor()*protection)+" armor");
+        if(!omni&&!pistol&&m.toughness()!=0)parts.add("+"+num(m.toughness()*protection)+" toughness");
         if(m.enchantability()!=0)parts.add("+"+num(m.enchantability()*weight)+" enchantability");
         if((omni||pistol)&&m.damage()!=0)parts.add("+"+num(m.damage()*weight)+(omni?" blade":" damage"));
         return String.join(" • ",parts);
@@ -164,6 +177,25 @@ public final class EquipmentGuide {
     private static int statInvestments(ItemStack gear){
         return PistolProgression.is(gear)?PistolProgression.investments(gear):EquipmentProgress.units(gear);
     }
+    /** What this piece gives when worn: its own plates plus everything developed, against the configured most. */
+    static Component pieceTotal(ItemStack gear){
+        int base=((EquipmentContent.Armor)gear.getItem()).getDefense();
+        double bonus=EquipmentProgress.armorBonus(gear);
+        return Component.literal("Armor "+num(base+bonus)+" • "+base+" base + "+num(bonus)+"/"+num(CopperlineConfig.gearArmorCap())+" bonus"
+            +(EquipmentProgress.worn(gear)?" once repaired":""));
+    }
+    /** Older payments may have had other prices, so this is only what the steps cost today. */
+    private static String spent(int steps){
+        if(steps<=0||steps>100_000)return "";
+        long total=0;
+        for(int i=0;i<steps;i++)total+=Metalwork.cost(i);
+        return String.format(Locale.US," • About %,d spent",total);
+    }
+    private static String stepGain(ItemStack before,ItemStack after){
+        double armor=EquipmentProgress.armorBonus(after)-EquipmentProgress.armorBonus(before);
+        double toughness=EquipmentProgress.toughnessBonus(after)-EquipmentProgress.toughnessBonus(before);
+        return armor>0?" → +"+num(armor)+" armor":toughness>0?" → +"+num(toughness)+" toughness":"";
+    }
     private static Component pendingLine(int tier,Item item){
         return Component.literal("Rank "+(tier*2)+" core • "+name(OmniMaterial.of(item))+" paid").withStyle(ChatFormatting.GOLD);
     }
@@ -188,9 +220,10 @@ public final class EquipmentGuide {
                 +" to next slot • Only levels 1–10 count").withStyle(ChatFormatting.GRAY));
         }else{
             var bonus=Metalwork.bonus(gear);
+            if(gear.getItem() instanceof EquipmentContent.Armor)lines.add(pieceTotal(gear));
             lines.add(Component.literal(pistol?"+"+num(bonus.damage())+" material damage • Enchantability "+gear.getEnchantmentValue()
-                :gear.getItem() instanceof EquipmentContent.Armor?"+"+num(EquipmentProgress.armorBonus(gear))+" armor • +"
-                    +num(EquipmentProgress.toughnessBonus(gear))+" toughness • Enchantability "+gear.getEnchantmentValue()
+                :gear.getItem() instanceof EquipmentContent.Armor?"Toughness "+num(EquipmentProgress.toughnessBonus(gear))
+                    +"/"+num(CopperlineConfig.gearToughnessCap())+" • Enchantability "+gear.getEnchantmentValue()
                 :"+"+bonus.durability()+" material durability"));
             if(bonus.legacy()>0)lines.add(Component.literal(bonus.legacy()+" earlier investments retained"));
         }
@@ -213,20 +246,27 @@ public final class EquipmentGuide {
                 var step=Metalwork.invest(gear,new ItemStack(item,Metalwork.cost(paid)));
                 if(step.result().isEmpty())price=" • No stat or core gain";
                 else if(statInvestments(step.result())==statInvestments(gear))price+=" (core only)";
+                else if(armor)price+=stepGain(gear,step.result());
                 // Equipment lists its paid cores above. A firearm names the rank its paid core waits for here.
                 if(candidate&&paid>=need)gate=pistol?" • Core paid, needs rank "+Metalwork.requiredRank(gear,item):"";
             }else if(candidate&&paid>=need)price=omni?" • Reforge free":" • Core paid";
             startMetal.accept(lines.size());
             // Keep dark metal text legible on the tooltip background.
             int tint=(pistol||gear.getItem() instanceof EquipmentContent.GearItem)&&(m.color()&0x808080)==0?0xaaaaaa:m.color();
-            lines.add(Component.literal(name(m)+" "+progress+" paid"+gate+price)
+            lines.add(Component.literal(name(m)+" "+progress+(armor?" steps":" paid")+gate+price)
                 .withStyle(style->style.withColor(tint)));
             double weight=omni?OmniTool.falloff(count):Metalwork.weight(data,item.toString(),count);
             if(independent)weight+=ArmorInvestments.weight(ArmorInvestments.credits(data),item.toString());
+            double protection=weight;
+            if(armor){
+                var growth=ArmorInvestments.growth(data);
+                weight+=ArmorInvestments.weight(growth,item.toString());
+                protection+=ArmorInvestments.curveWeight(growth,item.toString(),m);
+            }
             if(weight>0){
-                String added=omni||pistol||armor?gains(m,weight,omni,pistol)
+                String added=omni||pistol||armor?gains(m,weight,protection,omni,pistol)
                     :"+"+num(2*m.durability()*weight)+" durability before rounding";
-                lines.add(Component.literal((armor?"  Before caps • ":"  ")+added).withStyle(ChatFormatting.GRAY));
+                lines.add(Component.literal((armor?"  Before caps • ":"  ")+added+(armor?spent(paid):"")).withStyle(ChatFormatting.GRAY));
             }
         }
     }
@@ -237,11 +277,12 @@ public final class EquipmentGuide {
         if(num(before).equals(num(after)))change=(after>before?"+":"")+num(after-before);
         lines.add(Component.literal(label+"  "+change).withStyle(after>before?ChatFormatting.GREEN:ChatFormatting.YELLOW));
     }
-    private static void pieceDelta(List<Component> lines,String stat,double before,double after){
+    private static void pieceDelta(List<Component> lines,String stat,double base,double before,double after,double most){
         double gain=after-before;
         if(gain==0)return;
         String amount=java.math.BigDecimal.valueOf(gain).round(new java.math.MathContext(6)).stripTrailingZeros().toString();
-        lines.add(Component.literal("Piece "+stat+"  "+(gain>0?"+":"")+amount).withStyle(gain>0?ChatFormatting.GREEN:ChatFormatting.YELLOW));
+        lines.add(Component.literal("Piece "+stat+"  "+(gain>0?"+":"")+amount+" • Now "+num(base+after)
+            +(after>=most?" (full)":"")).withStyle(gain>0?ChatFormatting.GREEN:ChatFormatting.YELLOW));
     }
 
     /** Only the bonus on this slot changes on investment. Apply that replacement to a detached
@@ -257,13 +298,36 @@ public final class EquipmentGuide {
         if(live==null||!ItemStack.matches(before,wearer.getItemBySlot(body))
             ||(existing==null?0:existing.amount())!=EquipmentProgress.armorBonus(before))
             return Component.literal("Equipped armor • Waiting for current gear");
-        var projected=new AttributeInstance(Attributes.ARMOR,ignored->{});
-        projected.replaceFrom(live);
-        projected.removeModifier(id);
-        double gain=EquipmentProgress.armorBonus(after);
-        if(gain>0)projected.addTransientModifier(new AttributeModifier(id,gain,AttributeModifier.Operation.ADD_VALUE));
-        int from=wearer.getArmorValue(),to=net.minecraft.util.Mth.floor(projected.getValue());
-        return Component.literal("Equipped armor  "+from+(from==to?" (unchanged)":" → "+to));
+        int from=wearer.getArmorValue(),to=net.minecraft.util.Mth.floor(projected(live,id,EquipmentProgress.armorBonus(after)));
+        return Component.literal("Equipped armor  "+from+(from==to?" (unchanged)":" → "+to)
+            +(Math.max(from,to)>20?" • Bar stops at 20":""));
+    }
+    private static double projected(AttributeInstance live,net.minecraft.resources.ResourceLocation id,double amount){
+        var copy=new AttributeInstance(live.getAttribute(),ignored->{});
+        copy.replaceFrom(live);
+        copy.removeModifier(id);
+        if(amount>0)copy.addTransientModifier(new AttributeModifier(id,amount,AttributeModifier.Operation.ADD_VALUE));
+        return copy.getValue();
+    }
+
+    static final int HEAVY_HIT=30;
+    /** Armor and toughness past the full bar still blunt heavy hits. Null off the body, or when this hit lands the same. */
+    public static Component heavyHit(Player wearer,EquippedWorkpiece.Source slot,ItemStack before,ItemStack after){
+        var piece=(EquipmentContent.Armor)before.getItem();
+        var armor=wearer.getAttribute(Attributes.ARMOR);
+        var toughness=wearer.getAttribute(Attributes.ARMOR_TOUGHNESS);
+        if(!slot.name().equals(piece.getEquipmentSlot().name())||EquipmentProgress.worn(before)||armor==null||toughness==null
+            ||!ItemStack.matches(before,wearer.getItemBySlot(piece.getEquipmentSlot())))return null;
+        String type=piece.getType().getName();
+        double now=taken(HEAVY_HIT,wearer.getArmorValue(),toughness.getValue());
+        double then=taken(HEAVY_HIT,net.minecraft.util.Mth.floor(projected(armor,Copperline.id("gear_armor_"+type),EquipmentProgress.armorBonus(after))),
+            projected(toughness,Copperline.id("gear_toughness_"+type),EquipmentProgress.toughnessBonus(after)));
+        String from=String.format(Locale.ROOT,"%.1f",now),to=String.format(Locale.ROOT,"%.1f",then);
+        return from.equals(to)?null:Component.literal(HEAVY_HIT+"-damage hit  "+from+" → "+to+" taken").withStyle(ChatFormatting.GREEN);
+    }
+    /** Minecraft's armor rule (CombatRules), before enchantments, guards and effects. */
+    static double taken(double raw,double armor,double toughness){
+        return raw*(1-Math.clamp(armor-raw/(2+toughness/4),armor*.2,20)/25);
     }
 
     /** Both stacks are server mirrors. Never forecast outcomes from the client's configuration. */
@@ -296,7 +360,7 @@ public final class EquipmentGuide {
             int paid=Metalwork.paid(before,item),next=Metalwork.paid(after,item);
             int need=candidate?metal.core().get().units():0;
             String progress=paid<need?paid+"/"+need:Integer.toString(paid);
-            String total=next<=need?next+"/"+need+" paid":next+" units paid";
+            String total=next<=need?next+"/"+need+" paid":next+(before.getItem() instanceof EquipmentContent.Armor?" steps paid":" units paid");
             lines.add(Component.literal((next==paid?"Reforge":"Invest")+" • "+progress+" "+metal.material().replace('_',' ')+" → "+total));
             if(EquipmentProgress.is(before)){
                 var previous=pending(before);
@@ -340,8 +404,10 @@ public final class EquipmentGuide {
                 +"/"+PistolProgression.capacity(after)+" • Treatments "+PistolProgression.treated(after)+"/"+PistolProgression.treatmentCapacity(after)));
         }else{
             if(before.getItem() instanceof EquipmentContent.Armor){
-                pieceDelta(lines,"armor",EquipmentProgress.armorBonus(before),EquipmentProgress.armorBonus(after));
-                pieceDelta(lines,"toughness",EquipmentProgress.toughnessBonus(before),EquipmentProgress.toughnessBonus(after));
+                pieceDelta(lines,"armor",((EquipmentContent.Armor)before.getItem()).getDefense(),
+                    EquipmentProgress.armorBonus(before),EquipmentProgress.armorBonus(after),CopperlineConfig.gearArmorCap());
+                pieceDelta(lines,"toughness",0,EquipmentProgress.toughnessBonus(before),EquipmentProgress.toughnessBonus(after),
+                    CopperlineConfig.gearToughnessCap());
                 delta(lines,"Knockback resistance",EquipmentProgress.knockbackBonus(before),EquipmentProgress.knockbackBonus(after));
             }
             String investments=(before.getItem() instanceof EquipmentContent.GearItem?"Stat gains ":"Stat investments ")+EquipmentProgress.units(after);

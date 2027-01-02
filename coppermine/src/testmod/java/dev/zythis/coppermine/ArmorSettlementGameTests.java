@@ -36,7 +36,7 @@ public final class ArmorSettlementGameTests {
         var bag=b.p.getInventory();
         b.h.assertTrue(EquipmentProgress.data(result).getUUID("Id").equals(EquipmentProgress.data(original).getUUID("Id"))
             &&Metalwork.history(result).equals(paid)&&Metalwork.bonus(result).legacy()==0
-            &&Math.abs(EquipmentProgress.armorBonus(result)-(iron==5?.8404:.738))<1e-6,"wrong identity or metal credit");
+            &&Math.abs(EquipmentProgress.armorBonus(result)-(iron==5?.6225:.615))<1e-6,"wrong identity or metal credit");
         b.h.assertTrue(!menu.getSlot(TOOL).hasItem()&&!menu.getSlot(MATERIAL).hasItem()
             &&bag.countItem(EquipmentContent.CHEST.get())==1&&bag.countItem(Items.IRON_BLOCK)==0
             &&bag.countItem(Items.IRON_INGOT)==(iron==5?3:6),"wrong stock after replay");

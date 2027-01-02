@@ -92,7 +92,8 @@ import production_benchmark as benchmark
 # #971 adds Wash V heat, credit, two stocked builds and eight one-barrel manufacture and delivery cases.
 # #997 checks that each Rotor Harness refusal names its own next step.
 # #971 adds sixteen Sawmill drive choices, installation, recovery and paid delivery checks.
-MIN_REQUIRED = 3019
+# #1007 adds four armor curve checks: the reported helmet, metal-priced milestones, custom curves and live hits.
+MIN_REQUIRED = 3023
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 # ChunkMap, MinecraftServer, IOWorker and EntityStorage each log their own failed chunk writes.
