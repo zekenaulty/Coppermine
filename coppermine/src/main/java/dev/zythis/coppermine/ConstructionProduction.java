@@ -2,17 +2,22 @@ package dev.zythis.coppermine;
 
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllRecipeTypes;
+import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 
 /** A quote for the next native operation. Rebuild from the live drawing at the point of use.
  * No stored queue entry or right to spend survives the assignment. */
@@ -57,12 +62,44 @@ final class ConstructionProduction {
 
     private static String name(Item item) { return item.getDescription().getString(); }
 
+    // The stamp alone also matches keepsakes. Compare the entire stack against the current
+    // recipe result, and still require each consuming ingredient to accept that stack.
+    static ItemStack quarryDust(ServerLevel level) {
+        var dust = level.getRecipeManager().byKey(Copperline.id("quarry_redstone"))
+            .map(r -> r.value().getResultItem(level.registryAccess())).orElse(ItemStack.EMPTY);
+        var data = dust.get(DataComponents.CUSTOM_DATA);
+        return dust.is(Items.REDSTONE) && !dust.has(DataComponents.CUSTOM_NAME)
+            && data != null && data.copyTag().getBoolean("coppermine:quarry_redstone") ? dust : ItemStack.EMPTY;
+    }
+
+    private static boolean usable(ItemStack stack, ItemStack quarry) {
+        return stack.isComponentsPatchEmpty() || ItemStack.isSameItemSameComponents(stack, quarry);
+    }
+
+    // Only this transient Builder quote can authorize a stamped debit. Ordinary plain-only
+    // callers (including companions) and a copied or rebuilt list retain the plain-only rule.
+    static final class Payment extends AbstractList<Ingredient> {
+        private final List<Ingredient> inputs;
+        private final ItemStack quarry;
+
+        private Payment(List<Ingredient> inputs, ItemStack quarry) {
+            this.inputs = List.copyOf(inputs);
+            this.quarry = quarry;
+        }
+
+        @Override public Ingredient get(int index) { return inputs.get(index); }
+        @Override public int size() { return inputs.size(); }
+        boolean accepts(ItemStack sample) { return ItemStack.isSameItemSameComponents(sample, quarry); }
+    }
+
     static Quote next(ServerLevel level, GolemWorkstation station, ArtisanGolemEntity builder, int knowledge,
                       ConstructionSupply.Site site, List<List<Item>> parts) {
         var drawer = station.drawer(level);
         if (drawer == null || drawer.isRemoved()) return Quote.waitFor(null, 0, "Reconnect the station drawer");
         var stock = new LinkedHashMap<Item, Long>();
         var groups = drawer.spendableGroups();
+        // The drawing holds only plain installable parts. Stamped dust can pay an
+        // accepting ingredient below, never stand in for a reserved plain part.
         for (var e : groups) if (e.getKey().isComponentsPatchEmpty())
             stock.merge(e.getKey().getItem(), e.getValue(), Long::sum);
         var pending = new LinkedHashMap<Item, Long>();
@@ -96,13 +133,13 @@ final class ConstructionProduction {
         }
 
         // Exclude protected stacks and finished parts owed elsewhere in this drawing from recipe search.
-        var view = ProjectTableEntity.companionInputs(
-            new ProjectTableEntity(drawer.getBlockPos(), drawer.getBlockState()), drawer);
+        var quarry = quarryDust(level);
+        var view = drawer.builderInputs(s -> usable(s, quarry));
         for (var e : stock.entrySet()) {
             long held = e.getValue() - bill.spare().getOrDefault(e.getKey(), 0L);
             while (held > 0) {
                 int n = (int) Math.min(held, e.getKey().getDefaultMaxStackSize());
-                if (view.tryWithdrawMatching(s -> s.is(e.getKey()), n).isEmpty())
+                if (view.tryWithdrawMatching(s -> s.is(e.getKey()) && s.isComponentsPatchEmpty(), n).isEmpty())
                     return Quote.waitFor(part, count, need + "Recheck drawer stock");
                 held -= n;
             }
@@ -141,7 +178,7 @@ final class ConstructionProduction {
             // A refused order can still have a powered partner for an intermediate. Explain
             // just that operation, without another recipe walk or exposing the item's custom name.
             String plainInput() {
-                if (order.job != null || groups.stream().allMatch(e -> e.getKey().isComponentsPatchEmpty())) return "";
+                if (order.job != null || groups.stream().allMatch(e -> usable(e.getKey(), quarry))) return "";
                 for (var entry : makers.entrySet()) {
                     var p = entry.getKey();
                     if (entry.getValue() == null || p.kind() != WorkshopPlanner.Kind.PROCESS
@@ -152,7 +189,7 @@ final class ConstructionProduction {
                         continue;
                     for (var group : groups) {
                         var sample = group.getKey();
-                        if (sample.isComponentsPatchEmpty() || !input.test(sample.getItem().getDefaultInstance())) continue;
+                        if (usable(sample, quarry) || !input.test(sample.getItem().getDefaultInstance())) continue;
                         var prior = active.forPart(output);
                         if (prior.job != null || !prior.hold.isEmpty()) break;
                         return "Add plain " + name(sample.getItem()) + " for " + name(output) + " · ";
@@ -210,7 +247,7 @@ final class ConstructionProduction {
         if (step == null) {
             String why = result.blocker().isEmpty() ? available.why : result.blocker();
             if (!why.isEmpty()) return Quote.waitFor(part, count, need + why);
-            var missing = shortage(level, station, drawer, view, part, crew, knowledge);
+            var missing = shortage(level, station, drawer, view, part, crew, knowledge, quarry, pending);
             return Quote.waitFor(part, count, available.plainInput() + need + missing);
         }
         var product = step.product().getItem();
@@ -228,7 +265,7 @@ final class ConstructionProduction {
             return Quote.waitFor(part, count, need + "Check recipe for order #" + row.job.orderId());
         var inputs = new ArrayList<>(step.inputs());
         inputs.addAll(step.extra());
-        var payment = bind(view, inputs);
+        var payment = bind(view, inputs, quarry);
         if (payment == null) return Quote.waitFor(part, count, need + "Recheck supplies for " + name(product));
         return new Quote(part, count, step, worker, payment, row.job, need + "Making " + name(product)
             + (row.job == null ? "" : " for order #" + row.job.orderId()));
@@ -236,8 +273,9 @@ final class ConstructionProduction {
 
     // Bind ingredient tags to the free units in the drawing's allocation. Running the same broad
     // ingredient against the live drawer again could spend an oak plank owed to an exact cell.
-    private static List<Ingredient> bind(ProjectTableEntity view, List<Ingredient> inputs) {
-        var stock = view.spendableGroups();
+    private static List<Ingredient> bind(ProjectTableEntity view, List<Ingredient> inputs, ItemStack quarry) {
+        var stock = new ArrayList<>(view.spendableGroups());
+        stock.sort(Comparator.comparing(e -> !e.getKey().isComponentsPatchEmpty()));
         var samples = stock.stream().map(Map.Entry::getKey).toList();
         var quantities = stock.stream().map(e -> e.getValue().intValue()).toList();
         int[] assigned = new int[inputs.size()], used = new int[stock.size()];
@@ -246,8 +284,13 @@ final class ConstructionProduction {
             if (!ProjectTableEntity.augmentSupply(i, inputs, samples, quantities, assigned, used, new boolean[stock.size()]))
                 return null;
         var exact = new ArrayList<Ingredient>();
-        for (int index : assigned) exact.add(Ingredient.of(samples.get(index)));
-        return List.copyOf(exact);
+        boolean stamped = false;
+        for (int index : assigned) {
+            var sample = samples.get(index);
+            stamped |= !sample.isComponentsPatchEmpty();
+            exact.add(sample.is(Items.REDSTONE) ? DataComponentIngredient.of(true, sample) : Ingredient.of(sample));
+        }
+        return stamped ? new Payment(exact, quarry) : List.copyOf(exact);
     }
 
     private record Existing(WorkshopCoordinator.Job job, String hold) {}
@@ -275,7 +318,8 @@ final class ConstructionProduction {
     }
 
     private static String shortage(ServerLevel level, GolemWorkstation station, ProjectTableEntity drawer,
-                                   ProjectTableEntity view, Item part, List<AbstractMechanicalGolemEntity> crew, int knowledge) {
+                                   ProjectTableEntity view, Item part, List<AbstractMechanicalGolemEntity> crew, int knowledge,
+                                   ItemStack quarry, Map<Item, Long> pending) {
         String why = "";
         int best = Integer.MAX_VALUE;
         for (var p : WorkshopPlanner.producersFor(level, part)) {
@@ -291,10 +335,18 @@ final class ConstructionProduction {
             }
             if (missing.size() >= best) continue;
             best = missing.size();
+            boolean acceptsDust = !quarry.isEmpty() && missing.stream().anyMatch(i -> i.test(quarry));
+            if (acceptsDust && pending.getOrDefault(Items.REDSTONE, 0L) >= missing.size()
+                    && missing.stream().allMatch(i -> i.test(quarry))) {
+                why = "Waiting for paid " + name(Items.REDSTONE) + " · check drawer space";
+                continue;
+            }
             boolean customized = drawer.spendableGroups().stream().map(Map.Entry::getKey)
-                .anyMatch(s -> !s.isComponentsPatchEmpty() && missing.stream().anyMatch(i -> i.test(s)));
-            why = "Supply " + GolemWorkReport.items(missing) + drawer.reserveHint(missing)
-                + (customized ? " · Use plain items. Named or modified parts stay in the drawer." : "");
+                .anyMatch(s -> !usable(s, quarry) && missing.stream().anyMatch(i -> i.test(s)));
+            why = "Supply " + GolemWorkReport.items(missing) + drawer.reserveHint(missing);
+            if (acceptsDust) why += " · Quarry Redstone also works";
+            if (customized) why += acceptsDust ? " · Named or modified parts stay in the drawer."
+                : " · Use plain items. Named or modified parts stay in the drawer.";
         }
         return why.isEmpty() ? "Supply " + name(part) + " or check available recipes and workers" : why;
     }

@@ -40,7 +40,7 @@ You can place parts yourself at any time. They count, and the worker skips them.
 
 For a **Mechanical Mixer**, supply a Cogwheel, an Andesite Casing, two Andesite Alloy and five plain iron ingots. An idle, powered Press Golem at the station makes the five Iron Sheets. The Artisan crafts the Whisk and then the Mixer. If you already have the Whisk, supply it with the Cogwheel and casing instead.
 
-The Builder and its manufacturing partners spend only plain ingredients for the build, whichever slot they occupy. If only named or modified items are left, add plain stock to resume. Your named ingot can stay in the drawer.
+The Builder and its partners use plain ingredients first. For circuits that accept Redstone Dust, they can also use unmodified **Quarry Redstone** or make it from four Redstone Grit per dust. To save stamped dust for postage, reserve it in the drawer. Named or modified items stay put. Add usable stock to resume the same assignment.
 
 In a private design, a stacked block takes as many items as it holds, so a double slab takes two and three candles take three. A waterlogged block also takes a water bucket and returns the empty one. In the Nether, the worker builds any shop whose drawing has no water.
 

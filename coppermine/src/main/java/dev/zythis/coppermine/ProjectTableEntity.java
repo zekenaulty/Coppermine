@@ -58,6 +58,13 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         }
         return travel;
     }
+    /** Detached Builder planning stock, with the same space and protected units as companion planning. */
+    ProjectTableEntity builderInputs(java.util.function.Predicate<ItemStack> accepts) {
+        var view = new ProjectTableEntity(getBlockPos(), getBlockState());
+        var usable = drawer.compactAvailableCopy(item -> accepts.test(item) ? protectedUnits(item) : Integer.MAX_VALUE);
+        view.drawer = CountedTableDrawer.concat(view.drawer, usable);
+        return view;
+    }
     /** First occupied drawer address at or beyond from, or -1 if there is none. */
     int nextSupplySlot(int from) {
         int next = drawer.nextOccupied(Math.max(0, from - GRID));

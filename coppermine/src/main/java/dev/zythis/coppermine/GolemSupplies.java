@@ -38,7 +38,10 @@ final class GolemSupplies {
             if (store.isRemoved()) return null;
             for (int slot = store.nextSupplySlot(ProjectTableEntity.GRID); slot >= 0; slot = store.nextSupplySlot(slot + 1)) {
                 var sample = store.drawerPreview(slot);
-                if (!sample.isEmpty() && (!plain || sample.isComponentsPatchEmpty())) groups.add(new Group(n, slot, sample.copyWithCount(1), store.automationCount(slot)));
+                if (sample.isEmpty()) continue;
+                if (plain && !sample.isComponentsPatchEmpty()
+                        && !(order instanceof ConstructionProduction.Payment quote && quote.accepts(sample))) continue;
+                groups.add(new Group(n, slot, sample.copyWithCount(1), store.automationCount(slot)));
             }
         }
         // Spend ordinary stock before a player's configured machines. Ties keep buffer-first order.
