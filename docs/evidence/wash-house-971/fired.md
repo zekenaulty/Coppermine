@@ -12,7 +12,7 @@ In local right, height, depth coordinates, the split at (1,4,6) points down at t
 
 ## Replay the restart
 
-Use a dedicated disposable Java 21 checkout for this pair only. The extra class can remain in the incremental compiler output after the run. Use a separate clean build for ordinary checks. This [opt-in source](WashFiredBootGameTests.java.txt) uses the existing [disposable replay launcher](wash-boot.gradle). Start from the repository root. The first process must exit normally before the second starts. If a check fails, inspect the logs and start a new pair in a new directory. Do not point it at another world.
+Use Java 21 and a fresh disposable directory. The launcher compiles into that directory so the restart test stays out of ordinary runs. This [opt-in source](WashFiredBootGameTests.java.txt) uses the existing [disposable replay launcher](wash-boot.gradle). Start from the repository root. The first process must exit normally before the second starts. If a check fails, inspect the logs and start a new pair in a new directory. Do not point it at another world.
 
 ```bash
 set -euo pipefail
@@ -107,4 +107,33 @@ In a separate disposable Survival client the fixture staged the learned drawing,
 
 The standard and fast joined-arm runs finished at ticks 50 and 15. First pulls came at 8 and 3, giving 8 + 2 + 40 and 3 + 2 + 10. At tick five, the refinery had 6 + 8 and Wash had 0 + 0. Both Wash loads drained to 9 + 12. In the separate blocked-receiver test, charge, firing and recovery fell on ticks 99, 252 and 279. The repeat brought the receiver gain to 18 and proof counts to one for the operator and zero each for the visitor and builder.
 
-**Remaining dependency.** The Builder fixtures start with finished components. Automatic manufacture from partial stock still needs the [Dispatch handoff](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8292612565).
+## One barrel short on the manufacture release
+
+The [registration handoff](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8299285679) put the same Wash drawing on `d0d3183f2c3f` (#999). To reproduce, select `wash_builder,wash_barrel` in the ordinary GameTest run and pair each `WASH_BUILD` with `WASH_PAID` by kit and upgrade flag. These ten directed cases passed in the focused run. Times below run from assignment through installation and exclude the subsequent wash.
+
+| Kit | Station and Builder | Craft batches per build | Learned V ticks | IV → V ticks |
+| --- | --- | ---: | ---: | ---: |
+| Kit | Project Table, stationary, fully stocked | 0 | 2,105 | 150 |
+| FixTab | Project Table, stationary | 1 | 2,118 | 158 |
+| FixRef | Advanced Refinery, stationary | 1 | 2,118 | 158 |
+| FlyTab | Project Table, mobile | 1 | 14,843 | 2,139 |
+| FlyRef | Advanced Refinery, mobile | 1 | 14,848 | 2,143 |
+
+**Bill and assignment.** In the shortage cases the learned kit supplied eight of nine barrels. The upgrade supplied zero of one. Both substituted six Oak Planks and two Oak Slabs for the missing barrel. Each used a single Survival paper interaction on the powered worker. Crouching bypassed the assignment in the first fixture, so the player stood up for the check. No separate crafting order or manual part placement was needed. The tested station drawer had no pending barrel, spare barrel, planks or slabs at completion or after delivery. The side barrel was installed at (2,3,5).
+
+**What the player can check.** In a fresh client, both 854×480 and 1280×720 showed the six guidance lines and the upgrade hover above. The longest print line used 259 of 280 pixels. The sixth page separated installed water from the Chamber fill. One print consumed one paper and one ink sac. Island and Style both showed 15 additions, zero swaps and zero obstructions. The [preview](../../../coppermine/src/main/java/dev/zythis/coppermine/WaterMillPlan.java) counted 222 matching cells including clear spaces. The [Builder survey](../../../coppermine/src/testmod/java/dev/zythis/coppermine/WorkshopBuilderGameTests.java) counted 196 installed positions, skipping clearance and automatic cells. The preview and the construction bill agreed on the 15 additions. The server cases paid for Style.
+
+**Paid output.** All five new builds set two drives and delivered three iron ingots on one pile with 1,000 mB lava retained. All five upgrades set one additional drive, burned one charcoal and delivered three iron alongside the two original diamonds. All ten held their counts for another 60 ticks. The checks used prepared sites, learned access or a finished IV, powered workers, travel equipment where needed and stocked drawers. The fixture performed commissioning, filled fluids, selected the job and put the load in the top barrel. The Builder handled the parts. The shop processed and transported the metal. This covers one missing component on the standard drawing. Whole-kit crafting, other profiles, private refits and independent discovery remain separate.
+
+**Restart on this base.** Two fresh server processes (186602 and 186868) saved all dimensions cleanly and reproduced the table above. The site and operator IDs matched across the shutdown. The six held ingots earned no proof before release. Delivery and a second paid load left twelve ingots and one proof.
+
+**Combined check after restart.** All 197 selected tests passed in 28 batches through clean shutdown with no restart test in the ordinary run. The ten builds repeated with the same parts, craft counts, fuel paths and deliveries. Assignment timing varied with the starting tick.
+
+| Interval | Iron pull, charge, collect | Copper pull, charge, collect | Charcoal burn ticks |
+| ---: | --- | --- | ---: |
+| 20 | 4, 6, 26 | 24, 26, 46 | 563 |
+| 5 | 5, 7, 12 | 10, 12, 17 | 533 |
+
+On both starts the refinery had six iron and eight copper at tick five. Wash had zero of each then and finished with nine and twelve. The missed-turn control still detected the skipped collection. The repeat external run held 24 copper, then delivered 18 iron and 24 copper on one charcoal. In the thermal test the first charge entered on tick 104, finished on 257 and reached stock on 284 after space returned. Six paid piles added 18 iron in total. The kiln operator earned one proof, the visitor and Builder zero. Service saw zero receipts at the blocked exit, then three iron and, after the switch, one dough. A lock made the reading unavailable.
+
+The two-catch run on eight zinc piles delivered 24 ingots. Relief received the one staged and one rolled gunpowder. On the separate rewash order, two staged tin fines and one gold fine went through the return to six tin and three gold nuggets. Three held iron nuggets and four top fines stayed in place.

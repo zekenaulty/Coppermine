@@ -48,7 +48,9 @@ At IV the front remains available. The illustrated Advanced Compact Water Mill n
 
 Before printing a learned **Wash house V** at the Schematic Table, open **Blueprints**. The first page shows heat and collection. Choose **More** for parts. The last page lists two water buckets for construction plus a separate bucket for the Chamber. On a working IV, hover over the upgrade description for the same heat choices. **Style** shows the prismarine option. **Island** shows the local stone alternatives.
 
-The 15 extra positions include an Integrated Kiln, a Thermal Exchanger, a second Advanced Compact Water Mill, two conduits and a charcoal barrel. You can build by hand or give a stocked Artisan the job with plain paper. Set both mills, commission the outstanding connections and fill the Chamber if it’s dry. The two catches are optional.
+The 15 extra positions include an Integrated Kiln, a Thermal Exchanger, a second Advanced Compact Water Mill, two conduits and a charcoal barrel. Build by hand or [assign an Artisan](construction-supply.md#build-a-whole-workshop). Set both mills, commission the outstanding connections and fill the Chamber if it’s dry. The two catches are optional.
+
+**Short one barrel?** A new V needs nine barrels. An upgrade from IV needs just one more. At the Project Table or Advanced Refinery, stock the rest of the bill and leave six Oak Planks and two Oak Slabs for the missing barrel. Stand up and use plain paper on the Builder once. The Builder makes and installs the barrel without a separate crafting order.
 
 Check the preview on the split under the Chamber. Its **down arm** sends washed metal to the kiln’s **top** and takes finished metal from the **bottom**. Confirm both rules in one paste. Collect from the **barrel below the Chamber face**, the same one you used at IV. Loose grains fire to nuggets and washed piles fire to ingots. Packing is a separate craft.
 

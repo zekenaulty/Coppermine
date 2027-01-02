@@ -1,10 +1,16 @@
 package dev.zythis.coppermine;
 
 import com.mojang.logging.LogUtils;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.TreeMap;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -12,6 +18,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
@@ -21,14 +28,32 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class WashFiredBuilderGameTests {
+    private record Kit(String name, boolean mobile, boolean refinery, boolean makeBarrel) {}
+    private static final Kit STOCKED = new Kit("Kit", false, false, false);
+
     @GameTest(template = "works_lot", batch = "wash_builder", timeoutTicks = 4000)
     public static void stockedBuilderInstallsBothDrivesOnPrintedWashV(GameTestHelper h) {
-        build(h, false);
+        build(h, false, STOCKED);
     }
 
     @GameTest(template = "works_lot", batch = "wash_builder", timeoutTicks = 2000)
     public static void stockedBuilderPreservesTheWorkingWetReceiver(GameTestHelper h) {
-        build(h, true);
+        build(h, true, STOCKED);
+    }
+
+    @GameTestGenerator
+    public static List<TestFunction> missingBarrel() {
+        var tests = new ArrayList<TestFunction>();
+        for (boolean mobile : List.of(false, true)) for (boolean refinery : List.of(false, true)) {
+            var kit = new Kit((mobile ? "Fly" : "Fix") + (refinery ? "Ref" : "Tab"), mobile, refinery, true);
+            for (boolean upgrade : List.of(false, true)) {
+                String name = "wash_barrel_" + (upgrade ? "upgrade_" : "print_") + (mobile ? "mobile_" : "station_")
+                    + (refinery ? "refinery" : "table");
+                tests.add(new TestFunction("wash_barrel", name, "coppermine:works_lot", mobile ? 30000 : 5000, 0, true,
+                    h -> build(h, upgrade, kit)));
+            }
+        }
+        return tests;
     }
 
     private static void book(WorkshopBuilderGameTests.Site s) {
@@ -92,10 +117,48 @@ public final class WashFiredBuilderGameTests {
             "quote " + expected + " differs from physical demand " + needed);
     }
 
-    /** Stage the learned tier or finished IV and stock the exact bill. The worker places all outstanding parts. */
-    private static void build(GameTestHelper h, boolean upgrade) {
-        var s = new WorkshopBuilderGameTests.Site(h, upgrade ? "WashAdd" : "WashNew", VillageBlueprint.WASH_HOUSE,
-            "assay", 5, upgrade ? Direction.NORTH : Direction.SOUTH, false);
+    private static void supply(WorkshopBuilderGameTests.Site s, Kit kit) {
+        var stock = new LinkedHashMap<>(s.bill);
+        if (kit.makeBarrel) {
+            stock.compute(Items.BARREL, (item, n) -> n == 1 ? null : n - 1);
+            stock.put(Items.OAK_PLANKS, 6);
+            stock.put(Items.OAK_SLAB, 2);
+        }
+        if (stock.size() > 20) s.h.assertTrue(s.drawer.installDrawer(new ItemStack(ProjectTableContent.BARREL_DRAWER.get())), "drawer");
+        stock.forEach(s::put);
+        stock.forEach((item, qty) -> s.h.assertTrue(s.count(item) == qty, "wrong starting stock " + item));
+        s.h.assertTrue(s.count(Items.BARREL) == s.bill.get(Items.BARREL) - (kit.makeBarrel ? 1 : 0)
+            && s.worker.batches() == 0 && s.drawer.coordinator().size() == 0, "unexpected prior supply or order");
+    }
+
+    private static void assign(WorkshopBuilderGameTests.Site s) {
+        var at = s.worker.getBlockPos();
+        var player = s.player;
+        player.setPos(Vec3.atBottomCenterOf(at.east(2)));
+        player.setShiftKeyDown(false); // The board viewer starts crouched. Use paper normally.
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.PAPER));
+        var hit = new BlockHitResult(Vec3.atCenterOf(at).add(.5, 0, 0), Direction.EAST, at, false);
+        var result = player.gameMode.useItemOn(player, s.level, player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
+        s.h.assertTrue(result.consumesAction() && s.worker.buildOrder() != null, "paper assignment " + result);
+        s.began = s.level.getGameTime();
+    }
+
+    private static void settled(WorkshopBuilderGameTests.Site s, Kit kit) {
+        var station = s.worker.resolveWorkstation();
+        s.h.assertTrue(station != null && station.drawer(s.level) == s.drawer
+            && ProductionSettings.pending(station, s.level, new ItemStack(Items.BARREL)) == 0
+            && s.worker.batches() == (kit.makeBarrel ? 1 : 0) && s.drawer.coordinator().size() == 0,
+            "wrong number of batches or outstanding barrel " + s.info());
+        s.h.assertTrue(s.count(Items.BARREL) == 0 && s.count(Items.OAK_PLANKS) == 0 && s.count(Items.OAK_SLAB) == 0
+            && s.level.getBlockState(s.lot.local(2, 3, 5)).is(Blocks.BARREL), "missing fuel barrel or excess supplies");
+    }
+
+    /** Stage access, a prepared site and supplies. Only the assigned Artisan installs the outstanding parts. */
+    private static void build(GameTestHelper h, boolean upgrade, Kit kit) {
+        var facing = kit.mobile || upgrade ? Direction.NORTH : Direction.SOUTH;
+        var s = new WorkshopBuilderGameTests.Site(h, (upgrade ? "WashUp" : "WashNew") + kit.name, VillageBlueprint.WASH_HOUSE,
+            "assay", 5, facing, kit.mobile, false, new BlockPos(11, 1, facing == Direction.SOUTH ? 8 : 16),
+            new BlockPos(18, 2, 10), kit.refinery);
         var out = s.lot.local(1, 4, 5);
         if (upgrade) {
             s.standing();
@@ -108,12 +171,15 @@ public final class WashFiredBuilderGameTests {
                 ((BarrelBlockEntity) s.level.getBlockEntity(out)).setItem(23, new ItemStack(Items.DIAMOND, 2));
             }
             quote(s, upgrade);
-            s.stock();
-            s.bill.forEach((item, qty) -> h.assertTrue(s.count(item) == qty, "wrong starting stock " + item));
-            s.assign();
+            h.assertTrue(s.already == (upgrade ? 196 : 0) && s.bill.get(Items.BARREL) == (upgrade ? 1 : 9), "wrong starting lot");
+            supply(s, kit);
+            assign(s);
         }).thenWaitUntil(s::built).thenExecute(() -> {
             s.paid(upgrade ? "Wash upgrade" : "Wash print");
-            s.commission();
+            settled(s, kit);
+            int dials = s.commission();
+            LogUtils.getLogger().info("WASH_BUILD kit={} upgrade={} parts={} ticks={} batches={} dials={}",
+                kit.name, upgrade, s.owed, s.level.getGameTime() - s.began, s.worker.batches(), dials);
             if (upgrade) return;
             water(s);
             var heat = (ThermalExchangeEntity) s.level.getBlockEntity(s.lot.local(1, 2, 6));
@@ -146,8 +212,9 @@ public final class WashFiredBuilderGameTests {
             h.assertTrue(fuel.isEmpty() && heat.tank().getFluidAmount() == (upgrade ? 0 : 1000)
                 && (kiln.furnaceData(0) > 0) == upgrade && drive.networkDemand() == 128
                 && VillageSchematics.completed(kiln, "smelting") == 3, "wrong heat, drive load or fired quantity");
-            LogUtils.getLogger().info("WASH_PAID upgrade={} already={} positions={} ingots=3 lava={} burn={} held={}",
-                upgrade, s.already, s.owed, heat.tank().getFluidAmount(), kiln.furnaceData(0),
+            settled(s, kit);
+            LogUtils.getLogger().info("WASH_PAID kit={} upgrade={} already={} positions={} ingots=3 lava={} burn={} held={}",
+                kit.name, upgrade, s.already, s.owed, heat.tank().getFluidAmount(), kiln.furnaceData(0),
                 bin.countItem(Items.DIAMOND));
             s.finish();
         });
