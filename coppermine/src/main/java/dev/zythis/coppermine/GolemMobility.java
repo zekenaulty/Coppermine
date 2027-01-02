@@ -89,7 +89,8 @@ public final class GolemMobility {
         if(fittings.getStackInSlot(0).isEmpty()&&!enabled&&radio.isEmpty()&&!clientRadioFitted)return List.of();
         var out=new ArrayList<net.minecraft.network.chat.Component>();
         int capacity=fittings.getStackInSlot(0).isEmpty()?0:DriveBattery.capacity(fittings.getStackInSlot(0));
-        out.add(net.minecraft.network.chat.Component.literal("Spring "+charge()+"/"+capacity+" DU · "+(away()?"travel 2 DU/t":"dock winding + engine")));
+        String cost = waitingAtDrawer ? "waiting at drawer · 0 DU/t" : away() ? "travel 2 DU/t" : "dock winding + engine";
+        out.add(net.minecraft.network.chat.Component.literal("Spring "+charge()+"/"+capacity+" DU · "+cost));
         out.add(net.minecraft.network.chat.Component.literal((villageOrder == null ? mode : "VILLAGE ORDER")+" · "+status));
         if(destination!=null)out.add(net.minecraft.network.chat.Component.literal("Port "+destination.pos().toShortString()+" · "+destination.face().getName()));
         if(!radio.isEmpty()||clientRadioFitted)out.add(net.minecraft.network.chat.Component.literal("Survey radio fitted · port visits report to the paired workshop"));

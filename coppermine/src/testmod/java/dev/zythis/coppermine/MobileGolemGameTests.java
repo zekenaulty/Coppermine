@@ -105,6 +105,8 @@ public final class MobileGolemGameTests {
             }).thenIdle(45).thenExecute(() -> {
                 h.assertTrue(g.mobility.charge() == stopped[0] && g.mobility.cargo().getCount() == 16,
                         "blocked return kept spending spring charge or lost its cargo");
+                h.assertTrue(g.mobility.report().getFirst().getString().contains("0 DU/t"),
+                        "report still shows travel charges while waiting for drawer space");
                 for (int i = 0; i < 4; i++)
                     h.assertTrue(s.table().tryWithdrawMatching(stack -> stack.is(Items.GOLD_INGOT), 64).getCount() == 64,
                             "could not remove staged stock");
