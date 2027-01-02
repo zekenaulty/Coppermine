@@ -118,7 +118,11 @@ public final class EquipmentClient {
         // Switches still come from the key mappings. Vanilla's creative-flight acceleration must
         // not add a second motion to the harness governor's predicted course.
         var input=event.getInput();
-        input.forwardImpulse=0;input.leftImpulse=0;input.jumping=false;input.shiftKeyDown=false;
+        input.forwardImpulse=0;input.leftImpulse=0;input.jumping=false;
+        // Crouch stays, so a gun's second function works in flight. Vanilla is about to sink a flyer who crouches: cancel exactly that.
+        var player=event.getEntity();
+        if(input.shiftKeyDown && player.getAbilities().flying && Minecraft.getInstance().getCameraEntity()==player)
+            player.setDeltaMovement(player.getDeltaMovement().add(0,player.getAbilities().getFlyingSpeed()*3.0F,0));
     }
     @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut event){FlightHarness.VISUALS.clear();last=-1;warned=false;}
     @SubscribeEvent static void hud(RenderGuiEvent.Post event){

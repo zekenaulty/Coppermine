@@ -116,8 +116,30 @@ public class FlintlockPistol extends Item {
 
     public static boolean autoLoading(ItemStack stack) { return PistolProgression.fitting(stack, PistolProgression.Fitting.LOADER) > 0; }
 
+    /** Whether crouching changes what this gun's use does: topping up a magazine or, on a shotgun, firing both barrels. */
+    protected boolean crouchMatters(ItemStack stack) { return PistolProgression.chamberSize(stack) > 1 && !autoLoading(stack); }
+
+    /** Whether the player holds a gun whose use changes with crouch. */
+    static boolean crouchMatters(Player player) {
+        for (var hand : InteractionHand.values())
+            if (player.getItemInHand(hand).getItem() instanceof FlintlockPistol gun && gun.crouchMatters(player.getItemInHand(hand))) return true;
+        return false;
+    }
+
+    /** Whether the player is loading a gun, or one they hold has just fired. */
+    static boolean busy(Player player) {
+        if (player.isUsingItem() && is(player.getUseItem())) return true;
+        for (var hand : InteractionHand.values()) {
+            var stack = player.getItemInHand(hand);
+            if (is(stack) && player.getCooldowns().isOnCooldown(stack.getItem())) return true;
+        }
+        return false;
+    }
+
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         var stack = player.getItemInHand(hand);
+        // Even a pull that finds nothing to fire or load is a use of the gun, so it mustn't end in a fall.
+        if (!level.isClientSide && player.getVehicle() instanceof ClockworkChopper chopper) chopper.gunUsed();
         if (!is(stack) || !player.isAlive() || player.isSpectator() || player.isUsingItem()
                 || player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(stack);
         if (broken(stack)) {

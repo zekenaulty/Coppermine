@@ -73,6 +73,9 @@ public final class ClockworkShotgun extends FlintlockPistol {
         return out;
     }
 
+    /** An Auto-Loader fills both barrels, but crouching still fires them together. */
+    @Override protected boolean crouchMatters(ItemStack stack) { return PistolProgression.chamberSize(stack) >= PistolProgression.DOUBLE_ROUNDS; }
+
     /** Both barrels at once: a crouching pull with a Double Barrel and both rounds seated. */
     @Override protected int volley(ServerPlayer player, ItemStack stack) {
         return player.isShiftKeyDown() && PistolProgression.chamberSize(stack) >= PistolProgression.DOUBLE_ROUNDS

@@ -356,6 +356,7 @@
   "key.coppermine.descend": "Chopper: fly down (Coppermine)",
   "key.coppermine.governor": "Chopper: flight gear (Coppermine)",
   "chopper.coppermine.pilot": "Look to steer · %s rise · %s descend · %s shift speed",
+  "chopper.coppermine.crouch_gun": "Use the gun, or let go of %s to climb out",
   "chopper.coppermine.gear.0": "Chopper · Survey speed",
   "chopper.coppermine.gear.1": "Chopper · Cruise speed",
   "chopper.coppermine.gear.2": "Chopper · Express speed",

@@ -46,7 +46,7 @@ The shotgun uses the pistol's fittings, ranks and slots, with these differences:
 Four iron ingots, two bronze ingots and a cogwheel make the **Double Barrel**. With it fitted:
 - A plain click fires one barrel and keeps the other loaded.
 - Crouch and hold use to top up the second barrel.
-- Crouch-click with both loaded to fire them together. That costs two rounds and two wear. Every pellet from both barrels that finds a creature lands as one heavier hit, and each barrel's round effect applies.
+- Crouch-click with both loaded to fire them together. That costs two rounds and two wear. Every pellet from both barrels that finds a creature lands as one heavier hit, and each barrel's round effect applies. This works in flight too: crouch doesn't change a Rotor Harness's height, and [holding it in a Chopper](clockwork-chopper.md#controls) keeps you aboard.
 - Two Blast rounds fired together burst once, 1.5 times as strong.
 
 ## Source records
