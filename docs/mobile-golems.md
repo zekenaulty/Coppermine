@@ -47,6 +47,18 @@ The power page, Jade and goggles show the mode, spring charge, destination, elap
 
 ## Recovery and limits
 
+## Working while away
+
+An assigned Companion can mine, turn a crank, tend a linked pot and deliver after you log out or change dimensions. Powered workers, couriers and assigned Builders can also keep going. They use the same supplies, power, travel, wear and storage. A follow order, personal inventory, aimed action, signing a new job or using a commissioning plan still needs you.
+
+1. Test the job once while present. Check the assigned links, owner, power, tool and output space. For delivery check the actual receiver and leave a clear return path.
+2. Open the **FTB Chunks** claims screen. Left-click a square to claim it, then Shift-left-click a claimed square to force-load it. Check the marker and your team's allowance. Cover the worker, power source, inputs, outputs, worksite and entire route, including room for navigation. Shift-right-click removes the load selection. Claiming alone protects land.
+3. Check with your server operator that the server keeps ticking when empty and allows offline loading. Fresh Coppermine defaults allow it for your explicit selections. Existing worlds can have different settings. Closing a local world stops the server. Time spent paused produces nothing.
+4. If progress stops, compare a fueled furnace in the same chunk before and after leaving. A cold furnace with unchanged fuel and input suggests the area stopped ticking. A working furnace alone cannot prove a walking worker or a distant stop is ticking. Check each end and the path. Walking navigation also needs the surrounding terrain loaded.
+5. Read the Companion's links or the dock's status. Restore team and machine interaction rights, clear obstructions, supply charge or empty the destination. A waiting link can resume on its own. Check cargo and actual placed blocks before resupplying. Return to use a personal plan or correct a missing owner record. Only relink a removed site or changed receiver.
+
+**For server operators** — Check `force_loading.force_load_mode` in `config/ftbchunks-world.snbt` and the world's `serverconfig/ftbchunks-world.snbt`. The pack supplies `always` as a default. Existing overrides and limits still apply. `default` uses server permissions for offline loading and `never` disables offline loading. Check the empty-server pause setting too. No golem requests its own tickets.
+
 Nothing forces chunks to stay loaded. A trip waits when its home or route is unloaded and resumes when normal chunk loading permits it. Routes are bounded, and failed paths retry with a delay. A blocked outbound path returns home when possible. A blocked return tells you where to clear the aisle. Ground workers avoid water and lava and rely on native traversability; they cannot fly or swim.
 
 If a worker is disabled, lost or stranded beyond practical recovery, mine and relocate its dock. The dropped worker retains its battery, engine, tools, skills, registered ports and cargo. Relocation revokes the old trip and disables mobility. A stale walking representation then disappears when loaded. There is no automatic duplicate worker or free cargo teleport. Automatic lost-worker detection and a reclaim service remain deferred.

@@ -99,7 +99,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         Copperline.say(player, (mobile ? "Construction Golem departing for " : "Station construction assigned at ")
                 + Blueprints.ground(plot).toShortString()
                 + (masonry ? " · stone brick paving" : " · hold a brick offhand when assigning for stone brick paving")
-                + ". Power the Artisan. Use paper again to stop.");
+                + ". Power the Artisan. Keep the station, route and site ticking while away. Use paper again to stop.");
         var job = new ConstructionJob(player.getUUID(), ticket.getUUID("Copy"), token, ws.workstationPos(),
                 data.getUUID(STATION), masonry, mobile, finish);
         if (site != null) {

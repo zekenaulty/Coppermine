@@ -480,7 +480,7 @@ final class CompanionWork {
             var hint = site == POT && !golem.workshop().hasProfession(CompanionWorkshop.GARDENER)
                     ? " Fit a Gardener to tend pots." : "";
             Copperline.say(owner, "Linked " + job.where() + " (" + golem.links().size() + "/" + CompanionGolem.MAX_LINKS
-                    + ")." + hint + " Shift-use " + name + " again to add a site. Pick a mode to recall.");
+                    + ")." + hint + " Shift-use " + name + " again to add a site. Keep the route ticking while away with FTB Chunks. Pick a mode to recall.");
             if (site == COBBLEFORGE) Copperline.say(owner, MiningSkill.companionInfo(golem.workshop().skills, owner));
         }
         return InteractionResult.CONSUME;

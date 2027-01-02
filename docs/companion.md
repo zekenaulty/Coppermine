@@ -44,9 +44,9 @@ The companion walks to a free spot beside or on top of the forge and mines it at
 
 Its cuts train the forge's Forging and Honing tracks, the fitted tool's Mining (one point per cut, plus the Honing payout) and the companion's Mining level. The tool wears as it would in your hand. Companion cuts never pay the forge's spendable XP or your Mining marks.
 
-Linked companions stay at work while you are online and the area is loaded. Mining can continue if you change dimensions. The companion checks your access at the forge before every cut. If you lose access, that link drops out of the round. Once you have permission again, return and link the forge again. A mineral find waiting for room stays with the companion.
+Linked companions keep working in [ticking areas](mobile-golems.md#working-while-away) when you log out or change dimensions. Close the controls to resume the round. Each site still needs access. A denied or unloaded link waits and other ready links can work. Restore access or ticking to retry. A mineral find waiting for room stays with the companion.
 
-Pot care, crank turning and table deliveries wait for your return to the same dimension. Closing the controls resumes the round. An unloaded site waits without loading chunks. A removed, inaccessible or unreachable site drops out of the round without taking the remaining links with it.
+A removed or unreachable site can drop out of the round. Check the site and the walking path before linking it again.
 
 ### Hand Crank work
 
