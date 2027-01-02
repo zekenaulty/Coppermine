@@ -246,15 +246,30 @@ public final class ConstructionProductionGameTests {
         var lot = new ConstructionSupply.Site(player.getUUID(), UUID.randomUUID(), level.dimension().location(), at, Direction.WEST);
         var whisk = item("create:whisk");
         var target = new ConstructionProduction.Request(lot, List.of(List.of(whisk)), (p,w,s) -> true);
-        put(table, "minecraft:iron_ingot", 5);
+        var named = new ItemStack(IRON_INGOT);
+        named.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Keep me"));
+        h.assertTrue(table.depositDrawer(-1, named.copy(), false).isEmpty(), "named fixture");
+        put(table, "minecraft:iron_ingot", 4);
         put(table, "create:andesite_alloy", 2);
         String[] message = {"drive"};
-        h.startSequence().thenWaitUntil(() -> {
+        Runnable request = () -> {
             if (h.getTick() % 10 == 0 && !builder.dispatchPaid()) message[0] = ConstructionMaterials.manufacture(player, builder, table, target);
+        };
+        h.startSequence().thenWaitUntil(() -> {
+            request.run();
+            h.assertTrue(press.batches() == 4 && table.countItem(item("create:iron_sheet")) == 4, message[0]);
+        }).thenIdle(15).thenExecute(() -> {
+            var pause = target.quote(player, builder, table);
+            h.assertTrue(pause.step() == null && pause.status().contains("plain Iron Ingot for Iron Sheet")
+                && !pause.status().contains("Keep me") && table.physicalSupply(named) == 1, pause.status());
+            put(table, "minecraft:iron_ingot", 1);
+        }).thenWaitUntil(() -> {
+            request.run();
             h.assertTrue(table.countItem(whisk) == 1, message[0] + " / " + press.status() + " / " + builder.status());
         }).thenIdle(15).thenExecute(() -> {
             h.assertTrue(!table.hasModule(StationModule.COORDINATOR) && table.coordinator().size() == 0
-                && table.countItem(IRON_INGOT) == 0 && table.countItem(item("create:iron_sheet")) == 0
+                && table.physicalSupply(named) == 1 && table.physicalSupply(new ItemStack(IRON_INGOT)) == 0
+                && table.countItem(item("create:iron_sheet")) == 0
                 && table.countItem(item("create:andesite_alloy")) == 0 && table.countItem(whisk) == 1
                 && press.target().isEmpty() && press.batches() == 5 && builder.batches() == 1,
                 "whisk receipts " + press.batches() + " / " + builder.batches());

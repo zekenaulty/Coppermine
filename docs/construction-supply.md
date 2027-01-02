@@ -38,7 +38,9 @@ Check the Artisan's status for the part still owed, what is being made or the ne
 
 You can place parts yourself at any time. They count, and the worker skips them. If the lot is blocked, a part is refused or the drawer has no room for a returned bucket or crank, nothing is spent. Fix the cause and the same job carries on. Stopping leaves every placed part where it stands. The worker never clears blocks, moves a machine or swaps in a cheaper part. At Tier II it returns the starter's crank to the drawer.
 
-The Builder and its manufacturing partners use plain ingredients first, whichever slot they occupy. If only named or modified items are left, add plain stock to resume. Your named ingot can stay in the drawer.
+For a **Mechanical Mixer**, supply a Cogwheel, an Andesite Casing, two Andesite Alloy and five plain iron ingots. An idle, powered Press Golem at the station makes the five Iron Sheets. The Artisan crafts the Whisk and then the Mixer. If you already have the Whisk, supply it with the Cogwheel and casing instead.
+
+The Builder and its manufacturing partners spend only plain ingredients for the build, whichever slot they occupy. If only named or modified items are left, add plain stock to resume. Your named ingot can stay in the drawer.
 
 In a private design, a stacked block takes as many items as it holds, so a double slab takes two and three candles take three. A waterlogged block also takes a water bucket and returns the empty one. In the Nether, the worker builds any shop whose drawing has no water.
 

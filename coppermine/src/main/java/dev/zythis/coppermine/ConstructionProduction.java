@@ -137,6 +137,30 @@ final class ConstructionProduction {
                 makers.put(p, candidate);
                 return candidate;
             }
+
+            // A refused order can still have a powered partner for an intermediate. Explain
+            // just that operation, without another recipe walk or exposing the item's custom name.
+            String plainInput() {
+                if (order.job != null || groups.stream().allMatch(e -> e.getKey().isComponentsPatchEmpty())) return "";
+                for (var entry : makers.entrySet()) {
+                    var p = entry.getKey();
+                    if (entry.getValue() == null || p.kind() != WorkshopPlanner.Kind.PROCESS
+                            || !p.fluids().isEmpty() || p.inputs().size() != 1 || p.outputs().size() != 1) continue;
+                    var input = p.inputs().getFirst();
+                    var output = p.outputs().getFirst().getItem();
+                    if (output == part || input.test(part.getDefaultInstance()) || view.countAvailableIngredient(input) > 0)
+                        continue;
+                    for (var group : groups) {
+                        var sample = group.getKey();
+                        if (sample.isComponentsPatchEmpty() || !input.test(sample.getItem().getDefaultInstance())) continue;
+                        var prior = active.forPart(output);
+                        if (prior.job != null || !prior.hold.isEmpty()) break;
+                        return "Add plain " + name(sample.getItem()) + " for " + name(output) + " · ";
+                    }
+                }
+                return "";
+            }
+
             public boolean preferOnHand() { return true; }
             public boolean runs(WorkshopPlanner.Producer p) { return maker(p) != null; }
             public boolean fires() { return station instanceof AdvancedRefineryEntity; }
@@ -184,8 +208,9 @@ final class ConstructionProduction {
         var step = result.step();
         if (step == null) {
             String why = result.blocker().isEmpty() ? available.why : result.blocker();
-            if (why.isEmpty()) why = shortage(level, station, drawer, view, part, crew, knowledge);
-            return Quote.waitFor(part, count, need + why);
+            if (!why.isEmpty()) return Quote.waitFor(part, count, need + why);
+            var missing = shortage(level, station, drawer, view, part, crew, knowledge);
+            return Quote.waitFor(part, count, available.plainInput() + need + missing);
         }
         var product = step.product().getItem();
         var row = product == part ? order : active.forPart(product);

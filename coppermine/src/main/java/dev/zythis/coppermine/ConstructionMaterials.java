@@ -62,7 +62,7 @@ final class ConstructionMaterials {
         String status = manufacture(player, worker, ws, drawing);
         if (worker.dispatchPaid()) return status;
         int more = WorkshopBuilder.shortages(player, site, job, ws.drawer(player.level())).size() - 1;
-        return "Station supply · " + status + " · site " + place.ground().offset(first).toShortString()
+        return status + " · station supply · site " + place.ground().offset(first).toShortString()
             + (more > 0 ? " · " + more + " more kinds short" : "");
     }
 
