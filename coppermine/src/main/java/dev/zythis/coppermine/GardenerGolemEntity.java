@@ -124,7 +124,8 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         if(beltMounted())return docks==null?List.of():docks.pots(dockSlot);
         var out=new ArrayList<GardenPotEntity>();if(level==null)return out;
         for(var at:BlockPos.betweenClosed(worldPosition.offset(-1,-1,-1),worldPosition.offset(1,1,1)))
-            if(level.isLoaded(at)&&level.getBlockEntity(at) instanceof GardenPotEntity pot)out.add(pot);
+            if (level.isLoaded(at) && (!(level instanceof net.minecraft.server.level.ServerLevel server)
+                    || GolemOperator.ticking(server, at)) && level.getBlockEntity(at) instanceof GardenPotEntity pot) out.add(pot);
         return out;
     }
     private void idle(String text){state=text;waitingFor(text);setActiveBlockState(false);}

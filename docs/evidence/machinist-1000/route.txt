@@ -1,0 +1,20 @@
+ROUTE1000 t=12865 owner=away observer=1 leg=0 active=false phase=DOCKED x=- travel=- du=24000 stock=16/0/0 control=24000/16/0/0 fails=- status=Mobility off
+ROUTE1000 t=12866 owner=away observer=1 leg=0 active=false phase=OUTBOUND x=1602.5 travel=0 du=24000 stock=16/0/0 control=24000/16/0/0 fails=0 status=Travelling to 1613, -48, 1608
+ROUTE1000 t=12906 owner=away observer=1 leg=0 active=false phase=OUTBOUND x=1602.5 travel=40 du=23920 stock=16/0/0 control=23920/16/0/0 fails=1 status=Travelling to 1613, -48, 1608
+ROUTE1000 t=12907 owner=away observer=1 leg=1 active=false phase=OUTBOUND x=1602.561250001192 travel=41 du=23918 stock=16/0/0 control=23918/16/0/0 fails=0 status=Travelling to 1613, -48, 1608
+ROUTE1000 t=12908 owner=away observer=1 leg=1 active=false phase=OUTBOUND x=1602.561250001192 travel=41 du=23918 stock=16/0/0 control=23916/16/0/0 fails=0 status=Keep route and destination ticking
+ROUTE1000 t=12977 owner=away observer=1 leg=1 active=false phase=OUTBOUND x=1602.561250001192 travel=41 du=23918 stock=16/0/0 control=23778/0/16/0 fails=0 status=Keep route and destination ticking
+ROUTE1000 t=13016 owner=away observer=1 leg=1 active=false phase=OUTBOUND x=1602.561250001192 travel=41 du=23918 stock=16/0/0 control=23700/0/16/0 fails=0 status=Keep route and destination ticking
+ROUTE1000 t=13017 owner=away observer=1 leg=1 active=true phase=OUTBOUND x=1602.6225000023842 travel=42 du=23916 stock=16/0/0 control=23698/0/16/0 fails=0 status=Route resumed
+ROUTE1000 t=13045 owner=away observer=1 leg=1 active=true phase=OUTBOUND x=1606.3114446258933 travel=70 du=23860 stock=16/0/0 control=23642/0/0/16 fails=0 status=Route resumed
+ROUTE1000 t=13085 owner=away observer=1 leg=1 active=true phase=OUTBOUND x=1611.7079212518056 travel=110 du=23780 stock=16/0/0 control=23642/0/0/16 fails=0 status=Route resumed
+ROUTE1000 t=13086 owner=away observer=1 leg=1 active=true phase=RETURNING x=1611.8428331675505 travel=111 du=23778 stock=0/16/0 control=23642/0/0/16 fails=0 status=Returning to workstation
+ROUTE1000 t=13087 owner=away observer=1 leg=2 active=false phase=RETURNING x=1611.9164950821032 travel=112 du=23776 stock=0/16/0 control=23642/0/0/16 fails=0 status=Returning to workstation
+ROUTE1000 t=13088 owner=away observer=1 leg=2 active=false phase=RETURNING x=1611.9164950821032 travel=112 du=23776 stock=0/16/0 control=23642/0/0/16 fails=0 status=Keep route and destination ticking
+ROUTE1000 t=13133 owner=away observer=1 leg=2 active=false phase=RETURNING x=1611.9164950821032 travel=112 du=23776 stock=0/16/0 control=23642/0/0/16 fails=0 status=Keep route and destination ticking
+ROUTE1000 t=13134 owner=away observer=1 leg=2 active=true phase=RETURNING x=1611.8552450809111 travel=113 du=23774 stock=0/16/0 control=23642/0/0/16 fails=0 status=Returning to workstation
+ROUTE1000 t=13198 owner=away observer=1 leg=2 active=true phase=RETURNING x=1603.3119921752475 travel=177 du=23646 stock=0/16/0 control=23642/0/0/16 fails=0 status=Returning to workstation
+ROUTE1000 t=13199 owner=away observer=1 leg=2 active=true phase=DOCKED x=- travel=- du=23644 stock=0/0/16 control=23642/0/0/16 fails=- status=Docked · charging and ready
+ROUTE1000 t=13238 owner=away observer=1 leg=2 active=true phase=DOCKED x=- travel=- du=23644 stock=0/0/16 control=23642/0/0/16 fails=- status=Docked · charging and ready
+ROUTE1000 t=13239 owner=away observer=1 leg=2 active=true phase=DOCKED x=- travel=- du=23644 stock=0/0/16 control=23642/0/0/16 fails=- status=Waiting · no registered port has the requested supply or space
+ROUTE1000 t=13299 owner=away observer=1 leg=2 active=true phase=DOCKED x=- travel=- du=23644 stock=0/0/16 control=23642/0/0/16 fails=- status=Waiting · no registered port has the requested supply or space

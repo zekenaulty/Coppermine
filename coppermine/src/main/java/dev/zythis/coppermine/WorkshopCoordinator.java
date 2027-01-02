@@ -125,8 +125,8 @@ public final class WorkshopCoordinator {
             var hint = building.get(builder.workerId());
             if (hint == null || hint.expires < level.getGameTime()) continue;
             var drawing = hint.drawing;
-            if (level.getPlayerByUUID(drawing.site().player()) instanceof net.minecraft.server.level.ServerPlayer owner
-                    && drawing.current(owner, builder, station))
+            var owner = GolemOperator.at(level, drawing.site().player());
+            if (owner != null && drawing.current(owner, builder, station))
                 lots.put(drawing.site(), new ConstructionSupply.Assignment(drawing.site(), drawing.parts(), Map.of()));
         }
         return List.copyOf(lots.values());
@@ -148,7 +148,8 @@ public final class WorkshopCoordinator {
             var hint = building.get(builder.workerId());
             if (hint == null || !worker.workerId().equals(hint.partner)) continue;
             var drawing = takeHelp(builder.workerId(), hint);
-            if (!(level.getPlayerByUUID(drawing.site().player()) instanceof net.minecraft.server.level.ServerPlayer owner)
+            var owner = GolemOperator.at(level, drawing.site().player());
+            if (owner == null || !GolemOperator.ticking(level, worker.getBlockPos())
                     || !Blueprints.access(owner, worker.getBlockPos(), true)) continue;
             var quote = drawing.quote(owner, builder, station);
             if (quote.maker() != worker) continue;
@@ -159,7 +160,7 @@ public final class WorkshopCoordinator {
             // Same keep-stock helper as a native ingredient request. An unpaid hint expires
             // immediately, so the next poll must check the assignment again before paying.
             return new Job(stationId, nextSupply--, product, step.recipe(), true, (int) held + 1,
-                    IntegrationPlan.Mastery.earned(owner), 1, false, ProductionMastery.issuer(owner), quote.payment());
+                    IntegrationPlan.Mastery.earned(owner), 1, false, owner instanceof GolemOperator ? drawing.site().player() : ProductionMastery.issuer(owner), quote.payment());
         }
         return null;
     }

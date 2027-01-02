@@ -197,6 +197,9 @@ public final class WorkshopCommission {
         var site = new WorkshopSetup.Site(id, lot, plan, project, ticket.getUUID("Copy"));
         var setup = WorkshopSetup.read(level, site, null);
         if (setup == null) return "Check installed workshop jobs.";
+        // Filing an issued copy retires its edition and takes the physical plan back.
+        if (player instanceof GolemOperator && (!setup.ready() || setup.state.hasUUID(SERIAL)))
+            return "Return to the workshop for your commissioning plan.";
         if (setup.ready()) {
             setup.finish(player);
             return setup.power;

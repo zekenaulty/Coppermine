@@ -233,6 +233,34 @@ public final class ConstructionGolemGameTests {
         try { job.advance(s.owner, s.worker, s.table); }
         finally { NeoForge.EVENT_BUS.unregister(deny); }
         h.assertTrue(veto[0] && level.isEmptyBlock(at.below()) && s.count(STONE) == 1, "veto spent stock or changed terrain");
+        h.assertTrue(GolemOperator.at(level, UUID.randomUUID()) == null, "missing identity received build authority");
+        var away = new GolemOperator(level, s.owner.getUUID(), Copperline.data(s.owner).copy(), true);
+        boolean[] awayVeto = {false};
+        Consumer<BlockEvent.EntityPlaceEvent> protect = e -> {
+            if (e.getEntity() == away && e.getPos().equals(at.below())) {
+                awayVeto[0] = ConstructionJob.automatic(e.getBlockSnapshot());
+                e.setCanceled(true);
+            }
+        };
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, protect);
+        try { job.advance(away, s.worker, s.table); }
+        finally { NeoForge.EVENT_BUS.unregister(protect); }
+        h.assertTrue(awayVeto[0] && level.isEmptyBlock(at.below()) && s.count(STONE) == 1
+                && away.getInventory().isEmpty() && job.current(job.plot(away)),
+                "away placement lost the claim hook, assignment or single refund");
+        // Simulate a receipt from a superseded assignment at the same site. It must never
+        // consume the new sheet. A repeated login must not pay fallback change twice.
+        var previous = job.plot(away).copy();
+        previous.putUUID("ConstructionAssignment", UUID.randomUUID());
+        GolemOrders.finished(away, previous, true);
+        int change = s.owner.getInventory().countItem(COBBLESTONE);
+        away.getInventory().add(new ItemStack(COBBLESTONE));
+        GolemOrders.returnChange(away);
+        for (int i = 0; i < 2; i++) GolemOrders.login(
+                new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent(s.owner));
+        h.assertTrue(job.current(s.plot()) && away.getInventory().isEmpty()
+                && s.owner.getInventory().countItem(COBBLESTONE) == change + 1,
+                "stale completion consumed the current plot, lost or repeated change");
         job.advance(s.owner, s.worker, s.table);
         h.assertTrue(level.getBlockState(at.below()).is(Blocks.STONE) && level.isEmptyBlock(at) && s.count(STONE) == 0,
                 "did not place just the buried cell");

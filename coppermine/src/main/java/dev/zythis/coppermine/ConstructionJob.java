@@ -99,7 +99,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         Copperline.say(player, (mobile ? "Construction Golem departing for " : "Station construction assigned at ")
                 + Blueprints.ground(plot).toShortString()
                 + (masonry ? " · stone brick paving" : " · hold a brick offhand when assigning for stone brick paving")
-                + ". Power the Artisan. Use paper again to stop.");
+                + ". Power the Artisan. Keep the station, route and site ticking while away. Use paper again to stop.");
         var job = new ConstructionJob(player.getUUID(), ticket.getUUID("Copy"), token, ws.workstationPos(),
                 data.getUUID(STATION), masonry, mobile, finish);
         if (site != null) {
@@ -177,8 +177,10 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
             return null;
         }
         var ground = Blueprints.ground(plot);
-        if (!player.blockPosition().closerThan(ground, 128) || !level.hasChunkAt(ground)) return new Check(null, "Construction · return to the site");
-        if (!VillageCommissions.mayBuild(player) || !Blueprints.access(player, worker.getBlockPos(), true)
+        if (!GolemOperator.ticking(level, ground) || !GolemOperator.ticking(level, station)
+                || !GolemOperator.ticking(level, worker.getBlockPos()))
+            return new Check(null, "Construction · keep the station and site ticking");
+        if (!GolemOperator.canBuild(player) || !Blueprints.access(player, worker.getBlockPos(), true)
                 || !Blueprints.access(player, station, true)) return new Check(null, "Construction · check station access");
         if (level.captureBlockSnapshots) return new Check(null, "Construction · waiting for placement");
         var ticket = ticket(plot);
@@ -192,6 +194,11 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
             if (!issue.isEmpty()) return new Check(null, "Construction · " + issue);
         }
         if (works != null) {
+            var box = works.lot().bounds();
+            for (int x = box.minX() >> 4; x <= box.maxX() >> 4; x++)
+                for (int z = box.minZ() >> 4; z <= box.maxZ() >> 4; z++)
+                    if (!GolemOperator.ticking(level, new BlockPos(x << 4, ground.getY(), z << 4)))
+                        return new Check(null, "Construction · keep the whole workshop ticking");
             var area = works.lot().accessible(player, true);
             if (area == null || (ticket == plot
                     ? VillageCommissions.Villages.in(level).overlapsOther(area, ticket.getUUID("BuildingId"), works.lot())
@@ -216,7 +223,13 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         var check = check(player, worker, ws, plot, true);
         if (check == null) return null;
         if (!check.issue.isEmpty()) return check.issue;
-        if (check.site != null) return WorkshopBuilder.advance(this, player, worker, ws, body, check.site);
+        if (check.site != null) {
+            try {
+                return WorkshopBuilder.advance(this, player, worker, ws, body, check.site);
+            } finally {
+                GolemOrders.returnChange(player);
+            }
+        }
         var ground = Blueprints.ground(plot);
         var ticket = ticket(plot);
         var cells = Blueprints.cells(player, plot);
@@ -225,7 +238,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         var covered = new HashSet<Long>();
         for (var cell : cells) {
             var pos = ground.offset(cell.offset());
-            if (!level.hasChunksAt(pos.offset(-1, 0, -1), pos.offset(1, 0, 1)) || !Blueprints.access(player, pos, true))
+            if (!GolemOperator.ticking(level, pos) || !level.hasChunksAt(pos.offset(-1, 0, -1), pos.offset(1, 0, 1)) || !Blueprints.access(player, pos, true))
                 return "Construction · load and check access at " + pos.toShortString();
             covered.add(pos.asLong());
             if (cell.matches(level, pos)) continue;
@@ -393,7 +406,10 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                 if (!level.isEmptyBlock(pos)) snapshot.restore(snapshot.getFlags() | Block.UPDATE_CLIENTS);
                 if (trip == null) {
                     var refund = table.depositDrawer(-1, paid, false);
-                    if (!refund.isEmpty()) player.getInventory().placeItemBackInInventory(refund);
+                    if (!refund.isEmpty()) {
+                        player.getInventory().placeItemBackInInventory(refund);
+                        GolemOrders.returnChange(player);
+                    }
                 }
             }
         }

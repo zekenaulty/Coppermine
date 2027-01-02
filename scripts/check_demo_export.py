@@ -93,6 +93,7 @@ def stage(archive, run, base, mods):
                 allowed_configs = {
                     "config/invtweaks-client.toml",
                     "config/ftbchunks-client.snbt",
+                    "config/ftbchunks-world.snbt",
                     "config/defaultoptions/keybindings.txt",
                     "config/defaultoptions/options.txt",
                     "journeymap/server/6.0/journeymap.server.global.config",

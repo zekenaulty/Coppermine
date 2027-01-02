@@ -59,7 +59,7 @@ public final class GolemReach {
         var stores = new ArrayList<Port<IItemHandler>>();
         var fluids = new ArrayList<Port<IFluidHandler>>();
         for (BlockPos at : BlockPos.betweenClosed(golem.offset(-1, -1, -1), golem.offset(1, 1, 1))) {
-            if (at.equals(golem) || at.equals(skip) || !level.isLoaded(at)) continue;
+            if (at.equals(golem) || at.equals(skip) || !GolemOperator.ticking((net.minecraft.server.level.ServerLevel) level, at)) continue;
             var state = level.getBlockState(at);
             boolean conveyor = state.is(CONVEYORS), store = conveyor || state.is(STORAGE), source = state.is(FLUID_SOURCES);
             if (!store && !source) continue;

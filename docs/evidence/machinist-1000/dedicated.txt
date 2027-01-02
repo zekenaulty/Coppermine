@@ -1,0 +1,102 @@
+[initial]
+QA1000 t=700 total=1 near=1 block=true entity=true forge=3/3 forge=3/3 rpm=0.0 g=1/WORKING/age=112/stone=3/wear=3/xp=3/practice=3 g=2/WORKING/age=112/stone=3/wear=3/xp=3/practice=3
+QA1000 t=1000 total=1 near=0 block=true entity=true forge=13/13 forge=11/11 rpm=0.0 g=1/WORKING/age=412/stone=13/wear=13/xp=13/practice=13 g=2/WORKING/age=412/stone=11/wear=11/xp=11/practice=11
+QA1000 t=1100 total=0 near=0 block=false entity=false
+QA1000 t=1200 total=0 near=0 block=false entity=false
+[diagnostic]
+QA1000 t=1319 total=0 near=0 block=true entity=true furnace1607=0 furnace1655=idle forge=15/15 forge=14/14 rpm=0.0 g=1/TRAVELLING/age=0/stone=15/wear=15/xp=15/practice=15 g=2/TRAVELLING/age=0/stone=14/wear=14/xp=14/practice=14
+QA1000 t=2100 total=0 near=0 block=true entity=true furnace1607=1 furnace1655=idle forge=15/15 forge=14/14 rpm=0.0 g=1/PAUSED/age=781/stone=15/wear=15/xp=15/practice=15 g=2/PAUSED/age=781/stone=14/wear=14/xp=14/practice=14
+[firstfix]
+QA1000 t=2180 total=0 near=0 block=true entity=true furnace1607=1 furnace1655=idle forge=15/15 forge=14/14 rpm=0.0 g=1/WORKING/age=2/stone=15/wear=15/xp=15/practice=15 g=2/WORKING/age=2/stone=14/wear=14/xp=14/practice=14
+QA1000 t=2500 total=0 near=0 block=true entity=true furnace1607=3 furnace1655=idle forge=25/25 forge=21/21 rpm=0.0 g=1/WORKING/age=322/stone=25/wear=25/xp=25/practice=25 g=2/WORKING/age=322/stone=21/wear=21/xp=21/practice=21
+QA1000 t=2320 total=0 near=0 block=true entity=true furnace1607=2 furnace1655=idle forge=19/19 forge=18/18 rpm=32.0 g=1/WORKING/age=142/stone=19/wear=19/xp=19/practice=19 g=2/CRANKING/age=142/stone=18/wear=18/xp=18/practice=18
+[paid]
+QA1000 t=3860 total=1 near=0 block=true entity=true furnace1607=10 furnace1655=0 forge=74/74 forge=51/51 rpm=0.0 g=1/WORKING/age=1346/stone=74/wear=53/xp=77/practice=74 g=2/WORKING/age=1346/stone=51/wear=40/xp=53/practice=51
+QA1000 t=3880 total=1 near=0 block=true entity=true furnace1607=10 furnace1655=0 forge=75/75 forge=52/52 rpm=0.0 g=1/WORKING/age=1366/stone=75/wear=54/xp=78/practice=75 g=2/WORKING/age=1366/stone=52/wear=41/xp=54/practice=52
+QA1000 t=3960 total=0 near=0 block=true entity=true furnace1607=10 furnace1655=0 forge=78/78 forge=54/54 rpm=32.0 g=1/WORKING/age=1446/stone=78/wear=57/xp=81/practice=78 g=2/CRANKING/age=1446/stone=54/wear=43/xp=56/practice=54
+QA1000 t=4380 total=0 near=0 block=true entity=true furnace1607=12 furnace1655=0 forge=94/94 forge=62/62 rpm=0.0 g=1/WORKING/age=1866/stone=94/wear=73/xp=98/practice=94 g=2/WORKING/age=1866/stone=62/wear=40/xp=64/practice=62
+[paidagain]
+QA1000 t=4400 total=0 near=0 block=true entity=true furnace1607=12 furnace1655=0 forge=94/94 forge=63/63 rpm=0.0 g=1/WORKING/age=8/stone=94/wear=73/xp=98/practice=94 g=2/WORKING/age=8/stone=63/wear=41/xp=65/practice=63
+QA1000 t=5200 total=0 near=0 block=true entity=true furnace1607=16 furnace1655=0 forge=128/128 forge=82/82 rpm=0.0 g=1/CARGO_FULL/age=808/stone=128/wear=104/xp=135/practice=128 g=2/WORKING/age=808/stone=82/wear=44/xp=86/practice=82
+QA1000 t=5500 total=0 near=0 block=true entity=true furnace1607=18 furnace1655=0 forge=128/128 forge=88/88 rpm=0.0 g=1/CARGO_FULL/age=1108/stone=128/wear=104/xp=135/practice=128 g=2/WORKING/age=1108/stone=88/wear=44/xp=92/practice=88
+[denied]
+QA1000 t=5540 total=0 near=0 block=true entity=true furnace1607=18 furnace1655=0 forge=128/128 forge=88/88 rpm=0.0 g=1/FORBIDDEN/age=16/stone=64/wear=104/xp=135/practice=128 g=2/FORBIDDEN/age=16/stone=24/wear=44/xp=92/practice=88
+QA1000 t=5720 total=0 near=0 block=true entity=true furnace1607=19 furnace1655=0 forge=128/128 forge=88/88 rpm=0.0 g=1/FORBIDDEN/age=196/stone=64/wear=104/xp=135/practice=128 g=2/FORBIDDEN/age=196/stone=24/wear=44/xp=92/practice=88
+[allowed]
+QA1000 t=6120 total=0 near=0 block=true entity=true furnace1607=21 furnace1655=0 forge=132/132 forge=96/96 rpm=32.0 g=1/CARGO_FULL/age=381/stone=68/wear=108/xp=139/practice=132 g=2/CRANKING/age=381/stone=32/wear=41/xp=101/practice=96
+[paid / paidagain]
+BUILD1000 x=1616 t=3190 players=1 projects=4 marks=0 xp=0 /0=5,0,1,0,0,128,job,Construction · 3 left · placed Stone Bricks at 1626, -60, 1601 /1=5,0,1,0,0,128,job,Construction · 3 left · placed Stone Bricks at 1626, -60, 1605 /2=2,4,0,1,24000,128,job,Construction Golem · 4 × Stone Bricks → 1626, -60, 1609 /3=2,4,0,1,24000,128,job,Construction Golem · 4 × Stone Bricks → 1626, -60, 1613
+BUILD1000 x=1616 t=3220 players=1 projects=2 marks=0 xp=0 /0=2,0,4,0,0,128,job,Construction · 0 left · placed Stone Bricks at 1629, -60, 1601 /1=2,0,4,0,0,128,job,Construction · 0 left · placed Stone Bricks at 1629, -60, 1605 /2=2,4,0,1,23940,128,job,Construction Golem · 4 × Stone Bricks → 1626, -60, 1609 /3=2,4,0,1,23940,128,job,Construction Golem · 4 × Stone Bricks → 1626, -60, 1613
+BUILD1000 x=1616 t=3300 players=1 projects=0 marks=0 xp=0 /0=2,0,4,0,0,128,done,Choose an output from JEI /1=2,0,4,0,0,128,done,Choose an output from JEI /2=2,0,4,1,23780,128,job,Returning for supplies /3=2,0,4,1,23780,128,job,Returning for supplies
+BUILD1000 x=1616 t=3400 players=1 projects=0 marks=0 xp=0 /0=2,0,4,0,0,128,done,Choose an output from JEI /1=2,0,4,0,0,128,done,Choose an output from JEI /2=2,0,4,0,24000,128,done,Choose an output from JEI /3=2,0,4,0,24000,128,done,Choose an output from JEI
+BUILD1000 x=1632 t=4040 players=0 /0=5,0,1,0,0,128,job,Construction · 3 left · placed Stone Bricks at 1642, -60, 1601 /1=5,0,1,0,0,128,job,Construction · 3 left · placed Stone Bricks at 1642, -60, 1605 /2=2,4,0,1,24000,128,job,Construction Golem · 4 × Stone Bricks → 1642, -60, 1609 /3=2,4,0,1,24000,128,job,Construction Golem · 4 × Stone Bricks → 1642, -60, 1613
+BUILD1000 x=1632 t=4070 players=0 /0=2,0,4,0,0,128,job,Construction · 0 left · placed Stone Bricks at 1645, -60, 1601 /1=2,0,4,0,0,128,job,Construction · 0 left · placed Stone Bricks at 1645, -60, 1605 /2=2,4,0,1,23940,128,job,Construction Golem · 4 × Stone Bricks → 1642, -60, 1609 /3=2,4,0,1,23940,128,job,Construction Golem · 4 × Stone Bricks → 1642, -60, 1613
+BUILD1000 x=1632 t=4150 players=0 /0=2,0,4,0,0,128,done,Choose an output from JEI /1=2,0,4,0,0,128,done,Choose an output from JEI /2=2,0,4,1,23780,128,job,Returning for supplies /3=2,0,4,1,23780,128,job,Returning for supplies
+BUILD1000 x=1632 t=4230 players=0 /0=2,0,4,0,0,128,done,Choose an output from JEI /1=2,0,4,0,0,128,done,Choose an output from JEI /2=2,0,4,0,24000,128,done,Choose an output from JEI /3=2,0,4,0,24000,128,done,Choose an output from JEI
+BUILD1000 x=1664 t=4380 players=0 /0=3,0,3,0,0,128,job,Construction · 1 left · placed Stone Bricks at 1676, -60, 1601 /1=3,0,3,0,0,128,job,Construction · 1 left · placed Stone Bricks at 1676, -60, 1605 /2=2,4,0,1,23960,128,job,Construction Golem · 4 × Stone Bricks → 1674, -60, 1609 /3=2,4,0,1,23960,128,job,Construction Golem · 4 × Stone Bricks → 1674, -60, 1613
+BUILD1000 x=1664 t=4400 players=0 /0=2,0,4,0,0,128,job,Construction · 0 left · placed Stone Bricks at 1677, -60, 1601 /1=2,0,4,0,0,128,job,Construction · 0 left · placed Stone Bricks at 1677, -60, 1605 /2=2,4,0,1,23940,128,job,Construction Golem · 4 × Stone Bricks → 1674, -60, 1609 /3=2,4,0,1,23940,128,job,Construction Golem · 4 × Stone Bricks → 1674, -60, 1613
+BUILD1000 x=1664 t=4460 players=0 /0=2,0,4,0,0,128,done,Choose an output from JEI /1=2,0,4,0,0,128,done,Choose an output from JEI /2=2,1,3,1,23820,128,job,Construction Golem · 1 × Stone Bricks → 1677, -60, 1609 /3=2,1,3,1,23820,128,job,Construction Golem · 1 × Stone Bricks → 1677, -60, 1613
+BUILD1000 x=1664 t=4590 players=0 /0=2,0,4,0,0,128,done,Choose an output from JEI /1=2,0,4,0,0,128,done,Choose an output from JEI /2=2,0,4,0,24000,128,done,Choose an output from JEI /3=2,0,4,0,24000,128,done,Choose an output from JEI
+BUILD1000 x=1664 t=4790 players=1 projects=0 marks=0 xp=0 /0=2,0,4,0,0,128,done,Choose an output from JEI /1=2,0,4,0,0,128,done,Choose an output from JEI /2=2,0,4,0,24000,128,done,Choose an output from JEI /3=2,0,4,0,24000,128,done,Choose an output from JEI
+BUILD1000 x=1664 t=5090 players=0 /0=2,0,4,0,0,128,done,Choose an output from JEI /1=2,0,4,0,0,128,done,Choose an output from JEI /2=2,0,4,0,24000,128,done,Choose an output from JEI /3=2,0,4,0,24000,128,done,Choose an output from JEI
+[boundary]
+EDGE1000 t=7366 players=1 farLoaded=true farTicking=true farEntity=true rpm=0.0 cuts=0 workers=1 links=[TRAVELLING, TRAVELLING]
+EDGE1000 t=7380 players=0 farLoaded=true farTicking=false farEntity=false rpm=- cuts=0 workers=1 links=[WORKING, TRAVELLING]
+EDGE1000 t=7400 players=0 farLoaded=true farTicking=false farEntity=false rpm=- cuts=1 workers=1 links=[WORKING, TRAVELLING]
+EDGE1000 t=7540 players=0 farLoaded=true farTicking=false farEntity=false rpm=- cuts=5 workers=1 links=[WORKING, TRAVELLING]
+EDGE1000 t=7700 players=0 farLoaded=true farTicking=false farEntity=false rpm=- cuts=10 workers=1 links=[WORKING, TRAVELLING]
+EDGE1000 t=7720 players=1 farLoaded=true farTicking=true farEntity=false rpm=0.0 cuts=11 workers=1 links=[WORKING, TRAVELLING]
+EDGE1000 t=7860 players=1 farLoaded=true farTicking=true farEntity=true rpm=32.0 cuts=12 workers=1 links=[WORKING, CRANKING]
+EDGE1000 t=8020 players=1 farLoaded=true farTicking=true farEntity=true rpm=0.0 cuts=12 workers=1 links=[TRAVELLING, CRANKING]
+EDGE1000 t=8160 players=0 farLoaded=true farTicking=false farEntity=false rpm=- cuts=15 workers=1 links=[WORKING, CRANKING]
+[refreshed on #1001]
+QA1000 t=8220 total=0 near=0 block=true entity=true furnace1607=31 furnace1655=0 forge=132/132 forge=146/146 rpm=0.0 g=1/CARGO_FULL/age=23/stone=68/wear=108/xp=139/practice=132 g=2/WORKING/age=23/stone=82/wear=41/xp=154/practice=146
+EDGE1000 t=8220 players=0 farLoaded=true farTicking=false farEntity=false rpm=- cuts=16 workers=1 links=[WORKING, UNLOADED]
+QA1000 t=8340 total=0 near=0 block=true entity=true furnace1607=32 furnace1655=0 forge=132/132 forge=149/149 rpm=32.0 g=1/CARGO_FULL/age=143/stone=68/wear=108/xp=139/practice=132 g=2/CRANKING/age=143/stone=85/wear=43/xp=157/practice=149
+EDGE1000 t=8340 players=0 farLoaded=true farTicking=false farEntity=false rpm=- cuts=20 workers=1 links=[WORKING, UNLOADED]
+QA1000 t=11080 total=1 near=0 block=true entity=true furnace1607=45 furnace1655=0 forge=132/132 forge=192/192 rpm=32.0 g=1/CARGO_FULL/age=2883/stone=68/wear=108/xp=139/practice=132 g=2/CRANKING/age=2883/stone=128/wear=42/xp=203/practice=192
+EDGE1000 t=11080 players=1 farLoaded=true farTicking=false farEntity=false rpm=- cuts=126 workers=1 links=[WORKING, UNLOADED]
+QA1000 t=11140 total=1 near=0 block=true entity=true furnace1607=46 furnace1655=0 forge=132/132 forge=192/192 rpm=32.0 g=1/CARGO_FULL/age=2943/stone=68/wear=108/xp=139/practice=132 g=2/CRANKING/age=2943/stone=128/wear=42/xp=203/practice=192
+EDGE1000 t=11140 players=1 farLoaded=true farTicking=false farEntity=false rpm=- cuts=128 workers=1 links=[WORKING, UNLOADED]
+QA1000 t=11160 total=1 near=0 block=true entity=true furnace1607=46 furnace1655=0 forge=132/132 forge=192/192 rpm=32.0 g=1/CARGO_FULL/age=2963/stone=68/wear=108/xp=139/practice=132 g=2/CRANKING/age=2963/stone=128/wear=42/xp=203/practice=192
+EDGE1000 t=11160 players=1 farLoaded=true farTicking=false farEntity=false rpm=- cuts=128 workers=1 links=[CARGO_FULL, UNLOADED]
+QA1000 t=11380 total=1 near=0 block=true entity=true furnace1607=47 furnace1655=0 forge=132/132 forge=192/192 rpm=32.0 g=1/CARGO_FULL/age=3183/stone=68/wear=108/xp=139/practice=132 g=2/CRANKING/age=3183/stone=128/wear=42/xp=203/practice=192
+EDGE1000 t=11380 players=1 farLoaded=true farTicking=false farEntity=false rpm=- cuts=129 workers=1 links=[WORKING, UNLOADED]
+QA1000 t=11540 total=1 near=0 block=true entity=true furnace1607=48 furnace1655=0 forge=132/132 forge=192/192 rpm=32.0 g=1/CARGO_FULL/age=3343/stone=68/wear=108/xp=139/practice=132 g=2/CRANKING/age=3343/stone=128/wear=42/xp=203/practice=192
+EDGE1000 t=11540 players=1 farLoaded=true farTicking=false farEntity=false rpm=- cuts=136 workers=1 links=[WORKING, UNLOADED]
+QA1000 t=11560 total=0 near=0 block=true entity=true furnace1607=48 furnace1655=0 forge=132/132 forge=192/192 rpm=32.0 g=1/CARGO_FULL/age=3363/stone=68/wear=108/xp=139/practice=132 g=2/CRANKING/age=3363/stone=128/wear=42/xp=203/practice=192
+EDGE1000 t=11560 players=0 farLoaded=true farTicking=false farEntity=false rpm=- cuts=137 workers=1 links=[WORKING, UNLOADED]
+QA1000 t=11600 total=0 near=0 block=true entity=true furnace1607=48 furnace1655=0 forge=132/132 forge=192/192 rpm=32.0 g=1/CARGO_FULL/age=3403/stone=68/wear=108/xp=139/practice=132 g=2/CRANKING/age=3403/stone=128/wear=42/xp=203/practice=192
+EDGE1000 t=11600 players=0 farLoaded=true farTicking=false farEntity=false rpm=- cuts=138 workers=1 links=[WORKING, UNLOADED]
+QA1000 t=11720 total=0 near=0 block=true entity=true furnace1607=49 furnace1655=0 forge=132/132 forge=192/192 rpm=32.0 g=1/CARGO_FULL/age=3523/stone=68/wear=108/xp=139/practice=132 g=2/CRANKING/age=3523/stone=128/wear=42/xp=203/practice=192
+EDGE1000 t=11720 players=0 farLoaded=true farTicking=false farEntity=false rpm=- cuts=139 workers=1 links=[CARGO_FULL, UNLOADED]
+[frozen after second disconnect]
+There are 0 of a max of 4 players online:
+The time is 11725
+1603, -60, 1613 has the following block data: {forging: 139L, honing: 139L}
+1601, -60, 1613 has the following block data: [{count: 64, Slot: 0b, id: "minecraft:cobblestone"}]
+Companion Golem has the following entity data: [{count: 11, Slot: 0, id: "minecraft:cobblestone"}, {count: 12, Slot: 1, id: "minecraft:andesite"}, {count: 2, Slot: 2, id: "create:copper_nugget"}, {count: 3, Slot: 3, id: "minecraft:coal"}, {count: 7, Slot: 4, id: "minecraft:gravel"}, {count: 64, Slot: 5, id: "minecraft:cobblestone"}, {count: 12, Slot: 6, id: "create:zinc_nugget"}, {count: 2, Slot: 7, id: "minecraft:sand"}, {count: 3, Slot: 8, id: "minecraft:flint"}]
+Companion Golem has the following entity data: 43
+[selected GameTests on 9e40c3ea]
+Running test batch 'construction_golem:0' (12 tests)...
+Running test batch 'golem_dividends:0' (2 tests)...
+Running test batch 'construction_manufacturing:0' (31 tests)...
+Running test batch 'companion_wilderness:0' (1 tests)...
+Running test batch 'companion_claims:0' (1 tests)...
+Running test batch 'masonry_choice:0' (3 tests)...
+Running test batch 'defaultBatch:0' (50 tests)...
+Running test batch 'defaultBatch:1' (50 tests)...
+Running test batch 'defaultBatch:2' (8 tests)...
+Running test batch 'mobile:0' (21 tests)...
+Running test batch 'workshop_tiers:0' (5 tests)...
+Running test batch 'masonry_reversal:0' (9 tests)...
+K2_STREET Once t=592 settled=2 brake=false Deliver=false trips=1 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=4, placed=4, phase=DOCKED] DU=23762
+Running test batch 'trip_choice:0' (4 tests)...
+Running test batch 'mobile_construction:0' (11 tests)...
+Running test batch 'defaultBatch:0' (1 tests)...
+All 208 required tests passed :)
+BUILD SUCCESSFUL in 1m 11s
+[final courier regression and selected GameTests on bcb6bf82]
+K2_STREET Once t=591 settled=2 brake=false Deliver=false trips=1 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=4, placed=4, phase=DOCKED] DU=23762
+All 208 required tests passed :)
+BUILD SUCCESSFUL in 1m 14s

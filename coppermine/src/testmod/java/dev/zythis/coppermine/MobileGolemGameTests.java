@@ -87,10 +87,29 @@ public final class MobileGolemGameTests {
     @GameTest(batch="mobile",template="test_room",timeoutTicks=700)
     public static void saveReloadKeepsTheSameWalkingTripAndCargo(GameTestHelper h){
         var s=scene(h);var g=s.worker();s.barrel().setItem(0,new ItemStack(Items.GOLD_INGOT,16));g.mobility.sample(new ItemStack(Items.GOLD_INGOT));g.mobility.configure(s.owner());
+        int[] stopped = {0};
         h.startSequence().thenWaitUntil(()->h.assertTrue(g.mobility.phase()==GolemMobility.Phase.RETURNING&&!g.mobility.cargo().isEmpty(),"wait for collected cargo"))
             .thenExecute(()->{
                 var id=g.workerId();var saved=g.saveCustomOnly(h.getLevel().registryAccess());g.loadCustomOnly(saved,h.getLevel().registryAccess());
                 h.assertTrue(g.workerId().equals(id)&&g.mobility.cargo().getCount()==16&&g.mobility.away(),"reload lost trip or cargo");
+                // Capacity is per item. Fill the returning item's own group while the worker is out.
+                for (int i = 0; i < 4; i++) s.table().depositDrawer(-1, new ItemStack(Items.GOLD_INGOT, 64), false);
+                h.assertTrue(s.table().depositDrawer(-1, g.mobility.cargo(), true).getCount() == 16,
+                        "fixture left room for the return");
+            }).thenWaitUntil(() -> h.assertTrue(g.mobility.status().startsWith("Docked · make room"),
+                    "waiting for full drawer · " + g.mobility.status()))
+            .thenExecute(() -> {
+                stopped[0] = g.mobility.charge();
+                var regs = h.getLevel().registryAccess();
+                g.loadCustomOnly(g.saveCustomOnly(regs), regs);
+            }).thenIdle(45).thenExecute(() -> {
+                h.assertTrue(g.mobility.charge() == stopped[0] && g.mobility.cargo().getCount() == 16,
+                        "blocked return kept spending spring charge or lost its cargo");
+                h.assertTrue(g.mobility.report().getFirst().getString().contains("0 DU/t"),
+                        "report still shows travel charges while waiting for drawer space");
+                for (int i = 0; i < 4; i++)
+                    h.assertTrue(s.table().tryWithdrawMatching(stack -> stack.is(Items.GOLD_INGOT), 64).getCount() == 64,
+                            "could not remove staged stock");
             }).thenWaitUntil(()->h.assertTrue(s.table().countItem(Items.GOLD_INGOT)==16&&!g.mobility.away(),"loaded trip failed to redock · "+g.mobility.status()))
             .thenExecute(()->h.assertTrue(s.barrel().getItem(0).isEmpty(),"reload repeated extraction")).thenSucceed();
     }
@@ -110,7 +129,28 @@ public final class MobileGolemGameTests {
     public static void clearingAnOrderRecallsItsAutomaticFetchWithoutTakingSupplies(GameTestHelper h){
         var s=scene(h);var g=s.worker();s.barrel().setItem(0,new ItemStack(Items.IRON_INGOT,16));
         g.mobility.request(List.of(Ingredient.of(Items.IRON_INGOT)));g.mobility.configure(s.owner());
-        h.startSequence().thenWaitUntil(()->h.assertTrue(g.mobility.phase()==GolemMobility.Phase.OUTBOUND,"wait for automatic supply trip"))
+        int[] charge={0};
+        h.startSequence().thenWaitUntil(()->{
+                h.assertTrue(g.mobility.phase()==GolemMobility.Phase.OUTBOUND,"wait for automatic supply trip");
+                var body = h.getLevel().getEntities(MobileGolemContent.TYPE.get(), m -> m.worker().equals(g.workerId()))
+                        .stream().findFirst().orElse(null);
+                h.assertTrue(body != null, "waiting for walking body");
+                var path = body.getNavigation().getPath();
+                h.assertTrue(path != null && !path.isDone(), "waiting for native path");
+                // Stage only the next node outside the ticking area. Neither endpoint changes.
+                var at = path.getNextNodePos().east(16384);
+                h.assertTrue(!GolemOperator.ticking(h.getLevel(), at), "inactive step control is ticking");
+                path.replaceNode(path.getNextNodeIndex(), new net.minecraft.world.level.pathfinder.Node(at.getX(), at.getY(), at.getZ()));
+                charge[0] = g.mobility.charge();
+            }).thenIdle(6).thenExecute(() -> {
+                h.assertTrue(g.mobility.charge() == charge[0] && g.mobility.phase() == GolemMobility.Phase.OUTBOUND,
+                        "inactive step kept spending spring charge or lost order · " + charge[0] + " -> " + g.mobility.charge());
+                h.assertTrue(g.mobility.report().getFirst().getString().contains("0 DU/t"),
+                        "spring report still charging for a paused route");
+                var bodies = h.getLevel().getEntities(MobileGolemContent.TYPE.get(), m -> m.worker().equals(g.workerId()));
+                h.assertTrue(bodies.size() == 1 && bodies.getFirst().onGround(),
+                        "paused walker lost the ground contact needed to resume navigation");
+            })
             .thenExecute(()->{g.select(ItemStack.EMPTY,null);h.assertTrue(g.mobility.phase()==GolemMobility.Phase.RETURNING,"cleared order did not recall its unpaid fetch");})
             .thenWaitUntil(()->h.assertTrue(!g.mobility.away(),"cancelled trip did not return"))
             .thenIdle(85).thenExecute(()->h.assertTrue(s.barrel().getItem(0).getCount()==16&&s.table().countItem(Items.IRON_INGOT)==0&&!g.mobility.away(),"cancelled order kept taking supplies")).thenSucceed();

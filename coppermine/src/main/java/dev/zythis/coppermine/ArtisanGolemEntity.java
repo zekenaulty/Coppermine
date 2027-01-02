@@ -806,9 +806,9 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
 
     private void build(ServerLevel level, GolemWorkstation ws) {
         if (level.getGameTime() % 10 != 0) return;
-        var player = level.getPlayerByUUID(construction.owner());
-        if (!(player instanceof ServerPlayer owner)) {
-            idle("Construction · waiting for builder");
+        var owner = GolemOperator.at(level, construction.owner());
+        if (owner == null) {
+            idle("Construction · cannot verify builder");
             return;
         }
         var message = construction.advance(owner, this, ws);
@@ -827,11 +827,12 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         if(mobility.away())return;
         if(level.getGameTime()%10==0)sendData();
         var ws=resolveWorkstation();
-        if (construction != null && level.getGameTime() % 10 == 0
-                && level.getPlayerByUUID(construction.owner()) instanceof ServerPlayer owner
-                && !construction.current(construction.plot(owner))) {
-            construction = null;
-            setChanged();
+        if (construction != null && level.getGameTime() % 10 == 0) {
+            var owner = GolemOperator.at((ServerLevel) level, construction.owner());
+            if (owner != null && !construction.current(construction.plot(owner))) {
+                construction = null;
+                setChanged();
+            }
         }
         checkStationDispatch(ws);
         if(ws==null){idle(lastLeaseState==GolemWorkstation.LeaseResult.OCCUPIED?"Workshop already claimed":"Place a Project Table or Advanced Refinery in front");return;}
