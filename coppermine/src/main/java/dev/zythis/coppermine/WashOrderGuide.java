@@ -28,9 +28,8 @@ record WashOrderGuide(String supply, String exit, String waitReason, String shor
         int stage = setup.site.plan().stage();
         var at = end.conduit().relative(end.arm());
         if (stage < 4) return end.channel() == 3 && at.equals(lot.local(1, 1, 0));
-        if (stage == 5 && !WashHouseJobs.find(setup.job.key()).dough())
-            return end.channel() == 6 && at.equals(lot.local(1, 1, 6));
-        return end.channel() == 5 && at.equals(lot.local(1, 4, 5));
+        boolean fire = stage == 5 && !WashHouseJobs.find(setup.job.key()).dough();
+        return end.channel() == (fire ? 6 : 5) && at.equals(lot.local(1, 4, 5));
     }
 
     static String bill(WorkshopLot lot, WorkshopRoutes.Job job) {
@@ -42,8 +41,10 @@ record WashOrderGuide(String supply, String exit, String waitReason, String shor
         if (job.work().size() >= 2) text.append("\nChamber · 1,000 mB water · ")
             .append(order.rewash() ? "use the upright metal catch" : "stock the top barrel");
         if (job.work().size() == 3 && !order.dough())
-            text.append("\nAuto · charcoal at side · ").append(lot.local(2, 3, 5).toShortString())
-                .append("\nFired below · ").append(lot.local(1, 1, 6).toShortString()).append("\n").append(names(WashTower.fired(order)));
+            text.append("\nAuto · run lower drive at 64 RPM (128 SU)\nExchanger · 1 lava bucket · ").append(lot.local(1, 2, 6).toShortString())
+                .append("\nOr leave dry · charcoal · ").append(lot.local(2, 3, 5).toShortString())
+                .append("\nFired below Chamber face · ").append(lot.local(1, 4, 5).toShortString())
+                .append("\n").append(names(WashTower.fired(order)));
         else if (job.work().size() >= 2)
             text.append("\nBulk goods · ").append(lot.local(1, 4, 5).toShortString());
         return text.toString();
@@ -131,7 +132,7 @@ record WashOrderGuide(String supply, String exit, String waitReason, String shor
                 supply += "\nChamber · " + (bulk == null ? "check access to " : loaded ? "stock in " : "check ") + source + ".";
                 if (!chamber.mediumReady()) supply += "\nFill Chamber with one bucket of water.";
                 boolean fire = setup.site.plan().stage() == 5 && !order.dough();
-                exit += fire ? "\nCheck fired metal below. Use Auto and side charcoal."
+                exit += fire ? "\nFired metal → barrel below Chamber face."
                     : "\nCheck bulk goods below Chamber face.";
                 if (fire && wait.isEmpty()) wait = kilnWait(level, lot, order);
             }
@@ -142,14 +143,22 @@ record WashOrderGuide(String supply, String exit, String waitReason, String shor
     private static String kilnWait(ServerLevel level, WorkshopLot lot, WashHouseJobs.Order order) {
         var pos = lot.local(1, 3, 6);
         if (!level.hasChunkAt(pos) || !(level.getBlockEntity(pos) instanceof IntegratedKilnEntity kiln)) return "";
-        var exit = lot.local(1, 1, 6);
+        var exit = lot.local(1, 4, 5);
         for (var product : WashTower.fired(order)) {
             if (kiln.countItem(product.getItem()) > 0 && !room(level, exit, product))
                 return open(level, exit) == null ? "Check access to the fired barrel."
                     : product.getHoverName().getString() + " waiting. Make room in the fired barrel.";
         }
-        if (kiln.furnaceData(0) == 0 && order.goods().stream().anyMatch(s -> kiln.countItem(s.getItem()) > 0))
-            return "Check kiln heat. Use Auto and supply charcoal at the side.";
+        if (order.goods().stream().anyMatch(s -> kiln.countItem(s.getItem()) > 0)) {
+            boolean mechanical = kiln.heatMode() != IntegratedKilnEntity.HeatMode.FUEL_ONLY;
+            boolean charcoal = kiln.heatMode() != IntegratedKilnEntity.HeatMode.MECHANICAL_ONLY;
+            if (mechanical && level.getBlockEntity(pos.below()) instanceof ThermalExchangeEntity heat
+                    && heat.suppliesHeat()) return "";
+            if (charcoal && kiln.furnaceData(0) > 0) return "";
+            if (!mechanical) return "Fuel only · supply charcoal at the side.";
+            if (!charcoal) return "Mechanical only · check lava and the lower drive.";
+            return "Check lava and the lower drive, or supply charcoal at the side.";
+        }
         return "";
     }
 

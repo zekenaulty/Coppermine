@@ -88,6 +88,22 @@ class RepairTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Provider"):
             self.select()
 
+    def test_supersession_retains_the_archive_and_other_provider_checks(self):
+        path = self.store(self.name)
+        other = "test:item/other"
+        self.store(other)
+        replacement = {self.entry(self.name): self.cells[16]}
+        def selected():
+            return repairs.selected(self.library, self, 16, None, replacements=replacement)
+        self.assertEqual(set(selected()), {other})
+        self.meta = b"changed"
+        with self.assertRaisesRegex(ValueError, other):
+            selected()
+        self.meta = None
+        path.write_bytes(b"stale")
+        with self.assertRaisesRegex(ValueError, "sheet"):
+            selected()
+
     def test_animated_strip_requires_the_original_schedule(self):
         self.meta = b'{"animation":{"frametime":1}}'
         self.store(self.name)

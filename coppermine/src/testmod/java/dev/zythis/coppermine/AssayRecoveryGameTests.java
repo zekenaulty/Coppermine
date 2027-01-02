@@ -357,7 +357,7 @@ public final class AssayRecoveryGameTests {
         var upper = (BarrelBlockEntity) level.getBlockEntity(top);
         var bottom = shop.output.getBlockPos();
         var raw = catchBin(h, top.south(2));
-        var delivered = catchBin(h, bottom.south(2));
+        var delivered = catchBin(h, bottom.east(2));
         var iron = stock("iron_fines_pile");
         var copper = stock("copper_fines_pile");
         var feed = link(h, top.south(), Direction.SOUTH, iron, copper);
@@ -365,7 +365,7 @@ public final class AssayRecoveryGameTests {
             new ConduitPrecision(ConduitPrecision.Mode.RECIPE_RATIO, 1, 64, true, false, List.of(3, 4, 1, 1, 1, 1, 1, 1, 1))),
             "3 + 4 filter");
         feed.portsChanged();
-        link(h, bottom.south(), Direction.NORTH, Items.IRON_INGOT, Items.COPPER_INGOT);
+        link(h, bottom.east(), Direction.WEST, Items.IRON_INGOT, Items.COPPER_INGOT);
         for (int i = 0; i < 26; i++) delivered.setItem(i, new ItemStack(Items.STONE, 64));
         delivered.setItem(26, new ItemStack(Items.IRON_INGOT));
         shop.loadFuel();
@@ -393,12 +393,12 @@ public final class AssayRecoveryGameTests {
     }
 
     // Independent of the transport scheduler. We stock AFTER the block tick. A phase zero
-    // therefore costs a whole interval. Each downstream extractor is two blocks lower.
-    private static long nextPull(WorkshopBenchmarkGameTests.Shop shop, int y, long after, int interval) {
+    // therefore costs a whole interval. Kiln charge and pickup share the split two blocks below feed.
+    private static long nextPull(WorkshopBenchmarkGameTests.Shop shop, int y, Direction arm, long after, int interval) {
         var pos = shop.lot.local(1, y, 6);
         var node = (CopperlineConduitEntity) shop.h.getLevel().getBlockEntity(pos);
-        var port = node.port(ConduitDomain.ITEM, Direction.UP);
-        shop.h.assertTrue(shop.running(1, y, Direction.UP) && port.itemBatch() == 64 && port.itemInterval() == interval,
+        var port = arm == Direction.DOWN ? WashTowerGameTests.collection(node) : node.port(ConduitDomain.ITEM, arm);
+        shop.h.assertTrue(shop.running(1, y, arm) && port.itemBatch() == 64 && port.itemInterval() == interval,
             "wrong assay pull at " + pos);
         long phase = shop.h.getLevel().getGameTime() + pos.asLong() + after;
         return after + interval - Math.floorMod(phase, interval);
@@ -408,9 +408,9 @@ public final class AssayRecoveryGameTests {
     // deadline from the time the previous machine actually finished.
     private record Cut(Item raw, Item wet, Item bar, int piles, long pull, long charge, long collect) {
         static Cut due(WorkshopBenchmarkGameTests.Shop shop, String metal, Item bar, int piles, long after, int interval) {
-            long pull = nextPull(shop, 6, after, interval);
-            long charge = nextPull(shop, 4, pull + 1, interval);
-            long collect = nextPull(shop, 2, charge + 1, interval);
+            long pull = nextPull(shop, 6, Direction.UP, after, interval);
+            long charge = nextPull(shop, 4, Direction.UP, pull + 1, interval);
+            long collect = nextPull(shop, 4, Direction.DOWN, charge + 1, interval);
             return new Cut(stock(metal + "_fines_pile"), stock("washed_" + metal + "_grain_pile"), bar,
                 piles, pull, charge, collect);
         }
@@ -435,8 +435,8 @@ public final class AssayRecoveryGameTests {
         catchBin(h, shop.lot.local(2, 5, 6));
         shop.loadFuel();
         var upper = (BarrelBlockEntity) h.getLevel().getBlockEntity(shop.lot.local(1, 7, 6));
-        var outlet = (CopperlineConduitEntity) h.getLevel().getBlockEntity(shop.lot.local(1, 2, 6));
-        var face = outlet.port(ConduitDomain.ITEM, Direction.UP);
+        var outlet = (CopperlineConduitEntity) h.getLevel().getBlockEntity(shop.lot.local(1, 4, 6));
+        var face = WashTowerGameTests.collection(outlet);
         class Control {
             Cut iron;
             long start;
@@ -483,9 +483,11 @@ public final class AssayRecoveryGameTests {
         var table = plant.table();
         var barrel = shop.output;
         int interval = fast ? 5 : 20;
-        if (fast) for (int y : new int[]{6, 4, 2}) {
+        if (fast) for (int y : new int[]{6, 4}) {
             var pipe = (CopperlineConduitEntity) h.getLevel().getBlockEntity(shop.lot.local(1, y, 6));
-            pipe.port(ConduitDomain.ITEM, Direction.UP).speed = ConduitPort.speeds(ConduitDomain.ITEM) - 1;
+            int fastest = ConduitPort.speeds(ConduitDomain.ITEM) - 1;
+            pipe.port(ConduitDomain.ITEM, Direction.UP).speed = fastest;
+            if (y == 4) WashTowerGameTests.collection(pipe).speed = fastest;
             pipe.portsChanged();
         }
         shop.loadFuel();
@@ -553,7 +555,7 @@ public final class AssayRecoveryGameTests {
             h.assertTrue(run.copperTick == 1 && run.sampledFive && run.plantDone <= 5, "shifted reference");
         }).thenIdle(20).thenExecute(() -> {
             shop.ready();
-            h.assertTrue((hopper == null || hopper.isEmpty()) && upper.isEmpty() && !feeder.hasPrecisionWork() && shop.emptyLeg(4) && shop.emptyLeg(2)
+            h.assertTrue((hopper == null || hopper.isEmpty()) && upper.isEmpty() && !feeder.hasPrecisionWork() && shop.emptyLegs()
                 && shop.washer.workingStack().isEmpty()
                 && shop.washer.itemPort(Direction.DOWN).getStackInSlot(0).isEmpty()
                 && shop.washer.itemPort(Direction.UP).getStackInSlot(0).isEmpty() && plant.sourceCharges() == 0
@@ -576,7 +578,7 @@ public final class AssayRecoveryGameTests {
                 boolean historicalEqualTimeWin = run.shopDone <= run.plantDone && run.ironAtPlant == 9 && run.copperAtPlant == 12;
                 LogUtils.getLogger().info("ASSAY_CLOCK interval={} pull/charge/collect Fe={}/{}/{} Cu={}/{}/{} historicalEqualTimeWin={}",
                     interval, run.fe.pull, run.fe.charge, run.fe.collect, run.cu.pull, run.cu.charge, run.cu.collect, historicalEqualTimeWin);
-                h.assertTrue(run.shopDone == run.cu.collect && run.heat == 525 + interval, "late collection or excess heat");
+                h.assertTrue(run.shopDone == run.cu.collect && run.heat == 525 + 2 * interval - 2, "late collection or excess heat " + run.heat);
             }
             LogUtils.getLogger().info("ASSAY_MIXED rack={} feed={} rpm=256 piles=3Fe+4Cu copper_tick={} solar32_drawer=6+8 t={} tower_at_drawer={}+{} "
                 + "barrel=9+12 t={} charcoal_ticks={} water_mB={} sale_lots=0/2", rack, feed, run.copperTick, run.plantDone, run.ironAtPlant,

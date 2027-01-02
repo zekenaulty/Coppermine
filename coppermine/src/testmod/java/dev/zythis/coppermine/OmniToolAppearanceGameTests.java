@@ -9,6 +9,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -99,6 +100,19 @@ public final class OmniToolAppearanceGameTests {
         }
         tool.set(ToolmakingContent.OMNI_MODE.get(),OmniTool.Mode.SMART);
         h.assertTrue(OmniToolAppearance.parts(tool).equals(expected),"stale attachment after returning to hammer");
+        var blade=OmniTool.treat(tool,OmniTreatment.Treatment.CLOCKWORK_BLADE);
+        h.assertTrue(OmniToolAppearance.parts(blade).getLast().equals("blade")
+            &&!OmniToolAppearance.of(tool).blade(),"Clockwork Blade must appear only on the fitted stack");
+        // Supply the visual record without awarding gameplay benefits. Leave gaps between the winning strikes.
+        CustomData.update(DataComponents.CUSTOM_DATA,blade,data->data.putInt(OmniToolAppearance.TEMPER_KEY,0x1a1));
+        var marked=blade.save(h.getLevel().registryAccess());
+        var restored=ItemStack.parseOptional(h.getLevel().registryAccess(),(CompoundTag)marked);
+        var layers=OmniToolAppearance.parts(restored);
+        h.assertTrue(layers.subList(expected.size(),layers.size()).equals(
+            List.of("blade","temper_copper","temper_obsidian","temper_netherite")),
+            "missed strata or an unknown bit changed the visible marks");
+        h.assertTrue(marked.equals(restored.save(h.getLevel().registryAccess())),
+            "appearance modified utility attachments or the stored marks");
         var id=OmniTool.id(tool);var upgrades=OmniTool.upgrades(tool);var xp=OmniTool.experience(tool);
         tool.set(DataComponents.CUSTOM_NAME,Component.literal("Field clockwork"));
         tool.setDamageValue(tool.getMaxDamage()-1);

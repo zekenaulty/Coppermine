@@ -100,7 +100,7 @@ public final class PressingHouseGameTests {
         var c = (CopperlineConduitEntity) level.getBlockEntity(target.pos());
         for (var face : target.faces()) {
             var settings = face.settings().save(level.registryAccess());
-            c.port(ConduitDomain.ITEM, face.arm()).load(settings, level.registryAccess());
+            c.rule(ConduitDomain.ITEM, face.arm(), face.target(), face.rule()).load(settings, level.registryAccess());
         }
         c.portsChanged();
     }

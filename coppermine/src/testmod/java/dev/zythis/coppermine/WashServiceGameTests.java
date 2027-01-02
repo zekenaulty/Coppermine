@@ -96,8 +96,8 @@ public final class WashServiceGameTests {
         var site = new Site(line);
         var page = new Page(site);
         var top = line.bin(1, 7, 6);
-        var fired = line.bin(1, 1, 6);
-        var wet = line.bin(1, 4, 5);
+        var fired = line.bin(1, 4, 5);
+        var wet = fired;
         var kiln = (IntegratedKilnEntity) h.getLevel().getBlockEntity(line.lot.local(1, 3, 6));
         h.startSequence().thenIdle(90).thenExecute(() -> {
             site.teach(false);
@@ -121,6 +121,7 @@ public final class WashServiceGameTests {
           .thenExecuteAfter(1, () -> {
             var fresh = page.click(SERVICE, 0);
             h.assertTrue(fresh.getInt("Accepted") == 3, "renewed space " + fresh.getInt("Accepted"));
+            fired.removeItem(1, 64);
             var preview = page.click(JOB, site.index("wash_dough"));
             h.assertTrue(preview.getString("Preview").contains("Wheat Flour"), "dough bill");
             var changed = page.click(CONFIRM, 0);
@@ -146,7 +147,7 @@ public final class WashServiceGameTests {
     }
 
     @GameTest(template = "works_lot", batch = "wash_service", timeoutTicks = 520)
-    public static void kilnArmCannotTeachOrEraseASecondFace(GameTestHelper h) {
+    public static void kilnArmKeepsBothPlannedFacesAndRefusesExtraRules(GameTestHelper h) {
         var line = new Line(h, 5, Direction.SOUTH);
         var chamber = WashTowerGameTests.chamber(line, 64);
         chamber.tank().fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE);
@@ -162,8 +163,13 @@ public final class WashServiceGameTests {
             site.job("wash_piles");
             h.assertTrue(wet.target == Direction.UP && wet.insert && wet.insertChannel == 5,
                 "missing primary charge arm");
+            var collection = WashTowerGameTests.collection(split);
+            h.assertTrue(collection.target == Direction.DOWN && collection.extract && collection.extractChannel == 6,
+                "missing fired take");
+            var learned = collection.save(level.registryAccess());
+            wet.priority = 7; // A local choice, outside the recipe.
             var saved = wet.save(level.registryAccess());
-            var extra = split.rule(item, arm, Direction.DOWN, 0);
+            var extra = split.rule(item, arm, Direction.DOWN, 1);
             extra.extract = true;
             extra.extractChannel = 6;
             extra.extractFilter.items[0] = new ItemStack(Items.IRON_INGOT);
@@ -176,14 +182,14 @@ public final class WashServiceGameTests {
             int face = 0;
             for (var node : setup.line.nodes) {
                 if (node.pipe() == split) {
-                    face += node.target().faces().size() - 1; // the last arm is the charge
-                    h.assertTrue(node.target().faces().getLast().arm() == arm, "lost charge arm");
+                    face += node.target().faces().size() - 1; // last face on this arm collects
+                    h.assertTrue(node.target().faces().getLast().arm() == arm, "lost collection arm");
                     break;
                 }
                 face += node.target().faces().size();
             }
             h.assertTrue(!setup.ready() && setup.trained() && setup.unsafe().contains("other rules"),
-                "unexpected dual-face plan support " + setup.unsafe());
+                "unowned rule accepted " + setup.unsafe());
             var guidance = new Page(site).open();
             h.assertFalse(guidance.getBoolean("Watching") || guidance.getBoolean("CanRestore")
                 || guidance.getBoolean("CanJob"), "unsupported route offered");
@@ -191,11 +197,131 @@ public final class WashServiceGameTests {
                 var change = new WorkshopActions.Change(action, action == JOB ? site.index("wash_dough") : face);
                 var reply = WorkshopActions.run(site.player, setup, change, true);
                 h.assertTrue(reply.note().equals(setup.unsafe()) && wet.save(level.registryAccess()).equals(saved)
+                    && collection.save(level.registryAccess()).equals(learned)
                     && extra.save(level.registryAccess()).equals(second), "changed another rule on " + action);
             }
             extra.extract = false;
             split.portsChanged();
             h.assertTrue(site.view().ready() && site.view().trained(), "lost commissioned settings");
+            collection.extractChannel = 9;
+            split.portsChanged();
+            h.assertFalse(site.view().ready(), "missed changed take");
+            site.change(REPAIR, face);
+            h.assertTrue(site.view().ready() && wet.save(level.registryAccess()).equals(saved)
+                && WashTowerGameTests.collection(split).save(level.registryAccess()).equals(learned),
+                "repair changed its sibling or missed the fired take");
+            line.bin(2, 3, 5).setItem(0, new ItemStack(Items.CHARCOAL));
+            line.bin(1, 7, 6).setItem(0, new ItemStack(item("iron_fines_pile")));
+        }).thenWaitUntil(() -> h.assertTrue(line.bin(1, 4, 5).countItem(Items.IRON_INGOT) == 3,
+            "no single-pile Assay delivery after repair without catches")).thenSucceed();
+    }
+
+    // Probe the kiln directly only for the three negative controls. Service can see only real receipts.
+    @GameTest(template = "works_lot", batch = "wash_service", timeoutTicks = 840)
+    public static void exchangerFiresOnTheSharedArmAndSignsOnlyForItsOperator(GameTestHelper h) {
+        var line = new Line(h, 5, Direction.NORTH);
+        var level = h.getLevel();
+        var lot = line.lot;
+        var chamber = WashTowerGameTests.chamber(line, 256);
+        var heat = (ThermalExchangeEntity) level.getBlockEntity(lot.local(1, 2, 6));
+        var drive = (CompactWaterMillEntity) level.getBlockEntity(lot.local(0, 2, 6));
+        var kiln = (IntegratedKilnEntity) level.getBlockEntity(lot.local(1, 3, 6));
+        var split = (CopperlineConduitEntity) level.getBlockEntity(lot.local(1, 4, 6));
+        var front = lot.forward().getOpposite();
+        h.assertTrue(chamber.fluidPort(front).fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE) == 1000
+            && heat.fluidPort(front).fill(new FluidStack(Fluids.LAVA, 1000), FluidAction.EXECUTE) == 1000
+            && drive.setSelectedRpm(64), "check water, lava and lower drive");
+        WashTowerGameTests.rack(line, 2, 6);
+        WashTowerGameTests.rack(line, 1, 7);
+        var site = new Site(line);
+        var page = new Page(site);
+        var operator = IntegratedKilnGameTests.actor(h, kiln.getBlockPos());
+        var visitor = IntegratedKilnGameTests.actor(h, kiln.getBlockPos());
+        var proof = WorksCredit.KILN_RUN;
+        var top = line.bin(1, 7, 6);
+        var bin = line.bin(1, 4, 5);
+        var iron = Items.IRON_INGOT;
+        var raw = item("iron_fines_pile");
+        var wet = item("washed_iron_grain_pile");
+        var slot = IntegratedKilnEntity.baySlot(IntegratedKilnEntity.OUTPUT, 0);
+        class Run {
+            long charge, fired, due;
+            void uncredited() {
+                h.assertTrue(!kiln.getPersistentData().getBoolean(WorksCredit.RAN)
+                    && ProductionMastery.count(operator, proof) == 0 && ProductionMastery.count(visitor, proof) == 0,
+                    "credited before extraction");
+            }
+            long turn(BlockPos at) {
+                return 20 - Math.floorMod(level.getGameTime() + at.asLong(), 20);
+            }
+        }
+        var run = new Run();
+        h.startSequence().thenIdle(90).thenExecute(() -> {
+            site.teach(true);
+            site.job("wash_piles");
+            h.assertTrue(heat.suppliesHeat() && drive.networkDemand() == 128
+                && WorkshopSpecialists.active(chamber), "no powered Assay or Exchanger");
+            for (var player : java.util.List.of(operator, visitor)) {
+                player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                // As in WorksCreditGameTests, these stand-ins have no network channel for menu packets.
+                WorksCredit.opened(new net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Open(player,
+                    new IntegratedKilnMenu(1, player.getInventory(), kiln)));
+            }
+            h.assertTrue(kiln.getPersistentData().getUUID(WorksCredit.OPERATOR).equals(operator.getUUID()), "operator stolen");
+            for (int i = 0; i < 27; ++i) bin.setItem(i, new ItemStack(i == 0 ? iron : Items.STONE, 64));
+            var opening = page.open();
+            page.watching(opening, bin.getBlockPos());
+            h.assertTrue(opening.getString("Bill").contains("lava") && opening.getString("Bill").contains("128 SU")
+                && opening.getString("Bill").contains(heat.getBlockPos().toShortString()), "missing heat alternative");
+            run.uncredited();
+            run.charge = h.getTick() + run.turn(lot.local(1, 6, 6)) + 2;
+            run.fired = run.charge + KilnFanHeat.ticks();
+            top.setItem(0, new ItemStack(raw, 3));
+        }).thenWaitUntil(() -> h.assertTrue(kiln.countItem(wet) == 9, "no thermal charge"))
+          .thenExecute(() -> h.assertTrue(h.getTick() == run.charge && top.isEmpty(), "wrong charge turn"))
+          .thenExecuteAfter(3, () -> h.assertTrue(kiln.fanProgress() == 3
+                && WashOrderGuide.read(site.view()).waitReason().isEmpty(), "false heat warning or wrong start"))
+          .thenWaitUntil(() -> h.assertTrue(kiln.countItem(iron) == 9, "no thermal result"))
+          .thenExecute(() -> {
+            h.assertTrue(h.getTick() == run.fired && VillageSchematics.completed(kiln, "smelting") == 9
+                && kiln.countItem(wet) == 0, "unexpected firing at " + h.getTick() + " due " + run.fired);
+            var port = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                kiln.getBlockPos(), Direction.DOWN);
+            boolean offered = false;
+            for (int i = 0; i < port.getSlots(); ++i)
+                if (port.extractItem(i, 1, true).is(iron)) offered = true;
+            h.assertTrue(offered && kiln.countItem(iron) == 9, "simulation changed the kiln");
+            var back = kiln.removeItem(slot, 1);
+            h.assertTrue(back.is(iron) && kiln.countItem(iron) == 8, "failed take");
+            var rest = kiln.getItem(slot).copy();
+            rest.grow(back.getCount());
+            kiln.setItem(slot, rest);
+        }).thenExecuteAfter(22, () -> {
+            run.uncredited();
+            var blocked = page.click(SERVICE, 0);
+            h.assertTrue(kiln.countItem(iron) == 9 && bin.countItem(iron) == 64
+                && blocked.getBoolean("DeliveryBlocked") && blocked.getInt("Accepted") == 0, "false receipt");
+            bin.removeItem(1, 64);
+            run.due = h.getTick() + run.turn(split.getBlockPos());
+        }).thenWaitUntil(() -> h.assertTrue(bin.countItem(iron) == 73, "no outlet recovery"))
+          .thenExecute(() -> h.assertTrue(run.due == h.getTick(), "missed outlet turn"))
+          .thenExecuteAfter(1, () -> {
+            WorksCredit.sync(operator);
+            h.assertTrue(page.click(SERVICE, 0).getInt("Accepted") == 9 && kiln.countItem(iron) == 0
+                && ProductionMastery.count(operator, proof) == 1 && Copperline.has(operator, Copperline.KILN)
+                && ProductionMastery.count(visitor, proof) == 0, "wrong delivery or operator");
+            top.setItem(0, new ItemStack(raw, 3));
+        }).thenWaitUntil(() -> h.assertTrue(bin.countItem(iron) == 82, "no second receipt"))
+          .thenExecuteAfter(22, () -> {
+            h.assertTrue(top.isEmpty() && !WashOrderGuide.occupied(kiln) && !chamber.washPending()
+                && bin.countItem(iron) == 82
+                && VillageSchematics.completed(kiln, "smelting") == 18 && heat.tank().getFluidAmount() == 1000
+                && kiln.furnaceData(0) == 0 && ProductionMastery.count(operator, proof) == 1
+                && ProductionMastery.count(visitor, proof) == 0 && ProductionMastery.count(site.player, proof) == 0,
+                "wrong repeat balance or credit");
+            LogUtils.getLogger().info("WASH_THERMAL charge={} fired={} recovered={} 6 piles, 18 received,"
+                + " operator=1 visitor=0 builder=0 lava=1000 charcoal=0 heatRPM={} heatSU={}",
+                run.charge, run.fired, run.due, heat.getSpeed(), drive.networkDemand());
         }).thenSucceed();
     }
 
