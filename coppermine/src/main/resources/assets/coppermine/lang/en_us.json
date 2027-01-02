@@ -1189,7 +1189,7 @@
   "item.coppermine.worldedit_wand": "WorldEdit Wand",
   "item.coppermine.worldedit_wand.hint": "Left-click sets the first corner, right-click the second.",
   "item.coppermine.worldedit_wand.commands": "Carry it to use /worldedit, or /we.",
-  "key.coppermine.sort_hovered": "Sort inventory under cursor (Coppermine)",
+  "key.coppermine.sort_hovered": "Sort hovered inventory (Coppermine)",
   "key.coppermine.belt_store": "Belt storage + Shift-click (Coppermine)",
   "key.coppermine.grid_fill": "Crafting grid + click (Coppermine)",
   "block.coppermine.project_table": "Project Table",

@@ -27,7 +27,8 @@ public final class EquipmentClient {
         }
     }
     @SubscribeEvent static void tick(ClientTickEvent.Post event){
-        var mc=Minecraft.getInstance();if(mc.player==null){last=-1;return;}
+        var mc=Minecraft.getInstance();
+        boolean shift=tapped(GEAR);if(mc.player==null){last=-1;return;}
         if(mc.player.isPassenger()){
             // Answer the press now. Left queued, it would engage the rotor at the dismount.
             if(ENGAGE.consumeClick() && mc.screen==null)PacketDistributor.sendToServer(new FlightHarness.Controls(FlightHarness.TOGGLE));
@@ -42,7 +43,7 @@ public final class EquipmentClient {
             if(mc.options.keyRight.isDown())keys|=ClockworkChopper.RIGHT;
             if(mc.options.keyJump.isDown())keys|=ClockworkChopper.RISE;
             if(DOWN.isDown())keys|=ClockworkChopper.DESCEND;
-            if(GEAR.isDown())keys|=ClockworkChopper.SHIFT_GEAR;
+            if(shift||GEAR.isDown())keys|=ClockworkChopper.SHIFT_GEAR;
             if(ENGAGE.consumeClick()){keys|=FlightHarness.TOGGLE;warnShared(mc);}
         }
         if(!active && (keys&FlightHarness.TOGGLE)==0){last=-1;return;}
@@ -55,6 +56,11 @@ public final class EquipmentClient {
                 wanted=new net.minecraft.world.phys.Vec3(wanted.x,Math.min(0,wanted.y),wanted.z);
             mc.player.setDeltaMovement(wanted);
         }
+    }
+    /** A tap shorter than a tick is over before isDown is read. Call every tick, so an unused tap is dropped rather than saved up. */
+    static boolean tapped(KeyMapping key){
+        boolean tapped=false;while(key.consumeClick())tapped=true;
+        return tapped;
     }
     /** Controls saved before #535 keep G, which also opens Curios over the rotor and its messages. Say so in chat, once a session. */
     private static void warnShared(Minecraft mc){
