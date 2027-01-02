@@ -3,7 +3,7 @@
 python scenarios/harness_activation.py PHASE [PHASE ...] --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR [--key KEY]
   world     make a flat world with a Survival player (needs the title screen)
   refusals  press the engage key with no harness, an unwound, nearly empty and worn one, in water and riding,
-            then twice in a row to catch the cooldown. Frames R-*, one per press
+            then with a wound one in the chest slot. Frames R-*. The half-second cooldown is left to EquipmentGameTests
   flight    with a wound harness on the back: engage, rise, move, change gear, descend, disengage. Frames F-*
   search    type words into the Controls search and keep a frame of the rows each one finds. Frames S-*
 --key is the engage key the phases press, key.keyboard.h unless given. Results go to EVIDENCE_DIR/PHASE.json.
@@ -64,9 +64,16 @@ class Run:
         return {"y": float(height[1]) if height else None, "harness_flight": bool(flying and flying[1] == "1"),
                 "screen": self.session.screen_class()}
 
+    def frame(self, name, settle=4):
+        """A frame with the chat cleared (F3+D), which otherwise covers the action bar and the rotor readout."""
+        self.session.act("chat", "raw-key", "key.keyboard.f3", "down")
+        self.press("key.keyboard.d", "chat")
+        self.session.act("chat", "raw-key", "key.keyboard.f3", "up")
+        self.session.frame(name, settle=settle)
+
     def engage(self, name):
         self.press(self.key)
-        self.session.frame(name, settle=4)
+        self.frame(name)
         return self.reading()
 
     def close(self):
@@ -110,14 +117,6 @@ class Run:
         self.do("ride @s dismount", "kill @e[tag=q]")
         case("chest", lambda: self.do(f"item replace entity @s armor.chest with {HARNESS}[custom_data={{DriveCharge:24000}}]"))
         self.press(self.key)
-        self.settle()
-        self.wear()
-        time.sleep(0.6)
-        self.press(self.key)
-        self.press(self.key)
-        self.press(self.key)
-        self.session.frame("R-cooldown", settle=1)
-        found["cooldown"] = self.reading()
         return found
 
     def flight(self):
@@ -129,14 +128,14 @@ class Run:
         self.close()
         self.hold("key.keyboard.space", 1.5)
         found["risen"] = self.reading()
-        self.session.frame("F-risen", settle=2)
+        self.frame("F-risen", settle=2)
         self.hold("key.keyboard.w", 1)
         for gear in ("cruise", "express"):
             self.press("key.keyboard.v")
-            self.session.frame(f"F-{gear}", settle=4)
+            self.frame(f"F-{gear}", settle=4)
         self.hold("key.keyboard.x", 0.6)
         found["descended"] = self.reading()
-        self.session.frame("F-descended", settle=2)
+        self.frame("F-descended", settle=2)
         found["disengaged"] = self.engage("F-disengaged")
         return found
 
