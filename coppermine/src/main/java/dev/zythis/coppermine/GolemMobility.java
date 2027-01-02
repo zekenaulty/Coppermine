@@ -52,6 +52,7 @@ public final class GolemMobility {
     // Belongs to this paid trip only. Never switch on the recurring route.
     private boolean singleDelivery;
     private boolean waitingAtDrawer;
+    static final String ROUTE_PAUSED = "Keep route and destination ticking";
     boolean sendingOnce() { return singleDelivery; }
     private String status="Mobility off";
     private long nextCheck;
@@ -89,7 +90,8 @@ public final class GolemMobility {
         if(fittings.getStackInSlot(0).isEmpty()&&!enabled&&radio.isEmpty()&&!clientRadioFitted)return List.of();
         var out=new ArrayList<net.minecraft.network.chat.Component>();
         int capacity=fittings.getStackInSlot(0).isEmpty()?0:DriveBattery.capacity(fittings.getStackInSlot(0));
-        String cost = waitingAtDrawer ? "waiting at drawer · 0 DU/t" : away() ? "travel 2 DU/t" : "dock winding + engine";
+        String cost = ROUTE_PAUSED.equals(status) ? "route paused · 0 DU/t"
+                : waitingAtDrawer ? "waiting at drawer · 0 DU/t" : away() ? "travel 2 DU/t" : "dock winding + engine";
         out.add(net.minecraft.network.chat.Component.literal("Spring "+charge()+"/"+capacity+" DU · "+cost));
         out.add(net.minecraft.network.chat.Component.literal((villageOrder == null ? mode : "VILLAGE ORDER")+" · "+status));
         if(destination!=null)out.add(net.minecraft.network.chat.Component.literal("Port "+destination.pos().toShortString()+" · "+destination.face().getName()));
@@ -434,6 +436,8 @@ public final class GolemMobility {
             return;
         }
         waitingAtDrawer = false;
+        if (ROUTE_PAUSED.equals(status))
+            state(phase == Phase.OUTBOUND ? "Route resumed" : "Returning to workstation");
         if(!DriveBattery.spend(fittings.getStackInSlot(0),2)){phase=Phase.STRANDED;worker.getNavigation().stop();worker.setDeltaMovement(Vec3.ZERO);state("Stranded · spring empty · fit an engine before departure");return;}
         dock.setChanged();
         if(charge()<512&&phase==Phase.OUTBOUND)returnHome("Return reserve low · returning to dock");

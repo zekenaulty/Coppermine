@@ -129,7 +129,25 @@ public final class MobileGolemGameTests {
     public static void clearingAnOrderRecallsItsAutomaticFetchWithoutTakingSupplies(GameTestHelper h){
         var s=scene(h);var g=s.worker();s.barrel().setItem(0,new ItemStack(Items.IRON_INGOT,16));
         g.mobility.request(List.of(Ingredient.of(Items.IRON_INGOT)));g.mobility.configure(s.owner());
-        h.startSequence().thenWaitUntil(()->h.assertTrue(g.mobility.phase()==GolemMobility.Phase.OUTBOUND,"wait for automatic supply trip"))
+        int[] charge={0};
+        h.startSequence().thenWaitUntil(()->{
+                h.assertTrue(g.mobility.phase()==GolemMobility.Phase.OUTBOUND,"wait for automatic supply trip");
+                var body = h.getLevel().getEntities(MobileGolemContent.TYPE.get(), m -> m.worker().equals(g.workerId()))
+                        .stream().findFirst().orElse(null);
+                h.assertTrue(body != null, "waiting for walking body");
+                var path = body.getNavigation().getPath();
+                h.assertTrue(path != null && !path.isDone(), "waiting for native path");
+                // Stage only the next node outside the ticking area. Neither endpoint changes.
+                var at = path.getNextNodePos().east(16384);
+                h.assertTrue(!GolemOperator.ticking(h.getLevel(), at), "inactive step control is ticking");
+                path.replaceNode(path.getNextNodeIndex(), new net.minecraft.world.level.pathfinder.Node(at.getX(), at.getY(), at.getZ()));
+                charge[0] = g.mobility.charge();
+            }).thenIdle(6).thenExecute(() -> {
+                h.assertTrue(g.mobility.charge() == charge[0] && g.mobility.phase() == GolemMobility.Phase.OUTBOUND,
+                        "inactive step kept spending spring charge or lost order · " + charge[0] + " -> " + g.mobility.charge());
+                h.assertTrue(g.mobility.report().getFirst().getString().contains("0 DU/t"),
+                        "spring report still charging for a paused route");
+            })
             .thenExecute(()->{g.select(ItemStack.EMPTY,null);h.assertTrue(g.mobility.phase()==GolemMobility.Phase.RETURNING,"cleared order did not recall its unpaid fetch");})
             .thenWaitUntil(()->h.assertTrue(!g.mobility.away(),"cancelled trip did not return"))
             .thenIdle(85).thenExecute(()->h.assertTrue(s.barrel().getItem(0).getCount()==16&&s.table().countItem(Items.IRON_INGOT)==0&&!g.mobility.away(),"cancelled order kept taking supplies")).thenSucceed();

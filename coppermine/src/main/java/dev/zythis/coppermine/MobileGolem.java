@@ -52,6 +52,7 @@ public class MobileGolem extends PathfinderMob {
     private String pathBlocker="";
     private long nextPath;
     private BlockPos lastTarget;
+    private BlockPos inactiveStep;
     public MobileGolem(EntityType<? extends MobileGolem> type,Level level){
         super(type,level);setPersistenceRequired();setPathfindingMalus(PathType.WATER,-1);setPathfindingMalus(PathType.LAVA,-1);
         getNavigation().setCanFloat(false);
@@ -87,9 +88,18 @@ public class MobileGolem extends PathfinderMob {
     // Native navigation reads FOLLOW_RANGE plus eight blocks in every direction.
     // Check the margin before paying for a walking tick. A missing chunk is not a path failure.
     boolean routeLoaded(ServerLevel level, BlockPos target) {
+        // stop() drops the native path. Remember the missing step so we don't pay for
+        // another attempt on every tick. A recall has a different target and can proceed.
+        if (inactiveStep != null) {
+            if (target.equals(lastTarget) && !GolemOperator.ticking(level, inactiveStep)) return false;
+            inactiveStep = null;
+        }
         var path = getNavigation().getPath();
         if (target.equals(lastTarget) && path != null && !path.isDone()) {
-            if (!GolemOperator.ticking(level, path.getNextNodePos())) return false;
+            if (!GolemOperator.ticking(level, path.getNextNodePos())) {
+                inactiveStep = path.getNextNodePos();
+                return false;
+            }
             if (level.getGameTime() < nextPath) return true;
         }
         var p = blockPosition();
@@ -123,7 +133,7 @@ public class MobileGolem extends PathfinderMob {
             getNavigation().stop();
             setDeltaMovement(Vec3.ZERO);
             nextPath = 0;
-            dock.mobility.state("Keep route and destination ticking");
+            dock.mobility.state(GolemMobility.ROUTE_PAUSED);
             return true;
         }
         tripTicks++;dock.mobility.step(this);
