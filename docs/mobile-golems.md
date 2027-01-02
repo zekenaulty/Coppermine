@@ -16,7 +16,7 @@ The separate Engine slot accepts a sealed Advanced or Industrial Water Mill. It 
 
 Travel spends two drive units per active tick. Admission reserves `512 + 160 × Manhattan distance` for travel and the return. A low battery waits to charge instead of leaving. Remote gardening actions cost a further 80 units. Docked manufacturing continues to use its original shaft and stress rules.
 
-For a [mobile Construction Golem](construction-supply.md), open the Artisan’s **Order → Power and routes**, insert the cell and leave ordinary routes off. Use a Companion Rotor on the dock for flight. Assign the anchored blueprint with plain paper.
+For a [mobile Construction Golem](construction-supply.md), open the Artisan’s **Order → Power and routes**, insert the cell and leave ordinary routes off. Use a Companion Rotor on the dock for flight. Assign the anchored blueprint or active workshop upgrade with plain paper.
 
 ## Register places with the Omni-Tool
 

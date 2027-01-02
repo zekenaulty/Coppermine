@@ -1,6 +1,6 @@
 ---
 name: copperline-verify
-description: Verifies a Copperline change and reports the evidence. GitHub Actions runs the automated GameTests on every pull request, so this covers pushing for CI, reading its result and logs, rerunning failures remotely, compiling locally, quest output checks, the Python authoring tests and the rare approved local test run. Use when building or testing Copperline code or data, triaging a GameTest failure, or preparing a pull request's test evidence. Client-only behaviour belongs to copperline-playtest.
+description: Verifies a Copperline change and reports the evidence. Covers GitHub Actions GameTests, CI logs and retries, local builds and exceptions, quest output, Python checks and whether a fixture skips a required step or tests reject valid behavior. Use when building or testing Copperline code or data, triaging a GameTest failure or reviewing pull request evidence. Client-only behavior belongs to copperline-playtest.
 ---
 
 # Verify a Copperline change
@@ -63,7 +63,7 @@ These run locally because CI doesn't cover them, or because they are builds and 
 
 Check the current workflow before a local Python run. It includes skill, work-learning and McBotty tests. Document any missing coverage that requires a local exception in the PR.
 
-## An approved local GameTest run
+## Local GameTests with a recorded reason
 
 Record the reason for running GameTests locally, whether focused or full, or cite the owner's approval. A stated reason is sufficient.
 
@@ -76,6 +76,11 @@ Record the reason for running GameTests locally, whether focused or full, or cit
 ```bash
 git checkout -- coppermine/overrides/config/ftbquests coppermine/src/main/resources/data/coppermine/advancement coppermine/src/main/resources/data/coppermine/copperline/journal.json
 ```
+
+## Check what the test proves
+
+- What did the fixture, operator or player do that the feature was meant to do? Start before that step when testing the complete outcome. A staged test still proves the steps it actually exercises.
+- When a test expects a refusal, identify the rule or failure it guards against. Check a nearby valid case too. If an old assertion preserves an implementation shortcut, test the actual guarantee instead. [#902](https://github.com/zekenaulty/Coppermine/issues/902#issuecomment-8247052451) allowed a second project on another lot while checking that the first kept its progress. Conflicting work on the same lot still had to fail.
 
 ## Keep claims distinct
 

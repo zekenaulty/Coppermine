@@ -2,7 +2,7 @@
 
 Start with the [project rules](../../AGENTS.md). A new agent should be able to continue from a single issue number with no private chat history.
 
-Use the [standard engineering authorization](../../AGENTS.md#standard-engineering-authorization) for assigned work. Carry forward any narrower instructions. See [recipe and machine balancing](../../AGENTS.md#balance-recipes-and-machines) for tuning decisions.
+Use the [standard engineering authorization](../../AGENTS.md#standard-engineering-authorization) for assigned work. Carry forward explicit limits that still apply to this assignment. Check later decisions before reusing an earlier restriction. A pilot or workaround alone sets no rule for the player. See [recipe and machine balancing](../../AGENTS.md#balance-recipes-and-machines) for tuning decisions.
 
 ## Reusable handoff
 

@@ -163,7 +163,7 @@ final class WorkshopServiceScreen extends Screen {
             describe(physical + " · " + deliveryTitle(), service.getString("Fault"), delivery(),
                 next.equals("Refresh to check recent delivery.") ? "" : next,
                 service.getString("Supply"), service.getString("Bill"),
-                service.getBoolean("Commissioned") ? "Setup recorded. Inspect connections or repair an individual face."
+                service.getBoolean("Commissioned") ? "Setup recorded. Inspect connections or repair one rule."
                     : "Open Connections to reach covered conduits.",
                 "Facing " + service.getString("Facing") + " · " + (service.getBoolean("Installed") ? "Installed" : "Project"));
             if (service.getBoolean("CanReissue"))
@@ -188,13 +188,17 @@ final class WorkshopServiceScreen extends Screen {
             } else {
                 boolean repair = view == View.REPAIRS;
                 String at = BlockPos.of(entry.getLong("Pos")).toShortString();
-                describe(WorkshopPlanGuide.state(entry) + " · " + at, entry.getString("Purpose") + " → " + entry.getString("Destination"),
-                    entry.getString("Fault"), entry.getString("Faces"), service.getString("Next"));
+                String fault = entry.getString("Fault");
+                String state = fault.isEmpty() ? WorkshopPlanGuide.state(entry) : "! Check";
+                describe(state + " · " + at, fault, entry.getString("Faces"),
+                    fault.isEmpty() ? service.getString("Next") : "",
+                    "Wrong target? Use the Omni Tool on the conduit. Pick the neighbor on the Port map, then Configure block "
+                        + "(Faces on small screens). Check the machine face, Items and rule. Locate marks covered conduits.");
                 button("Locate", 184, 204, 57, () -> {
                     WorkshopPlanGuide.locate(minecraft, service, entry);
                     onClose();
                 });
-                button(repair ? "Repair face…" : "Paste connection", 161, 177, 141,
+                button(repair ? "Repair rule…" : "Paste connection", 161, 177, 141,
                     () -> send(repair ? Action.REPAIR : Action.PASTE)).active = entry.getBoolean("CanPaste");
             }
         }

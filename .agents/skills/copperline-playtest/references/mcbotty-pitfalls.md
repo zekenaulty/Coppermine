@@ -27,9 +27,9 @@ Check an entry against current source before relying on it. A bridge or mod upda
 
 - **R over a slot sorts instead of opening JEI.** Until #519 (`6499ccc0`), Coppermine's Sort hovered key was bound to R. `SortShortcut` took R over a slot in every container screen except the creative inventory, the Work Belt screen included, so JEI only got R over its own item list. Sort hovered is now unbound by default: R and U over a slot reach JEI, and Inventory Tweaks' middle-click sorts.
   - A client folder whose `options.txt` was written before #519 can still bind it to R. Prepare the folder again, or run `tools/mcbotty/scenarios/server_profile_jei.py --phase unbind` while the client is stopped.
-  - Ctrl+F focuses JEI's search, but the bridge can't type into it.
   - *Found in:* #500, for #390 and #399. Fixed for #389.
   - *Recheck:* `key_key.coppermine.sort_hovered` in `coppermine/overrides/config/defaultoptions/keybindings.txt`.
+- **JEI search.** On the [tested patched bridge](../../../../docs/evidence/player-controls-401/README.md#observations), a patched press inside the visible inventory search field followed by `text stick` displayed the word and filtered the list. Verify both in a frame after a bridge or game update. This check covers that input path only. Ctrl+F alone, stock clicks and other modded fields need their own evidence.
 - **Shift-click doesn't put an item in a belt's supplies.** On every belt screen, with or without a workbench, plain Shift-click moves stacks between hotbar and backpack (#132, #571). Ctrl+Shift-click stores.
 - **Station panels aren't centred.** The side rail shifts them, so measure slots from a visible widget. Hidden widgets can share its label: the lower Belt tab has its own "‹".
   - *Found in:* #500, for #390.

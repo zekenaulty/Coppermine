@@ -85,9 +85,14 @@ import production_benchmark as benchmark
 # #971 covers Wash setup, covered connections and site identity, access, split, firing, recovery, delivery and drives.
 # #971 adds four Service and five scheduled, hopper and external Assay controls.
 # #834 and #638 add two Omni Tool region and two running extraction stage cases.
-MIN_REQUIRED = 2749
+# #971 checks eight workshop cases with multiple machine faces or rules per arm.
+# #971 adds 150 Builder construction, delivery, refusal, upgrade, raised, private and Crushing House cases.
+MIN_REQUIRED = 2907
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
+# ChunkMap, MinecraftServer, IOWorker and EntityStorage each log their own failed chunk writes.
+BROKEN = re.compile(r"java\.lang\.OutOfMemoryError|/ERROR\] \[minecraft/\w+\]: "
+                    r"Failed to (?:save chunk|store chunk|store entity chunk|synchronize chunks)")
 MARKERS = (
     re.compile(r"(\d+) tests are now running at position "),
     re.compile(r"=+ (\d+) GAME TESTS COMPLETE IN "),
@@ -100,6 +105,9 @@ def check(lines):
     sizes = {}
     reports = []
     for line in lines:
+        # Any logger can report it, and the server can still print its passing summary first.
+        if BROKEN.search(line):
+            raise ValueError(f"Server ran out of memory or lost a chunk: {line.strip()}")
         prefix, marker, message = line.partition("]: ")
         if not marker:
             continue

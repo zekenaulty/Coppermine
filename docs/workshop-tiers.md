@@ -54,7 +54,7 @@ Throughout this guide, stand in the street looking into the building. Read coord
 
 **Shift + right-click the original machine with your Omni-Tool in Smart mode** for the same Overview. On a Millstone the click also reads the water and gravel lessons. A plain book still opens the plan directly. You keep it. A written guide cannot open upgrades. Use Wrench mode or hold Ctrl for deliberate wrench work. Shift with the wrench can dismantle a machine.
 
-To reuse a completed workshop, choose **Save as Personal Design** on its Overview within reach of your machine. Check the layers, bill and hand fittings. Use Survey Markers for an adjusted footprint. [Save a private revision and print it](village-works.md#personal-blueprints) for a new site with its own materials and power.
+To reuse a completed workshop, choose **Save as Personal Design** on its Overview within reach of your machine. Check the layers, bill and fittings. Use Survey Markers for an adjusted footprint. [Save a private revision and print it](village-works.md#personal-blueprints) for a new site with its own materials and power.
 
 At any **Village Noticeboard**, choose **Buildings** to find your personal Milling House, Pressing House, Mixing House, Sawmill, Wash House or Blast House anywhere in this dimension, starting at Tier I. For a commissioned workshop, use a board in its village. Other personal buildings appear when you are less than 48 blocks away.
 
@@ -68,7 +68,7 @@ The original builder can **Rename** a site in Survival. A blank name restores it
 
 1. Choose **Upgrades**. Select a tier to see its benefit and unlock condition. Compare **Ore mill** and **Crushing plant** at Tier IV and both Tier V branches. **Plan and bill** shows the footprint and cost. Change height with the arrows. **How to** shows instructions. **This layer** narrows the bill. **Back** leaves your work untouched.
 2. Stand within reach of the original machine. Use **Start upgrade** on the next tier to take the project slot and project all layers. This is where you choose the mill’s branch. Its fifth tier follows that choice. Reopen **Active guide** to switch between **Guide all** and **Guide layer**.
-3. Build by hand. Keep matching parts and open spaces marked `=`. Add the missing `+` parts. Recover the `/` crank with a wrench. A stone pick also worked on the mill crank. Check any `!` obstruction and its contents before moving it. The guide never clears a block for you.
+3. Build it yourself, or use plain paper on a [stocked Artisan](construction-supply.md#build-a-whole-workshop) and let it fit the missing parts. Keep matching parts and open spaces marked `=`. Add the missing `+` parts. Recover the `/` crank with a wrench. A stone pick also worked on the mill crank. Check any `!` obstruction and its contents before moving it. The guide never clears a block for you.
 4. Reopen **Active guide** at the building. Correct the marked parts and check the live drive. At a [Mixing House](mixing-house.md#ii--stock-a-barrel) or [Pressing House](#set-up-the-press), set any new connections even if you upgraded without another print. When **Ready** appears, choose **Finish**. The server checks again before advancing the tier. You can leave stock in place and finish without running a recipe.
 5. The building keeps its lot and identity. The upgrade pays no additional commission. The examples below show how to use the workshop when you want its products.
 
