@@ -132,7 +132,7 @@ public final class PistolProgressionGameTests {
     public static void practiceHasBoundedStatsAndCopperDevelopmentDoesNotChangeExistingEquipmentRules(GameTestHelper h){
         var pistol=new ItemStack(FlintlockContent.PISTOL.get());var pristine=pistol.copy();
         h.assertTrue(PistolProgression.id(pistol)==null&&PistolProgression.rank(pistol)==0&&PistolProgression.damage(pistol)==12
-                &&PistolProgression.reloadTicks(pistol)==50&&PistolProgression.inaccuracy(pistol)==1.8f
+                &&PistolProgression.reloadTicks(pistol)==35&&PistolProgression.inaccuracy(pistol)==1.8f
                 &&PistolProgression.maxDurability(pistol)==512&&PistolProgression.usedSlots(pistol)==0,"fresh flintlock stats or read-only identity differ");
         PistolProgression.onConfirmedHit(pistol,0);
         h.assertTrue(ItemStack.matches(pristine,pistol),"rendering/stat queries or a zero-work grant mutated an untouched item");
@@ -147,7 +147,7 @@ public final class PistolProgressionGameTests {
             var plan=ToolmakingMenu.planAtTable(pistol,new ItemStack(Items.COPPER_INGOT,64),null,true,false);
             h.assertTrue(!plan.result().isEmpty()&&plan.materialUse()==1+(i+1)/2,"copper investment did not retain its bounded increasing cost");pistol=plan.result();
         }
-        h.assertTrue(Math.abs(PistolProgression.damage(pistol)-(16+.1*OmniTool.falloff(16)))<.0001&&PistolProgression.reloadTicks(pistol)==32
+        h.assertTrue(Math.abs(PistolProgression.damage(pistol)-(16+.1*OmniTool.falloff(16)))<.0001&&PistolProgression.reloadTicks(pistol)==25
                 &&Math.abs(PistolProgression.inaccuracy(pistol)-1.08f)<.0001f&&pistol.getMaxDamage()==812+Math.round(24*OmniTool.falloff(16)),
                 "mastery exceeded the flintlock damage/reload limits or missed its fitted stats");
         // #899 removed the shared 16-step limit. The next copper step continues the same price and repeat curve.
@@ -155,7 +155,7 @@ public final class PistolProgressionGameTests {
         h.assertTrue(next.status()==ToolmakingMenu.INVEST&&next.materialUse()==9&&PistolProgression.investments(next.result())==17
                 &&Math.abs(PistolProgression.damage(next.result())-(16+.1*OmniTool.falloff(17)))<.0001,"seventeenth investment left the copper curve");
         practice(pistol,100);h.assertTrue(PistolProgression.rank(pistol)==10&&PistolProgression.id(pistol).equals(id)
-                &&Math.abs(PistolProgression.damage(pistol)-(16+.1*OmniTool.falloff(16)))<.0001&&PistolProgression.reloadTicks(pistol)==32,"later practice replaced identity or escaped stat caps");
+                &&Math.abs(PistolProgression.damage(pistol)-(16+.1*OmniTool.falloff(16)))<.0001&&PistolProgression.reloadTicks(pistol)==25,"later practice replaced identity or escaped stat caps");
         var helmet=new ItemStack(EquipmentContent.HELMET.get());helmet.setDamageValue(100);
         var armorPlan=ToolmakingMenu.planAtTable(helmet,new ItemStack(Items.COPPER_INGOT),null,false,false);
         h.assertTrue(armorPlan.result().getDamageValue()==20&&EquipmentProgress.is(armorPlan.result())

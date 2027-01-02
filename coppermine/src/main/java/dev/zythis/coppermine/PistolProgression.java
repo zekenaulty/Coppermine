@@ -28,9 +28,11 @@ public final class PistolProgression {
     private static final String KEY="FlintlockProgress";
     /** MAX_INVESTMENTS bounds only the frozen {@code CopperInvestments} record from before #899. It limits no new investment. */
     public static final int MAX_RANK=10,MAX_INVESTMENTS=16,REPAIR_PER_COPPER=128;
-    public static final int BASE_DURABILITY=512,BASE_RELOAD=50,MIN_RELOAD=10,RELOAD_PER_TIER=5;
-    /** A shotgun's reload, against the pistol's: break, seat the shell, close. */
-    public static final float SHOTGUN_RELOAD=1.4f;
+    public static final int BASE_DURABILITY=512,BASE_RELOAD=35,MIN_RELOAD=10;
+    public static final int SHOTGUN_RELOAD=50;
+    /** Ticks before Haste with every rank, core tier and Clockwork Action, and the steps of speed that lead there. */
+    private static final float FULL_RELOAD=17,FULL_SHOTGUN_RELOAD=23.8f;
+    private static final int STEPS_PER_TIER=5,STEPS_PER_ACTION=8,RELOAD_STEPS=MAX_RANK+3*STEPS_PER_TIER+STEPS_PER_ACTION;
     public static final float BASE_DAMAGE=12,BASE_INACCURACY=1.8f;
     /** Per treatment level: loading shortened, wear shrugged off, damage added. */
     public static final float HASTE_PER_LEVEL=.08f,REINFORCED_PER_LEVEL=.10f,HONED_PER_LEVEL=.5f;
@@ -212,14 +214,18 @@ public final class PistolProgression {
     }
     /** The gun's own damage, before its round's, defenses and Marksmanship. */
     public static float damage(ItemStack stack){return (is(stack)?coreDamage(stack):BASE_DAMAGE)+damageBonus(stack);}
-    public static int reloadReduction(ItemStack stack){return rank(stack)+8*fitting(stack,Fitting.ACTION);}
+    /** Every rank, core tier and Clockwork Action closes its share of the gap between a fresh gun and a fully developed one. */
+    private static float reloadBase(ItemStack stack){
+        int steps=rank(stack)+STEPS_PER_TIER*tier(stack)+STEPS_PER_ACTION*fitting(stack,Fitting.ACTION);
+        float fresh=maxReload(stack),full=shotgun(stack)?FULL_SHOTGUN_RELOAD:FULL_RELOAD;
+        return fresh+(full-fresh)*Math.min(steps,RELOAD_STEPS)/RELOAD_STEPS;
+    }
     public static int reloadTicks(ItemStack stack){
-        int base=BASE_RELOAD-RELOAD_PER_TIER*tier(stack)-reloadReduction(stack);
         float haste=1-HASTE_PER_LEVEL*treatment(stack,OmniTreatment.Treatment.HASTE);
-        return Math.max(MIN_RELOAD,Math.round(base*haste*(shotgun(stack)?SHOTGUN_RELOAD:1)));
+        return Math.max(MIN_RELOAD,Math.round(reloadBase(stack)*haste));
     }
     /** The slowest a fresh copper weapon loads. */
-    public static int maxReload(ItemStack stack){return shotgun(stack)?Math.round(BASE_RELOAD*SHOTGUN_RELOAD):BASE_RELOAD;}
+    public static int maxReload(ItemStack stack){return shotgun(stack)?SHOTGUN_RELOAD:BASE_RELOAD;}
     public static float spreadMultiplier(ItemStack stack){return fitting(stack,Fitting.SIGHT)>0?.6f:1;}
     public static float inaccuracy(ItemStack stack){return BASE_INACCURACY*spreadMultiplier(stack);}
     /** Chance one point of firing wear is shrugged off. */

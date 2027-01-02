@@ -27,6 +27,8 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  */
 public final class MarksmanshipSkill {
     public static final int MAX_RANK=10,MARKS_PER_HIT=4;
+    /** Share of walking speed left while loading a gun: Minecraft's own for any used item, and what each rank adds. */
+    public static final float USE_WALK=.2f,LOAD_STEP=.04f;
     private static final String PROJECTILE_DATA="CoppermineMarksmanship";
     // Vanilla Piercing IV reaches five victims. Leave room for compatible bows without unbounded saved history.
     private static final int MAX_TARGETS=16;
@@ -50,6 +52,7 @@ public final class MarksmanshipSkill {
     }
     public static int rank(ServerPlayer player){return rank(marks(player));}
     public static float damageMultiplier(ServerPlayer player){return multiplier(rank(player));}
+    public static float loadingWalk(int rank){return USE_WALK+LOAD_STEP*Math.clamp(rank,0,MAX_RANK);}
     private static float multiplier(int rank){return 1+.01f*Math.clamp(rank,0,MAX_RANK);}
     private static boolean eligible(ServerPlayer player){
         return !(player instanceof FakePlayer)&&!player.isCreative()&&!player.isSpectator()&&player.isAlive();
@@ -99,14 +102,14 @@ public final class MarksmanshipSkill {
         var player=shot.player();long before=marks(player),after=Math.min(Long.MAX_VALUE-MARKS_PER_HIT,before)+MARKS_PER_HIT;
         data(player).putLong("Marks",after);
         if(before==0)player.sendSystemMessage(Component.translatable("message.coppermine.marksmanship.opened").withStyle(ChatFormatting.GOLD));
-        if(rank(after)>rank(before))player.displayClientMessage(Component.translatable("message.coppermine.marksmanship.rank",rank(after),MAX_RANK,rank(after))
+        if(rank(after)>rank(before))player.displayClientMessage(Component.translatable("message.coppermine.marksmanship.rank",rank(after),MAX_RANK,rank(after),Math.round(100*loadingWalk(rank(after))))
                 .withStyle(ChatFormatting.GOLD),true);
     }
     public static String summary(ServerPlayer player){
         long marks=marks(player);int rank=rank(marks);
         return "Marksmanship "+rank+"/"+MAX_RANK+" · "+marks+" marks"
                 +(rank<MAX_RANK?" · "+(threshold(rank+1)-marks)+" to rank "+(rank+1):" · mastered")
-                +" · +"+rank+"% bow/crossbow arrow and flintlock damage against hostiles";
+                +" · +"+rank+"% bow/crossbow arrow and flintlock damage against hostiles · "+Math.round(100*loadingWalk(rank))+"% walking speed while loading a gun";
     }
     private static void commands(RegisterCommandsEvent event){
         event.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("marksmanship").executes(context->{

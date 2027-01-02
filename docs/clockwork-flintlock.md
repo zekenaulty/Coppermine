@@ -44,7 +44,7 @@ round is saved on the pistol itself. Changing slots, storing, repairing or
 upgrading a loaded pistol does not require another payment for that round.
 
 The starting pistol deals **12 damage** and its round adds to that: 15, or seven
-and a half hearts, with an iron round and before defenses. It takes **50 game ticks, or 2.5 seconds at 20 ticks per second**, to load. Its
+and a half hearts, with an iron round and before defenses. It takes **35 game ticks, or 1.75 seconds at 20 ticks per second**, to load. Its
 projectile travels up to 96 blocks through the world and can hit blocks. Armor, shields and
 normal player damage permissions still matter; the number is not a promise of
 health removed from every target. Fired ammunition is not recovered as a
@@ -99,7 +99,18 @@ practice. In ordinary successful-hit terms, rank two takes 16 hits, rank four
 takes 64, rank six takes 144, and rank ten takes 400. These are cumulative
 counts, not extra hits after each previous milestone.
 
-Each rank adds 0.2 damage, twelve durability and one tick of reload improvement.
+Each rank adds 0.2 damage, twelve durability and a slightly faster load. Loading
+time, before Haste, falls evenly from a fresh gun to one with everything:
+
+| Build | Pistol | Shotgun |
+| --- | ---: | ---: |
+| Fresh | 35 ticks | 50 ticks |
+| Rank 5, tier 1 core | 30 | 42 |
+| Rank 10, tier 2 core | 24 | 34 |
+| Rank 10, tier 3 core and Clockwork Action | 17 | 24 |
+| The same with five levels of Haste | 10 | 14 |
+
+An Auto-Loader takes the same time per round as loading by hand.
 The pistol starts with one fitting slot and earns another every three ranks.
 Each new core tier adds another slot. Rank 9 with a netherite core has room
 for all seven fittings.
@@ -127,7 +138,9 @@ four marks. Rank `r` requires `32 × r²` total marks. The ten-rank progression
 begins at eight successful hits for rank one and reaches rank ten at 800.
 Each rank adds one percent ranged damage against nonallied hostile creatures,
 up to ten percent, before ordinary defenses. It does not shorten loading or
-alter ammunition costs. Other targets retain their ordinary damage behavior.
+alter ammunition costs. Each rank also lets you move faster while loading a
+pistol or shotgun by hand: 20% of walking speed at rank zero, 40% at rank five
+and 60% at rank ten. Other targets retain their ordinary damage behavior.
 
 The damage bonus is tied to the eligible shooter and weapon at launch.
 Switching weapons or gaining a rank while a projectile is in flight does not
@@ -201,7 +214,7 @@ Table. All later fittings require the Toolmaking Module.
 | --- | ---: | --- |
 | Reinforced Barrel | 2 | +2 damage and +180 durability |
 | Field Repair Kit | 2 | Repairs wear from carried core materials |
-| Clockwork Action | 4 | Reduces the base reload by eight ticks |
+| Clockwork Action | 4 | Loads about 4 ticks faster, or 6 on a shotgun, before Haste |
 | Auto-Loader | 5 | Loads while held or carried |
 | Precision Sight | 6 | Reduces spread by 40% |
 | Solar Focus | 6 | Requires a diamond or netherite core. Unlocks Solar Beams |

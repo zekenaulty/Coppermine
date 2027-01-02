@@ -1,6 +1,6 @@
 """#998: both guns against End Crystals and the real Ender Dragon, solar rays, belt charging, and firing crouched in flight.
 
-python scenarios/firearm_bosses.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR --phase ground|pillar|perched|flying|fitting|belts|charging|solar|guidance|flight
+python scenarios/firearm_bosses.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR --phase ground|pillar|perched|flying|fitting|belts|charging|solar|guidance|strafing|flight
 Use a new disposable client at the title screen. Run ground first: it makes a Creative Superflat world, seed 998. Later
 phases rejoin it. Guns, rounds and the spring charge are supplied by command. The player fires in Survival through
 the real use key, and every gun is loaded by holding it.
@@ -17,11 +17,14 @@ the real use key, and every gun is loaded by holding it.
   solar   one barrel and both barrels of rays at a husk, loaded by holding use. The wheel chooses solar fire. Needs the
           client's Particles option at All
   guidance  tooltips and JEI pages for the gun, the Focus and the Coupler
+  strafing  sideways speed with each gun, free and while loading, at Marksmanship ranks 0, 5 and 10. It writes the rank into the
+          closed world's save, so the player needs one earlier hit on a hostile
   flight  a developed shotgun with both barrels loaded is fired with crouch held, on foot, on the Clockwork Chopper and
           with the Rotor Harness engaged. --solar loads it from a charged Solar Focus instead of cartridges. --sneak-key is the key crouch is bound to, for a client with it rebound
 Every reading is in report-PHASE.json. The flight phase records what happens; it doesn't judge it (#997 owns controls).
 """
 import argparse
+import gzip
 import json
 import math
 import re
@@ -34,6 +37,7 @@ import belt_reach  # noqa: E402
 import equipment_change as bench  # noqa: E402
 import mcbotty  # noqa: E402
 import ui  # noqa: E402
+from origin_waypoint import quit_to_title  # noqa: E402
 from origin_waypoint import join_latest, quit_to_title  # noqa: E402
 
 PISTOL, SHOTGUN = "coppermine:flintlock_pistol", "coppermine:clockwork_shotgun"
@@ -530,6 +534,61 @@ def guidance(run):
         bench.close(s)
 
 
+def set_marks(run, marks):
+    """Write Marksmanship marks into the closed disposable world: an 8-byte value in the player's saved data."""
+    world = max((Path(run.s.game_dir) / "saves").iterdir(), key=lambda path: path.stat().st_mtime)
+    saved = world / "level.dat"
+    raw = gzip.decompress(saved.read_bytes())
+    at = raw.index(b"\x0a\x00\x0cMarksmanship")
+    key = raw.index(b"\x04\x00\x05Marks", at + 15) + 8
+    saved.write_bytes(gzip.compress(raw[:key] + marks.to_bytes(8, "big") + raw[key + 8:]))
+
+
+def strafing(run):
+    """Sideways blocks a second with each gun: free, while loading, and after a release and a swap, at two skill ranks."""
+    s = run.s
+
+    def speed(ticks=20):
+        first = s.state()
+        s.act("strafe", "settle", ticks)
+        last = s.state()
+        gone = last["world"]["game_time"] - first["world"]["game_time"]
+        return round(abs(last["player"]["x"] - first["player"]["x"]) / max(1, gone) * 20, 2)
+
+    for rank, marks in ((0, 0), (5, 800), (10, 3200)):
+        if s.status().get("in_world"):
+            bench.close(s)
+            quit_to_title(s)
+        set_marks(run, marks)
+        join_latest(s)
+        run.do("gamerule sendCommandFeedback true", "tick rate 20", "gamemode survival", "effect clear @s")
+        mark = s.chat_mark()
+        run.do("coppermine marksmanship")
+        row = run.report[f"rank_{rank}"] = {"summary": [line for line in s.chat_since(mark) if "Marksmanship" in line][-1:]}
+        for label, item in (("pistol", PISTOL), ("shotgun", SHOTGUN)):
+            for ending in ("release", "swap"):
+                run.do("execute in minecraft:overworld run tp @s 0.5 -60 -30.5 0 0", "item replace entity @s hotbar.1 with minecraft:stick",
+                       f"item replace entity @s hotbar.2 with {IRON} 16")
+                run.gun(item)
+                s.act("strafe", "key", "key.left", "down")
+                s.act("strafe", "settle", 10)
+                free = speed()
+                s.act("load", "key", "key.use", "down")
+                s.act("load", "settle", 8)
+                loading = speed()
+                if label == "shotgun" and ending == "release":
+                    s.frame(f"strafing-rank-{rank}")
+                if ending == "swap":
+                    s.act("swap", "key", "key.hotbar.2", "click")
+                else:
+                    s.act("load", "key", "key.use", "up")
+                s.act("strafe", "settle", 10)
+                after = speed(10)
+                s.act("load", "key", "key.use", "up")
+                s.act("strafe", "key", "key.left", "up")
+                row[f"{label}_{ending}"] = {"free": free, "loading": loading, "share": round(loading / free, 3), "after": after}
+
+
 def flight(run):
     join_latest(run.s)
     run.do("gamerule sendCommandFeedback true", "gamemode creative",
@@ -580,7 +639,7 @@ def flight(run):
     run.do("kill @e[tag=flight]")
 
 
-PHASES = {"ground": ground, "pillar": pillar, "perched": perched, "flying": flying, "fitting": fitting, "charging": charging, "belts": belts, "solar": solar, "guidance": guidance, "flight": flight}
+PHASES = {"ground": ground, "pillar": pillar, "perched": perched, "flying": flying, "fitting": fitting, "charging": charging, "belts": belts, "solar": solar, "guidance": guidance, "strafing": strafing, "flight": flight}
 
 
 def main():

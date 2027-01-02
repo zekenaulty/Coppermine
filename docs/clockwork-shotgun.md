@@ -4,7 +4,7 @@ The Clockwork Shotgun is a break-action long gun built on the [Clockwork Flintlo
 
 ## Make one
 
-Three iron ingots, a copper ingot, flint, a cogwheel and two wooden planks make the shotgun. JEI shows the arrangement. The recipe unlocks once you carry a Clockwork Flintlock. A new shotgun has the pistol's 12 damage and 512 durability. It loads in **70 ticks (3.5 seconds)**, which is 40% slower than the pistol. Everything that shortens the pistol's loading also shortens the shotgun's, and the shotgun keeps its 40% longer load.
+Three iron ingots, a copper ingot, flint, a cogwheel and two wooden planks make the shotgun. JEI shows the arrangement. The recipe unlocks once you carry a Clockwork Flintlock. A new shotgun has the pistol's 12 damage and 512 durability. It loads in **50 ticks (2.5 seconds)**, about 40% slower than the pistol. Everything that shortens the pistol's loading also shortens the shotgun's, and the shotgun stays about 40% slower. [The full table](clockwork-flintlock.md) covers both guns.
 
 Hold use to load and release when ready, then click to fire, as with the pistol. An equipped Work Belt supplies rounds first. Shift and the mouse wheel choose the next round. The shotgun is held in both hands: braced while you load it, shouldered while it's loaded.
 

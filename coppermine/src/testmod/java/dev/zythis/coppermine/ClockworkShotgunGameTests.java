@@ -98,7 +98,7 @@ public final class ClockworkShotgunGameTests {
         var gun = shotgun(0);
         player.setItemInHand(MAIN, gun);
         player.getInventory().setItem(1, new ItemStack(FlintlockContent.CARTRIDGE.get(), 3));
-        h.assertTrue(FlintlockPistol.reloadTicks(gun) == 70, "a fresh shotgun should load in 70 ticks, 40% over the pistol, not "
+        h.assertTrue(FlintlockPistol.reloadTicks(gun) == 50, "a fresh shotgun should load in 50 ticks, not "
             + FlintlockPistol.reloadTicks(gun));
         float pellet = (PistolProgression.damage(gun) + FlintlockRound.IRON.bonus) * ClockworkShotgun.PELLET_SHARE;
 
