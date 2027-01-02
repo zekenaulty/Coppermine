@@ -62,6 +62,9 @@ public final class FlintlockShot extends ThrowableItemProjectile {
     private static final double SWEEP_MARGIN = .3, AIM_DEPTH = 8;
     private static final int MAX_AGE = 60, BEAM_AGE = 15;
     private static final DustParticleOptions BEAM = new DustParticleOptions(new Vector3f(1f, .86f, .38f), 1.1f);
+    /** A shotgun's ray: fine enough to tell six apart from behind the gun, and starting clear of the shooter's eyes. */
+    private static final DustParticleOptions RAY = new DustParticleOptions(new Vector3f(1f, .86f, .38f), .35f);
+    private static final double RAY_START = 2, RAY_STEP = .6;
     private float damage = 12;
     private FlintlockRound round = FlintlockRound.IRON;
     private UUID pistol;
@@ -148,9 +151,7 @@ public final class FlintlockShot extends ThrowableItemProjectile {
     }
 
     /** Beams, tracers and incendiaries leave a visible line behind them. */
-    private void trail(Vec3 from, Vec3 to) { trail(from, to, .35); }
-
-    private void trail(Vec3 from, Vec3 to, double beamStep) {
+    private void trail(Vec3 from, Vec3 to) {
         if (!(level() instanceof ServerLevel server)) return;
         ParticleOptions particle = switch (round.effect) {
             case LASER -> BEAM;
@@ -161,9 +162,12 @@ public final class FlintlockShot extends ThrowableItemProjectile {
             default -> null;
         };
         if (particle == null) return;
+        dots(server, particle, from, to, 0, round.laser() ? .35 : 1);
+    }
+
+    private static void dots(ServerLevel server, ParticleOptions particle, Vec3 from, Vec3 to, double start, double step) {
         double length = from.distanceTo(to);
-        double step = round.laser() ? beamStep : 1;
-        for (double d = 0; d <= length; d += step) {
+        for (double d = start; d <= length; d += step) {
             var at = from.lerp(to, length == 0 ? 0 : d / length);
             server.sendParticles(particle, at.x, at.y, at.z, 1, 0, 0, 0, 0);
         }
@@ -303,9 +307,12 @@ public final class FlintlockShot extends ThrowableItemProjectile {
 
     /** A pellet's line: the round's own trail, or a faint smoke line for plain shot. */
     private void pellet(ServerLevel server, Vec3 from, Vec3 to) {
+        if (round.laser()) {
+            dots(server, RAY, from, to, RAY_START, RAY_STEP);
+            return;
+        }
         if (round.effect != FlintlockRound.Effect.NONE && round.effect != FlintlockRound.Effect.BLAST) {
-            // Up to twelve solar rays leave in one tick, so they are dotted wider than a pistol's beam.
-            trail(from, to, .6);
+            trail(from, to);
             return;
         }
         double length = from.distanceTo(to);

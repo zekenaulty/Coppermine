@@ -1,6 +1,6 @@
 """#998: both guns against End Crystals and the real Ender Dragon, solar rays, belt charging, and firing crouched in flight.
 
-python scenarios/firearm_bosses.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR --phase ground|pillar|perched|flying|fitting|solar|flight
+python scenarios/firearm_bosses.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR --phase ground|pillar|perched|flying|fitting|charging|solar|guidance|flight
 Use a new disposable client at the title screen. Run ground first: it makes a Creative Superflat world, seed 998. Later
 phases rejoin it. Guns, rounds and the spring charge are supplied by command. The player fires in Survival through
 the real use key, and every gun is loaded by holding it.
@@ -10,9 +10,11 @@ the real use key, and every gun is loaded by holding it.
   perched a developed shotgun's double pulls at a perched dragon, at the head's own box and at its visible eyes
   flying  a developed pistol shoots the dragon in flight until it dies, with the game frozen while the script aims
   fitting a Solar Focus and a Double Barrel go on a shotgun at the Equipment bench, and a belt takes its socket, refinery,
-          Master Solar Hearth and Solar Coupler by crouch-using each on that table. Leaves the belt worn. Run before solar
-  solar   in the End: how long both guns take to charge with the glowstone core alone and with the worn belt, then one
-          barrel and both barrels of rays at a husk, loaded by holding use. The wheel chooses solar fire
+          Master Solar Hearth and Solar Coupler by crouch-using each on that table. Leaves the belt worn. Run before charging
+  charging  in the End: how fast both guns charge with the worn belt, then with the glowstone core alone
+  solar   one barrel and both barrels of rays at a husk, loaded by holding use. The wheel chooses solar fire. Needs the
+          client's Particles option at All
+  guidance  tooltips and JEI pages for the gun, the Focus and the Coupler
   flight  a developed shotgun with both barrels loaded is fired with crouch held, on foot, on the Clockwork Chopper and
           with the Rotor Harness engaged. --solar loads it from a charged Solar Focus instead of cartridges. --sneak-key is the key crouch is bound to, for a client with it rebound
 Every reading is in report-PHASE.json. The flight phase records what happens; it doesn't judge it (#997 owns controls).
@@ -26,7 +28,9 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import belt_reach  # noqa: E402
 import equipment_change as bench  # noqa: E402
+import mcbotty  # noqa: E402
 import ui  # noqa: E402
 from origin_waypoint import join_latest, quit_to_title  # noqa: E402
 
@@ -294,7 +298,8 @@ def fitting(run):
     s = run.s
     join_latest(s)
     run.do("gamerule sendCommandFeedback true", "tick rate 20", "gamemode survival",
-           "execute in minecraft:overworld run tp @s 0.5 -60 3.5 0 30", "fill -1 -60 1 1 -52 1 air",
+           "execute in minecraft:overworld run tp @s 0.5 -60 3.5 0 30", "fill -6 -60 -6 6 -50 14 air",
+           "fill -6 -63 -6 6 -61 14 smooth_stone",
            'setblock 0 -60 6 coppermine:project_table{StationModules:[{id:"coppermine:toolmaking_module",count:1}]}')
     time.sleep(3)
     for part, name in (("coppermine:flintlock_solar_focus", "focus"), ("coppermine:shotgun_double_barrel", "double")):
@@ -311,10 +316,9 @@ def fitting(run):
         bench.click(s, 2, corner, shift=True)
         run.report[f"bench_{name}"] = {"quoted": quoted, "left": bench.bench(s)}
         bench.close(s)
-        run.do(f"item replace entity @s hotbar.0 from entity @s hotbar.0")
         line = run.ask('data get entity @s Inventory[{id:"%s"}].components."minecraft:custom_data".FlintlockProgress.Fittings' % SHOTGUN)
         run.report[f"bench_{name}"]["fittings"] = line.split("entity data: ", 1)[-1]
-    run.do("clear @s", "item replace entity @s weapon.offhand with coppermine:work_belt", "tp @s 0.5 -60 3.5 0 30")
+    run.do("clear @s", "item replace entity @s weapon.offhand with coppermine:work_belt", "tp @s 0.5 -60 3.5 0 15")
     said = run.report["belt"] = {}
     s.act("slot", "key", "key.hotbar.1", "click")
     for part in ("solar_coupler", "foldstone_fitting", "advanced_refinery", "solar_coupler", "master_solar_hearth"):
@@ -327,42 +331,62 @@ def fitting(run):
         run.crouch(False)
         said[f"{len(said) + 1} {part}"] = [line[-120:] for line in s.chat_since(mark)]
     s.frame("fitting-belt", 4)
-    run.do("item replace entity @s armor.chest from entity @s weapon.offhand", "item replace entity @s weapon.offhand with air", "clear @s coppermine:master_solar_hearth")
+    # Wear it through the table's Worn gear card.
+    run.do("item replace entity @s hotbar.0 from entity @s weapon.offhand", "item replace entity @s weapon.offhand with air",
+           "tp @s 0.5 -60 3.5 0 30")
+    s.act("wear", "key", "key.hotbar.9", "click")
+    belt_reach.use(s)
+    belt_reach.click(s, *belt_reach.slot_at(s, belt_reach.holding(s, "coppermine:work_belt")[0]))
+    insert = next(w for w in s.widgets() if mcbotty.label_of(w) == "+ Belt")
+    belt_reach.click(s, insert["x"] + 23, insert["y"] - 46)
+    s.frame("fitting-belt-worn", 4)
+    run.report["belt_left_in_hand"] = belt_reach.holding(s, "coppermine:work_belt")
+    bench.close(s)
+
+
+def watch_charge(run, source, watch):
+    """Each gun from empty: the rate between the first and last rise seen while watching."""
+    for label, item in (("pistol", PISTOL), ("shotgun", SHOTGUN)):
+        run.gun(item, practice=1600, core="minecraft:diamond", fittings="focus:1b" + (",double:1b" if label == "shotgun" else ""), solar=True)
+        rises, last, until = [], 0, time.monotonic() + watch
+        while time.monotonic() < until and last < 380_000:
+            tick, now = re.search(r"(\d+)\s*$", run.ask("time query gametime")), run.charge()
+            if tick and now > last:
+                rises.append((int(tick[1]), now))
+            last = max(last, now)
+        ticks, joules = rises[-1][0] - rises[0][0], rises[-1][1] - rises[0][1]
+        rate = joules / max(1, ticks) * 20
+        run.report.setdefault("charging", {})[f"{label}_{source}"] = {
+            "first": rises[0], "last": rises[-1], "watts": round(rate),
+            "one_charge_s": round(20_000 / rate, 2), "two_charges_s": round(40_000 / rate, 2)}
+        run.s.frame(f"solar-charging-{label}-{source}")
+
+
+def charging(run):
+    s = run.s
+    join_latest(s)
+    run.do("gamerule sendCommandFeedback true", "tick rate 20", "gamemode survival", "kill @e[tag=rays]",
+           "execute in minecraft:the_end run forceload add 297 297 303 312")
+    time.sleep(3)
+    run.do("execute in minecraft:the_end run fill 297 119 297 303 119 312 minecraft:obsidian",
+           "execute in minecraft:the_end run fill 297 120 312 303 126 312 minecraft:obsidian",
+           "execute in minecraft:the_end run tp @s 300.5 120 300.5 0 0")
+    time.sleep(4)
+    run.do("effect give @s minecraft:resistance infinite 4 true")
+    watch_charge(run, "belt", 3)
+    run.do("curios replace belt 0 @s with minecraft:air")
+    watch_charge(run, "glowstone", 8)
 
 
 def solar(run):
     s = run.s
     join_latest(s)
-    run.do("gamerule sendCommandFeedback true", "tick rate 20", "gamemode survival", "kill @e[tag=rays]",
-           "execute in minecraft:the_end run tp @s 300.5 120 300.5 0 0",
-           "execute in minecraft:the_end run fill 297 119 297 303 119 312 minecraft:obsidian",
-           "execute in minecraft:the_end run fill 297 120 312 303 126 312 minecraft:obsidian")
-    time.sleep(4)
-    run.do("effect give @s minecraft:resistance infinite 4 true", "item replace entity @s enderchest.0 from entity @s armor.chest")
-    worn = run.exists("@s[nbt={Inventory:[{Slot:102b,id:'coppermine:work_belt'}]}]")
-    run.report["belt_worn"] = worn
-    timing = run.report["charging"] = {}
-    for source, watch in (("glowstone", 6), ("belt", 3)):
-        if source == "glowstone":
-            run.do("item replace entity @s armor.chest with air")
-        else:
-            run.do("item replace entity @s armor.chest from entity @s enderchest.0")
-        for label, item in (("pistol", PISTOL), ("shotgun", SHOTGUN)):
-            run.gun(item, practice=1600, core="minecraft:diamond", fittings="focus:1b" + (",double:1b" if label == "shotgun" else ""), solar=True)
-            samples = []
-            until = time.monotonic() + watch
-            while time.monotonic() < until:
-                tick = re.search(r"(\d+)\D*$", run.ask("time query gametime"))
-                samples.append([int(tick[1]), run.charge()])
-            rising = [p for p in samples if 0 < p[1] < 400_000] or samples
-            ticks, joules = rising[-1][0] - rising[0][0], rising[-1][1] - rising[0][1]
-            rate = joules / max(1, ticks) * 20
-            timing[f"{label}_{source}"] = {"samples": [samples[0], samples[-1]], "watts": round(rate), "one_charge_s": round(20_000 / rate, 2) if rate else None,
-                                           "two_charges_s": round(40_000 / rate, 2) if rate else None}
-            s.frame(f"solar-charging-{label}-{source}")
+    run.do("gamerule sendCommandFeedback true", "tick rate 20", "gamemode survival", "curios replace belt 0 @s with minecraft:air",
+           "execute in minecraft:overworld run tp @s 0.5 -60 -3.5 0 0")
+    time.sleep(3)
     # The wheel, with Shift held, moves from iron to solar fire.
     run.gun(SHOTGUN, charge=60_000, **FOCUSED)
-    run.do("item replace entity @s armor.chest with air", f"item replace entity @s hotbar.1 with {IRON} 4")
+    run.do(f"item replace entity @s hotbar.1 with {IRON} 4")
     s.act("wheel", "raw-key", "key.keyboard.left.shift", "down")
     chosen = []
     try:
@@ -378,31 +402,65 @@ def solar(run):
         s.act("wheel", "raw-key", "key.keyboard.left.shift", "up")
     run.report["wheel"] = chosen
     s.frame("solar-wheel", 2)
+    # Rays over a dark floor and wall. They are particles, so the client's Particles option must be All.
+    run.do("fill -6 -60 -6 6 -50 14 air", "fill -6 -61 -6 6 -61 14 black_concrete", "fill -6 -60 14 6 -52 14 black_concrete",
+           # A roof over the shooter leaves the gun its 1 kW core, so the charge spent can be read.
+           "fill -6 -55 -6 6 -55 0 black_concrete", "time set noon")
     for name, barrels in (("single", 1), ("double", 2)):
-        run.do("kill @e[tag=rays]", "summon husk 300.5 120 306.5 {NoAI:1b,Silent:1b,Tags:[rays],Health:1000f,PersistenceRequired:1b,"
-               "attributes:[{id:'generic.max_health',base:1000d}]}", "tp @s 300.5 120 300.5 0 0")
+        run.do("kill @e[tag=rays]", "summon husk 0.5 -60 8.5 {NoAI:1b,Silent:1b,Tags:[rays],Health:1000f,PersistenceRequired:1b,"
+               "attributes:[{id:'generic.max_health',base:1000d}]}", "tp @s 0.5 -60 -3.5 0 0")
         run.gun(SHOTGUN, charge=20_000 * barrels, solar=True, **FOCUSED)
         before = run.charge()
         for barrel in range(barrels):
             run.load(40, sneak=barrel > 0)
         seated, stored = run.rounds(), run.charge()
-        run.look((300.5, 121.62, 300.5), (300.5, 121.2, 306.5))
+        run.look((.5, -58.38, -3.5), (.5, -59, 8.5))
         if barrels > 1:
             run.crouch(True)
         health = run.health("@e[tag=rays,limit=1]")
         s.frame(f"solar-{name}-before", 2)
-        run.do("tick rate 4")
+        # Slow motion without the interface.
+        s.act("view", "raw-key", "key.keyboard.f1", "click")
+        run.do("tick rate 5")
         run.fire()
-        s.frame(f"solar-{name}-rays")
-        s.frame(f"solar-{name}-rays-2")
+        for frame in range(3):
+            s.frame(f"solar-{name}-rays-{frame}", 1)
         run.do("tick rate 20")
+        s.act("view", "raw-key", "key.keyboard.f1", "click")
         s.act("fire", "settle", 6)
         run.report[f"solar_{name}"] = {"charge_before": before, "charge_after_loading": stored, "rounds_seated": seated, "rounds_after": run.rounds(),
                                        "before": health, "after": run.health("@e[tag=rays,limit=1]"),
                                        "cartridges_left": run.ask(f"clear @s {IRON} 0")[-40:]}
         if barrels > 1:
             run.crouch(False)
-    run.do("kill @e[tag=rays]", "item replace entity @s armor.chest from entity @s enderchest.0")
+    run.do("kill @e[tag=rays]")
+
+
+def guidance(run):
+    """What the player can read: both guns and both parts in the inventory, and JEI's pages for the two parts."""
+    s = run.s
+    join_latest(s)
+    run.do("tick rate 20", "gamemode survival", "clear @s")
+    run.gun(SHOTGUN, charge=60_000, solar=True, **FOCUSED)
+    run.do("item replace entity @s hotbar.1 with coppermine:solar_coupler", "item replace entity @s hotbar.2 with coppermine:flintlock_solar_focus")
+    for name, index in (("shotgun", 0), ("coupler", 1), ("focus", 2)):
+        s.act("open", "key", "key.inventory", "click")
+        time.sleep(.8)
+        x, y = 232 + 8 + index * 18 + 8, 97 + 142 + 8  # the hotbar row of a 176 by 166 inventory at 640 by 360
+        s.act("hover", "mouse", "move", "--x", x, "--y", y)
+        s.frame(f"guidance-{name}-tooltip", 6)
+        if index:
+            for page, key in (("recipe", "r"), ("uses", "u")):
+                s.act("jei", "mouse", "move", "--x", x, "--y", y)
+                s.act("jei", "settle", 4)
+                s.act("jei", "raw-key", f"key.keyboard.{key}", "click")
+                time.sleep(.8)
+                s.frame(f"guidance-{name}-{page}", 4)
+                run.report[f"{name}_{page}"] = s.screen_class()
+                if "jei" in (s.screen_class() or "").lower():
+                    s.act("close", "raw-key", "key.keyboard.escape", "click")
+                    time.sleep(.5)
+        bench.close(s)
 
 
 def flight(run):
@@ -455,7 +513,7 @@ def flight(run):
     run.do("kill @e[tag=flight]")
 
 
-PHASES = {"ground": ground, "pillar": pillar, "perched": perched, "flying": flying, "fitting": fitting, "solar": solar, "flight": flight}
+PHASES = {"ground": ground, "pillar": pillar, "perched": perched, "flying": flying, "fitting": fitting, "charging": charging, "solar": solar, "guidance": guidance, "flight": flight}
 
 
 def main():
