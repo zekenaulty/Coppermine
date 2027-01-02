@@ -1,0 +1,42 @@
+{
+  "textures": {
+    "particle": "coppermine:item/omni/temper_redstone_face",
+    "inlay": "coppermine:item/omni/temper_redstone_face",
+    "chassis": "coppermine:item/omni/chassis",
+    "hammer": "coppermine:item/omni/hammer"
+  },
+  "elements": [
+    {
+      "from": [
+        7.53,
+        7.7,
+        6.36
+      ],
+      "to": [
+        8.47,
+        8.7,
+        9.64
+      ],
+      "faces": {
+        "north": {
+          "texture": "#inlay",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#inlay",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

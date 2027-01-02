@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [" G ", "BTB", " C "],
+  "key": {
+    "G": {"item": "coppermine:glowstone_core"},
+    "B": {"item": "create:brass_sheet"},
+    "T": {"item": "create:electron_tube"},
+    "C": {"item": "coppermine:insulated_thermal_cell"}
+  },
+  "result": {"id": "coppermine:solar_coupler", "count": 1}
+}

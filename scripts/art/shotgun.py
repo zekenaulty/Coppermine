@@ -19,11 +19,11 @@ ASSETS = f.ASSETS
 CORES = f.CORES
 # Draw order as for the flintlock: trims under fittings, the moving parts on top.
 PARTS = ("body", "mastery_3", "mastery_7", *(f"core_{m}" for m in CORES), "repair",
-         "barrel", "action", "sight", "loader", "double",
+         "barrel", "action", "sight", "loader", "laser", "double",
          "gear", "cock_down", "cock_up", "broken")
 # Parts whose geometry sits exactly where the pistol's does: the lock, its gear and hammer.
 SHARED = ("action", "gear", "cock_down", "cock_up")
-ITEMS = ("shotgun_double_barrel",)
+ITEMS = ("shotgun_double_barrel", "solar_coupler")
 
 
 def project(x, y):
@@ -114,6 +114,11 @@ def icon(name):
         d.stroke(((-.9, 6.7), (1.3, 6.7)), f.BRASS_LIGHT)
         for x in (-.6, .1, .8):
             d.plate(x, 5.95, x+.45, 6.6, f.COPPER)
+    elif name == "laser":
+        d.plate(15.5, 10.95, 17.3, 11.35, f.GLOW[0])
+        d.stroke(((15.6, 11.3), (17.2, 11.3)), f.GLOW[1])
+        d.plate(16.4, 9.05, 17.1, 10.85, f.LENS[0])
+        d.stroke(((16.75, 9.3), (16.75, 10.6)), f.LENS[1])
     elif name == "double":
         d.plate(12.8, 7.85, 18.0, 9.0, f.STEEL)
         d.stroke(((13.0, 8.95), (17.9, 8.95)), f.STEEL_LIGHT)
@@ -141,10 +146,31 @@ def double_barrel_icon():
     return f.outline(p)
 
 
+def solar_coupler_icon():
+    """The Work Belt's Solar Coupler: a lens set in a copper collar, fed by a pipe of hearth heat."""
+    p = Pixels(32, 32)
+    f.line(p, ((5, 27), (5, 20), (12, 20)), f.INK, 5)
+    f.line(p, ((5, 27), (5, 20), (12, 20)), f.COPPER, 3)
+    f.line(p, ((5, 26), (5, 20), (11, 20)), f.GLOW[0])
+    p.box(2, 26, 8, 29, f.BRASS)
+    p.box(2, 26, 8, 26, f.BRASS_LIGHT)
+    f.disc(p, 19, 14, 10, f.BRASS_DARK)
+    f.disc(p, 19, 14, 9, f.COPPER)
+    f.disc(p, 18, 13, 7.5, f.COPPER_LIGHT)
+    f.disc(p, 19, 14, 7, f.STEEL_DARK)
+    f.disc(p, 19, 14, 6, f.GLOW[3])
+    f.disc(p, 19, 14, 4.8, f.GLOW[0])
+    f.disc(p, 18, 13, 2.6, f.GLOW[1])
+    for x, y in ((11, 13), (26, 13), (18, 5), (18, 21)):
+        p.box(x, y, x+1, y+1, f.BRASS_LIGHT)
+    return f.outline(p)
+
+
 def textures():
     for name in PARTS:
         icon(name).save(f"item/shotgun/{name}.png")
     double_barrel_icon().save("item/shotgun_double_barrel.png")
+    solar_coupler_icon().save("item/solar_coupler.png")
 
 
 box, both = f.box, f.both
@@ -208,6 +234,11 @@ def geometry(name):
     elif name == "loader":
         p += [box(-1.0, 5.75, 1.4, 6.8, 1.6, "brass")]
         p += both([box(x, 5.95, x+.45, 6.6, .1, "copper", 7.17) for x in (-.6, .1, .8)])
+    elif name == "laser":
+        p += [box(15.5, 10.9, 17.3, 11.35, .7, "glow"),
+              box(15.45, 10.85, 15.75, 11.42, .85, "brass"),
+              box(17.05, 10.85, 17.35, 11.42, .85, "brass"),
+              box(16.4, 9.05, 17.0, 10.85, 1.95, "lens")]
     elif name == "double":
         p += [box(8.6, 7.85, 18.0, 9.0, 1.25, "steel"),
               box(17.95, 7.75, 18.4, 9.1, 1.45, "steel"),
@@ -282,4 +313,4 @@ if __name__ == "__main__":
         stale += check_textures()
     if args.check and stale:
         raise SystemExit("Outdated shotgun art: "+", ".join(stale))
-    print(f"Shotgun: {len(PARTS)} native presentation parts, one shotgun and {len(ITEMS)} item icon.")
+    print(f"Shotgun: {len(PARTS)} native presentation parts, one shotgun and {len(ITEMS)} item icons.")

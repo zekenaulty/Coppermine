@@ -1,0 +1,42 @@
+{
+  "textures": {
+    "particle": "coppermine:item/omni/temper_iron_face",
+    "inlay": "coppermine:item/omni/temper_iron_face",
+    "chassis": "coppermine:item/omni/chassis",
+    "hammer": "coppermine:item/omni/hammer"
+  },
+  "elements": [
+    {
+      "from": [
+        7.27,
+        6.015,
+        7.21
+      ],
+      "to": [
+        8.73,
+        6.945,
+        8.79
+      ],
+      "faces": {
+        "north": {
+          "texture": "#inlay",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#inlay",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

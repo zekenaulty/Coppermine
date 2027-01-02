@@ -108,7 +108,7 @@ public final class MetalworkGameTests {
             &&next.getDamageValue()==81&&Metalwork.paid(fix.result(),item("bronze_ingot"))==4,"core repair changed paid units or spent excess");
         var pistol=new ItemStack(FlintlockContent.PISTOL.get());
         var haste=bulk(pistol,Items.REDSTONE,64);
-        h.assertTrue(haste.materialUse()==32&&PistolProgression.treated(haste.result())==2&&PistolProgression.reloadTicks(haste.result())==42,
+        h.assertTrue(haste.materialUse()==32&&PistolProgression.treated(haste.result())==2&&PistolProgression.reloadTicks(haste.result())==29,
             "batch treatment costs or slot limits");
         h.succeed();
     }

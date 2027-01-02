@@ -90,8 +90,16 @@ records included and inherited paths and the ledger digest in each edition's `au
 The isolated publisher verifies the packed member hashes against the ledger again, including
 in dry runs. Tests 0028 through 0034 retain their historical contracts.
 
+[Test 0036](../releases/copper-canvas/test/0036.json) retains snapshot 7 and adds
+[the reviewed Omni-Tool sets](../art-and-assets/copper-canvas/omni/README.md)
+from the pipeline. The 80 PNGs and three animation sidecars per edition supersede
+the twelve older hammer and chassis repairs and the stone hammer. The packer
+still authenticates all 97 archived repairs. Tests through 0035 keep their earlier
+inclusion policy. Future releases require the reviewed tool sets at 16×, 32×
+and 64×. A 128× release needs its own explicit policy first.
+
 Before requesting a tag, compare **every decompressed member** of each staged ZIP with the
-previous public edition. The ledger covers the 33 families above. Check the remaining art,
+previous public edition. The ledger covers the 33 prior families plus the tool set. Check the remaining art,
 models and animation metadata too. Explain each addition, removal and replacement and link
 its approval. For a new approval, retain prior rows, pin both source files for artwork in the
 asset branch, and record each final member hash or `null` for inheritance at each size.

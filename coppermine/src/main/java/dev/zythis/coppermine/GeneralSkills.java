@@ -35,6 +35,8 @@ public final class GeneralSkills {
     private static final Holder<Attribute> STEP = attribute("general_step", 1);
     private static final Holder<Attribute> LADDER = attribute("general_ladder", 1);
     private static final Holder<Attribute> MOBILE_MEAL = attribute("general_mobile_meal", 1);
+    /** How much of a gun's loading slowdown Marksmanship takes off, for the same movement prediction. */
+    private static final Holder<Attribute> STEADY_LOAD = attribute("marksmanship_steady_load", MarksmanshipSkill.MAX_RANK * MarksmanshipSkill.LOAD_STEP);
     private static final Map<ServerPlayer, AirUse> AIR_USE = new WeakHashMap<>();
     private record AirUse(int rank, int remainder) {}
 
@@ -61,6 +63,7 @@ public final class GeneralSkills {
         event.add(EntityType.PLAYER, STEP);
         event.add(EntityType.PLAYER, LADDER);
         event.add(EntityType.PLAYER, MOBILE_MEAL);
+        event.add(EntityType.PLAYER, STEADY_LOAD);
     }
 
     public static boolean isGeneral(SkillTrees.Node node) {
@@ -120,6 +123,7 @@ public final class GeneralSkills {
         set(player, STEP, active && SkillTrees.value(player, "general_step") > 0 ? 1 : 0);
         set(player, LADDER, active && SkillTrees.value(player, "general_ladder") > 0 ? 1 : 0);
         set(player, MOBILE_MEAL, active && SkillTrees.value(player, "general_mobile_meal") > 0 ? 1 : 0);
+        set(player, STEADY_LOAD, active ? MarksmanshipSkill.loadingWalk(MarksmanshipSkill.rank(player)) - MarksmanshipSkill.USE_WALK : 0);
         if (!active) AIR_USE.remove(player);
     }
 
@@ -189,9 +193,12 @@ public final class GeneralSkills {
     }
 
     /** Inputs still pass through the vanilla use slowdown. Preserve crouch and other input modifiers. */
-    public static float mealInputScale(Player player) {
-        if (!player.isUsingItem() || player.isPassenger() || synced(player, MOBILE_MEAL) <= 0) return 1;
+    public static float useInputScale(Player player) {
+        if (!player.isUsingItem() || player.isPassenger()) return 1;
         var stack = player.getUseItem();
+        if (FlintlockPistol.is(stack))
+            return (float) (MarksmanshipSkill.USE_WALK + synced(player, STEADY_LOAD)) / MarksmanshipSkill.USE_WALK;
+        if (synced(player, MOBILE_MEAL) <= 0) return 1;
         return stack.has(DataComponents.FOOD) && stack.getUseAnimation() == UseAnim.EAT ? .5f / .2f : 1;
     }
 

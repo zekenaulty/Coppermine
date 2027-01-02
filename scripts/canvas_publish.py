@@ -22,7 +22,7 @@ NOTICE_FILES = {"licenses/FONTS.md", "licenses/NotoSerif-LICENSE.txt", "licenses
 # Keep this in the trusted control checkout. The publisher runs with python -I,
 # and a recipe is free to point at a pipeline older than these approvals.
 APPROVAL_FILE = Path(__file__).with_name("canvas_approved.json")
-APPROVAL_SHA256 = "fa6a2e2fa9b224b9529940a5e9646584622db3b93218a6202a27acde0fe4bff0"
+APPROVAL_SHA256 = "97041d347d6ddad62e922cbc6eb722f636f770d9c3edc6732b6679ac75f26e30"
 
 
 def approvals(spec):
@@ -33,7 +33,10 @@ def approvals(spec):
     raw = APPROVAL_FILE.read_bytes()
     if hashlib.sha256(raw).hexdigest() != APPROVAL_SHA256:
         raise ValueError("Changed Canvas inclusion ledger. Review supersessions and withdrawals before repinning.")
-    return json.loads(raw)
+    ledger = json.loads(raw)
+    if (spec["channel"], spec["version"]) != ("test", "0035"):
+        ledger["members"].update(ledger["omni"])
+    return ledger
 
 
 def check_approved_members(spec, size, entries):
@@ -45,7 +48,7 @@ def check_approved_members(spec, size, entries):
         if str(size) not in tiers:
             raise ValueError(f"No approved inclusion policy for {name} at {size}x")
         expected = tiers[str(size)]
-        if name + ".mcmeta" in entries:
+        if name + ".mcmeta" in entries and name + ".mcmeta" not in ledger["members"]:
             raise ValueError(f"Unexpected static metadata for {name} at {size}x")
         if expected is None:
             if name in entries:
