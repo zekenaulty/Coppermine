@@ -162,3 +162,23 @@ The combined local run passed 314 required checks through shutdown. Reuse the op
 ```text
 workshop_drive_choices,workshop_delivery,workshop_private,workshop_upgrades,mill_upgrade,workshop_directory,workshop_builder,sawmill_,building_plaques,direct_workshops,construction_workshops,builder_manufacturing,construction_manufacturing,workshop_drives,workshop_shafts,workshop_tiers,workshop_faces
 ```
+
+## One missing drive at both Builder stations
+
+These checks use [90742b2e](https://github.com/zekenaulty/Coppermine/commit/90742b2e6e0eb166b984dee0a9901cdadcdc5f4a) on #999. All three orders selected a 64 RPM saw. Withhold one plain Advanced Compact, stage the geared lesson and pay four small mills, four gearboxes and a water bucket. Give the eligible Builder one paper assignment. Keep the other parts, prior learning, power, site and crew inputs ready.
+
+| Order | What the player owes | Plain motors supplied | Wheels back |
+| --- | --- | ---: | ---: |
+| Learned V with three sealed drives | 176 parts including three motors | 2 | 0 |
+| IV → V with the Gardener kept | 11 additions and one swap including two motors | 1 | 1 |
+| Finished V, both rear drives kept | One swap | 0 | 1 |
+
+[Deep’s fixed Project Table checks](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8299407089) cover those three orders, including the cold refit above. [Dispatch’s nine checks and replay instructions](https://github.com/zekenaulty/Coppermine/issues/971#issuecomment-8299593834) cover the mobile Project Table and both fixed and mobile Advanced Refinery. Dispatch used separate test sources and logs held locally. Only the fixed Table refit here stopped the process with the motor paid and pending.
+
+All twelve made and fitted the missing motor, returned one empty bucket and delivered the paid load without a manual manufacturing order or hand placement. After setup each hall had ten ready connections. The same load yielded 59 building boards, one retained and 40 crew boards. The rest of the kit was supplied. This leaves full fabrication from raw materials, other drives and independent player discovery open.
+
+### Recheck after Wash V
+
+[The Wash V change](https://github.com/zekenaulty/Coppermine/pull/1003) added a Wash-only note to the printed bill. Comparing the sources with the twelve checks above showed no change to drive selection, Sawmill quantities, Builder payment and placement or the board outlet. On `27f1f197c1bf` over `e6079872130e`, append `,wash_,solar_focus` to the 314-case filter above. All 394 passed through shutdown and the production build compiled.
+
+The upgraded hall, learned print, stocked refit and mobile upgrade delivered 59 + one + 40 in 618, 640, 602 and 624 ticks respectively. The first two manufactured the missing motor. With both rear drives held at 64 RPM, the wheel took 1,426 ticks and the 64 RPM saw took 611. Restricting extraction to one per second brought the latter to 1,422. The other station combinations and the paid process restart are the earlier observations linked above.

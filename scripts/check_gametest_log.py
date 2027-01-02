@@ -91,7 +91,8 @@ import production_benchmark as benchmark
 # #998 adds ten damage, dragon part, protection, End Crystal and Wither cases, nine solar and belt charging cases and three reload cases.
 # #971 adds Wash V heat, credit, two stocked builds and eight one-barrel manufacture and delivery cases.
 # #997 checks that each Rotor Harness refusal names its own next step.
-MIN_REQUIRED = 3003
+# #971 adds sixteen Sawmill drive choices, installation, recovery and paid delivery checks.
+MIN_REQUIRED = 3019
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 # ChunkMap, MinecraftServer, IOWorker and EntityStorage each log their own failed chunk writes.

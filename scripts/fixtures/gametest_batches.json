@@ -207,6 +207,7 @@
   "workshop_commission:0": 10,
   "workshop_connections:0": 4,
   "workshop_directory:0": 4,
+  "workshop_drive_choices:0": 16,
   "workshop_drives:0": 33,
   "workshop_faces:0": 8,
   "workshop_plan_return:0": 6,
