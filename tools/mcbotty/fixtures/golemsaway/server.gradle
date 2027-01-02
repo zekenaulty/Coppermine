@@ -9,7 +9,7 @@ gradle.projectsEvaluated {
     new File(run, 'server.properties').withInputStream { props.load(it) }
     if (props['server-ip'] != '127.0.0.1' || props['level-type'] != 'minecraft:flat')
         throw new GradleException('Expected loopback and flat terrain')
-    for (name in ['action','edge-action','build-action']) {
+    for (name in ['action','edge-action','build-action','route-action']) {
         def f = new File(run, name)
         if (f.exists() && !(f.text.trim() in ['', 'watch']))
             throw new GradleException("Clear the staging instruction in ${name} before restart")

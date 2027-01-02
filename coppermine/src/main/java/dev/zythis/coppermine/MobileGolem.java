@@ -131,7 +131,9 @@ public class MobileGolem extends PathfinderMob {
         var dock=dock();if(dock==null||!dock.mobility.owns(this)){discard();return false;}
         if (!dock.mobility.routeTicking(this)) {
             getNavigation().stop();
-            setDeltaMovement(Vec3.ZERO);
+            // Preserve ground contact. Zeroing gravity makes native navigation reject
+            // the first path on resume and spend a whole retry interval standing still.
+            setDeltaMovement(0, builderFlying() ? 0 : getDeltaMovement().y, 0);
             nextPath = 0;
             dock.mobility.state(GolemMobility.ROUTE_PAUSED);
             return true;

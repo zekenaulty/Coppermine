@@ -147,6 +147,9 @@ public final class MobileGolemGameTests {
                         "inactive step kept spending spring charge or lost order · " + charge[0] + " -> " + g.mobility.charge());
                 h.assertTrue(g.mobility.report().getFirst().getString().contains("0 DU/t"),
                         "spring report still charging for a paused route");
+                var bodies = h.getLevel().getEntities(MobileGolemContent.TYPE.get(), m -> m.worker().equals(g.workerId()));
+                h.assertTrue(bodies.size() == 1 && bodies.getFirst().onGround(),
+                        "paused walker lost the ground contact needed to resume navigation");
             })
             .thenExecute(()->{g.select(ItemStack.EMPTY,null);h.assertTrue(g.mobility.phase()==GolemMobility.Phase.RETURNING,"cleared order did not recall its unpaid fetch");})
             .thenWaitUntil(()->h.assertTrue(!g.mobility.away(),"cancelled trip did not return"))
