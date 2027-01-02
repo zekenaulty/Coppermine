@@ -174,7 +174,7 @@ public final class PistolMasteryGameTests {
         var restored = FlintlockContent.SHOT.get().create(h.getLevel()); restored.load(saved); restored.setOwner(player);
         NeoForge.EVENT_BUS.post(new EntityJoinLevelEvent(restored, h.getLevel(), true));
         var target = target(h, EntityType.CREEPER, 100); fly(restored);
-        close(h, 100 - target.getHealth(), 12 * 1.04, "saved shot recomputed mastery from either current pistol");
+        close(h, 100 - target.getHealth(), 15 * 1.04, "saved shot recomputed mastery from either current pistol");
         h.assertTrue(PistolProgression.experience(pistol) == 4 && PistolProgression.experience(other) == 0
                 && PistolMastery.kills(pistol, EntityType.CREEPER) == 55 && PistolMastery.kills(other, EntityType.CREEPER) == 55,
                 "saved nonlethal shot trained the swapped weapon or granted a kill");

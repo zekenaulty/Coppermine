@@ -194,7 +194,7 @@ public final class PistolMastery {
             var target = kill.event().getEntity();
             var shot = kill.shot();
             String victim = target.getUUID().toString();
-            if (kill.event().isCanceled() || target.getHealth() > 0 || !target.isDeadOrDying()
+            if (kill.event().isCanceled() || !CombatSkills.slain(target)
                 || !PassiveSkillEffects.eligible(shot.player()) || !eligible(target, shot.player())
                 || !shot.snapshot().getCompound("Hits").getBoolean(victim)
                 || target.getPersistentData().getBoolean(KILL_CREDIT)) continue;

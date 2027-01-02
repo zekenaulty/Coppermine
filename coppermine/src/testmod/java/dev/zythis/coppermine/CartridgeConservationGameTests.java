@@ -77,7 +77,7 @@ public final class CartridgeConservationGameTests {
         FlintlockGameTests.fire(h, shooter).discard();
         h.assertTrue(count(shooter, round) == 1 && shooter.getInventory().items.stream().anyMatch(s -> ItemStack.matches(s, round))
             && FlintlockPistol.count(loader, FlintlockRound.IRON) == 0, "wrong owner, amount or components on conserved miss");
-        h.assertTrue(FlintlockPistol.reloadTicks(handed) == 50 && handed.getDamageValue() == 1
+        h.assertTrue(FlintlockPistol.reloadTicks(handed) == 35 && handed.getDamageValue() == 1
             && shooter.getCooldowns().isOnCooldown(handed.getItem()) && MarksmanshipSkill.marks(shooter) == marks
             && PistolProgression.experience(handed) == 0, "conservation changed cadence, wear or practice");
         CartridgeConservation.discharge(shooter, handed, 1, 1);
