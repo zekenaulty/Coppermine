@@ -686,13 +686,36 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         if(executionMode(sl)==Mode.ASSEMBLY){var h=SequencedAssemblyHelper.findById(sl,id);return h==null?List.of():List.of(SequencedAssemblyHelper.rollResultPool(h.value(),sl.random));}
         var p=WorkshopPlanner.producer(sl,id);return p==null?List.of():p.roll(sl);
     }
-    // The assigned Artisan is reserved from shared dispatch. Run its one paid craft here, with
-    // the normal powered work, pending lease, save, delivery and learning paths below.
-    void startConstructionCraft(GolemWorkstation ws, WorkshopPlanner.Producer recipe, WorkshopCoordinator.Job order) {
-        products.add(recipe.outputs().getFirst().copy());
+    // The assigned Artisan cannot claim its own hint. Pay one qualified operation with
+    // the exact free drawer units, then use the normal powered work and delivery paths.
+    String startConstructionCraft(GolemWorkstation ws, WorkshopPlanner.Producer recipe,
+                                  List<Ingredient> payment, WorkshopCoordinator.Job order) {
+        var sl = (ServerLevel) level;
+        var drawer = ws.drawer(sl);
+        var need = toolFor(recipe);
+        if (need != null && !equip(ws, need)) return "Check the fitted tool";
+        if (recipe.kind() == WorkshopPlanner.Kind.FABRICATE) return "Check fabrication";
+        var basin = basinPayment(recipe.fluids());
+        if (basin == null || payment.size() != recipe.inputs().size() + basin.buckets().size())
+            return "Check basin and buckets";
+        var tx = GolemSupplies.reservePlain(List.of(drawer), payment);
+        if (tx == null || !tx.returnContainers()) return "Check inputs and return space";
+        var output = recipe.roll(sl);
+        if (output.isEmpty() || !tx.commit()) return "Recheck recipe and stock";
+        if (!recipe.fluids().isEmpty()) tank.setFluid(basin.remainder());
+        committedToolId = null;
+        committedToolUses = 0;
+        wearTool(recipe, true);
+        beginPaidConstruction(ws, recipe, order, output);
+        return "";
+    }
+
+    void beginPaidConstruction(GolemWorkstation ws, WorkshopPlanner.Producer recipe,
+                                WorkshopCoordinator.Job order, List<ItemStack> output) {
+        products.addAll(output);
         lastBatch = 1;
-        committedDiscipline = GolemSkills.Discipline.CRAFTING;
-        committedExperience = 1;
+        committedDiscipline = GolemSkills.forProducer(recipe);
+        committedExperience = GolemSkills.workUnits(recipe);
         total = remaining = recipe.work();
         committed = true;
         paidFor(recipe.id());

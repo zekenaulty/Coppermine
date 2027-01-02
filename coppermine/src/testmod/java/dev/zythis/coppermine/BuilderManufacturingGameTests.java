@@ -62,6 +62,35 @@ public final class BuilderManufacturingGameTests {
         build(h, true, true, true);
     }
 
+
+    private static net.minecraft.nbt.CompoundTag plaque(WorkshopBuilderGameTests.Site s) {
+        var pos = BlockPos.of(s.record().getLong(BuildingPlaque.KEY));
+        s.player.setPos(Vec3.atBottomCenterOf(pos.relative(s.lot.forward().getOpposite())));
+        s.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        var door = new BuildingSession.Door(BuildingSession.Kind.PLAQUE, pos, s.level.dimension().location().toString(), "");
+        s.h.assertTrue(WorkshopService.accessible(s.player, door, CompletedBuilding.find(s.level, s.id)), "plaque access");
+        return WorkshopService.open(s.player, WorkshopService.inspect(s.player, s.id), door, 0, null);
+    }
+
+    private static void choosePlanks(WorkshopBuilderGameTests.Site s) {
+        var menu = plaque(s);
+        var setup = WorkshopService.inspect(s.player, s.id);
+        int index = setup.jobs.stream().map(WorkshopRoutes.Job::key).toList().indexOf("log_boards");
+        var preview = WorkshopService.act(s.player, new BuildingSession.Request(BuildingSession.Action.JOB, menu.getUUID("Session"), index, ""));
+        s.h.assertTrue(preview.getCompound("Service").getBoolean("Confirm")
+            && !WorkshopService.inspect(s.player, s.id).job.key().equals("log_boards"), "proposal");
+        var response = WorkshopService.act(s.player, new BuildingSession.Request(BuildingSession.Action.CONFIRM, preview.getUUID("Session"), 0, ""));
+        s.h.assertTrue(response.hasUUID("Session") && WorkshopService.inspect(s.player, s.id).job.key().equals("log_boards"),
+            "confirm " + response.getString("Note"));
+        WorkshopService.dismiss(s.player);
+    }
+
+    private static void delivered(WorkshopBuilderGameTests.Site s, int n) {
+        int rear = s.barrel(5).countItem(OAK_PLANKS);
+        s.h.assertTrue(s.barrel(0).isEmpty() && rear == n && s.boards() == n,
+            "rear barrel " + rear + " · total including drawers " + s.boards() + " · expected " + n);
+    }
+
     private static void build(GameTestHelper h, boolean upgrade, boolean mobile, boolean refinery) {
         String label = (upgrade ? "Up" : "New") + (mobile ? "Mobile" : "Fixed") + (refinery ? "Ref" : "Tab");
         var s = new WorkshopBuilderGameTests.Site(h, label, VillageBlueprint.SAWMILL, "timber", 5,
@@ -71,7 +100,17 @@ public final class BuilderManufacturingGameTests {
         if (upgrade) s.standing();
         var shaft = item("create:shaft");
         var cog = item("create:cogwheel");
-        h.startSequence().thenIdle(40).thenExecute(() -> {
+        var sequence = h.startSequence().thenIdle(40);
+        if (upgrade) sequence.thenExecute(() -> {
+            // The lower shell is staged. Earn its configuration, operate it and leave the six boards where they arrived.
+            var menu = plaque(s);
+            h.assertTrue(menu.hasUUID("Session"), "IV plaque");
+            WorkshopService.dismiss(s.player);
+            SawmillServiceGameTests.commission(h, s.player, s.id);
+            choosePlanks(s);
+            s.barrel(0).setItem(0, new ItemStack(OAK_LOG));
+        }).thenWaitUntil(() -> delivered(s, 6));
+        sequence.thenExecute(() -> {
             if (upgrade) s.upgrade();
             else s.anchor();
             h.assertTrue(s.owed == (upgrade ? 11 : 177) && s.already == (upgrade ? 166 : 0), "survey " + s.owed);
@@ -107,7 +146,7 @@ public final class BuilderManufacturingGameTests {
                     AdvancedWorksGameTests.put(drawer, BuiltInRegistries.ITEM.getKey(part).toString(), Math.min(left, max));
             });
             h.assertTrue(drawer.coordinator().size() == 0 && s.worker.batches() == 0, "prior work");
-            s.assign();
+            assignWithPaper(s);
         }).thenWaitUntil(s::built).thenExecute(() -> {
             var expected = new LinkedHashMap<Item, Integer>();
             expected.put(upgrade ? DARK_OAK_PLANKS : shaft, upgrade ? 3 : 4);
@@ -127,13 +166,18 @@ public final class BuilderManufacturingGameTests {
             var setup = WorkshopService.inspect(s.player, s.id);
             h.assertTrue(setup != null, "missing service");
             long pastes = setup.line.nodes.stream().filter(n -> !n.ready()).count();
+            if (upgrade) {
+                h.assertTrue(setup.job.key().equals("log_boards") && pastes == 0, "lost IV settings · "
+                    + setup.job.key() + " · remaining " + pastes);
+            } else h.assertTrue(pastes == 10, "new routes " + pastes);
             s.register();
-            s.job("log_boards");
-            h.assertTrue(s.boards() == 0 && s.barrel(0).isEmpty(), "prior output or input");
+            if (!upgrade) choosePlanks(s);
+            else h.assertTrue(WorkshopService.inspect(s.player, s.id).job.key().equals("log_boards"), "job lost");
+            delivered(s, upgrade ? 6 : 0);
             s.player.setPos(Vec3.atBottomCenterOf(s.lot.local(2, 1, -2)));
             s.barrel(0).setItem(0, new ItemStack(OAK_LOG));
             LogUtils.getLogger().info("BUILDER_PASTES {} {}", label, pastes);
-        }).thenWaitUntil(() -> h.assertTrue(s.boards() == 6 && s.barrel(0).isEmpty(), "boards " + s.boards()))
+        }).thenWaitUntil(() -> delivered(s, upgrade ? 12 : 6))
             .thenExecute(() -> {
                 LogUtils.getLogger().info("BUILDER_OUTPUT {} barrel {} total {} ticks {}", label,
                     s.barrel(5).countItem(OAK_PLANKS), s.boards(), s.level.getGameTime() - s.began);
@@ -364,5 +408,51 @@ public final class BuilderManufacturingGameTests {
             s.paid("private " + axis);
             s.finish();
         });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 4500)
+    public static void spareSawPaysForInstalledShafts(GameTestHelper h) { saw(h, false); }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 4500)
+    public static void fittedSawPaysForInstalledShafts(GameTestHelper h) { saw(h, true); }
+
+    private static void assignWithPaper(WorkshopBuilderGameTests.Site s) {
+        var player = s.player;
+        var at = s.worker.getBlockPos();
+        player.setPos(Vec3.atBottomCenterOf(at.east(2)));
+        player.setShiftKeyDown(false);
+        var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+        player.setItemInHand(hand, new ItemStack(PAPER));
+        var hit = new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(at).add(.5, 0, 0), Direction.EAST, at, false);
+        var result = player.gameMode.useItemOn(player, s.level, player.getMainHandItem(), hand, hit);
+        s.h.assertTrue(result.consumesAction() && s.worker.buildOrder() != null, "paper assignment " + result);
+        s.began = s.level.getGameTime();
+    }
+
+    private static void saw(GameTestHelper h, boolean fitted) {
+        var s = new WorkshopBuilderGameTests.Site(h, fitted ? "FitSaw" : "SpareSaw", 5, Direction.SOUTH, false);
+        var shaft = item("create:shaft");
+        var alloy = item("create:andesite_alloy");
+        var saw = item("create:mechanical_saw");
+        s.anchor();
+        h.assertTrue(s.bill.remove(shaft) == 2 && s.bill.get(saw) == 1, "two shafts and one installed saw");
+        s.stock();
+        s.put(alloy, 1);
+        if (fitted) s.worker.tool.setStackInSlot(0, new ItemStack(saw));
+        else s.put(saw, 1);
+        assignWithPaper(s);
+        var yield = new int[1];
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(s.worker.dispatchPaid(), s.worker.status()))
+            .thenExecute(() -> {
+                var cut = WorkshopPlanner.producer(s.level, s.worker.paidRecipe());
+                h.assertTrue(cut.kind() == WorkshopPlanner.Kind.PROCESS && cut.outputs().getFirst().is(shaft)
+                    && s.count(alloy) == 0 && s.worker.fittedTool().is(saw), "paid cut " + cut.id());
+                yield[0] = cut.outputs().getFirst().getCount();
+            }).thenWaitUntil(s::built).thenExecute(() -> {
+                h.assertTrue(s.worker.batches() == 1 && s.worker.fittedTool().is(saw) && s.count(shaft) == yield[0] - 2
+                    && s.drawer.coordinator().size() == 0, "installed shafts and retained saw");
+                s.paid("cut with " + (fitted ? "fitted" : "spare") + " saw");
+                s.finish();
+            });
     }
 }

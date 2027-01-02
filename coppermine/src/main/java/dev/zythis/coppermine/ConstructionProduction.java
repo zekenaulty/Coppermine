@@ -199,11 +199,13 @@ final class ConstructionProduction {
         var worker = step.kind() == WorkshopPlanner.Kind.SMELT ? builder : available.maker(step.producer());
         if (row.job != null && (worker != builder || !row.job.recipe().equals(step.recipe())))
             return Quote.waitFor(part, count, need + "Check recipe for order #" + row.job.orderId());
-        var payment = bind(view, step.inputs());
+        var inputs = new ArrayList<>(step.inputs());
+        inputs.addAll(step.extra());
+        var payment = bind(view, inputs);
         if (payment == null) return Quote.waitFor(part, count, need + "Recheck supplies for " + name(product));
         if (worker != builder && !partnerPayment(worker, drawer, step, bill.spare()))
             return Quote.waitFor(part, count, need + "Set aside named or committed inputs for " + name(product));
-        return new Quote(part, count, step, worker, payment, row.job, need + "Make " + name(product)
+        return new Quote(part, count, step, worker, payment, row.job, need + "Making " + name(product)
             + (row.job == null ? "" : " for order #" + row.job.orderId()));
     }
 
@@ -262,7 +264,7 @@ final class ConstructionProduction {
                 if (job != null && job.once() && book.valid(job) && builder.getLevel() instanceof ServerLevel level
                         && !book.canStart(station, order, crew.stream().filter(w -> w != builder).toList())) {
                     var recipe = WorkshopPlanner.producer(level, job.recipe());
-                    if (recipe != null && recipe.kind() == WorkshopPlanner.Kind.CRAFT
+                    if (recipe != null && recipe.kind() != WorkshopPlanner.Kind.SMELT
                             && book.builderWorker(station, crew, builder, recipe, job.knowledge()) == builder)
                         return new Existing(job, "");
                 }

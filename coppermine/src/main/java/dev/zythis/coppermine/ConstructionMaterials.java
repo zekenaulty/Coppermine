@@ -109,16 +109,12 @@ final class ConstructionMaterials {
             table.coordinator().noteDrawing(worker, request.maker(), drawing);
             return request.status() + " · " + request.maker().getName().getString();
         }
-        if (step.kind() != WorkshopPlanner.Kind.CRAFT || step.producer().outputs().size() != 1)
-            return request.status() + " · check processing equipment";
-        var tx = GolemSupplies.reservePlain(List.of(table), request.payment());
-        if (tx == null || !tx.returnContainers()) return request.status() + " · check inputs and return space";
         var order = request.order();
         var book = table.coordinator();
         if (order != null && (book.standing(order.orderId()) != order || !book.valid(order)))
             return request.status() + " · recheck the order";
-        if (!tx.commit()) return request.status() + " · check inputs and return space";
-        worker.startConstructionCraft(ws, step.producer(), order);
+        String issue = worker.startConstructionCraft(ws, step.producer(), request.payment(), order);
+        if (!issue.isEmpty()) return request.status() + " · " + issue;
         return request.status();
     }
 
@@ -235,7 +231,7 @@ final class ConstructionMaterials {
         }
         if (step.order().item() != STONE_BRICKS || craft == null) return "supply Stone";
         if (table.tryWithdrawMatching(s -> plain(s, STONE), need).isEmpty()) return "supply Stone";
-        worker.startConstructionCraft(ws, craft, null);
+        worker.beginPaidConstruction(ws, craft, null, craft.roll(player.serverLevel()));
         return "crafting Stone Bricks";
     }
 }
