@@ -217,6 +217,7 @@ public final class WorkshopCatalogGameTests {
                 s.original();
                 // Refuse each of these once. The stock holds no spares, so an unreturned item would stop the build.
                 var refused = new java.util.HashSet<net.minecraft.world.level.block.state.BlockState>();
+                Runnable[] releaseVeto = new Runnable[1];
                 java.util.function.Consumer<net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent> deny = e -> {
                     var state = e.getPlacedBlock();
                     if (e.getEntity() == s.player && (state.is(net.minecraft.world.level.block.Blocks.SMOOTH_STONE_SLAB)
@@ -231,13 +232,14 @@ public final class WorkshopCatalogGameTests {
                     s.bill.put(Items.SMOOTH_STONE_SLAB, 1);
                     s.stock();
                     net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, deny);
+                    releaseVeto[0] = TestResources.listener(deny);
                     s.assign();
                 }).thenWaitUntil(() -> h.assertTrue(s.worker.status().contains("1 more Smooth Stone Slab"), s.info()))
                 .thenIdle(40).thenExecute(() -> {
                     h.assertTrue(s.count(Items.SMOOTH_STONE_SLAB) == 1, "spent a lone slab");
                     s.put(Items.SMOOTH_STONE_SLAB, 1);
                 }).thenWaitUntil(s::built).thenExecute(() -> {
-                    net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(deny);
+                    releaseVeto[0].run();
                     h.assertTrue(refused.size() == 4, "refused " + refused);
                     s.bill.put(Items.SMOOTH_STONE_SLAB, 2);
                     s.paid("private ornaments " + facing + (mobile ? " mobile" : " station"));

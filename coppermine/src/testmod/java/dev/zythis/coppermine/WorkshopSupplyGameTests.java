@@ -44,13 +44,14 @@ public final class WorkshopSupplyGameTests {
                 activity.merge(e.kind(),1,Integer::sum);
         };
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(observer);
+        var releaseObserver = TestResources.listener(observer);
         h.assertTrue(!table.hasModule(StationModule.COORDINATOR),"fixture requires an ordinary table");
         put(table,"create:andesite_alloy",2);put(table,"minecraft:iron_ingot",5);
         var whisk=item("create:whisk");
         mixer.select(new ItemStack(whisk),ResourceLocation.parse("create:crafting/kinetics/whisk"));
         mixer.configureProduction(new ProductionSettings(ProductionPolicy.KEEP_STOCK,1));
         h.runAfterDelay(400,()->{
-            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(observer);
+            releaseObserver.run();
             h.assertTrue(table.countItem(whisk)==1 && table.countItem(Items.IRON_INGOT)==0
                     && table.countItem(item("create:iron_sheet"))==0 && press.batches()==5,
                     "shared material request failed or overproduced: "+mixer.status()+" / "+press.status());

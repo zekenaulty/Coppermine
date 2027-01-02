@@ -1,0 +1,14 @@
+Fresh registry
+P993FTB warm8 registry=8 known=8 calls=16 copies=44 multi=7 multiEntries=35 copyBytes=195448 loginBytes=62341320 nanos=329217359 heap=537892896 gcCount=51 reachableCopies=0 limit=4294967296
+P993FTB noLogin32 registry=8 known=8 calls=0 copies=0 multi=0 multiEntries=0 copyBytes=0 loginBytes=0 nanos=0 heap=535850912 gcCount=52 reachableCopies=0 limit=4294967296
+P993FTB window1 registry=40 known=40 calls=64 copies=816 multi=32 multiEntries=784 copyBytes=2637440 loginBytes=209042152 nanos=407428083 heap=536297240 gcCount=53 reachableCopies=0 limit=4294967296
+P993FTB window2 registry=72 known=72 calls=64 copies=1840 multi=32 multiEntries=1808 copyBytes=5934040 loginBytes=212203920 nanos=345258656 heap=536736696 gcCount=54 reachableCopies=0 limit=4294967296
+P993FTB window3 registry=104 known=104 calls=64 copies=2864 multi=32 multiEntries=2832 copyBytes=9220072 loginBytes=214989416 nanos=404744726 heap=537180128 gcCount=55 reachableCopies=0 limit=4294967296
+P993FTB window4 registry=136 known=136 calls=64 copies=3888 multi=32 multiEntries=3856 copyBytes=12528976 loginBytes=218264584 nanos=322855948 heap=537619720 gcCount=56 reachableCopies=0 limit=4294967296
+Populated disposable registry
+P993FTB warm8 registry=147 known=147 calls=16 copies=1156 multi=8 multiEntries=1148 copyBytes=3770352 loginBytes=64199320 nanos=382760494 heap=527154776 gcCount=53 reachableCopies=0 limit=4294967296
+P993FTB noLogin32 registry=147 known=147 calls=0 copies=0 multi=0 multiEntries=0 copyBytes=0 loginBytes=0 nanos=0 heap=527224784 gcCount=54 reachableCopies=0 limit=4294967296
+P993FTB window1 registry=179 known=179 calls=64 copies=5264 multi=32 multiEntries=5232 copyBytes=16912840 loginBytes=223756200 nanos=434221694 heap=527665336 gcCount=55 reachableCopies=0 limit=4294967296
+P993FTB window2 registry=211 known=211 calls=64 copies=6288 multi=32 multiEntries=6256 copyBytes=20249488 loginBytes=226520504 nanos=377826013 heap=528113184 gcCount=56 reachableCopies=0 limit=4294967296
+P993FTB window3 registry=243 known=243 calls=64 copies=7312 multi=32 multiEntries=7280 copyBytes=23563008 loginBytes=229366848 nanos=343385962 heap=528553048 gcCount=57 reachableCopies=0 limit=4294967296
+P993FTB window4 registry=275 known=275 calls=64 copies=8336 multi=32 multiEntries=8304 copyBytes=26823424 loginBytes=232565920 nanos=287800310 heap=528993064 gcCount=58 reachableCopies=0 limit=4294967296
