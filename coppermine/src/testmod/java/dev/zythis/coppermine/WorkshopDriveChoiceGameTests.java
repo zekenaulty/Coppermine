@@ -2,31 +2,31 @@ package dev.zythis.coppermine;
 
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.AllBlocks;
-import com.simibubi.create.content.kinetics.saw.SawBlockEntity;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.BarrelBlockEntity;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.kinetics.saw.SawBlockEntity;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -440,6 +440,8 @@ public final class WorkshopDriveChoiceGameTests {
             start(s, "CKH");
             var id = s.plot.getUUID("Copy");
             var selected = WorkshopPlan.read(s.plot);
+            var hint = new WaterMillPlan.DriveHints(s.plot).at(s.level, s.lot, hub);
+            h.assertTrue(hint.change() && !hint.blocked() && hint.text().contains("64 RPM"), "wheel guide " + hint);
             h.assertTrue(selected.equals(WorkshopPlan.read(s.plot.copy())), "saved drawing changed on read");
             h.assertTrue(selected.drives().keep(s.level, s.lot, hall()) != null,
                 "missing live Keep · " + WorkshopDrive.issue(s.level, s.lot, s.family));
@@ -450,6 +452,8 @@ public final class WorkshopDriveChoiceGameTests {
                 "Keep failed · " + s.plot.getList(WorkshopDriveChoices.KEY, Tag.TAG_COMPOUND));
             var resumed = VillageProjects.upgrade(ledger, s.id);
             var choice = WorkshopPlan.read(resumed).drives();
+            h.assertTrue(new WaterMillPlan.DriveHints(resumed).at(s.level, s.lot, hub) == null,
+                "canceled change still shown on the retained wheel");
             h.assertTrue(id.equals(resumed.getUUID("Copy")) && choice.fits().size() == 1
                 && choice.fits().getFirst().preset() == WorkshopDriveChoices.Preset.HEAVY
                 && s.level.getBlockEntity(hub) == original, "Keep spent, forked or forgot the Artisan");
@@ -603,7 +607,7 @@ public final class WorkshopDriveChoiceGameTests {
         s.h.assertTrue(issue.isEmpty(), issue);
     }
 
-    private enum Route { UPGRADE, PRINT, REFIT }
+    private enum Route { UPGRADE, PRINT, REFIT, MOBILE }
 
     @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 4800)
     public static void firstChoiceDuringUpgrade(GameTestHelper h) { order(h, Route.UPGRADE); }
@@ -614,9 +618,13 @@ public final class WorkshopDriveChoiceGameTests {
     @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 4800)
     public static void commissionedHallRefit(GameTestHelper h) { order(h, Route.REFIT); }
 
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 12000)
+    public static void mobileWorkerReturnsTheOriginalWheel(GameTestHelper h) { order(h, Route.MOBILE); }
+
     private static void order(GameTestHelper h, Route route) {
         boolean print = route == Route.PRINT, refit = route == Route.REFIT;
-        var s = new WorkshopBuilderGameTests.Site(h, "Saw" + route, 5, print ? Direction.NORTH : Direction.SOUTH, false);
+        boolean mobile = route == Route.MOBILE;
+        var s = new WorkshopBuilderGameTests.Site(h, "Saw" + route, 5, print || mobile ? Direction.NORTH : Direction.SOUTH, mobile);
         var p = s.player;
         var sequence = h.startSequence();
         if (print) {
@@ -654,23 +662,39 @@ public final class WorkshopDriveChoiceGameTests {
                 == (print ? 3 : refit ? 1 : 2), "wrong selected mill cost " + s.bill);
             if (print) sameBill(s, printRow(p, new WorkshopPrint(s.family, 5, "timber").key(), "~CCC")
                 .getList("Materials", Tag.TAG_STRING).stream().map(Tag::getAsString).toList());
+            if (mobile) {
+                h.assertTrue(s.bill.remove(Items.DARK_OAK_PLANKS) == 5, "upgrade finish");
+                s.bill.put(Items.DARK_OAK_LOG, 2);
+            } else if (!refit) {
+                // Leave exactly one of the selected Compact drives to the powered Builder.
+                // Supply its paid recipe, never an order or an additional fabricated motor.
+                Copperline.record(p, HydraulicCommission.GEARED);
+                h.assertTrue(IntegrationPlan.Mastery.GEARED.in(IntegrationPlan.Mastery.earned(p)), "missing staged lesson");
+                s.bill.merge(WaterMillContent.ADVANCED_COMPACT.get().asItem(), -1, Integer::sum);
+                s.bill.put(WaterMillContent.STANDARD.get().asItem(), 4);
+                s.bill.merge(AllBlocks.GEARBOX.asItem(), 4, Integer::sum);
+                s.bill.merge(Items.WATER_BUCKET, 1, Integer::sum);
+            }
             s.stock();
             s.assign();
             if (refit) vetoAndResume(s);
-            if (!print && !refit) {
+            if (!print && !refit && !mobile) {
                 var status = s.worker.buildOrder().advance(p, s.worker, s.drawer);
                 h.assertFalse(status != null && status.contains("by hand"), "authorized hub refused · " + status);
             }
         }).thenWaitUntil(s::built).thenExecute(() -> {
             s.paid("selected " + route);
+            if (mobile) h.assertTrue(s.count(Items.DARK_OAK_PLANKS) == 3, "expected three surplus planks");
+            h.assertTrue(s.worker.batches() == (mobile ? 2 : refit ? 0 : 1) && s.drawer.coordinator().size() == 0,
+                "wrong automatic batch count " + s.worker.batches());
             verifyDrives(s);
             h.assertTrue(s.count(AllBlocks.WATER_WHEEL.asItem()) == (print ? 0 : 1), "wheel recovery");
             if (!print) h.assertTrue(s.barrel(5).countItem(Items.DIAMOND) == 3, "lost old stock");
         }).thenWaitUntil(s::running).thenExecute(() -> {
             s.reload();
             s.register();
-            if (print || !WorkshopService.inspect(p, s.id).job.key().equals("log_build") && !refit) s.job("log_build");
-            h.assertTrue(WorkshopService.inspect(p, s.id).job.key().equals("log_build"), "job changed during refit");
+            if (print) s.job("log_build");
+            h.assertTrue(WorkshopService.inspect(p, s.id).job.key().equals("log_build"), "changed existing job " + route);
         });
         load(h, sequence, s.lot, () -> p, true, false, route.name()).thenExecute(s::finish);
     }
@@ -727,6 +751,7 @@ public final class WorkshopDriveChoiceGameTests {
         h.startSequence().thenWaitUntil(() -> priorReady(s)).thenExecute(() -> {
             var menu = estimate(s, "KFC");
             var bill = menu.getList("Cells", Tag.TAG_COMPOUND);
+            h.assertTrue(row(bill, 0, 8).getString("State").equals("tune"), "free change shown as blocked");
             h.assertFalse(row(bill, 0, 8).contains("Item"), "charged for the existing Gardener motor");
             BuildingSession.act(p, startRequest(menu));
             s.plot = VillageProjects.upgrade(VillageCommissions.ledger(p), s.id);
@@ -736,8 +761,20 @@ public final class WorkshopDriveChoiceGameTests {
                 "billed twice for the new Artisan mill");
             s.stock();
             s.assign();
+            var hints = new WaterMillPlan.DriveHints(s.plot);
+            var pending = hints.at(s.level, s.lot, hub);
+            h.assertTrue(!pending.ready() && pending.change() && pending.text().contains("256 RPM"), "dial guide " + pending);
+            original.setSelectedRpm(128);
+            h.assertTrue(hints.at(s.level, s.lot, hub).blocked(), "stale dial guide");
+            var order = s.worker.buildOrder();
+            var changed = order.advance(p, s.worker, s.drawer);
+            h.assertTrue(changed != null && changed.contains("changed hub") && original.selectedRpm() == 128,
+                "overwrote a changed dial · " + changed);
+            original.setSelectedRpm(64);
+            s.bill.forEach((item, count) -> h.assertTrue(s.count(item) == count, "spent on a stale quote " + item));
         }).thenWaitUntil(s::built).thenExecute(() -> verifyDrives(s)).thenWaitUntil(s::running).thenExecute(() -> {
             s.paid("retune");
+            h.assertTrue(new WaterMillPlan.DriveHints(s.plot).at(s.level, s.lot, hub).ready(), "guide still demands tuning");
             h.assertTrue(original == s.level.getBlockEntity(hub) && original.selectedRpm() == 256
                 && wheel == s.level.getBlockEntity(s.lot.local(5, 2, 2)), "retune disturbed a working part");
             s.register();

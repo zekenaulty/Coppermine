@@ -48,7 +48,8 @@ public final class MillUpgradeScreen extends Screen {
 
         String detail(int ground) {
             String side = x < 0 ? "Left " + -x : "Right " + x;
-            String text = mark.label + "  ·  " + side + "  ·  Depth " + z + "  ·  Y " + (ground + y)
+            String action = mark == Mark.SWAP && item.isBlank() ? "Set" : mark.label;
+            String text = action + "  ·  " + side + "  ·  Depth " + z + "  ·  Y " + (ground + y)
                 + "\nNow  " + have + "\nPlan  " + need;
             if (mark != Mark.KEEP && !item.isBlank() && !item.equalsIgnoreCase(need)) text += "\nMaterial  " + item;
             if (mark == Mark.BLOCKED) text += "\nCheck this spot. Nothing is cleared automatically.";
@@ -68,7 +69,7 @@ public final class MillUpgradeScreen extends Screen {
     private List<Map.Entry<String, Integer>> bill;
     private List<FormattedCharSequence> status;
     private int left, top, layer, page;
-    private boolean layerOnly, help, island = true;
+    private boolean layerOnly, help, island = true, tune, swap;
     private Button lower, higher, scope, tips, prev, next, palette, fitting;
 
     private MillUpgradeScreen(CompoundTag data, MillUpgradeScreen parent) {
@@ -83,7 +84,7 @@ public final class MillUpgradeScreen extends Screen {
             var mark = switch (row.getString("State")) {
                 case "keep" -> Mark.KEEP;
                 case "add" -> Mark.ADD;
-                case "swap" -> Mark.SWAP;
+                case "swap", "tune" -> Mark.SWAP;
                 default -> Mark.BLOCKED;
             };
             var key = row.getString("ItemKey");
@@ -290,10 +291,15 @@ public final class MillUpgradeScreen extends Screen {
         scope.setMessage(Component.literal(layerOnly ? "All layers" : "This layer"));
         tips.setMessage(Component.literal(help ? "Supplies" : "How to"));
         counts.clear();
+        tune = swap = false;
         var remaining = new LinkedHashMap<String, Integer>();
         for (var cell : cells) {
             if (layerOnly && cell.y != layer) continue;
             counts.merge(cell.mark, 1, Integer::sum);
+            if (cell.mark == Mark.SWAP) {
+                if (cell.item.isBlank()) tune = true;
+                else swap = true;
+            }
             if (cell.mark != Mark.KEEP && !cell.item.isBlank()) remaining.merge(island ? cell.local : cell.item, 1, Integer::sum);
         }
         bill = List.copyOf(remaining.entrySet());
@@ -366,6 +372,7 @@ public final class MillUpgradeScreen extends Screen {
         for (Mark mark : Mark.values()) {
             int n = mark.ordinal();
             String label = mark == Mark.KEEP && data.getBoolean("FullBill") ? "Clear" : mark.label;
+            if (mark == Mark.SWAP && tune) label = swap ? "Change" : "Set";
             g.drawString(font, mark.symbol + " " + label + " " + counts.getOrDefault(mark, 0),
                 x + 5 + 79 * (n % 2), top + 72 + 11 * (n / 2), mark.ink);
         }

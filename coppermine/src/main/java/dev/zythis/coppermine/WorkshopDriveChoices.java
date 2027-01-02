@@ -14,6 +14,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -69,7 +70,7 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, List<Line> wheels, 
     }
 
     // Save the exact prior hub separately from the requested fit. A changed part is never implicit swap stock.
-    static String prior(ServerLevel level, BlockPos pos) {
+    static String prior(Level level, BlockPos pos) {
         var state = level.getBlockState(pos);
         if (state.isAir()) return "";
         String key = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
@@ -95,7 +96,7 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, List<Line> wheels, 
             return new ConstructionPlan.Cell(line.hub, (char) 0, block, Set.of("axis"), label());
         }
 
-        boolean correct(ServerLevel level, WorkshopLot lot) {
+        boolean correct(Level level, WorkshopLot lot) {
             var pos = at(lot);
             return level.getBlockState(pos).is(preset.block())
                 && level.getBlockState(pos).getValue(BlockStateProperties.HORIZONTAL_AXIS) == line.axis(lot)

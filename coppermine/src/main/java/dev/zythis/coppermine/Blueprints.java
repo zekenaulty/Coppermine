@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
@@ -424,7 +425,9 @@ public final class Blueprints {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    private record Sent(UUID id, boolean anchored, String dimension, long origin, Direction facing, boolean legacy, int layer) {}
+    // Keep revises the drive list in place on the same assignment, layer and copy id.
+    private record Sent(UUID id, boolean anchored, String dimension, long origin, Direction facing,
+                        boolean legacy, int layer, Tag drives) {}
     private static final Map<ServerPlayer, Sent> LAST = new WeakHashMap<>();
 
     private static void tick(PlayerTickEvent.Post event) {
@@ -454,7 +457,7 @@ public final class Blueprints {
         if (id == null && !LAST.containsKey(player)) return;
         var next = new Sent(id, anchored, player.level().dimension().location().toString(),
             anchored ? ground(plot).asLong() : 0, anchored ? facing(plot) : Direction.SOUTH,
-            anchored && plot.getString("Layout").equals("legacy_v1"), ticket.getInt("Layer"));
+            anchored && plot.getString("Layout").equals("legacy_v1"), ticket.getInt("Layer"), ticket.get(WorkshopDriveChoices.KEY));
         if (next.equals(LAST.get(player))) return;
         var tag = new CompoundTag();
         if (id != null) {
