@@ -18,6 +18,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -223,7 +224,7 @@ public final class FlintlockShot extends ThrowableItemProjectile {
             pierced.add(targetId(target));
             if (pierced.size() >= PIERCE) spent = true;
         } else spent = true;
-        if (allowed && strike(target, damage)) effect(creature(target));
+        if (allowed && strike(target, damage) && creature(target) instanceof LivingEntity living) effect(living);
     }
 
     /**
@@ -232,7 +233,8 @@ public final class FlintlockShot extends ThrowableItemProjectile {
      */
     private boolean strike(Entity target, float amount) {
         var living = creature(target);
-        if (living == null) return false;
+        // Other things that aren't creatures, such as item frames and paintings, stay safe from gunfire.
+        if (living == null) return target instanceof EndCrystal && target.hurt(damageSources().thrown(this, getOwner()), amount);
         float before = living.getHealth() + living.getAbsorptionAmount();
         boolean damaged = target.hurt(damageSources().thrown(this, getOwner()), amount);
         if (!damaged) return false;
@@ -329,8 +331,8 @@ public final class FlintlockShot extends ThrowableItemProjectile {
 
     /**
      * A Blast round hurts and pushes only creatures its shooter may harm. It spares the shooter, the shooter's allies,
-     * tamed pets, Copperline's mobile golems, players outside PvP, and anything that isn't a creature, such as
-     * dropped loot, item frames and paintings.
+     * tamed pets, Copperline's mobile golems, players outside PvP, and anything that isn't a creature or an End Crystal,
+     * such as dropped loot, item frames and paintings.
      */
     static final class Shield extends ExplosionDamageCalculator {
         private final Entity owner;
@@ -342,6 +344,7 @@ public final class FlintlockShot extends ThrowableItemProjectile {
         }
 
         boolean spares(Entity hit) {
+            if (hit instanceof EndCrystal) return false;
             var entity = creature(hit);
             if (entity == null || entity == owner) return true;
             if (entity instanceof MobileGolem) return true;

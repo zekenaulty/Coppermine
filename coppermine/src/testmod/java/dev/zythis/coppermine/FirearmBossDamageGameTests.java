@@ -216,8 +216,22 @@ public final class FirearmBossDamageGameTests {
         // The dragon answers a fatal hit natively: one health left and its own death flight.
         h.assertTrue(dragon.getPhaseManager().getCurrentPhase().getPhase() == EnderDragonPhase.DYING && dragon.getHealth() == 1,
             "a fully developed pull did not defeat a full-health dragon: " + dragon.getHealth() + " left");
-        dragon.discard();
-        h.succeed();
+        // The kill is confirmed after the tick, once, for this gun's slaying record and the shooter's Combat.
+        long combat = CombatSkills.marks(player, false);
+        h.runAfterDelay(1, () -> {
+            System.out.printf("[#998] dragon kills on this gun %d, Combat marks +%d%n", PistolMastery.kills(gun, EntityType.ENDER_DRAGON),
+                CombatSkills.marks(player, false) - combat);
+            h.assertTrue(PistolMastery.kills(gun, EntityType.ENDER_DRAGON) == 1 && CombatSkills.marks(player, false) > combat,
+                "a dragon killed in flight earned no kill credit");
+            long credited = CombatSkills.marks(player, false);
+            pull(h, player, gun, dragon, FlintlockRound.NETHERITE, 1);
+            h.runAfterDelay(1, () -> {
+                h.assertTrue(PistolMastery.kills(gun, EntityType.ENDER_DRAGON) == 1 && CombatSkills.marks(player, false) == credited,
+                    "a dying dragon was credited again");
+                dragon.discard();
+                h.succeed();
+            });
+        });
     }
 
     @GameTest(template = "works_lot", timeoutTicks = 200, batch = BATCH)
@@ -358,6 +372,42 @@ public final class FirearmBossDamageGameTests {
         System.out.printf("[#998] fresh shotgun, one blast round at the dragon's head: %.2f%n", single);
         h.assertTrue(single > 5, "a point-blank blast barely touched the dragon's head: " + single);
         dragon.discard();
+        h.succeed();
+    }
+
+    /** Crystals explode when shot, so these stand well above the shared floor. Hanging decorations stay safe. */
+    @GameTest(template = "works_lot", timeoutTicks = 100, batch = BATCH)
+    public static void bothGunsBreakEndCrystalsButNotDecorations(GameTestHelper h) {
+        var player = shooter(h);
+        var pistol = new ItemStack(FlintlockContent.PISTOL.get());
+        PistolProgression.identify(pistol);
+        var at = h.absolutePos(new BlockPos(12, 40, 10));
+        for (var gun : List.of(pistol, ClockworkShotgunGameTests.shotgun(0)))
+            for (var round : List.of(FlintlockRound.IRON, FlintlockRound.PIERCING, FlintlockRound.BLAST)) {
+                var crystal = new net.minecraft.world.entity.boss.enderdragon.EndCrystal(h.getLevel(), at.getX() + .5, at.getY(), at.getZ() + .5);
+                h.assertTrue(h.getLevel().addFreshEntity(crystal), "the crystal did not enter the level");
+                face(player, crystal, 2);
+                player.setItemInHand(MAIN, gun);
+                player.getInventory().setItem(1, new ItemStack(FlintlockContent.round(round), 1));
+                ClockworkShotgunGameTests.load(h, player, gun);
+                ClockworkShotgunGameTests.fire(h, player, gun);
+                for (var shot : ClockworkShotgunGameTests.shells(player)) for (int i = 0; i < 60 && !shot.isRemoved(); i++) shot.tick();
+                h.assertTrue(crystal.isRemoved() && PistolProgression.experience(gun) == 0,
+                    gun.getItem() + " with a " + round.key() + " round left the crystal standing, or trained on it");
+            }
+        var wall = at.offset(0, 0, 1);
+        h.getLevel().setBlockAndUpdate(wall, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        var frame = new net.minecraft.world.entity.decoration.ItemFrame(h.getLevel(), at, net.minecraft.core.Direction.NORTH);
+        h.assertTrue(h.getLevel().addFreshEntity(frame), "the item frame did not enter the level");
+        face(player, frame, 2);
+        var gun = ClockworkShotgunGameTests.shotgun(0);
+        player.setItemInHand(MAIN, gun);
+        player.getInventory().setItem(1, new ItemStack(FlintlockContent.round(FlintlockRound.IRON), 1));
+        ClockworkShotgunGameTests.load(h, player, gun);
+        ClockworkShotgunGameTests.fire(h, player, gun);
+        h.assertTrue(!frame.isRemoved(), "a shotgun broke an item frame");
+        frame.discard();
+        h.getLevel().removeBlock(wall, false);
         h.succeed();
     }
 

@@ -140,6 +140,11 @@ public final class ClockworkShotgun extends FlintlockPistol {
             }
             if (hurt) for (var shell : shells.get(creature)) shell.mark(creature);
         }
+        // End Crystals go last: their explosion must not shelter a creature from the pellets that found it.
+        for (var barrel : barrels)
+            for (var hit : barrel.getValue().entrySet())
+                if (FlintlockShot.creature(hit.getKey()) == null)
+                    barrel.getKey().land(hit.getKey(), barrel.getKey().damage() * PELLET_SHARE * hit.getValue());
         for (var barrel : barrels) barrel.getKey().spend();
     }
 

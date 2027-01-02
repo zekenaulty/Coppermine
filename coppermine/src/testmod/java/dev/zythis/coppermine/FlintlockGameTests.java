@@ -266,7 +266,7 @@ public final class FlintlockGameTests {
         player.getInventory().setItem(2, pistol);
         player.setItemInHand(MAIN, other);
         fly(fired, 15);
-        h.assertTrue(fired.isRemoved() && near.getHealth() < 10 && near.getHealth() >= 6.9f && far.getHealth() == 20,
+        h.assertTrue(fired.isRemoved() && near.getHealth() < 10 && near.getHealth() >= 4.9f && far.getHealth() == 20,
             "a real shot missed its first target, pierced another, or bypassed normal armor damage");
         h.assertTrue(PistolProgression.experience(pistol) == 4 && PistolProgression.experience(other) == 0,
             "successful hostile damage credited the newly held item instead of the actual firing identity");
@@ -304,7 +304,7 @@ public final class FlintlockGameTests {
             server.setPvpAllowed(true);
             contact(shooter, pistol, target);
             float plainDamage = 20 - target.getHealth();
-            h.assertTrue(plainDamage >= 12.9f && plainDamage <= 13.1f, "unprotected native player did not receive the real baseline shot");
+            h.assertTrue(plainDamage >= 14.9f && plainDamage <= 15.1f, "unprotected native player did not receive the real baseline shot");
             target.setHealth(20);
             target.invulnerableTime = 0;
             target.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));

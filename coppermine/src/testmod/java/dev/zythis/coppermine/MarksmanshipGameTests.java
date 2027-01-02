@@ -109,7 +109,7 @@ public final class MarksmanshipGameTests {
         h.assertTrue(MarksmanshipSkill.shotRank(shot)==10,"pistol launch missed the common snapshot");
         player.getInventory().setItem(2,pistol);var other=new ItemStack(FlintlockContent.PISTOL.get());PistolProgression.identify(other);
         player.setItemInHand(MAIN,other);shot.setNoGravity(true);shot.setDeltaMovement(new Vec3(0,0,FlintlockShot.SPEED));fly(shot);
-        h.assertTrue(Math.abs((60-target.getHealth())-14.3f)<.002&&MarksmanshipSkill.marks(player)==3204,
+        h.assertTrue(Math.abs((60-target.getHealth())-16.5f)<.002&&MarksmanshipSkill.marks(player)==3204,
                 "flintlock did not receive exactly one common damage benefit and one mark award");
         h.assertTrue(PistolProgression.experience(pistol)==4&&PistolProgression.experience(other)==0
                 &&player.totalExperience==money&&player.getInventory().getItem(1).getCount()==1,

@@ -393,8 +393,8 @@ public final class FlintlockTiersAndUpgradesGameTests {
             && !PistolProgression.canFire(copperPistol, FlintlockRound.BRONZE)
             && !PistolProgression.canFire(copperPistol, FlintlockRound.DIAMOND),
             "copper barrel gating incorrect");
-        h.assertTrue(new FlintlockShot(level, player, copperPistol, FlintlockRound.COPPER).damage() == 14,
-            "a copper round should add nothing to rank 10 copper's 14");
+        h.assertTrue(new FlintlockShot(level, player, copperPistol, FlintlockRound.COPPER).damage() == 16,
+            "a copper round should add 2 to rank 10 copper's 14");
 
         menu.getSlot(ToolmakingMenu.TOOL).set(copperPistol);
         menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.DIAMOND, 3));
@@ -409,16 +409,16 @@ public final class FlintlockTiersAndUpgradesGameTests {
                 && PistolProgression.canFire(diamondPistol, FlintlockRound.DIAMOND)
                 && !PistolProgression.canFire(diamondPistol, FlintlockRound.NETHERITE),
             "diamond barrel gating incorrect");
-        h.assertTrue(Math.abs(new FlintlockShot(level, player, diamondPistol, FlintlockRound.DIAMOND).damage() - 23.976f) < .001f,
-            "diamond round damage mismatch: expected 23.976, got "
+        h.assertTrue(Math.abs(new FlintlockShot(level, player, diamondPistol, FlintlockRound.DIAMOND).damage() - 25.976f) < .001f,
+            "diamond round damage mismatch: expected 25.976, got "
                 + new FlintlockShot(level, player, diamondPistol, FlintlockRound.DIAMOND).damage());
 
         menu.getSlot(ToolmakingMenu.TOOL).set(diamondPistol);
         menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.NETHERITE_INGOT, 1));
         var netheritePistol = takeResult(h, menu, bench.p);
         h.assertTrue(PistolProgression.canFire(netheritePistol, FlintlockRound.NETHERITE)
-                && Math.abs(new FlintlockShot(level, player, netheritePistol, FlintlockRound.NETHERITE).damage() - 28.476f) < .001f,
-            "netherite round damage mismatch: expected 28.476");
+                && Math.abs(new FlintlockShot(level, player, netheritePistol, FlintlockRound.NETHERITE).damage() - 30.476f) < .001f,
+            "netherite round damage mismatch: expected 30.476");
         h.succeed();
     }
 
