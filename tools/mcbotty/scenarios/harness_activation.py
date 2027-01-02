@@ -11,6 +11,9 @@ python scenarios/harness_activation.py PHASE [PHASE ...] --game-dir runs/qa-clie
             Leaves the key on G, so run it last. Frames G-*
   moved     from the title screen, with G saved, config/coppermine-harness-key.txt absent and a world to join: the key moves
             to H, chat says so and H engages. Then choose G in Controls, rejoin, and G is kept. Frames M-*
+  kept      in a world: with the one-time check cleared before each rejoin, the key stays on G when Curios is on Ctrl+G and when
+            H is taken, and moves when both are on plain G. On G with Curios on Ctrl+G, G engages with no screen and no
+            shared-key notice. Frames K-*. Leaves Curios on G and the harness on H
   gears     hold, then tap the gear key on the harness and on a chopper, then engage again: taps count and none carry over.
             Frames V-*. Needs the default keys
 --key is the engage key the phases press, key.keyboard.h unless given. Results go to EVIDENCE_DIR/PHASE.json.
@@ -182,9 +185,59 @@ class Run:
         self.close()
         return found
 
-    def saved(self):
+    def saved(self, name="key.coppermine.harness_engage"):
         text = (Path(self.session.game_dir) / "options.txt").read_text(encoding="utf-8")
-        return re.search(r"^key_key\.coppermine\.harness_engage:(.*)$", text, re.M)[1]
+        return re.search(rf"^key_{re.escape(name)}:(.*)$", text, re.M)[1]
+
+    def bind(self, word, y, *keys):
+        """Bind the row at y that a Controls search finds. Several keys are held together, the last one pressed."""
+        self.controls()
+        self.type(word)
+        self.session.act("bind", "mouse", "click", "--x", 397, "--y", y)
+        time.sleep(0.3)
+        for key in keys[:-1]:
+            self.session.act("bind", "raw-key", key, "down")
+        self.press(keys[-1], "bind")
+        for key in keys[:-1]:
+            self.session.act("bind", "raw-key", key, "up")
+        time.sleep(0.5)
+
+    def rejoin_unchecked(self):
+        """Save and rejoin as if the one-time key check had never run. Returns the harness key and any chat about it."""
+        self.close()
+        quit_to_title(self.session)
+        (Path(self.session.game_dir) / "config/coppermine-harness-key.txt").unlink(missing_ok=True)
+        mark = self.session.chat_mark()
+        join_latest(self.session)
+        time.sleep(1)
+        return {"key": self.saved(), "curios": self.saved("key.curios.open.desc"),
+                "chat": [line for line in self.session.chat_since(mark) if "Rotor Harness now flies" in line]}
+
+    def kept(self):
+        g, h, ctrl = "key.keyboard.g", "key.keyboard.h", "key.keyboard.left.control"
+        found = {}
+        self.bind("rotor", 100, g)
+        self.close()
+        self.bind("curios", 50, ctrl, g)
+        self.session.frame("K-curios-ctrl-g")
+        found["curios_ctrl_g"] = self.rejoin_unchecked()
+        self.settle()
+        self.wear()
+        time.sleep(0.6)
+        mark = self.session.chat_mark()
+        self.press(g)
+        self.session.frame("K-engaged-on-g", settle=8)
+        found["on_g"] = self.reading()
+        found["on_g"]["notice"] = [line for line in self.session.chat_since(mark) if "also triggers" in line]
+        self.press(g)
+        self.bind("curios", 50, g)
+        self.close()
+        self.bind("golem", 50, h)
+        self.session.frame("K-h-taken")
+        found["h_taken"] = self.rejoin_unchecked()
+        self.bind("golem", 50, "key.keyboard.r")
+        found["both_g"] = self.rejoin_unchecked()
+        return found
 
     def bind_g(self, frame):
         self.controls()
@@ -268,7 +321,7 @@ class Run:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("phases", nargs="+", choices=("world", "refusals", "flight", "search", "gears", "moved", "shared"))
+    parser.add_argument("phases", nargs="+", choices=("world", "refusals", "flight", "search", "gears", "moved", "kept", "shared"))
     parser.add_argument("--game-dir", required=True)
     parser.add_argument("--evidence", required=True)
     parser.add_argument("--key", default="key.keyboard.h")

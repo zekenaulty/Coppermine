@@ -80,12 +80,13 @@ public final class EquipmentClient {
             return;
         }
         var options=Minecraft.getInstance().options;
+        var g=InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_G);
         var h=InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_H);
-        if(ENGAGE.getKey().getValue()!=GLFW.GLFW_KEY_G || ENGAGE.getKeyModifier()!=KeyModifier.NONE)return;
+        if(!ENGAGE.getKey().equals(g) || ENGAGE.getKeyModifier()!=KeyModifier.NONE)return;
         boolean shared=false;
         for(var other:options.keyMappings)if(other!=ENGAGE){
-            if(other.getKey().equals(h))return;
-            shared|=other.getName().startsWith("key.curios.") && other.same(ENGAGE);
+            if(pressed(other,h))return;
+            shared|=other.getName().startsWith("key.curios.") && pressed(other,g);
         }
         if(!shared)return;
         ENGAGE.setKeyModifierAndCode(KeyModifier.NONE,h);
@@ -93,10 +94,19 @@ public final class EquipmentClient {
         event.getPlayer().displayClientMessage(Component.translatable("message.coppermine.harness_key_moved",
                 ENGAGE.getTranslatedKeyMessage()),false);
     }
+    /**
+     * Whether pressing this key with the engage key's modifier also presses the other mapping. KeyMapping.same is wider: it
+     * counts G against Ctrl+G, though the game presses only one of them.
+     */
+    private static boolean pressed(KeyMapping other,InputConstants.Key key){
+        return other.getKey().equals(key) && other.getKeyModifier()==ENGAGE.getKeyModifier()
+                && (other.getKeyConflictContext().conflicts(ENGAGE.getKeyConflictContext())
+                || ENGAGE.getKeyConflictContext().conflicts(other.getKeyConflictContext()));
+    }
     /** Another mapping on the engage key can open a screen over the rotor and its messages. Say so in chat, once a session. */
     private static void warnShared(Minecraft mc){
         if(warned)return;
-        for(var other:mc.options.keyMappings)if(other!=ENGAGE && !other.isUnbound() && other.same(ENGAGE)){
+        for(var other:mc.options.keyMappings)if(other!=ENGAGE && pressed(other,ENGAGE.getKey())){
             warned=true;
             mc.player.displayClientMessage(Component.translatable("message.coppermine.harness_key_shared",
                     ENGAGE.getTranslatedKeyMessage(),Component.translatable(other.getName())),false);
