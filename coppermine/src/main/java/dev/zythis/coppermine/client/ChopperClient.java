@@ -29,6 +29,7 @@ public final class ChopperClient {
     }
     @SubscribeEvent public static void input(ClientTickEvent.Post event){
         var mc=Minecraft.getInstance();
+        boolean shift=EquipmentClient.tapped(GOVERNOR);
         if (mc.player==null || !(mc.player.getVehicle() instanceof ClockworkChopper chopper)){
             vehicle=-1; lastKeys=-1; return;
         }
@@ -45,7 +46,7 @@ public final class ChopperClient {
             if (mc.options.keyRight.isDown()) keys|=ClockworkChopper.RIGHT;
             if (mc.options.keyJump.isDown()) keys|=ClockworkChopper.RISE;
             if (DESCEND.isDown()) keys|=ClockworkChopper.DESCEND;
-            if (GOVERNOR.isDown()) keys|=ClockworkChopper.SHIFT_GEAR;
+            if (shift || GOVERNOR.isDown()) keys|=ClockworkChopper.SHIFT_GEAR;
         }
         if (keys!=lastKeys || mc.player.tickCount%5==0){
             PacketDistributor.sendToServer(new ChopperContent.Controls(vehicle,(byte)keys));

@@ -23,7 +23,7 @@ Hold the item and use it on clear ground or still water. Allow a two-block-wide,
 | Shift speed | V cycles Survey, Cruise and Express |
 | Dismount | The usual dismount key, normally Left Shift |
 
-Change the two flight-specific bindings under **Options → Controls → Coppermine Flight**. Survey tops out at 4 blocks per second, Cruise at 8.6 and Express at 14.6 in level flight. Use Survey to approach a pier or to line up a cave entrance. When the hull reaches water it floats. Dismount on a landing surface. An empty airborne hull settles, and breaking it in Survival returns the Chopper item. A parked vehicle remembers its gear across world saves. A freshly placed one starts in Survey.
+Change the two flight-specific bindings in **Options → Controls → Key Binds** by searching for `chopper`. Survey tops out at 4 blocks per second, Cruise at 8.6 and Express at 14.6 in level flight. Use Survey to approach a pier or to line up a cave entrance. When the hull reaches water it floats. Dismount on a landing surface. An empty airborne hull settles, and breaking it in Survival returns the Chopper item. A parked vehicle remembers its gear across world saves. A freshly placed one starts in Survey.
 
 ![Third-person approach to an Ocean village and its landing pier](evidence/expeditions/chopper-over-ocean.webp)
 
