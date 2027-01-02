@@ -4,7 +4,7 @@ Directed server checks for [#781](https://github.com/zekenaulty/Coppermine/issue
 
 ## What these fixtures establish
 
-Start with main `c64c7fed` and this branch. [ConstructionProductionGameTests](../../../coppermine/src/testmod/java/dev/zythis/coppermine/ConstructionProductionGameTests.java) creates disposable powered stations in isolated test profiles. The tests supply the outstanding cell choices and a revocable check directly. They call the station again after delivery to represent another pass over the drawing. Worker selection, protected drawer stock, debits, work, output and delivery run on the game server.
+The initial station tests began on `c64c7fed`. The placement proof below uses released `9f12edaf` and this branch. [ConstructionProductionGameTests](../../../coppermine/src/testmod/java/dev/zythis/coppermine/ConstructionProductionGameTests.java) creates disposable powered stations in isolated test profiles. The tests supply the outstanding cell choices and a revocable check directly. They call the station again after delivery to represent another pass over the drawing. Worker selection, protected drawer stock, debits, work, output and delivery run on the game server.
 
 | Check | Staged | Observed |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Start with main `c64c7fed` and this branch. [ConstructionProductionGameTests](..
 
 Before the correction, **both fresh kits stalled**. The planner selected `create:cutting/andesite_alloy` because the Artisan could see the Mechanical Saw in the live drawer, even after it was set aside in the ingredient view. The updated quote protects the saw owed to the building and uses the available crafting recipe. These checks price and pay the whole drawing's shortages before any placements. A live Builder may install parts in a different order.
 
-The reload fixture disconnects the three creative motors and restores them three ticks after each read. Reloading just the block entities in place initially left all three at zero RPM with a valid assignment. The test also waits for actual heat because the hearth can still be cold when the shafts start turning. It checks saved state and renewed requests. A full world restart remains open.
+The reload fixture disconnects the three creative motors and restores them three ticks after each read. Reloading just the block entities in place initially left all three at zero RPM with a valid assignment. The test also waits for actual heat because the hearth can still be cold when the shafts start turning. It checks saved state and renewed requests. The fixed Builder restart is covered separately below.
 
 The two-lot Refinery check first failed because taking a kiln request discarded the rest of that drawing. The second Builder used its plank. The corrected request leaves the drawing available to the other Builder for the same bounded interval, subject to revalidation. The linked Sawmill check first showed both five missing and “Need 1”. The supplier now sees the remaining quantity for the part, or the missing ingredients of the contemplated recipe step.
 
@@ -43,21 +43,39 @@ bash gradlew --offline --no-daemon --project-cache-dir .gradle/copper-tests -Pco
   -PgameTests=construction_manufacturing,construction_golem,construction_supply781,threelivegolemsmakediamond,brassdemandkeepswashing,brickdemandreservesrawclay,cancelledandunpoweredorders,anorderfireswholestacks,stockorderfiresonly,differentsmeltsforoneorder,ingredientmatchinghandles,stationordersplitssheet,stationandpersonalpress,personalandstationpress,largequeuesurvivesreload,aningotordercannotfund,apersonalorderborrows,anautomaticalloytarget,plank_supply,press_supply,artisan_supply
 ```
 
-The Normal run passed 79 required tests. It included 24 manufacturing, 12 construction, seven construction supply, eight ingredient smelting, seven order or supply regressions, nine Artisan supply, five plank supply and seven press supply. Count the three-worker test once. It requests multiple successful attempts.
+The earlier station-only Normal run passed 79 required tests. It included 24 manufacturing, 12 construction, seven construction supply, eight ingredient smelting, seven order or supply regressions, nine Artisan supply, five plank supply and seven press supply. Count the three-worker test once. It requests multiple successful attempts.
 
 I repeated the 24 manufacturing checks alone with Easy, Expert and Extreme. All 24 passed on each. For those passes I started the stopped disposable GameTest world with a test-only `world/coppermine-industrial.json` containing `{"schema":1,"active":"easy","history":[]}`, substituting the selected profile ID each time. I checked the server's loaded profile in QuestBundles for each run, then restored the disposable Normal default. These runs compare the same cases under different recipe packs. They do not exhaust the different tier bills.
 
-## Placement handoff
+## From the assigned print to the receiver
 
-Use the validated workshop shortage after the mobile worker has returned. Match choices against both spendable items and incoming plain items. Keep an explicit finish, selected equipment, cover, drive and undecided Depot or Basin choice authoritative. Recheck the same assignment, installation, loaded cells and owner access at the point a partner or kiln can spend. A request may expire without payment. Once paid, the worker or kiln owns the product until delivery.
+[BuilderManufacturingGameTests](../../../coppermine/src/testmod/java/dev/zythis/coppermine/BuilderManufacturingGameTests.java) starts with an earned Sawmill print or a staged Tier IV shell. The level lot, owner learning, motors, station, supplies, mobile battery and rotor are fixtures. The IV control commissions its initial routes, confirms Logs → Planks at the plaque and sends one oak log through both cuts. Its six planks stay in the rear barrel throughout the upgrade.
 
-For each station and movement mode, keep the complete-kit control and run these shortages separately.
+Each case uses paper once through the block interaction in reach, with no hand placements or manual production orders. The server operates the Artisan, charges, installs every missing fitting and issues the plan. The test sets the required drive speeds and checks each outstanding paste via the commissioning handlers. The new mill needs the job preview and confirmation through a reachable plaque. The upgrade retains its job and routes. The last input is one oak log. The first column of ticks ends after construction, the second when all the new boards have arrived. Times below are one Normal run at [cffcd19f](https://github.com/zekenaulty/Coppermine/commit/cffcd19fb78cceaac64b52552611399956c490a8), in server ticks from paper use. Mobile travel varies.
 
-* For a fresh Sawmill V, remove the two cogwheels and two installed shafts from the starting kit. Supply the inputs for one shaft batch and two cogwheels in addition to every part still due. Account for eight shafts made, two installed and two used in cogwheels, leaving four. Track the returned bucket separately.
-* For a working IV, withhold all five dark oak planks and supply two logs. Check the original fixtures in place and account for the three spare planks after installation. On the powered Refinery also try replacing the glass with sand.
+| Start | Worker | Station | Built | Delivered | Dials | Pastes | Rear planks |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| V | Fixed | Table | 1,798 | 1,956 | 2 | 10 | 0 → 6 |
+| V | Fixed | Refinery | 1,798 | 1,952 | 2 | 10 | 0 → 6 |
+| V | Mobile | Table | 11,796 | 11,960 | 2 | 10 | 0 → 6 |
+| V | Mobile | Refinery | 11,960 | 12,114 | 2 | 10 | 0 → 6 |
+| IV → V | Fixed | Table | 128 | 300 | 1 | 0 | 6 → 12 |
+| IV → V | Fixed | Refinery | 164 | 320 | 1 | 0 | 6 → 12 |
+| IV → V | Mobile | Table | 1,730 | 1,880 | 1 | 0 | 6 → 12 |
+| IV → V | Mobile | Refinery | 1,744 | 1,900 | 1 | 0 | 6 → 12 |
 
-Use one assignment and no calls from the test to the manufacturing method. Log orders, manual and automatic placements, commissioning steps, paid stock, work time and outputs independently. Verify the first log's receiver before checking a second log after restart. These are planned checks.
+* **Fresh.** The print lists 177 units. Withhold two shafts and two cogwheels. Supply two Andesite Alloy and two extra oak planks. One shaft batch yields eight. Two cogwheel batches use two of those shafts and both planks. Two shafts go into the building. Four shafts and the empty water bucket remain. In separate runs with the cogwheels supplied, one alloy and a spare or fitted Mechanical Saw let the same Builder cut the shafts in one batch. It retains its tool and installs the saw on the drawing.
+* **Upgrade.** 166 positions already matched. Eleven additions, zero hand placements. Withhold five dark oak planks. Two logs make eight in two batches. Three planks remain. At the Refinery, withhold the glass too. Firing one of twelve sand leaves eleven.
+* **Receiver.** Each case checks both the exact rear count and the total including the two drawers. The input barrel ends empty. This exercises local collection, separate from the optional building surplus job.
 
-## Still to verify
+## Disposable Survival check
 
-An actual anchored job must identify the shortage and resume after each delivery on its own. These counts do not measure a player assigning through the controls, elapsed construction time, hand placements, mobile travel, commissioning actions, finished fittings or a log reaching the correct receiver. Full builds on each profile and coverage of other families, upgrades and refits remain separate obligations.
+[Client pin a1d5bfd8](https://github.com/zekenaulty/Coppermine/commit/a1d5bfd85234af0b232f8db258df5f2fb986c3d1) before the additional cutting cases. A temporary test harness staged the earned print, anchor, supplies and powered Project Table on a clear south-facing lot. The Artisan was fixed at 64 RPM. Movement between viewpoints, external footing, the motor interruption and the one log were directed setup. The client used the ordinary controls for assignment, commissioning and choosing the job. No fixture installed any part on the target lot.
+
+[Paper assignment](assigned.png) → [restart](reopened.png) → [ten pastes filed](filed2.png) → [plaque job](next.png) → [confirmation](confirm.png). [Server readings](readings.txt) include the assignment ID, payment, completed batches and receiver contents.
+
+The test removed drive power at the first paid shaft. Save and Quit, close the process, then reopen the same disposable world. The same assignment and debit survived. Restoring the motor finished three batches. Set both rear drives to 64 RPM. After confirming Logs → Planks, the street barrel at 3,80,4 received one oak log. The first check still showed an empty exit. The next found six planks at 3,80,9 and neither drawer held boards. A later camera move off the supported floor killed the disposable player after the readings. No collection or independent discovery claim.
+
+## Limits
+
+The lower shell and earned designs are staged. These checks do not measure the cost or time to unlock them. The full restart covers the fixed Table and a paid shaft. The other persistence cases use saved block entities. Separate checks remain for the rest of the stage and refit matrix, combined drive selection and independent player discovery.

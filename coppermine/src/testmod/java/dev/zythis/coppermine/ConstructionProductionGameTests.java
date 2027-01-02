@@ -696,7 +696,8 @@ public final class ConstructionProductionGameTests {
             }).thenWaitUntil(() -> h.assertTrue(table.countItem(DARK_OAK_PLANKS) == 4, builder.status()))
             .thenExecute(() -> {
                 var shortage = ConstructionMaterials.manufacture(owner, builder, table, drawing);
-                h.assertTrue(!builder.dispatchPaid() && shortage.startsWith("1 × ") && table.countItem(OAK_PLANKS) == 5, shortage);
+                h.assertTrue(!builder.dispatchPaid() && shortage.startsWith("1 more Dark Oak Planks → drawer")
+                    && shortage.contains("Supply 1 × Dark Oak Log") && table.countItem(OAK_PLANKS) == 5, shortage);
                 put(table, "minecraft:dark_oak_log", 1);
                 var next = ConstructionMaterials.manufacture(owner, builder, table, drawing);
                 h.assertTrue(builder.pendingUnits(new ItemStack(DARK_OAK_PLANKS)) == 4, next);
