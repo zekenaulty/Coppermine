@@ -32,7 +32,7 @@ The new slaying record does not spend vanilla experience, skill-tree practice, a
 
 These are cumulative totals. After the third creeper kill, the next rank needs three more creepers, bringing the total to six. Each rank needs one more kill than the previous rank did. The bonus reaches its cap at rank ten; subsequent kills remain in the pistol's history.
 
-The bonus multiplies the shot's damage alongside the existing skill bonuses, before normal defenses finish processing the hit. A 12-damage shot with rank-two creeper slaying contributes 12.48 damage before other applicable bonuses and defenses. Creeper mastery gives no bonus against a skeleton.
+The bonus multiplies the shot's damage alongside the existing skill bonuses, before normal defenses finish processing the hit. A shot that deals 12 damage with rank-two creeper slaying contributes 12.48 damage before other applicable bonuses and defenses. Creeper mastery gives no bonus against a skeleton.
 
 The starting curve is a playtesting choice. Native tests establish the thresholds and cap; they do not establish how the curve feels over an entire Survival journey.
 
@@ -74,6 +74,6 @@ For bounded item/network state, records retain at most 256 registered mob types 
 
 ## Targeting boundaries
 
-This progression change preserves the existing projectile and native mob targeting rules. It adds no headshot system, random ranged criticals, Enderman teleport bypass or multipart-boss collision changes. A mob must be hit and killed through the pistol's existing valid damage path before it can teach the pistol.
+This progression change preserves the existing projectile and native mob targeting rules. It adds no headshot system, random ranged criticals, Enderman teleport bypass or multipart-boss collision changes (#998 later let shots reach a dragon's parts). A mob must be hit and killed through the pistol's existing valid damage path before it can teach the pistol.
 
 See the [verification receipt](evidence/pistol-slaying/README.md) for the exact tested source, native cases, client observations and remaining limits.

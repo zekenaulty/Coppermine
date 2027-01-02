@@ -275,6 +275,12 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item.getItem()),(long)item.getCount(),Long::sum);
         table.rememberPaidOutput(workerId(),amounts,dispatchPaid()?stationJob:null);
     }
+    /** Keep the original row, issuer and version until the paid batch reaches the drawer. */
+    final void beginConstructionCharge(GolemWorkstation station, WorkshopCoordinator.Job order) {
+        stationJob = order;
+        beginStockCharge(station, true);
+    }
+
     protected final void beginStockCharge(GolemWorkstation station){
         beginStockCharge(station, false);
     }

@@ -347,7 +347,7 @@ public class FlintlockPistol extends Item {
         // A reload in progress for the old round starts again for the new one.
         if (loadingSince(stack) >= 0 || dry(stack)) action(stack, data -> { data.remove("LoadingSince"); data.remove("Dry"); });
         player.displayClientMessage(next.laser()
-            ? Component.translatable("message.coppermine.flintlock.selected_beam", PistolProgression.charge(stack) / PistolProgression.BEAM_COST)
+            ? Component.translatable(ClockworkShotgun.is(stack) ? "message.coppermine.flintlock.selected_rays" : "message.coppermine.flintlock.selected_beam", PistolProgression.charge(stack) / PistolProgression.BEAM_COST)
             : Component.translatable("message.coppermine.flintlock.selected", next.label(), count(player, next)), true);
         player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.UI_BUTTON_CLICK.value(),
             SoundSource.PLAYERS, .25f, 1.6f);

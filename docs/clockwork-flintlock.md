@@ -43,9 +43,9 @@ when a completed load is released. Loading progress is temporary, but a seated
 round is saved on the pistol itself. Changing slots, storing, repairing or
 upgrading a loaded pistol does not require another payment for that round.
 
-The starting pistol deals **12 damage, or six hearts, before defenses** and
-takes **50 game ticks, or 2.5 seconds at 20 ticks per second**, to load. Its
-projectile travels through the world and can hit blocks. Armor, shields and
+The starting pistol deals **12 damage** and its round adds to that: 15, or seven
+and a half hearts, with an iron round and before defenses. It takes **35 game ticks, or 1.75 seconds at 20 ticks per second**, to load. Its
+projectile travels up to 96 blocks through the world and can hit blocks. Armor, shields and
 normal player damage permissions still matter; the number is not a promise of
 health removed from every target. Fired ammunition is not recovered as a
 pickup.
@@ -99,7 +99,18 @@ practice. In ordinary successful-hit terms, rank two takes 16 hits, rank four
 takes 64, rank six takes 144, and rank ten takes 400. These are cumulative
 counts, not extra hits after each previous milestone.
 
-Each rank adds 0.2 damage, twelve durability and one tick of reload improvement.
+Each rank adds 0.2 damage, twelve durability and a slightly faster load. Loading
+time, before Haste, falls evenly from a fresh gun to one with everything:
+
+| Build | Pistol | Shotgun |
+| --- | ---: | ---: |
+| Fresh | 35 ticks | 50 ticks |
+| Rank 5, tier 1 core | 30 | 42 |
+| Rank 10, tier 2 core | 24 | 34 |
+| Rank 10, tier 3 core and Clockwork Action | 17 | 24 |
+| The same with five levels of Haste | 10 | 14 |
+
+An Auto-Loader takes the same time per round as loading by hand.
 The pistol starts with one fitting slot and earns another every three ranks.
 Each new core tier adds another slot. Rank 9 with a netherite core has room
 for all seven fittings.
@@ -127,7 +138,9 @@ four marks. Rank `r` requires `32 × r²` total marks. The ten-rank progression
 begins at eight successful hits for rank one and reaches rank ten at 800.
 Each rank adds one percent ranged damage against nonallied hostile creatures,
 up to ten percent, before ordinary defenses. It does not shorten loading or
-alter ammunition costs. Other targets retain their ordinary damage behavior.
+alter ammunition costs. Each rank also lets you move faster while loading a
+pistol or shotgun by hand: 20% of walking speed at rank zero, 40% at rank five
+and 60% at rank ten. Other targets retain their ordinary damage behavior.
 
 The damage bonus is tied to the eligible shooter and weapon at launch.
 Switching weapons or gaining a rank while a projectile is in flight does not
@@ -141,8 +154,9 @@ it. Crossbow fireworks and tridents are outside this skill's current weapon
 set. The skill neither grants nor spends currency XP.
 
 The two kinds of progress therefore complement one another. A rank-ten,
-barrel-fitted copper pistol with no other upgrades has sixteen intrinsic damage. A player with rank-ten
-Marksmanship applies a ten-percent bonus for **17.6 damage before defenses**.
+barrel-fitted copper pistol with no other upgrades has sixteen intrinsic damage, or 19 with an
+iron round. A player with rank-ten Marksmanship applies a ten-percent bonus for
+**20.9 damage before defenses**.
 An experienced bow user brings that same percentage bonus against hostiles to
 a newly crafted pistol while the new pistol begins its own equipment practice.
 
@@ -200,18 +214,72 @@ Table. All later fittings require the Toolmaking Module.
 | --- | ---: | --- |
 | Reinforced Barrel | 2 | +2 damage and +180 durability |
 | Field Repair Kit | 2 | Repairs wear from carried core materials |
-| Clockwork Action | 4 | Reduces the base reload by eight ticks |
+| Clockwork Action | 4 | Loads about 4 ticks faster, or 6 on a shotgun, before Haste |
 | Auto-Loader | 5 | Loads while held or carried |
 | Precision Sight | 6 | Reduces spread by 40% |
 | Solar Focus | 6 | Requires a diamond or netherite core. Unlocks Solar Beams |
 | Clockwork Magazine | 7 | Holds up to three rounds in loading order |
 
-The Clockwork Magazine and Solar Focus are pistol-only; the shotgun takes a
-Double Barrel instead. With a **Clockwork Magazine**, sneak and hold use to top up. An Auto-Loader
+The Clockwork Magazine is pistol-only; the shotgun takes a Double Barrel
+instead, and fires a Solar Focus as [six rays a barrel](clockwork-shotgun.md#solar-rays). With a **Clockwork Magazine**, sneak and hold use to top up. An Auto-Loader
 can fill it automatically. **Solar Focus** stores 400 kJ. The glowstone core
 provides 1 kW and open daylight adds 4 kW. Sneak and use a thermal cell or
 Solar Hearth to transfer stored heat. Shift and the mouse wheel select a
-Solar Beam for 20 kJ, or switch back to cartridges.
+Solar Beam for 20 kJ, or switch back to cartridges. A beam reaches 144 blocks.
+
+### Charge a Solar Focus from your belt
+
+A **Solar Coupler** fills the Solar Focus in any pistol or shotgun you carry from
+the Solar Hearth in a worn Advanced Refinery. It works anywhere, including the
+End. Craft it from a Glowstone Core, two brass sheets, an Electron Tube and an
+Insulated Thermal Cell. Fit it to a belt that already has its refinery, in
+Equipment at a table with the Toolmaking Module. There is nothing to switch on.
+
+It takes only the heat the Hearth makes beyond its kiln's needs, never stored
+heat. While a Focus is filling, that spare heat doesn't reach the Hearth's own
+store. All your guns share the allowance, held gun first.
+
+| Source, from empty | Rate | One pistol shot or shotgun barrel | Both barrels |
+| --- | ---: | ---: | ---: |
+| Glowstone core alone | 1 kW | 20 s | 40 s |
+| With a Coupler and a plain Solar Hearth, uncapped | 1 kW | 20 s | 40 s |
+| With a Coupler and a Concentrated Solar Hearth | 17 kW | 1.25 s | 2.5 s |
+| With a Coupler and a Radiant or Master Solar Hearth | 21 kW | 1 s | 2 s |
+
+These times cover charging only; loading takes its usual time on top. A plain
+Hearth needs all its heat unless you cap it at Kindled, when it spares 1 kW.
+
+The Coupler works whether the refinery is running or stopped, because the Hearth
+makes heat either way. It stops when the Hearth comes out or you take the belt
+off. A second belt in your offhand adds nothing, and never charges guns by
+itself. Every other way to charge still works.
+
+### Rounds
+
+Every round adds its own damage to the gun's.
+
+| Round | Damage added | Core tier |
+| --- | ---: | ---: |
+| Copper | +2 | 0 |
+| Iron, and every special round | +3 | 0 |
+| Bronze | +4 | 1 |
+| Steel, Solar Beam | +5 | 1 for steel, 2 for the beam |
+| Diamond | +7 | 2 |
+| Netherite | +9 | 3 |
+
+A Blast round adds its damage to both a direct hit and the burst. There is no
+limit on what one hit can deal. Armor, a boss's own rules and invulnerability
+still apply.
+
+### Bosses with several parts
+
+A shot hits the part of an Ender Dragon it reaches. The head takes full damage
+and any other part takes a quarter, plus up to one point. The dragon's head sits
+inside the larger box of its neck, so a shot whose line crosses the head there
+counts as a head hit. A Piercing round counts the whole dragon as one target.
+
+Shots also break End Crystals, which explode as they do for an arrow. Stand
+clear. Killing the dragon counts toward the gun's slaying record and Combat.
 
 ### Treatments
 

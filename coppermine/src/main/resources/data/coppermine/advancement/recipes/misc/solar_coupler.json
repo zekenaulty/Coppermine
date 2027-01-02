@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"focus":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"coppermine:flintlock_solar_focus"}]}}},"rewards":{"recipes":["coppermine:solar_coupler"]}}

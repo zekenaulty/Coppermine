@@ -109,7 +109,7 @@ final class BeltWorkshop {
     }
     static boolean fitting(ItemStack item){
         var module=StationModule.of(item);
-        return item.is(BeltContent.CHARGER.get())||item.is(BeltContent.RECLAMATION.get())||item.is(FoldstoneContent.FITTING.get())||donor(item)
+        return item.is(BeltContent.CHARGER.get())||item.is(BeltContent.COUPLER.get())||item.is(BeltContent.RECLAMATION.get())||item.is(FoldstoneContent.FITTING.get())||donor(item)
                 ||ProjectTableEntity.drawerUnits(item)>0||item.getItem() instanceof StorageMatrixItem
                 ||item.is(BeltContent.MAGNET.get())||item.is(BeltContent.FOCUSED.get())||item.is(BeltContent.RESONANT.get())
                 ||module==StationModule.TOOLMAKING||module==StationModule.MECHANICAL_CRAFTING||module==StationModule.SURVEY_RECEIVER||module==StationModule.COORDINATOR
@@ -121,7 +121,7 @@ final class BeltWorkshop {
     }
     static boolean requiresModule(ItemStack item){
         var module=StationModule.of(item);
-        return RefineryUpgrade.isRefinery(item)||item.getItem() instanceof CogCoreItem||RefineryHearth.accepts(item)
+        return RefineryUpgrade.isRefinery(item)||item.is(BeltContent.COUPLER.get())||item.getItem() instanceof CogCoreItem||RefineryHearth.accepts(item)
                 ||RefineryEngines.tier(item)>=0||module==StationModule.MECHANICAL_CRAFTING
                 ||com.simibubi.create.AllBlocks.FLUID_TANK.isIn(item)
                 ||item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem())||RefineryMesh.of(item)!=RefineryMesh.NONE;
@@ -160,6 +160,8 @@ final class BeltWorkshop {
     static String refusal(ItemStack belt,ItemStack item,ServerPlayer player){
         if(RefineryHallJob.packed(item))return RefineryHallJob.PLACE_FIRST;
         if(item.is(BeltContent.CHARGER.get()))return BeltCharger.installed(belt)?"This belt already has a charger.":"Fit a plain Belt Charger.";
+        if(item.is(BeltContent.COUPLER.get()))return SolarCoupler.installed(belt)?"This belt already has a Solar Coupler."
+                :"Fit an Advanced Refinery to your belt first.";
         var data=BeltContent.read(belt);var name=item.getHoverName().getString();
         if(item.is(FoldstoneContent.FITTING.get())&&hasSocket(data))return "This Work Belt already has a permanent workshop socket.";
         if(donor(item)&&!hasSocket(data))return "Fit a Stabilized Foldstone Fitting first. Rinse four cobblestone through a mesh in flowing water.";
@@ -227,7 +229,7 @@ final class BeltWorkshop {
     }
     private int fitPart(ItemStack item){
         if(item.is(BeltContent.CHARGER.get()))return BeltCharger.install(belt,item)?1:0;
-        if(item.is(BeltContent.MAGNET.get())||item.is(BeltContent.FOCUSED.get())||item.is(BeltContent.RESONANT.get()))
+        if(item.is(BeltContent.COUPLER.get())||item.is(BeltContent.MAGNET.get())||item.is(BeltContent.FOCUSED.get())||item.is(BeltContent.RESONANT.get()))
             return BeltContent.install(belt,item)==null?0:1;
         if(item.is(ProjectTableContent.ITEM.get())){
             if(table!=null)return 0;
@@ -332,12 +334,15 @@ final class BeltWorkshop {
         var belt=BeltContent.equipped(player);
         var sessions=LIVE.get(player.getUUID());
         if(sessions!=null)sessions.values().removeIf(work->!work.accessible(player));
-        if(belt.isEmpty()||!hasTable(BeltContent.read(belt)))return;
+        var data=BeltContent.read(belt);
+        if(belt.isEmpty()||!hasTable(data))return;
         var work=live(player,belt);
         if(work.refinery==null)return;
         work.loading=true;work.dirty=false;
         var refinery=work.refinery;
-        refinery.hearth.portableTick(0);
+        // A belt held offhand runs its workshop when none is worn, but only a worn belt charges guns.
+        boolean couples=data.getBoolean(SolarCoupler.KEY)&&belt!=player.getOffhandItem();
+        refinery.hearth.portableTick(0,couples?spare->SolarCoupler.feed(player,spare):null);
         int rpm=0;
         if(work.running&&!HubContent.isHub(player.level())&&refinery.portableNeedsDrive()&&refinery.engines.enabled()){
             float impact=refinery.beltImpact();
