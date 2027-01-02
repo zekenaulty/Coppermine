@@ -19,9 +19,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** A choice belongs to one drawing. Keep never gives a worker authority to remove a block. */
-record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, boolean direct) {
+record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, List<Line> wheels, boolean direct) {
     static final String KEY = "DriveFits";
-    static final WorkshopDriveChoices NONE = new WorkshopDriveChoices(List.of(), List.of(), false);
+    static final WorkshopDriveChoices NONE = new WorkshopDriveChoices(List.of(), List.of(), List.of(), false);
 
     enum Preset {
         CRUISE("C", WaterMillTier.ADVANCED_COMPACT, 64),
@@ -176,7 +176,7 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, boolean direct) {
     }
 
     /** The client chooses only codes from these rows. Counts, coordinates and settings never come from it. */
-    record Quote(WorkshopDriveChoices selection, String codes, ListTag lines, List<String> prior) {
+    record Quote(WorkshopDriveChoices selection, String codes, ListTag lines, List<String> prior, String summary) {
         boolean canOrder(ServerLevel level, WorkshopLot lot, WorkshopPlan base, boolean refit) {
             // A refit is only a change of drive on a standing hall. It cannot buy a second tier
             // or authorize construction at an unrelated hole in the building.
@@ -186,6 +186,7 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, boolean direct) {
         void describe(CompoundTag data) {
             data.put("Drives", lines);
             data.putString("DriveCodes", codes);
+            data.putString("SelectedDrives", summary);
         }
     }
 
@@ -194,9 +195,11 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, boolean direct) {
         if (lines.isEmpty() || !requested.isEmpty() && requested.length() != lines.size()) return null;
         var fits = new ArrayList<Fit>();
         var kept = new ArrayList<Line>();
+        var wheels = new ArrayList<Line>();
         var rows = new ListTag();
         var before = new ArrayList<String>();
         var codes = new StringBuilder();
+        var summary = new java.util.StringJoiner(" · ");
         for (var line : lines) {
             var pos = lot == null ? null : line.at(lot, line.hub);
             if (pos != null && (!level.hasChunkAt(pos) || !level.hasChunkAt(line.at(lot, line.consumer)))) return null;
@@ -218,7 +221,7 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, boolean direct) {
             row.putString("Limit", line.limit);
             var options = new ListTag();
             if (!stock || line.wheel()) {
-                if (!stock && code.equals("K")) kept.add(line);
+                if (code.equals("K")) (stock ? wheels : kept).add(line);
                 String part = stock ? "1 × Water Wheel" : "Keep installed · free";
                 var keep = new CompoundTag();
                 keep.putString("Code", "K");
@@ -258,15 +261,18 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, boolean direct) {
                     + "Sealed. Preset before coupling. Axle " + axis + ".");
                 options.add(option);
             }
-            if (options.stream().noneMatch(v -> ((CompoundTag) v).getString("Code").equals(code))) return null;
+            var selected = options.stream().map(CompoundTag.class::cast)
+                .filter(o -> o.getString("Code").equals(code)).findFirst().orElse(null);
+            if (selected == null) return null;
+            summary.add(line.name + " " + selected.getString("Label"));
             if (options.size() == 1 && code.equals("K"))
                 row.putString("Limit", "Shared, geared or stronger drive. Keep it or restore the stock train before changing it.");
             row.put("Options", options);
             codes.append(code);
             rows.add(row);
         }
-        return new Quote(new WorkshopDriveChoices(List.copyOf(fits), List.copyOf(kept), lot == null),
-            codes.toString(), rows, List.copyOf(before));
+        return new Quote(new WorkshopDriveChoices(List.copyOf(fits), List.copyOf(kept), List.copyOf(wheels), lot == null),
+            codes.toString(), rows, List.copyOf(before), summary.toString());
     }
 
     Fit at(WorkshopLot lot, BlockPos pos) {
@@ -301,7 +307,7 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, boolean direct) {
         var remaining = fits.stream().filter(f -> !f.equals(choice.fit)).toList();
         var preserved = new ArrayList<>(kept);
         preserved.add(choice.fit.line);
-        return new WorkshopDriveChoices(remaining, List.copyOf(preserved), direct);
+        return new WorkshopDriveChoices(remaining, List.copyOf(preserved), wheels, direct);
     }
 
     // Only call for an unmet cell. Keep still accepts any compatible working setup supplied by hand.
@@ -316,7 +322,7 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, boolean direct) {
     }
 
     WorkshopPlan apply(WorkshopPlan base) {
-        if (fits.isEmpty() && kept.isEmpty()) return base;
+        if (fits.isEmpty() && kept.isEmpty() && wheels.isEmpty()) return base;
         var cells = new ArrayList<>(base.plan().cells());
         for (var fit : fits) {
             cells.replaceAll(c -> c.offset().equals(fit.line.hub) ? fit.cell() : c);
@@ -345,7 +351,7 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, boolean direct) {
     }
 
     void save(CompoundTag tag) {
-        if (fits.isEmpty() && kept.isEmpty()) {
+        if (fits.isEmpty() && kept.isEmpty() && wheels.isEmpty()) {
             tag.remove(KEY);
             return;
         }
@@ -363,6 +369,14 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, boolean direct) {
             entry.putString("Preset", "K");
             entries.add(entry);
         }
+        // An explicit new wheel owes a part and a water source. An absent front entry must
+        // never turn an ordered sealed motor into this cheaper, different drawing.
+        for (var line : wheels) {
+            var entry = new CompoundTag();
+            entry.putLong("Hub", line.hub.asLong());
+            entry.putString("Preset", "W");
+            entries.add(entry);
+        }
         tag.put(KEY, entries);
     }
 
@@ -370,15 +384,20 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, boolean direct) {
         if (!tag.contains(KEY)) return NONE;
         var entries = tag.getList(KEY, Tag.TAG_COMPOUND);
         var lines = lines(base);
-        if (entries.isEmpty() || entries.size() > lines.size() || tag.contains(WorkshopDesign.KEY)) return null;
+        if (entries.isEmpty() || entries.size() != lines.size() || tag.contains(WorkshopDesign.KEY)) return null;
         var fits = new ArrayList<Fit>();
         var kept = new ArrayList<Line>();
+        var wheels = new ArrayList<Line>();
         for (int i = 0; i < entries.size(); i++) {
             var entry = entries.getCompound(i);
             var line = lines.stream().filter(l -> l.hub.asLong() == entry.getLong("Hub")).findFirst().orElse(null);
-            if (!entry.contains("Hub", Tag.TAG_LONG) || line == null || kept.contains(line)
+            if (!entry.contains("Hub", Tag.TAG_LONG) || line == null || kept.contains(line) || wheels.contains(line)
                     || fits.stream().anyMatch(f -> f.line == line)) return null;
-            if (!direct && entry.getString("Preset").equals("K")) {
+            if (line.wheel() && entry.getString("Preset").equals("W") && !entry.contains("Before")) {
+                wheels.add(line);
+                continue;
+            }
+            if (!direct && entry.getString("Preset").equals("K") && !entry.contains("Before")) {
                 kept.add(line);
                 continue;
             }
@@ -387,10 +406,6 @@ record WorkshopDriveChoices(List<Fit> fits, List<Line> kept, boolean direct) {
             if (preset == null || direct && !entry.getString("Before").isEmpty()) return null;
             fits.add(new Fit(line, preset, entry.getString("Before")));
         }
-        // A sealed print always draws a specific motor for each new rear line. A damaged
-        // row cannot quietly fall back to the stock unfitted axle after the player paid.
-        if (direct && lines.stream().anyMatch(l -> !l.wheel() && fits.stream().noneMatch(f -> f.line.equals(l))))
-            return null;
-        return new WorkshopDriveChoices(List.copyOf(fits), List.copyOf(kept), direct);
+        return new WorkshopDriveChoices(List.copyOf(fits), List.copyOf(kept), List.copyOf(wheels), direct);
     }
 }

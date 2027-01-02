@@ -288,8 +288,8 @@ public final class BuildingSession {
         if (tag.hasUUID("Estimate")) {
             String problem = tag.getBoolean("Refit") ? WorkshopPlan.of(site.family(), stage, branch, lot.floorMill()).issue(level, lot) : "";
             tag.putString("Status", !problem.isEmpty() ? "Restore the hall before refitting. " + problem
-                : tag.getBoolean("Refit") ? "Choose Drives to refit the hall. Keep leaves each working line alone."
-                : "Review Drives before starting. Keep costs nothing. The bill credits installed parts.");
+                : tag.getString("SelectedDrives") + (tag.getBoolean("Refit")
+                    ? ". Choose Drives to refit this hall." : ". Review Drives. Keep is free."));
             for (var fit : plan.drives().fits()) steps.add(StringTag.valueOf(fit.guide(lot)));
         }
         tag.put("Steps", steps);

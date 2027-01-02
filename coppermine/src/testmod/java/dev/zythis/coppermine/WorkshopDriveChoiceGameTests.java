@@ -7,12 +7,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import java.util.Comparator;
 import java.util.List;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -73,6 +75,13 @@ public final class WorkshopDriveChoiceGameTests {
         }
         h.assertTrue(WorkshopDriveChoices.quote(level, null, base, "CCF") == null
             && WorkshopDriveChoices.quote(level, null, base, "CC") == null, "overload or missing line accepted");
+        var noFront = saved.copy();
+        noFront.getList(WorkshopDriveChoices.KEY, Tag.TAG_COMPOUND).remove(0);
+        h.assertTrue(WorkshopDriveChoices.read(base, noFront, true) == null, "lost front changed the order to a wheel");
+        var stock = new CompoundTag();
+        var wheel = WorkshopDriveChoices.quote(level, null, base, "KCC");
+        wheel.selection().save(stock);
+        h.assertTrue(wheel.selection().equals(WorkshopDriveChoices.read(base, stock, true)), "stock wheel rejected");
         var entries = saved.getList(WorkshopDriveChoices.KEY, Tag.TAG_COMPOUND);
         entries.remove(2);
         h.assertTrue(WorkshopDriveChoices.read(base, saved, true) == null, "damaged print substituted stock drive");
@@ -414,7 +423,11 @@ public final class WorkshopDriveChoiceGameTests {
             var issue = WorkshopTrial.check(s.level, s.lot, WorkshopPlan.of(s.family, 4, s.route), false);
             h.assertTrue(issue.isEmpty(), issue);
         }).thenExecute(() -> {
-            var request = startRequest(estimate(s, "CKH"));
+            var quote = estimate(s, "CKH");
+            s.drawn = WorkshopDriveChoices.quote(s.level, s.lot, s.plan, "CKH").selection().apply(s.plan).oriented(s.lot);
+            s.survey();
+            sameSiteBill(s, quote);
+            var request = startRequest(quote);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             BuildingSession.act(p, request);
             h.assertTrue(VillageProjects.upgrade(ledger, s.id).isEmpty(), "lost entrance authority");
@@ -488,5 +501,98 @@ public final class WorkshopDriveChoiceGameTests {
                 && wheel == yard.level.getBlockEntity(yard.lot.local(5, 2, 2))
                 && rear.countItem(Items.DIAMOND) == 2, "refit changed the shop, job or stock");
         }).thenSucceed();
+    }
+
+    // Compare the material list shown to the player with an independent count of the actual
+    // cells the Builder would have to fill. Water and shaped gears use the paid item name.
+    private static void sameBill(WorkshopBuilderGameTests.Site s, List<String> materials) {
+        var price = s.bill.entrySet().stream().map(e -> e.getValue() + " × "
+            + e.getKey().getDefaultInstance().getHoverName().getString()).sorted().toList();
+        var shown = materials.stream().map(m -> m.replace("Water bucket", "Water Bucket")
+            .replace("Vertical gearbox", "Vertical Gearbox")).sorted().toList();
+        s.h.assertTrue(price.equals(shown), "displayed " + shown + " needed " + price);
+    }
+
+    private static void sameSiteBill(WorkshopBuilderGameTests.Site s, CompoundTag view) {
+        var items = new java.util.TreeMap<String, Integer>();
+        for (var entry : view.getList("Cells", Tag.TAG_COMPOUND)) {
+            var row = (CompoundTag) entry;
+            var item = row.getString("Item");
+            if (!row.getString("State").equals("keep") && !item.isBlank()) items.merge(item, 1, Integer::sum);
+        }
+        sameBill(s, items.entrySet().stream().map(e -> e.getValue() + " × " + e.getKey()).toList());
+    }
+
+    private static CompoundTag printRow(ServerPlayer player, String key, String suffix) {
+        return SchematicShelf.catalog(player, key + suffix).getList("Rows", Tag.TAG_COMPOUND).stream()
+            .map(CompoundTag.class::cast).filter(c -> c.getString("Key").equals(key)).findFirst().orElseThrow();
+    }
+
+    private static void print(WorkshopBuilderGameTests.Site s, String codes) {
+        var h = s.h;
+        var p = s.player;
+        var earned = WorkshopLot.of(s.family, s.lot.ground().above(60), s.lot.forward());
+        var project = new CompoundTag();
+        var id = UUID.randomUUID();
+        Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", id);
+        earned.record(p, s.family, project, "");
+        var record = VillageCommissions.Villages.in(s.level).workshop(id);
+        record.putInt("Stage", 5);
+        record.putString("Branch", "timber");
+        Blueprints.learn(p, s.family.name(), s.family.title);
+        var desk = s.lot.local(4, 1, -1);
+        s.level.setBlockAndUpdate(desk, SurveyContent.TABLE.get().defaultBlockState());
+        p.setPos(Vec3.atBottomCenterOf(s.lot.local(2, 1, -1)));
+        p.getInventory().add(new ItemStack(Items.PAPER));
+        p.getInventory().add(new ItemStack(Items.INK_SAC));
+        var key = new WorkshopPrint(s.family, 5, "timber").key();
+        var standard = printRow(p, key, "");
+        h.assertTrue(standard.getString("DriveCodes").equals("KCC"), "wrong initial order " + standard.getString("Lock"));
+        var parts = standard.getList("Materials", Tag.TAG_STRING).stream().map(Tag::getAsString).toList();
+        h.assertTrue(parts.contains("1 × Water bucket") && parts.contains("1 × Water Wheel")
+            && parts.stream().mapToInt(m -> Integer.parseInt(m.split(" × ")[0])).sum() == 177, "wrong stock bill " + parts);
+        var selected = printRow(p, key, "~" + codes);
+        var materials = selected.getList("Materials", Tag.TAG_STRING).stream().map(Tag::getAsString).toList();
+        h.assertTrue(selected.getString("DriveCodes").equals(codes)
+            && materials.contains((codes.equals("CCC") ? 3 : 2) + " × " + WaterMillContent.ADVANCED_COMPACT.get().getName().getString())
+            && materials.contains("1 × " + WaterMillContent.ADVANCED_HEAVY.get().getName().getString()) == codes.equals("CFH")
+            && materials.stream().noneMatch(m -> m.endsWith(" × " + AllBlocks.WATER_WHEEL.get().getName().getString())),
+            "wrong full bill " + materials);
+        h.assertTrue(printRow(p, key, "").equals(standard), "preview altered future orders");
+        var bad = SchematicShelf.act(p, desk, "print", key + "~CCF");
+        h.assertTrue(!bad.startsWith("Personal blueprint") && p.getInventory().countItem(Items.PAPER) == 1
+            && p.getInventory().countItem(Items.INK_SAC) == 1, "invalid print charged");
+        var reply = SchematicShelf.act(p, desk, "print", key + "~" + codes);
+        h.assertTrue(reply.startsWith("Personal blueprint"), reply);
+        h.assertTrue(p.getInventory().countItem(Items.PAPER) == 0 && p.getInventory().countItem(Items.INK_SAC) == 0,
+            "print did not consume exactly the supplied paper and ink");
+        var sheet = p.getInventory().items.stream().filter(i -> i.is(VillageBoardContent.BLUEPRINT.get())).findFirst().orElseThrow();
+        s.level.setBlockAndUpdate(s.lot.ground(), Blocks.DIRT.defaultBlockState());
+        h.assertTrue(Blueprints.place(p, sheet, s.lot.ground(), s.lot.forward()), "anchor");
+        s.level.removeBlock(s.lot.ground(), false);
+        s.level.removeBlock(desk, false);
+        s.plot = Blueprints.active(VillageCommissions.ledger(p));
+        s.id = s.plot.getCompound(Blueprints.PAPER).getUUID("BuildingId");
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices")
+    public static void selectedBillFollowsTheSheet(GameTestHelper h) {
+        var s = new WorkshopBuilderGameTests.Site(h, "SawSheet", 5, Direction.NORTH, false);
+        print(s, "CFH");
+        var ticket = ConstructionJob.ticket(s.plot).copy();
+        var sheet = WorkshopPrint.read(ticket);
+        var quote = WorkshopDriveChoices.quote(s.level, null, hall(), "CFH");
+        h.assertTrue(sheet != null && sheet.drives().equals(quote.selection())
+            && ConstructionPlan.read(s.level, ticket).equals(quote.selection().apply(hall()).plan()), "drawing changed");
+        s.drawn = sheet.target().oriented(s.lot);
+        s.survey();
+        var row = printRow(s.player, sheet.key(), "~CFH");
+        h.assertTrue(row.getString("Hint").contains("Artisan Heavy 256"), "missing selected setting");
+        sameBill(s, row.getList("Materials", Tag.TAG_STRING).stream().map(Tag::getAsString).toList());
+        ticket.putString(WorkshopDesign.KEY, "private");
+        h.assertTrue(WorkshopPrint.read(ticket) == null, "mixed private and issued settings");
+        var old = WorkshopPrint.option(sheet.key());
+        h.assertTrue(WorkshopPrint.read(old.drawing()).equals(old) && old.target().equals(hall()), "prior print changed");
+        s.finish();
     }
 }

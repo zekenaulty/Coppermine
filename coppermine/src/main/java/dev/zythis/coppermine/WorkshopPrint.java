@@ -17,7 +17,11 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 
 /** A learned workshop's final drawing. No upgrade attempt, site or machine data. */
-record WorkshopPrint(VillageBlueprint family, int tier, String branch) {
+record WorkshopPrint(VillageBlueprint family, int tier, String branch, WorkshopDriveChoices drives) {
+    WorkshopPrint(VillageBlueprint family, int tier, String branch) {
+        this(family, tier, branch, WorkshopDriveChoices.NONE);
+    }
+
     // Keep the field and mill keys used by outstanding copies.
     static final String KEY = "MillDrawing";
     static final List<WorkshopPrint> OPTIONS = options();
@@ -47,6 +51,20 @@ record WorkshopPrint(VillageBlueprint family, int tier, String branch) {
         return null;
     }
 
+    // Preserve outstanding copies. Only a new standard print may carry the reviewed presets.
+    static WorkshopPrint selected(ServerPlayer player, String key) {
+        int split = key.indexOf('~');
+        if (split < 0) return option(key);
+        var option = option(key.substring(0, split));
+        if (option == null || split == key.length() - 1) return null;
+        var quote = WorkshopDriveChoices.quote(player.serverLevel(), null, option.target(), key.substring(split + 1));
+        return quote == null ? null : option.withDrives(quote.selection());
+    }
+
+    private WorkshopPrint withDrives(WorkshopDriveChoices selection) {
+        return new WorkshopPrint(family, tier, branch, selection);
+    }
+
     static WorkshopPrint read(CompoundTag ticket) {
         if (!ticket.contains(KEY)) return null;
         var option = option(ticket.getString(KEY));
@@ -54,8 +72,10 @@ record WorkshopPrint(VillageBlueprint family, int tier, String branch) {
                 || ticket.contains("Palette") || ticket.contains(MillUpgrade.KEY)) return null;
         // Only a saved personal mill can reproduce the older raised Millstone.
         if (ticket.contains(WorkshopDesign.KEY))
-            return WorkshopLot.knownLayout(option.family, ticket) ? option : null;
-        return ticket.getInt("LayoutVersion") == option.version() ? option : null;
+            return !ticket.contains(WorkshopDriveChoices.KEY) && WorkshopLot.knownLayout(option.family, ticket) ? option : null;
+        if (ticket.getInt("LayoutVersion") != option.version()) return null;
+        var selection = WorkshopDriveChoices.read(option.target(), ticket, true);
+        return selection == null ? null : option.withDrives(selection);
     }
 
     private int version() { return family == MILL_HOUSE ? 2 : 1; }
@@ -85,11 +105,11 @@ record WorkshopPrint(VillageBlueprint family, int tier, String branch) {
         if (!VillageCommissions.ledger(player).getCompound(Blueprints.LEARNED).getBoolean(design()))
             return "Learn the " + family.title + " first.";
         if (player.level().dimensionType().ultraWarm()) return VillageBlueprint.WATER_WARNING;
-        return earned.contains(this) ? "" : "Finish " + title() + " here first. Only your own builds in this dimension count.";
+        return earned.contains(option(key())) ? "" : "Finish " + title() + " here first. Only your own builds in this dimension count.";
     }
 
     WorkshopPlan target() { return target(family == MILL_HOUSE); }
-    WorkshopPlan target(boolean floor) { return WorkshopPlan.of(family, tier, branch, floor); }
+    WorkshopPlan target(boolean floor) { return drives.apply(WorkshopPlan.of(family, tier, branch, floor)); }
 
     String title() {
         String name = family == MILL_HOUSE ? "Mill" : family.title;
@@ -102,6 +122,7 @@ record WorkshopPrint(VillageBlueprint family, int tier, String branch) {
         design.putString("Design", design());
         design.putInt("LayoutVersion", version());
         design.putString(KEY, key());
+        drives.save(design);
         return design;
     }
 
@@ -117,6 +138,25 @@ record WorkshopPrint(VillageBlueprint family, int tier, String branch) {
         row.putString("Height", "9×9 lot · " + lot.height() + " layers");
         var counts = new TreeMap<String, Integer>();
         var target = target();
+        if (row.getString("Lock").isEmpty() && WorkshopDriveChoices.supported(target)) {
+            var codes = new StringBuilder();
+            if (drives.direct()) {
+                for (var line : WorkshopDriveChoices.lines(target)) {
+                    var fit = drives.at(lot, line.at(lot, line.hub()));
+                    codes.append(fit == null ? "K" : fit.preset().code);
+                }
+            }
+            var quote = WorkshopDriveChoices.quote(player.serverLevel(), null, target, codes.toString());
+            if (quote != null) {
+                quote.describe(row);
+                // A Builder following this sheet buys the illustrated finish. Count those actual
+                // items, including the water source only when the chosen wheel needs it.
+                row.put("Materials", WorkshopDesign.bill(withDrives(quote.selection()).target().plan()));
+                row.putString("Hint", row.getString("SelectedDrives")
+                    + ". As drawn. Review Drives. Build by hand or use paper on a stocked Artisan.");
+                return row;
+            } else row.putString("Lock", "Review the drive settings again.");
+        }
         for (var value : WaterMillPlan.survey(player.serverLevel(), lot, target.plan(), target, true)) {
             String item = ((CompoundTag) value).getString("Item");
             if (!item.isEmpty()) counts.merge(item, 1, Integer::sum);
