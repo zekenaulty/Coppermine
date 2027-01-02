@@ -8,6 +8,7 @@ Client runs of [firearm_bosses.py](../../../tools/mcbotty/scenarios/firearm_boss
 | `flight` with crouch on another key | `9068f2eb` |
 | `guidance`, `solar`, `charging`, `flight --solar` | `cc6bed80` |
 | `fitting`, `belts` | `68b2e01d` |
+| `strafing` | `841743ca` |
 
 Between `cc6bed80` and `68b2e01d` the only game change is that a Coupler needs its belt to be worn.
 
@@ -52,6 +53,18 @@ One belt worn and a second held offhand, both with a refinery, Master Solar Hear
 The client run swapped belts between shots. A swap with a part-charged Focus, a nearly full Focus and the joule-by-joule balance are covered headless, in `onlyTheWornBeltFeedsAGunWhenASecondIsHeld`.
 
 ![Off hand selected on the bench with a belt worn](coupler-off-hand.webp)
+
+## Walking while loading
+
+Sideways speed over 20 ticks with a fresh gun in hand, in blocks a second. The Marksmanship rank was written into the closed world's save. Pistol and shotgun agree within the timing error of a read, about a tick.
+
+| Marksmanship | Strafing | Loading | Share |
+| --- | --- | --- | --- |
+| Rank 0, as before this change | 4.3 | 0.86 | 20% |
+| Rank 5 | 4.3 | 1.73 | 40% |
+| Rank 10 | 4.3 | 2.59 | 60% |
+
+Full speed came back after releasing Use, swapping to another item and dropping the gun, at all three ranks.
 
 ## In flight
 

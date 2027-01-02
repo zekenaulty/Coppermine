@@ -742,5 +742,133 @@
     }
    }
   }
+ },
+ "strafing": {
+  "revision": "841743ca",
+  "report": {
+   "rank_0": {
+    "summary": [
+     "Coppermine  Marksmanship 0/10 \u00b7 0 marks \u00b7 32 to rank 1 \u00b7 +0% bow/crossbow arrow and flintlock damage against hostiles \u00b7 20% walking speed while loading a gun. Confirmed arrow and flintlock hits earn 4 marks. Spend its available skill XP in /coppermine skills marksmanship. Vanilla XP and a pistol's own rank remain separate."
+    ],
+    "pistol_release": {
+     "free": 4.32,
+     "loading": 0.86,
+     "share": 0.199,
+     "after": 4.32
+    },
+    "pistol_swap": {
+     "free": 4.32,
+     "loading": 0.86,
+     "share": 0.199,
+     "after": 4.32
+    },
+    "pistol_drop": {
+     "free": 4.32,
+     "loading": 0.86,
+     "share": 0.199,
+     "after": 4.32
+    },
+    "shotgun_release": {
+     "free": 4.32,
+     "loading": 0.86,
+     "share": 0.199,
+     "after": 4.32
+    },
+    "shotgun_swap": {
+     "free": 4.32,
+     "loading": 0.86,
+     "share": 0.199,
+     "after": 4.32
+    },
+    "shotgun_drop": {
+     "free": 4.32,
+     "loading": 0.86,
+     "share": 0.199,
+     "after": 4.32
+    }
+   },
+   "rank_5": {
+    "summary": [
+     "Coppermine  Marksmanship 5/10 \u00b7 800 marks \u00b7 352 to rank 6 \u00b7 +5% bow/crossbow arrow and flintlock damage against hostiles \u00b7 40% walking speed while loading a gun. Confirmed arrow and flintlock hits earn 4 marks. Spend its available skill XP in /coppermine skills marksmanship. Vanilla XP and a pistol's own rank remain separate."
+    ],
+    "pistol_release": {
+     "free": 4.51,
+     "loading": 1.65,
+     "share": 0.366,
+     "after": 4.32
+    },
+    "pistol_swap": {
+     "free": 4.32,
+     "loading": 1.73,
+     "share": 0.4,
+     "after": 4.32
+    },
+    "pistol_drop": {
+     "free": 4.32,
+     "loading": 1.73,
+     "share": 0.4,
+     "after": 4.32
+    },
+    "shotgun_release": {
+     "free": 4.12,
+     "loading": 1.73,
+     "share": 0.42,
+     "after": 4.32
+    },
+    "shotgun_swap": {
+     "free": 4.52,
+     "loading": 1.64,
+     "share": 0.363,
+     "after": 4.32
+    },
+    "shotgun_drop": {
+     "free": 4.52,
+     "loading": 1.73,
+     "share": 0.383,
+     "after": 4.32
+    }
+   },
+   "rank_10": {
+    "summary": [
+     "Coppermine  Marksmanship 10/10 \u00b7 3200 marks \u00b7 mastered \u00b7 +10% bow/crossbow arrow and flintlock damage against hostiles \u00b7 60% walking speed while loading a gun. Confirmed arrow and flintlock hits earn 4 marks. Spend its available skill XP in /coppermine skills marksmanship. Vanilla XP and a pistol's own rank remain separate."
+    ],
+    "pistol_release": {
+     "free": 4.32,
+     "loading": 2.59,
+     "share": 0.6,
+     "after": 4.32
+    },
+    "pistol_swap": {
+     "free": 4.32,
+     "loading": 2.59,
+     "share": 0.6,
+     "after": 4.32
+    },
+    "pistol_drop": {
+     "free": 4.32,
+     "loading": 2.59,
+     "share": 0.6,
+     "after": 4.32
+    },
+    "shotgun_release": {
+     "free": 4.32,
+     "loading": 2.59,
+     "share": 0.6,
+     "after": 4.32
+    },
+    "shotgun_swap": {
+     "free": 4.32,
+     "loading": 2.59,
+     "share": 0.6,
+     "after": 4.32
+    },
+    "shotgun_drop": {
+     "free": 4.32,
+     "loading": 2.59,
+     "share": 0.6,
+     "after": 4.32
+    }
+   }
+  }
  }
 }

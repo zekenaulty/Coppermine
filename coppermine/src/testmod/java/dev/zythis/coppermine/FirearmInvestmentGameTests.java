@@ -33,6 +33,7 @@ import static dev.zythis.coppermine.AdvancedWorksGameTests.item;
  * Per-material investment on both firearms (#899). The legacy items are real saves: main at 916379af, before the change,
  * bought every step through the Equipment planner and recorded the stats it reported in {@code main-stats.snbt}. Only the
  * starting ledgers of {@code untyped} and {@code offset} are synthetic, for the still older formats main could only read.
+ * The recorded reloads were moved to the faster curve of #998. Every other stat is as main reported it.
  */
 @GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class FirearmInvestmentGameTests {

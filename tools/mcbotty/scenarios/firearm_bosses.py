@@ -545,7 +545,7 @@ def set_marks(run, marks):
 
 
 def strafing(run):
-    """Sideways blocks a second with each gun: free, while loading, and after a release and a swap, at two skill ranks."""
+    """Sideways blocks a second with each gun: free, while loading, and after a release, a swap and a drop, at two skill ranks."""
     s = run.s
 
     def speed(ticks=20):
@@ -561,12 +561,13 @@ def strafing(run):
             quit_to_title(s)
         set_marks(run, marks)
         join_latest(s)
-        run.do("gamerule sendCommandFeedback true", "tick rate 20", "gamemode survival", "effect clear @s")
+        run.do("gamerule sendCommandFeedback true", "tick rate 20", "gamemode survival", "effect clear @s", "clear @s")
         mark = s.chat_mark()
         run.do("coppermine marksmanship")
         row = run.report[f"rank_{rank}"] = {"summary": [line for line in s.chat_since(mark) if "Marksmanship" in line][-1:]}
         for label, item in (("pistol", PISTOL), ("shotgun", SHOTGUN)):
-            for ending in ("release", "swap"):
+            for ending in ("release", "swap", "drop"):
+                s.act("slot", "key", "key.hotbar.9", "click")
                 run.do("execute in minecraft:overworld run tp @s 0.5 -60 -30.5 0 0", "item replace entity @s hotbar.1 with minecraft:stick",
                        f"item replace entity @s hotbar.2 with {IRON} 16")
                 run.gun(item)
@@ -580,6 +581,8 @@ def strafing(run):
                     s.frame(f"strafing-rank-{rank}")
                 if ending == "swap":
                     s.act("swap", "key", "key.hotbar.2", "click")
+                elif ending == "drop":
+                    s.act("drop", "key", "key.drop", "click")
                 else:
                     s.act("load", "key", "key.use", "up")
                 s.act("strafe", "settle", 10)
@@ -587,6 +590,7 @@ def strafing(run):
                 s.act("load", "key", "key.use", "up")
                 s.act("strafe", "key", "key.left", "up")
                 row[f"{label}_{ending}"] = {"free": free, "loading": loading, "share": round(loading / free, 3), "after": after}
+                run.do("kill @e[type=item,distance=..40]")
 
 
 def flight(run):
