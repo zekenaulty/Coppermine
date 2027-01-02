@@ -29,7 +29,13 @@ public final class WorkshopCoordinator {
                             boolean paused, long stock, long pending, String status, boolean once) {}
     public record WorkerView(BlockPos pos, String name, String role, String status, long orderId) {}
     public record Job(UUID station, long orderId, ItemStack target, ResourceLocation recipe, boolean keepStock,
-                      int quantity, int knowledge, long version, boolean once, UUID issuer) {
+                      int quantity, int knowledge, long version, boolean once, UUID issuer,
+                      List<Ingredient> buildingInputs) {
+        // A Builder hint pays in the claiming tick or expires. Never persist an unpaid allocation.
+        public Job(UUID station, long orderId, ItemStack target, ResourceLocation recipe, boolean keepStock,
+                   int quantity, int knowledge, long version, boolean once, UUID issuer) {
+            this(station, orderId, target, recipe, keepStock, quantity, knowledge, version, once, issuer, null);
+        }
         public Job(UUID station,long orderId,ItemStack target,ResourceLocation recipe,boolean keepStock,int quantity,int knowledge,long version,boolean once){
             this(station,orderId,target,recipe,keepStock,quantity,knowledge,version,once,null);
         }
@@ -98,6 +104,65 @@ public final class WorkshopCoordinator {
     private record SupplyRequest(UUID worker, Job order, List<Ingredient> inputs, long expires) {}
     private final Map<UUID,SupplyRequest> supplies=new LinkedHashMap<>();
     private long nextSupply=-1;
+
+    // Only a hint to recheck a Builder's drawing on the partner's next poll. No player or world
+    // references, ingredient reservation or persistent order. Paid batches live on the worker.
+    private record BuilderHelp(UUID partner, ConstructionProduction.Request drawing, long expires) {}
+    private final Map<UUID,BuilderHelp> building = new LinkedHashMap<>();
+
+    void noteDrawing(ArtisanGolemEntity builder, AbstractMechanicalGolemEntity partner, ConstructionProduction.Request drawing) {
+        long now = table.getLevel().getGameTime();
+        building.values().removeIf(b -> b.expires < now);
+        building.put(builder.workerId(), new BuilderHelp(partner == null ? null : partner.workerId(), drawing, now + 10));
+    }
+
+    List<ConstructionSupply.Assignment> otherDrawings(ServerLevel level, GolemWorkstation station,
+            List<AbstractMechanicalGolemEntity> crew, ArtisanGolemEntity current) {
+        if (building.isEmpty()) return List.of();
+        var lots = new LinkedHashMap<ConstructionSupply.Site, ConstructionSupply.Assignment>();
+        for (var member : crew) {
+            if (member == current || !(member instanceof ArtisanGolemEntity builder)) continue;
+            var hint = building.get(builder.workerId());
+            if (hint == null || hint.expires < level.getGameTime()) continue;
+            var drawing = hint.drawing;
+            if (level.getPlayerByUUID(drawing.site().player()) instanceof net.minecraft.server.level.ServerPlayer owner
+                    && drawing.current(owner, builder, station))
+                lots.put(drawing.site(), new ConstructionSupply.Assignment(drawing.site(), drawing.parts(), Map.of()));
+        }
+        return List.copyOf(lots.values());
+    }
+
+    // Consume the one-shot request, not the live bill. A second lot may try to
+    // spend this one's finished parts before the kiln or worker starts paying.
+    private ConstructionProduction.Request takeHelp(UUID worker, BuilderHelp hint) {
+        building.put(worker, new BuilderHelp(null, hint.drawing, hint.expires));
+        return hint.drawing;
+    }
+
+    private Job builderHelp(AbstractMechanicalGolemEntity worker, GolemWorkstation station, ServerLevel level,
+                            List<AbstractMechanicalGolemEntity> crew) {
+        if (building.isEmpty()) return null;
+        building.values().removeIf(b -> b.expires < level.getGameTime());
+        for (var member : crew) {
+            if (!(member instanceof ArtisanGolemEntity builder)) continue;
+            var hint = building.get(builder.workerId());
+            if (hint == null || !worker.workerId().equals(hint.partner)) continue;
+            var drawing = takeHelp(builder.workerId(), hint);
+            if (!(level.getPlayerByUUID(drawing.site().player()) instanceof net.minecraft.server.level.ServerPlayer owner)
+                    || !Blueprints.access(owner, worker.getBlockPos(), true)) continue;
+            var quote = drawing.quote(owner, builder, station);
+            if (quote.maker() != worker) continue;
+            var step = quote.step();
+            var product = step.product().copyWithCount(1);
+            long held = ProductionSettings.physical(station, level, product) + ProductionSettings.pending(station, level, product);
+            if (held >= Integer.MAX_VALUE) continue;
+            // Same keep-stock helper as a native ingredient request. An unpaid hint expires
+            // immediately, so the next poll must check the assignment again before paying.
+            return new Job(stationId, nextSupply--, product, step.recipe(), true, (int) held + 1,
+                    IntegrationPlan.Mastery.earned(owner), 1, false, ProductionMastery.issuer(owner), quote.payment());
+        }
+        return null;
+    }
 
     /** Unpaid personal orders advertise missing materials at their own table. They are reissued after loading. */
     void requestSupply(AbstractMechanicalGolemEntity worker, ItemStack target, List<Ingredient> inputs, int knowledge) {
@@ -247,7 +312,7 @@ public final class WorkshopCoordinator {
         queue.remove(i); reasons.remove(id); table.setChanged(); return true;
     }
     boolean configured(){return !queue.isEmpty();}
-    void clear(){preference=null;choiceVersion++;queue.clear();supplies.clear();reasons.clear();cursor=0;stationId=UUID.randomUUID();nextId=1;nextSupply=-1;}
+    void clear(){preference=null;choiceVersion++;queue.clear();supplies.clear();building.clear();reasons.clear();cursor=0;stationId=UUID.randomUUID();nextId=1;nextSupply=-1;}
     void write(CompoundTag tag,HolderLookup.Provider regs) {
         if (nextId == 1 && queue.isEmpty()) return;
         var data = new CompoundTag(); var list = new ListTag();
@@ -286,6 +351,26 @@ public final class WorkshopCoordinator {
     }
     /** The workers attached to this station right now, for the read-only request plan (#165). */
     List<AbstractMechanicalGolemEntity> crew(GolemWorkstation ws){return attached(ws);}
+
+    /** A Builder cannot claim its own posted order. Include that one Artisan in its own bill,
+     * otherwise keep the ordinary attached worker, specialty, power and personal-order checks. */
+    AbstractMechanicalGolemEntity builderWorker(GolemWorkstation ws, List<AbstractMechanicalGolemEntity> crew,
+            ArtisanGolemEntity builder, WorkshopPlanner.Producer p, int knowledge) {
+        var task = new Task(p.id(), p, p.holder(), p.kind(), p.inputs());
+        AbstractMechanicalGolemEntity best = null;
+        for (var w : crew) {
+            // A sequencer buys later steps independently. Only the Artisan's single-charge
+            // assembly can honour a Builder's exact inputs for the whole recipe at this point.
+            if (w instanceof AssemblyGolemEntity) continue;
+            if (w.mobility.away() || w.dispatchPaid() || w.stationJob() != null || w.isPausedByRedstone()
+                    || w.workRpm() == 0 || w.isOverStressed()) continue;
+            if (w != builder && (!w.dispatchReadiness().equals("Ready") || !w.preparing().isEmpty())) continue;
+            if (!requirements(w, task, ws, knowledge).isEmpty()) continue;
+            if (best == null || rank(w, task) < rank(best, task)
+                    || w == builder && rank(w, task) == rank(best, task)) best = w;
+        }
+        return best;
+    }
     /**
      * Whether this crew could run an operation: null when no worker's role covers it, "" when one is fit to run it
      * now, otherwise the first missing requirement (a tool, heat, a grid size, a lesson). The request plan uses the
@@ -502,6 +587,8 @@ public final class WorkshopCoordinator {
             var help=choose(worker,ws,level,crew,request.order,null,request.inputs,false);
             if(help!=null)return help;
         }
+        var buildingJob = builderHelp(worker, ws, level, crew);
+        if (buildingJob != null) return buildingJob;
         if(queue.isEmpty() || !enabled())return null;
         var leases=ws.activeWorkerLeases();
         // Keep recipe planning bounded to two attempts per worker poll, regardless of board size.

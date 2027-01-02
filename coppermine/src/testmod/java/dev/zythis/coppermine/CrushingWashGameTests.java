@@ -65,6 +65,7 @@ public final class CrushingWashGameTests {
             OreAssayMachineGameTests.fines("zinc"), item("coppermine:clay_dust"));
         final Set<Item> optional = Set.of(Items.FLINT, Items.CLAY_BALL, item("coppermine:coal_dust"));
         final Map<Item, Integer> retained = new HashMap<>();
+        int cobbleBeforeMarker;
 
         Line(GameTestHelper h) {
             this(h, WorkshopLot.of(WASH_HOUSE, h.absolutePos(new BlockPos(10, 1, 21)), Direction.NORTH),
@@ -133,6 +134,8 @@ public final class CrushingWashGameTests {
             toggleInlet();
             h.assertTrue(pipe(5).port(ITEM, Direction.SOUTH).insert, "receiver never opened");
             toggleInlet();
+            // Placing the tap can earn a Building dividend of four cobblestone.
+            cobbleBeforeMarker = player.getInventory().countItem(Items.COBBLESTONE);
             catchBarrel().setItem(0, new ItemStack(Items.COBBLESTONE));
             retained.put(Items.COBBLESTONE, 1);
         }
@@ -173,15 +176,25 @@ public final class CrushingWashGameTests {
                     h.assertTrue(VillageBlueprint.matches(level, cell), "disturbed " + cell);
             use(crush.local(2, 1, 0), crush.local(2, 1, 2), ItemStack.EMPTY);
             h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getContainer() == catchBarrel(), "catch blocked");
+            var marker = player.containerMenu.getSlot(0).getItem();
+            int before = player.getInventory().countItem(Items.COBBLESTONE);
+            h.assertTrue(marker.is(Items.COBBLESTONE) && marker.getCount() == 1 && before == cobbleBeforeMarker,
+                "marker moved before collection · cobblestone " + cobbleBeforeMarker + " → " + before + ", slot zero " + marker);
             player.containerMenu.clicked(0, 0, ClickType.QUICK_MOVE, player);
             retained.remove(Items.COBBLESTONE);
-            h.assertTrue(player.getInventory().countItem(Items.COBBLESTONE) == 1
-                && contents(catchBarrel()).equals(retained), "cannot collect earlier stock independently");
+            int after = player.getInventory().countItem(Items.COBBLESTONE);
+            var remaining = contents(catchBarrel());
+            h.assertTrue(after == before + 1 && player.containerMenu.getSlot(0).getItem().isEmpty() && remaining.equals(retained),
+                "cannot collect earlier stock independently · cobblestone " + cobbleBeforeMarker + " → " + after
+                    + ", catch " + remaining + ", expected " + retained);
             player.closeContainer();
             use(wash.local(1, 1, -2), wash.local(1, 1, 0), ItemStack.EMPTY);
             h.assertTrue(player.containerMenu instanceof ChestMenu menu && menu.getContainer() == barrel(0), "output blocked");
             player.containerMenu.clicked(0, 0, ClickType.QUICK_MOVE, player);
-            h.assertTrue(player.getInventory().countItem(grain) == 4 && barrel(0).isEmpty(), "failed to collect washed iron");
+            int grains = player.getInventory().countItem(grain);
+            h.assertTrue(grains == 4 && barrel(0).isEmpty(), "failed to collect washed iron · held " + grains
+                + ", remaining " + contents(barrel(0)));
+            LogUtils.getLogger().info("Catch marker · cobblestone {} → {}, retained {}, washed grains {}", before, after, remaining, grains);
             player.closeContainer();
         }
 
