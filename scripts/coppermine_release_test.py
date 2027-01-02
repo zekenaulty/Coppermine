@@ -214,6 +214,10 @@ class CoppermineReleaseTests(unittest.TestCase):
         curios = {binding for name, binding in keys.items() if name.startswith("key.curios.")} - {"key.keyboard.unknown"}
         self.assertEqual([name for name, binding in keys.items() if name.startswith("key.coppermine.") and binding in curios], [])
 
+        # A saved G moves to H once, so nothing else the pack ships may use H (#997).
+        self.assertEqual([name for name, binding in keys.items() if binding.split(":")[0] == "key.keyboard.h"],
+                         ["key.coppermine.harness_engage"])
+
         jm_ingame = {
             name: binding for name, binding in keys.items()
             if name.startswith("key.journeymap.") and not name.startswith("key.journeymap.fullscreen")

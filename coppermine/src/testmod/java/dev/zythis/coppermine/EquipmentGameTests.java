@@ -161,7 +161,7 @@ public final class EquipmentGameTests {
         h.assertTrue(!FlightHarness.active(p) && p.getAbilities().mayfly==prior,"unequipping left permanent flight");
         h.succeed();
     }
-    @GameTest(template="test_room")
+    @GameTest(template="test_room",batch="harness_refusals")
     public static void eachHarnessRefusalNamesItsOwnNextStepAndCostsNothing(GameTestHelper h){
         var p=actor(h);var harness=new ItemStack(EquipmentContent.HARNESS.get());
         refused(h,p,"Wear a Rotor Harness");

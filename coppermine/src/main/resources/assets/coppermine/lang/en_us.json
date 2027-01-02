@@ -241,6 +241,7 @@
   "item.coppermine.flight_governor": "Flight Governor",
   "item.coppermine.spring_expander": "Spring Expander",
   "key.coppermine.harness_engage": "Rotor Harness: fly on/off (Coppermine)",
+  "message.coppermine.harness_key_moved": "The Rotor Harness now flies on %1$s, because G also opens Curios. To change it, search \"rotor\" in Options → Controls → Key Binds.",
   "message.coppermine.harness_key_shared": "%1$s also triggers \"%2$s\", which can hide the Rotor Harness. Search \"rotor\" in Options → Controls → Key Binds to give it its own key.",
   "key.coppermine.harness_down": "Rotor Harness: fly down (Coppermine)",
   "key.coppermine.harness_gear": "Rotor Harness: flight gear (Coppermine)",

@@ -1,15 +1,20 @@
 package dev.zythis.coppermine.client;
 
 import dev.zythis.coppermine.*;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.client.settings.KeyModifier;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
+import java.io.IOException;
+import java.nio.file.Files;
 
 @EventBusSubscriber(modid="coppermine",value=Dist.CLIENT)
 public final class EquipmentClient {
@@ -62,7 +67,33 @@ public final class EquipmentClient {
         boolean tapped=false;while(key.consumeClick())tapped=true;
         return tapped;
     }
-    /** Controls saved before #535 keep G, which also opens Curios over the rotor and its messages. Say so in chat, once a session. */
+    /**
+     * The harness defaulted to G until #535, and saved controls kept it, so Curios opened over the rotor. Zeke asked for H (#997).
+     * Move a clashing G once per install. The marker is written first, so a G chosen afterwards is never changed again.
+     */
+    @SubscribeEvent static void login(ClientPlayerNetworkEvent.LoggingIn event){
+        var marker=FMLPaths.CONFIGDIR.get().resolve("coppermine-harness-key.txt");
+        if(Files.exists(marker))return;
+        try{Files.writeString(marker,"The Rotor Harness key was checked once and moved from G to H if Curios shared it (#997). Keep this file.\n");}
+        catch(IOException e){
+            com.mojang.logging.LogUtils.getLogger().warn("Could not record the Rotor Harness key check, so the key is unchanged",e);
+            return;
+        }
+        var options=Minecraft.getInstance().options;
+        var h=InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_H);
+        if(ENGAGE.getKey().getValue()!=GLFW.GLFW_KEY_G || ENGAGE.getKeyModifier()!=KeyModifier.NONE)return;
+        boolean shared=false;
+        for(var other:options.keyMappings)if(other!=ENGAGE){
+            if(other.getKey().equals(h))return;
+            shared|=other.getName().startsWith("key.curios.") && other.same(ENGAGE);
+        }
+        if(!shared)return;
+        ENGAGE.setKeyModifierAndCode(KeyModifier.NONE,h);
+        KeyMapping.resetMapping();options.save();
+        event.getPlayer().displayClientMessage(Component.translatable("message.coppermine.harness_key_moved",
+                ENGAGE.getTranslatedKeyMessage()),false);
+    }
+    /** Another mapping on the engage key can open a screen over the rotor and its messages. Say so in chat, once a session. */
     private static void warnShared(Minecraft mc){
         if(warned)return;
         for(var other:mc.options.keyMappings)if(other!=ENGAGE && !other.isUnbound() && other.same(ENGAGE)){
