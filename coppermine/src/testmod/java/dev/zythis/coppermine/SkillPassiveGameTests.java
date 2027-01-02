@@ -183,6 +183,7 @@ public final class SkillPassiveGameTests {
             if (event.getEntity().getUUID().equals(id)) { event.setCanceled(true); event.getEntity().setHealth(1); }
         };
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, cancel);
+        var releaseCancel = TestResources.listener(cancel);
         ready(player); player.attack(target);
         h.runAfterDelay(2, () -> {
             try {
@@ -190,7 +191,7 @@ public final class SkillPassiveGameTests {
                     "a later LOWEST cancellation allowed a kill award for the surviving monster");
                 close(h, player.getHealth(), 10, "a canceled death granted recovery");
                 h.succeed();
-            } finally { NeoForge.EVENT_BUS.unregister(cancel); target.discard(); }
+            } finally { releaseCancel.run(); target.discard(); }
         });
     }
 

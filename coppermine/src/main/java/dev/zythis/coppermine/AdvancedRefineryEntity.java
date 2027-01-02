@@ -822,6 +822,10 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             washWork=HydraulicWashingChamberEntity.requiredExposures(input.getCount());return;
         }
     }
+    boolean requestBuilderFiring(UUID worker, List<Ingredient> ingredients, ConstructionProduction.Request drawing) {
+        return ingredientSmelting.request(worker, ingredients, drawing);
+    }
+
     @Override public boolean requestIngredientSmelting(UUID worker,List<Ingredient> ingredients){return ingredientSmelting.request(worker,ingredients);}
     /** Load golem charges into the bay's empty slots in full stacks; returns how many bay slots are now filled. */
     private int board(){

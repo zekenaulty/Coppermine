@@ -89,17 +89,9 @@ final class ConstructionSupply {
                 needs.merge(new Demand(assignment.site, choices), 1L, Long::sum);
         }
 
-        // Reserve finished goods across ALL sites before allowing any recipe to spend an ingredient.
-        var ordered = new ArrayList<>(needs.keySet());
-        ordered.sort(Comparator.comparingInt(d -> d.choices.size()));
         var ready = new LinkedHashMap<Order, Long>();
         var waiting = new LinkedHashMap<Order, Long>();
-        var stockMatch = new StockMatch(book);
-        for (var demand : ordered) {
-            long wanted = needs.get(demand);
-            needs.put(demand, wanted - stockMatch.match(demand, wanted, new HashSet<>(), 0));
-        }
-        stockMatch.apply(book, ready, waiting);
+        var ordered = allocateStock(book, needs, ready, waiting);
 
         var forecast = new ArrayList<Step>();
         Optional<Step> next = Optional.empty();
@@ -137,6 +129,55 @@ final class ConstructionSupply {
 
         return new Plan(Map.copyOf(ready), Map.copyOf(waiting), List.copyOf(forecast), List.copyOf(blocked),
                 Map.copyOf(book.free), Map.copyOf(book.future), next);
+    }
+
+    /** Reserve finished goods across all sites before allowing a recipe to spend an ingredient. */
+    private static List<Demand> allocateStock(Balance book, Map<Demand, Long> needs,
+                                             Map<Order, Long> ready, Map<Order, Long> waiting) {
+        var ordered = new ArrayList<>(needs.keySet());
+        ordered.sort(Comparator.comparingInt(d -> d.choices.size()));
+        var match = new StockMatch(book);
+        for (var demand : ordered) {
+            long wanted = needs.get(demand);
+            needs.put(demand, wanted - match.match(demand, wanted, new HashSet<>(), 0));
+        }
+        match.apply(book, ready, waiting);
+        return ordered;
+    }
+
+    record Bill(Map<Item, Long> needed, Map<Item, Long> spare, Map<Item, Long> incoming) {}
+
+    // Price the remaining drawing, then let the station select an actual producer (including tag recipes).
+    // Never choose a different finish to manufacture simply because its recipe is cheaper.
+    static Bill bill(Site site, List<List<Item>> parts, Map<Item, Long> stock, Map<Item, Long> paid) {
+        return bill(site, parts, stock, paid, List.of());
+    }
+
+    static Bill bill(Site site, List<List<Item>> parts, Map<Item, Long> stock, Map<Item, Long> paid,
+                     List<Assignment> neighbors) {
+        var book = new Balance();
+        book.free.putAll(stock);
+        book.future.putAll(paid);
+        var needs = new LinkedHashMap<Demand, Long>();
+        for (var options : parts) {
+            if (options.isEmpty()) throw new IllegalArgumentException("No selected material");
+            needs.merge(new Demand(site, options), 1L, Long::sum);
+        }
+        for (var lot : neighbors) {
+            if (lot.site.equals(site)) continue;
+            for (var options : lot.remaining) needs.merge(new Demand(lot.site, options), 1L, Long::sum);
+        }
+        var waiting = new LinkedHashMap<Order, Long>();
+        allocateStock(book, needs, new HashMap<>(), waiting);
+        var remaining = new LinkedHashMap<Item, Long>();
+        needs.forEach((demand, n) -> {
+            if (demand.site.equals(site) && n > 0) remaining.merge(demand.choices.getFirst(), n, Long::sum);
+        });
+        var incoming = new LinkedHashMap<Item, Long>();
+        waiting.forEach((order, n) -> {
+            if (order.site.equals(site)) incoming.merge(order.item, n, Long::sum);
+        });
+        return new Bill(Collections.unmodifiableMap(remaining), Map.copyOf(book.free), Collections.unmodifiableMap(incoming));
     }
 
     /** Move an earlier flexible allocation to a spare alternative before starting production.

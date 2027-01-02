@@ -25,10 +25,18 @@ final class GolemFabrication {
     }
     static Result run(ServerLevel level, IntegrationPlan plan, int knowledge, List<ProjectTableEntity> stores,
                       boolean depositProduct, boolean simulate) {
+        return run(level, plan, knowledge, stores, depositProduct, simulate, null);
+    }
+
+    static Result run(ServerLevel level, IntegrationPlan plan, int knowledge, List<ProjectTableEntity> stores,
+                      boolean depositProduct, boolean simulate, List<Ingredient> buildingInputs) {
         var lesson = missingLesson(plan, knowledge);
         if (!lesson.isEmpty()) return Result.blocked(lesson);
         var layout = plan.getIngredients();
-        var tx = GolemSupplies.reserve(stores, layout);
+        if (buildingInputs != null && buildingInputs.size() != layout.stream().filter(i -> !i.isEmpty()).count())
+            return Result.blocked("Recheck fabrication inputs");
+        var tx = buildingInputs == null ? GolemSupplies.reserve(stores, layout)
+            : GolemSupplies.reservePlain(stores, buildingInputs);
         if (tx == null) return Result.blocked("");
         var cells = new ArrayList<ItemStack>(layout.size());
         int paid = 0;

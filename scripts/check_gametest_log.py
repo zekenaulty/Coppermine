@@ -87,7 +87,8 @@ import production_benchmark as benchmark
 # #834 and #638 add two Omni Tool region and two running extraction stage cases.
 # #971 checks eight workshop cases with multiple machine faces or rules per arm.
 # #971 adds 150 Builder construction, delivery, refusal, upgrade, raised, private and Crushing House cases.
-MIN_REQUIRED = 2907
+# #781 and #971 add 31 station manufacturing checks and 30 assigned workshop builds and payment checks.
+MIN_REQUIRED = 2968
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 # ChunkMap, MinecraftServer, IOWorker and EntityStorage each log their own failed chunk writes.

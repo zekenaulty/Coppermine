@@ -104,9 +104,10 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                 data.getUUID(STATION), masonry, mobile, finish);
         if (site != null) {
             if (finish != null) Copperline.say(player, "Using " + held.getHoverName().getString() + " where the drawing allows it.");
-            var lacks = WorkshopBuilder.shortages(player, site, job, ws.drawer(player.level()));
-            Copperline.say(player, lacks.isEmpty() ? "The drawer has every remaining part."
-                    : "Still to supply: " + String.join(", ", lacks));
+            var checked = job.check(player, worker, ws, plot, false);
+            if (checked != null)
+                Copperline.say(player, checked.site == null ? checked.issue
+                    : ConstructionMaterials.preview(player, worker, ws, job, checked.site));
         }
         return job;
     }
@@ -158,6 +159,48 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                 && data.hasUUID(STATION) && installation.equals(data.getUUID(STATION));
     }
 
+    private record Check(WorkshopBuilder.Site site, String issue) {}
+
+    /** Check the assignment again before another worker or a kiln spends for it. No travel or placement here. */
+    WorkshopBuilder.Site currentWorkshop(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws) {
+        if (!equals(worker.buildOrder()) || worker.mobility.away()) return null;
+        var checked = check(player, worker, ws, plot(player), false);
+        return checked == null ? null : checked.site;
+    }
+
+    private Check check(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws, CompoundTag plot, boolean notify) {
+        var level = player.serverLevel();
+        if (!owner.equals(player.getUUID()) || !current(plot) || !Blueprints.sameWorld(player, plot)) return null;
+        if (!(ws instanceof BlockEntity host) || !station.equals(ws.workstationPos())
+                || !host.getPersistentData().hasUUID(STATION) || !installation.equals(host.getPersistentData().getUUID(STATION))) {
+            if (notify) Copperline.say(player, "Station changed. Reassign construction with paper.");
+            return null;
+        }
+        var ground = Blueprints.ground(plot);
+        if (!player.blockPosition().closerThan(ground, 128) || !level.hasChunkAt(ground)) return new Check(null, "Construction · return to the site");
+        if (!VillageCommissions.mayBuild(player) || !Blueprints.access(player, worker.getBlockPos(), true)
+                || !Blueprints.access(player, station, true)) return new Check(null, "Construction · check station access");
+        if (level.captureBlockSnapshots) return new Check(null, "Construction · waiting for placement");
+        var ticket = ticket(plot);
+        if (ticket.contains(WorkshopDesign.KEY)) {
+            String lock = WorkshopDesign.lock(player, ticket);
+            if (!lock.isEmpty()) return new Check(null, "Construction · " + lock);
+        }
+        var works = WorkshopBuilder.site(player, plot);
+        if (ticket == plot) {
+            String issue = works == null ? "choose a workshop upgrade" : WorkshopBuilder.upgradeIssue(player, ticket);
+            if (!issue.isEmpty()) return new Check(null, "Construction · " + issue);
+        }
+        if (works != null) {
+            var area = works.lot().accessible(player, true);
+            if (area == null || (ticket == plot
+                    ? VillageCommissions.Villages.in(level).overlapsOther(area, ticket.getUUID("BuildingId"), works.lot())
+                    : VillageCommissions.Villages.in(level).overlaps(area)))
+                return new Check(null, "Construction · check workshop boundaries and access");
+        }
+        return new Check(works, "");
+    }
+
     /** One server-thread transaction. World matches, authority and inventory are always read afresh. */
     String advance(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws) {
         return advance(player, worker, ws, null);
@@ -170,35 +213,12 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                 || body != null && (!worker.mobility.owns(body) || body.dock() != worker
                 || worker.mobility.phase() != GolemMobility.Phase.OUTBOUND))) return null;
         var plot = plot(player);
-        if (!owner.equals(player.getUUID()) || !current(plot) || !Blueprints.sameWorld(player, plot)) return null;
-        if (!(ws instanceof BlockEntity host) || !station.equals(ws.workstationPos())
-                || !host.getPersistentData().hasUUID(STATION) || !installation.equals(host.getPersistentData().getUUID(STATION))) {
-            Copperline.say(player, "Station changed. Reassign construction with paper.");
-            return null;
-        }
+        var check = check(player, worker, ws, plot, true);
+        if (check == null) return null;
+        if (!check.issue.isEmpty()) return check.issue;
+        if (check.site != null) return WorkshopBuilder.advance(this, player, worker, ws, body, check.site);
         var ground = Blueprints.ground(plot);
-        if (!player.blockPosition().closerThan(ground, 128) || !level.hasChunkAt(ground)) return "Construction · return to the site";
-        if (!VillageCommissions.mayBuild(player) || !Blueprints.access(player, worker.getBlockPos(), true)
-                || !Blueprints.access(player, station, true)) return "Construction · check station access";
-        if (level.captureBlockSnapshots) return "Construction · waiting for placement";
         var ticket = ticket(plot);
-        if (ticket.contains(WorkshopDesign.KEY)) {
-            String lock = WorkshopDesign.lock(player, ticket);
-            if (!lock.isEmpty()) return "Construction · " + lock;
-        }
-        var works = WorkshopBuilder.site(player, plot);
-        if (ticket == plot) {
-            String issue = works == null ? "choose a workshop upgrade" : WorkshopBuilder.upgradeIssue(player, ticket);
-            if (!issue.isEmpty()) return "Construction · " + issue;
-        }
-        if (works != null) {
-            var area = works.lot().accessible(player, true);
-            if (area == null || (ticket == plot
-                    ? VillageCommissions.Villages.in(level).overlapsOther(area, ticket.getUUID("BuildingId"), works.lot())
-                    : VillageCommissions.Villages.in(level).overlaps(area)))
-                return "Construction · check workshop boundaries and access";
-            return WorkshopBuilder.advance(this, player, worker, ws, body, works);
-        }
         var cells = Blueprints.cells(player, plot);
         if (cells.isEmpty()) return "Construction · check the plan at the site";
         var missing = new ArrayList<ConstructionPlan.Cell>();

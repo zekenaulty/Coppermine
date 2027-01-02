@@ -1,5 +1,6 @@
 package dev.zythis.coppermine.testmixin;
 
+import dev.zythis.coppermine.GameTestMemory;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -19,6 +20,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Headless GameTest server setup. Only -PcopperTests builds load this mixin.
@@ -34,6 +38,22 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  */
 @Mixin(GameTestServer.class)
 public abstract class GameTestServerMixin {
+    @Inject(method = "initServer", at = @At("HEAD"))
+    private void copperline$trackGc(CallbackInfoReturnable<Boolean> ci) {
+        GameTestMemory.start();
+    }
+
+    @Inject(method = "tickServer", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/gametest/framework/GameTestServer;halt(Z)V"))
+    private void copperline$suiteEnd(CallbackInfo ci) {
+        GameTestMemory.sample((GameTestServer) (Object) this, "suite", "-", 0, 0, 0);
+    }
+
+    @Inject(method = "onServerExit", at = @At("HEAD"))
+    private void copperline$shutdown(CallbackInfo ci) {
+        GameTestMemory.shutdown((GameTestServer) (Object) this);
+    }
+
     @Redirect(method = "lambda$create$1", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/levelgen/WorldDimensions;bake(Lnet/minecraft/core/Registry;)Lnet/minecraft/world/level/levelgen/WorldDimensions$Complete;"))
     private static WorldDimensions.Complete copperline$bakePackDimensions(WorldDimensions dimensions, Registry<LevelStem> empty,

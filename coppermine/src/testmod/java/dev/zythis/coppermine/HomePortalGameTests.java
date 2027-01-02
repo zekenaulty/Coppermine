@@ -36,6 +36,11 @@ public final class HomePortalGameTests {
     private static BlockPos light(ServerLevel level,BlockPos base){
         level.getChunk(base);
         for(var p:BlockPos.betweenClosed(base.offset(-1,0,-2),base.offset(4,5,2)))level.setBlock(p,Blocks.AIR.defaultBlockState(),18);
+        // Links are saved with the world. One left by an earlier run would claim this new portal before its test does.
+        if(level.dimension()==Level.NETHER){
+            var links=HomePortals.Links.of(level.getServer());
+            for(var p:BlockPos.betweenClosed(base,base.offset(3,4,0)))links.remove(p);
+        }
         for(int x=0;x<4;x++)for(int y=0;y<5;y++)if(x==0||x==3||y==0||y==4)level.setBlock(base.offset(x,y,0),Blocks.OBSIDIAN.defaultBlockState(),3);
         var floor=base.offset(1,0,0);var player=player(level,"PortalLighter");player.setPos(Vec3.atBottomCenterOf(floor.offset(0,1,1)));
         var flint=new ItemStack(Items.FLINT_AND_STEEL);player.setItemInHand(InteractionHand.MAIN_HAND,flint);
