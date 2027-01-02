@@ -47,9 +47,9 @@ final class CompanionWork {
         TRAVELLING("Walking to work"), WORKING("Working"), UNLOADED("Waiting for the area to load"),
         NO_TOOL("Needs an Omni-Tool"), WORN_TOOL("Omni-Tool worn out"), CARGO_FULL("Storage full"), PAUSED("Paused"),
         WAITING("Waiting for work"), DELIVERING("Unloading supplies"), NEEDS_GARDENER("Needs a Gardener"),
-        TABLE_FULL("Cannot unload"), TENDING("Tending pot"), OWNER_AWAY("Waiting for owner’s return"),
+        TABLE_FULL("Cannot unload"), TENDING("Tending pot"), OWNER_AWAY("Cannot verify owner"),
         CRANKING("Turning the crank"),
-        GONE(null), UNREACHABLE(null), FORBIDDEN(null), ELSEWHERE(null);
+        GONE(null), UNREACHABLE(null), FORBIDDEN("Check worksite access"), ELSEWHERE(null);
         final String label;
         Status(String label) { this.label = label; }
         boolean ends() { return label == null; }
@@ -245,12 +245,10 @@ final class CompanionWork {
     Status step(CompanionGolem golem, ServerLevel level, ServerPlayer owner) {
         Status next;
         if (!level.dimension().equals(dimension)) next = Status.ELSEWHERE;
-        else if (!level.isLoaded(pos)) next = Status.UNLOADED;
+        else if (!GolemOperator.ticking(level, pos)) next = Status.UNLOADED;
         else if (!site.accepts(level, pos)) next = Status.GONE;
         else if (owner == null || !owner.getUUID().equals(golem.operator())) next = Status.FORBIDDEN;
-        // Only the forge can work while its owner is in another world.
-        else if (site != COBBLEFORGE && owner.level() != level) next = Status.OWNER_AWAY;
-        else if (accessDue(golem) && !IntegrationContent.mayWorkAt(owner, level, pos)) next = Status.FORBIDDEN;
+        else if (!IntegrationContent.mayWorkAt(owner, level, pos)) next = Status.FORBIDDEN;
         else if (inReach(golem, level)) {
             golem.getNavigation().stop();
             golem.getLookControl().setLookAt(Vec3.atCenterOf(pos));
@@ -260,18 +258,9 @@ final class CompanionWork {
         } else next = travel(golem, level);
         if (next != Status.WORKING && next != Status.CARGO_FULL) crack(level, golem, -1);
         if (next == Status.TRAVELLING && pocket == null) { progress = 0; struck = 0; }
-        if (next != status && owner != null && !next.ends() && golem.tickCount >= nextNotice) notice(owner, golem, next);
+        if (next != status && owner != null && !(owner instanceof GolemOperator) && !next.ends() && golem.tickCount >= nextNotice) notice(owner, golem, next);
         status = next;
         return next;
-    }
-
-    /**
-     * Short visits check claims every tick. Steady work checks every five seconds: a forge as each cut lands, and a
-     * crank also as it starts turning, so it never turns a crank the owner may not use.
-     */
-    private boolean accessDue(CompanionGolem golem) {
-        if (site == COBBLEFORGE) return golem.tickCount % 100 == 0;
-        return site != CRANK || status != Status.CRANKING || golem.tickCount % 100 == 0;
     }
 
     private Status travel(CompanionGolem golem, ServerLevel level) {
@@ -362,7 +351,6 @@ final class CompanionWork {
         return switch (status) {
             case GONE -> "The " + job.where() + " is gone. " + name + " is following you again.";
             case UNREACHABLE -> name + " could not reach the " + job.where() + " and is following you again.";
-            case FORBIDDEN -> name + " may no longer work the " + job.where() + " and is following you again.";
             case ELSEWHERE -> name + " left the " + job.site.label() + "'s dimension and stopped working.";
             default -> name + " stopped working.";
         };

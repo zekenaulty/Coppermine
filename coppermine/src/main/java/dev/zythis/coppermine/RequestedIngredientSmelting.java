@@ -44,9 +44,8 @@ final class RequestedIngredientSmelting {
             if(g==null||!g.beltMounted()&&!host.getBlockPos().equals(g.locateCandidateWorkstationPos())||g.isPausedByRedstone()||g.workRpm()==0||g.isOverStressed())return true;
             var drawing = e.getValue().drawing();
             if (drawing != null) {
-                if (!(g instanceof ArtisanGolemEntity builder)
-                        || !(level.getPlayerByUUID(drawing.site().player()) instanceof net.minecraft.server.level.ServerPlayer player))
-                    return true;
+                var player = GolemOperator.at((net.minecraft.server.level.ServerLevel) level, drawing.site().player());
+                if (!(g instanceof ArtisanGolemEntity builder) || player == null) return true;
                 var quote = drawing.quote(player, builder, host);
                 if (quote.step() == null || quote.step().kind() != WorkshopPlanner.Kind.SMELT) return true;
                 building.put(g.workerId(), quote);

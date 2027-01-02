@@ -68,6 +68,8 @@ public final class IntegrationContent {
     /** FTB Chunks 2101.1.24 reads the actor's world for the claim, wilderness rule and block tag.
      * For an online companion owner away from a loaded forge, resolve all three at the worksite. */
     static boolean mayWorkAt(ServerPlayer owner, ServerLevel level, BlockPos pos) {
+        if (!GolemOperator.ticking(level, pos) || !FTBChunksAPI.api().isManagerLoaded()
+                || !GolemOperator.ownerAccess(owner, level, pos)) return false;
         if (owner.serverLevel() == level) return mayModify(owner, pos, InteractionHand.MAIN_HAND);
         if (!level.isLoaded(pos) || HubContent.guarded(owner, level) || !owner.mayBuild()
                 || owner.isSpectator() || !level.mayInteract(owner, pos)) return false;

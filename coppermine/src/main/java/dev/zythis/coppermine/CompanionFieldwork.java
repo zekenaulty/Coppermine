@@ -226,12 +226,14 @@ final class CompanionFieldwork {
     /** An explicit link acts on this pot only, regardless of the optional Garden sweep around the owner. */
     boolean workPot(ServerPlayer owner, ServerLevel level, GardenPotEntity pot) {
         blocked = false;
-        if (!active(level, owner) || !kit.hasProfession(CompanionWorkshop.GARDENER)) return false;
+        if (owner == null || !owner.getUUID().equals(golem.operator()) || golem.level() != level
+                || !owner.isAlive() || owner.isSpectator() || HubContent.isHub(level)
+                || !kit.hasProfession(CompanionWorkshop.GARDENER)) return false;
         var at = pot.getBlockPos();
         var center = Vec3.atCenterOf(at);
         if (golem.getEyePosition().distanceToSqr(center) > POT_REACH * POT_REACH
                 || !loaded(level, golem.blockPosition(), at) || level.getBlockEntity(at) != pot
-                || !IntegrationContent.mayModify(owner, at, InteractionHand.MAIN_HAND)
+                || !IntegrationContent.mayWorkAt(owner, level, at)
                 || !golem.sees(level, center, at)) return false;
         return potNeedsWork(pot) && tendPot(level, pot);
     }

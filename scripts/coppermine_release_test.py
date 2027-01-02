@@ -170,6 +170,8 @@ class CoppermineReleaseTests(unittest.TestCase):
         }.items():
             self.assertEqual(jm_server[key], value, key)
 
+        ftb_world = (overrides / "config/ftbchunks-world.snbt").read_text(encoding="utf-8")
+        self.assertRegex(ftb_world, r'^\s*\{\s*force_loading:\s*\{\s*force_load_mode:\s*"always"\s*\}\s*\}\s*$')
         ftb_client = (overrides / "config/ftbchunks-client.snbt").read_text(encoding="utf-8")
         self.assertRegex(ftb_client, r"minimap:\s*\{\s*enabled:\s*false\s*\}")
         self.assertRegex(ftb_client, r"waypoints:\s*\{\s*death_waypoints:\s*false\s*\}")

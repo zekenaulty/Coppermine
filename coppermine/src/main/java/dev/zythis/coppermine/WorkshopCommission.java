@@ -201,6 +201,7 @@ public final class WorkshopCommission {
             setup.finish(player);
             return setup.power;
         }
+        if (player instanceof GolemOperator) return "Return to the workshop for your commissioning plan.";
         String issue = supply(player, setup, false);
         if (!issue.isEmpty()) return issue;
         return setup.unsafe().isEmpty() ? "Use the commissioning plan in air or on each marked conduit." : setup.unsafe();

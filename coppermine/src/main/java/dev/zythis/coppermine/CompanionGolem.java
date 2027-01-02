@@ -195,21 +195,27 @@ public final class CompanionGolem extends MobileGolem {
         if (tickCount % 20 == 0) stride();
         var player = owner == null ? null : level.getServer().getPlayerList().getPlayer(owner);
         var work = work();
-        if (player == null || !player.isAlive() || player.isSpectator()) {
-            if (work != null) work.idle(level, this);
-            getNavigation().stop();
-            if (rotorFlying()) setDeltaMovement(Vec3.ZERO);
+        boolean present = player != null && player.isAlive() && !player.isSpectator();
+        boolean near = present && player.level() == level;
+        if (!near || player.containerMenu == player.inventoryMenu || distanceToSqr(player) >= 36) tendingWorkshop = false;
+        // The portable workshop uses its own stores. Following, defending and aiming still require a live owner.
+        if (owner != null && (player == null || present)) workshopStep(level);
+        if (work != null && !rotorFlying()) {
+            var operator = player == null ? GolemOperator.at(level, owner) : present ? player : null;
+            if (operator == null) {
+                work.idle(level, this);
+                work.status = CompanionWork.Status.OWNER_AWAY;
+                getNavigation().stop();
+            } else if (tendingWorkshop) {
+                work.crack(level, this, -1);
+                getNavigation().stop();
+            } else workStep(level, operator);
+            if (near) report(level, player, distanceToSqr(player));
             return true;
         }
-        if (work != null && !rotorFlying()) {
-            // An assigned companion stays at its work while its owner is online, wherever the owner goes.
-            workshopStep(level);
-            boolean near = player.level() == level;
-            if (!near || player.containerMenu == player.inventoryMenu || distanceToSqr(player) >= 36) tendingWorkshop = false;
-            // Keep the last live reason visible in the menu even though walking and work are paused.
-            if (tendingWorkshop) { work.crack(level, this, -1); getNavigation().stop(); }
-            else workStep(level, player);
-            if (near) report(level, player, distanceToSqr(player));
+        if (!present) {
+            getNavigation().stop();
+            if (rotorFlying()) setDeltaMovement(Vec3.ZERO);
             return true;
         }
         if (player.level() != level) {
@@ -220,8 +226,6 @@ public final class CompanionGolem extends MobileGolem {
         }
 
         double separation = distanceToSqr(player);
-        workshopStep(level);
-        if(player.containerMenu==player.inventoryMenu||separation>=36)tendingWorkshop=false;
         if (rotorFitted() && (ownerFlying(player) || rotorFlying())) {
             if (!tendingWorkshop && tickCount % 10 == 0) defend(player);
             flyWith(player);

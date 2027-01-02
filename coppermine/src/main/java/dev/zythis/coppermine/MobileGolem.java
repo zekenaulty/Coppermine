@@ -106,7 +106,7 @@ public class MobileGolem extends PathfinderMob {
     }
     protected boolean serverStep(ServerLevel server) {
         if(isDeadOrDying()){getNavigation().stop();return true;}
-        if(!server.isLoaded(home)){getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);return true;}
+        if(!GolemOperator.ticking(server, home)){getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);return true;}
         var dock=dock();if(dock==null||!dock.mobility.owns(this)){discard();return false;}
         tripTicks++;dock.mobility.step(this);
         return !isRemoved();

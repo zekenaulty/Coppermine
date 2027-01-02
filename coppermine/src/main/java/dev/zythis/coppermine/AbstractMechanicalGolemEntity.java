@@ -556,6 +556,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         if(beltMounted())return docks==null?null:docks.host.refinery();
         if (level == null || level.isClientSide) return null;
         BlockPos candidate = locateCandidateWorkstationPos();
+        if (candidate != null && !GolemOperator.ticking((net.minecraft.server.level.ServerLevel) level, candidate)) return null;
         if (leasedWorkstationPos != null && !leasedWorkstationPos.equals(candidate)) {
             releaseLeasedPosition(leasedWorkstationPos);
             leasedWorkstationPos = null;

@@ -165,11 +165,12 @@ public final class GolemMobility {
     private void touch(){dock.setChanged();if(dock.getLevel()!=null&&!dock.getLevel().isClientSide)dock.sendData();}
     void state(String line){if(!line.equals(status)){status=line;touch();}}
     private boolean permitted(BlockPos pos){
-        if(owner==null||!level().isLoaded(pos))return false;
+        if(owner==null||!GolemOperator.ticking(level(), pos))return false;
         if(HubContent.isHub(level()))return false;
         var player=FakePlayerFactory.get(level(),new GameProfile(owner,"CopperlineWorker"));
         var table=ProjectTableEntity.at(level(),pos);
-        return IntegrationContent.mayModify(player,pos,InteractionHand.MAIN_HAND)&&(table==null||table.canOpen(player));
+        return GolemOperator.ownerAccess(player, level(), pos)
+                && IntegrationContent.mayModify(player,pos,InteractionHand.MAIN_HAND)&&(table==null||table.canOpen(player));
     }
     boolean allowed(BlockPos pos){
         if(!permitted(pos))return false;
@@ -205,7 +206,7 @@ public final class GolemMobility {
         if(now<nextCheck)return;nextCheck=now+40;
         var civic = villageDelivery();
         if (villageOrder != null && (civic == null || civic.remaining() == 0)) {
-            if (VillageIndustry.online(level(), owner) == null) { state("Village order waiting for its dispatcher"); return; }
+            if (VillageIndustry.dispatcher(level(), owner) == null) { state("Village order · cannot verify dispatcher"); return; }
             villageOrder = null;
             touch();
         }
@@ -409,6 +410,12 @@ public final class GolemMobility {
     }
     void step(MobileGolem worker){
         if(!owns(worker)){worker.discard();return;}
+        if (phase == Phase.OUTBOUND && destination != null && !GolemOperator.ticking(level(), destination.pos())) {
+            worker.getNavigation().stop();
+            worker.setDeltaMovement(Vec3.ZERO);
+            state("Keep route and destination ticking");
+            return;
+        }
         if(!DriveBattery.spend(fittings.getStackInSlot(0),2)){phase=Phase.STRANDED;worker.getNavigation().stop();worker.setDeltaMovement(Vec3.ZERO);state("Stranded · spring empty · fit an engine before departure");return;}
         dock.setChanged();
         if(charge()<512&&phase==Phase.OUTBOUND)returnHome("Return reserve low · returning to dock");
@@ -491,9 +498,9 @@ public final class GolemMobility {
                         || !ItemStack.isSameItemSameComponents(sample, cargo))) return;
                 int before = cargo.getCount();
                 if (singleDelivery) {
-                    var player = level().getPlayerByUUID(owner);
+                    var operator = GolemOperator.at(level(), owner);
                     var store = StationEndpoint.storage(level(), destination.pos());
-                    if (!(player instanceof ServerPlayer operator) || store == null || store != level().getBlockEntity(destination.pos())
+                    if (operator == null || store == null || store != level().getBlockEntity(destination.pos())
                             || !Blueprints.access(operator, destination.pos()) || !Blueprints.access(operator, dock.getBlockPos())
                             || returnTo == null || !returnTo.current(level()) || !Blueprints.access(operator, returnTo.pos())
                             || !permitted(returnTo.pos()) || !permitted(dock.getBlockPos())
@@ -544,6 +551,7 @@ public final class GolemMobility {
     }
     private boolean unload(){
         var table=table();
+        if (table != null && (!permitted(table.getBlockPos()) || !permitted(dock.getBlockPos()))) return false;
         if (!cargo.isEmpty() && table != null) {
             if (returnTo != null) {
                 if (!returnTo.pos().equals(table.getBlockPos()) || !returnTo.current(level())

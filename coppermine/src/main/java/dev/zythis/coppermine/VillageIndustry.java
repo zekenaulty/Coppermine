@@ -449,9 +449,9 @@ final class VillageIndustry {
 
     record Delivery(ItemStack sample, int remaining) {}
 
-    static ServerPlayer online(ServerLevel level, UUID owner) {
-        if (owner == null) return null;
-        return level.players().stream().filter(player -> player.getUUID().equals(owner) && player.isAlive()).findFirst().orElse(null);
+    static ServerPlayer dispatcher(ServerLevel level, UUID owner) {
+        var player = GolemOperator.at(level, owner);
+        return player != null && GolemOperator.canBuild(player) ? player : null;
     }
 
     private static CompoundTag deliveryProject(ServerPlayer owner, UUID id) {
@@ -461,7 +461,7 @@ final class VillageIndustry {
     }
 
     static Delivery delivery(ServerLevel level, UUID owner, UUID projectId, UUID worker, BlockPos dock, BlockPos target) {
-        var player = online(level, owner);
+        var player = dispatcher(level, owner);
         if (player == null || player.level() != level) return null;
         var project = deliveryProject(player, projectId);
         var entry = contract(project.getString("Plan"));
@@ -477,10 +477,11 @@ final class VillageIndustry {
     static void delivered(ServerLevel level, UUID owner, UUID projectId, UUID worker, BlockPos dock, BlockPos port, int amount) {
         var order = delivery(level, owner, projectId, worker, dock, port);
         if (order == null || amount <= 0) return;
-        var player = online(level, owner);
+        var player = dispatcher(level, owner);
         var project = deliveryProject(player, projectId);
         int total = Math.min(DELIVERY, project.getInt("Delivered") + amount);
         project.putInt("Delivered", total);
+        GolemOrders.delivered(player, projectId, worker, total);
         Copperline.say(player, "Village cargo received · " + total + "/" + DELIVERY + ".");
     }
 

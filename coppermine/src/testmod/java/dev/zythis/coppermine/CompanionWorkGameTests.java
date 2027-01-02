@@ -183,21 +183,19 @@ public final class CompanionWorkGameTests {
             h.assertTrue(manager.getOrCreateData(neighbor).claim(source, chunk, false).isSuccess(), "neighbor claim failed");
             other.tickCount = 100;
             other.workStep(level, owner);
-            h.assertTrue(other.work() == null, "periodic check ignored the new owner of the forge chunk");
+            h.assertTrue(other.work() != null && other.work().status == CompanionWork.Status.FORBIDDEN, "periodic check ignored the new owner of the forge chunk");
             miner.tickCount = 101;
             miner.workStep(level, owner);
-            h.assertTrue(miner.work() == null && forge.xp(FORGING) == 1 && forge.xp(HONING) == 1
+            h.assertTrue(miner.work() == job && job.status == CompanionWork.Status.FORBIDDEN && forge.xp(FORGING) == 1 && forge.xp(HONING) == 1
                     && ItemStack.matches(tool, kit.tool()) && kit.skills.experience(GolemSkills.Discipline.MINING) == 1
                     && ledger.equals(kit.skills.ledger(MiningSkill.GOLEM_POCKETS))
                     && count(miner, Items.COBBLESTONE) == 1 && count(miner, Items.FLINT) == 0,
-                    "denied retry paid cargo, wear or practice, or kept the link");
+                    "denied retry paid cargo, wear or practice, or forgot the link");
             manager.setBypassProtection(owner.getUUID(), true);
             h.assertTrue(IntegrationContent.mayWorkAt(owner, level, pos), "FTB bypass ignored");
             manager.setBypassProtection(owner.getUUID(), false);
             manager.getChunk(chunk).unclaim(source, true);
-            owner.setServerLevel(level);
-            assign(h, miner, pos);
-            owner.setServerLevel(level.getServer().getLevel(Level.NETHER));
+            miner.tickCount += 20;
             cut(h, miner, owner, forge, 1);
             h.assertTrue(count(miner, Items.FLINT) == 2 && count(miner, Items.COBBLESTONE) == 2
                     && miner.work().pocket == null, "authorized retry lost or duplicated the held pocket");

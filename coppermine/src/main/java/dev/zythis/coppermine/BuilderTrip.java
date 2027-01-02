@@ -137,15 +137,15 @@ final class BuilderTrip {
     void step(MobileGolem body) {
         boolean outbound = drive.phase() == GolemMobility.Phase.OUTBOUND;
         var job = dock.buildOrder();
-        var player = job == null ? null : body.level().getPlayerByUUID(job.owner());
-        if (outbound && (!(player instanceof ServerPlayer owner) || !job.mobile()
+        var owner = job == null ? null : GolemOperator.at((net.minecraft.server.level.ServerLevel) body.level(), job.owner());
+        if (outbound && (owner == null || !job.mobile()
                 || !job.current(job.plot(owner))
                 || dock.isPausedByRedstone() || dock.workRpm() == 0 || dock.isOverStressed()
                 || target == null || load.isEmpty())) {
             drive.returnHome("Construction paused · returning with supplies");
             outbound = false;
         }
-        if (body.tripTicks() % 40 == 1 && player instanceof ServerPlayer owner)
+        if (body.tripTicks() % 40 == 1 && owner != null && !(owner instanceof GolemOperator))
             owner.displayClientMessage(Component.literal(drive.status()), true);
         if (body.tripTicks() % 20 == 1) body.refreshEquipment(dock);
         body.showBuilder(fitted(), load);
@@ -169,7 +169,6 @@ final class BuilderTrip {
                     pause("Check station connection");
                     return;
                 }
-                var owner = (ServerPlayer) player;
                 String result = job.advance(owner, dock, ws, body);
                 if (result != null && target == null && !load.isEmpty())
                     result = job.advance(owner, dock, ws, body);
