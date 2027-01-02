@@ -9,6 +9,8 @@ python scenarios/harness_activation.py PHASE [PHASE ...] --game-dir runs/qa-clie
   shared    bind the engage key to G through Controls, as controls saved before #535 have it, and press it: Curios opens
             over the rotor and chat names the clash. The notice shows once a session.
             Leaves the key on G, so run it last. Frames G-*
+  moved     from the title screen, with G saved, config/coppermine-harness-key.txt absent and a world to join: the key moves
+            to H, chat says so and H engages. Then choose G in Controls, rejoin, and G is kept. Frames M-*
   gears     hold, then tap the gear key on the harness and on a chopper, then engage again: taps count and none carry over.
             Frames V-*. Needs the default keys
 --key is the engage key the phases press, key.keyboard.h unless given. Results go to EVIDENCE_DIR/PHASE.json.
@@ -24,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ui  # noqa: E402
+from origin_waypoint import join_latest, quit_to_title  # noqa: E402
 
 HARNESS = "coppermine:rotor_harness"
 WORDS = ("coppermine", "rotor", "harness", "fly", "flight", "chopper", "skill", "belt", "golem")
@@ -179,16 +182,49 @@ class Run:
         self.close()
         return found
 
-    def shared(self):
-        session = self.session
+    def saved(self):
+        text = (Path(self.session.game_dir) / "options.txt").read_text(encoding="utf-8")
+        return re.search(r"^key_key\.coppermine\.harness_engage:(.*)$", text, re.M)[1]
+
+    def bind_g(self, frame):
         self.controls()
         self.type("rotor")
         # Key rows aren't reported as widgets. Fly on/off is the third of the three rotor rows.
-        session.act("shared", "mouse", "click", "--x", 397, "--y", 100)
+        self.session.act("bind", "mouse", "click", "--x", 397, "--y", 100)
         time.sleep(0.3)
-        self.press("key.keyboard.g", "shared")
+        self.press("key.keyboard.g", "bind")
         time.sleep(0.5)
-        session.frame("G-bound")
+        self.session.frame(frame)
+
+    def moved(self):
+        session = self.session
+        found = {"saved": self.saved()}
+        mark = session.chat_mark()
+        join_latest(session)
+        session.frame("M-joined", settle=20)
+        found["chat"] = [line for line in session.chat_since(mark) if "Rotor Harness now flies" in line]
+        found["moved"] = self.saved()
+        self.settle()
+        self.wear()
+        time.sleep(0.6)
+        self.press("key.keyboard.h")
+        session.frame("M-engaged", settle=8)
+        found["on_h"] = self.reading()
+        self.press("key.keyboard.h")
+        self.bind_g("M-chosen")
+        self.close()
+        found["chosen"] = self.saved()
+        quit_to_title(session)
+        mark = session.chat_mark()
+        join_latest(session)
+        time.sleep(1)
+        found["rejoined"] = self.saved()
+        found["chat_again"] = [line for line in session.chat_since(mark) if "Rotor Harness now flies" in line]
+        return found
+
+    def shared(self):
+        session = self.session
+        self.bind_g("G-bound")
         self.settle()
         self.wear()
         time.sleep(0.6)
@@ -232,7 +268,7 @@ class Run:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("phases", nargs="+", choices=("world", "refusals", "flight", "search", "gears", "shared"))
+    parser.add_argument("phases", nargs="+", choices=("world", "refusals", "flight", "search", "gears", "moved", "shared"))
     parser.add_argument("--game-dir", required=True)
     parser.add_argument("--evidence", required=True)
     parser.add_argument("--key", default="key.keyboard.h")
