@@ -287,7 +287,7 @@ public final class MillUpgrade {
             status = problem.isEmpty() ? "Ready. Choose Finish to record this tier. No sample batch needed." : problem;
         } else {
             status = WorkshopGuidance.benefit(target.family(), target.stage(), target.branch())
-                + " Start upgrade, build by hand, then Finish.";
+                + " Start upgrade, build it or assign an Artisan, then Finish.";
         }
         data.putString("Status", status);
         if (player.connection != null && player.connection.getConnection().channel() != null)
