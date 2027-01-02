@@ -203,36 +203,8 @@ final class ConstructionProduction {
         inputs.addAll(step.extra());
         var payment = bind(view, inputs);
         if (payment == null) return Quote.waitFor(part, count, need + "Recheck supplies for " + name(product));
-        if (worker != builder && !partnerPayment(worker, drawer, step, bill.spare()))
-            return Quote.waitFor(part, count, need + "Set aside named or committed inputs for " + name(product));
         return new Quote(part, count, step, worker, payment, row.job, need + "Making " + name(product)
             + (row.job == null ? "" : " for order #" + row.job.orderId()));
-    }
-
-    // A partner pays its own native recipe, including broad tag choices. Simulate that choice
-    // in the same slot order and refuse to commit another cell's finish or a configured item.
-    private static boolean partnerPayment(AbstractMechanicalGolemEntity worker, ProjectTableEntity drawer,
-                                          WorkshopPlanner.Step step, Map<Item, Long> spare) {
-        if (worker instanceof ProcessGolemEntity && step.kind() != WorkshopPlanner.Kind.FABRICATE) {
-            var trial = drawer.scratch();
-            if (!trial.transformSupply(step.inputs(), List.of(), false)) return false;
-            for (var e : drawer.spendableGroups()) {
-                var sample = e.getKey();
-                long taken = drawer.physicalSupply(sample) - trial.physicalSupply(sample);
-                if (taken > 0 && (!sample.isComponentsPatchEmpty() || taken > spare.getOrDefault(sample.getItem(), 0L)))
-                    return false;
-            }
-            return true;
-        }
-        var stores = worker instanceof ArtisanGolemEntity artisan ? List.of(artisan.buffer(), drawer) : List.of(drawer);
-        var trial = GolemSupplies.reserve(stores, step.inputs());
-        if (trial == null) return false;
-        var left = new LinkedHashMap<>(spare);
-        for (int i = 0; i < step.inputs().size(); i++) {
-            var sample = trial.paid(i);
-            if (!sample.isComponentsPatchEmpty() || left.merge(sample.getItem(), -1L, Long::sum) < 0) return false;
-        }
-        return true;
     }
 
     // Bind ingredient tags to the free units in the drawing's allocation. Running the same broad
@@ -292,7 +264,10 @@ final class ConstructionProduction {
             }
             if (missing.size() >= best) continue;
             best = missing.size();
-            why = "Supply " + GolemWorkReport.items(missing) + drawer.reserveHint(missing);
+            boolean customized = drawer.spendableGroups().stream().map(Map.Entry::getKey)
+                .anyMatch(s -> !s.isComponentsPatchEmpty() && missing.stream().anyMatch(i -> i.test(s)));
+            why = "Supply " + GolemWorkReport.items(missing) + drawer.reserveHint(missing)
+                + (customized ? " · Use plain items. Named or modified parts stay in the drawer." : "");
         }
         return why.isEmpty() ? "Supply " + name(part) + " or check available recipes and workers" : why;
     }

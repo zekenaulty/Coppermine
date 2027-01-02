@@ -148,12 +148,19 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         var table=ws.drawer(level);
         ItemStack fabrication=ItemStack.EMPTY;
         boolean paid;
+        var exact = job == null ? null : job.buildingInputs();
+        if (exact != null && table == null) { idle("Reconnect the station drawer"); return; }
         if(holder.value() instanceof IntegrationPlan plan){
-            var result=fabricate((net.minecraft.server.level.ServerLevel)level,ws,plan,false);
+            var result = exact == null ? fabricate((net.minecraft.server.level.ServerLevel)level,ws,plan,false)
+                : GolemFabrication.run((net.minecraft.server.level.ServerLevel)level,plan,job.knowledge(),List.of(table),false,false,exact);
             if(!result.blocker().isEmpty()){idle(result.blocker());return;}
             fabrication=result.product();paid=!fabrication.isEmpty();
-        }else paid=table!=null&&table.transformSupply(ingredients,List.of(),false);
+        } else if (exact != null) {
+            var tx = GolemSupplies.reservePlain(List.of(table), exact);
+            paid = tx != null && tx.returnContainers() && tx.commit();
+        } else paid=table!=null&&table.transformSupply(ingredients,List.of(),false);
         if(!paid){
+            if (exact != null) { idle("Check Builder inputs and return space"); return; }
             // Make what is missing from the workshop's own stock, recursively, before giving up.
             var preparing=table==null?null:prepare(ws,ingredients,rpm);
             if(preparing!=null){state=preparing;showPreparation(state);return;}

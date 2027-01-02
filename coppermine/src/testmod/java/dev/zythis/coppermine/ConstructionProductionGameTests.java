@@ -285,8 +285,13 @@ public final class ConstructionProductionGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "test_room", batch = BATCH)
-    public static void partnerCannotSpendNamedStockAheadOfPlainInputs(GameTestHelper h) {
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 350)
+    public static void partnerPaysPlainBehindNamed(GameTestHelper h) { partnerPayment(h, true); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 350)
+    public static void partnerPaysPlainAheadOfNamed(GameTestHelper h) { partnerPayment(h, false); }
+
+    private static void partnerPayment(GameTestHelper h, boolean namedFirst) {
         var level = h.getLevel();
         var station = CoordinatorGameTests.station(h);
         var table = station.table();
@@ -294,22 +299,48 @@ public final class ConstructionProductionGameTests {
         var press = AdvancedWorksGameTests.golem(h, table, false, Direction.WEST);
         var named = new ItemStack(IRON_INGOT);
         named.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Keep me"));
+        var player = VillageBoardGameTests.viewer(level, namedFirst ? "NamedFirst" : "PlainFirst");
+        var at = station.workstationPos().west(2);
+        player.setPos(at.getCenter());
+        CommissionRewardGameTests.login(player);
+        level.addNewPlayer(player);
+        var site = new ConstructionSupply.Site(player.getUUID(), UUID.randomUUID(), level.dimension().location(), at, Direction.WEST);
+        var sheet = item("create:iron_sheet");
+        var request = new ConstructionProduction.Request(site, List.of(List.of(sheet)), (p,w,s) -> true);
+        if (!namedFirst) put(table, "minecraft:iron_ingot", 1);
         h.assertTrue(table.depositDrawer(-1, named.copy(), false).isEmpty(), "named fixture");
-        put(table, "minecraft:iron_ingot", 1);
-        var lot = site(h);
-        var parts = List.of(List.of(item("create:iron_sheet")));
         h.startSequence().thenWaitUntil(() -> h.assertTrue(station.holdsWorkerLease(builder.workerId())
                 && station.holdsWorkerLease(press.workerId()) && press.workRpm() != 0 && builder.workRpm() != 0, "drive"))
             .thenExecute(() -> {
-                var refusal = ConstructionProduction.next(level, station, builder, 0, lot, parts);
-                h.assertTrue(refusal.step() == null && refusal.status().contains("named") && table.physicalSupply(named) == 1
-                    && table.physicalSupply(new ItemStack(IRON_INGOT)) == 1, refusal.status());
-                h.assertTrue(ItemStack.matches(named, table.tryWithdrawMatching(s -> ItemStack.matches(s, named), 1)), "named input changed");
-                var ready = ConstructionProduction.next(level, station, builder, 0, lot, parts);
+                if (namedFirst) {
+                    var shortage = request.quote(player, builder, station);
+                    h.assertTrue(shortage.step() == null && shortage.status().contains("plain")
+                        && table.physicalSupply(named) == 1, shortage.status());
+                    put(table, "minecraft:iron_ingot", 1);
+                }
+                var first = table.drawerPreview(table.nextSupplySlot(ProjectTableEntity.GRID));
+                h.assertTrue(first.is(IRON_INGOT) && ItemStack.matches(named, first) == namedFirst, "drawer order");
+                var ready = request.quote(player, builder, station);
                 h.assertTrue(ready.maker() == press && ready.step() != null, ready.status());
+                ConstructionMaterials.manufacture(player, builder, station, request);
+                if (namedFirst) {
+                    var taken = table.tryWithdrawMatching(i -> i.is(IRON_INGOT) && i.isComponentsPatchEmpty(), 1);
+                    h.assertTrue(taken.is(IRON_INGOT), "remove plain stock before the Press claims");
+                }
+            }).thenExecuteAfter(12, () -> {
+                if (!namedFirst) return;
+                h.assertTrue(table.physicalSupply(named) == 1 && !press.dispatchPaid()
+                    && table.countItem(sheet) == 0 && press.batches() == 0, "stale request spent the named ingot");
+                put(table, "minecraft:iron_ingot", 1);
+                ConstructionMaterials.manufacture(player, builder, station, request);
+            }).thenWaitUntil(() -> h.assertTrue(table.countItem(sheet) == 1, press.status()))
+            .thenExecute(() -> {
+                h.assertTrue(press.batches() == 1 && table.physicalSupply(named) == 1
+                    && table.physicalSupply(new ItemStack(IRON_INGOT)) == 0, "plain debit");
+                h.assertTrue(ItemStack.matches(named, table.tryWithdrawMatching(s -> ItemStack.matches(s, named), 1)), "name lost");
+                level.removePlayerImmediately(player, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
             }).thenSucceed();
     }
-
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 400)
     public static void existingOrderKeepsItsRecipePauseAndSingleDelivery(GameTestHelper h) {
         var level = h.getLevel();
@@ -789,5 +820,38 @@ public final class ConstructionProductionGameTests {
                 h.assertTrue(worker.batches() == 2 && !worker.dispatchPaid() && drawer.countItem(shaft) == 7
                     && drawer.countItem(cog) == 1 && drawer.coordinator().size() == 0, "surplus or queue drift");
             }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 500)
+    public static void builderUsesOwnersLessonAndOnlyPlainFabricationParts(GameTestHelper h) {
+        var level = h.getLevel();
+        var table = WorkshopPlanningGameTests.table(h, new BlockPos(5, 3, 3));
+        var builder = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        var owner = VillageBoardGameTests.viewer(level, "KilnParts");
+        var ground = table.getBlockPos().east(2);
+        owner.setPos(ground.getCenter());
+        var lot = new ConstructionSupply.Site(owner.getUUID(), UUID.randomUUID(), level.dimension().location(), ground, Direction.SOUTH);
+        var kiln = item("coppermine:integrated_kiln");
+        var drawing = new ConstructionProduction.Request(lot, List.of(List.of(kiln)), (p,w,s) -> true);
+        var named = new ItemStack(CHEST);
+        named.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Keep me"));
+        h.assertTrue(table.depositDrawer(-1, named.copy(), false).isEmpty(), "named fixture");
+        put(table, "minecraft:chest", 3);
+        put(table, "minecraft:hopper", 3);
+        put(table, "minecraft:copper_ingot", 2);
+        put(table, "minecraft:furnace", 1);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(builder.workRpm() != 0 && table.holdsWorkerLease(builder.workerId()), "drive"))
+            .thenExecute(() -> {
+                var refusal = ConstructionMaterials.manufacture(owner, builder, table, drawing);
+                h.assertTrue(!builder.dispatchPaid() && table.countItem(HOPPER) == 3
+                    && table.physicalSupply(new ItemStack(CHEST)) == 3, refusal);
+                Copperline.data(owner).putInt("FabricationKnowledge", IntegrationPlan.Mastery.KILN.bit);
+                var status = ConstructionMaterials.manufacture(owner, builder, table, drawing);
+                h.assertTrue(builder.pendingUnits(new ItemStack(kiln)) == 1, status);
+            }).thenWaitUntil(() -> h.assertTrue(table.countItem(kiln) == 1, builder.status()))
+            .thenExecute(() -> h.assertTrue(table.physicalSupply(named) == 1 && table.physicalSupply(new ItemStack(CHEST)) == 0
+                && table.countItem(HOPPER) == 0 && table.countItem(FURNACE) == 0 && table.countItem(COPPER_INGOT) == 0
+                && builder.batches() == 1 && table.coordinator().size() == 0, "paid without changing the named chest"))
+            .thenSucceed();
     }
 }

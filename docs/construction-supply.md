@@ -38,7 +38,7 @@ Check the Artisan's status for the part still owed, what is being made or the ne
 
 You can place parts yourself at any time. They count, and the worker skips them. If the lot is blocked, a part is refused or the drawer has no room for a returned bucket or crank, nothing is spent. Fix the cause and the same job carries on. Stopping leaves every placed part where it stands. The worker never clears blocks, moves a machine or swaps in a cheaper part. At Tier II it returns the starter's crank to the drawer.
 
-Renamed, filled or customized items stay in the drawer. Supply plain parts.
+The Builder and its manufacturing partners use plain ingredients first, whichever slot they occupy. If only named or modified items are left, add plain stock to resume. Your named ingot can stay in the drawer.
 
 In a private design, a stacked block takes as many items as it holds, so a double slab takes two and three candles take three. A waterlogged block also takes a water bucket and returns the empty one. In the Nether, the worker builds any shop whose drawing has no water.
 
@@ -80,4 +80,4 @@ For a **forecast** across assignments sharing a drawer, call [ConstructionSupply
 
 Use the Artisan as an existing production partner. The [Coordinator](../coppermine/src/main/java/dev/zythis/coppermine/WorkshopCoordinator.java) also ranks a Mixer for ordinary crafting. Mechanical Assembly handles sequenced assembly. No new golem prerequisite is needed. [Companion cranking](https://github.com/zekenaulty/Coppermine/issues/398#issuecomment-8089118903) still needs a reachable crank and a valid Create network. Keep its native speed, direction and stress.
 
-A Coordinator can dispatch station orders on a Project Table or Advanced Refinery. The existing finite [Request](workshop-production.md) control requires an equipped refinery and crew. Its [refinery kiln](advanced-refinery.md) uses powered fan batches, operating water and lava (1,000 mB each) and kindled heat. It does not use this example's coal price. A future adapter must use that route's own timing and eligibility.
+A Coordinator can dispatch station orders on a Project Table or Advanced Refinery. The existing finite [Request](workshop-production.md) control requires an equipped refinery and crew. Its [refinery kiln](advanced-refinery.md) uses powered fan batches, operating water and lava (1,000 mB each) and kindled heat. It does not use this example's coal price. A workshop assignment uses that firing route when a recipe and the required equipment are available. [See the station and installation receipts](evidence/dispatch-971-builder/README.md).

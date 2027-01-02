@@ -689,12 +689,18 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     // The assigned Artisan cannot claim its own hint. Pay one qualified operation with
     // the exact free drawer units, then use the normal powered work and delivery paths.
     String startConstructionCraft(GolemWorkstation ws, WorkshopPlanner.Producer recipe,
-                                  List<Ingredient> payment, WorkshopCoordinator.Job order) {
+                                  List<Ingredient> payment, WorkshopCoordinator.Job order, int knowledge) {
         var sl = (ServerLevel) level;
         var drawer = ws.drawer(sl);
         var need = toolFor(recipe);
         if (need != null && !equip(ws, need)) return "Check the fitted tool";
-        if (recipe.kind() == WorkshopPlanner.Kind.FABRICATE) return "Check fabrication";
+        if (recipe.kind() == WorkshopPlanner.Kind.FABRICATE) {
+            var result = GolemFabrication.run(sl, (IntegrationPlan) recipe.holder().value(), knowledge,
+                List.of(drawer), false, false, payment);
+            if (result.product().isEmpty()) return result.needsParts() ? "Check fabrication inputs" : result.blocker();
+            beginPaidConstruction(ws, recipe, order, List.of(result.product()));
+            return "";
+        }
         var basin = basinPayment(recipe.fluids());
         if (basin == null || payment.size() != recipe.inputs().size() + basin.buckets().size())
             return "Check basin and buckets";
@@ -811,6 +817,14 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             finishStationBatch(ws,products);products.clear();committed=false;publishPaid(ws);batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
         }
         if(construction!=null){build(sl,ws);return;}
+        var help = stationJob();
+        if (help != null && help.buildingInputs() != null) {
+            var recipe = WorkshopPlanner.producer(sl, help.recipe());
+            if (recipe == null) { idle("Check Builder recipe"); return; }
+            String issue = startConstructionCraft(ws, recipe, help.buildingInputs(), help, help.knowledge());
+            if (!issue.isEmpty()) idle(issue);
+            return;
+        }
         if(mode==Mode.TOOLING){
             var table=ws.drawer(level);
             if(!toolmaking(ws)){idle("Fit a Toolmaking Module to the workstation");return;}

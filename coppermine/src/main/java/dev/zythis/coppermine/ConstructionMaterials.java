@@ -113,7 +113,8 @@ final class ConstructionMaterials {
         var book = table.coordinator();
         if (order != null && (book.standing(order.orderId()) != order || !book.valid(order)))
             return request.status() + " · recheck the order";
-        String issue = worker.startConstructionCraft(ws, step.producer(), request.payment(), order);
+        String issue = worker.startConstructionCraft(ws, step.producer(), request.payment(), order,
+            order == null ? IntegrationPlan.Mastery.earned(player) : order.knowledge());
         if (!issue.isEmpty()) return request.status() + " · " + issue;
         return request.status();
     }

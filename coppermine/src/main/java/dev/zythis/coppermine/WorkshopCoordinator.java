@@ -29,7 +29,13 @@ public final class WorkshopCoordinator {
                             boolean paused, long stock, long pending, String status, boolean once) {}
     public record WorkerView(BlockPos pos, String name, String role, String status, long orderId) {}
     public record Job(UUID station, long orderId, ItemStack target, ResourceLocation recipe, boolean keepStock,
-                      int quantity, int knowledge, long version, boolean once, UUID issuer) {
+                      int quantity, int knowledge, long version, boolean once, UUID issuer,
+                      List<Ingredient> buildingInputs) {
+        // A Builder hint pays in the claiming tick or expires. Never persist an unpaid allocation.
+        public Job(UUID station, long orderId, ItemStack target, ResourceLocation recipe, boolean keepStock,
+                   int quantity, int knowledge, long version, boolean once, UUID issuer) {
+            this(station, orderId, target, recipe, keepStock, quantity, knowledge, version, once, issuer, null);
+        }
         public Job(UUID station,long orderId,ItemStack target,ResourceLocation recipe,boolean keepStock,int quantity,int knowledge,long version,boolean once){
             this(station,orderId,target,recipe,keepStock,quantity,knowledge,version,once,null);
         }
@@ -153,7 +159,7 @@ public final class WorkshopCoordinator {
             // Same keep-stock helper as a native ingredient request. An unpaid hint expires
             // immediately, so the next poll must check the assignment again before paying.
             return new Job(stationId, nextSupply--, product, step.recipe(), true, (int) held + 1,
-                    IntegrationPlan.Mastery.earned(owner), 1, false, ProductionMastery.issuer(owner));
+                    IntegrationPlan.Mastery.earned(owner), 1, false, ProductionMastery.issuer(owner), quote.payment());
         }
         return null;
     }
@@ -353,6 +359,9 @@ public final class WorkshopCoordinator {
         var task = new Task(p.id(), p, p.holder(), p.kind(), p.inputs());
         AbstractMechanicalGolemEntity best = null;
         for (var w : crew) {
+            // A sequencer buys later steps independently. Only the Artisan's single-charge
+            // assembly can honour a Builder's exact inputs for the whole recipe at this point.
+            if (w instanceof AssemblyGolemEntity) continue;
             if (w.mobility.away() || w.dispatchPaid() || w.stationJob() != null || w.isPausedByRedstone()
                     || w.workRpm() == 0 || w.isOverStressed()) continue;
             if (w != builder && (!w.dispatchReadiness().equals("Ready") || !w.preparing().isEmpty())) continue;
