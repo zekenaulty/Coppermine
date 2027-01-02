@@ -1,0 +1,67 @@
+[packon]
+There are 1 of a max of 4 players online
+The time is 3515
+1607, -60, 1603 has the following block data: [{count: 63, Slot: 0b, id: "minecraft:cobblestone"}, {count: 7, Slot: 1b, id: "minecraft:coal"}, {count: 1, Slot: 2b, id: "minecraft:stone"}]
+1655, -60, 1603 has the following block data: [{count: 64, Slot: 0b, id: "minecraft:cobblestone"}, {count: 7, Slot: 1b, id: "minecraft:coal"}]
+1605, -60, 1606 has the following block data: {Progress: {forging: 10L, honing: 10L}, x: 1605, y: -60, z: 1606, id: "coppermine:cobbleforge"}
+Companion Golem has the following entity data: 10
+Companion Golem has the following entity data: [{count: 11, Slot: 0, id: "minecraft:cobblestone"}]
+[packempty1]
+There are 0 of a max of 4 players online
+The time is 3621
+1607, -60, 1603 has the following block data: [{count: 62, Slot: 0b, id: "minecraft:cobblestone"}, {count: 7, Slot: 1b, id: "minecraft:coal"}, {count: 2, Slot: 2b, id: "minecraft:stone"}]
+1605, -60, 1606 has the following block data: {Progress: {forging: 13L, honing: 13L}, x: 1605, y: -60, z: 1606, id: "coppermine:cobbleforge"}
+Companion Golem has the following entity data: 13
+Companion Golem has the following entity data: [{count: 13, Slot: 0, id: "minecraft:cobblestone"}, {count: 4, Slot: 1, id: "minecraft:iron_nugget"}]
+[packempty2]
+There are 0 of a max of 4 players online
+The time is 3736
+1607, -60, 1603 has the following block data: [{count: 62, Slot: 0b, id: "minecraft:cobblestone"}, {count: 7, Slot: 1b, id: "minecraft:coal"}, {count: 2, Slot: 2b, id: "minecraft:stone"}]
+1605, -60, 1606 has the following block data: {Progress: {forging: 17L, honing: 17L}, x: 1605, y: -60, z: 1606, id: "coppermine:cobbleforge"}
+Companion Golem has the following entity data: 17
+Companion Golem has the following entity data: [{count: 17, Slot: 0, id: "minecraft:cobblestone"}, {count: 4, Slot: 1, id: "minecraft:iron_nugget"}]
+[restart1]
+There are 0 of a max of 4 players online
+The time is 3894
+1607, -60, 1603 has the following block data: [{count: 61, Slot: 0b, id: "minecraft:cobblestone"}, {count: 7, Slot: 1b, id: "minecraft:coal"}, {count: 3, Slot: 2b, id: "minecraft:stone"}]
+1605, -60, 1606 has the following block data: {Progress: {forging: 21L, honing: 21L}, x: 1605, y: -60, z: 1606, id: "coppermine:cobbleforge"}
+Companion Golem has the following entity data: 21
+Companion Golem has the following entity data: [{count: 22, Slot: 0, id: "minecraft:cobblestone"}, {count: 4, Slot: 1, id: "minecraft:iron_nugget"}]
+[restart2]
+There are 0 of a max of 4 players online
+The time is 4181
+1607, -60, 1603 has the following block data: [{count: 60, Slot: 0b, id: "minecraft:cobblestone"}, {count: 7, Slot: 1b, id: "minecraft:coal"}, {count: 4, Slot: 2b, id: "minecraft:stone"}]
+1605, -60, 1606 has the following block data: {Progress: {forging: 31L, honing: 31L}, x: 1605, y: -60, z: 1606, id: "coppermine:cobbleforge"}
+Companion Golem has the following entity data: 31
+Companion Golem has the following entity data: [{count: 31, Slot: 0, id: "minecraft:cobblestone"}, {count: 4, Slot: 1, id: "minecraft:iron_nugget"}]
+[never1]
+There are 0 of a max of 4 players online
+The time is 4353
+[never2]
+There are 0 of a max of 4 players online
+The time is 4579
+[neverjoin]
+There are 1 of a max of 4 players online
+The time is 4736
+1607, -60, 1603 has the following block data: [{count: 59, Slot: 0b, id: "minecraft:cobblestone"}, {count: 7, Slot: 1b, id: "minecraft:coal"}, {count: 5, Slot: 2b, id: "minecraft:stone"}]
+1655, -60, 1603 has the following block data: [{count: 64, Slot: 0b, id: "minecraft:cobblestone"}, {count: 7, Slot: 1b, id: "minecraft:coal"}]
+1605, -60, 1606 has the following block data: {Progress: {forging: 33L, honing: 33L}, x: 1605, y: -60, z: 1606, id: "coppermine:cobbleforge"}
+Companion Golem has the following entity data: 33
+Companion Golem has the following entity data: [{count: 33, Slot: 0, id: "minecraft:cobblestone"}, {count: 4, Slot: 1, id: "minecraft:iron_nugget"}, {count: 1, Slot: 2, id: "minecraft:gravel"}, {count: 3, Slot: 3, id: "minecraft:andesite"}]
+[neverleave]
+There are 0 of a max of 4 players online
+The time is 4941
+[refreshed archive finalone]
+There are 0 of a max of 4 players online:
+The time is 5425
+1607, -60, 1603 has the following block data: [{count: 58, Slot: 0b, id: "minecraft:cobblestone"}, {count: 7, Slot: 1b, id: "minecraft:coal"}, {count: 6, Slot: 2b, id: "minecraft:stone"}]
+1605, -60, 1606 has the following block data: {Progress: {forging: 41L, honing: 41L}, x: 1605, y: -60, z: 1606, id: "coppermine:cobbleforge"}
+Companion Golem has the following entity data: 40
+Companion Golem has the following entity data: [{count: 41, Slot: 0, id: "minecraft:cobblestone"}, {count: 4, Slot: 1, id: "minecraft:iron_nugget"}, {count: 1, Slot: 2, id: "minecraft:gravel"}, {count: 3, Slot: 3, id: "minecraft:andesite"}]
+[refreshed archive finaltwo]
+There are 0 of a max of 4 players online:
+The time is 5640
+1607, -60, 1603 has the following block data: [{count: 57, Slot: 0b, id: "minecraft:cobblestone"}, {count: 7, Slot: 1b, id: "minecraft:coal"}, {count: 7, Slot: 2b, id: "minecraft:stone"}]
+1605, -60, 1606 has the following block data: {Progress: {forging: 48L, honing: 48L}, x: 1605, y: -60, z: 1606, id: "coppermine:cobbleforge"}
+Companion Golem has the following entity data: 47
+Companion Golem has the following entity data: [{count: 48, Slot: 0, id: "minecraft:cobblestone"}, {count: 4, Slot: 1, id: "minecraft:iron_nugget"}, {count: 2, Slot: 2, id: "minecraft:gravel"}, {count: 3, Slot: 3, id: "minecraft:andesite"}]
