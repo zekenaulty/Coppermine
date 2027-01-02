@@ -29,6 +29,7 @@ final class BuilderTrip {
     boolean fitted() { return !rotor.isEmpty(); }
     ItemStack load() { return load.copy(); }
     BlockPos target() { return target; }
+    BlockPos exit() { return exit; }
 
     void fit(ServerPlayer player, ItemStack held) {
         if (drive.away()) {

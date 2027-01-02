@@ -56,6 +56,10 @@ final class BuilderMotion {
         return (body.powerBits() & 8) != 0 && goal.getY() > body.home().getY() + 1;
     }
 
+    boolean nextStepTicking(net.minecraft.server.level.ServerLevel level, BlockPos goal) {
+        return !goal.equals(destination) || steps.isEmpty() || GolemOperator.ticking(level, steps.getFirst());
+    }
+
     boolean ready(MobileGolem body, BlockPos goal) {
         return building && goal.equals(destination) && windup >= STRIKE && body.isAlive() && !body.isNoAi()
                 && (body.onGround() || body.builderFlying()) && atGoal(body, goal);

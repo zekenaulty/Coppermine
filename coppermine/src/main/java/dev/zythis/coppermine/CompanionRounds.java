@@ -181,7 +181,7 @@ final class CompanionRounds {
             }
             if (job.pocket != null) held = job;
             if (!GolemOperator.ticking(level, job.pos)) {
-                waiting = UNLOADED;
+                job.status = waiting = UNLOADED;
                 continue;
             }
             if (!job.site.accepts(level, job.pos)) {

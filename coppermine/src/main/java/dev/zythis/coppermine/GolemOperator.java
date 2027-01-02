@@ -30,6 +30,8 @@ final class GolemOperator extends FakePlayer {
         Copperline.child(getPersistentData(), Player.PERSISTED_NBT_TAG).put("CoppermineCopperline", data);
     }
 
+    @Override protected int getPermissionLevel() { return 0; }
+
     // ServerPlayer's default spawn search would load unrelated terrain.
     @Override public BlockPos adjustSpawnLocation(ServerLevel level, BlockPos spawn) { return spawn; }
 

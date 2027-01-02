@@ -84,14 +84,25 @@ public class MobileGolem extends PathfinderMob {
     public AbstractMechanicalGolemEntity dock(){
         return level().isLoaded(home)&&level().getBlockEntity(home) instanceof AbstractMechanicalGolemEntity d&&d.workerId().equals(worker)?d:null;
     }
+    // Native navigation reads FOLLOW_RANGE plus eight blocks in every direction.
+    // Check the margin before paying for a walking tick. A missing chunk is not a path failure.
+    boolean routeLoaded(ServerLevel level, BlockPos target) {
+        var path = getNavigation().getPath();
+        if (target.equals(lastTarget) && path != null && !path.isDone()) {
+            if (!GolemOperator.ticking(level, path.getNextNodePos())) return false;
+            if (level.getGameTime() < nextPath) return true;
+        }
+        var p = blockPosition();
+        int margin = CopperlineConfig.mobileRange() + 8;
+        return level.hasChunksAt(p.offset(-margin,-1,-margin), p.offset(margin,1,margin));
+    }
+
     void route(BlockPos target){
         if(level().getGameTime()<nextPath&&target.equals(lastTarget))return;
+        // Low charge or a changed order may have redirected this trip since the preflight.
+        if (!routeLoaded((ServerLevel) level(), target)) { getNavigation().stop(); return; }
         lastTarget=target;nextPath=level().getGameTime()+40;
-        var p=blockPosition();
-        // Native navigation builds its region from FOLLOW_RANGE plus eight blocks. Match the loaded-region guard.
-        int range=CopperlineConfig.mobileRange();getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(range);
-        int margin=range+8;
-        if(!level().hasChunksAt(p.offset(-margin,-1,-margin),p.offset(margin,1,margin))){pathBlocker="route chunks unloaded";getNavigation().stop();failures++;return;}
+        getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(CopperlineConfig.mobileRange());
         long began=System.nanoTime();pathAttempts++;
         var path=getNavigation().createPath(target,0);
         // The mobility controller supplies a standing cell on the registered face, never the solid inventory block.
@@ -108,9 +119,10 @@ public class MobileGolem extends PathfinderMob {
         if(isDeadOrDying()){getNavigation().stop();return true;}
         if(!GolemOperator.ticking(server, home)){getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);return true;}
         var dock=dock();if(dock==null||!dock.mobility.owns(this)){discard();return false;}
-        if (!dock.mobility.routeTicking()) {
+        if (!dock.mobility.routeTicking(this)) {
             getNavigation().stop();
             setDeltaMovement(Vec3.ZERO);
+            nextPath = 0;
             dock.mobility.state("Keep route and destination ticking");
             return true;
         }

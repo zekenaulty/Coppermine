@@ -223,7 +223,7 @@ public final class GolemMobility {
         if(!civicTrip&&!portDimension.equals(level().dimension().location().toString())){state("Registered ports belong to another dimension · clear and register here");return;}
         if(operation==Mode.FETCH&&sample.isEmpty()&&demand.isEmpty()){state("Ready · waiting for an ingredient request");return;}
         var front=dock.getBlockPos().relative(dock.facing());
-        if(!level().isLoaded(front)||!level().getBlockState(front).getCollisionShape(level(),front).isEmpty()){
+        if(!GolemOperator.ticking(level(), front)||!level().getBlockState(front).getCollisionShape(level(),front).isEmpty()){
             state("Front exit blocked · clear "+front.toShortString());return;
         }
         boolean charging=false, replaced=false;
@@ -329,7 +329,7 @@ public final class GolemMobility {
         var pos = port.pos();
         var level = level();
         var front = dock.getBlockPos().relative(dock.facing());
-        if (player.level() != level || !level.isLoaded(pos) || !level.isLoaded(front)
+        if (player.level() != level || !GolemOperator.ticking(level, pos) || !GolemOperator.ticking(level, front)
                 || !level.getBlockState(front).getCollisionShape(level, front).isEmpty()) return false;
         var store = StationEndpoint.storage(level, pos);
         if (store == null || store == home || store != level.getBlockEntity(pos)
@@ -408,14 +408,19 @@ public final class GolemMobility {
         state("Docked · winding Spring Cell");
         touch();
     }
-    boolean routeTicking() {
-        if (phase != Phase.OUTBOUND) return true;
+    boolean routeTicking(MobileGolem worker) {
         if (dock instanceof ArtisanGolemEntity artisan && artisan.builder.active()) {
-            var target = artisan.builder.target();
-            return target == null || GolemOperator.ticking(level(), target);
+            var target = phase == Phase.OUTBOUND ? artisan.builder.target() : artisan.builder.exit();
+            return target == null || GolemOperator.ticking(level(), target) && worker.buildMotion.nextStepTicking(level(), target);
         }
-        return destination == null || GolemOperator.ticking(level(), destination.pos())
-                && GolemOperator.ticking(level(), destination.pos().relative(destination.face()));
+        boolean outbound = phase == Phase.OUTBOUND && destination != null;
+        var approach = outbound ? destination.pos().relative(destination.face()) : dock.getBlockPos().relative(dock.facing());
+        if (!GolemOperator.ticking(level(), approach) || outbound && !GolemOperator.ticking(level(), destination.pos()))
+            return false;
+        boolean arrived = outbound
+                ? worker.position().distanceToSqr(Vec3.atBottomCenterOf(approach)) < .64 && visiblePort(worker)
+                : worker.position().distanceToSqr(home()) < .75;
+        return arrived || worker.routeLoaded(level(), approach);
     }
 
     void step(MobileGolem worker){

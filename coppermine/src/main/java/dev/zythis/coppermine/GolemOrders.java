@@ -6,21 +6,23 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.Tag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /** Offline work reads existing signed assignments. Only delivered totals and completed
  * assignment IDs belong to the world. Never rewrite a player file or replace a live ledger. */
@@ -31,10 +33,13 @@ final class GolemOrders extends SavedData {
 
     private GolemOrders(CompoundTag receipts) { this.receipts = receipts; }
 
-    static GolemOrders of(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(new Factory<>(
+    private static final Factory<GolemOrders> FACTORY = new Factory<>(
                 () -> new GolemOrders(new CompoundTag()), (tag, lookup) -> new GolemOrders(tag.getCompound("Pending")),
-                null), "coppermine_golem_orders");
+                null);
+    private static final String KEY = "coppermine_golem_orders";
+
+    static GolemOrders of(MinecraftServer server) {
+        return server.overworld().getDataStorage().computeIfAbsent(FACTORY, KEY);
     }
 
     @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider lookup) {
@@ -45,12 +50,14 @@ final class GolemOrders extends SavedData {
     private static final class Owner {
         CompoundTag data;
         boolean builder;
-        long retry;
+        long retry, lastUsed;
         final Map<ServerLevel, GolemOperator> actors = new HashMap<>();
     }
 
     GolemOperator operator(ServerLevel level, UUID id, ServerPlayer live) {
         var state = owners.computeIfAbsent(id, ignored -> new Owner());
+        long now = level.getServer().overworld().getGameTime();
+        state.lastUsed = now;
         if (live != null) {
             if (!live.isAlive() || !live.mayBuild() || live.isSpectator()) return null;
             var data = Copperline.data(live);
@@ -59,7 +66,6 @@ final class GolemOrders extends SavedData {
             state.data = data;
             state.builder = builder;
         } else if (state.data == null) {
-            long now = level.getServer().getTickCount();
             if (now < state.retry) return null;
             state.retry = now + 200;
             if (!read(level.getServer(), id, state)) return null;
@@ -100,10 +106,22 @@ final class GolemOrders extends SavedData {
         orders.setDirty();
     }
 
-    @SubscribeEvent static void unload(net.neoforged.neoforge.event.level.LevelEvent.Unload event) {
-        if (event.getLevel() instanceof ServerLevel level && level != level.getServer().overworld()
-                && level.getServer().overworld() != null)
-            of(level.getServer()).owners.values().forEach(state -> state.actors.remove(level));
+    // Otherwise every owner who ever ran a job could retain a player and a ledger until restart.
+    // Receipts are independent of the actor cache and will be applied again on a cache miss.
+    @SubscribeEvent static void expire(ServerTickEvent.Post event) {
+        var level = event.getServer().overworld();
+        long now = level.getGameTime();
+        if (now % 1200 != 0) return;
+        var orders = level.getDataStorage().get(FACTORY, KEY);
+        if (orders != null) orders.owners.values().removeIf(owner -> now - owner.lastUsed >= 1200);
+    }
+
+    @SubscribeEvent static void unload(LevelEvent.Unload event) {
+        if (!(event.getLevel() instanceof ServerLevel level)) return;
+        var world = level.getServer().overworld();
+        if (world == null || world == level) return;
+        var orders = world.getDataStorage().get(FACTORY, KEY);
+        if (orders != null) orders.owners.values().forEach(state -> state.actors.remove(level));
     }
 
     @SubscribeEvent static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
