@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "channel": "test",
+  "version": "0036",
+  "pipeline": "552064c57a088f98071078ed53221a3dddb5e760",
+  "artwork": "25ea844d03c087e3f0aeff683623a0d09b7faf49",
+  "inventory": "manifest/snapshot-0007.json",
+  "snapshot_id": "afd07ac20d1314df80253b67eccb3a85229220bedb193f3033d1e1031f866c0b",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.268",
+  "lock_sha256": "b27c7dd6088f975b8c14e1b7a255e2d81cf2b47d0b90754642e87576de185668",
+  "editions": [64, 16, 32]
+}
