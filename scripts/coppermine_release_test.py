@@ -124,6 +124,14 @@ class CoppermineReleaseTests(unittest.TestCase):
                           "iris.keybind.toggleShaders": "key.keyboard.f8",
                           "iris.keybind.reload": "key.keyboard.unknown"})
 
+    def test_controls_search_finds_every_coppermine_key(self):
+        # Controlling matches plain text against a key's own name only, never its category (#997).
+        names = json.loads((guidance.ROOT / "coppermine/src/main/resources/assets/coppermine/lang/en_us.json")
+                           .read_text(encoding="utf-8"))
+        keys = {key: name for key, name in names.items() if key.startswith("key.coppermine.")}
+        self.assertTrue(keys)
+        self.assertEqual([key for key, name in keys.items() if "Coppermine" not in name], [])
+
     def test_mixed_namespace_builds_are_rejected(self):
         for path in ("assets/mycraft/lang/en_us.json", "data/mycraft/recipe/furnace.json",
                      "dev/mycraft/copperline/Copperline.class", "mycraft.sorting.mixins.json"):

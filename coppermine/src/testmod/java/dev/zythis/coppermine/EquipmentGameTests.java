@@ -162,6 +162,36 @@ public final class EquipmentGameTests {
         h.succeed();
     }
     @GameTest(template="test_room")
+    public static void eachHarnessRefusalNamesItsOwnNextStepAndCostsNothing(GameTestHelper h){
+        var p=actor(h);var harness=new ItemStack(EquipmentContent.HARNESS.get());
+        refused(h,p,"Wear a Rotor Harness");
+        p.setItemSlot(EquipmentSlot.CHEST,harness);
+        refused(h,p,"unwound");
+        DriveBattery.receive(harness,32+CopperlineConfig.flightCost()-1);
+        refused(h,p,"unwound");
+        DriveBattery.receive(harness,1000);
+        harness.setDamageValue(harness.getMaxDamage()-1);
+        h.assertTrue(EquipmentProgress.worn(harness),"fixture harness was not worn out");
+        refused(h,p,"Repair");
+        harness.setDamageValue(0);
+        var seat=net.minecraft.world.entity.EntityType.PIG.create(h.getLevel());
+        seat.setNoAi(true);seat.moveTo(p.position());h.getLevel().addFreshEntity(seat);
+        h.assertTrue(p.startRiding(seat,true),"fixture player could not ride");
+        refused(h,p,"Dismount");
+        p.stopRiding();seat.discard();
+        p.getCooldowns().addCooldown(EquipmentContent.HARNESS.get(),10);
+        refused(h,p,"resetting");
+        p.getCooldowns().removeCooldown(EquipmentContent.HARNESS.get());
+        h.assertTrue(FlightHarness.refusal(p,harness)==null && FlightHarness.start(p),"a ready harness was still refused");
+        FlightHarness.stop(p,false,"");h.succeed();
+    }
+    private static void refused(GameTestHelper h,ServerPlayer p,String step){
+        var gear=FlightHarness.equipped(p);int charge=DriveBattery.charge(gear);
+        var reason=FlightHarness.refusal(p,gear);
+        h.assertTrue(reason!=null && reason.getString().contains(step),"refusal did not say "+step+": "+reason);
+        h.assertTrue(!FlightHarness.start(p) && !FlightHarness.active(p) && DriveBattery.charge(gear)==charge,step+" refusal engaged or spent charge");
+    }
+    @GameTest(template="test_room")
     public static void aCuriosBackSlotKeepsTheChestArmorAndDrainsOnlyOneHarness(GameTestHelper h){
         if(!ModList.get().isLoaded("curios")){h.succeed();return;}
         var p=actor(h);var gear=new ItemStack(EquipmentContent.CHEST.get());p.setItemSlot(EquipmentSlot.CHEST,gear);

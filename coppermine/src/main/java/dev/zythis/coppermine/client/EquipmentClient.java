@@ -3,6 +3,7 @@ package dev.zythis.coppermine.client;
 import dev.zythis.coppermine.*;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -16,6 +17,7 @@ public final class EquipmentClient {
     private static final KeyMapping DOWN=new KeyMapping("key.coppermine.harness_down",GLFW.GLFW_KEY_X,"key.categories.coppermine.flight");
     private static final KeyMapping GEAR=new KeyMapping("key.coppermine.harness_gear",GLFW.GLFW_KEY_V,"key.categories.coppermine.flight");
     private static int last=-1;
+    private static boolean warned;
     @EventBusSubscriber(modid="coppermine",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
     public static final class Registration {
         @SubscribeEvent static void keys(RegisterKeyMappingsEvent e){e.register(ENGAGE);e.register(DOWN);e.register(GEAR);}
@@ -25,7 +27,12 @@ public final class EquipmentClient {
         }
     }
     @SubscribeEvent static void tick(ClientTickEvent.Post event){
-        var mc=Minecraft.getInstance();if(mc.player==null || mc.player.isPassenger()){last=-1;return;}
+        var mc=Minecraft.getInstance();if(mc.player==null){last=-1;return;}
+        if(mc.player.isPassenger()){
+            // Answer the press now. Left queued, it would engage the rotor at the dismount.
+            if(ENGAGE.consumeClick() && mc.screen==null)PacketDistributor.sendToServer(new FlightHarness.Controls(FlightHarness.TOGGLE));
+            last=-1;return;
+        }
         boolean active=FlightHarness.VISUALS.containsKey(mc.player.getId());
         int keys=0;
         if(mc.screen==null && mc.isWindowActive()){
@@ -36,7 +43,7 @@ public final class EquipmentClient {
             if(mc.options.keyJump.isDown())keys|=ClockworkChopper.RISE;
             if(DOWN.isDown())keys|=ClockworkChopper.DESCEND;
             if(GEAR.isDown())keys|=ClockworkChopper.SHIFT_GEAR;
-            if(ENGAGE.consumeClick())keys|=FlightHarness.TOGGLE;
+            if(ENGAGE.consumeClick()){keys|=FlightHarness.TOGGLE;warnShared(mc);}
         }
         if(!active && (keys&FlightHarness.TOGGLE)==0){last=-1;return;}
         if(keys!=last || mc.player.tickCount%5==0){PacketDistributor.sendToServer(new FlightHarness.Controls(keys));last=keys;}
@@ -49,6 +56,16 @@ public final class EquipmentClient {
             mc.player.setDeltaMovement(wanted);
         }
     }
+    /** Controls saved before #535 keep G, which also opens Curios over the rotor and its messages. Say so in chat, once a session. */
+    private static void warnShared(Minecraft mc){
+        if(warned)return;
+        for(var other:mc.options.keyMappings)if(other!=ENGAGE && !other.isUnbound() && other.same(ENGAGE)){
+            warned=true;
+            mc.player.displayClientMessage(Component.translatable("message.coppermine.harness_key_shared",
+                    ENGAGE.getTranslatedKeyMessage(),Component.translatable(other.getName())),false);
+            return;
+        }
+    }
     @SubscribeEvent static void input(MovementInputUpdateEvent event){
         if(!FlightHarness.VISUALS.containsKey(event.getEntity().getId()))return;
         // Switches still come from the key mappings. Vanilla's creative-flight acceleration must
@@ -56,7 +73,7 @@ public final class EquipmentClient {
         var input=event.getInput();
         input.forwardImpulse=0;input.leftImpulse=0;input.jumping=false;input.shiftKeyDown=false;
     }
-    @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut event){FlightHarness.VISUALS.clear();last=-1;}
+    @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut event){FlightHarness.VISUALS.clear();last=-1;warned=false;}
     @SubscribeEvent static void hud(RenderGuiEvent.Post event){
         var mc=Minecraft.getInstance();if(mc.player==null||!FlightHarness.VISUALS.containsKey(mc.player.getId()))return;
         var stack=FlightHarness.equipped(mc.player);

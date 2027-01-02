@@ -1,0 +1,194 @@
+"""#997: engage the Rotor Harness from every starting condition, fly it, and find its keys in Controls.
+
+python scenarios/harness_activation.py PHASE [PHASE ...] --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR [--key KEY]
+  world     make a flat world with a Survival player (needs the title screen)
+  refusals  press the engage key with no harness, an unwound, nearly empty and worn one, in water and riding,
+            then twice in a row to catch the cooldown. Frames R-*, one per press
+  flight    with a wound harness on the back: engage, rise, move, change gear, descend, disengage. Frames F-*
+  search    type words into the Controls search and keep a frame of the rows each one finds. Frames S-*
+--key is the engage key the phases press, key.keyboard.h unless given. Results go to EVIDENCE_DIR/PHASE.json.
+The harness is given by command already wound, so this doesn't cover crafting or winding one.
+"""
+import argparse
+import json
+import re
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ui  # noqa: E402
+
+HARNESS = "coppermine:rotor_harness"
+WORDS = ("coppermine", "rotor", "harness", "fly", "flight", "chopper", "skill", "belt", "golem")
+
+
+class Run:
+    def __init__(self, args):
+        self.session = ui.Session(args.game_dir, args.evidence)
+        self.key = args.key
+
+    def do(self, *lines):
+        for line in lines:
+            self.session.act("setup", "command", line)
+            time.sleep(0.25)
+
+    def ask(self, line):
+        """A command's chat reply."""
+        mark = self.session.chat_mark()
+        self.do(line)
+        time.sleep(0.3)
+        return " ".join(self.session.chat_since(mark))
+
+    def wear(self, data="{DriveCharge:24000}", damage=0):
+        self.do(f"curios replace back 0 @s with {HARNESS}[custom_data={data},damage={damage}]")
+
+    def bare(self):
+        self.do("curios replace back 0 @s with minecraft:air", "item replace entity @s armor.chest with air")
+
+    def press(self, key, step="press"):
+        self.session.act(step, "raw-key", key, "click")
+
+    def hold(self, key, seconds):
+        self.session.act("hold", "raw-key", key, "down")
+        time.sleep(seconds)
+        self.session.act("hold", "raw-key", key, "up")
+
+    def reading(self):
+        """Height and the harness's flight grant. Turns command feedback off again, so chat stays out of the frames."""
+        self.do("gamerule sendCommandFeedback true")
+        height = re.search(r"(-?[\d.]+)d", self.ask("data get entity @s Pos[1]"))
+        flying = re.search(r"(\d)b", self.ask("data get entity @s abilities.mayfly"))
+        self.do("gamerule sendCommandFeedback false")
+        return {"y": float(height[1]) if height else None, "harness_flight": bool(flying and flying[1] == "1"),
+                "screen": self.session.screen_class()}
+
+    def engage(self, name):
+        self.press(self.key)
+        self.session.frame(name, settle=4)
+        return self.reading()
+
+    def close(self):
+        for _ in range(4):
+            if not self.session.screen_class():
+                return
+            self.press("key.keyboard.escape", "close")
+            time.sleep(0.5)
+
+    def settle(self):
+        """Back to the platform with no harness engaged and the cooldown over."""
+        self.close()
+        self.do("ride @s dismount", "effect clear @s", "tp @s 0.5 -60 0.5 0 0")
+        self.bare()
+        time.sleep(1)
+
+    def world(self):
+        self.session.create_world("997")
+        self.do("gamerule doDaylightCycle false", "gamerule doMobSpawning false", "time set noon",
+                "gamerule sendCommandFeedback true", "fill 6 -61 6 9 -61 9 water", "fill 6 -62 6 9 -62 9 water",
+                "fill 6 -63 6 9 -63 9 stone", "gamemode survival")
+        return self.reading()
+
+    def refusals(self):
+        found = {}
+
+        def case(name, *setup):
+            self.settle()
+            for step in setup:
+                step()
+            time.sleep(0.6)
+            found[name] = self.engage(f"R-{name}")
+
+        case("none")
+        case("unwound", lambda: self.wear("{}"))
+        case("low", lambda: self.wear("{DriveCharge:40}"))
+        case("worn", lambda: self.wear(damage=299))
+        case("water", self.wear, lambda: self.do("tp @s 8 -62.5 8"))
+        case("riding", self.wear, lambda: self.do("summon minecraft:pig 0.5 -60 0.5 {NoAI:1b,Tags:[\"q\"]}",
+                                                  "ride @s mount @e[tag=q,limit=1]"))
+        self.do("ride @s dismount", "kill @e[tag=q]")
+        case("chest", lambda: self.do(f"item replace entity @s armor.chest with {HARNESS}[custom_data={{DriveCharge:24000}}]"))
+        self.press(self.key)
+        self.settle()
+        self.wear()
+        time.sleep(0.6)
+        self.press(self.key)
+        self.press(self.key)
+        self.press(self.key)
+        self.session.frame("R-cooldown", settle=1)
+        found["cooldown"] = self.reading()
+        return found
+
+    def flight(self):
+        found = {}
+        self.settle()
+        self.wear()
+        time.sleep(0.6)
+        found["engaged"] = self.engage("F-engaged")
+        self.close()
+        self.hold("key.keyboard.space", 1.5)
+        found["risen"] = self.reading()
+        self.session.frame("F-risen", settle=2)
+        self.hold("key.keyboard.w", 1)
+        for gear in ("cruise", "express"):
+            self.press("key.keyboard.v")
+            self.session.frame(f"F-{gear}", settle=4)
+        self.hold("key.keyboard.x", 0.6)
+        found["descended"] = self.reading()
+        self.session.frame("F-descended", settle=2)
+        found["disengaged"] = self.engage("F-disengaged")
+        return found
+
+    def controls(self):
+        session = self.session
+        self.close()
+        self.press("key.keyboard.escape", "controls")
+        time.sleep(0.8)
+        for label in ("Options...", "Controls..."):
+            session.click("controls", label)
+            time.sleep(0.8)
+        # Option rows aren't reported as widgets. Key Binds is the second button of the first row.
+        session.act("controls", "mouse", "click", "--x", 400, "--y", 50)
+        time.sleep(1)
+
+    def field(self):
+        return next(w for w in self.session.widgets() if "EditBox" in (w.get("class") or ""))
+
+    def type(self, word):
+        box = self.field()
+        self.session.act("search", "mouse", "click", "--x", box["x"] + 20, "--y", box["y"] + box["height"] / 2)
+        self.session.act("search", "raw-key", "key.keyboard.left.control", "down")
+        self.press("key.keyboard.a", "search")
+        self.session.act("search", "raw-key", "key.keyboard.left.control", "up")
+        self.press("key.keyboard.backspace", "search")
+        self.session.act("search", "text", word)
+        time.sleep(0.5)
+
+    def search(self):
+        self.controls()
+        found = {}
+        for word in WORDS:
+            self.type(word)
+            self.session.frame(f"S-{word}")
+            found[word] = f"S-{word}.png"
+        self.close()
+        return found
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("phases", nargs="+", choices=("world", "refusals", "flight", "search"))
+    parser.add_argument("--game-dir", required=True)
+    parser.add_argument("--evidence", required=True)
+    parser.add_argument("--key", default="key.keyboard.h")
+    args = parser.parse_args()
+    run = Run(args)
+    for phase in args.phases:
+        result = getattr(run, phase)()
+        (Path(args.evidence) / f"{phase}.json").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+        print("RESULT", phase, json.dumps(result))
+
+
+if __name__ == "__main__":
+    main()

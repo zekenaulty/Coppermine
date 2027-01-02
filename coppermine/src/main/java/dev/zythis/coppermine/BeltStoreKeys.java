@@ -10,7 +10,7 @@ public final class BeltStoreKeys {
     private BeltStoreKeys() {}
 
     public static final String BINDING_KEY = "key.coppermine.belt_store";
-    public static final String BINDING = "Belt storage (hold with Shift, then click)";
+    public static final String BINDING = "Belt storage: hold + Shift-click (Coppermine)";
     public static final String STORE_KEY = "gui.coppermine.project_table.hint.store";
     public static final String STORE = "%s+Shift-click: store in supplies";
     public static final String STORE_ALL_KEY = "gui.coppermine.project_table.hint.store_all";
@@ -19,7 +19,7 @@ public final class BeltStoreKeys {
     public static final String UNUSABLE = "Set Belt storage in Controls to a key other than Shift to store from here";
 
     public static final String GRID_BINDING_KEY = "key.coppermine.grid_fill";
-    public static final String GRID_BINDING = "Crafting grid (hold, then click)";
+    public static final String GRID_BINDING = "Crafting grid: hold + click (Coppermine)";
     public static final String TO_GRID_KEY = "gui.coppermine.project_table.hint.to_grid";
     public static final String TO_GRID = "%s-click: into the crafting grid (%s+right-click: one)";
     public static final String GRID_UNUSABLE_KEY = "gui.coppermine.project_table.hint.to_grid_unbound";
