@@ -595,4 +595,152 @@ public final class WorkshopDriveChoiceGameTests {
         h.assertTrue(WorkshopPrint.read(old.drawing()).equals(old) && old.target().equals(hall()), "prior print changed");
         s.finish();
     }
+
+    // Setup creates only the prior registration/standing tier, a prepared site and the stated stocks.
+    // All owed equipment goes through the assigned Artisan, including old hub returns and dial settings.
+    private static void priorReady(WorkshopBuilderGameTests.Site s) {
+        var issue = WorkshopTrial.check(s.level, s.lot, WorkshopPlan.of(s.family, 4, s.route), false);
+        s.h.assertTrue(issue.isEmpty(), issue);
+    }
+
+    private enum Route { UPGRADE, PRINT, REFIT }
+
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 4800)
+    public static void firstChoiceDuringUpgrade(GameTestHelper h) { order(h, Route.UPGRADE); }
+
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 6000)
+    public static void learnedPrintWithDrives(GameTestHelper h) { order(h, Route.PRINT); }
+
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 4800)
+    public static void commissionedHallRefit(GameTestHelper h) { order(h, Route.REFIT); }
+
+    private static void order(GameTestHelper h, Route route) {
+        boolean print = route == Route.PRINT, refit = route == Route.REFIT;
+        var s = new WorkshopBuilderGameTests.Site(h, "Saw" + route, 5, print ? Direction.NORTH : Direction.SOUTH, false);
+        var p = s.player;
+        var sequence = h.startSequence();
+        if (print) {
+            print(s, "CCC");
+        } else {
+            s.standing();
+            if (refit) {
+                for (var cell : s.cells(5)) {
+                    var pos = s.lot.ground().offset(cell.offset());
+                    if (cell.fitsWorkshop(s.level, pos, false)) continue;
+                    h.assertTrue(s.level.isEmptyBlock(pos), "refit setup replaced a drive");
+                    s.level.setBlockAndUpdate(pos, cell.sample());
+                    if (s.level.getBlockEntity(pos) instanceof CompactWaterMillEntity mill) mill.setSelectedRpm(64);
+                }
+                s.record().putInt("Stage", 5);
+                sequence.thenWaitUntil(s::running);
+            } else sequence.thenWaitUntil(() -> priorReady(s));
+            sequence.thenExecute(() -> {
+                var setup = WorkshopService.inspect(p, s.id);
+                if (!setup.ready()) WorkshopCommission.supply(p, setup, false);
+                SawmillServiceGameTests.commission(h, p, s.id);
+                s.job("log_build");
+                start(s, refit ? "CKK" : "CKC");
+                s.barrel(5).setItem(22, new ItemStack(Items.DIAMOND, 3));
+            });
+        }
+        sequence.thenExecute(() -> {
+            var ticket = ConstructionJob.ticket(s.plot).copy();
+            var target = print ? WorkshopPrint.read(ticket).target() : WorkshopPlan.read(ticket);
+            h.assertTrue(target != null && target.drives().fits().size() == (print ? 3 : refit ? 1 : 2), "lost selection");
+            s.drawn = target.oriented(s.lot);
+            s.survey();
+            if (!print) s.standing.remove(s.lot.local(5, 2, 2));
+            h.assertTrue(s.bill.getOrDefault(WaterMillContent.ADVANCED_COMPACT.get().asItem(), 0)
+                == (print ? 3 : refit ? 1 : 2), "wrong selected mill cost " + s.bill);
+            if (print) sameBill(s, printRow(p, new WorkshopPrint(s.family, 5, "timber").key(), "~CCC")
+                .getList("Materials", Tag.TAG_STRING).stream().map(Tag::getAsString).toList());
+            s.stock();
+            s.assign();
+            if (refit) vetoAndResume(s);
+            if (!print && !refit) {
+                var status = s.worker.buildOrder().advance(p, s.worker, s.drawer);
+                h.assertFalse(status != null && status.contains("by hand"), "authorized hub refused · " + status);
+            }
+        }).thenWaitUntil(s::built).thenExecute(() -> {
+            s.paid("selected " + route);
+            verifyDrives(s);
+            h.assertTrue(s.count(AllBlocks.WATER_WHEEL.asItem()) == (print ? 0 : 1), "wheel recovery");
+            if (!print) h.assertTrue(s.barrel(5).countItem(Items.DIAMOND) == 3, "lost old stock");
+        }).thenWaitUntil(s::running).thenExecute(() -> {
+            s.reload();
+            s.register();
+            if (print || !WorkshopService.inspect(p, s.id).job.key().equals("log_build") && !refit) s.job("log_build");
+            h.assertTrue(WorkshopService.inspect(p, s.id).job.key().equals("log_build"), "job changed during refit");
+        });
+        load(h, sequence, s.lot, () -> p, true, false, route.name()).thenExecute(s::finish);
+    }
+
+    private static void verifyDrives(WorkshopBuilderGameTests.Site s) {
+        var ticket = ConstructionJob.ticket(s.plot);
+        var print = WorkshopPrint.read(ticket);
+        var order = print != null ? print.target() : WorkshopPlan.read(ticket);
+        for (var fit : order.drives().fits()) {
+            var pos = fit.at(s.lot);
+            s.h.assertTrue(fit.correct(s.level, s.lot), fit.guide(s.lot) + " · installed " + WorkshopDriveChoices.prior(s.level, pos));
+        }
+    }
+
+    // A veto after breaking the old wheel must restore the wheel and the entire paid stack.
+    // Cancel just the assignment, reload the replacement job and let the worker retry normally.
+    private static void vetoAndResume(WorkshopBuilderGameTests.Site s) {
+        var hub = s.lot.local(5, 2, 2);
+        var h = s.h;
+        var part = WaterMillContent.ADVANCED_COMPACT.get().asItem();
+        int[] events = { 0 };
+        java.util.function.Consumer<net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent> veto = e -> {
+            if (e.getEntity() == s.player && e.getPos().equals(hub)) {
+                events[0]++;
+                e.setCanceled(true);
+            }
+        };
+        var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+        bus.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, veto);
+        var request = s.worker.buildOrder();
+        String result;
+        try { result = request.advance(s.player, s.worker, s.drawer); } finally { bus.unregister(veto); }
+        h.assertTrue(AllBlocks.WATER_WHEEL.has(s.level.getBlockState(hub))
+            && s.count(part) == 1 && s.count(AllBlocks.WATER_WHEEL.asItem()) == 0, "veto lost stock or the wheel");
+        h.assertTrue(events[0] == 1, "expected one placement attempt · " + result);
+        s.worker.assignConstruction(s.player);
+        h.assertTrue(s.worker.buildOrder() == null && request.advance(s.player, s.worker, s.drawer) == null
+            && s.count(part) == 1, "canceled replacement spent again");
+        s.assign();
+        var resumed = ConstructionJob.read(s.worker.buildOrder().save());
+        h.assertTrue(resumed.equals(s.worker.buildOrder()), "lost saved job");
+        resumed.advance(s.player, s.worker, s.drawer);
+        h.assertTrue(s.count(part) == 0 && s.count(AllBlocks.WATER_WHEEL.asItem()) == 1, "missed or repeated exchange");
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_drive_choices", timeoutTicks = 1100)
+    public static void existingGardenerOwesOnlyTheSelectedSetting(GameTestHelper h) {
+        var s = new WorkshopBuilderGameTests.Site(h, "SawDial", 5, Direction.SOUTH, false);
+        var p = s.player;
+        s.standing();
+        var wheel = s.level.getBlockEntity(s.lot.local(5, 2, 2));
+        var hub = s.lot.local(0, 1, 8);
+        var original = (CompactWaterMillEntity) s.level.getBlockEntity(hub);
+        h.startSequence().thenWaitUntil(() -> priorReady(s)).thenExecute(() -> {
+            var menu = estimate(s, "KFC");
+            var bill = menu.getList("Cells", Tag.TAG_COMPOUND);
+            h.assertFalse(row(bill, 0, 8).contains("Item"), "charged for the existing Gardener motor");
+            BuildingSession.act(p, startRequest(menu));
+            s.plot = VillageProjects.upgrade(VillageCommissions.ledger(p), s.id);
+            s.drawn = WorkshopPlan.read(s.plot.copy()).oriented(s.lot);
+            s.survey();
+            h.assertTrue(s.bill.getOrDefault(WaterMillContent.ADVANCED_COMPACT.get().asItem(), 0) == 1,
+                "billed twice for the new Artisan mill");
+            s.stock();
+            s.assign();
+        }).thenWaitUntil(s::built).thenExecute(() -> verifyDrives(s)).thenWaitUntil(s::running).thenExecute(() -> {
+            s.paid("retune");
+            h.assertTrue(original == s.level.getBlockEntity(hub) && original.selectedRpm() == 256
+                && wheel == s.level.getBlockEntity(s.lot.local(5, 2, 2)), "retune disturbed a working part");
+            s.register();
+        }).thenExecute(s::finish);
+    }
 }
